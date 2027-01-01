@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:32:51Z",
+  "data": {
+    "key": "Dwarf ~ Giant Hunter",
+    "name": "Giant Hunter",
+    "description": "Dwarves with this racial trait gain a +1 bonus on attack rolls against humanoids with the giant subtype. Furthermore, they gain a +2 bonus on Survival checks to find and follow tracks made by humanoids with the giant subtype. This racial trait replaces the hatred racial trait.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf ~ Giant Hunter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Dwarf ~ Giant Hunter],[!PREFACT:1,ABILITIES,Dwarf_ReplaceHatred=true]"
+      },
+      {
+        "key": "DESC",
+        "value": "Dwarves with this racial trait gain a +1 bonus on attack rolls against humanoids with the giant subtype. Furthermore, they gain a +2 bonus on Survival checks to find and follow tracks made by humanoids with the giant subtype. This racial trait replaces the hatred racial trait."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=to find and follow tracks made by giants|2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+1 bonus on attack rolls against humanoids with the giant subtype."
+      },
+      {
+        "key": "ASPECT",
+        "value": "StatBlockName|+1 on attack rolls against giant humanoids"
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceHatred|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 5,
+    "record_key": "Dwarf ~ Giant Hunter"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

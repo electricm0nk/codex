@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Forceful Hand",
+    "name": "Forceful Hand",
+    "description": "Hand pushes creatures away.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft. hand"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Hand pushes creatures away.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 971,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell functions like interposing hand, except that the forceful hand pursues and pushes away the opponent that you designate. Treat this attack as a bull rush with a +14 bonus on the Strength check [+8 for Strength 27, +4 for being Large, and a +2 bonus for charging, which it always gets]. The hand always moves with the opponent to push that target back the full distance allowed, and it has no speed limit. Directing the spell to a new target is a move action. A very strong creature could not push the hand out of its way because the latter would instantly reposition itself between the creature and you, but an opponent could push the hand up against you by successfully bull rushing it. Focus: A sturdy glove made of leather or heavy cloth.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Force"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "10-ft. hand"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsF-G"
+      },
+      {
+        "key": "DESC",
+        "value": "Hand pushes creatures away.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like interposing hand, except that the forceful hand pursues and pushes away the opponent that you designate. Treat this attack as a bull rush with a +14 bonus on the Strength check [+8 for Strength 27, +4 for being Large, and a +2 bonus for charging, which it always gets]. The hand always moves with the opponent to push that target back the full distance allowed, and it has no speed limit. Directing the spell to a new target is a move action. A very strong creature could not push the hand out of its way because the latter would instantly reposition itself between the creature and you, but an opponent could push the hand up against you by successfully bull rushing it. Focus: A sturdy glove made of leather or heavy cloth.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 225,
+    "record_key": "Forceful Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

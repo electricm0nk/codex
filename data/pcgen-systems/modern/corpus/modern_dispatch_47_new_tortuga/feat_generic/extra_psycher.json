@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:26Z",
+  "data": {
+    "key": "Extra Psycher",
+    "name": "Extra Psycher",
+    "description": "You can use your psyche more often a day than normal",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Psyche,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your psyche more often a day than normal"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Psyche|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_feat.lst",
+    "sha256": "b3ab8ceb5e2be10b049f5834309df90676b02224f8483b3a935679ee8eb9a5e1",
+    "line": 13,
+    "record_key": "Extra Psycher"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

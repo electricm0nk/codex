@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_217)"
       },
       {
         "key": "CATEGORY",
@@ -18,7 +18,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_187Domain"
       },
       {
         "key": "PREALIGN",
@@ -26,7 +26,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Forbidden Rites Domain ~ Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_217) Domain"
       },
       {
         "key": "BONUS",

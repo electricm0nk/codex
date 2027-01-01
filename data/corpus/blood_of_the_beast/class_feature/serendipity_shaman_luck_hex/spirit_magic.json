@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Luck Hex ~ Spirit Magic",
+    "name": "Spirit Magic",
+    "class": "Serendipity Shaman Luck Hex",
+    "description": "A serendipity shaman adds both her spirit's spirit magic spells and the domain spells from the Luck cleric domain to the list of spells she can cast with the spirit magic ability. This hex cannot be taken as a wandering hex.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Luck Hex ~ Spirit Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Serendipity Shaman ~ Luck Hexes"
+      },
+      {
+        "key": "DESC",
+        "value": "A serendipity shaman adds both her spirit's spirit magic spells and the domain spells from the Luck cleric domain to the list of spells she can cast with the spirit magic ability. This hex cannot be taken as a wandering hex."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 743,
+    "record_key": "Serendipity Shaman Luck Hex ~ Spirit Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

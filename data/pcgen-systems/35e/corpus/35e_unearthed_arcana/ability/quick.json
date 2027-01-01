@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Quick",
+    "name": "Quick",
+    "description": "You are fast, but less sturdy than average members of your race.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Quick"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are fast, but less sturdy than average members of your race."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|-TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Your base land speed increases by 10 feet (if you don't have a land speed, apply the benefit to whichever of your speeds is highest). Drawback - Subtract 1 from your hit points gained at each level, including 1st (a result of 0 is possible). Special -  You must have a Constitution of 4 or higher to select this trait."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 299,
+    "record_key": "Trait ~ Quick"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

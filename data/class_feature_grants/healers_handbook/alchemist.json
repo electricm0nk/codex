@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Sacrament Alchemist ~ Divinely Inspired Alchemy",
+    "class": "Alchemist",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 136
+    }
+  },
+  {
+    "key": "Sacrament Alchemist ~ Faithful",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 136
+    }
+  },
+  {
+    "key": "Sacrament Alchemist ~ Sacramental Cognatogen",
+    "class": "Alchemist",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 136
+    }
+  },
+  {
+    "key": "Wasteland Blightbreaker ~ Banish Blights",
+    "class": "Alchemist",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 143
+    }
+  },
+  {
+    "key": "Wasteland Blightbreaker ~ Healing Infusion",
+    "class": "Alchemist",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 143
+    }
+  },
+  {
+    "key": "Wasteland Blightbreaker ~ Swift Healing Infusions",
+    "class": "Alchemist",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+      "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+      "line": 143
+    }
+  }
+]

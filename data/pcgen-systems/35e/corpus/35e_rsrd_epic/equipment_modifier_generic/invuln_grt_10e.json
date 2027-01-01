@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "INVULN_GRT_10E",
+    "name": "Greater Invulnerability",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INVULN_GRT_10E"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "7"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield]"
+      },
+      {
+        "key": "DR",
+        "value": "10/Epic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 36,
+    "record_key": "INVULN_GRT_10E"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Chariot of Fire",
+    "name": "Chariot of Fire",
+    "description": "You call forth a fiery chariot and horses to carry you and your allies.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, DF, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Flaming chariot pulled by two fiery horses"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 houre + (CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45"
+      },
+      {
+        "key": "DESC",
+        "value": "You call forth a fiery chariot and horses to carry you and your allies."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_spells.lst",
+    "sha256": "ba820acffdc7ec3c508a31def1d0ad53587ef827fdb9dfdfb5362e13aa70412f",
+    "line": 226,
+    "record_key": "Chariot of Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

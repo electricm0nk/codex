@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Human",
+    "name": "Human",
+    "description": null,
+    "mod_of": {
+      "kind": "race",
+      "key": "Human",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Remove Human Skill Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_races_samples.lst",
+    "sha256": "2c80f9658b6c03d48c3d7ffa39110690cc01cf9ac66e0b5cf0a1213607728cc4",
+    "line": 10,
+    "record_key": "Human.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,353 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/COHORTS_AND_COMPANIONS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "CAC",
+      "key": "Alchemy Mending Kit",
+      "name": "Alchemy Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Armor Mending Kit",
+      "name": "Armor Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Baskets Mending Kit",
+      "name": "Baskets Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Blacksmithing Mending Kit",
+      "name": "Blacksmithing Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Books Mending Kit",
+      "name": "Books Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Bows Mending Kit",
+      "name": "Bows Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Calligraphy Mending Kit",
+      "name": "Calligraphy Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Carpentry Mending Kit",
+      "name": "Carpentry Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Cloth Mending Kit",
+      "name": "Cloth Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Clothing Mending Kit",
+      "name": "Clothing Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Gemcutting Mending Kit",
+      "name": "Gemcutting Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Glass Mending Kit",
+      "name": "Glass Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Jewelry Mending Kit",
+      "name": "Jewelry Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Leather Mending Kit",
+      "name": "Leather Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Locks Mending Kit",
+      "name": "Locks Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Paintings Mending Kit",
+      "name": "Paintings Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Pottery Mending Kit",
+      "name": "Pottery Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Sculptures Mending Kit",
+      "name": "Sculptures Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Ships Mending Kit",
+      "name": "Ships Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Shoes Mending Kit",
+      "name": "Shoes Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Stonemasonry Mending Kit",
+      "name": "Stonemasonry Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Traps Mending Kit",
+      "name": "Traps Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Weapons Mending Kit",
+      "name": "Weapons Mending Kit",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Rust Repellent",
+      "name": "Rust Repellent",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Cage of Captivity",
+      "name": "Cage of Captivity",
+      "category": "MagicItems",
+      "cost_gp": 160000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Contract Rings (pair)",
+      "name": "Contract Rings (pair)",
+      "category": "MagicItems",
+      "cost_gp": 8500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Elemental Ring (Air)",
+      "name": "Elemental Ring (Air)",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Elemental Ring (Earth)",
+      "name": "Elemental Ring (Earth)",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Elemental Ring (Fire)",
+      "name": "Elemental Ring (Fire)",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Elemental Ring (Water)",
+      "name": "Elemental Ring (Water)",
+      "category": "MagicItems",
+      "cost_gp": 30000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Rings of Friend-Finding (pair)",
+      "name": "Rings of Friend-Finding (pair)",
+      "category": "MagicItems",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Assassin Vine",
+      "name": "Assassin Vine",
+      "category": "MagicItems",
+      "cost_gp": 7750.0,
+      "weight_lbs": null,
+      "description": "[Requirements] Grow Plant Creature, Knowledge (nature) 5 ranks, entangle, summon nature's ally IV; Skill Check Knowledge (nature) DC 16",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Treant",
+      "name": "Treant",
+      "category": "MagicItems",
+      "cost_gp": 25750.0,
+      "weight_lbs": null,
+      "description": "[Requirements] Grow Plant Creature, Knowledge (nature) 10 ranks, Knowledge (geography or history) 4 ranks, liveoak, speak with plants; Skill Check Knowledge (nature) DC 24",
+      "name_pi_citation": null
+    },
+    {
+      "book": "CAC",
+      "key": "Viper Vine",
+      "name": "Viper Vine",
+      "category": "MagicItems",
+      "cost_gp": 43750.0,
+      "weight_lbs": null,
+      "description": "[Requirements] Grow Plant Creature, Knowledge (nature) 12 ranks; entangle, summon nature's ally VII; Skill Check Knowledge (nature) DC 32",
+      "name_pi_citation": null
+    }
+  ]
+}

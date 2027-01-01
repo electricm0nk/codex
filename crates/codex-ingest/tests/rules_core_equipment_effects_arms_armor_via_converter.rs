@@ -248,39 +248,32 @@ mod tests {
     /// `armor_class_bonus_from_bonus_chains` alone cannot see (it reads
     /// `bonus_chains`, never `TEMPBONUS`).
     #[test]
-    fn tempbonus_combat_ac_token_resolves_when_no_bonus_chain_exists() {
+    fn a_tempbonus_combat_ac_token_is_not_a_standing_armor_class_bonus() {
         let text = "Cloak of the Manta Ray\tKEY:Cloak of the Manta Ray\tTYPE:Magic.Wondrous.Shoulders.Cloak\tCOST:7200\tWT:1\tEQMOD:Material ~ Cloth\tTEMPBONUS:PC|COMBAT|AC|3|TYPE=NaturalArmor\n";
         let result = parse_equipment_entries("cr_equip_magic_items.lst", text);
         assert!(result.entries.len() == 1, "expected exactly one parsed record");
-        let record = &result.entries[0];
 
-        let effect = compute_arms_armor_effect(&converted(record));
+        let effect = compute_arms_armor_effect(&converted(&result.entries[0]));
         assert_eq!(
-            effect.armor_class_bonus,
-            Some(3),
-            "TEMPBONUS:PC|COMBAT|AC|3|TYPE=NaturalArmor is the item's real, literal +3 natural armor bonus"
+            effect.armor_class_bonus, None,
+            "the printed cloak gives +3 natural armor only after it fuses to the wearer in salt water, so it is a conditional line, not a standing bonus"
         );
     }
 
-    /// A base record's own real `BONUS:COMBAT|AC` chain still wins over a
-    /// `TEMPBONUS:...|COMBAT|AC` fallback on the SAME record — the same
-    /// `.or_else` discipline every other fallback in this file follows
-    /// (`eqmarmor_chain_value`, `tempbonus_skill_fallback` in
-    /// `general.rs`). No real corpus record carries both today; this is a
-    /// negative control proving the ordering, not a shape this cycle
-    /// found.
+    /// An item the book states a flat armor check penalty for, whose line holds only `BASEITEM`
+    /// (the material is in the item's name), takes the penalty from the cited map; one that states
+    /// its own `ACCHECK` keeps it.
     #[test]
-    fn a_records_own_bonus_combat_ac_chain_outranks_the_tempbonus_fallback() {
-        let text = "Leather Armor\tKEY:Leather Armor (Base)\tTYPE:Armor.Light\tCOST:10\tWT:15\tBONUS:COMBAT|AC|2|TYPE=Armor\tTEMPBONUS:PC|COMBAT|AC|99|TYPE=NaturalArmor\n";
-        let result = parse_equipment_entries("cr_equip_arms_armor.lst", text);
-        let record = &result.entries[0];
-
-        let effect = compute_arms_armor_effect(&converted(record));
-        assert_eq!(
-            effect.armor_class_bonus,
-            Some(2),
-            "the record's own real BONUS:COMBAT|AC chain must win over the TEMPBONUS fallback"
-        );
+    fn a_named_material_item_takes_its_printed_armor_check_penalty_from_the_map() {
+        let penalty = |line: &str| {
+            let result = parse_equipment_entries("cr_equip_arms_armor.lst", line);
+            compute_arms_armor_effect(&converted(&result.entries[0])).armor_check_penalty
+        };
+        assert_eq!(penalty("Darkwood Buckler\tKEY:Darkwood Buckler\tBASEITEM:Light Wooden Shield (Base)\tCOST:203\n"), Some(0), "printed: no armor check penalty");
+        assert_eq!(penalty("Mithral Shirt\tKEY:Mithral Shirt\tBASEITEM:Chain Shirt (Base)\tCOST:1100\n"), Some(0));
+        assert_eq!(penalty("Celestial Armor\tKEY:Celestial Armor\tBASEITEM:Chainmail (Base)\tCOST:22400\n"), Some(-2), "printed: an armor check penalty of -2");
+        assert_eq!(penalty("Darkwood Buckler\tKEY:Darkwood Buckler\tBASEITEM:Light Wooden Shield (Base)\tACCHECK:-1\n"), Some(-1), "a stated ACCHECK wins");
+        assert_eq!(penalty("Unlisted Shield\tKEY:Unlisted Shield\tBASEITEM:Buckler (Base)\n"), None, "an item not in the map states none");
     }
 
     /// `TEMPBONUS:EQ|...` is a structurally different, equipment-side

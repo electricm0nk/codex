@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Willcrafting ~ Empath",
+    "name": "Willcrafting",
+    "description": "(DC %1)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Willcrafting ~ Empath"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WillCraftDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (DC %1)|WillCraftDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WillCraftDC|20+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilities_class.lst",
+    "sha256": "dbc54b21de8015bfddb5846d570f435789b2f07b2183ec21de2bfa044a7d69f9",
+    "line": 14,
+    "record_key": "Willcrafting ~ Empath"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

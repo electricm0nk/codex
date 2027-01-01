@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Sorcerer ~ Taint Suppression",
+    "name": "Taint Suppression",
+    "description": "While a tainted sorcerer is likely to accumulate a high taint score over the course of her life, this taint is not immediately obvious to onlookers. A tainted sorcerer's taint manifests in mental effects-insanity, rage, and nightmares-and in internal physical effects. If a tainted sorcerer is split open, the character's internal corruption is obvious: Her body is full of bloody pus and strange growths, even internal limbs. If a tainted sorcerer enters a tainted area, her corruption immediately manifests externally as well. Barring these two conditions, it is impossible to detect a tainted sorcerer based on appearance. A tainted sorcerer no longer applies her taint score as a penalty to her Constitution, and only applies one-half her taint score as a penalty to her Wisdom.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tainted Sorcerer ~ Taint Suppression"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tainted SorcererClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "While a tainted sorcerer is likely to accumulate a high taint score over the course of her life, this taint is not immediately obvious to onlookers. A tainted sorcerer's taint manifests in mental effects-insanity, rage, and nightmares-and in internal physical effects. If a tainted sorcerer is split open, the character's internal corruption is obvious: Her body is full of bloody pus and strange growths, even internal limbs. If a tainted sorcerer enters a tainted area, her corruption immediately manifests externally as well. Barring these two conditions, it is impossible to detect a tainted sorcerer based on appearance. A tainted sorcerer no longer applies her taint score as a penalty to her Constitution, and only applies one-half her taint score as a penalty to her Wisdom."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 392,
+    "record_key": "Tainted Sorcerer ~ Taint Suppression"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

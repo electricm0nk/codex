@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:04Z",
+  "data": {
+    "key": "Psicrystal Power",
+    "name": "Psicrystal Power",
+    "description": "Your psicrystal can manifest a power.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PsicrystalPower"
+      },
+      {
+        "key": "DESC",
+        "value": "Your psicrystal can manifest a power."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|SPELLTYPE=Psionic[LEVELMAX=8]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Choose one power you know of 8th level or lower. Your psicrystal can now manifest this power once per day at your manifester level (the psicrystal gains sufficient power points to manifest the power once). You cannot bestow a power upon your psicrystal if the power normally has any experience point cost."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_abilities_companions_psionic.lst",
+    "sha256": "1ad225e6fa8e5811a542789c99f5861c0a278da73ef2e9fe486173fe838db8f6",
+    "line": 7,
+    "record_key": "Psicrystal Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

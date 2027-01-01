@@ -1,0 +1,59 @@
+sample 20 of 373 table rows with domains (random.seed(45082))
+crb/spell_list/SPELL_LIST	Earthquake	level 8	school Evocation	domains [('Destruction', 8), ('Earth', 8), ('Catastrophe Subdomain', 8), ('Rage Subdomain', 8), ('Caves Subdomain', 8)]
+   oracle apg_spells.lst:Earthquake.MOD:DOMAINS:Catastrophe Subdomain,Rage Subdomain=8
+   oracle apg_spells.lst:Earthquake.MOD:DOMAINS:Caves Subdomain=8
+   oracle cr_spells.lst:Earthquake:DOMAINS:Destruction,Earth=8
+crb/spell_list/SPELL_LIST	Remove Curse	level 3	school Abjuration	domains [('Liberation', 3), ('Freedom Subdomain', 3), ('Revolution Subdomain', 3)]
+   oracle apg_spells.lst:Remove Curse.MOD:DOMAINS:Freedom Subdomain,Revolution Subdomain=3
+   oracle cr_spells.lst:Remove Curse:DOMAINS:Liberation=3
+crb/spell_list/SPELL_LIST	Expeditious Retreat	level 1	school Transmutation	domains [('Azata Subdomain (Chaos)', 1), ('Exploration Subdomain', 1)]
+   oracle apg_spells.lst:Expeditious Retreat.MOD:DOMAINS:Azata Subdomain (Chaos)=1
+   oracle apg_spells.lst:Expeditious Retreat.MOD:DOMAINS:Exploration Subdomain=1
+crb/spell_list/SPELL_LIST	Control Water	level 4	school Transmutation	domains [('Water', 4), ('Ice Subdomain', 4), ('Oceans Subdomain', 4)]
+   oracle apg_spells.lst:Control Water.MOD:DOMAINS:Ice Subdomain,Oceans Subdomain=4
+   oracle cr_spells.lst:Control Water:DOMAINS:Water=4
+crb/spell_list/SPELL_LIST	Magic Weapon	level 1	school Transmutation	domains [('War', 1), ('Blood Subdomain', 1), ('Tactics Subdomain', 1)]
+   oracle apg_spells.lst:Magic Weapon.MOD:DOMAINS:Blood Subdomain,Tactics Subdomain=1
+   oracle cr_spells.lst:Magic Weapon:DOMAINS:War=1
+crb/spell_list/SPELL_LIST	Shield of Law	level 8	school Abjuration	domains [('Law', 8), ('Archon Subdomain (Law)', 8), ('Devil Subdomain (Law)', 8), ('Inevitable Subdomain', 8)]
+   oracle apg_spells.lst:Shield of Law.MOD:DOMAINS:Archon Subdomain (Law),Devil Subdomain (Law),Inevitable Subdomain=8
+   oracle cr_spells.lst:Shield of Law:DOMAINS:Law=8
+crb/spell_list/SPELL_LIST	Teleport	level 5	school Conjuration	domains [('Travel', 5), ('Exploration Subdomain', 5)]
+   oracle apg_spells.lst:Teleport.MOD:DOMAINS:Exploration Subdomain=5
+   oracle cr_spells.lst:Teleport:DOMAINS:Travel=5
+apg/spell_list/SPELL_LIST	Summon Monster V (Summons 1d3 Shadows)	level 5	school Conjuration	domains [('Night Subdomain', 5)]
+   oracle apg_spells.lst:Summon Monster V (Summons 1d3 Shadows).MOD:DOMAINS:Night Subdomain=5
+crb/spell_list/SPELL_LIST	Cloak of Chaos	level 8	school Abjuration	domains [('Chaos', 8), ('Azata Subdomain (Chaos)', 8), ('Demon Subdomain (Chaos)', 8), ('Protean Subdomain', 8)]
+   oracle apg_spells.lst:Cloak of Chaos.MOD:DOMAINS:Azata Subdomain (Chaos),Demon Subdomain (Chaos),Protean Subdomain=8
+   oracle cr_spells.lst:Cloak of Chaos:DOMAINS:Chaos=8
+apg/spell_list/SPELL_LIST	Cleanse	level 5	school Evocation	domains [('Divine Subdomain', 5)]
+   oracle apg_spells.lst:Cleanse.MOD:DOMAINS:Divine Subdomain=5
+crb/spell_list/SPELL_LIST	Detect Thoughts	level 2	school Divination	domains [('Knowledge', 2), ('Thought Subdomain', 2)]
+   oracle apg_spells.lst:Detect Thoughts.MOD:DOMAINS:Thought Subdomain=2
+   oracle cr_spells.lst:Detect Thoughts:DOMAINS:Knowledge=2
+crb/spell_list/SPELL_LIST	Enervation	level 4	school Necromancy	domains [('Loss Subdomain', 5), ('Undead Subdomain', 4)]
+   oracle apg_spells.lst:Enervation.MOD:DOMAINS:Loss Subdomain=5
+   oracle apg_spells.lst:Enervation.MOD:DOMAINS:Undead Subdomain=4
+apg/spell_list/SPELL_LIST	Cloak of Dreams	level 5	school Enchantment	domains [('Nightmare Subdomain', 6)]
+   oracle apg_spells.lst:Cloak of Dreams.MOD:DOMAINS:Nightmare Subdomain=6
+crb/spell_list/SPELL_LIST	Incendiary Cloud	level 8	school Conjuration	domains [('Fire', 8), ('Ash Subdomain', 8), ('Smoke Subdomain', 8)]
+   oracle apg_spells.lst:Incendiary Cloud.MOD:DOMAINS:Ash Subdomain,Smoke Subdomain=8
+   oracle cr_spells.lst:Incendiary Cloud:DOMAINS:Fire=8
+crb/spell_list/SPELL_LIST	Elemental Swarm (Earth Spell Only)	level 9	school Conjuration	domains [('Earth', 9), ('Caves Subdomain', 9), ('Metal Subdomain', 9)]
+   oracle apg_spells.lst:Elemental Swarm (Earth Spell Only).MOD:DOMAINS:Caves Subdomain,Metal Subdomain=9
+   oracle cr_spells.lst:Elemental Swarm (Earth Spell Only):DOMAINS:Earth=9
+crb/spell_list/SPELL_LIST	Summon Monster IX (Chaos Spell Only)	level 9	school Conjuration	domains [('Chaos', 9), ('Azata Subdomain (Chaos)', 9), ('Demon Subdomain (Chaos)', 9), ('Protean Subdomain', 9)]
+   oracle apg_spells.lst:Summon Monster IX (Chaos Spell Only).MOD:DOMAINS:Azata Subdomain (Chaos),Demon Subdomain (Chaos),Protean Subdomain=9
+   oracle cr_spells.lst:Summon Monster IX (Chaos Spell Only):DOMAINS:Chaos=9
+apg/spell_list/SPELL_LIST	Rest Eternal	level 4	school Necromancy	domains [('Ancestors Subdomain', 4)]
+   oracle apg_spells.lst:Rest Eternal.MOD:DOMAINS:Ancestors Subdomain=4
+crb/spell_list/SPELL_LIST	Align Weapon (Law Only)	level 2	school Transmutation	domains [('Law', 2), ('Archon Subdomain (Law)', 2), ('Devil Subdomain (Law)', 2), ('Inevitable Subdomain', 2)]
+   oracle apg_spells.lst:Align Weapon (Law Only).MOD:DOMAINS:Archon Subdomain (Law),Devil Subdomain (Law),Inevitable Subdomain=2
+   oracle cr_spells.lst:Align Weapon (Law Only):DOMAINS:Law=2
+crb/spell_list/SPELL_LIST	Shield of Faith	level 1	school Abjuration	domains [('Glory', 1), ('Heroism Subdomain', 1), ('Honor Subdomain', 1), ('Agathion Subdomain', 1)]
+   oracle apg_spells.lst:Shield of Faith.MOD:DOMAINS:Heroism Subdomain,Honor Subdomain=1
+   oracle apg_spells.lst:Shield of Faith.MOD:DOMAINS:Agathion Subdomain=1
+   oracle cr_spells.lst:Shield of Faith:DOMAINS:Glory=1
+crb/spell_list/SPELL_LIST	Chaos Hammer	level 4	school Evocation	domains [('Chaos', 4), ('Azata Subdomain (Chaos)', 4), ('Demon Subdomain (Chaos)', 4), ('Protean Subdomain', 4)]
+   oracle apg_spells.lst:Chaos Hammer.MOD:DOMAINS:Azata Subdomain (Chaos),Demon Subdomain (Chaos),Protean Subdomain=4
+   oracle cr_spells.lst:Chaos Hammer:DOMAINS:Chaos=4

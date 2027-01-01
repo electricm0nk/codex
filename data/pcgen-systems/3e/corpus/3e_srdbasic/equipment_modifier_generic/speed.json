@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "SPEED",
+    "name": "Speed",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPEED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsweapons"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Weapon"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|ATTACKS|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "grants 1 extra attack when full attacking at highest bonus,does not stack with other speed effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 120,
+    "record_key": "SPEED"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

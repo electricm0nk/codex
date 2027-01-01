@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:46Z",
+  "data": {
+    "key": "Golden Tongue",
+    "name": "Golden Tongue",
+    "description": "Bonus to Diplomacy and Bluff checks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "Bonus to Diplomacy and Bluff checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Bluff|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dungeons/dungeonsfeats.lst",
+    "sha256": "cf395399e9445909e3ab483f97b5a969fa76c0577e356d006dd07c38c8572724",
+    "line": 9,
+    "record_key": "Golden Tongue"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

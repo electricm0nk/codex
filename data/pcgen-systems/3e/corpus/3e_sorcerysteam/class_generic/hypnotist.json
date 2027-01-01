@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Hypnotist",
+    "name": "Hypnotist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Hyp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 169,
+        "head": "CLASS:Hypnotist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Hypnotist"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Bluff=5,Concentration=5,Spellcraft=8"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "1,Enchantment=3"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "CLASS:Hypnotist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Bluff|Concentration|TYPE=Craft|Diplomacy|Gather Information|Intimidate|TYPE=Knowledge|Perform|TYPE=Profession|Sense Motive|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Hypnotist|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Focused Mind +% (Ex)|FocusedMind"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|Will|FocusedMind|TYPE=Insight"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FocusedMind|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FocusedMind|0"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of Enchantment|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Ultimate Hypnotist"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of Enchantment|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "6",
+        "raw_tokens": []
+      },
+      {
+        "line": 181,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of Enchantment|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "8",
+        "raw_tokens": []
+      },
+      {
+        "line": 183,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Master of Enchantment|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master of Domination %/day (Sp)|MasterofDomination"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterofDomination|INT/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterofDomination|0"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_prestige.lst",
+    "sha256": "c8437d2aa8f570d899b2d4596588bb6527ca08527ecd4912268b1bde55b8c0c3",
+    "line": 167,
+    "record_key": "Hypnotist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

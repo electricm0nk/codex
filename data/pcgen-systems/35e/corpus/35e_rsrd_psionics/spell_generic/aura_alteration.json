@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Aura Alteration",
+    "name": "Aura Alteration",
+    "description": "You can either disguise the subject's aura, or remove compulsion/charm effects from the subject.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Wilder=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes or Instantaneous, see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "You can either disguise the subject's aura, or remove compulsion/charm effects from the subject.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 341,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You can use this power in one of two ways: to disguise the subject's aura (alignment) and level, or to remove a compulsion or charm effect from the subject. Disguise: If you use this power to disguise the subject's alignment and level, the power has a duration of 10 minutes per level. You can change the subject's alignment by only one step. You can adjust the subject's apparent level up or down by a number equal to one-half your own level (rounded down) or less. Remove Compulsion: If you use this power to attempt to cleanse the subject's aura of a baleful or controlling effect, the duration is instantaneous. This power can remove the compulsion of a curse or a geas/quest effect. It can also negate any charm and compulsion powers of 6th level or lower, such as crisis of breath or death urge. When aura alteration is manifested for this purpose, the subject gains another saving throw to remove the compulsion afflicting it against the original save DC, but with a +2 bonus. Augment: You can augment this power in one or both of the following ways. 1. For every additional power point you spend, the duration of the disguise aura increases by 10 minutes. 2. If you spend 2 additional power points, the subject's alignment shifts an additional step; if you spend 4 additional power points, the subject's alignment changes to its opposite.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Wilder=6"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes or Instantaneous, see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersA-C"
+      },
+      {
+        "key": "DESC",
+        "value": "You can either disguise the subject's aura, or remove compulsion/charm effects from the subject.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this power in one of two ways: to disguise the subject's aura (alignment) and level, or to remove a compulsion or charm effect from the subject. Disguise: If you use this power to disguise the subject's alignment and level, the power has a duration of 10 minutes per level. You can change the subject's alignment by only one step. You can adjust the subject's apparent level up or down by a number equal to one-half your own level (rounded down) or less. Remove Compulsion: If you use this power to attempt to cleanse the subject's aura of a baleful or controlling effect, the duration is instantaneous. This power can remove the compulsion of a curse or a geas/quest effect. It can also negate any charm and compulsion powers of 6th level or lower, such as crisis of breath or death urge. When aura alteration is manifested for this purpose, the subject gains another saving throw to remove the compulsion afflicting it against the original save DC, but with a +2 bonus. Augment: You can augment this power in one or both of the following ways. 1. For every additional power point you spend, the duration of the disguise aura increases by 10 minutes. 2. If you spend 2 additional power points, the subject's alignment shifts an additional step; if you spend 4 additional power points, the subject's alignment changes to its opposite.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 19,
+    "record_key": "Aura Alteration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

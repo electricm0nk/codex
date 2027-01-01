@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Unicorn Bloodline ~ Blessing",
+    "name": "Blessing",
+    "class": "Sorcerer",
+    "description": "At 20th level, you gain immunity to poison, to charm effects, and to spells and weapons with the evil descriptor. You can also cast magic circle against evil at will with a caster level equal to your sorcerer level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unicorn Bloodline ~ Blessing"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Unicorn Bloodline ~ Power LVL 20.Sorcerer Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Unicorn"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Unicorn_BloodlineProgressionLVL,20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Unicorn_BloodlinePower20LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 20th level, you gain immunity to poison, to charm effects, and to spells and weapons with the evil descriptor. You can also cast magic circle against evil at will with a caster level equal to your sorcerer level."
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|UnicornBloodlinePowers"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Sorcerer=3|Magic Circle against Evil"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 382,
+    "record_key": "Unicorn Bloodline ~ Blessing"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

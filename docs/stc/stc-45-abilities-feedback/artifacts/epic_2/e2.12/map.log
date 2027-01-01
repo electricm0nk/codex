@@ -1,0 +1,7 @@
+class:medium {'rows': 638, 'kept': 316, 'not_base': 266, 'book_not_held': 55, 'no_package_key': 1} list rows: 316
+class:mesmerist {'rows': 570, 'kept': 475, 'two_levels': 1, 'book_not_held': 73, 'not_base': 21, 'no_package_key': 1} list rows: 474
+class:occultist {'rows': 661, 'not_base': 141, 'kept': 434, 'book_not_held': 83, 'no_package_key': 3, 'two_levels': 1} list rows: 432
+class:psychic {'rows': 1181, 'kept': 1027, 'book_not_held': 123, 'no_package_key': 4, 'not_base': 27} list rows: 900
+class:psychic_detective {'rows': 1217, 'kept': 1063, 'book_not_held': 123, 'no_package_key': 4, 'not_base': 27, 'two_levels': 5} list rows: 906
+class:spiritualist {'rows': 436, 'kept': 356, 'not_base': 31, 'book_not_held': 48, 'no_package_key': 1} list rows: 341
+class:summoner {'rows': 621, 'kept': 283, 'not_base': 241, 'book_not_held': 96, 'no_package_key': 1} list rows: 282

@@ -1,0 +1,16 @@
+{
+  "schema": "kinds/item.schema.json",
+  "instance": {
+    "kind": "item",
+    "name": "Tin Lantern",
+    "price": 3,
+    "values": {
+      "light": 2
+    },
+    "slot": "Pack Frame",
+    "slot_cost": 1,
+    "tags": [
+      "light"
+    ]
+  }
+}

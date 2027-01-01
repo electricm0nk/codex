@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Chemico Body Armor",
+    "name": "Chemico Body Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chemico Body Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light.Suit.Tactical"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-3"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)|TYPE=Armor.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_armor.lst",
+    "sha256": "eaa12d927d52ccab672992349503152066c162cb48fb39633ab67a2fe92e5a88",
+    "line": 11,
+    "record_key": "Chemico Body Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

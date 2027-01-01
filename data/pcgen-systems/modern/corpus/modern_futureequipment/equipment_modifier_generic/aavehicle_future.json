@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "AAVEHICLE_FUTURE",
+    "name": "Vehicle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAVEHICLE_FUTURE"
+      },
+      {
+        "key": "SPROP",
+        "value": "Crew: %|vcrew"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pass: %|vpass"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pass: 0|PREVAREQ:vpass,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:F|PREVAREQ:vcargo,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:D|PREVAREQ:vcargo,1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:T|PREVAREQ:vcargo,2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:S|PREVAREQ:vcargo,3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:M|PREVAREQ:vcargo,4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:L|PREVAREQ:vcargo,5"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo:H|PREVAREQ:vcargo,6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Init: %|vinit"
+      },
+      {
+        "key": "SPROP",
+        "value": "Init:+0|PREVAREQ:vinit,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Maneuver: %|vmaneuver"
+      },
+      {
+        "key": "SPROP",
+        "value": "Maneuver:+0|PREVAREQ:vmaneuver,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Top Speed: %(%)|vt_speed|vt_speed/10"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense: %|vdefense"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hardness: %|vhard"
+      },
+      {
+        "key": "SPROP",
+        "value": "hp %|vhpee"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:S|PREVAREQ:vsize,3"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:M|PREVAREQ:vsize,4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:L|PREVAREQ:vsize,5"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:H|PREVAREQ:vsize,6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:G|PREVAREQ:vsize,7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size:C|PREVAREQ:vsize,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_vehicles.lst",
+    "sha256": "4a23f0490317447893f1e9f44bc7ecc90a1233529d103611e03d5b54f60df951",
+    "line": 12,
+    "record_key": "AAVEHICLE_FUTURE"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

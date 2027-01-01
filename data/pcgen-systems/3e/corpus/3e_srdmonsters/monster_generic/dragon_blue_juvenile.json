@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Dragon (Blue Juvenile)",
+    "name": "Dragon (Blue Juvenile)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Juvenile Blue Dragon"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,150,Burrow,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5,10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (DragonAge*30)|Darkvision (DragonAge*100)|Keen Low-light"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tail Slap|DAMAGE|STR"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Draconic"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity To Electricity"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,2d6|Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d8|Wing,Weapon.Natural.Melee.Bludgeoning,*2,1d6|Tail Slap,Weapon.Natural.Melee.Bludgeoning,*1,1d8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonAge|0"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Blue Dragon:15"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon(Blue)"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "17"
+      },
+      {
+        "key": "CR",
+        "value": "7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races__dragons.lst",
+    "sha256": "ba8112f8919f36ab8131a9ecaa487a368e78a8f42bd12bb087d3a4fff85f40cb",
+    "line": 24,
+    "record_key": "Dragon (Blue Juvenile)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

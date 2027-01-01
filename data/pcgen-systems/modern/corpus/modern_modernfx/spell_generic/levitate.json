@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Levitate",
+    "name": "Levitate",
+    "description": "Subject moves up and down at caster's direction.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object (total weight up to (CASTERLEVEL*100) lb.)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves up and down at caster's direction."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 210,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Subject moves up and down at your direction.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 330,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A creature must be willing to be levitated, and an object must be unattended or possessed by a willing creature. The caster can mentally direct the subject to move up or down as much as 20 feet each round; doing so is a move-equivalent action. The caster cannot move the recipient horizontally, but the subject could push or pull his or her way provided there is a surface to grasp (generally at half its base speed). A levitating creature that attacks with a melee or ranged weapon finds itself increasingly unstable; the first attack is made with a -1 penalty, the second -2, and so on, up to a maximum penalty of -5. A full round spent stabilizing allows the creature to begin again at -1. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal or Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You or one willing creature or one object (total weight up to (CASTERLEVEL*100) lb.)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves up and down at caster's direction."
+      },
+      {
+        "key": "DESC",
+        "value": "Subject moves up and down at your direction.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature must be willing to be levitated, and an object must be unattended or possessed by a willing creature. The caster can mentally direct the subject to move up or down as much as 20 feet each round; doing so is a move-equivalent action. The caster cannot move the recipient horizontally, but the subject could push or pull his or her way provided there is a surface to grasp (generally at half its base speed). A levitating creature that attacks with a melee or ranged weapon finds itself increasingly unstable; the first attack is made with a -1 penalty, the second -2, and so on, up to a maximum penalty of -5. A full round spent stabilizing allows the creature to begin again at -1. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 78,
+    "record_key": "Levitate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:19Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Haunted One ~ Alignment",
+    "delivery": null,
+    "description": "All riders have an alignment-most are chaotic, evil, or both. When a host becomes a haunted one, its alignment changes to match the rider's. Typically, when a host attempts an act out of keeping with this alignment, the rider punishes the host.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "rival_guide:monster_ability:haunted_one_alignment",
+    "name": "Alignment",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.29",
+    "traits": [
+      "HauntedOne"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_abilities_race.lst",
+    "sha256": "629ebabe739b0154473332d946b6f422fd2de543672333e1968fc89f591c8c67",
+    "line": 21,
+    "record_key": "Haunted One ~ Alignment"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

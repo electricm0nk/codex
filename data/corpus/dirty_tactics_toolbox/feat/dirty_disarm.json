@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Dirty Disarm",
+    "category": "Combat",
+    "name": "Dirty Disarm",
+    "description": "You can pull dirty tricks while disarming your foes. You can attempt to perform a dirty trick and a disarm maneuver together against a single target as a full-round action. You attempt a single combat maneuver check for both maneuvers. If your CMB is different for the two types of maneuvers, use the lower of the two bonuses. If your target's CMD is different against the two types of maneuvers, use the higher CMD. If you succeed at the check, you successfully perform both combat maneuvers.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Improved Dirty Trick,Improved Disarm",
+      "PREMULT:1,[PREVARGTEQ:PreStatScore_INT,13],[PREVARGTEQ:CombatFeatIntRequirement,13],[PREVARGTEQ:DirtyTricksterIntQualify,1]",
+      "PRETEXT:Int 13, Combat Expertise, Improved Dirty Trick, Improved Disarm, base attack bonus +6.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 21,
+    "record_key": "Dirty Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Reckless Aim",
+    "category": "Combat",
+    "name": "Reckless Aim",
+    "description": "Your lack of regard for others proves a boon when you fire projectiles into melee. When you shoot or throw ranged weapons at an opponent engaged in melee, you can choose to take a -1 penalty to your AC and gain a +2 competence  bonus on your attack roll. However, when you roll a natural 1 on a ranged attack roll made with this bonus, you automatically hit a random adjacent creature that threatens your intended target.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Point-Blank Shot,Precise Shot"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 23,
+    "record_key": "Reckless Aim"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

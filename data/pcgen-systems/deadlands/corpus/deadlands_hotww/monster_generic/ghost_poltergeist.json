@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Ghost (Poltergeist)",
+    "name": "Ghost (Poltergeist)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Deflection.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Physical Manipulation,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Physical manipulation(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Incorporeality(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Spiritual anchor(Su)"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|STR"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:3"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "4,9"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+    "sha256": "e30de8470074a939c7387e9f2bf7182b018dbe478a8c41eca987240df1feb864",
+    "line": 12,
+    "record_key": "Ghost (Poltergeist)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

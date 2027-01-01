@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Shadowdancer",
+    "name": "Shadowdancer",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Shadowdancer",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 72,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowJumpProgression|1+(EpicShadowJump>5280)+((EpicShadowJump/5280)>92955778.5)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EpicShadowJump|(2^floor((var(\"CL=Shadowdancer\")-2)/2))*10"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "13:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Shadowdancer Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_prestige_epic.lst",
+    "sha256": "1ba3142d951814f5513c58423669ddf253e6da0b454762dd8d652cb4522c6ce5",
+    "line": 71,
+    "record_key": "CLASS:Shadowdancer.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Endowment ~ Spiritual Equilibrium",
+    "name": "Spiritual Equilibrium",
+    "class": "Endowment",
+    "description": "The envoy of balance's class levels count as cleric levels for determining the effects of her channel energy ability. If she has the spontaneous casting class feature, she is no longer restricted to either cure or inflict spells; she can choose to spontaneously cast either a cure spell or an inflict spell. When using the Versatile Channeler feat, her effective cleric level is no longer reduced by 2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Endowment ~ Spiritual Equilibrium"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.EoBEndowment"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Versatile Channeler"
+      },
+      {
+        "key": "DESC",
+        "value": "The envoy of balance's class levels count as cleric levels for determining the effects of her channel energy ability. If she has the spontaneous casting class feature, she is no longer restricted to either cure or inflict spells; she can choose to spontaneously cast either a cure spell or an inflict spell. When using the Versatile Channeler feat, her effective cleric level is no longer reduced by 2."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 70,
+    "record_key": "Endowment ~ Spiritual Equilibrium"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Spell Focus - Curse",
+    "name": "Spell Focus - Curse",
+    "description": "The spells of the curse subtype that you cast are more potent.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spell Focus: Curse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "The spells of the curse subtype that you cast are more potent."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|DESCRIPTOR.Curse|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_feats.lst",
+    "sha256": "e5269ac77a6f412cf85cdf557fe1f61e46106041e19298300741434d8cc58273",
+    "line": 15,
+    "record_key": "Spell Focus - Curse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

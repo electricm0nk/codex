@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 15.0,
+    "description": "Ingested or inhaled; Addiction moderate, Fortitude DC 20; Effect 1 hr; +1d2 alchemical bonus to Strength, –2 penalty on saves against illusions and mind-affecting effects; Effect after 1 hr; 1d2 hours of fatigue; Damage 1d2 Con and 1d2 Wis damage; [POWER COMPONENT] Doses 1; Spells enchantment school; Effect +1 caster level for the purpose of duration",
+    "key": "Drug (Pesh)",
+    "name": "Drug (Pesh)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested or inhaled; Addiction moderate, Fortitude DC 20; Effect 1 hr; +1d2 alchemical bonus to Strength, –2 penalty on saves against illusions and mind-affecting effects; Effect after 1 hr; 1d2 hours of fatigue; Damage 1d2 Con and 1d2 Wis damage; [POWER COMPONENT] Doses 1; Spells enchantment school; Effect +1 caster level for the purpose of duration"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_equip_general.lst",
+    "record_key": "Drug (Pesh)",
+    "sha256": "99d50986c49d581f0d1536ecf60d79d17887026ad84772af1c6e32ca514da3c7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

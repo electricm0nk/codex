@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Chocktaw ~ Written",
+    "name": "Chocktaw",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chocktaw ~ Written"
+      },
+      {
+        "key": "TYPE",
+        "value": "Written.Muskogean"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_languages.lst",
+    "sha256": "aff2d342601248715b74154ea515cdd5bc90b82b515854875942ae376d079d5c",
+    "line": 25,
+    "record_key": "Chocktaw ~ Written"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

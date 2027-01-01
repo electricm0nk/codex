@@ -1,0 +1,158 @@
+{
+  "campaign": "EN Publishing - Elements of Magic (Revised)",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "eomr_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/en_publishing/elements_of_magic_revised/eomr_abilitycategories.lst": {
+        "rows": 8,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/en_publishing/elements_of_magic_revised/eomr_abilitycategories.lst",
+      "35e/en_publishing/elements_of_magic_revised/eomr_abilities.lst",
+      "35e/en_publishing/elements_of_magic_revised/eomr_class_core.lst",
+      "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+      "35e/en_publishing/elements_of_magic_revised/eomr_skills.lst",
+      "35e/en_publishing/elements_of_magic_revised/eomr_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_elements_of_magic_revised",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 300,
+      "pcgen": 300
+    },
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "feat": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "skill": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 361,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      6
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/en_publishing/elements_of_magic_revised/elements_of_magic_revised.pcc",
+  "rows": {
+    "mod_rows_as_records": 26,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "eomr_class_core.lst:107",
+        "eomr_class_core.lst:16",
+        "eomr_class_core.lst:18",
+        "eomr_class_core.lst:19",
+        "eomr_class_core.lst:20",
+        "eomr_class_core.lst:22",
+        "eomr_class_core.lst:24",
+        "eomr_class_core.lst:25",
+        "eomr_class_core.lst:26",
+        "eomr_class_core.lst:28",
+        "eomr_class_core.lst:29",
+        "eomr_class_core.lst:30",
+        "eomr_class_core.lst:31",
+        "eomr_class_core.lst:32",
+        "eomr_class_core.lst:33",
+        "eomr_class_core.lst:47",
+        "eomr_class_core.lst:49",
+        "eomr_class_core.lst:51",
+        "eomr_class_core.lst:52",
+        "eomr_class_core.lst:53",
+        "eomr_class_core.lst:54",
+        "eomr_class_core.lst:55",
+        "eomr_class_core.lst:56",
+        "eomr_class_core.lst:58",
+        "eomr_class_core.lst:60",
+        "eomr_class_core.lst:62",
+        "eomr_class_core.lst:63",
+        "eomr_class_core.lst:64",
+        "eomr_class_core.lst:78",
+        "eomr_class_core.lst:79",
+        "eomr_class_core.lst:81",
+        "eomr_class_core.lst:83",
+        "eomr_class_core.lst:84",
+        "eomr_class_core.lst:85",
+        "eomr_class_core.lst:86",
+        "eomr_class_core.lst:87",
+        "eomr_class_core.lst:88",
+        "eomr_class_core.lst:90",
+        "eomr_class_core.lst:92",
+        "eomr_class_core.lst:94",
+        "eomr_class_core.lst:95",
+        "eomr_class_core.lst:96",
+        "eomr_class_core.lst:98",
+        "eomr_class_core.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "eomr_class_core.lst:105",
+        "eomr_class_core.lst:11",
+        "eomr_class_core.lst:13",
+        "eomr_class_core.lst:42",
+        "eomr_class_core.lst:44",
+        "eomr_class_core.lst:73",
+        "eomr_class_core.lst:75"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 412
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/en_publishing/elements_of_magic_revised/elements_of_magic_revised.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/en_publishing/elements_of_magic_revised/elements_of_magic_revised.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/en_publishing/elements_of_magic_revised/eomr_abilitycategories.lst\"",
+      "what": "8 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/en_publishing/elements_of_magic_revised/eomr_abilitycategories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_elements_of_magic_revised -path '*_mod/*.json' | wc -l",
+      "what": "26 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "eomr_abilities.lst"
+    }
+  ]
+}

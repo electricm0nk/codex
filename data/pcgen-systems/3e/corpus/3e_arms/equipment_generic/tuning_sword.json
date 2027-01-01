@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Tuning Sword",
+    "name": "Tuning Sword",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Slashing.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "59050"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Greatsword"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS2W"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "SPROP",
+        "value": "When tuning fork in hilt is struck, anyone struck by the sword must save (Fort, DC 15) or be stunned for 1d6 rounds.  May also be used to Shatter (as the spell) objects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_melee_specific.lst",
+    "sha256": "1a6885817dc2ab9326bc09b574fd427899c01c9c00df5cbee436c69fb3c02b79",
+    "line": 143,
+    "record_key": "Tuning Sword"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

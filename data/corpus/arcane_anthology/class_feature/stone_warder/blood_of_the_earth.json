@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Stone Warder ~ Blood of the Earth",
+    "name": "Blood of the Earth",
+    "class": "Sorcerer",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stone Warder ~ Blood of the Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sorcerer Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 96,
+    "record_key": "Stone Warder ~ Blood of the Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

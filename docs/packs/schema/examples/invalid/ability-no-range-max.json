@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/ability.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "an ability states its range"
+  },
+  "instance": {
+    "kind": "ability",
+    "name": "Grit",
+    "abbreviation": "GRT",
+    "range_min": 1
+  }
+}

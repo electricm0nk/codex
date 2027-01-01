@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:47Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_pi_gateway_to_the_east_qgtte_abilities_lst_17)",
+    "name": "Codex-Named Unit (ability_pi_gateway_to_the_east_qgtte_abilities_lst_17)",
+    "description": "Desert Frontier Kingdom",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Desert Frontier Kingdom"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities.lst",
+    "sha256": "9172fb8bc10607c2c0060e6ecb229a59217703f58b5f2f32a21149f9e48ca924",
+    "line": 17,
+    "record_key": "Codex-Named Unit (ability_pi_gateway_to_the_east_qgtte_abilities_lst_17)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "qadira_gateway_to_the_east:qgtte_abilities.lst:17"
+  }
+}

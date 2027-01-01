@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Color Spray",
+    "name": "Color Spray",
+    "description": "A dazzling array of flashing, colored light springs from your hand. Roll 6 d10; the total is how many hit points of creatures this spell can effect. Creatures in a 15-foot cone originating from you are affected in ascending order of their current hit points (ignoring unconscious creatures and creatures that can't see). Starting with the creature that has the lowest current hit points, each creature affected by this spell is blinded until the spell ends. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d10 for each slot level above 1st.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Color Spray"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (a pinch of powder or sand that is colored red, yellow, and blue)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Self (15-foot cone)"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.125"
+      },
+      {
+        "key": "DESC",
+        "value": "A dazzling array of flashing, colored light springs from your hand. Roll 6 d10; the total is how many hit points of creatures this spell can effect. Creatures in a 15-foot cone originating from you are affected in ascending order of their current hit points (ignoring unconscious creatures and creatures that can't see). Starting with the creature that has the lowest current hit points, each creature affected by this spell is blinded until the spell ends. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d10 for each slot level above 1st."
+      }
+    ],
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 762,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Sorcerer=1"
+          }
+        ]
+      },
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+        "line": 949,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Wizard=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Color Spray"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine.Spell"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M (a pinch of powder or sand that is colored red, yellow, and blue)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Self (15-foot cone)"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.125"
+      },
+      {
+        "key": "DESC",
+        "value": "A dazzling array of flashing, colored light springs from your hand. Roll 6 d10; the total is how many hit points of creatures this spell can effect. Creatures in a 15-foot cone originating from you are affected in ascending order of their current hit points (ignoring unconscious creatures and creatures that can't see). Starting with the creature that has the lowest current hit points, each creature affected by this spell is blinded until the spell ends. Subtract each creature's hit points from the total before moving on to the creature with the next lowest hit points. A creature's hit points must be equal to or less than the remaining total for that creature to be affected. At Higher Levels. When you cast this spell using a spell slot of 2nd level or higher, roll an additional 2d10 for each slot level above 1st."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Wizard=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_spells.lst",
+    "sha256": "5f2292c78fa582faaa584f710044bd01dfa5f9ff2cde0848255744f5b2202d5f",
+    "line": 67,
+    "record_key": "Color Spray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

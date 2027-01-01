@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Hide Dye (Cold)",
+    "name": "Hide Dye (Cold)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 16,
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_equip_general.lst",
+    "record_key": "Hide Dye (Cold)",
+    "sha256": "041aac21b851d23e4eb99ac4120821c00fc9d97bf177e9da4b2ea1548b0d4fe2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

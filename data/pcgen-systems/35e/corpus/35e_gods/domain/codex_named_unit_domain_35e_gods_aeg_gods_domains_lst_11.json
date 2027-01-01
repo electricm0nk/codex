@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_11)",
+    "name": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_11)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rebuke Giants"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke or command other giants or giant-type creatures as an evil cleric rebukes or commands undead."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|[redacted PI]=1|Divine Favor|[redacted PI]=2|Shatter|[redacted PI]=3|Blindness/Deafness|[redacted PI]=4|Control Water|[redacted PI]=5|Flame Strike|[redacted PI]=6|Harm|[redacted PI]=7|Control Weather|[redacted PI]=8|Earthquake|[redacted PI]=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Rebuke or command other giants or giant-type creatures as an evil cleric rebukes or commands undead."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 11,
+    "record_key": "Codex-Named Unit (domain_35e_gods_aeg_gods_domains_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_gods:aeg_gods_domains.lst:11"
+  }
+}

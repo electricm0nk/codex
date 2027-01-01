@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "SNSR_ACHILLES",
+    "name": "Achilles Targeting Software",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SNSR_ACHILLES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL8,PL9"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,TargetSys"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Starship|CRITRANGEADD|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Sensors (Achilles Targetting Software), Res(+2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 201,
+    "record_key": "SNSR_ACHILLES"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,5 @@
+status=ran
+start=1796488455 sha=14a8a7f16faa0488058702b1758e67c1b42a9c06 cargo_now=0
+end=1796491508 rc=1 (RESULT: FAIL, 4 stages)
+run2 status=not-run start=1796491562 sha=370bfc2e316dc3192efd5ed6ea35ca5e417ef2e7
+run2 end=1796494864 rc=1 (slow, corpus-sweep, sheet-rules-check red)

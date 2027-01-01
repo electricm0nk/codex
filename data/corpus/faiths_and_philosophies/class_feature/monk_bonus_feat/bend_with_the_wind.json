@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Monk Bonus Feat ~ Bend with the Wind",
+    "name": "Bend with the Wind",
+    "class": "Monk Bonus Feat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk Bonus Feat ~ Bend with the Wind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MonkBonusFeat"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Body Control,Endurance,Meditation Master"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Bend with the Wind"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=15"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Wis 15, Body Control, Endurance, Meditation Master."
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MonkBonusFeatLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Bend with the Wind"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities_class.lst",
+    "sha256": "c494176bd6d8ea13f546d8c04167e27a7f63939d3a94cd899b379573961155ac",
+    "line": 76,
+    "record_key": "Monk Bonus Feat ~ Bend with the Wind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

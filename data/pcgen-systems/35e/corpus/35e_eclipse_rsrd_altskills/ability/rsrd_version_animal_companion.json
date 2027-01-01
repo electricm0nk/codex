@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "RSRD Companion ~ Animal Companion",
+    "name": "RSRD version Animal Companion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "RSRD Companion ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_6a_Animal Companion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionChoice"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|RSRD Master ~ Animal Companion"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Badger,Camel,Dog,Dog (Riding),Eagle,Hawk,Horse (Heavy),Horse (Light),Owl,Pony,Porpoise,Shark (Medium),Snake (Viper/Medium),Snake (Viper/Small),Squid,Wolf,RACETYPE=Companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 179,
+    "record_key": "RSRD Companion ~ Animal Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

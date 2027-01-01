@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Rod (Thunder and Lightning)",
+    "name": "Rod (Thunder and Lightning)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rod of [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Mace (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Simple.Melee.Bludgeoning.Mace"
+      },
+      {
+        "key": "COST",
+        "value": "23000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsrods"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_rodsstaffswands.lst",
+    "sha256": "6474a516e654be15f15dc28a44f33fa2e961c77880d8e73e489adbada6b9edc0",
+    "line": 22,
+    "record_key": "Rod (Thunder and Lightning)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

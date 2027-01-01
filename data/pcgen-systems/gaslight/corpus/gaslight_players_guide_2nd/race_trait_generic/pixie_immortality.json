@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Pixie ~ Immortality",
+    "name": "Immortality",
+    "description": "Pixies do not age like mortals, and cannot die from old age. Upon reaching adulthood by roughly 20 human years, they gain the ability to halt their physical aging at any point. Since the appearances of pixies differ considerably, many typically halt their aging at a point where they feel most comfortable with their appearance.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pixie ~ Immortality"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pixie Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Pixies do not age like mortals, and cannot die from old age. Upon reaching adulthood by roughly 20 human years, they gain the ability to halt their physical aging at any point. Since the appearances of pixies differ considerably, many typically halt their aging at a point where they feel most comfortable with their appearance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 46,
+    "record_key": "Pixie ~ Immortality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

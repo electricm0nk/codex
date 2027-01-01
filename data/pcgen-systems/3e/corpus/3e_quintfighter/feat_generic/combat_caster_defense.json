@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Combat Caster Defense",
+    "name": "Combat Caster Defense",
+    "description": "Few spellcasters are able to launch spells within combat when you are close.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Lightning Reflexes"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "5"
+      },
+      {
+        "key": "DESC",
+        "value": "Few spellcasters are able to launch spells within combat when you are close."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "a071d7ce43613df713f582da246b4defc22674a5c5a24b4e64259be67b405e78",
+    "line": 10,
+    "record_key": "Combat Caster Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

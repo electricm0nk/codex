@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Tarnishborn",
+    "name": "Tarnishborn",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Rogue"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Infernal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|BlackguardSpellList|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dishonorable|Preordained|Sneak Attack"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Human"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "CR",
+        "value": "1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LE|LG|LN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_races.lst",
+    "sha256": "0d6b508a5a0c2ded1bb2982a2614e0f3cfdde1f385a2f46fcb29efc6764caf0e",
+    "line": 13,
+    "record_key": "Tarnishborn"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

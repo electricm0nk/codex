@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "TRANSSTEEL",
+    "name": "Transparent Steel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TRANSSTEEL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.128"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Enhancement,Weapon"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1 circumstance bonus to attack rolls against targets that can see the attacker.  +2 to attack rolls and AC if the wielder has Weapon Focus in the given weapon."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_equipmods.lst",
+    "sha256": "9e30d1bf97ad910b9f5a3aa1a50906759b7a319d3fda64e60b8ac14a2fb83f9e",
+    "line": 6,
+    "record_key": "TRANSSTEEL"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

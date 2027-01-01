@@ -1,0 +1,312 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Half-Dragon Paragon",
+    "name": "Half-Dragon Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Half-Dragon Paragon"
+      },
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Paragon"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfDragonParagonLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfDragonParagonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Par"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 995,
+        "head": "CLASS:Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,RACETYPE=Dragon"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon"
+          }
+        ]
+      },
+      {
+        "line": 997,
+        "head": "CLASS:Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|Diplomacy|Intimidate|TYPE=Knowledge|Listen|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 998,
+        "head": "SUBCLASS:Black Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Black)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Hide|Move Silently|Swim"
+          }
+        ]
+      },
+      {
+        "line": 999,
+        "head": "SUBCLASS:Blue Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Blue)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Hide|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 1000,
+        "head": "SUBCLASS:Brass Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Brass)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Gather Information|Survival"
+          }
+        ]
+      },
+      {
+        "line": 1001,
+        "head": "SUBCLASS:Bronze Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Bronze)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Disguise|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 1002,
+        "head": "SUBCLASS:Copper Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Copper)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Hide|Jump"
+          }
+        ]
+      },
+      {
+        "line": 1003,
+        "head": "SUBCLASS:Gold Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Gold)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Disguise|Heal|Swim"
+          }
+        ]
+      },
+      {
+        "line": 1004,
+        "head": "SUBCLASS:Green Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Green)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Hide|Move Silently"
+          }
+        ]
+      },
+      {
+        "line": 1005,
+        "head": "SUBCLASS:Red Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Red)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Jump"
+          }
+        ]
+      },
+      {
+        "line": 1006,
+        "head": "SUBCLASS:Silver Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (Silver)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Jump|TYPE=Perform"
+          }
+        ]
+      },
+      {
+        "line": 1007,
+        "head": "SUBCLASS:White Half-Dragon Paragon",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,Half Dragon (White)"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Hide|Move Silently|Swim"
+          }
+        ]
+      },
+      {
+        "line": 1009,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sorcerous Blood ~ Half-Dragon Paragon|Weapon and Armor Proficiency ~ Half-Dragon Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1010,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Natural Armor Increase ~ Half-Dragon Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1011,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Half-Dragon Paragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 993,
+    "record_key": "Half-Dragon Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

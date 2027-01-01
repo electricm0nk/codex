@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Render",
+    "name": "Render",
+    "description": "Render instantly breaks down deceased animal tissue into neat little piles and puddles of fat and glycerin, clean bone and bone meal, cuts of meat, sinew, hide, and other meat by-products. If the caster possesses enough biochemical knowledge, he or she may also extract various hormones, toxins, and enzymes  although he or she will need a selection of suitable bottles and containers for all of the meat by-products to go in. While this saves no end of time and noisome labor for common folk, for adventurers, Render principally comes into play when they're trying to collect pieces from some fantastic creature  or are trying to make something poisonous edible.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Up to one large corpse or the equivalent"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Render instantly breaks down deceased animal tissue into neat little piles and puddles of fat and glycerin, clean bone and bone meal, cuts of meat, sinew, hide, and other meat by-products. If the caster possesses enough biochemical knowledge, he or she may also extract various hormones, toxins, and enzymes  although he or she will need a selection of suitable bottles and containers for all of the meat by-products to go in. While this saves no end of time and noisome labor for common folk, for adventurers, Render principally comes into play when they're trying to collect pieces from some fantastic creature  or are trying to make something poisonous edible."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 677,
+    "record_key": "Render"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

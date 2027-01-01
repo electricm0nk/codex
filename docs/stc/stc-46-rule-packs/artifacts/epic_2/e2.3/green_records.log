@@ -1,0 +1,43 @@
+run_tests.sh: running on guest test-02 at e99a20b55ed6439c408c6d4f8a3ef2f5acbbaf71 plus the uncommitted tree
+   Compiling codex-pack v0.1.0 (/home/ubuntu/trees/stc46-checker/crates/codex-pack)
+    Finished `test` profile [optimized] target(s) in 1.44s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/codex_pack-f7f4db5caf19726c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/manifest.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/manifest-bea42e1b38b7bf20)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests/read.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/read-63efb8657994704e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+     Running tests/records.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/records-f7e315ea1e7a1b9f)
+
+running 16 tests
+test records_embedded_schemas_are_the_docs_schema_folder ... ok
+test records_count_differing_from_the_manifest_is_refused ... ok
+test records_every_error_is_reported_not_the_first ... ok
+test records_good_kinds_pass_and_return_the_record_total ... ok
+test records_kind_differing_from_its_file_is_refused ... ok
+test records_kind_file_the_manifest_does_not_count_is_refused ... ok
+test records_limit_constant_equals_the_schema ... ok
+test records_kind_without_a_schema_is_held_to_the_envelope ... ok
+test records_manifest_layout_and_images_are_not_kind_files ... ok
+test records_kind_the_manifest_counts_without_a_file_is_refused_unless_zero ... ok
+test records_member_not_json_or_not_an_array_is_refused ... ok
+test records_schema_break_names_member_record_and_field ... ok
+test records_without_a_name_are_labelled_by_index ... ok
+test records_schema_change_in_docs_changes_the_check_without_code_change ... ok
+test records_every_record_example_piece_holds ... ok
+test records_over_the_limit_are_refused ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+

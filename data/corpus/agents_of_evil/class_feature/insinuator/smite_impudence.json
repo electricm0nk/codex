@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Insinuator ~ Smite Impudence",
+    "name": "Smite Impudence",
+    "class": "Antipaladin",
+    "description": "%1 times per day, an insinuator can beseech the forces empowering him to punish their shared enemies. As a swift action, the insinuator chooses one target within sight to smite. An insinuator cannot use smite against a target that shares an alignment with the outsider he has invoked for the day. The insinuator adds %2 on his attack rolls and %3 on all damage rolls made against the target of his smite. If the target is an outsider, dragon, or divine spellcaster with an alignment opposed to that of the outsider he has invoked for the day, the bonus damage on the first successful attack increases to %4 points of damage. Regardless of the target, the smite attack automatically bypasses any damage reduction the creature might possess. In addition, each time the insinuator declares a smite, he gains %4 temporary hit points. The smite effect remains until the target is defeated or the next time the insinuator rests and regains his uses of this ability.|SmiteImpudenceTimes|SmiteImpudenceAttackBonus|SmiteImpudenceDamageBonus|SmiteImpudenceLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insinuator ~ Smite Impudence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Feature.InsinuatorClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day, an insinuator can beseech the forces empowering him to punish their shared enemies. As a swift action, the insinuator chooses one target within sight to smite. An insinuator cannot use smite against a target that shares an alignment with the outsider he has invoked for the day. The insinuator adds %2 on his attack rolls and %3 on all damage rolls made against the target of his smite. If the target is an outsider, dragon, or divine spellcaster with an alignment opposed to that of the outsider he has invoked for the day, the bonus damage on the first successful attack increases to %4 points of damage. Regardless of the target, the smite attack automatically bypasses any damage reduction the creature might possess. In addition, each time the insinuator declares a smite, he gains %4 temporary hit points. The smite effect remains until the target is defeated or the next time the insinuator rests and regains his uses of this ability.|SmiteImpudenceTimes|SmiteImpudenceAttackBonus|SmiteImpudenceDamageBonus|SmiteImpudenceLVL"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteImpudenceTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteImpudenceAttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteImpudenceDamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SmiteImpudenceLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteImpudenceTimes|min((SmiteImpudenceLVL+2)/3,7)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteImpudenceAttackBonus|max(CHA,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteImpudenceDamageBonus|SmiteImpudenceLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteImpudenceLVL|AntipaladinLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|SmiteImpudenceTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+    "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+    "line": 18,
+    "record_key": "Insinuator ~ Smite Impudence"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

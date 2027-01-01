@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Molecular Mastery",
+    "name": "Molecular Mastery",
+    "description": "Molecular Mastery - You may arbitrarily change the form and properties of matter.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=21"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination|Enchantment|Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Ritual"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.148"
+      },
+      {
+        "key": "DESC",
+        "value": "Molecular Mastery - You may arbitrarily change the form and properties of matter."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 230,
+    "record_key": "Molecular Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

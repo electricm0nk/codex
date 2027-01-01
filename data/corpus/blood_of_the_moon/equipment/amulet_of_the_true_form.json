@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 6500.0,
+    "description": "This sapphire amulet set with a pearl wards off unwanted transformations.  It grants a +2 resistance bonus against polymorph effects and a +4 resistance bonus on saving throws against unwilling lycanthropic transformation.",
+    "key": "Amulet of the True Form",
+    "name": "Amulet of the True Form",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet.GreaterMinor.SLOT_NECK"
+      },
+      {
+        "key": "COST",
+        "value": "6500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "This sapphire amulet set with a pearl wards off unwanted transformations.  It grants a +2 resistance bonus against polymorph effects and a +4 resistance bonus on saving throws against unwilling lycanthropic transformation."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Amulet of the True Form",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

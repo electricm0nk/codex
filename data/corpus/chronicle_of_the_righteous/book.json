@@ -1,0 +1,349 @@
+{
+  "campaign": "Chronicle of the Righteous",
+  "generated_by": "scripts/book_lane.py",
+  "id": "chronicle_of_the_righteous",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "cotr_abilities_faith.lst"
+      ],
+      "held": 183,
+      "pcgen": 183
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "chronicle_of_the_righteous:class:mystery_cultist"
+        ]
+      },
+      "files": [
+        "cotr_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "cotr_abilities_class.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "cotr_equip_arms_armor.lst",
+        "cotr_equip_general.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "cotr_feats.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "cotr_races.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "cotr_abilities_race.lst"
+      ],
+      "held": 17,
+      "pcgen": 17
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "cotr_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 14,
+    "isogl": true,
+    "records_processed": 228,
+    "records_redacted": 80,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 48,
+        "date": "2013-05"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 118,
+        "module": "chronicle_of_the_righteous"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 16,
+        "comment": [
+          "    // Campaign Setting books of the first book lane batch: one prestige class each (Mystery Cultist,",
+          "    // Bloatmage, Balanced Scale of Abadar)."
+        ]
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 34,
+        "file": "cotr_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 32,
+        "code": "CotR"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 42,
+        "code": "CotR"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 42
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 39
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 34,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 34
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 34
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 34
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 73
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 73
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 29
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 29
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 53,
+        "monster_name": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 53,
+        "code": "CotR",
+        "label": "Chronicle of the Righteous"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 53,
+        "code": "CotR"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 52,
+        "variant": "ChronicleOfTheRighteous"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 109,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 103,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Chronicle of the Righteous",
+        "lst_rel": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+        "spell_id": "chronicle_of_the_righteous",
+        "table_id": "chronicle_of_the_righteous/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 73,
+        "spell_id": "chronicle_of_the_righteous"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 73,
+        "spell_file": "cotr_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 73
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 73,
+        "code": "CotR"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id chronicle_of_the_righteous --pcgen-path pathfinder/paizo/campaign_setting/chronicle_of_the_righteous (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/chronicle_of_the_righteous/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/chronicle_of_the_righteous\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11, 12] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/*.pcc"
+    }
+  ]
+}

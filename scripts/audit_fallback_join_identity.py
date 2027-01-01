@@ -72,7 +72,7 @@ def _resolve_record_path_for_key(corpus_root: str, book: str, kind: str, key: st
         if not os.path.isdir(root):
             continue
         for path in glob.glob(os.path.join(root, "**", "*.json"), recursive=True):
-            if os.path.basename(path) == "LICENSE.json":
+            if os.path.basename(path) in ("LICENSE.json", "book.json"):
                 continue
             rel = os.path.relpath(path, root)
             parts = rel.split(os.sep)

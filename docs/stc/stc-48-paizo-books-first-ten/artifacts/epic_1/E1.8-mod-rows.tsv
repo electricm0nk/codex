@@ -1,0 +1,28 @@
+mod_row	target	lands_in	landing_file
+support/hhh_deities_isg_fob.lst:3	Naderi.MOD	inner_sea_gods/deity/naderi.json	changed
+hhh_deities.lst:3	Asmodeus.MOD	inner_sea_gods/deity/asmodeus.json	changed
+hhh_deities.lst:3	Asmodeus.MOD	core_rulebook/deity/asmodeus.json	changed
+hhh_deities.lst:4	Cayden Cailean.MOD	inner_sea_gods/deity/cayden_cailean.json	changed
+hhh_deities.lst:4	Cayden Cailean.MOD	core_rulebook/deity/cayden_cailean.json	changed
+hhh_deities.lst:5	Irori.MOD	inner_sea_gods/deity/irori.json	changed
+hhh_deities.lst:5	Irori.MOD	core_rulebook/deity/irori.json	changed
+hhh_deities.lst:6	Pharasma.MOD	inner_sea_gods/deity/pharasma.json	changed
+hhh_deities.lst:6	Pharasma.MOD	core_rulebook/deity/pharasma.json	changed
+hhh_deities.lst:7	Urgathoa.MOD	inner_sea_gods/deity/urgathoa.json	changed
+hhh_deities.lst:7	Urgathoa.MOD	core_rulebook/deity/urgathoa.json	changed
+hhh_abilities_class.lst:155	CATEGORY=Internal|Bloodline Tracker.MOD	own-book: data/sheet_rules/haunted_heroes_handbook/class_feature/bloodline_tracker.json	-
+hhh_abilities_class.lst:156	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/vc912cb573d1cfa11.json	changed
+hhh_abilities_class.lst:157	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v6f41de797a5d587f.json	changed
+hhh_abilities_class.lst:159	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v2dd3202c0c2eb707.json	changed
+hhh_abilities_class.lst:160	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/vb1fbfee8fbb3511c.json	changed
+hhh_abilities_class.lst:161	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/va666563bfc80ead2.json	changed
+hhh_abilities_class.lst:162	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v4108d5edd3ffd838.json	changed
+hhh_abilities_class.lst:163	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v5d13d010c59c2370.json	changed
+hhh_abilities_class.lst:164	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/va73555d9930c1c30.json	changed
+hhh_abilities_class.lst:165	CATEGORY=Internal|Bloodline Tracker.MOD	_vars/v30808744484985ae.json	changed
+hhh_abilities_class.lst:209	CATEGORY=Special Ability|Phantom Companion ~ Devotion.MOD	occult_adventures/race_trait/phantom_companion_devotion.json	changed
+hhh_skills.lst:3	Diplomacy.MOD	core_rulebook/skill/diplomacy.json	changed
+hhh_skills.lst:4	Diplomacy.MOD	core_rulebook/skill/diplomacy.json	changed
+hhh_skills.lst:5	Diplomacy.MOD	core_rulebook/skill/diplomacy.json	changed
+hhh_skills.lst:6	Diplomacy.MOD	core_rulebook/skill/diplomacy.json	changed
+hhh_skills.lst:7	Diplomacy.MOD	core_rulebook/skill/diplomacy.json	changed

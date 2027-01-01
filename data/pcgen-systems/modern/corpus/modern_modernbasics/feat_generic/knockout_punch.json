@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Knockout Punch",
+    "name": "Knockout Punch",
+    "description": "When making the character's first unarmed attack against a flat-footed opponent, treat a successful attack as a critical hit. This damage is nonlethal damage",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Tough.Soldier.Daredevil.Bodyguard.Investigator"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Brawl"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "3"
+      },
+      {
+        "key": "DESC",
+        "value": "When making the character's first unarmed attack against a flat-footed opponent, treat a successful attack as a critical hit. This damage is nonlethal damage"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 100,
+    "record_key": "Knockout Punch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

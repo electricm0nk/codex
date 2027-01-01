@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:00Z",
+  "data": {
+    "key": "Shadow Cloak",
+    "name": "Shadow Cloak",
+    "description": "A thin layer of shadow forms around the target of this spell.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Darkness=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Person or creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "DESC",
+        "value": "A thin layer of shadow forms around the target of this spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_spells.lst",
+    "sha256": "7631b556f51ea22cd1bf7c4c2a3ca3cc40fb85a76ed403e90d9e421ee1a35c25",
+    "line": 14,
+    "record_key": "Shadow Cloak"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

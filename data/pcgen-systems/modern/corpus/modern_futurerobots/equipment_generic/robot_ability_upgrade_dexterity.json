@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot Ability Upgrade (Dexterity)",
+    "name": "Robot Ability Upgrade (Dexterity)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Robotic.PL6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "SPROP",
+        "value": "Purchase DC: %|4+DEX+(RobotPurchaseDC/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+    "sha256": "24511e52774725053bbe98bd85e32bcefa8bf0b140a089160c84ef75864e0e75",
+    "line": 284,
+    "record_key": "Robot Ability Upgrade (Dexterity)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

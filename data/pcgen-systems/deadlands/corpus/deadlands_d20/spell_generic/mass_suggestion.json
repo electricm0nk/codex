@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Mass Suggestion",
+    "name": "Mass Suggestion",
+    "description": "As suggestion, plus (CASTERLEVEL) subjects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Compulsion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours or until completed"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsm"
+      },
+      {
+        "key": "DESC",
+        "value": "As suggestion, plus (CASTERLEVEL) subjects."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 889,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Black Magician,Huckster=6"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Compulsion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures, no two of which can be more than 30 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours or until completed"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsm"
+      },
+      {
+        "key": "DESC",
+        "value": "As suggestion, plus (CASTERLEVEL) subjects."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Black Magician,Huckster=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 361,
+    "record_key": "Mass Suggestion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

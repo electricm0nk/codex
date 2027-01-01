@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Plasma-Coated Ammunition (20)",
+    "name": "Plasma-Coated Ammunition (20)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ammunition, plasma-coated, 20 pack"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Standard.Bullet.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "13"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "reduces the Defense bonus provided by armor by 2, to a minimum of +1, half of the damage it deals is fire damage, and half of the damage is ballistic damage, Res(+2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_weap_ammo.lst",
+    "sha256": "b4ef22ad305498c4e67b98affd20d677f534d14fdedfe945aae235ceacc1a7e8",
+    "line": 13,
+    "record_key": "Plasma-Coated Ammunition (20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

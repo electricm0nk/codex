@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 100.0,
+    "description": "Injury; Fort DC 18; Freq 1 day; Effect -10 heal checks and DC25 to magically heal; Cure 2 consecutive saves",
+    "key": "Woundweal",
+    "name": "Woundweal",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 18; Freq 1 day; Effect -10 heal checks and DC25 to magically heal; Cure 2 consecutive saves"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 288,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+    "record_key": "Woundweal",
+    "sha256": "94f7b9f9a47fe5312579f7e309a5b3014da2a417e8026ed913cac1a2bd99051f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

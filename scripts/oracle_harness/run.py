@@ -12,7 +12,7 @@ Writes `{"results": [...]}` in the exact shape
 3) -- this is the tool `AT-33-E5-001`/`002` run against the real
 fixture-verified and literal-verified populations, and whose output
 `box_ledger.py --check` reads from
-`docs/release/SD-33-computed-value-verification/artifacts/epic-2-oracle-harness/oracle-results.json`
+`docs/stc/stc-33-computed-value-verification/artifacts/epic-2-oracle-harness/oracle-results.json`
 by default.
 """
 

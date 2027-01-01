@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Iron Golem ~ Immunity to Magic",
+    "name": "Immunity to Magic",
+    "description": "An iron golem is immune to any spell or spell-like ability that allows spell resistance. In addition, certain spells and effects function differently against the creature, as noted below. &nl; A magical attack that deals electricity damage slows an iron golem (as the slow spell) for 3 rounds, with no saving throw. &nl; A magical attack that deals fire damage breaks any slow effect on the golem and heals 1 point of damage for each 3 points of damage the attack would otherwise deal. If the amount of healing would cause the golem to exceed its full normal hit points, it gains any excess as temporary hit points. For example, an iron golem hit by a fireball gains back 6 hit points if the damage total is 18 points. An iron golem gets no saving throw against fire effects. &nl; An iron golem is affected normally by rust attacks, such as that of a rust monster or a rusting grasp spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Golem ~ Immunity to Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Iron GolemRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "An iron golem is immune to any spell or spell-like ability that allows spell resistance. In addition, certain spells and effects function differently against the creature, as noted below."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; A magical attack that deals electricity damage slows an iron golem (as the slow spell) for 3 rounds, with no saving throw."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; A magical attack that deals fire damage breaks any slow effect on the golem and heals 1 point of damage for each 3 points of damage the attack would otherwise deal. If the amount of healing would cause the golem to exceed its full normal hit points, it gains any excess as temporary hit points. For example, an iron golem hit by a fireball gains back 6 hit points if the damage total is 18 points. An iron golem gets no saving throw against fire effects."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; An iron golem is affected normally by rust attacks, such as that of a rust monster or a rusting grasp spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1853,
+    "record_key": "Iron Golem ~ Immunity to Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

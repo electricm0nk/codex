@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 90000.0,
+    "description": "max range is 80. The wielder make one attack roll when firing a nuclear resonator, then resolves that roll against the Armor Class of every creature in an 80 foot line from his position. The resonator's beam tunes itself to the precise molecular structure of the first creature in the line he hits, dealing 9d6 points of sonic damage to that target. Any other targets of the same creature type in the line which are subsequently struck take 5d6 points of sonic damage, while creatures of different types than the initial target take 3d6 points of sonic damage. If the attack roll is a critical threat, choose one target hit by the attack to resolve the critical confirmation against. A creature that's critically hit by a nuclear resonator must succeed at a DC 18 Fortitude saving throw to resist being stunned for 1 round and deafened for 1d6 rounds. A creature slain by a nuclear resonator is completely disintegrated (any gear carried remains unaffected).",
+    "key": "Nuclear Resonator",
+    "name": "Nuclear Resonator",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Nuclear Resonator"
+      },
+      {
+        "key": "TYPE",
+        "value": "Heavy Weaponry.Two-Handed Ranged.Ranged.Weapon.Technological.TwoHanded"
+      },
+      {
+        "key": "COST",
+        "value": "90000"
+      },
+      {
+        "key": "WT",
+        "value": "11"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "9d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Capacity|20"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Usage|5 charges"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Special|slow-firing, touch"
+      },
+      {
+        "key": "SPROP",
+        "value": "max range is 80. The wielder make one attack roll when firing a nuclear resonator, then resolves that roll against the Armor Class of every creature in an 80 foot line from his position. The resonator's beam tunes itself to the precise molecular structure of the first creature in the line he hits, dealing 9d6 points of sonic damage to that target. Any other targets of the same creature type in the line which are subsequently struck take 5d6 points of sonic damage, while creatures of different types than the initial target take 3d6 points of sonic damage. If the attack roll is a critical threat, choose one target hit by the attack to resolve the critical confirmation against. A creature that's critically hit by a nuclear resonator must succeed at a DC 18 Fortitude saving throw to resist being stunned for 1 round and deafened for 1d6 rounds. A creature slain by a nuclear resonator is completely disintegrated (any gear carried remains unaffected)."
+      }
+    ],
+    "weight_lbs": 11.0
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 23,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equip.lst",
+    "record_key": "Nuclear Resonator",
+    "sha256": "35116313758e99884225a61c845e333d10e82abe2a902ee2d43acdd8ccaabc26"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell functions like reduce person, except that it affects a single willing animal.",
     "key": "Wand of Reduce Animal",
-    "name": "Wand",
+    "name": "Wand of Reduce Animal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 80.0,
+    "description": "Gain a +4 circumstance bonus on Bluff or Diplomacy checks (harrower's choice) to convince the subjects of your harrowing that your words are true.",
+    "key": "Harrow Mat",
+    "name": "Harrow Mat",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.HarrowMat"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "Gain a +4 circumstance bonus on Bluff or Diplomacy checks (harrower's choice) to convince the subjects of your harrowing that your words are true."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_equip.lst",
+    "record_key": "Harrow Mat",
+    "sha256": "4ea055374dc9c8972d4c3474cca06893b6c11fe0b61b80dab2b9ee84babb3c2c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

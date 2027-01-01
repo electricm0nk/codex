@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Mental Disorder (Anxiety)",
+    "name": "Mental Disorder (Anxiety)",
+    "description": "When fear and anxiety overwhelm a character for a prolonged period of time, the character suffers from an anxiety disorder.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalDisorder"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "When fear and anxiety overwhelm a character for a prolonged period of time, the character suffers from an anxiety disorder."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|TYPE=Anxiety"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_feats_flaws.lst",
+    "sha256": "50d1823de1732373641d950180a74a63a8df5738cbf9ca22e159e35ff2bcab54",
+    "line": 22,
+    "record_key": "Mental Disorder (Anxiety)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

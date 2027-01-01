@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 200.0,
+    "description": "Ingested; Fort DC 18; Initial Effect 1d2 Con and Str damage; Secondary Effect unconsciousness for 1 hour; Cure 1 save",
+    "key": "Purple Pesh",
+    "name": "Purple Pesh",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "200"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested; Fort DC 18; Initial Effect 1d2 Con and Str damage; Secondary Effect unconsciousness for 1 hour; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 47,
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_general.lst",
+    "record_key": "Purple Pesh",
+    "sha256": "bac58a8c074a34d276d659fccefe4d24f26653bf300390b20a059824bda6fb3b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

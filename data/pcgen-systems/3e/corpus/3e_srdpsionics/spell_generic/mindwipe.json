@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mindwipe",
+    "name": "Mindwipe",
+    "description": "Subject's recent experiences wiped away - power bestows (min(CASTELEVEL/2,5)) negative levels to target",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject's recent experiences wiped away - power bestows (min(CASTELEVEL/2,5)) negative levels to target|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 521,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power bestows one negative level per two manifester levels (maximum five negative levels) to the subject. If the subject has at least as many negative levels as HD, he or she dies. Each negative level gives a creature the following penalties: -1 penalty on attack rolls, saving throws, skill checks, ability checks, and effective level (for determining the power, duration, DC, and other details of power, spells, or special abilities). The creature also loses 5 hit points. Additionally, a psionic character or creature loses one power from his or her highest available level (a spellcaster loses one spell or spell slot from his or her highest available level). Negative levels stack. Assuming the subject survives, he or she regains lost levels after a number of hours equal to the manifester's manifester level. Usually, negative levels have a chance of permanently draining the subject's levels, but the negative levels from mindwipe don't last long enough to do so.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Ma, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject's recent experiences wiped away - power bestows (min(CASTELEVEL/2,5)) negative levels to target|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power bestows one negative level per two manifester levels (maximum five negative levels) to the subject. If the subject has at least as many negative levels as HD, he or she dies. Each negative level gives a creature the following penalties: -1 penalty on attack rolls, saving throws, skill checks, ability checks, and effective level (for determining the power, duration, DC, and other details of power, spells, or special abilities). The creature also loses 5 hit points. Additionally, a psionic character or creature loses one power from his or her highest available level (a spellcaster loses one spell or spell slot from his or her highest available level). Negative levels stack. Assuming the subject survives, he or she regains lost levels after a number of hours equal to the manifester's manifester level. Usually, negative levels have a chance of permanently draining the subject's levels, but the negative levels from mindwipe don't last long enough to do so.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 212,
+    "record_key": "Mindwipe"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

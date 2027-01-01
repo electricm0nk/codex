@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pathfinder Field Agent Training ~ Trapfinding",
+    "name": "Trapfinding",
+    "class": "Pathfinder Field Agent",
+    "description": "You add +%1 to Perception skill checks made to locate traps and to Disable Device skill checks. You can use the Disable Device skill to disarm magical traps.|TrapfindingBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Field Agent Training ~ Trapfinding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Pathfinder Field Agent Training.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapfindingLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapfindingBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You add +%1 to Perception skill checks made to locate traps and to Disable Device skill checks. You can use the Disable Device skill to disarm magical traps.|TrapfindingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Perception=Trapfinding|TrapfindingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device|TrapfindingBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapfindingBonus|max(TrapfindingLVL/2,1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapfindingLVL|PathfinderFieldAgentLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 31,
+    "record_key": "Pathfinder Field Agent Training ~ Trapfinding"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

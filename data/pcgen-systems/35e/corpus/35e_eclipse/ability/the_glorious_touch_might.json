@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Glorious Touch ~ Might",
+    "name": "The Glorious Touch / Might",
+    "description": "(3 CP). You may expend a Channeling attempt to grant yourself, or anyone you touch, one of the following Sacred bonuses (chosen when this ability is selected): +2 to Str, Dex, or Con, +2 to all Saves, +10' move, or +10 HP. For each +3 CP an additional effect may be selected up to a maximum of 36 CP and twice for any individual effect. The total number of effects applied may not exceed (Intensity/2) and the duration is (Magnitude) rounds. For +3 CP you may split this duration between multiple targets.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Glorious Touch ~ Might"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_1b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.GloriousTouch"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Positive,The Glorious Touch ~ Empower"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). You may expend a Channeling attempt to grant yourself, or anyone you touch, one of the following Sacred bonuses (chosen when this ability is selected): +2 to Str, Dex, or Con, +2 to all Saves, +10' move, or +10 HP. For each +3 CP an additional effect may be selected up to a maximum of 36 CP and twice for any individual effect. The total number of effects applied may not exceed (Intensity/2) and the duration is (Magnitude) rounds. For +3 CP you may split this duration between multiple targets."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Might Path Selection|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 85,
+    "record_key": "The Glorious Touch ~ Might"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

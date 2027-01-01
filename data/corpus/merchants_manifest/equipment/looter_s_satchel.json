@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3200.0,
+    "description": "This maroon satchel is embroidered with slightly glowing runes. The satchel functions as a bag of holding (type I). Additionally, as long as the satchel is not overloaded, the bearer can hold it over an adjacent creature that is dead or unconscious and speak a command word. When the command word is spoken, the satchel removes any magic items from the creature's person (such as magic weapons and armor, potions, scrolls, and wondrous items) and deposits them into the bag. This process takes 1 uninterrupted round. If the bearer moves into a different space while the satchel is gathering items in this way, no items are moved into the satchel and the bearer must start the process over. If the satchel would become overloaded from the creature's magic items, it transports as many magic items as it can, from smallest to largest, until it would become overloaded, at which point it stops gathering items.",
+    "key": "Looter's Satchel",
+    "name": "Looter's Satchel",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*250"
+      },
+      {
+        "key": "COST",
+        "value": "3200"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|9th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|1,600 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, mage hand, secret chest"
+      },
+      {
+        "key": "DESC",
+        "value": "This maroon satchel is embroidered with slightly glowing runes. The satchel functions as a bag of holding (type I). Additionally, as long as the satchel is not overloaded, the bearer can hold it over an adjacent creature that is dead or unconscious and speak a command word. When the command word is spoken, the satchel removes any magic items from the creature's person (such as magic weapons and armor, potions, scrolls, and wondrous items) and deposits them into the bag. This process takes 1 uninterrupted round. If the bearer moves into a different space while the satchel is gathering items in this way, no items are moved into the satchel and the bearer must start the process over. If the satchel would become overloaded from the creature's magic items, it transports as many magic items as it can, from smallest to largest, until it would become overloaded, at which point it stops gathering items."
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 44,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Looter's Satchel",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

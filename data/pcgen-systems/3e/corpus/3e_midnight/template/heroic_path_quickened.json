@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Quickened)",
+    "name": "Heroic Path (Quickened)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Quickened Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "SAB",
+        "value": "Burst of Speed (Ex) %/day for % rounds|(TL+1)/5|5+CON|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|((TL+4)/5)*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|(TL+3)/5|TYPE=Dodge"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|floor((TL+2)/5)*5|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|TL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 27,
+    "record_key": "Heroic Path (Quickened)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

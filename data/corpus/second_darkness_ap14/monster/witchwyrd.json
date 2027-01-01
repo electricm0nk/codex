@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap14:monster_ability:absorb_force",
+      "second_darkness_ap14:monster_ability:force_bolt",
+      "second_darkness_ap14:monster_ability:witchwyrd_tongues"
+    ],
+    "challenge_rating": "6",
+    "corpus_key": "Witchwyrd",
+    "external_ability_refs": [
+      "Grab"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap14:monster:witchwyrd",
+    "monster_class": "Monstrous Humanoid:8",
+    "name": "Witchwyrd",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Monstrous Humanoid",
+    "size": "M",
+    "source_page": "p.88",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 6
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 4
+      },
+      {
+        "ability": "INT",
+        "amount": 8
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_races.lst",
+    "sha256": "a7cc3c71d4847f3d0b0dc9d5eb942051680d0a8bb035f3d8c8ba93d4c11f6bd5",
+    "line": 10,
+    "record_key": "Witchwyrd"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

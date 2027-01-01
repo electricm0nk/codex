@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102)",
+    "name": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54 ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_54's Arcana"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 1|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 2|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 3|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 4|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 5|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) To Mesmerist Spells 6"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 0|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 1|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 2|1|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102LVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 3|1|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102LVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 4|1|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102LVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 5|1|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102LVL,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102) Wizard Spell 6|1|PREVARGTEQ:codex_named_unit_class_feature_occult_origins_oo_abilities_class_lst_102LVL,16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 102,
+    "record_key": "Codex-Named Unit (class_feature_occult_origins_oo_abilities_class_lst_102)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "occult_origins:oo_abilities_class.lst:102"
+  }
+}

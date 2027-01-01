@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Monk ~ Ki",
+    "name": "Ki",
+    "description": "Starting at 2nd level, your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. You have a total of %1 ki points. You can spend these points to fuel various ki features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class. When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points. Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is as follows: Ki save DC = %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Monk ~ Ki"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.Class Feature.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MonkKiPoints|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 2nd level, your training allows you to harness the mystic energy of ki. Your access to this energy is represented by a number of ki points. You have a total of %1 ki points. You can spend these points to fuel various ki features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind. You learn more ki features as you gain levels in this class. When you spend a ki point, it is unavailable until you finish a short or long rest, at the end of which you draw all of your expended ki back into yourself. You must spend at least 30 minutes of the rest meditating to regain your ki points. Some of your ki features require your target to make a saving throw to resist the feature's effects. The saving throw DC is as follows: Ki save DC = %2|MonkKiPoints|8+Proficiency_Bonus+WIS"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Ki ~ Flurry of Blows"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Ki ~ Patient Defense"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Monk Class Feature|AUTOMATIC|Ki ~ Step of the Wind"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkKiPoints|MonkLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 581,
+    "record_key": "Monk ~ Ki"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

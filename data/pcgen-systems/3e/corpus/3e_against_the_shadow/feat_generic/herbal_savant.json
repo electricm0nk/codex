@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Herbal Savant",
+    "name": "Herbal Savant",
+    "description": "Add one additional ingredient to an infused oil without increasing the DC.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Profession (Herbalist)=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Add one additional ingredient to an infused oil without increasing the DC."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_feats.lst",
+    "sha256": "b0a4f149691f7f3fedadfc1202a6980120906017de127d5ee35e07b8aae6ae21",
+    "line": 14,
+    "record_key": "Herbal Savant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

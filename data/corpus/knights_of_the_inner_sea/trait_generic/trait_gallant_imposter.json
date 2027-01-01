@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:10Z",
+  "data": {
+    "key": "Trait ~ Gallant Imposter",
+    "name": "Gallant Imposter",
+    "description": "You gain a +1 trait bonus on Knowledge (nobility) and Knowledge (religion) checks. In addition, you gain a +2 trait bonus on both Disguise and Bluff checks while attempting to impersonate a knight.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Gallant Imposter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Gallant Imposter],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Associated with the Mendevian Crusaders"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Knowledge (nobility) and Knowledge (religion) checks. In addition, you gain a +2 trait bonus on both Disguise and Bluff checks while attempting to impersonate a knight."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities.lst",
+    "sha256": "2b1f6abb7bd7deafff5503145acaa1c8ae1968f639a530a19376d1eb3e3c97f3",
+    "line": 19,
+    "record_key": "Trait ~ Gallant Imposter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

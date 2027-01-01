@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Power Device",
+    "name": "Power Device",
+    "description": "Powers one inoperative electrical or mechanical device.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Powers one electrical or mechanical device"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Powers one inoperative electrical or mechanical device."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 226,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Powers one inoperative electrical or mechanical device.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 346,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell provides power to an electrical or mechanical device that does not have a power source but is otherwise functional.  The device functions exactly as it normally would if it had conventional power. This spell can affect any household or handheld device, scratch-built robot, or general-purpose vehicle. Larger or more intricate devices cannot be powered with this spell. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Powers one electrical or mechanical device"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Powers one inoperative electrical or mechanical device."
+      },
+      {
+        "key": "DESC",
+        "value": "Powers one inoperative electrical or mechanical device.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell provides power to an electrical or mechanical device that does not have a power source but is otherwise functional.  The device functions exactly as it normally would if it had conventional power. This spell can affect any household or handheld device, scratch-built robot, or general-purpose vehicle. Larger or more intricate devices cannot be powered with this spell. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 94,
+    "record_key": "Power Device"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

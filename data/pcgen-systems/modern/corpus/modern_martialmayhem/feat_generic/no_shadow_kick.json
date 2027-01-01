@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "No-Shadow Kick",
+    "name": "No-Shadow Kick",
+    "description": "You can follow up on a particularly powerful unarmed attack with an equally powerful kick.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Strong.MartialArtist"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Power Attack,Combat Martial Arts,Improved Combat Martial Arts"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "You can follow up on a particularly powerful unarmed attack with an equally powerful kick."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats.lst",
+    "sha256": "d5dad3722e99367f6957264cde59197f1b01e625ba492658c1f88eb004a7d040",
+    "line": 32,
+    "record_key": "No-Shadow Kick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

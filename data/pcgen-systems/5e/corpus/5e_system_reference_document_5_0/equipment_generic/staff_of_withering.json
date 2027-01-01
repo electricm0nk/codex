@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Staff Of Withering",
+    "name": "Staff Of Withering",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Quarterstaff",
+      "path": "5e/wizards_of_the_coast/srd5/srd5_equip_arms_armor.lst",
+      "line": 44
+    },
+    "mods": [
+      {
+        "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+        "line": 369,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Staff.Rare.Attunement"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Attunement_Staff_Of_Withering|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "srd5"
+          },
+          {
+            "key": "SOURCELINK",
+            "value": "http://www.5esrd.com/gamemastering/magic-items/"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Attunement_Staff_Of_Withering|1"
+          },
+          {
+            "key": "SPROP",
+            "value": "Attuned to Item - This staff has 3 charges and regains 1d3 expended charges daily at dawn. The staff can be wielded as a magic quarterstaff. On a hit, it deals damage as a normal quarterstaff, and you can expend 1 charge to deal an extra 2d10 necrotic damage to the target. In addition, the target must succeed on a DC 15 Constitution saving throw or have disadvantage for 1 hour on any ability check or saving throw that uses Strength or Constitution.|PREABILITY:1,CATEGORY=Attunement,Staff Of Withering"
+          },
+          {
+            "key": "SPROP",
+            "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Staff Of Withering"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Quarterstaff"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Manufactured.Weapon_Melee.Bludgeoning.Versatile.Monk.Simple.MonkWeaponSpecial"
+      },
+      {
+        "key": "COST",
+        "value": ".2"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "VERSATILE_D8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "TYPE",
+        "value": "Staff.Rare.Attunement"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Staff_Of_Withering|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "SOURCELINK",
+        "value": "http://www.5esrd.com/gamemastering/magic-items/"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Staff_Of_Withering|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - This staff has 3 charges and regains 1d3 expended charges daily at dawn. The staff can be wielded as a magic quarterstaff. On a hit, it deals damage as a normal quarterstaff, and you can expend 1 charge to deal an extra 2d10 necrotic damage to the target. In addition, the target must succeed on a DC 15 Constitution saving throw or have disadvantage for 1 hour on any ability check or saving throw that uses Strength or Constitution.|PREABILITY:1,CATEGORY=Attunement,Staff Of Withering"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Staff Of Withering"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equip_magic.lst",
+    "sha256": "818fb7ba08a116e02c191b61c97b24340cd5776c8f4562dde6a7a4b9c25a1fd2",
+    "line": 51,
+    "record_key": "Staff Of Withering"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

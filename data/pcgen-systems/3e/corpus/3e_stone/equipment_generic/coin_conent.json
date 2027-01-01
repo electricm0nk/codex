@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Coin (Conent)",
+    "name": "Coin (Conent)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Coin"
+      },
+      {
+        "key": "COST",
+        "value": "0.1"
+      },
+      {
+        "key": "WT",
+        "value": "0.02"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignequipcoins.lst",
+    "sha256": "9f3e015e28b8eff4adb6755ce7de9f70d257dc13a4022903df798f54405dfe43",
+    "line": 11,
+    "record_key": "Coin (Conent)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

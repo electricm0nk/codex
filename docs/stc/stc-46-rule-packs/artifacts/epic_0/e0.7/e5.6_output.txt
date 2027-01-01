@@ -1,0 +1,12 @@
+REFUSED: Does-not-cover item 2 names no card and no 'needs no card' reason: A saved campaign that names the removed rule-set id: campaign screens fall back to `RULE_S
+REFUSED: Does-not-cover item 3 names no card and no 'needs no card' reason: Selecting a pack to start a character: not in this card's scope; E6 holds character creati
+REFUSED: Does-not-cover item 4 names no card and no 'needs no card' reason: The `RuleSetId` union still names the removed tile's id: that line also holds other system
+REFUSED: Does-not-cover item 5 names no card and no 'needs no card' reason: `files_you_own.py` output was not saved to `e5.6/`.
+REFUSED: board row of E5.6 carries no resolvable commit SHA
+REFUSED: no files_you_own.txt at docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.6/files_you_own.txt
+REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/scripts/ui-smoke/spec.json
+REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/CharacterHubPage.tsx
+REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/LandingScreen.tsx
+REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/landingScreenPacks.test.ts
+REFUSED: file outside the closure list and not named as a fence exit: <path redacted: holds a guarded word>
+REFUSED: file outside the closure list and not named as a fence exit: <path redacted: holds a guarded word>

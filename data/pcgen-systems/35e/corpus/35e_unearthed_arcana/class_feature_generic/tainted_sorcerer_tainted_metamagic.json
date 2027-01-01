@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Sorcerer ~ Tainted Metamagic",
+    "name": "Tainted Metamagic",
+    "description": "A tainted sorcerer who learns metamagic feats can apply them by paying an additional cost in blood. By draining blood, a tainted sorcerer can enhance her spells without using a higher-level spell slot. The cost is a number of points of Constitution damage equal to the spell slot adjustment of the metamagic feat. Thus, casting an empowered vampiric touch spell costs a tainted sorcerer 2 points of Constitution damage, because an empowered spell uses up a spell slot two levels higher than normal. A tainted sorcerer cannot enhance a spell to a level higher than she can cast by this means. For example, a tainted sorcerer must be at least a 9th-level caster to cast an empowered vampiric touch spell (or at least 10th level, if the character is casting as a sorcerer), since the empowered spell requires a 5th-level spell slot. A tainted sorcerer without a Constitution score cannot use this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tainted Sorcerer ~ Tainted Metamagic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tainted SorcererClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A tainted sorcerer who learns metamagic feats can apply them by paying an additional cost in blood. By draining blood, a tainted sorcerer can enhance her spells without using a higher-level spell slot. The cost is a number of points of Constitution damage equal to the spell slot adjustment of the metamagic feat. Thus, casting an empowered vampiric touch spell costs a tainted sorcerer 2 points of Constitution damage, because an empowered spell uses up a spell slot two levels higher than normal. A tainted sorcerer cannot enhance a spell to a level higher than she can cast by this means. For example, a tainted sorcerer must be at least a 9th-level caster to cast an empowered vampiric touch spell (or at least 10th level, if the character is casting as a sorcerer), since the empowered spell requires a 5th-level spell slot. A tainted sorcerer without a Constitution score cannot use this ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 393,
+    "record_key": "Tainted Sorcerer ~ Tainted Metamagic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

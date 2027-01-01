@@ -1,0 +1,422 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Prophet",
+    "name": "Prophet",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.219"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Prp"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 9,
+        "head": "CLASS:Prophet",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Knowledge (Religion)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Prophet",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Prophet|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "2|Cleric|Druid"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DOMAIN|NUMBER|2"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,1"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,2"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "7,5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "8,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,6"
+          },
+          {
+            "key": "KNOWN",
+            "value": "9,5,5,4,4,4,3,3,3,3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_classes.lst",
+    "sha256": "110bca7c039dbbcb61760daf949374c281ac6d960c12a21a8173048632fb786a",
+    "line": 7,
+    "record_key": "Prophet"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

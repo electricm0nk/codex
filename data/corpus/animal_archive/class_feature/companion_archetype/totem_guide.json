@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Companion Archetype ~ Totem Guide",
+    "name": "Totem Guide",
+    "class": "Companion Archetype",
+    "description": "Totem guides embody the wisdom and spirituality of the natural world, providing guidance as well as aid in combat. Once a totem guide is chosen, a character may replace the companion if it is slain but may not choose a different kind of totem guide.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion Archetype ~ Totem Guide"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.CompanionArchetype.CF_CompanionEvasion.CF_CompanionDevotion.CF_CompanionMultiattack.CF_CompanionImprovedEvasion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Companion=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Companion Archetype ~ Totem Guide],[!PREABILITY:1,CATEGORY=Archetype,TYPE.CF_CompanionEvasion,TYPE.CF_CompanionDevotion,TYPE.CF_CompanionMultiattack,TYPE.CF_CompanionImprovedEvasion]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionEvasion|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionDevotion|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionMultiattack|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Archetype_CompanionImprovedEvasion|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Totem guides embody the wisdom and spirituality of the natural world, providing guidance as well as aid in combat. Once a totem guide is chosen, a character may replace the companion if it is slain but may not choose a different kind of totem guide."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Totem Guide ~ Spiritual Guidance|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Totem Guide ~ Beast Speech|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Totem Guide ~ Eldritch Claws|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Companion Class Feature|AUTOMATIC|Totem Guide ~ Ghost Guardian|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionEvasion|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionDevotion|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionMultiattack|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Archetype_CompanionImprovedEvasion|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 117,
+    "record_key": "Companion Archetype ~ Totem Guide"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

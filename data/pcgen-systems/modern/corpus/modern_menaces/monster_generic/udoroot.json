@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Udoroot",
+    "name": "Udoroot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|H"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (40')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Plant:6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "TYPE",
+        "value": "Plant"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Udoroot"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "16,32"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesJ-Z"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_j-z.lst",
+    "sha256": "f87267953f16258619b3dfebc2e106030b414905a6e3ee7d594b39f138d0c111",
+    "line": 59,
+    "record_key": "Udoroot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

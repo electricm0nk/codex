@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Mind Seed",
+    "name": "Mind Seed",
+    "description": "Subject slowly becomes you",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "3 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "5 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "XPCOST",
+        "value": "3000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject slowly becomes you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 518,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester impresses the totality of his or her psyche into a subject's subconscious. If successfully implanted, the seed of the manifester's mind \"germinates\" over the period of one week. During this time, the subject begins to unconsciously take on the manifester's mannerisms. Any time before the seven-day deadline, the mind seed can be purged from the subject's mind with psychic chirurgery or the spell greater restoration (manifesting mind seed again also cleanses the mind). When integration is complete (after seven days), the subject becomes the manifester in mind as he or she was when he or she manifested the power but eight levels lower in experience. The subject does not possess any of the manifester's physical statistics or equipment, but does possess his or her ability scores in Intelligence, Wisdom, and Charisma as they were eight levels earlier. The subject also knows the powers the manifester knew at the appropriate level. As soon as the subject becomes the manifester's mental duplicate, the two personalities begin to diverge. Although the subject starts off with the manifester's experiences, he or she possesses his or her original \"soul\" and physical body and is free to develop his or her own personality based on its own experiences. Thus, the subject is not the manifester's slave or servant, but instead an NPC in his or her own right who shares the manifester's earlier memories. Protection from evil or a similar spell or power can prevent a manifester from implanting mind seed. XP Cost: 3,000 XP.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Charm|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "3 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "5 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One humanoid of Medium-size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "XPCOST",
+        "value": "3000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject slowly becomes you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester impresses the totality of his or her psyche into a subject's subconscious. If successfully implanted, the seed of the manifester's mind \"germinates\" over the period of one week. During this time, the subject begins to unconsciously take on the manifester's mannerisms. Any time before the seven-day deadline, the mind seed can be purged from the subject's mind with psychic chirurgery or the spell greater restoration (manifesting mind seed again also cleanses the mind). When integration is complete (after seven days), the subject becomes the manifester in mind as he or she was when he or she manifested the power but eight levels lower in experience. The subject does not possess any of the manifester's physical statistics or equipment, but does possess his or her ability scores in Intelligence, Wisdom, and Charisma as they were eight levels earlier. The subject also knows the powers the manifester knew at the appropriate level. As soon as the subject becomes the manifester's mental duplicate, the two personalities begin to diverge. Although the subject starts off with the manifester's experiences, he or she possesses his or her original \"soul\" and physical body and is free to develop his or her own personality based on its own experiences. Thus, the subject is not the manifester's slave or servant, but instead an NPC in his or her own right who shares the manifester's earlier memories. Protection from evil or a similar spell or power can prevent a manifester from implanting mind seed. XP Cost: 3,000 XP.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 208,
+    "record_key": "Mind Seed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

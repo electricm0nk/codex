@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:14Z",
+  "data": {
+    "key": "Quiver (Large)",
+    "name": "Quiver (Large)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Quiver 02"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "6|Total=20|Arrow=20|Bolt=30|SpecificArrow=20|SpecificBolt=30|Dart=6"
+      },
+      {
+        "key": "COST",
+        "value": "0.2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PCGen Docs - PCGen OGC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/pcgen/fantasy/pcgen_ogc_equip.lst",
+    "sha256": "68f66494b9a32ec2c0e1e4192936d677b4568ff911515dae86eafb290e1dde5e",
+    "line": 14,
+    "record_key": "Quiver (Large)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

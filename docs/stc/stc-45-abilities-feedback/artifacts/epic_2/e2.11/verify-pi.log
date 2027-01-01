@@ -1,0 +1,16 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine
+logs:  /tmp/codex-verify-yxoPmr
+---------------------------------------------------------------
+==> pi-sweep — Product-Identity blacklist over src/rules_core/rules_catalog + data/rules_tables
+    PASS  pi-sweep  (12 hits over src/rules_core/rules_catalog (1) + data/rules_tables (11), 11 baseline rows, 0 package stamps disagree)
+---------------------------------------------------------------
+==> declared-pi-audit — corpus NAMEISPI:/DESCISPI: declarations vs. what shipped
+    PASS  declared-pi-audit  (clean)
+---------------------------------------------------------------
+SUMMARY
+  passed:  2  pi-sweep declared-pi-audit
+
+RESULT: PASS
+logs in /tmp/codex-verify-yxoPmr
+verify exit 0

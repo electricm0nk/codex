@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Angelic Aspect (Greater)",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain low-light vision; darkvision 60 feet; DR 10/evil; immunity to acid, cold, and petrification; resistance to electricity 10 and fire 10; a +4 racial bonus on saves against poison; and protective aura and truespeech as supernatural abilities for the duration of the spell. Also, your wings give you a fly speed of 60 feet with good maneuverability. Protective aura provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws against attacks made or effects created by evil creatures to anyone within 20 feet. Otherwise, it functions as a Magic Circle Against Evil and a Lesser Globe of Invulnerability, both with a radius of 20 feet.Truespeech allows you to speak with any creature that has a language, as though using the Tongues spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_spells.lst",
+    "sha256": "cd99be095f1e33a8e80fdf69ad593dbc1d20681dbc37616e656c30fb9c51420c",
+    "line": 10,
+    "record_key": "Angelic Aspect (Greater)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

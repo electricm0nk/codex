@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Spiritual Trance",
+    "name": "Spiritual Trance",
+    "description": "You enter a trance that lets you sense magical creatures and effects around you.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 round"
+      },
+      {
+        "key": "RANGE",
+        "value": "100 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "100-ft.-spread, centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      },
+      {
+        "key": "DESC",
+        "value": "You enter a trance that lets you sense magical creatures and effects around you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_spells.lst",
+    "sha256": "ba820acffdc7ec3c508a31def1d0ad53587ef827fdb9dfdfb5362e13aa70412f",
+    "line": 600,
+    "record_key": "Spiritual Trance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

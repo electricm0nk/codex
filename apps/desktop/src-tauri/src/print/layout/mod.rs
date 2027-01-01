@@ -2,6 +2,7 @@
 //! order, with which labels. E8.1 holds Pathfinder's; E8.3 adds Starfinder's and Cyberpunk RED's.
 
 pub mod cpr;
+pub mod pack;
 pub mod pf1e;
 pub mod sf1e;
 
@@ -310,6 +311,8 @@ pub(crate) fn with_options(mut sheet: Vec<SheetBlock>, spellbook: impl FnOnce() 
     }
     if ticked.bio {
         sheet.push(blocks::bio_notes(sources));
+        // SD-43 E2.4 (`decisions.md §8`): the rest and recovery text after the bio page.
+        sheet.push(blocks::rest(sources).on_new_page());
     }
     if !ticked.main {
         sheet.drain(..main);

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hunter Planar Focus ~ Shadow",
+    "name": "Shadow",
+    "class": "Hunter Planar Focus",
+    "description": "You gain a +5 bonus on Stealth and Sleight of Hand checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Planar Focus ~ Shadow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Planar Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +5 bonus on Stealth and Sleight of Hand checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth,Sleight of Hand|5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+    "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+    "line": 57,
+    "record_key": "Hunter Planar Focus ~ Shadow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

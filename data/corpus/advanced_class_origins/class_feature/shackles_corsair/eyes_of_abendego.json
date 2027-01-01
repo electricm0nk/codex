@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Shackles Corsair ~ Eyes of Abendego",
+    "name": "Eyes of Abendego",
+    "class": "Shackles Corsair",
+    "description": "Every true Shackles captain dreams of winning the Free Captain's Regatta, and the wise begin training for it early. Whenever she has at least 1 panache point, a Shackles corsair can see three times as far as normal in nonmagical fog. In magical fog, she can see normally for 10 feet; after that, creatures and objects have partial concealment for the next 10 feet and total concealment thereafter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shackles Corsair ~ Eyes of Abendego"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Swashbuckler_Deed_LVL03"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SwashbucklerDeedsLVL3.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Every true Shackles captain dreams of winning the Free Captain's Regatta, and the wise begin training for it early. Whenever she has at least 1 panache point, a Shackles corsair can see three times as far as normal in nonmagical fog. In magical fog, she can see normally for 10 feet; after that, creatures and objects have partial concealment for the next 10 feet and total concealment thereafter."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Deeds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 379,
+    "record_key": "Shackles Corsair ~ Eyes of Abendego"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

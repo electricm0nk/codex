@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Havocker ~ Infusion",
+    "name": "Infusion",
+    "class": "Witch",
+    "description": "At 2nd level and every 4 witch levels thereafter, the havocker gains an infusion wild talent from the list of options available based on her elemental focus, functioning as the kineticist ability of the same name. A havocker must meet the prerequisites of the infusion wild talent and can't accept burn (but see the spellburn ability below).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Havocker ~ Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.HavockerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level and every 4 witch levels thereafter, the havocker gains an infusion wild talent from the list of options available based on her elemental focus, functioning as the kineticist ability of the same name. A havocker must meet the prerequisites of the infusion wild talent and can't accept burn (but see the spellburn ability below)."
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildTalentsDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildTalentDCStat|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_KineticistInfusion|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildTalentsDC|10+(WitchLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildTalentsDC|WildTalentDCStat"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildTalentDCStat|CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_KineticistInfusion|(WitchLVL+2)/4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/support/magtt_abilities_class_oa.lst",
+    "sha256": "7208bf492d31e3fdf010c259bcf53321ca4a0619c1d104d07bb3fdf4ddbbf037",
+    "line": 10,
+    "record_key": "Havocker ~ Infusion"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

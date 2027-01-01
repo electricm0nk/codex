@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Call Out",
+    "category": "Combat",
+    "name": "Call Out",
+    "description": "A well-crafted insult forces an opponent to duel you. As a standard action, you can make an Intimidate check against a hostile target within 30 feet that can clearly see and hear you. The DC of this check is equal to 10 + your opponent's Hit Dice + its Wisdom modifier. If the target is trained in Sense Motive, the DC is instead equal to 10 +your opponent's Sense Motive bonus, if higher. If you succeed at this check, the target enters a duel with you. The target cannot withdraw from the duel for 1 round + 1 round for every 5 by which the check beat the DC.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_feats.lst",
+    "sha256": "746d5df2f783cef41d8ebc9b7f17e774534c2ae5a06d164bb78a6db939b68a82",
+    "line": 20,
+    "record_key": "Call Out"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

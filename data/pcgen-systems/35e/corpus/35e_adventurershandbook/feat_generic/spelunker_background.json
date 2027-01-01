@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Spelunker Background",
+    "name": "Spelunker Background",
+    "description": "The character comes from an underground environment and knows the skills required to survive in such terrain.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Climb=3,Survival=3"
+      },
+      {
+        "key": "DESC",
+        "value": "The character comes from an underground environment and knows the skills required to survive in such terrain."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Knowledge (Dungeoneering),Survival|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 55,
+    "record_key": "Spelunker Background"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

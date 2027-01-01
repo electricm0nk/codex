@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Freezing Spells",
+    "name": "Freezing Spells",
+    "class": "Oracle",
+    "description": "Whenever a creature fails a saving throw and takes cold damage from one of your spells, it is slowed (as the slow spell) for",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Freezing Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a creature fails a saving throw and takes cold damage from one of your spells, it is slowed (as the slow spell) for"
+      },
+      {
+        "key": "DESC",
+        "value": " 1 round. |PREVARGTEQ:OracleLVL,1|PREVARLT:OracleLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4 rounds. |PREVARGTEQ:OracleLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": "Spells that do not allow saves do not slow creatures."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 19,
+    "record_key": "Winter Mystery ~ Freezing Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

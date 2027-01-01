@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Virtue",
+    "name": "Virtue",
+    "description": "Subject gains 1 temporary hp.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject gains 1 temporary hp."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|HP|CURRENTMAX|1|TYPE=Temporary"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 255,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Subject gains 1 temporary hp.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 375,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The subject gains 1 temporary hit point.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject gains 1 temporary hp."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|HP|CURRENTMAX|1|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject gains 1 temporary hp.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject gains 1 temporary hit point.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 124,
+    "record_key": "Virtue"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

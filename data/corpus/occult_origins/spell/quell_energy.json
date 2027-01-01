@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:03Z",
+  "data": {
+    "key": "Quell Energy",
+    "school": "Abjuration",
+    "level": 3,
+    "description": "You reduce the target creature’s ability to tap into a single energy type (acid, cold, electricity, fire, or sonic) of your choice. This reduces damage of the selected type the creature deals with spells, spell-like abilities, and supernatural abilities by %1 points. Multiple castings of this spell stack. Damage from sources other than the creature, such as objects and magic items, is not reduced. If the damage of one of the creature’s effects is negated entirely, any additional effects associated with that damage (such being stunned by sound burst or set on fire by a fire elemental) are also negated. If the target succeeds on its saving throw, the spell’s duration is reduced to 1 round."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+    "sha256": "d2ec77f40339092d904eb8ea23e79d71c7346e0a0b4dae80e9644bf02ac02a84",
+    "line": 16,
+    "record_key": "Quell Energy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

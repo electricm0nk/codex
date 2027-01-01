@@ -1,0 +1,113 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/GNOMES_OF_GOLARION_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "GNOG",
+      "key": "Snarlshield (Steel)",
+      "name": "Snarlshield, Steel",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Snarlshield (Wooden)",
+      "name": "Snarlshield, Wooden",
+      "category": "ArmsArmor",
+      "cost_gp": 37.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Flickmace",
+      "name": "Flickmace",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Scarf (Bladed)",
+      "name": "Scarf (Bladed)",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Battle Ladder",
+      "name": "Battle Ladder",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Flailpole",
+      "name": "Flailpole",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Maul (Piston)",
+      "name": "Maul (Piston)",
+      "category": "ArmsArmor",
+      "cost_gp": 70.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Glaive (Ripsaw)",
+      "name": "Glaive (Ripsaw)",
+      "category": "ArmsArmor",
+      "cost_gp": 30.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Flask Thrower",
+      "name": "Flask Thrower",
+      "category": "ArmsArmor",
+      "cost_gp": 25.0,
+      "weight_lbs": 4.0,
+      "description": "Damage caused per ammunition used, e.g. holy water, acid, thunderstone, etc.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "GNOG",
+      "key": "Javelin (Shrillshaft)",
+      "name": "Javelin (Shrillshaft)",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

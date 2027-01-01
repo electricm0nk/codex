@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Permanency Spell / Greater Magic Fang",
+    "name": "Permanency Spell / Greater Magic Fang",
+    "description": "(1,500XP), Caster Level %1. This spell functions like magic fang, except that the enhancement bonus on attack and damage rolls is +1 per four caster levels [maximum +5]. Alternatively, you may imbue all of the creature's natural weapons with a +1 enhancement bonus [regardless of your caster level].",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.PermanencySpell"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PermanecyMagicFangGreaterLVL|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Permanency Spell|TIMES=ATWILL|CASTERLEVEL=PermanecyMagicFangGreaterLVL|Magic Fang (Greater)"
+      },
+      {
+        "key": "DESC",
+        "value": "(1,500XP), Caster Level %1.|%LIST"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like magic fang, except that the enhancement bonus on attack and damage rolls is +1 per four caster levels [maximum +5]. Alternatively, you may imbue all of the creature's natural weapons with a +1 enhancement bonus [regardless of your caster level]."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|11|12|13|14|15|16|17|18|19|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PermanecyMagicFangGreaterLVL|%LIST"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT,DAMAGE|MIN(floor(%LIST/4),5)|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 74,
+    "record_key": "Permanency Spell / Greater Magic Fang"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

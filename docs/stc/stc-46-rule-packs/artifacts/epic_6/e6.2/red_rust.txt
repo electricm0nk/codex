@@ -1,0 +1,10 @@
+run_tests.sh: running on guest test-01 at ca26b47234d7ed9ce9f325943531eb8dcc573304 plus the uncommitted tree
+   Compiling codex-desktop v0.46.0 (/home/ubuntu/trees/stc46-character/apps/desktop/src-tauri)
+error[E0425]: cannot find function `build_steps` in this scope
+   --> src/packs/character.rs:613:21
+    |
+613 |         let steps = build_steps(&records);
+    |                     ^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 1 previous error

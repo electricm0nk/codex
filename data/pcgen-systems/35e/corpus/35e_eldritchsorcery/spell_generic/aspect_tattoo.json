@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Aspect Tattoo",
+    "name": "Aspect Tattoo",
+    "description": "Use an animal's strength to create a tattoo granting some of its power.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=4|Cleric=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "XPCOST",
+        "value": "2000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      },
+      {
+        "key": "DESC",
+        "value": "Use an animal's strength to create a tattoo granting some of its power."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_spells.lst",
+    "sha256": "ba820acffdc7ec3c508a31def1d0ad53587ef827fdb9dfdfb5362e13aa70412f",
+    "line": 169,
+    "record_key": "Aspect Tattoo"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

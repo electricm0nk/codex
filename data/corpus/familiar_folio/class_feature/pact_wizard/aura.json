@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pact Wizard ~ Aura",
+    "name": "Aura",
+    "class": "Wizard",
+    "description": "A pact wizard has an aura corresponding to the alignment of his chosen subtype as a cleric of his wizard level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact Wizard ~ Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wizard Class Feature.PactWizardClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A pact wizard has an aura corresponding to the alignment of his chosen subtype as a cleric of his wizard level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 159,
+    "record_key": "Pact Wizard ~ Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Dragon Disciple ~ Natural Armor Increase",
+    "name": "Natural Armor Increase",
+    "description": "At 1st, 4th, and 7th level, a gains an increase to the character's existing natural armor (if any), as indicated on Table: The Dragon Disciple (the numbers represent the total increase gained to that point). As his skin thickens, a dragon disciple takes on more and more of his progenitor's physical aspect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Disciple ~ Natural Armor Increase"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.Dragon DiscipleClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonDiscipleACBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st, 4th, and 7th level, a gains an increase to the character's existing natural armor (if any), as indicated on Table: The Dragon Disciple (the numbers represent the total increase gained to that point). As his skin thickens, a dragon disciple takes on more and more of his progenitor's physical aspect."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|DragonDiscipleACBonus|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonDiscipleACBonus|(DragonDiscipleLVL+2)/3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 697,
+    "record_key": "Dragon Disciple ~ Natural Armor Increase"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Bandoleer of Swords",
+    "name": "Bandoleer of Swords",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Leather"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Light.Suit.Nonmetal.Specific.Artifact.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*50"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Leather"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3A"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magically hold 12 swords in it's chest slits.  Any stored sword can teleported into the wearer's hands on command. Left pocket works as a bag of holding, right pocket holds up to thee items and they are all considered as worn and activated"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+    "sha256": "e01e5ec622e309821e990f7f17df5757abd7a07d563d1f75dd4cd8b4aba85672",
+    "line": 71,
+    "record_key": "Bandoleer of Swords"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

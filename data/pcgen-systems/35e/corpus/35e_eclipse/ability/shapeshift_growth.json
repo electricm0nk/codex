@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift ~ Growth",
+    "name": "Shapeshift / Growth",
+    "description": "(+3 CP) allows Large or Huge forms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Growth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_2a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shapeshift"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShapeshiftGrowth|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows Large or Huge forms.|PREVAREQ:ShapeshiftGrowth,0"
+      },
+      {
+        "key": "DESC",
+        "value": "(+9 CP) allows Large, Huge and Gargantuan forms.|PREVAREQ:ShapeshiftGrowth,1"
+      },
+      {
+        "key": "DESC",
+        "value": "(+21 CP) allows Large, Huge, Gargantuan and Colossal forms.|PREVAREQ:ShapeshiftGrowth,2"
+      },
+      {
+        "key": "DESC",
+        "value": "(+24 CP) allows Large, Huge, Gargantuan ,Colossal and Mountainous forms.|PREVAREQ:ShapeshiftGrowth,3"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 723,
+    "record_key": "Shapeshift ~ Growth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

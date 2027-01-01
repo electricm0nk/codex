@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Misdirection",
+    "name": "Misdirection",
+    "description": "By means of this spell, you misdirect the information from divination spells that reveal auras (Detect Magic, Discern Lies, and the like). On casting the spell, you choose another object within range. For the duration of the spell, the subject of Misdirection is detected as if it were the other object. (Neither the subject nor the other object gets a saving throw against this effect.) Detection spells provide information based on the second object rather than on the actual target of the detection unless the caster of the detection succeeds on a Will save. For instance, you could make yourself detect as a tree if one were within range at casting:not evil, not lying, not magical, neutral in alignment, and so forth. This spell does not affect other types of divination magic (Augury, Detect Thoughts, Clairaudience/Clairvoyance, and the like).",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close (30')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature or object, up to a 10' cube in size"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates; see text"
+      },
+      {
+        "key": "DESC",
+        "value": "By means of this spell, you misdirect the information from divination spells that reveal auras (Detect Magic, Discern Lies, and the like). On casting the spell, you choose another object within range. For the duration of the spell, the subject of Misdirection is detected as if it were the other object. (Neither the subject nor the other object gets a saving throw against this effect.) Detection spells provide information based on the second object rather than on the actual target of the detection unless the caster of the detection succeeds on a Will save. For instance, you could make yourself detect as a tree if one were within range at casting:not evil, not lying, not magical, neutral in alignment, and so forth. This spell does not affect other types of divination magic (Augury, Detect Thoughts, Clairaudience/Clairvoyance, and the like)."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 132,
+    "record_key": "Misdirection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

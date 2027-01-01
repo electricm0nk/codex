@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Defensive Martial Arts",
+    "name": "Defensive Martial Arts",
+    "description": "The character gains a +1 dodge bonus to Defense against melee attacks",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ShadowSlayer.Occultist.Investigator.Infiltrator.FieldMedic.Fast.Personality"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gains a +1 dodge bonus to Defense against melee attacks"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 70,
+    "record_key": "Defensive Martial Arts"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

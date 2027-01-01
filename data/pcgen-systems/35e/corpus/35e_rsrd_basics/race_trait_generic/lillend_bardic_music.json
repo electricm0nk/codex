@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Lillend ~ Bardic Music",
+    "name": "Bardic Music",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lillend ~ Bardic Music"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Bard ~ Bardic Music"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicMusicLvl|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicMusicTimes|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspireDurationBase|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2024,
+    "record_key": "Lillend ~ Bardic Music"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

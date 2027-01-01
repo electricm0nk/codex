@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Conversion_OUTPUT",
+    "name": "Basic Upgrade / Conversion",
+    "description": "You may convert the positive or negative energy from a Channeling attempt into a single divine spell effect of up to Level %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Conversion_OUTPUT"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ChannelingOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ConversionSpellLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You may convert the positive or negative energy from a Channeling attempt into a single divine spell effect of up to Level %1|ConversionSpellLVL|!PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Conversion_Theme"
+      },
+      {
+        "key": "DESC",
+        "value": "You may convert the positive or negative energy from a Channeling attempt into one of the divine spell effects of up to Level %1|ConversionSpellLVL|PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Conversion_Theme"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|ALL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 78,
+    "record_key": "Basic Upgrade ~ Conversion_OUTPUT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

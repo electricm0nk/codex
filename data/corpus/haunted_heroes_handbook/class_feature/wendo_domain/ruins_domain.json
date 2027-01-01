@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Ruins",
+    "name": "Ruins Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Ruins"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ruins Domain ~ Ruin Touch"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRuinsLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRuinsDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRuinsTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRuinsLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRuinsDC|10+(DomainRuinsLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRuinsTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Magic Stone|Medium=2|Stone Call|Medium=3|Meld into Stone|Medium=4|Rusting Grasp|Medium=5|Commune with Nature|Medium=6|Stone Tell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_ismc.lst",
+    "sha256": "0da63e60b7f2cface6a56074e876ecc57d3ccb2c9b49336b0908c9c797074b6c",
+    "line": 4,
+    "record_key": "Wendo Domain ~ Ruins"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

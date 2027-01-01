@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Resist Energy",
+    "name": "Resist Energy",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Resist Energy",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Witch=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+    "sha256": "c8e31134d3ab060ea75eb15d2155ad29068c8368daeec28ac48059740812ae41",
+    "line": 330,
+    "record_key": "Resist Energy.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

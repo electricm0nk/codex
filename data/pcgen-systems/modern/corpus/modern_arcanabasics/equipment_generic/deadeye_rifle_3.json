@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Deadeye Rifle +3",
+    "name": "Deadeye Rifle +3",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Barrett Light Fifty"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Weapon.Ranged.Firearm.Longarm.Ballistic.Personal.Semiauto.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "32"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Barrett Light Fifty (.50 sniper rifle)"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d12"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3W"
+      },
+      {
+        "key": "RANGE",
+        "value": "120"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 11,Lic(+1)"
+      },
+      {
+        "key": "SPROP",
+        "value": "No penalties for the first 5 range increments and only -1 for the additional ones"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 22,
+    "record_key": "Deadeye Rifle +3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Mill",
+    "name": "Mill",
+    "description": "Mill reduces material to grains or powder at the option of the caster, turning grain to flour or meal, pumice to scrubbing powder, coal to dust, and bone to bone meal. While this is an immense timesaver in many household and industrial tasks, adventurers tend to be interested in things like scattering dust to reveal invisible creatures, creating fuel-air explosions [flour or coal works very nicely], and disposing of inconvenient bones [easily done, once you have them gathered up].",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One large bag or basket of unliving grindable material"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Mill reduces material to grains or powder at the option of the caster, turning grain to flour or meal, pumice to scrubbing powder, coal to dust, and bone to bone meal. While this is an immense timesaver in many household and industrial tasks, adventurers tend to be interested in things like scattering dust to reveal invisible creatures, creating fuel-air explosions [flour or coal works very nicely], and disposing of inconvenient bones [easily done, once you have them gathered up]."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 638,
+    "record_key": "Mill"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

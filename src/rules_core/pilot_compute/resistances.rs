@@ -15,9 +15,11 @@
 //!   snapshot's class DR, worn items' SR). One bypass from several sources keeps the highest.
 //! - **Immunities:** a rendered line whose label names an immunity, by name.
 //!
-//! Not gathered (named remainder): active spells, conditions and templates; a held rule with
-//! `print: false` (it renders no line, `decisions.md` E2.28); energy chains on kinds other than
-//! racial traits (the engine's own rows cover the ARG feats).
+//! A held rule with `print: false` renders no line (`decisions.md` E2.28), but its DR and SR entries
+//! are gathered ([`Resistances::add_held_unprinted`]); its label is no immunity.
+//!
+//! Not gathered (named remainder): active spells, conditions and templates; energy chains on kinds
+//! other than racial traits (the engine's own rows cover the ARG feats).
 
 use crate::rules_core::declared_bonuses::VarContribution;
 
@@ -110,6 +112,77 @@ impl Resistances {
     }
 }
 
+impl Resistances {
+    /// The DR and SR entries of the held rules that print no line (`(rule id, label, prose)`):
+    /// PCGen applies a held object's `DR` / `SR` whether it is shown or not. Their labels name no
+    /// immunity on the sheet.
+    pub fn add_held_unprinted<'a>(&mut self, lines: impl IntoIterator<Item = (&'a str, &'a str, &'a str)>) {
+        for (_, label, prose) in lines {
+            self.add_dr_and_sr_entries(label, prose);
+        }
+    }
+
+    /// A line's `DR: <n>/<bypass>` and `SR: <n>` entries; an entry with no leading number keeps its words.
+    fn add_dr_and_sr_entries(&mut self, label: &str, prose: &str) {
+        for entry in prose.lines() {
+            if let Some(dr) = entry.strip_prefix("DR: ") {
+                let parsed = dr.split_once('/').and_then(|(n, bypass)| Some((n.trim().parse::<i16>().ok()?, bypass)));
+                match parsed {
+                    Some((amount, bypass)) => self.add_damage_reduction(amount, bypass, label),
+                    None => self.damage_reduction.push(DamageReduction { amount: None, bypass: String::new(), words: Some(dr.to_owned()), source: label.to_owned() }),
+                }
+            } else if let Some(sr) = entry.strip_prefix("SR: ") {
+                match sr.trim().parse::<i16>() {
+                    Ok(value) => self.add_spell_resistance(value, label),
+                    Err(_) => self.spell_resistance.push(SpellResistance { value: None, words: Some(sr.to_owned()), source: label.to_owned() }),
+                }
+            }
+        }
+    }
+
+    /// The DR a worn item's modifiers state (`Material ~ Adamantine ~
+    /// Armor / Heavy` holds `DR 3/-`), each modifier key read off its converted
+    /// `equipment_modifier` record's `DR` stat-block words. A key with no record, or a record with
+    /// no DR, adds nothing.
+    pub fn add_item_modifier_damage_reduction(
+        &mut self,
+        package: &crate::rules_core::sheet_rule::SheetRulePackage,
+        item_name: &str,
+        modifier_keys: &[String],
+    ) {
+        use crate::rules_core::sheet_rule::{slug, ProseFamily, ProsePiece};
+        for key in modifier_keys {
+            let Some(rule) = package.find("equipment_modifier", &slug(key)).and_then(|id| package.rule(id)) else { continue };
+            for segment in rule.prose.iter().filter(|segment| segment.family == ProseFamily::StatBlock("DR".to_owned())) {
+                let words: String = segment.pieces.iter().filter_map(|piece| if let ProsePiece::Text(text) = piece { Some(text.as_str()) } else { None }).collect();
+                if let Some((amount, bypass)) = words.split_once('/').and_then(|(n, bypass)| Some((n.trim().parse::<i16>().ok()?, bypass))) {
+                    self.add_damage_reduction(amount, bypass, &format!("the worn {item_name}"));
+                }
+            }
+        }
+    }
+}
+
+/// Damage reduction: one `defense.damage_reduction.<bypass>` row per DR with a number
+/// (`none` for DR nothing overcomes), its value the amount; the words hold ` DR <amount>/<bypass>`
+/// as the sheet prints it (`-` for nothing).
+pub fn damage_reduction_rows(resistances: &Resistances) -> Vec<crate::rules_core::pilot_compute::ComputationExplanation> {
+    resistances
+        .damage_reduction
+        .iter()
+        .filter_map(|dr| {
+            let amount = dr.amount?;
+            let (subject, printed) =
+                if dr.bypass == "—" { ("none".to_owned(), "-".to_owned()) } else { (crate::rules_core::sheet_rule::slug(&dr.bypass), dr.bypass.clone()) };
+            Some(crate::rules_core::pilot_compute::ComputationExplanation {
+                id: format!("defense.damage_reduction.{subject}"),
+                value: amount,
+                detail: format!("Damage reduction: DR {amount}/{printed} from {}", dr.source),
+            })
+        })
+        .collect()
+}
+
 /// `"-"`, `"--"` and `"—"` (DR that nothing overcomes) all print `"—"`.
 fn normalize_bypass(bypass: &str) -> String {
     let bypass = bypass.trim();
@@ -136,25 +209,7 @@ pub fn resistances<'a>(
         }
     }
     for (id, label, prose) in lines {
-        for entry in prose.lines() {
-            if let Some(dr) = entry.strip_prefix("DR: ") {
-                let parsed = dr.split_once('/').and_then(|(n, bypass)| Some((n.trim().parse::<i16>().ok()?, bypass)));
-                match parsed {
-                    Some((amount, bypass)) => out.add_damage_reduction(amount, bypass, label),
-                    None => out.damage_reduction.push(DamageReduction {
-                        amount: None,
-                        bypass: String::new(),
-                        words: Some(dr.to_owned()),
-                        source: label.to_owned(),
-                    }),
-                }
-            } else if let Some(sr) = entry.strip_prefix("SR: ") {
-                match sr.trim().parse::<i16>() {
-                    Ok(value) => out.add_spell_resistance(value, label),
-                    Err(_) => out.spell_resistance.push(SpellResistance { value: None, words: Some(sr.to_owned()), source: label.to_owned() }),
-                }
-            }
-        }
+        out.add_dr_and_sr_entries(label, prose);
         let lower = label.to_lowercase();
         // A record named "... (Replaces X Immunities)" names what it takes away.
         if lower.contains("immunit") && !lower.contains("replaces") && !out.immunities.iter().any(|i| i.name == label) {
@@ -202,6 +257,22 @@ mod tests {
         assert_eq!(out.immunities, [Immunity { name: "Elven Immunities".into(), source: "a:race_trait:imm".into() }]);
     }
 
+    /// A held rule that prints no line still gives its DR and SR (`ce_abilities_race.lst:1256`, the
+    /// dragon's `Damage Reduction / Magic`, `DR:DragonDR/Magic` on an `Internal` row): the entries are
+    /// read, its label names no immunity, and a higher DR of the same bypass wins.
+    #[test]
+    fn a_held_unprinted_line_gives_its_dr_and_sr_but_no_immunity() {
+        let mut out = resistances([("a:class_feature:dr", "Damage Reduction", "DR: 5/Magic")], []);
+        out.add_held_unprinted([
+            ("core_essentials:internal_flag:damage_reduction_magic", "Damage Reduction / Magic", "DR: 20/Magic"),
+            ("x:internal_flag:hidden_sr", "Hidden Immunities", "SR: 15"),
+        ]);
+        let drs: Vec<(Option<i16>, &str)> = out.damage_reduction.iter().map(|d| (d.amount, d.bypass.as_str())).collect();
+        assert_eq!(drs, [(Some(20), "Magic")]);
+        assert_eq!(out.spell_resistance.iter().map(|s| s.value).collect::<Vec<_>>(), [Some(15)]);
+        assert!(out.immunities.is_empty());
+    }
+
     #[test]
     fn resistances_of_nothing_are_four_empty_lists() {
         assert_eq!(resistances([], []), Resistances::default());
@@ -210,5 +281,36 @@ mod tests {
         out.add_energy("fire", 5, "ARG");
         assert_eq!(out.energy[0].energy, "Fire");
         assert_eq!(out.energy.len(), 1);
+    }
+}
+
+/// Damage reduction: one `defense.damage_reduction.<bypass>` row per DR the
+/// character holds, a worn armour's material modifier (adamantine) included.
+#[cfg(test)]
+mod damage_reduction_rows_tests {
+    use super::*;
+    use crate::rules_core::sheet_rule_package;
+
+    #[test]
+    fn damage_reduction_rows_state_amount_and_bypass_as_printed() {
+        let mut out = Resistances::default();
+        out.add_damage_reduction(1, "—", "class_feature.barbarian.damage_reduction");
+        out.add_damage_reduction(5, "silver", "Ectoplasmic Body");
+        out.damage_reduction.push(DamageReduction { amount: None, bypass: String::new(), words: Some("(choice)".into()), source: "x".into() });
+        let rows = damage_reduction_rows(&out);
+        let got: Vec<(&str, i16)> = rows.iter().map(|row| (row.id.as_str(), row.value)).collect();
+        assert_eq!(got, [("defense.damage_reduction.none", 1), ("defense.damage_reduction.silver", 5)]);
+        assert!(rows[0].detail.contains(" DR 1/- "), "{}", rows[0].detail);
+        assert!(rows[1].detail.contains(" DR 5/silver "), "{}", rows[1].detail);
+    }
+
+    #[test]
+    fn a_worn_adamantine_heavy_armour_holds_dr_three() {
+        let package = sheet_rule_package::package().as_ref().expect("the converted package loads");
+        let mut out = Resistances::default();
+        out.add_item_modifier_damage_reduction(package, "+4 adamantine full plate", &["Material ~ Adamantine ~ Armor / Heavy".to_owned(), "Special Ability ~ +4 ~ Armor".to_owned()]);
+        let rows = damage_reduction_rows(&out);
+        assert_eq!(rows.iter().map(|row| (row.id.as_str(), row.value)).collect::<Vec<_>>(), [("defense.damage_reduction.none", 3)]);
+        assert!(rows[0].detail.contains("+4 adamantine full plate"), "{}", rows[0].detail);
     }
 }

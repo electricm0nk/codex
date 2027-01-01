@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Controlled Bloodrage (Allocation Choice)",
+    "name": "Controlled Bloodrage (Allocation Choice)",
+    "class": null,
+    "description": "Select this to determine each +2 Bonus allocation as you increase.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Controlled Bloodrage Choice"
+      },
+      {
+        "key": "DESC",
+        "value": "Select this to determine each +2 Bonus allocation as you increase."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Controlled Bloodrage Allocation|ControlledBloodrageBonus/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 40,
+    "record_key": "Controlled Bloodrage (Allocation Choice)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

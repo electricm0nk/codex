@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Guild Emissary",
+    "category": "General",
+    "name": "Guild Emissary",
+    "description": "Not only are you associated with a powerful thieves' guild or similar shadowy group, you are well-enough connected to gain benefits when dealing with the underworld in any settlement. You can attempt a special character level check (1d20) in place of a Diplomacy check when attempting to gather information. You can ask local contacts to find information for you. While this still takes the normal amount of time (typically 1d4 hours), you can gather information about multiple topics at once (up to a maximum of topics). Additionally, when you are in a settlement no smaller than a small city and are seeking a magic item with a value equal to or less than the city's base value and the item is not available, you can check again after 1 day (rather than 1 week). If using the contact rules (Ultimate Campaign) you gain a single reliable contact each time you enter a settlement no smaller than a small city. This contact is randomly determined to be a fence, gossip, manipulator, merchant, petty criminal, snitch, or thug. The contact operates only within that city, and if the contact's Trust score goes down, it immediately drops to 1.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Leadership,Underworld Connections",
+      "PRETEXT:Leadership or Underworld Connections."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 15,
+    "record_key": "Guild Emissary"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

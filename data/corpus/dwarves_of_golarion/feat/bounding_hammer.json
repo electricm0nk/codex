@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Bounding Hammer",
+    "category": "Combat",
+    "name": "Bounding Hammer",
+    "description": "You can throw a hammer so it rebounds near you. As a standard action, you may throw a hammer at an opponent within 20 feet. If you hit (whether or not the attack damages the target), the hammer rebounds off of the creature and lands in your square. If you have the Snatch Arrows feat, you may choose to catch the hammer when it enters your square (though this does not give you the ability to immediately throw the hammer). This ability may not work against some creatures or in certain circumstances as determined by the GM; for example, your weapon does not bounce off incorporeal creatures (unless it has the ghost touch ability), it may stick to creatures with the adhesive ability, the slowing effect of fighting underwater prevents you from using this feat, and so on.",
+    "prerequisites": [
+      "PRETOTALAB:6",
+      "PREWEAPONPROF:1,Hammer (Light)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst",
+    "sha256": "c6b3d5971beb691649cfa8699a5b61857e376ab729b65943c51c552ee4c1c0ea",
+    "line": 9,
+    "record_key": "Bounding Hammer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -12,6 +12,7 @@ import {
   NO_OVERRIDES,
   OVERRIDE_TOGGLES,
   withOverride,
+  withRestText,
   customProblems,
   customSummaryLines,
   grantTargetLabel,
@@ -26,6 +27,7 @@ import {
   sheetSwimSpeed,
   sheetFlySpeed,
   withCustomSkillPoints,
+  withFavoredSkillRanks,
   type CharacterCustom,
   type CustomRecord,
 } from './customModel';
@@ -47,6 +49,10 @@ function verifiesTheSheetNumbersFollowTheGrants() {
   assertEqual(withCustomHitPoints(null, custom), null, 'an unknown total stays unknown');
   assertEqual(withCustomSkillPoints(8, custom), 11, 'the skill pool includes the grant');
   assertEqual(withCustomSkillPoints(null, custom), null, 'an unknown pool stays unknown');
+  const favored = [{ id: 'favored_class.skill_ranks', value: 1, detail: '' }];
+  assertEqual(withFavoredSkillRanks(8, favored), 9, 'the skill pool adds the engine favored class rank');
+  assertEqual(withFavoredSkillRanks(8, []), 8, 'no favored class row adds nothing');
+  assertEqual(withFavoredSkillRanks(null, favored), null, 'an unknown pool stays unknown');
   assertEqual(withCustomHitPoints(20, EMPTY_CUSTOM), 20, 'no grants, no change');
   assertEqual(withCustomSkillPoints(3, withGrants(grant('x', 'skill_points', -9))), 0, 'the pool never goes below zero');
 }
@@ -57,14 +63,27 @@ function verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped() {
   assert(customProblems({ ...EMPTY_CUSTOM, feats: [newRecord('f1')] })[0]!.includes('feat'), 'and says which kind');
   assertEqual(customProblems(withGrants({ ...newGrant('g'), value: 1 })).length, 1, 'a grant with no label is a problem');
   assertEqual(customProblems(withGrants({ ...grant('g', 'ability:wisdom', 99) })).length, 1, 'a grant over the limit is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'feat_budget', 0) })).length, 1, 'a count add below +1 is a problem');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'ability_pool:traits', 2) })).length, 0, 'a +2 trait picks add is fine');
+  assertEqual(customProblems(withGrants({ ...grant('g', 'spells_known:sorcerer:1', 0) })).length, 1, 'a spells known add below +1 is a problem');
   const stat = { ...newRecord('e1'), name: 'Thing', stats: [{ label: '', value: '1d8' }] };
   assertEqual(customProblems({ ...EMPTY_CUSTOM, equipment: [stat] }).length, 1, 'a stat line with no label is a problem');
+  // Q-E1.7-7: a player-made item's whole name is kept (the backend's limit, 400).
+  const named = (length: number) => ({ ...EMPTY_CUSTOM, equipment: [{ ...newRecord('e1'), name: 'n'.repeat(length) }] });
+  assertEqual(customProblems(named(150)).length, 0, 'a 150-character name is fine');
+  assertEqual(customProblems(named(400)).length, 0, 'the limit itself is allowed');
+  assertEqual(customProblems(named(401)).length, 1, 'a name over the limit is a problem');
 }
 
 function verifiesLabelsAndSummaries() {
   assertEqual(grantTargetLabel('ability:wisdom'), 'Wisdom score', 'ability targets read as scores');
   assertEqual(grantTargetLabel('hit_points'), 'Hit points', 'hit points');
   assertEqual(grantTargetLabel('skill_points'), 'Skill points', 'skill points');
+  assertEqual(grantTargetLabel('feat_budget'), 'Feats (count)', 'the feat count add');
+  assertEqual(grantTargetLabel('ability_pool:class_features'), 'Class feature picks (count)', 'an ability pool add, by sub-tab');
+  assertEqual(grantTargetLabel('spells_known:sorcerer:1'), 'Sorcerer spells known, level 1 (count)', 'a spells known add, by class and spell level');
+  assertEqual(grantTargetLabel('spells_known:psychic_detective:6'), 'Psychic Detective spells known, level 6 (count)', 'a tabled caster with a known count is a grant target, its name in words');
+  assertEqual(grantTargetLabel('spells_known:bloodrager:0'), 'spells_known:bloodrager:0', 'a Bloodrager knows no 0-level spells');
   assertEqual(customIsEmpty(EMPTY_CUSTOM), true, 'empty is empty');
   assertEqual(EMPTY_CUSTOM.conditions.length, 0, 'a new character has no conditions (the sheet shows Normal)');
   const custom: CharacterCustom = {
@@ -161,10 +180,11 @@ function verifiesTheMarketCannotSellACustomItem() {
   assertEqual(sellableCopies([copy('item:longsword'), copy('custom:a')]).map((row) => row.itemId).join(), 'item:longsword', 'the custom row is off the Sell list');
 }
 
-function verifiesTheOverridesGroupHoldsTheBackendsNineFlags() {
-  assertEqual(OVERRIDE_TOGGLES.length, 9, 'nine toggles');
-  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 9, 'each flag once');
+function verifiesTheOverridesGroupHoldsTheBackendsElevenFlags() {
+  assertEqual(OVERRIDE_TOGGLES.length, 10, 'ten toggles: the two count switches are gone (decisions.md §3)');
+  assertEqual(new Set(OVERRIDE_TOGGLES.map((toggle) => toggle.key)).size, 10, 'each flag once');
   assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'ignoreContainerCapacity')?.label, 'Ignore container capacity limits', 'decisions.md §32 (b)');
+  assertEqual(OVERRIDE_TOGGLES.find((toggle) => toggle.key === 'abilitiesWithoutPrerequisites')?.label, 'Abilities without prerequisites', 'custom options keep their labels');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreContainerCapacity, false, 'off for data saved before it');
   assertEqual(OVERRIDE_TOGGLES.map((toggle) => toggle.key).sort().join(), Object.keys(NO_OVERRIDES).sort().join(), 'every flag has its toggle');
   assertEqual(customOverrides(EMPTY_CUSTOM).ignoreSlotLimits, false, 'data saved before the flags reads all off');
@@ -175,6 +195,16 @@ function verifiesTheOverridesGroupHoldsTheBackendsNineFlags() {
   assertEqual(customIsEmpty(on), true, 'a flag alone prints no Custom page');
 }
 
+function verifiesTheRestTextOverrideSavesAndClears() {
+  const set = withRestText(EMPTY_CUSTOM, 'X');
+  assertEqual(JSON.stringify(set).includes('"restText":"X"'), true, 'saving rest text X writes restText: "X"');
+  const cleared = withRestText(set, '  ');
+  assertEqual('restText' in cleared, false, 'clearing removes the field so the table rows return');
+  assertEqual(customProblems(withRestText(EMPTY_CUSTOM, 'x'.repeat(10_001))).length, 1, 'over-long rest text is a named problem');
+  assertEqual(customProblems(withRestText(EMPTY_CUSTOM, 'x'.repeat(10_000))).length, 0, 'the limit itself is allowed');
+}
+
+verifiesTheRestTextOverrideSavesAndClears();
 verifiesGrantTotalsSumPerTarget();
 verifiesTheSheetNumbersFollowTheGrants();
 verifiesBlankEntriesAreNamedProblemsNotSilentlyDropped();
@@ -186,6 +216,6 @@ verifiesTheBonusProblemsMatchTheBackend();
 verifiesTheTwoTotalsTheSheetHoldsTakeTheEngineRow();
 verifiesSwimAndFlyReadTheEngineRows();
 verifiesTheMarketCannotSellACustomItem();
-verifiesTheOverridesGroupHoldsTheBackendsNineFlags();
+verifiesTheOverridesGroupHoldsTheBackendsElevenFlags();
 verifiesTheCreatedItemFieldsMatchTheBackend();
 console.log('customModel.test.ts: all assertions passed');

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:19:46Z",
+  "data": {
+    "key": "Trait ~ Inexorable Authority",
+    "name": "Inexorable Authority",
+    "description": "You gain a +2 trait bonus on Intimidate checks when enforcing or pronouncing a lawful judgment that you're legitimately deputed to enforce or pronounce.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Inexorable Authority"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.SocialTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.SocialTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Inexorable Authority]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 trait bonus on Intimidate checks when enforcing or pronouncing a lawful judgment that you're legitimately deputed to enforce or pronounce."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities.lst",
+    "sha256": "4c8a780ad74f423b4e5f7ac6aaff288bb40eeb8754b4d9c4de4c817b9fb63498",
+    "line": 14,
+    "record_key": "Trait ~ Inexorable Authority"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

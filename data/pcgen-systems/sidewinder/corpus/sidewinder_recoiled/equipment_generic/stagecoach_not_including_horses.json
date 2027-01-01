@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Stagecoach (Not Including Horses)",
+    "name": "Stagecoach (Not Including Horses)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian"
+      },
+      {
+        "key": "COST",
+        "value": "1500"
+      },
+      {
+        "key": "WT",
+        "value": "2500"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_equip_conveyance.lst",
+    "sha256": "d2c3d293900b6b5147c6381d76c15f17170d72e238d4c553c3c7975459d6c954",
+    "line": 9,
+    "record_key": "Stagecoach (Not Including Horses)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

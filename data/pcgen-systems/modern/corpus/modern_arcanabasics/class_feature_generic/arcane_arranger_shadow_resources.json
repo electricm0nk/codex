@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ Shadow Resources",
+    "name": "Shadow Resources",
+    "description": "You are well-enough wired into the social system to be able to get the names and numbers of individuals with particular abilities and talents. Even if away from your home stomping ground a phone call can produce a contact with the needed resource. Make a level check, adding all Arcane Arranger levels and any levels of Charismatic Hero. &nl;The difficulty of this task is based on how common the required abilities are: &nl;Common Skill (Ride, Pilot, Treat Injury) DC 10 &nl;Uncommon Skill (subgroups of other skills such as Knowledge (arcane lore) or Craft (structural)) DC 15 &nl;Rare Skill (skills available for a particular class-Spellcraft, Psicraft, Use Magic Device) DC 20 &nl;Specific Feat DC 20 &nl;Class Feature (spellcasting, turn undead, psionics) DC 20 &nl;Specific Combination of Skills, Feats, and Abilities (someone with Knowledge (business) and the ability to cast the auguryspell) DC 25 &nl;Finding someone willing to perform activities secretly or illegally DC +5 &nl;Finding someone with a specific level of ability Add desired ranks to DC A successful check indicates that the individual is available, and you know about him. It does not guarantee the character contacted will be willing to perform the requested service-the party requesting the service must still negotiate for that person's services. &nl;An unsuccessful check means that no such individual is immediately known or available to you. This does not negate trying again for a different skill, nor from trying to locate a skill resource through more traditional methods. The resource you know about will have total ranks in the needed skill of at least your total character level +3.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Shadow Resources"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Arcane Arranger Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "You are well-enough wired into the social system to be able to get the names and numbers of individuals with particular abilities and talents. Even if away from your home stomping ground a phone call can produce a contact with the needed resource. Make a level check, adding all Arcane Arranger levels and any levels of Charismatic Hero. &nl;The difficulty of this task is based on how common the required abilities are: &nl;Common Skill (Ride, Pilot, Treat Injury) DC 10 &nl;Uncommon Skill (subgroups of other skills such as Knowledge (arcane lore) or Craft (structural)) DC 15 &nl;Rare Skill (skills available for a particular class-Spellcraft, Psicraft, Use Magic Device) DC 20 &nl;Specific Feat DC 20 &nl;Class Feature (spellcasting, turn undead, psionics) DC 20 &nl;Specific Combination of Skills, Feats, and Abilities (someone with Knowledge (business) and the ability to cast the auguryspell) DC 25 &nl;Finding someone willing to perform activities secretly or illegally DC +5 &nl;Finding someone with a specific level of ability Add desired ranks to DC A successful check indicates that the individual is available, and you know about him. It does not guarantee the character contacted will be willing to perform the requested service-the party requesting the service must still negotiate for that person's services. &nl;An unsuccessful check means that no such individual is immediately known or available to you. This does not negate trying again for a different skill, nor from trying to locate a skill resource through more traditional methods. The resource you know about will have total ranks in the needed skill of at least your total character level +3."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 23,
+    "record_key": "Arcane Arranger ~ Shadow Resources"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

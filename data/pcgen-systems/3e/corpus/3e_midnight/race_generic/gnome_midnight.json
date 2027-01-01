@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Gnome (Midnight)",
+    "name": "Gnome (Midnight)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Gnome"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Rogue"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Profession (Boater),Profession (Sailor),Swim,Use Rope|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Eren River Valley)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Trader's Tongue"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on saves against spells and spelllike effects"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 racial bonus on Wilderness Lore checks when on rivers"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 racial bonus on Appraise, Bluff, Diplomacy, and Profession checks when made during trading activities"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 racial bonus on Bluff, Forgery, and Gather Information checks when made during smuggling activities"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on Perform checks for singing, storytelling, or playing musical instruments"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 12,
+    "record_key": "Gnome (Midnight)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

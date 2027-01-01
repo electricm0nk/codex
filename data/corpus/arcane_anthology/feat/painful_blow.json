@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Painful Blow",
+    "category": "Combat",
+    "name": "Painful Blow",
+    "description": "When you use Vital Strike (or Improved Vital Strike or Greater Vital Strike), the creature you hit with the attack must treat the damage dealt as continuous damage until the beginning of your next turn. This forces the target to attempt a concentration check if it casts a spell. You can use this benefit twice per day, or three times per day if your base attack bonus is +12 or higher. You have learned how to land blows so painful it is difficult for struck spellcasters to concentrate.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Vital Strike",
+      "PRESKILL:1,Knowledge (Arcana)=3",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_feats.lst",
+    "sha256": "ff135a19a689fb0a25a2cc47dd491e6c76a94270fad2ceaedec8b60827d8ea73",
+    "line": 17,
+    "record_key": "Painful Blow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

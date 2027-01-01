@@ -1,0 +1,1 @@
+{"var":"v71782034e8ebb46d","label":"Bloodrager Shapechanger Bloodline Progression LVL","declared_by":["legacy_of_the_first_world:class_feature:bloodrager_bloodline_shapechanger"],"contributions":[{"rule_id":"legacy_of_the_first_world:class_feature:shapechanger_bloodline","expr":{"Var":"v411ddf31e4fb867c"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Gnome (DF)",
+    "name": "Gnome (DF)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Gnome"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Shaman"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Anderlar,Elven,Sylvan"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gnome Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gnome Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Bludgeoning,DAMAGE.Sling|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Bludgeoning,TOHIT.Sling|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Listen|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Gnome"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Empathy"
+      },
+      {
+        "key": "SAB",
+        "value": "Gnomes do not need to eat or drink, though they sometimes do so for the pleasure of it"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+        "line": 35,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "DR|Piercing or Slashing|-1"
+          },
+          {
+            "key": "DR",
+            "value": "1/Piercing or Slashing"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Gnome"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Shaman"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Anderlar,Elven,Sylvan"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gnome Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gnome Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Bludgeoning,DAMAGE.Sling|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Bludgeoning,TOHIT.Sling|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Listen|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Gnome"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wild Empathy"
+      },
+      {
+        "key": "SAB",
+        "value": "Gnomes do not need to eat or drink, though they sometimes do so for the pleasure of it"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Piercing or Slashing|-1"
+      },
+      {
+        "key": "DR",
+        "value": "1/Piercing or Slashing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+    "sha256": "5a9346200c53304c2c9e63bbdc931ce9d464d6ce9aa13703fec1e2c010be4074",
+    "line": 11,
+    "record_key": "Gnome (DF)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

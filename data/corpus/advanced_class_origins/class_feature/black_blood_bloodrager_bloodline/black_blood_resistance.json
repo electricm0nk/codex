@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Black Blood Bloodrager Bloodline ~ Black Blood Resistance",
+    "name": "Black Blood Resistance",
+    "class": "Bloodrager",
+    "description": "You gain resistance %1 to cold and a +%2 bonus on saving throws against ability drain, death effects, disease, energy drain, paralysis, and poison.|BlackBloodResistance|BlackBloodSaveBonus|!PRECLASS:1,Bloodrager=20 You gain a +%1 bonus on saving throws against ability drain, death effects, disease, energy drain, paralysis, and poison.|BlackBloodSaveBonus|PRECLASS:1,Bloodrager=20",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Blood Bloodrager Bloodline ~ Black Blood Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Bloodrager Class Feature.Black Blood Bloodrager Bloodline ~ Power LVL 08.Bloodrager Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Bloodrager Bloodline ~ BlackBlood"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Bloodrager_BlackBlood_BloodlineProgressionLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BlackBlood_BloodlinePower8LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlackBloodResistance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BlackBloodSaveBonus|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|XXX|5+if(Bloodrager_BlackBlood_BloodlineLVL>=16,5,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|XXX|2+if(Bloodrager_BlackBlood_BloodlineLVL>=16,2,0)"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain resistance %1 to cold and a +%2 bonus on saving throws against ability drain, death effects, disease, energy drain, paralysis, and poison.|BlackBloodResistance|BlackBloodSaveBonus|!PRECLASS:1,Bloodrager=20"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on saving throws against ability drain, death effects, disease, energy drain, paralysis, and poison.|BlackBloodSaveBonus|PRECLASS:1,Bloodrager=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|BlackBloodBloodragerBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 49,
+    "record_key": "Black Blood Bloodrager Bloodline ~ Black Blood Resistance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

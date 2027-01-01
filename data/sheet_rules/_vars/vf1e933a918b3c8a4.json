@@ -1,1 +1,1 @@
-{"var":"vf1e933a918b3c8a4","label":"Halfelf Warpriest Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:170"]}}
+{"var":"vf1e933a918b3c8a4","label":"Halfelf Warpriest Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:half_elf_favored_class_bonus_channel_energy"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:half_elf_favored_class_bonus_channel_energy","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Floral Bouquet",
+    "name": "Floral Bouquet",
+    "description": "Provides a +2 resistance bonus against attacks and effects dependent upon smell.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Druid,Ranger,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20 ft. radius centered on you"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides a +2 resistance bonus against attacks and effects dependent upon smell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_spells.lst",
+    "sha256": "a1e735239e527106beb018edc740839b8011b9fa10d96ba9795ec2f5a5f13526",
+    "line": 12,
+    "record_key": "Floral Bouquet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Luck Hex ~ Channel Luck",
+    "name": "Channel Luck",
+    "class": "Serendipity Shaman Luck Hex",
+    "description": "A serendipity shaman gains the ability to channel luck, as the cleric variant channeling ability of the same name. Heal - Creatures gain a +%1 channel bonus or a luck bonus (creature's choice) on one roll (attack roll, CMB check, saving throw, or skill check) made before the end of your next turn. Harm - Creatures take a -%1 channel penalty on all d20 rolls until the end of your next turn.  You can use this ability %2/day.|SerendipityChannelModifier|SerendipityChannelLuckTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Luck Hex ~ Channel Luck"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Serendipity Shaman ~ Luck Hexes"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Shaman=8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SerendipityChannelModifier|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SerendipityChannelLuckTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A serendipity shaman gains the ability to channel luck, as the cleric variant channeling ability of the same name. Heal - Creatures gain a +%1 channel bonus or a luck bonus (creature's choice) on one roll (attack roll, CMB check, saving throw, or skill check) made before the end of your next turn. Harm - Creatures take a -%1 channel penalty on all d20 rolls until the end of your next turn.  You can use this ability %2/day.|SerendipityChannelModifier|SerendipityChannelLuckTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SerendipityChannelModifier|min(5,1+(ShamanLVL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SerendipityChannelLuckTimes|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanBattleHex.ShamanBonesHex.ShamanFlameHex.ShamanHeavensHex.ShamanLifeHex.ShamanLoreHex.ShamanNatureHex.ShamanStoneHex.ShamanWavesHex.ShamanWindHex.ShamanWoodHex"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 740,
+    "record_key": "Serendipity Shaman Luck Hex ~ Channel Luck"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

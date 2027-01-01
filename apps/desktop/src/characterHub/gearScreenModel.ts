@@ -1,5 +1,6 @@
 import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
+import { mostRoom } from './gearMoves';
 
 /**
  * The gear screen's pure model (SD-41 `decisions.md §13, §14, §27, §28, §30, §32`): left rows, the
@@ -34,7 +35,7 @@ export function wornLabel(slot: BodySlotDto): string {
 }
 
 /** Places per slot (`data/equipment_types.json` `slots[].capacity`): the Ring holds two. */
-function placesOf(slot: BodySlotDto): number {
+export function placesOf(slot: BodySlotDto): number {
   return slot === 'ring' ? 2 : 1;
 }
 
@@ -57,6 +58,8 @@ export interface GearRow {
   held: PlacedEquipmentCopyDto;
   label: string;
   weightLabel: string;
+  /** The engine's weight of the whole row: the sum of its `perItem` lines; null where `weightLabel` is "—". */
+  weightLbs: number | null;
   locationLabel: string;
   isContainer: boolean;
   /** "x of y lb" for a one-copy container; null otherwise. */
@@ -65,7 +68,7 @@ export interface GearRow {
 
 export interface GearTreeItem {
   row: GearRow;
-  /** The copy this node stands for: the row's first copy (a stack of identical copies is one node, SD-42 E4.11). */
+  /** The copy this node stands for: the one holding items, else the row's first (a stack of identical copies is one node, SD-42 E4.11). */
   copy: CopyKeyDto;
   capacityLabel: string | null;
   /** The container is over its pounds but the character ignores container capacity limits. */
@@ -128,8 +131,14 @@ function insideRow(candidate: GearRow, container: GearRow): boolean {
   return location.kind === 'inside' && container.held.copies.some((copy) => sameCopy(location.container, copy));
 }
 
+/** The copy a container row stands for: the one holding anything, else its first (the engine stacks only empty copies, §27.5). */
+function holderOf(rows: GearRow[], row: GearRow): CopyKeyDto {
+  const holds = (copy: CopyKeyDto) => rows.some((candidate) => candidate.held.location.kind === 'inside' && sameCopy(candidate.held.location.container, copy));
+  return row.held.copies.find(holds) ?? row.held.copies[0];
+}
+
 /** A figure as the engine gave it, without invented precision. */
-function lb(value: number): string {
+export function lb(value: number): string {
   return Number.isInteger(value) ? String(value) : String(Number(value.toFixed(2)));
 }
 
@@ -168,8 +177,8 @@ function capacityLabel(load: ContainerLoadDto | undefined): string | null {
  * weighed copy of its item shares one bonus, so saved order is the ordinal order; a stack of bundles reads
  * `<bundles> × <lb> lb`. Else "—".
  */
-function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perItem']): Map<PlacedEquipmentCopyDto, string> {
-  const labels = new Map<PlacedEquipmentCopyDto, string>();
+function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perItem']): Map<PlacedEquipmentCopyDto, { label: string; lbs: number }> {
+  const labels = new Map<PlacedEquipmentCopyDto, { label: string; lbs: number }>();
   for (const itemId of new Set(held.map((row) => row.itemId))) {
     const weighed = held.filter((row) => row.itemId === itemId && row.activeState !== 'Absent');
     const entries = perItem.filter((entry) => entry.itemId === itemId);
@@ -182,13 +191,14 @@ function weightLabels(held: PlacedEquipmentCopyDto[], perItem: GearContext['perI
     for (const row of weighed) {
       const weights = byRow.get(row) ?? [];
       const one = weights.length > 0 && weights.every((weight) => weight === weights[0]);
+      const lbs = weights.reduce((sum, weight) => sum + weight, 0);
       if (one && weights.length === 1) {
-        labels.set(row, `${lb(weights[0])} lb`);
+        labels.set(row, { label: `${lb(weights[0])} lb`, lbs });
       } else if (one && row.quantity === weights.length) {
-        labels.set(row, `${lb(weights[0])} lb each`);
+        labels.set(row, { label: `${lb(weights[0])} lb each`, lbs });
       } else if (one) {
         // Bundles of pieces (three Arrows (20) = 60 pieces): the engine's weight per bundle, as the print words it.
-        labels.set(row, `${weights.length} × ${lb(weights[0])} lb`);
+        labels.set(row, { label: `${weights.length} × ${lb(weights[0])} lb`, lbs });
       }
     }
   }
@@ -220,7 +230,8 @@ export function gearScreenModel(held: PlacedEquipmentCopyDto[], context: GearCon
     id: copyId(row.copies[0]),
     held: row,
     label: stackLabel(row),
-    weightLabel: weights.get(row) ?? '—',
+    weightLabel: weights.get(row)?.label ?? '—',
+    weightLbs: weights.get(row)?.lbs ?? null,
     locationLabel: locationLabel(row.location),
     isContainer: row.copies.some((copy) => loadOf(copy) !== undefined),
     capacityLabel: row.copies.length === 1 ? capacityLabel(loadOf(row.copies[0])) : null,
@@ -232,14 +243,14 @@ export function gearScreenModel(held: PlacedEquipmentCopyDto[], context: GearCon
   // stack's contents (none from the engine) are read under any of its copies.
   const nodesOf = (row: GearRow, seen: Set<string>): GearTreeItem[] => {
     placed.add(row);
-    const copy = row.held.copies[0];
+    const copy = holderOf(rows, row);
     const load = loadOf(copy);
     const ids = row.held.copies.map(copyId);
     const inside = ids.some((id) => seen.has(id)) ? [] : rows.filter((candidate) => !placed.has(candidate) && insideRow(candidate, row));
     const deeper = new Set([...seen, ...ids]);
-    return [{ row, copy, capacityLabel: capacityLabel(load), overrideTag: ignore && load?.over === true, children: inside.flatMap((child) => nodesOf(child, deeper)) }];
+    return [{ row, copy, capacityLabel: capacityLabel(load), overrideTag: ignore && load?.over === true, children: orderGearItems(inside.flatMap((child) => nodesOf(child, deeper))) }];
   };
-  const at = (test: (location: LocationDto) => boolean) => rows.filter((row) => test(row.held.location)).flatMap((row) => nodesOf(row, new Set()));
+  const at = (test: (location: LocationDto) => boolean) => orderGearItems(rows.filter((row) => test(row.held.location)).flatMap((row) => nodesOf(row, new Set())));
 
   const tree: GearTreeSection[] = WORN_SLOTS.filter((slot) => slot.slot !== 'none').map(({ slot, label }) => {
     const items = at((location) => location.kind === 'slot' && location.slot === slot);
@@ -250,7 +261,7 @@ export function gearScreenModel(held: PlacedEquipmentCopyDto[], context: GearCon
   const carried: GearTreeSection = { id: 'carried', label: 'Carried', location: { kind: 'carried' }, places: null, items: at((location) => location.kind === 'carried') };
   const notCarried: GearTreeSection = { id: 'notCarried', label: 'Not Carried', location: { kind: 'notCarried' }, places: null, items: at((location) => location.kind === 'notCarried') };
   // A row inside a copy no other row holds (or a cycle the move refused too late) still shows.
-  carried.items.push(...rows.filter((row) => !placed.has(row)).flatMap((row) => nodesOf(row, new Set())));
+  carried.items = orderGearItems([...carried.items, ...rows.filter((row) => !placed.has(row)).flatMap((row) => nodesOf(row, new Set()))]);
   tree.push(carried, notCarried);
 
   const capacityWarnings = ignore
@@ -268,6 +279,13 @@ export function gearScreenModel(held: PlacedEquipmentCopyDto[], context: GearCon
   return { rows, tree, warnings, capacityOverride: ignore, slotOverride: context.ignoreSlotLimits === true, containerLoads: context.containerLoads };
 }
 
+const NATURAL = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+
+/** SD-43 E1.2 (operator 5-b): non-containers A–Z, then containers A–Z, natural number order (`Sack #2` before `Sack #10`). */
+function orderGearItems(items: GearTreeItem[]): GearTreeItem[] {
+  return [...items].sort((a, b) => Number(a.row.isContainer) - Number(b.row.isContainer) || NATURAL.compare(a.row.label, b.row.label));
+}
+
 /** Copies in a slot: a count of what is there, one per copy of each row. */
 function copiesIn(items: GearTreeItem[]): number {
   return [...new Set(items.map((item) => item.row))].flatMap((row) => row.held.copies).length;
@@ -278,8 +296,12 @@ export function filterGearRows(rows: GearRow[], filter: GearFilter): GearRow[] {
   return filter === 'all' ? rows : rows.filter((row) => equipped(row) === (filter === 'equipped'));
 }
 
-/** Every place a row can go: free slots of the row's own kind (any slot under the slot override), Equipped, Carried, Not Carried, every container not it or in it. */
-export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
+/**
+ * Every place a row can go: free slots of the row's own kind (any slot under the slot override), Equipped, Not Carried,
+ * every container not it or in it; Carried only for a slotless wearable (`slotlessWearable`, the data rule), the one
+ * row that may be carried in no container (`decisions.md` D-4, D-10).
+ */
+export function moveTargets(model: GearModel, row: GearRow, slotlessWearable: (row: GearRow) => boolean = () => false): MoveTarget[] {
   const own = row.held.location;
   const inside = new Set(row.held.copies.map(copyId));
   // Copies inside the row, transitively: a move there would be a cycle.
@@ -301,7 +323,7 @@ export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
   for (const section of model.tree) {
     const location = section.location;
     const isOwn = location.kind === own.kind && (location.kind !== 'slot' || (own.kind === 'slot' && own.slot === location.slot));
-    if (isOwn) {
+    if (isOwn || (location.kind === 'carried' && !(row.held.slot === 'none' && slotlessWearable(row)))) {
       continue;
     }
     if (location.kind === 'slot' && !model.slotOverride && (copiesIn(section.items) >= placesOf(location.slot) || !slotKindsAllowed(row.held.slot).includes(location.slot))) {
@@ -309,47 +331,85 @@ export function moveTargets(model: GearModel, row: GearRow): MoveTarget[] {
     }
     targets.push({ id: section.id, label: section.label, location });
   }
-  // One target per container row, bound to its first copy: identical empty containers are interchangeable (§27.5).
+  // One target per container row, bound to the copy holding items, else its first: identical empty containers are interchangeable (§27.5).
   for (const candidate of model.rows.filter((other) => other.isContainer)) {
-    const copy = candidate.held.copies[0];
+    const copy = holderOf(model.rows, candidate);
     const here = own.kind === 'inside' && candidate.held.copies.some((held) => sameCopy(own.container, held));
     if (candidate.held.copies.some((held) => inside.has(copyId(held))) || here) {
       continue;
     }
-    targets.push({ id: `inside-${copyId(copy)}`, label: `Into ${copyTitle(model, candidate)}`, location: { kind: 'inside', container: copy } });
+    targets.push({ id: insideZoneId(copy), label: `Into ${candidate.label}`, location: { kind: 'inside', container: copy } });
   }
   return targets;
 }
 
-/** A container row's name, without its count: `Sack #2` when another container row has the same name. */
-function copyTitle(model: GearModel, row: GearRow): string {
-  const name = (candidate: GearRow) => stackLabel({ ...candidate.held, quantity: 1 });
-  const namesakes = model.rows.filter((candidate) => candidate.isContainer && name(candidate) === name(row));
-  return namesakes.length > 1 ? `${name(row)} #${namesakes.indexOf(row) + 1}` : name(row);
+/** A double-click's move: where, one piece of a stack, and the slot's occupant to move first on a swap. */
+export type DoubleClickTarget = { location: LocationDto; label: string; quantity?: number; swapOut?: { row: GearRow; quantity?: number } } | { reason: string };
+
+/**
+ * Double-click / Enter on a row (SD-43 `decisions.md §6`, operator 6): a worn item comes off as the pack icon moves it
+ * (`decisions.md` D-9: the carried container with the most room), else to the Stash (D-10);
+ * else the first FREE slot of its kind in `WORN_SLOTS` order; else the first slot of its kind, swapping
+ * that slot's first item to Carried. A stack moves one piece. A slot-less item moves nowhere and says why.
+ */
+export function doubleClickTarget(model: GearModel, row: GearRow): DoubleClickTarget {
+  const one = (held: PlacedEquipmentCopyDto) => (held.quantity > 1 ? { quantity: 1 } : {});
+  const kind = row.held.location.kind;
+  if (kind === 'slot' || kind === 'equipped') {
+    const pick = mostRoom(model, row);
+    return pick.kind === 'container' ? { location: pick.to, label: `Into ${pick.container.label}`, ...one(row.held) } : { location: { kind: 'notCarried' }, label: 'Stash', ...one(row.held) };
+  }
+  const allowed = slotKindsAllowed(row.held.slot);
+  const slots = model.tree.filter((section) => section.location.kind === 'slot' && allowed.includes(section.location.slot));
+  if (slots.length === 0) {
+    return { reason: `${row.label} takes no body slot, so nothing moved.` };
+  }
+  const placesFree = (section: GearTreeSection) => section.location.kind === 'slot' && copiesIn(section.items) < placesOf(section.location.slot);
+  const free = slots.find(placesFree);
+  const into = free ?? slots[0];
+  const out = free ? undefined : into.items[0]?.row;
+  return { location: into.location, label: into.label, ...one(row.held), ...(out ? { swapOut: { row: out, ...one(out.held) } } : {}) };
 }
 
-export interface ContainerTable {
-  copy: CopyKeyDto;
-  /** The container's own row: Customize names and modifies `copy` of it. */
-  row: GearRow;
-  title: string;
-  /** The copy's `containerLoads` figure as the engine gave it; null when the engine sent none. */
-  loadLabel: string | null;
-  /** The rows directly inside this copy, one level deep. */
-  rows: GearRow[];
+/** Whether a double-click or key on a row fires `doubleClickTarget`: a double-click or Enter on the row itself, not inside its buttons, menus or forms. */
+export function rowActivates(event: { type: string; key?: string; target: EventTarget | null }): boolean {
+  const inControl = (event.target as Element | null)?.closest?.(ROW_CONTROLS);
+  return !inControl && (event.type === 'dblclick' || (event.type === 'keydown' && event.key === 'Enter'));
 }
 
-/** One table per container row, bound to its first copy (`decisions.md §38`; SD-42 §27.5); no weight is summed here. */
-export function containerTables(model: GearModel): ContainerTable[] {
-  return model.rows
-    .filter((row) => row.isContainer)
-    .map((row) => ({
-      copy: row.held.copies[0],
-      row,
-      title: copyTitle(model, row),
-      loadLabel: capacityLabel(model.containerLoads.find((load) => sameCopy(load.copy, row.held.copies[0]))),
-      rows: model.rows.filter((candidate) => insideRow(candidate, row)),
-    }));
+/** A row's own controls: a click, double-click or Enter there is the control's, not the row's. */
+export const ROW_CONTROLS = 'button, input, select, label, [role="menu"], [role="group"]';
+
+/** The drop zone of a container box: the Move to target `inside-<copy>` of the container's row. */
+export function insideZoneId(copy: CopyKeyDto): string {
+  return `inside-${copyId(copy)}`;
+}
+
+/**
+ * The zone a drop on row `rowId` targets: the nearest container box around it (the row's own when it is
+ * a container), or null for a loose row with no box. A child row inherits its container's zone.
+ */
+export function boxZoneId(model: GearModel, rowId: string): string | null {
+  const find = (items: GearTreeItem[], zone: string | null): string | null => {
+    for (const item of items) {
+      const own = item.row.isContainer ? insideZoneId(item.copy) : zone;
+      if (item.row.id === rowId) {
+        return own;
+      }
+      const found = find(item.children, own);
+      if (found !== null) {
+        return found;
+      }
+    }
+    return null;
+  };
+  for (const section of model.tree) {
+    const found = find(section.items, null);
+    if (found !== null) {
+      return found;
+    }
+  }
+  return null;
 }
 
 /** The drag data's format: the dragged row's id (`GearRow.id`). */
@@ -360,9 +420,9 @@ export const DRAG_FORMAT = 'application/x-codex-gear-row';
  * `inside-<copy>`) moves it: the same location the Move to menu would, or null where the menu offers
  * nothing (itself, inside itself, a full slot or one not of its kind without the slot override, a non-container, its own place) (`decisions.md §14`).
  */
-export function dropTarget(dataTransfer: Pick<DataTransfer, 'getData'>, targetId: string, model: GearModel): LocationDto | null {
+export function dropTarget(dataTransfer: Pick<DataTransfer, 'getData'>, targetId: string, model: GearModel, slotlessWearable?: (row: GearRow) => boolean): LocationDto | null {
   const row = model.rows.find((candidate) => candidate.id === dataTransfer.getData(DRAG_FORMAT));
-  return (row && moveTargets(model, row).find((target) => target.id === targetId)?.location) ?? null;
+  return (row && moveTargets(model, row, slotlessWearable).find((target) => target.id === targetId)?.location) ?? null;
 }
 
 /** "How many?" only on a stack: 1 to its pieces (`decisions.md §28, §30`). */

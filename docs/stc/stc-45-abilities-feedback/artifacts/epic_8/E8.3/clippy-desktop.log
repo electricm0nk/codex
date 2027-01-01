@@ -1,0 +1,4 @@
+    Checking codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+    Checking codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Checking codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/src-tauri)
+    Finished `dev` profile [unoptimized] target(s) in 52.08s

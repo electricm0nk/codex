@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_undead_undeadequipwondrousitems_lst_13)",
+    "name": "Codex-Named Unit (equipment_35e_undead_undeadequipwondrousitems_lst_13)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "15000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,WIS|6|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadequipwondrousitems.lst",
+    "sha256": "db901d101dc176f15948664b9ef3eb34b9378b4edcd83b33df848394099a18b8",
+    "line": 13,
+    "record_key": "Codex-Named Unit (equipment_35e_undead_undeadequipwondrousitems_lst_13)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadequipwondrousitems.lst:13"
+  }
+}

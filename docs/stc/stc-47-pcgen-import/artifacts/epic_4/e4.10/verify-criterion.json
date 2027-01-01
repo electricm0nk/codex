@@ -1,0 +1,21 @@
+{
+ "card": "E4.10",
+ "lens": "refute-criterion",
+ "round": 3,
+ "read_sha": {"origin/stc47/e4.10": "f64cef73c04a59a67973a428b0b81426484a9ef6", "origin/tranche-47": "bcf74d363d1f3817b7b03ab818bac034183a8cc9", "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6"},
+ "refuted": false,
+ "points": [],
+ "confirmed": [
+  "Round-2 point fixed: the card's git grep command prints 57 at cadb95e2e1 and 58 at f64cef73c0; diff of lists = -scripts/supersession_register_gate.py +system_books.rs +scripts/book_inventory_producer.py, as the receipt says.",
+  "named-files.tsv file column equals the head's 58-file list (sort | diff empty); classes 11 registration, 2 count, 11 registration-unchecked, 34 mention; 13 checked (awk); producer row = mention.",
+  "RED: scripts/book_onboarding_check.py absent at origin/tranche-47 bcf74d363d (git ls-tree -> 0 rows).",
+  "unittest at f64cef73c0 (git archive at $HAND/rc3-tree): book_onboarding_check 8 OK; book_inventory_producer OK; supersession_register_gate 18 OK.",
+  "Checker on the unheld book of the acceptance log: exit 1, byte-equal to $HAND/logs/acceptance-new-book.tsv ($HAND/rc3-newbook.tsv).",
+  "Checker on the 38 held books (ls -d data/sheet_rules/*/ minus _ = 38): exit 1, byte-equal to committed held-38-report.tsv.",
+  "Producer --agreement: byte-equal to committed producer-agreement.tsv; trap counts differ in 0 of 38 books. Producer --check on added json: OK books=0, exit 0.",
+  "Oracle HEAD = pin 7f818006e3.",
+  "name_term_guard on git diff origin/develop...origin/stc47/e4.10: 37949 lines, 0 hits. git merge-tree with origin/tranche-47: clean.",
+  "sheet_rule_convert --check fingerprints before/after equal (38 231bc02d...), logs refused=0 per kind; fix-verify-quick.log RESULT: PASS."
+ ],
+ "not_rerun": ["cargo: forbidden in this stage; sheet_rule_convert --check before/after read from logs (exit codes not printed in the logs, only fingerprints and per-kind lines).", "test_inventory check and package_name_guard need a git tree; read from fix-verify-quick.log in earlier rounds; round-2 fix changed no test file."]
+}

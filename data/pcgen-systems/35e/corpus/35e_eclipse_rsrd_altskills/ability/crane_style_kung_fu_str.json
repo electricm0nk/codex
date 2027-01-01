@@ -1,0 +1,324 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Crane Style Kung Fu (Str)",
+    "name": "Crane Style Kung Fu (Str)",
+    "description": "A classical martial art, focusing on evasion and on fast powerful strikes. Sadly, since this is a realistic style, even advanced users may not employ the \"running on water\" trick normally available through the Light Foot technique. They can fight on poles and other unstable surfaces without penalty however. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 3 (1d10 unarmed damage), Defenses 3, Synergy (Balance), and Toughness 1 &nl; [Advanced Techniques] Blinding Strike, Breaking, Crippling (Dexterity) and Master Technique; Improved Trip &nl; [Occult Techniques] Focused Blow and Light Foot",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "A classical martial art, focusing on evasion and on fast powerful strikes. Sadly, since this is a realistic style, even advanced users may not employ the \"running on water\" trick normally available through the Light Foot technique. They can fight on poles and other unstable surfaces without penalty however. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 3 (1d10 unarmed damage), Defenses 3, Synergy (Balance), and Toughness 1 &nl; [Advanced Techniques] Blinding Strike, Breaking, Crippling (Dexterity) and Master Technique; Improved Trip &nl; [Occult Techniques] Focused Blow and Light Foot"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Balance)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Synergy (Balance))"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Toughness 1)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Blinding Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Blinding Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Breaking)"
+          },
+          {
+            "key": "DESC",
+            "value": "Crippling (Dexterity)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Crippling (Dexterity))"
+          },
+          {
+            "key": "DESC",
+            "value": "Improved Trip|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Improved Trip)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 49,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Focused Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Light Foot)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Balance)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Synergy (Balance))"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Toughness 1)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Blinding Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Blinding Strike)"
+          },
+          {
+            "key": "DESC",
+            "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Breaking)"
+          },
+          {
+            "key": "DESC",
+            "value": "Crippling (Dexterity)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Crippling (Dexterity))"
+          },
+          {
+            "key": "DESC",
+            "value": "Improved Trip|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Improved Trip)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Focused Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Light Foot)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "A classical martial art, focusing on evasion and on fast powerful strikes. Sadly, since this is a realistic style, even advanced users may not employ the \"running on water\" trick normally available through the Light Foot technique. They can fight on poles and other unstable surfaces without penalty however. &nl; [Requires] Improved Unarmed Strike or equivalent point buy &nl; [Basic Techniques] Strike, Power 3 (1d10 unarmed damage), Defenses 3, Synergy (Balance), and Toughness 1 &nl; [Advanced Techniques] Blinding Strike, Breaking, Crippling (Dexterity) and Master Technique; Improved Trip &nl; [Occult Techniques] Focused Blow and Light Foot"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Power 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Defenses 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Balance)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Synergy (Balance))"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ BC (Toughness 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Blinding Strike|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Blinding Strike)"
+      },
+      {
+        "key": "DESC",
+        "value": "Breaking|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Breaking)"
+      },
+      {
+        "key": "DESC",
+        "value": "Crippling (Dexterity)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Crippling (Dexterity))"
+      },
+      {
+        "key": "DESC",
+        "value": "Improved Trip|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ AC (Improved Trip)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Focused Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Focused Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Crane Style Kung Fu ~ OC (Light Foot)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 43,
+    "record_key": "Crane Style Kung Fu (Str)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

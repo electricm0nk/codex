@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:14Z",
+  "data": {
+    "key": "Trait ~ Totemist",
+    "name": "Totemist",
+    "description": "Once per day, you may call upon your totem's wisdom as a standard action. You gain the benefits of guidance, except that the granted competence bonus is +(max(1,floor(CASTERLEVEL/2))). This is a supernatural ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Totemist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Totemist]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you may call upon your totem's wisdom as a standard action. You gain the benefits of guidance, except that the granted competence bonus is +(max(1,floor(CASTERLEVEL/2))). This is a supernatural ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_abilities.lst",
+    "sha256": "1ac61601dc753354aa5cad06f38baeba3437024b98d0629c36ac17fcd4011850",
+    "line": 36,
+    "record_key": "Trait ~ Totemist"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

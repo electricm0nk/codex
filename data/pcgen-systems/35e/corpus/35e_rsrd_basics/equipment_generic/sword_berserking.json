@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Sword (Berserking)",
+    "name": "Sword (Berserking)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sword, Berserking"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Greatsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Enhancement.Weapon.Melee.Martial.Standard.Slashing.Sword.Specific.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "17500"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "User gains all benefits and drawbacks of barbarian rage."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|Will|2|TYPE=Morale"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|4"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst",
+    "sha256": "96ba07aa564c1d358957a25c5324d4d3bdd0c06721fe6776eaf60c031d3d7eae",
+    "line": 1620,
+    "record_key": "Sword (Berserking)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

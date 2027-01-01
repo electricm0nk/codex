@@ -1,0 +1,557 @@
+{
+  "campaign": "Modern - Basics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "modernbasics__align.lst",
+      "modernbasics__datacontrols.lst",
+      "modernbasics__saves.lst",
+      "modernbasics__sizes.lst",
+      "modernbasics__stats.lst",
+      "modernbasics_ability_categories_core.lst",
+      "modernbasics_kits_defaultmonsters_animals.lst",
+      "modernbasics_profs_armor.lst",
+      "modernbasics_profs_shields.lst",
+      "modernbasics_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__align.lst": {
+        "rows": 1,
+        "tag": "ALIGNMENT"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__datacontrols.lst": {
+        "rows": 14,
+        "tag": "DATACONTROL"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__saves.lst": {
+        "rows": 3,
+        "tag": "SAVE"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__sizes.lst": {
+        "rows": 85,
+        "tag": "SIZE"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__stats.lst": {
+        "rows": 6,
+        "tag": "STAT"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_ability_categories_core.lst": {
+        "rows": 72,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_kits_defaultmonsters_animals.lst": {
+        "rows": 157,
+        "tag": "KIT"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_armor.lst": {
+        "rows": 12,
+        "tag": "ARMORPROF"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_shields.lst": {
+        "rows": 0,
+        "tag": "SHIELDPROF"
+      },
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_weaponprofs.lst": {
+        "rows": 77,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__datacontrols.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__align.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__saves.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__stats.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__sizes.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_ability_categories_core.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_talents.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_pc.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_npc.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_advanced.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_vehicles.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_armor.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ammo.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_melee.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_vehicles.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equipmods.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_kits_defaultmonsters_animals.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_languages.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_race_human.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_races_animals.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_skills.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_weaponprofs.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_armor.lst",
+      "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_shields.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_modernbasics",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 211,
+      "pcgen": 211
+    },
+    "class": {
+      "excluded": {},
+      "held": 45,
+      "pcgen": 45
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 105,
+      "pcgen": 105
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 287,
+      "pcgen": 287
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "feat": {
+      "excluded": {},
+      "held": 98,
+      "pcgen": 98
+    },
+    "language": {
+      "excluded": {},
+      "held": 134,
+      "pcgen": 134
+    },
+    "monster": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 335,
+      "pcgen": 335
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 52,
+      "pcgen": 52
+    },
+    "skill": {
+      "excluded": {},
+      "held": 69,
+      "pcgen": 69
+    },
+    "template": {
+      "excluded": {},
+      "held": 35,
+      "pcgen": 35
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 1438,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "MSRD - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/basics/msrd_basics.pcc",
+      "status": "campaign:modern_msrd_basics"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics.pcc",
+  "rows": {
+    "mod_rows_as_records": 1,
+    "mod_rows_merged": 3,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "CATEGORY:Internal row with no ABILITY, BONUS, AUTO or TEMPLATE token": [
+        "modernbasics_abilities_racial.lst:4"
+      ],
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "modernbasics_classes_advanced.lst:100",
+        "modernbasics_classes_advanced.lst:101",
+        "modernbasics_classes_advanced.lst:102",
+        "modernbasics_classes_advanced.lst:110",
+        "modernbasics_classes_advanced.lst:111",
+        "modernbasics_classes_advanced.lst:112",
+        "modernbasics_classes_advanced.lst:113",
+        "modernbasics_classes_advanced.lst:114",
+        "modernbasics_classes_advanced.lst:115",
+        "modernbasics_classes_advanced.lst:116",
+        "modernbasics_classes_advanced.lst:117",
+        "modernbasics_classes_advanced.lst:118",
+        "modernbasics_classes_advanced.lst:119",
+        "modernbasics_classes_advanced.lst:127",
+        "modernbasics_classes_advanced.lst:128",
+        "modernbasics_classes_advanced.lst:129",
+        "modernbasics_classes_advanced.lst:13",
+        "modernbasics_classes_advanced.lst:130",
+        "modernbasics_classes_advanced.lst:131",
+        "modernbasics_classes_advanced.lst:132",
+        "modernbasics_classes_advanced.lst:133",
+        "modernbasics_classes_advanced.lst:134",
+        "modernbasics_classes_advanced.lst:135",
+        "modernbasics_classes_advanced.lst:136",
+        "modernbasics_classes_advanced.lst:14",
+        "modernbasics_classes_advanced.lst:144",
+        "modernbasics_classes_advanced.lst:145",
+        "modernbasics_classes_advanced.lst:146",
+        "modernbasics_classes_advanced.lst:147",
+        "modernbasics_classes_advanced.lst:148",
+        "modernbasics_classes_advanced.lst:149",
+        "modernbasics_classes_advanced.lst:15",
+        "modernbasics_classes_advanced.lst:150",
+        "modernbasics_classes_advanced.lst:151",
+        "modernbasics_classes_advanced.lst:152",
+        "modernbasics_classes_advanced.lst:153",
+        "modernbasics_classes_advanced.lst:16",
+        "modernbasics_classes_advanced.lst:162",
+        "modernbasics_classes_advanced.lst:163",
+        "modernbasics_classes_advanced.lst:164",
+        "modernbasics_classes_advanced.lst:165",
+        "modernbasics_classes_advanced.lst:166",
+        "modernbasics_classes_advanced.lst:167",
+        "modernbasics_classes_advanced.lst:168",
+        "modernbasics_classes_advanced.lst:169",
+        "modernbasics_classes_advanced.lst:17",
+        "modernbasics_classes_advanced.lst:170",
+        "modernbasics_classes_advanced.lst:171",
+        "modernbasics_classes_advanced.lst:179",
+        "modernbasics_classes_advanced.lst:18",
+        "modernbasics_classes_advanced.lst:180",
+        "modernbasics_classes_advanced.lst:181",
+        "modernbasics_classes_advanced.lst:182",
+        "modernbasics_classes_advanced.lst:183",
+        "modernbasics_classes_advanced.lst:184",
+        "modernbasics_classes_advanced.lst:185",
+        "modernbasics_classes_advanced.lst:186",
+        "modernbasics_classes_advanced.lst:187",
+        "modernbasics_classes_advanced.lst:188",
+        "modernbasics_classes_advanced.lst:19",
+        "modernbasics_classes_advanced.lst:196",
+        "modernbasics_classes_advanced.lst:197",
+        "modernbasics_classes_advanced.lst:198",
+        "modernbasics_classes_advanced.lst:199",
+        "modernbasics_classes_advanced.lst:20",
+        "modernbasics_classes_advanced.lst:200",
+        "modernbasics_classes_advanced.lst:201",
+        "modernbasics_classes_advanced.lst:202",
+        "modernbasics_classes_advanced.lst:203",
+        "modernbasics_classes_advanced.lst:204",
+        "modernbasics_classes_advanced.lst:205",
+        "modernbasics_classes_advanced.lst:21",
+        "modernbasics_classes_advanced.lst:213",
+        "modernbasics_classes_advanced.lst:214",
+        "modernbasics_classes_advanced.lst:215",
+        "modernbasics_classes_advanced.lst:216",
+        "modernbasics_classes_advanced.lst:217",
+        "modernbasics_classes_advanced.lst:218",
+        "modernbasics_classes_advanced.lst:219",
+        "modernbasics_classes_advanced.lst:22",
+        "modernbasics_classes_advanced.lst:220",
+        "modernbasics_classes_advanced.lst:221",
+        "modernbasics_classes_advanced.lst:222",
+        "modernbasics_classes_advanced.lst:31",
+        "modernbasics_classes_advanced.lst:32",
+        "modernbasics_classes_advanced.lst:33",
+        "modernbasics_classes_advanced.lst:34",
+        "modernbasics_classes_advanced.lst:35",
+        "modernbasics_classes_advanced.lst:36",
+        "modernbasics_classes_advanced.lst:37",
+        "modernbasics_classes_advanced.lst:38",
+        "modernbasics_classes_advanced.lst:39",
+        "modernbasics_classes_advanced.lst:40",
+        "modernbasics_classes_advanced.lst:42",
+        "modernbasics_classes_advanced.lst:43",
+        "modernbasics_classes_advanced.lst:44",
+        "modernbasics_classes_advanced.lst:45",
+        "modernbasics_classes_advanced.lst:46",
+        "modernbasics_classes_advanced.lst:47",
+        "modernbasics_classes_advanced.lst:48",
+        "modernbasics_classes_advanced.lst:49",
+        "modernbasics_classes_advanced.lst:50",
+        "modernbasics_classes_advanced.lst:51",
+        "modernbasics_classes_advanced.lst:59",
+        "modernbasics_classes_advanced.lst:60",
+        "modernbasics_classes_advanced.lst:61",
+        "modernbasics_classes_advanced.lst:62",
+        "modernbasics_classes_advanced.lst:63",
+        "modernbasics_classes_advanced.lst:64",
+        "modernbasics_classes_advanced.lst:65",
+        "modernbasics_classes_advanced.lst:66",
+        "modernbasics_classes_advanced.lst:67",
+        "modernbasics_classes_advanced.lst:68",
+        "modernbasics_classes_advanced.lst:76",
+        "modernbasics_classes_advanced.lst:77",
+        "modernbasics_classes_advanced.lst:78",
+        "modernbasics_classes_advanced.lst:79",
+        "modernbasics_classes_advanced.lst:80",
+        "modernbasics_classes_advanced.lst:81",
+        "modernbasics_classes_advanced.lst:82",
+        "modernbasics_classes_advanced.lst:83",
+        "modernbasics_classes_advanced.lst:84",
+        "modernbasics_classes_advanced.lst:85",
+        "modernbasics_classes_advanced.lst:93",
+        "modernbasics_classes_advanced.lst:94",
+        "modernbasics_classes_advanced.lst:95",
+        "modernbasics_classes_advanced.lst:96",
+        "modernbasics_classes_advanced.lst:97",
+        "modernbasics_classes_advanced.lst:98",
+        "modernbasics_classes_advanced.lst:99",
+        "modernbasics_classes_npc.lst:109",
+        "modernbasics_classes_npc.lst:117",
+        "modernbasics_classes_npc.lst:125",
+        "modernbasics_classes_npc.lst:133",
+        "modernbasics_classes_npc.lst:66",
+        "modernbasics_classes_pc.lst:10",
+        "modernbasics_classes_pc.lst:11",
+        "modernbasics_classes_pc.lst:13",
+        "modernbasics_classes_pc.lst:14",
+        "modernbasics_classes_pc.lst:15",
+        "modernbasics_classes_pc.lst:17",
+        "modernbasics_classes_pc.lst:25",
+        "modernbasics_classes_pc.lst:26",
+        "modernbasics_classes_pc.lst:28",
+        "modernbasics_classes_pc.lst:29",
+        "modernbasics_classes_pc.lst:30",
+        "modernbasics_classes_pc.lst:32",
+        "modernbasics_classes_pc.lst:40",
+        "modernbasics_classes_pc.lst:41",
+        "modernbasics_classes_pc.lst:43",
+        "modernbasics_classes_pc.lst:44",
+        "modernbasics_classes_pc.lst:45",
+        "modernbasics_classes_pc.lst:47",
+        "modernbasics_classes_pc.lst:55",
+        "modernbasics_classes_pc.lst:56",
+        "modernbasics_classes_pc.lst:58",
+        "modernbasics_classes_pc.lst:59",
+        "modernbasics_classes_pc.lst:60",
+        "modernbasics_classes_pc.lst:62",
+        "modernbasics_classes_pc.lst:70",
+        "modernbasics_classes_pc.lst:71",
+        "modernbasics_classes_pc.lst:73",
+        "modernbasics_classes_pc.lst:74",
+        "modernbasics_classes_pc.lst:75",
+        "modernbasics_classes_pc.lst:77",
+        "modernbasics_classes_pc.lst:85",
+        "modernbasics_classes_pc.lst:86",
+        "modernbasics_classes_pc.lst:88",
+        "modernbasics_classes_pc.lst:89",
+        "modernbasics_classes_pc.lst:90",
+        "modernbasics_classes_pc.lst:92"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "modernbasics_classes_advanced.lst:10",
+        "modernbasics_classes_advanced.lst:107",
+        "modernbasics_classes_advanced.lst:109",
+        "modernbasics_classes_advanced.lst:12",
+        "modernbasics_classes_advanced.lst:124",
+        "modernbasics_classes_advanced.lst:126",
+        "modernbasics_classes_advanced.lst:141",
+        "modernbasics_classes_advanced.lst:143",
+        "modernbasics_classes_advanced.lst:159",
+        "modernbasics_classes_advanced.lst:161",
+        "modernbasics_classes_advanced.lst:176",
+        "modernbasics_classes_advanced.lst:178",
+        "modernbasics_classes_advanced.lst:193",
+        "modernbasics_classes_advanced.lst:195",
+        "modernbasics_classes_advanced.lst:210",
+        "modernbasics_classes_advanced.lst:212",
+        "modernbasics_classes_advanced.lst:27",
+        "modernbasics_classes_advanced.lst:29",
+        "modernbasics_classes_advanced.lst:56",
+        "modernbasics_classes_advanced.lst:58",
+        "modernbasics_classes_advanced.lst:73",
+        "modernbasics_classes_advanced.lst:75",
+        "modernbasics_classes_advanced.lst:90",
+        "modernbasics_classes_advanced.lst:92",
+        "modernbasics_classes_npc.lst:101",
+        "modernbasics_classes_npc.lst:106",
+        "modernbasics_classes_npc.lst:108",
+        "modernbasics_classes_npc.lst:114",
+        "modernbasics_classes_npc.lst:116",
+        "modernbasics_classes_npc.lst:122",
+        "modernbasics_classes_npc.lst:124",
+        "modernbasics_classes_npc.lst:130",
+        "modernbasics_classes_npc.lst:132",
+        "modernbasics_classes_npc.lst:138",
+        "modernbasics_classes_npc.lst:140",
+        "modernbasics_classes_npc.lst:145",
+        "modernbasics_classes_npc.lst:147",
+        "modernbasics_classes_npc.lst:152",
+        "modernbasics_classes_npc.lst:154",
+        "modernbasics_classes_npc.lst:159",
+        "modernbasics_classes_npc.lst:161",
+        "modernbasics_classes_npc.lst:166",
+        "modernbasics_classes_npc.lst:168",
+        "modernbasics_classes_npc.lst:173",
+        "modernbasics_classes_npc.lst:175",
+        "modernbasics_classes_npc.lst:180",
+        "modernbasics_classes_npc.lst:182",
+        "modernbasics_classes_npc.lst:187",
+        "modernbasics_classes_npc.lst:189",
+        "modernbasics_classes_npc.lst:194",
+        "modernbasics_classes_npc.lst:196",
+        "modernbasics_classes_npc.lst:20",
+        "modernbasics_classes_npc.lst:201",
+        "modernbasics_classes_npc.lst:203",
+        "modernbasics_classes_npc.lst:208",
+        "modernbasics_classes_npc.lst:210",
+        "modernbasics_classes_npc.lst:22",
+        "modernbasics_classes_npc.lst:27",
+        "modernbasics_classes_npc.lst:29",
+        "modernbasics_classes_npc.lst:34",
+        "modernbasics_classes_npc.lst:36",
+        "modernbasics_classes_npc.lst:41",
+        "modernbasics_classes_npc.lst:43",
+        "modernbasics_classes_npc.lst:48",
+        "modernbasics_classes_npc.lst:50",
+        "modernbasics_classes_npc.lst:55",
+        "modernbasics_classes_npc.lst:57",
+        "modernbasics_classes_npc.lst:62",
+        "modernbasics_classes_npc.lst:64",
+        "modernbasics_classes_npc.lst:71",
+        "modernbasics_classes_npc.lst:73",
+        "modernbasics_classes_npc.lst:78",
+        "modernbasics_classes_npc.lst:80",
+        "modernbasics_classes_npc.lst:85",
+        "modernbasics_classes_npc.lst:87",
+        "modernbasics_classes_npc.lst:92",
+        "modernbasics_classes_npc.lst:94",
+        "modernbasics_classes_npc.lst:99",
+        "modernbasics_classes_pc.lst:23",
+        "modernbasics_classes_pc.lst:38",
+        "modernbasics_classes_pc.lst:53",
+        "modernbasics_classes_pc.lst:68",
+        "modernbasics_classes_pc.lst:8",
+        "modernbasics_classes_pc.lst:83"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 75,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:EQUIP|SpecialSuppressor|LightSource"
+      },
+      {
+        "line": 76,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|Science"
+      },
+      {
+        "line": 77,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Leadership"
+      },
+      {
+        "line": 79,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Leadership|AberrationProficiency|FeyProficiency|GiantProficiency|HumanoidProficiency|MonstrousHumanoidProficiency|OutsiderProficiency|UndeadProficiency"
+      },
+      {
+        "line": 82,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|Strength|Dexterity|Constitution|Intelligence|Wisdom|Charisma"
+      },
+      {
+        "line": 85,
+        "tag": "ALLOWDUPES",
+        "text": "ALLOWDUPES:LANGUAGE"
+      }
+    ],
+    "source_rows": 1667
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_ability_categories_core.lst\"",
+      "what": "72 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_ability_categories_core.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__align.lst\"",
+      "what": "1 row(s) of 1 ALIGNMENT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__align.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_armor.lst\"",
+      "what": "12 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__datacontrols.lst\"",
+      "what": "14 row(s) of 1 DATACONTROL file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__datacontrols.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_kits_defaultmonsters_animals.lst\"",
+      "what": "157 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_kits_defaultmonsters_animals.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__saves.lst\"",
+      "what": "3 row(s) of 1 SAVE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__saves.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_shields.lst\"",
+      "what": "0 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_profs_shields.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__sizes.lst\"",
+      "what": "85 row(s) of 1 SIZE file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__sizes.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__stats.lst\"",
+      "what": "6 row(s) of 1 STAT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics__stats.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_weaponprofs.lst\"",
+      "what": "77 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_weaponprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_modernbasics -path '*_mod/*.json' | wc -l",
+      "what": "1 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "modernbasics_abilities_occupations.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(ALLOWDUPES|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics.pcc\"",
+      "what": "6 .pcc rule line(s) (ALLOWDUPES, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics.pcc"
+    }
+  ]
+}

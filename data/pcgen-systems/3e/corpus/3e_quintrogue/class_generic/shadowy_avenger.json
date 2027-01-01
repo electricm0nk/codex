@@ -1,0 +1,220 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Shadowy Avenger",
+    "name": "Shadowy Avenger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30-32"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ShA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 90,
+        "head": "CLASS:Shadowy Avenger",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Alertness,Improved Unarmed Strike,Toughness"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Disguise=8,Intimidate=8,Sense Motive=8,Alchemy=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have lost a loved one to a criminal act."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "CLASS:Shadowy Avenger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Climb|TYPE=Craft|Disable Device|Disguise|Gather Information|Hide|Intimidate|Jump|Listen|Move Silently|Search|Sense Motive|Spot|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive|2|TYPE=Competence"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Eye for Detail ~ Shadowy Avenger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Urban Ranger ~ Shadowy Avenger"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Scrounger ~ Shadowy Avenger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Punish the Guilty ~ Shadowy Avenger"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Intimidate|2|TYPE=Competence"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fearsome Reputation ~ Shadowy Avenger"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Alchemical Genius ~ Shadowy Avenger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Brew Potion"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Long Arm of the Law ~ Shadowy Avenger"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Angel of Judgement ~ Shadowy Avenger"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueclasses.lst",
+    "sha256": "a323e40cc82fd4d3ce4005e3e697a871a88cc488b0c5397c11d81696cb658c93",
+    "line": 88,
+    "record_key": "Shadowy Avenger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

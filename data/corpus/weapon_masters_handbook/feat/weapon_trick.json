@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Chernasardo Warden"
+    ],
+    "key": "Weapon Trick",
+    "category": "Combat",
+    "name": "Weapon Trick",
+    "description": "Choose one weapon trick option (one-handed weapon, polearm, ranged, two-handed weapon, two-weapon, or weapon and shield). You can perform weapon tricks in combat when armed appropriately for that option. You can use any weapon tricks relating to the chosen weapon option if you meet the trick's prerequisites and are proficient with any weapon or shield that you use as part of the trick. [Special] You can gain Weapon Trick multiple times. Each time you take the feat, it applies to a new weapon trick option.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Base attack bonus +1.",
+      "PRETOTALAB:1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 7,
+    "record_key": "Weapon Trick"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

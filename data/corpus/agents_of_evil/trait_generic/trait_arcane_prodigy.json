@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:15:37Z",
+  "data": {
+    "key": "Trait ~ Arcane Prodigy",
+    "name": "Arcane Prodigy",
+    "description": "Once per day as an immediate action, you can double the duration of one of your racial spell-like abilities, as if using the Extend Spell metamagic feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Arcane Prodigy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Drow Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Arcane Prodigy]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsDrow=true"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as an immediate action, you can double the duration of one of your racial spell-like abilities, as if using the Extend Spell metamagic feat."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities.lst",
+    "sha256": "b0045d3c5990c5b626b9eb15f008d9481bd4cb770c4f525c8cf9eb570118255b",
+    "line": 15,
+    "record_key": "Trait ~ Arcane Prodigy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

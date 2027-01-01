@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Default",
+    "name": "Default",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Default",
+      "category": "Internal"
+    },
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Template First Class Select|PREABILITY:1,CATEGORY=Starting Occupation,TYPE.Occupation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+    "sha256": "cdb59e072e6b59ebc80a967f97b0e1ea22dd5e3762fd554ae76e0036d6033d5e",
+    "line": 42,
+    "record_key": "CATEGORY=Internal|Default.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

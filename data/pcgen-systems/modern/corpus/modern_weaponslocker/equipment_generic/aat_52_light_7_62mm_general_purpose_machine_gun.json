@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "AAT-52 Light (7.62mm General Purpose Machine Gun)",
+    "name": "AAT-52 Light (7.62mm General Purpose Machine Gun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|AAT-52"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.MG.Container.Ballistic.Personal.Military.Automatic.Projectile.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=100"
+      },
+      {
+        "key": "COST",
+        "value": "21"
+      },
+      {
+        "key": "WT",
+        "value": "22"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.160"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4|!PREABILITY:1,CATEGORY=FEAT,Advanced Firearms Proficiency|TYPE=Weapon.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Linked Belt 100,Mil(+3)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_machine_guns.lst",
+    "sha256": "5673d8aecee44cb9a1eef8ec69b29ca95ce4a9d764250291fe6d084f17ade4a2",
+    "line": 56,
+    "record_key": "AAT-52 Light (7.62mm General Purpose Machine Gun)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

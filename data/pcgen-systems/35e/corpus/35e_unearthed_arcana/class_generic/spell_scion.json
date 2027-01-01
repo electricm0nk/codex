@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Spell Scion",
+    "name": "Spell Scion",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1264,
+        "head": "CLASS:Spell Scion",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 1266,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1262,
+    "record_key": "Spell Scion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,1 @@
+{"var":"vb15db9d0119ad72c","label":"Exotic Pet LVL","declared_by":["advanced_race_guide:class_feature:buccaneer_exotic_pet"],"contributions":[{"rule_id":"advanced_race_guide:class_feature:buccaneer_exotic_pet","expr":{"Div":[{"Var":"v5eabe89496ce5620"},{"Const":2}]},"when":"Always"}],"provenance":{}}

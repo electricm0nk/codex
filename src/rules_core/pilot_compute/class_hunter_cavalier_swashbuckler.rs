@@ -693,15 +693,22 @@ pub(super) fn ground_cavalier_named_features(
     }
 
     if !order_selected && !dragon_order_selected {
+        // A blank Order slot is a sheet with no Order printed, not a refusal; an Order recorded
+        // that this engine does not model is.
+        let order_blank = choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_none();
         diagnostics.push(ComputationDiagnostic {
             id: "class_feature.apg.cavalier.order_powers.unsupported".to_owned(),
-            message: "Cavalier remains blocked on its Order burden: no recognized Order of the \
+            message: if order_blank {
+                "Cavalier has no Order recorded: no Order's powers are printed or computed".to_owned()
+            } else {
+                "Cavalier remains blocked on its Order burden: no recognized Order of the \
                  Sword or Order of the Dragon choice is present (these are the two canonical \
                  Orders grounded in this codebase; the other four -- Cockatrice, Lion, Shield, \
                  Star -- carry challenge riders that are opponent- or ally-conditioned), so no \
                  Order support is claimed"
-                .to_owned(),
-            claim_blocking: true,
+                    .to_owned()
+            },
+            claim_blocking: !order_blank,
         });
     }
     order_selected || dragon_order_selected
@@ -775,7 +782,7 @@ pub(super) fn ground_cavalier_mount_and_defer_the_rest(
              about a single feature's own facets. {}",
             cavalier_deferred_remainder_posture(order_of_the_sword_recorded)
         ),
-        claim_blocking: !order_of_the_sword_recorded,
+        claim_blocking: !order_of_the_sword_recorded && choice_selection(input, CAVALIER_ORDER_CHOICE_ID).is_some(),
     });
 }
 
@@ -975,6 +982,18 @@ pub(super) const SWASHBUCKLER_ZERO_MAGNITUDE_DEEDS: &[(u8, &str, &str)] = &[
 /// Dexterity MODIFIER, not the score. Tier 1.
 pub(super) fn swashbuckler_derring_do_uses(dexterity_modifier: i16) -> i16 {
     dexterity_modifier
+}
+
+/// The picks of a race's favored class bonus to panache the character holds: the converted
+/// `PanachePointsFavoredBonus` (`acg_abilities_class.lst` line 1968), which every held pick raises by 1
+/// (the human's, elf's and kitsune's records alike). The same input the converted Panache Cap reads.
+fn panache_favored_bonus_picks(input: &CharacterInput) -> i16 {
+    use crate::rules_core::sheet_rule::{evaluate_expr, held_set, var_id, CharacterFacts, EvalContext, Expr, HeldSeed};
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return 0 };
+    let facts = CharacterFacts::from_record(input);
+    let held = held_set(package, &HeldSeed::from_record(input), &facts);
+    let picks = evaluate_expr(&Expr::Var(var_id("PanachePointsFavoredBonus")), &held, package, &facts, EvalContext::default());
+    i16::try_from(picks.trunc()).unwrap_or(0)
 }
 
 /// Dodging Panache's dodge bonus to Armor Class:
@@ -1281,9 +1300,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
              constant 13 instead -- genuine shared-idiom reuse, with the operand differing per \
              class. Grounds only the flat effective-score fact: this codebase's feat_prereqs modules \
              do not check ability scores as a prerequisite type, so no feat-prerequisite resolution \
-             runs against it. Finesse's OTHER half (gaining Weapon Finesse's benefits with light or \
-             one-handed piercing weapons) carries no corpus token and needs real attack mechanics, \
-             so it stays deferred",
+             runs against it. Finesse's other half (Weapon Finesse's benefit with light or one-handed \
+             piercing melee weapons, and a weapon Slashing Grace makes one) is in each such weapon's \
+             attack row",
             input.chosen.ability_scores.charisma, input.chosen.ability_scores.intelligence
         ),
     });
@@ -1295,10 +1314,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
         detail: format!(
             "Swashbuckler level {level} Weapon Training: +{weapon_training} on attack and damage \
              rolls with light and one-handed piercing melee weapons ((level - 1)/4 -- +1 at 5th, \
-             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). Grounds as a \
-             standalone magnitude: this engine computes a melee attack total only for its own \
-             fixed Longsword posture, which is not a light or piercing weapon, so there is no \
-             matching total to layer this onto"
+             +2 at 9th, +3 at 13th, +4 at 17th, and genuinely 0 below 5th). The damage half \
+             reaches each such weapon's damage total (and a weapon Slashing Grace or Dervish \
+             Dance makes one-handed piercing), and the attack half reaches each such weapon's attack row"
         ),
     });
 
@@ -1316,8 +1334,9 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
 
     ground_swashbuckler_deeds(level, ability_modifiers, explanations);
 
+    let favored_picks = panache_favored_bonus_picks(input);
     let panache_max =
-        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats);
+        swashbuckler_panache_max(ability_modifiers.charisma, &input.chosen.selected_feats, favored_picks);
     explanations.push(ComputationExplanation {
         id: "class_feature.acg.swashbuckler.panache_max".to_owned(),
         value: panache_max,
@@ -1328,14 +1347,16 @@ pub(super) fn ground_or_block_swashbuckler_class_features(
             //   Panache_Cap by the Internal Panache Tracker -- the base ability record itself only
             //   DEFINEs these to 0 (see swashbuckler_panache_max's own doc comment).
             "Swashbuckler level {level} Panache: max(1, Charisma modifier ({})) + Extra Panache feat \
-             ({:+}) = {panache_max} points at the start of each day. This grounds only the flat \
+             ({:+}) + favored class bonus (floor({favored_picks} picks / 4) = {:+}) = {panache_max} \
+             points at the start of each day. This grounds only the flat \
              daily maximum; spending/regaining Panache on Deeds is not modeled",
             ability_modifiers.charisma,
             extra_resource_feat_bonus(
                 &input.chosen.selected_feats,
                 EXTRA_PANACHE_FEAT_KEY,
                 EXTRA_PANACHE_POINTS
-            )
+            ),
+            favored_picks.max(0) / 4
         ),
     });
 
@@ -1488,7 +1509,7 @@ pub(super) fn push_swashbuckler_other_features_deferred_diagnostic(
 /// directly against `acg_abilities_class.lst`'s own
 /// `BONUS:VAR|SwashbucklerWeaponTrainingBonus|(SwashbucklerWeaponTrainingLVL-1)/4`,
 /// where `SwashbucklerWeaponTrainingLVL` is set from `SwashbucklerLVL`.
-pub(super) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
+pub(crate) fn swashbuckler_weapon_training_bonus(level: u8) -> i16 {
     (i16::from(level) - 1) / 4
 }
 
@@ -1520,10 +1541,12 @@ pub(super) const HUNTER_AUTOMATIC_KNOWN_SPELLS: [(&str, u8); 6] = [
 /// 1st level, unlike Bloodrager's own level-4-gated posture). Mirrors
 /// `oracle_spells_known_table`'s/`sorcerer_spells_known_table`'s own
 /// shape: the cap on distinct spells KNOWN (permanent), not a per-day
-/// consumable resource. This is the cap on FREELY CHOSEN known spells
-/// only -- the six automatic Summon Nature's Ally grants above are on top
-/// of these counts, not counted against them (see
-/// `unmet_hunter_known_spell_conditions`'s own doc comment).
+/// consumable resource. PCGen's table is the book's plus one at every
+/// spell level from 1st ("The KNOWN are 1 higher than in the book for
+/// levels 1+ because all the Summon Nature's Ally spells are automatically
+/// known in addition", `acg_classes.lst:143`), so each opened level from
+/// 1st counts its automatic Summon Nature's Ally and the cap on FREELY
+/// CHOSEN known spells is one less (`unmet_hunter_known_spell_conditions`).
 ///
 /// This bounded slice grounds the KNOWN column only, mirroring Oracle's
 /// own narrower shape exactly (`ground_oracle_known_spells` grounds no
@@ -1676,30 +1699,32 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
         });
     }
 
-    // Brief 1 F7: the freely chosen spells-known quota per spell level (the Create screen's picker).
-    // `acg_classes.lst:143`: "The KNOWN are 1 higher than in the book for levels 1+ because all the
-    // Summon Nature's Ally spells are automatically known in addition", so levels 1+ are KNOWN - 1.
+    // Spells known per spell level: the whole `KNOWN:` column, which counts the Summon Nature's
+    // Ally of each level 1+ the hunter knows automatically (`acg_classes.lst:143`: "The KNOWN are 1
+    // higher than in the book for levels 1+ because all the Summon Nature's Ally spells are
+    // automatically known in addition"). The `automatic` row names that one spell, so the Create
+    // screen's picker offers the column less it.
     for (spell_level, known) in hunter_spells_known_table(level).iter().enumerate() {
         let Some(known) = known else {
             continue;
         };
-        let chosen = if spell_level == 0 { *known } else { known - 1 };
+        let summon = HUNTER_AUTOMATIC_KNOWN_SPELLS.iter().find(|(_, at)| usize::from(*at) == spell_level).map(|(name, _)| *name);
         explanations.push(ComputationExplanation {
             id: format!("class_chassis.hunter.spontaneous.spells_known.spell_level_{spell_level}"),
-            value: chosen,
+            value: *known,
             detail: format!(
-                "Hunter spells known to choose at hunter level {level}, spell level {spell_level}: \
-                 {chosen}, from the corpus's KNOWN: column {known} (acg_classes.lst:144-163){}",
-                if spell_level == 0 {
-                    String::new()
-                } else {
-                    " less the Summon Nature's Ally of this level the hunter knows automatically \
-                     (acg_classes.lst:143: the KNOWN column is 1 higher than the book for that \
-                     reason)"
-                        .to_owned()
-                }
+                "Hunter spells known at hunter level {level}, spell level {spell_level}: {known}, the \
+                 corpus's KNOWN: column (acg_classes.lst:144-163){}",
+                summon.map_or_else(String::new, |name| format!(", {name} among them, known automatically (ACG Hunter, Spells)"))
             ),
         });
+        if let Some(name) = summon {
+            explanations.push(ComputationExplanation {
+                id: format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}"),
+                value: 1,
+                detail: format!("Hunter spells known automatically at spell level {spell_level}: {name}, chosen by no one; the hunter chooses {} more", known - 1),
+            });
+        }
     }
 
     let wisdom_modifier = ability_modifier_for(ability_modifiers, "wisdom");
@@ -1752,7 +1777,8 @@ pub(super) fn ground_hunter_spellcasting_chassis_and_nature_training(
 /// spells is always valid, same reasoning as Sorcerer's/Oracle's own
 /// posture -- this check only inspects `AcquisitionMode::Known` freely
 /// chosen selections. The six automatic Summon Nature's Ally grants are
-/// never subject to this cap check at all: they are unconditional on
+/// not selections; each takes one slot of the table at its level, and
+/// they are unconditional on
 /// class ownership and level alone (see `ground_hunter_known_spells`),
 /// exactly mirroring how Wild Empathy and Animal Focus are ungated by
 /// `spells_selected`.
@@ -1771,7 +1797,7 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
 
     let mut known_per_level: [i16; 7] = [0; 7];
     for spell_id in &known {
-        let Some(spell_level) = hunter_spell_list::hunter_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:hunter", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 Hunter spell list (the union of \
                  the Druid and Ranger general lists, bounded to Hunter's own 6th-level ceiling)"
@@ -1792,7 +1818,10 @@ pub(super) fn unmet_hunter_known_spell_conditions(input: &CharacterInput, hunter
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        // The table counts the Summon Nature's Ally of each level it opens from 1st (`acg_classes.lst`:
+        // "The KNOWN are 1 higher than in the book for levels 1+"); that spell is not freely chosen.
+        let automatic = i16::from(index > 0 && known_table[index].is_some());
+        let cap = known_table[index].unwrap_or(0) - automatic + granted_spells_known(input, HUNTER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -3183,12 +3212,22 @@ mod hunter_dispatch_widening_safety_tests {
     /// A Hunter recording more freely chosen known spells at a level than
     /// the Hunter Spells Known table allows for that level is a genuine
     /// posture violation and must claim-block (v0.6 alpha swarm, task
-    /// #44). Level 1 cap for 1st-level spells is 3; record a 4th distinct
-    /// 1st-level spell.
+    /// #44). The table's 3 at level 1 counts Summon Nature's Ally I
+    /// (`acg_classes.lst`: "The KNOWN are 1 higher than in the book for
+    /// levels 1+"), so 2 are freely chosen: 2 are allowed, a 3rd blocks.
     #[test]
     fn single_class_hunter_over_known_at_a_spell_level_stays_blocked_on_known_spells() {
         let mut input = human_hunter_input(1);
-        for spell_id in ["Ant Haul", "Charm Animal", "Calm Animals", "Bristle"] {
+        let over_known = |input: &CharacterInput| super::unmet_hunter_known_spell_conditions(input, 1).iter().any(|u| u.contains("over-known"));
+        for spell_id in ["Ant Haul", "Charm Animal"] {
+            input.chosen.spells_selected.push(SpellSelection {
+                spell_id: spell_id.to_owned(),
+                source_class_id: HUNTER_CLASS_ID.to_owned(),
+                acquisition_mode: AcquisitionMode::Known,
+            });
+        }
+        assert!(!over_known(&input), "the book's 2 chosen 1st-level spells");
+        for spell_id in ["Calm Animals"] {
             input.chosen.spells_selected.push(SpellSelection {
                 spell_id: spell_id.to_owned(),
                 source_class_id: HUNTER_CLASS_ID.to_owned(),
@@ -3657,6 +3696,102 @@ mod swashbuckler_dispatch_widening_safety_tests {
             receipt.computation.explanations
         );
     }
+
+    /// A made-up Human Swashbuckler 8 with Charisma 18 (modifier 4) whose favored class is swashbuckler,
+    /// holding `picks` of the human favored class bonus to panache, one per level.
+    fn favored_panache_swashbuckler(picks: u8) -> CharacterInput {
+        use crate::rules_core::character_input::{AbilitySelection, SelectedChoice};
+        let mut input = human_swashbuckler_input(8);
+        input.chosen.ability_scores.charisma = 18;
+        input.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: crate::rules_core::ability_budget::FAVORED_CLASS_CHOICE_ID.to_owned(),
+            selection_id: SWASHBUCKLER_CLASS_ID.to_owned(),
+        });
+        input.chosen.ability_selections.extend((1..=picks).map(|level| AbilitySelection {
+            subtab: "favored_class".to_owned(),
+            pool: crate::rules_core::ability_budget::FAVORED_BONUS_POOL.to_owned(),
+            record_key: "advanced_class_guide:race_trait:human_favored_class_bonus_panache".to_owned(),
+            level,
+            target: None,
+        }));
+        input
+    }
+
+    /// The panache maximum on every row a user reads: the hand-written Class Features row, the converted
+    /// "Panache" points line and the "[Max Points = N]" of the converted Panache text line.
+    fn panache_figures(input: &CharacterInput) -> (Option<i16>, Option<i32>, Option<String>) {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let receipt = build_pilot_headless_receipt(input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id == "class_feature.acg.swashbuckler.panache_max").map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(input);
+        let seed = HeldSeed::from_character(input, &computation);
+        let facts = CharacterFacts::from_character(input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = lines.iter().find(|l| l.id == "advanced_class_guide:class_feature:display_panache_points").and_then(|l| {
+            l.also.iter().find_map(|(_, v)| match v {
+                SheetLineValue::Resolved(n) => Some(*n),
+                _ => None,
+            })
+        });
+        let max_text = lines
+            .iter()
+            .find(|l| l.id == "advanced_class_guide:class_feature:swashbuckler_panache")
+            .and_then(|l| l.prose.find("Max Points = ").map(|at| l.prose[at..].chars().take_while(|c| *c != ']').collect()));
+        (row, points, max_text)
+    }
+
+    /// Eight picks of the human favored class bonus to panache add floor(8/4) = 2 to the panache maximum
+    /// (`acg_abilities_class.lst:1975`, `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`): every row
+    /// a user reads says 4 + 2 = 6, the hand-written Class Features row included.
+    #[test]
+    fn the_favored_class_bonus_to_panache_reaches_every_panache_maximum_row() {
+        assert_eq!(
+            panache_figures(&favored_panache_swashbuckler(8)),
+            (Some(6), Some(6), Some("Max Points = 6".to_owned())),
+            "Charisma modifier 4 + floor(8 favored class picks / 4)"
+        );
+    }
+
+    /// With no favored class bonus to panache, every row reads max(1, Charisma modifier 4) = 4, as before;
+    /// three picks are under one point (floor(3/4) = 0).
+    #[test]
+    fn without_a_whole_point_of_favored_class_bonus_the_panache_maximum_reads_as_before() {
+        for picks in [0, 3] {
+            assert_eq!(
+                panache_figures(&favored_panache_swashbuckler(picks)),
+                (Some(4), Some(4), Some("Max Points = 4".to_owned())),
+                "{picks} picks"
+            );
+        }
+    }
+
+    /// A made-up Swashbuckler 10 / Gunslinger 1 (Wisdom 12, modifier 1) with the same eight picks: the
+    /// hand-written row (prefixed `multiclass.`) reads 6, the "Grit, Panache & Luck" line reads the panache
+    /// cap plus the grit limit, 6 + 1 = 7, and no separate panache points line is left.
+    #[test]
+    fn the_combined_pool_line_counts_the_same_panache_cap_as_the_panache_row() {
+        use crate::rules_core::sheet_rule::{render_sheet, CharacterFacts, HeldSeed, SheetLineValue};
+        let mut input = favored_panache_swashbuckler(8);
+        input.chosen.class_levels = vec![
+            CharacterClassLevel { class_id: SWASHBUCKLER_CLASS_ID.to_owned(), level: 10 },
+            CharacterClassLevel { class_id: "class:gunslinger".to_owned(), level: 1 },
+        ];
+        let receipt = build_pilot_headless_receipt(&input);
+        let row = receipt.computation.explanations.iter().find(|e| e.id.ends_with("class_feature.acg.swashbuckler.panache_max")).map(|e| e.value);
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("the sheet rule package loads");
+        let computation = crate::rules_core::pilot_compute::compute_pilot_base_chassis(&input);
+        let seed = HeldSeed::from_character(&input, &computation);
+        let facts = CharacterFacts::from_character(&input, &computation).with_linked_picks(package, &seed);
+        let lines = render_sheet(package, &seed, &facts);
+        let points = |id: &str| lines.iter().find(|l| l.id == id).map(|l| l.also.iter().filter_map(|(_, v)| match v {
+            SheetLineValue::Resolved(n) => Some(*n),
+            _ => None,
+        }).collect::<Vec<_>>());
+        assert_eq!(row, Some(6), "the hand-written row: 4 + floor(8 / 4)");
+        assert_eq!(points("advanced_class_guide:class_feature:display_combined_grit_panache_luck"), Some(vec![6 + 1]), "panache cap 6 + grit limit 1");
+        assert_eq!(points("advanced_class_guide:class_feature:display_panache_points"), None, "no separate panache points line");
+    }
 }
 
 /// v0.6 alpha swarm, task #6 (Cavalier, 2026-07-27): the five named
@@ -3834,13 +3969,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_sword_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);
@@ -3879,13 +4021,20 @@ mod cavalier_named_feature_tests {
     fn order_of_the_dragon_grounds_only_when_explicitly_recorded() {
         let bare = build_pilot_headless_receipt(&cavalier(1));
         assert!(
-            bare.computation
-                .diagnostics
-                .iter()
-                .any(|d| d.id == "class_feature.apg.cavalier.order_powers.unsupported"
-                    && d.claim_blocking),
-            "a Cavalier with no recorded Order stays blocked on it: {:?}",
+            !bare.computation.diagnostics.iter().any(|d| d.id.starts_with("class_feature.apg.cavalier.") && d.claim_blocking),
+            "a Cavalier with no recorded Order is a blank Order slot, not a refusal: {:?}",
             bare.computation.diagnostics
+        );
+        let mut unknown = cavalier(1);
+        unknown.chosen.selected_choices.push(SelectedChoice {
+            choice_set_id: CAVALIER_ORDER_CHOICE_ID.to_owned(),
+            selection_id: "order:lion".to_owned(),
+        });
+        assert!(
+            build_pilot_headless_receipt(&unknown).computation.diagnostics.iter().any(|d| d.id
+                == "class_feature.apg.cavalier.order_powers.unsupported"
+                && d.claim_blocking),
+            "an Order recorded that the engine does not model still refuses"
         );
 
         let mut sworn = cavalier(1);
@@ -4224,11 +4373,12 @@ mod swashbuckler_finesse_tests {
 }
 
 
-/// Brief 1 F7 (tranche-17-ui): the Hunter's spells-known quota per spell level, the Create screen's
-/// picker quota. `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
+/// The Hunter's spells known per spell level, and the Create screen's picker quota.
+/// `acg_classes.lst:144-163` `KNOWN:` (pinned PCGen oracle), whose own comment
 /// (`acg_classes.lst:143`) says the column is "1 higher than in the book for levels 1+ because all
-/// the Summon Nature's Ally spells are automatically known in addition" -- so the freely chosen
-/// quota is `KNOWN - 1` at spell levels 1+, and `KNOWN` for orisons.
+/// the Summon Nature's Ally spells are automatically known in addition". The `spells_known` row is
+/// the whole number known (the column); the `spells_known.automatic` row is the one Summon Nature's
+/// Ally of each level 1+, which the picker takes off its quota.
 #[cfg(test)]
 mod hunter_spells_known_quota_tests {
     use super::HUNTER_CLASS_ID;
@@ -4254,16 +4404,25 @@ mod hunter_spells_known_quota_tests {
         rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
-    #[test]
-    fn a_level_1_hunter_chooses_four_orisons_and_two_first_level_spells() {
-        let rows = known(1);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(2), None), "{rows:?}");
+    fn automatic(rows: &[(String, i16)], spell_level: u8) -> Option<i16> {
+        let id = format!("class_chassis.hunter.spontaneous.spells_known.automatic.spell_level_{spell_level}");
+        rows.iter().find(|(row, _)| *row == id).map(|(_, v)| *v)
     }
 
     #[test]
-    fn a_level_4_hunter_reads_the_known_column_less_its_summon_natures_ally() {
-        // acg_classes.lst:147 `KNOWN:6,5,3`.
-        let rows = known(4);
-        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(6), Some(4), Some(2)), "{rows:?}");
+    fn a_level_1_hunter_knows_four_orisons_and_three_first_level_spells_one_of_them_summon_natures_ally() {
+        let rows = known(1);
+        assert_eq!((at(&rows, 0), at(&rows, 1), at(&rows, 2)), (Some(4), Some(3), None), "{rows:?}");
+        assert_eq!((automatic(&rows, 0), automatic(&rows, 1), automatic(&rows, 2)), (None, Some(1), None), "{rows:?}");
+    }
+
+    #[test]
+    fn a_level_14_hunter_knows_the_known_column_with_a_summon_natures_ally_at_each_level_1_to_5() {
+        // acg_classes.lst: level 14 `KNOWN:6,7,7,6,5,4`; PCGen prints 7, 7, 6, 5, 4 at levels 1-5.
+        let rows = known(14);
+        let total: Vec<_> = (0..=6).map(|level| at(&rows, level)).collect();
+        assert_eq!(total, [Some(6), Some(7), Some(7), Some(6), Some(5), Some(4), None], "{rows:?}");
+        let auto: Vec<_> = (0..=6).map(|level| automatic(&rows, level)).collect();
+        assert_eq!(auto, [None, Some(1), Some(1), Some(1), Some(1), Some(1), None], "{rows:?}");
     }
 }

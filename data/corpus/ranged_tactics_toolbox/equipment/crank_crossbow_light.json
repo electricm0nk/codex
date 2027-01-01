@@ -1,0 +1,91 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 250.0,
+    "description": "With 50 feet of silk rope and a barbed bolt, gain a +2 bonus on grapple checks to pull the target toward you. With 50 feet of silk rope and a grappling bolt, gain a +2 bonus on Climb checks.",
+    "key": "Crank Crossbow (Light)",
+    "name": "Crank Crossbow (Light)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Light Crank Crossbow"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Crank Crossbow (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Ranged.Exotic.Projectile.Standard.Piercing.Crossbow"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bolt"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHandsOnly"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "With 50 feet of silk rope and a barbed bolt, gain a +2 bonus on grapple checks to pull the target toward you. With 50 feet of silk rope and a grappling bolt, gain a +2 bonus on Climb checks."
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 28,
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_arms_armor.lst",
+    "record_key": "Crank Crossbow (Light)",
+    "sha256": "e46bbfb449a74e47ae5bae39dcbba31dda3bf904ac12127ed12f339a558711a7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "key": "Lore Warden ~ Expertise",
+    "class": "Fighter",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Hair's Breadth",
+    "class": "Fighter",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Know Thy Enemy",
+    "class": "Fighter",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Know Weakness",
+    "class": "Fighter",
+    "level": 19,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Maneuver Mastery",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Scholastic",
+    "class": "Fighter",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  },
+  {
+    "key": "Lore Warden ~ Swift Lore",
+    "class": "Fighter",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities_class.lst",
+      "sha256": "7612a9b2868064ffa34917b0e36b88402bb4ced6661ad32e3b9c28963f372b36",
+      "line": 253
+    }
+  }
+]

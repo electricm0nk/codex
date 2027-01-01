@@ -1,0 +1,20 @@
+{
+  "schema": "manifest.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "maker is required: the sheet foot and the info screen print it"
+  },
+  "instance": {
+    "pack_id": "lantern-road",
+    "name": "Lantern Road",
+    "version": "0.1.0",
+    "rules_version": "1.0",
+    "engine": "formula-sheet",
+    "license": "Free to copy and share.",
+    "kinds": {
+      "ability": 3,
+      "derived_value": 2
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 400.0,
+    "description": "Injury; Fort DC 17; Freq 1 rnd. (6); Effect 1d6 Str dmg and scented for 10 minutes/1d3 Str dmg; Cure 1 save",
+    "key": "Poison (Bloodbrain Venom)",
+    "name": "Poison (Bloodbrain Venom)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "400"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 17; Freq 1 rnd. (6); Effect 1d6 Str dmg and scented for 10 minutes/1d3 Str dmg; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118/ap118_equip.lst",
+    "record_key": "Poison (Bloodbrain Venom)",
+    "sha256": "407918c1d7723c4c519c43511134ddac7100d69aeb91895a98b118520230208a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

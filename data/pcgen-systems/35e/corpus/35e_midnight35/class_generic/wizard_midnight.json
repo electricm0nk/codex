@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wizard (Midnight)",
+    "name": "Wizard (Midnight)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wizard"
+      },
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardMidnightLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardMidnightLvl|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 278,
+        "head": "CLASS:Wizard (Midnight)",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE.Metamagic"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE.ItemCreation"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Magecraft (Hermetic)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=10,Spellcraft=10"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "13,Arcane=1"
+          }
+        ]
+      },
+      {
+        "line": 280,
+        "head": "CLASS:Wizard (Midnight)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Speak Language|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 282,
+        "head": "CLASS:Wizard (Midnight)",
+        "raw_tokens": [
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wizard (Midnight)|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spell Pool|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellEnergy|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellcasterLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard Midnight ~ Wizardcraft"
+          }
+        ]
+      },
+      {
+        "line": 288,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard Midnight ~ Efficient Study"
+          }
+        ]
+      },
+      {
+        "line": 289,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ItemCreation,TYPE=Metamagic"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ItemCreation,TYPE=Metamagic"
+          }
+        ]
+      },
+      {
+        "line": 292,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ItemCreation,TYPE=Metamagic"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Spellcasting"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 276,
+    "record_key": "Wizard (Midnight)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

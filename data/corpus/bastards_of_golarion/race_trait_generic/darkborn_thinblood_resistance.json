@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Darkborn ~ Thinblood Resistance",
+    "name": "Thinblood Resistance",
+    "description": "Darkborn are accustomed to torture at the hands of their drow forebears, and gain a +2 racial bonus on Fortitude saves against poison and disease, including magical diseases. Darkborn also gain the poison use ability and never risk accidentally poisoning themselves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Thinblood Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Thinblood Resistance],[!PREFACT:1,ABILITIES,HalfElf_ReplaceElvenImmunities=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Elf ~ Half-Drow"
+      },
+      {
+        "key": "DESC",
+        "value": "Darkborn are accustomed to torture at the hands of their drow forebears, and gain a +2 racial bonus on Fortitude saves against poison and disease, including magical diseases. Darkborn also gain the poison use ability and never risk accidentally poisoning themselves."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the elven immunities racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Thinblood Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|NORMAL|Darkborn ~ Poison Use"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FortSave_vs_Disease,FortSave_vs_Poison|2|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceElvenImmunities|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 16,
+    "record_key": "Darkborn ~ Thinblood Resistance"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

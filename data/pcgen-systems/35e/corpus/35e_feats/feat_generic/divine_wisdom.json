@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Divine Wisdom",
+    "name": "Divine Wisdom",
+    "description": "You are blessed with insight from your deity.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Divine=3"
+      },
+      {
+        "key": "PREDOMAIN",
+        "value": "1,Knowledge"
+      },
+      {
+        "key": "DESC",
+        "value": "You are blessed with insight from your deity."
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_magic.lst",
+    "sha256": "11193149dcd201d574a1813b3dd5b4f38df2c6bcf86296554e5bedaac49c74f3",
+    "line": 96,
+    "record_key": "Divine Wisdom"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Golem Armor",
+    "name": "Golem Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30,Fly,90,Swim,60"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|16|TYPE=NaturalArmor.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|13"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Closed Environment|Heightened Senses|Magic Immunity|Soul Gem|SPIKES~GA|Synchronize"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d8|Wing Blades,Weapon.Natural.Melee.Slashing,*2,1d12|Spikes,Weapon.Natural.Ranged.Piercing,*2,1d8"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Construct:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Construct"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "20,30,32"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_race.lst",
+    "sha256": "d3f87f68a1d4d81494914d4b8b548f6d9df9ba753d8a36134d70a86284cef548",
+    "line": 8,
+    "record_key": "Golem Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

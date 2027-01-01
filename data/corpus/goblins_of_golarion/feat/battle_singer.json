@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Battle Singer",
+    "category": "General",
+    "name": "Battle Singer",
+    "description": "Your battle songs can drive your fellow goblins to new heights of frenzy. When using bardic performance to inspire courage in allies, you can choose to sing in Goblin. Allies who do not speak Goblin gain no benefits from this performance. Allied goblins who hear your battle songs become more energetic and brave, and thus add the bonus granted by your inspire courage ability to all saving throws as a morale bonus.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance",
+      "PREFACT:1,TEMPLATES,IsGoblin=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_feats.lst",
+    "sha256": "ef4b8f54744e29d5425a73f32464d508940ae6d8e09668c6a31a551a78514f10",
+    "line": 9,
+    "record_key": "Battle Singer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

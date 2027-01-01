@@ -1,0 +1,182 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:57Z",
+  "data": {
+    "key": "Tempest",
+    "name": "Tempest",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|floor(classlevel(\"APPLIEDAS=NONEPIC\")/3)+floor(classlevel(\"APPLIEDAS=NONEPIC\")/5)+floor(classlevel(\"APPLIEDAS=NONEPIC\")/8)|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|max((classlevel(\"APPLIEDAS=NONEPIC\")-1)/2,0)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Tem"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 24,
+        "head": "CLASS:Tempest",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Nerves o' Steel"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Local)=3,Sense Motive=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "CLASS:Tempest",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Concentration|TYPE=Craft|Gamblin'|Hexslingin'|Hide|Knowledge (Local)|Knowledge (Occult)|Move Silently|Perform|TYPE=Profession|Ride|Sense Motive|Spot|Swim"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "CLASS:Tempest",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Tempest|CL"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Tempest"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Keen %|TempestKeen"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive,Spot|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TempestKeen|(CL+1)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TempestKeen|0"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Light Sleeper %|LightSleeper"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LightSleeper|CL/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "LightSleeper|0"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive,Spot|2"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive,Spot|2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_classes.lst",
+    "sha256": "38f84db39c07c93846e160f831c30d19a7dd2e010f5da4f7e7581987147ca463",
+    "line": 22,
+    "record_key": "Tempest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

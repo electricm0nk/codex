@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Storm Shield (Small/Steel)",
+    "name": "Storm Shield (Small/Steel)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Shield (Light)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Shield.Standard.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "14150"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants +4 to saves against electricity"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_armorshields.lst",
+    "sha256": "1c883421d2a652398ef4efbf10bb4be670d9f9eea88d9d769c82cc0ef14a81db",
+    "line": 7,
+    "record_key": "Storm Shield (Small/Steel)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

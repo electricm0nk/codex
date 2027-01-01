@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Leg",
+    "name": "Leg",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Limb"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Mutation,Additional Limb Development (Leg)"
+      },
+      {
+        "key": "SAB",
+        "value": "Extra Leg (x%) (+5' to Base Speed, +2 to Balance each)|AdditionalLimbLeg"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AdditionalLimbLeg|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|(5*AdditionalLimbLeg)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance|(2*AdditionalLimbLeg)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AdditionalLimbLeg|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 378,
+    "record_key": "Leg"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

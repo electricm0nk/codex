@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Extend Cover",
+    "name": "Extend Cover",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "SpyAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Extend Cover (1 other character)|PREVAREQ:ExtendCoverNum,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Extend Cover (5 other characters)|PREVARGTEQ:ExtendCoverNum,2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExtendCoverNum|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExtendCoverNum|(var(\"CL=Spy\")/2)-1|PRECLASS:1,Spy=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExtendCoverNum|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.122"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 346,
+    "record_key": "Extend Cover"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

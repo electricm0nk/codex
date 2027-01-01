@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Restoration",
+    "name": "Restoration",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Heal|2|TYPE=Divine"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain +2 divine bonus to all Heal skill checks."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Restoration=1|Obscuring Mist|Restoration=2|Deathwatch|Restoration=3|Restoration (Lesser)|Restoration=4|Remove Blindness/Deafness|Restoration=5|Restoration|Restoration=6|Stone to Flesh|Restoration=7|Restoration (Greater)|Restoration=8|Holy Aura|Restoration=9|True Resurrection"
+      }
+    ],
+    "description": "You gain +2 divine bonus to all Heal skill checks."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_domains.lst",
+    "sha256": "ef3f958565a1b138f9a21c90df51a2091ba2a6c50049ffe75dfaf40ef57f6ecc",
+    "line": 6,
+    "record_key": "Restoration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,11 @@
+{
+  "schema": "kinds/slot_container.schema.json",
+  "instance": {
+    "kind": "slot_container",
+    "name": "Pack Frame",
+    "slots": 4,
+    "accepts": [
+      "item"
+    ]
+  }
+}

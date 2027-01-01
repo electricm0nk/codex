@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "w/o Celestial Wings",
+    "name": "w/o Celestial Wings",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates.lst",
+    "sha256": "74d4e10374dde365b42aee85da34d87880e2446fecc6b41b4da374eca0cfc4f9",
+    "line": 20,
+    "record_key": "w/o Celestial Wings"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 120830.0,
+    "description": null,
+    "key": "Equalizer Shield",
+    "name": "Equalizer Shield",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Magic.Wondrous.Tower"
+      },
+      {
+        "key": "COST",
+        "value": "120830"
+      },
+      {
+        "key": "WT",
+        "value": "23"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Mithril ~ Shield.Special Ability ~ +1 ~ Shield"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ],
+    "weight_lbs": 23.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+    "record_key": "Equalizer Shield",
+    "sha256": "bc30432d4df42413eeeb9a1b28c71af2cc9c4d98ffda96def735dd5786ffa4ef"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Mobile Stronghold",
+    "category": "Combat",
+    "name": "Mobile Stronghold",
+    "description": "You can use your tower shield to block magical attacks. While using a tower shield, you do not suffer a penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you use a tower shield to gain total cover, you also gain partial cover (and grant partial cover to adjacent allies) against spells passing through the selected edge of your space. Also, while using this style, you can gain total cover against a single attack made against you as an immediate or swift action.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Mobile Bulwark Style,Mobile Fortress,Shield Focus",
+      "PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency",
+      "PRETOTALAB:7",
+      "PREVARGTEQ:PreStatScore_STR,17"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 23,
+    "record_key": "Mobile Stronghold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

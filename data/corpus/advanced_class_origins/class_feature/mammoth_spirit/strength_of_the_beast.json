@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Mammoth Spirit ~ Strength of the Beast",
+    "name": "Strength of the Beast",
+    "class": "Shaman",
+    "description": "The shaman gains a %1 enhancement bonus to her Strength score.|ShamanMammothStrengthOfTheBeastBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mammoth Spirit ~ Strength of the Beast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanMammothStrengthOfTheBeastBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman gains a %1 enhancement bonus to her Strength score.|ShamanMammothStrengthOfTheBeastBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanMammothStrengthOfTheBeastBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanMammothStrengthOfTheBeastBonus|2|PREMULT:2,[PRECLASS:1,Shaman=12],[!PREABILITY:1,CATEGORY=Special Ability,Shaman Wandering Spirit ~ Mammoth]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanMammothStrengthOfTheBeastBonus|2|PRECLASS:1,Shaman=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanMammothStrengthOfTheBeastBonus|2|PRECLASS:1,Shaman=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 295,
+    "record_key": "Mammoth Spirit ~ Strength of the Beast"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

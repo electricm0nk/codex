@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Fey Performance",
+    "category": "General",
+    "name": "Fey Performance",
+    "description": "The wind, trees, and local wildlife join in on your bardic performances. You can enhance your performance with nature's sights and sounds by expending an extra round of bardic performance at the start of the performance. The range of the performance increases by 30 feet. Furthermore, for the purposes of affecting blind and deaf creatures, this performance counts as having both audible and visible components. This feat doesn't function in environments devoid of animal and plant life.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance",
+      "PRETEXT:Bardic performance class ability."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_feats.lst",
+    "sha256": "79bbe813d42825c80cefb2f7ad5df444a0a5d89a01b08ad8982d7547e7aa95bd",
+    "line": 18,
+    "record_key": "Fey Performance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1400.0,
+    "description": "Injury; Fort DC 16; Freq 1 rnd (6); Initial Effect staggered and confused; Secondary Effect 1d2 Dex damage; Cure 1 save. Confused - A creature that fails two consecutive saving throws against this effect is confused.",
+    "key": "Poison (Skinsap Extract)",
+    "name": "Poison (Skinsap Extract)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 16; Freq 1 rnd (6); Initial Effect staggered and confused; Secondary Effect 1d2 Dex damage; Cure 1 save. Confused - A creature that fails two consecutive saving throws against this effect is confused."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 131,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_general.lst",
+    "record_key": "Poison (Skinsap Extract)",
+    "sha256": "4fb71f1e700573133154ba8c7b5d5c638f6601810aece51c5846733d5152bb5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

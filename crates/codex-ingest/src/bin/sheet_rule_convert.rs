@@ -16,7 +16,7 @@
 //! `--dump <dir>` (SD-36 Epic F1 adversarial finding 4, `epic-f-class-completion.md` §3.5): writes
 //! the SAME rendered package `--check` would compare against, but to an arbitrary directory the
 //! caller names -- never `data/sheet_rules` -- so a structural diff
-//! (`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`) can compare a
+//! (`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`) can compare a
 //! full fresh run against the on-disk baseline without a corpus-wide write to the tracked package.
 //!
 //! `--write` (SD-36 Epic F1 re-check round 1, finding 3): the corpus-wide in-place rewrite of the
@@ -224,7 +224,7 @@ mod tests {
         assert!(err.contains("--system requires an operand"), "{err}");
     }
 
-    /// SD-38 E0.1 (`docs/release/SD-38-cyberpunk-red/decisions.md §8, §23`): Cyberpunk RED is a
+    /// SD-38 E0.1 (`docs/stc/stc-38-cyberpunk-red/decisions.md §8, §23`): Cyberpunk RED is a
     /// known system with no PCGen data, so the converter refuses it by name -- never a fallback
     /// to Pathfinder or Starfinder.
     #[test]

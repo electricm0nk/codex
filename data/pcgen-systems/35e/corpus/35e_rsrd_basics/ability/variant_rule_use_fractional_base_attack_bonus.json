@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Variant Rule - Use Fractional Base Attack Bonus",
+    "name": "Variant Rule - Use Fractional Base Attack Bonus",
+    "description": "Uses the Fractional BAB System",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AltRules.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseFractionalBAB|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Uses the Fractional BAB System"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABPoor*1/2|TYPE=ClassBABPoor|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|ClassBABModerate*3/4|TYPE=ClassBABModerate|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseFractionalBAB|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities.lst",
+    "sha256": "2eb2274b5118721c17faa8d0d8a15eeb6bd20935369aa54bd57bbb149ad74c1f",
+    "line": 96,
+    "record_key": "Variant Rule - Use Fractional Base Attack Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

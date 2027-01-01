@@ -1,0 +1,169 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Cooperative Swarmer",
+      "category": "Combat",
+      "name": "Cooperative Swarmer",
+      "description": "You're a team player and help out those normally too large or clumsy to fight in close quarters with you. You can share a square with an ally your size or larger, even if your ally does not have the swarming racial trait. Neither you nor the creature you share a space with count as flanking your targets, but you gain a +2 shield bonus to AC while sharing a square with a larger ally. If you perform an aid another action to aid your ally's attack roll or AC, increase the bonus you provide by 1."
+    },
+    {
+      "key": "Cunning Killer",
+      "category": "General",
+      "name": "Cunning Killer",
+      "description": "You mercilessly dispatch those creatures that you outwit. When you succeed at a Knowledge check to identify a creature with an Intelligence score of 2 or less, you gain a insight bonus on attack and damage rolls against that creature for rounds."
+    },
+    {
+      "key": "Empty Threats",
+      "category": "General",
+      "name": "Empty Threats",
+      "description": "You have a gift for making authentic-sounding threats you never intend to follow through on. You can use the Bluff skill to demoralize opponents in combat instead of Intimidate. You can attempt a Bluff check in place of an Intimidate check when using the Dazzling Display feat and feats that list Dazzling Display as a prerequisite. If you use the Bluff skill to demoralize, you cannot use it to feint until the beginning of your next turn, and vice versa."
+    },
+    {
+      "key": "Entwining Stare",
+      "category": "General",
+      "name": "Entwining Stare",
+      "description": "Your painful stare makes your enemies easier to grab and constrict. When you trigger your painful stare to add damage to an attack with grab, the target takes a -4 penalty to its CMD against the grab's grapple combat maneuver attempt."
+    },
+    {
+      "key": "Graceful Athlete",
+      "category": "General",
+      "name": "Graceful Athlete",
+      "description": "You can use your lean, agile body to scale tall heights. Add your Dexterity modifier instead of your Strength bonus to Climb and Swim checks. If you have a Strength penalty, you must apply both your Strength penalty and your Dexterity modifier. This feat grants no benefit to creatures that already add their Dexterity modifier to Climb and Swim checks (such as all Tiny or smaller creatures)."
+    },
+    {
+      "key": "Human Guise",
+      "category": "General",
+      "name": "Human Guise",
+      "description": "You have the ability to perfectly emulate a human. [NOT IMPLEMENTED] You count as both human and your race for the purpose of taking character options, such as archetypes, feats, spells, traits, and prestige classes. In addition, you count as human for all other effects whenever you would otherwise appear human. For instance, a +1 human bane arrow would deal additional damage to a kitsune with this feat while she was in her human form (as per change shape), but not in her true form."
+    },
+    {
+      "key": "Knotted Nets",
+      "category": "Combat",
+      "name": "Knotted Nets",
+      "description": "You are capable of entangling far greater prey with the help of your allies. If you ready an attack with a net to entangle a creature when an ally of your size who also has this feat attempts to entangle that creature with a net, the two of you can entangle the creature as if you were one size category larger. The entangled creature can attempt to escape both nets as though they were a single net, using the lower of the nets' hit points, hardness (if any), and DCs to break or escape. Only you or your ally can attempt to control the entangled creature's movement with an opposed Strength check, but your ally grants you a +1 bonus on the check. If you work with three other allies of the same size who have this feat, you can entangle a creature as if you were two size categories larger. If you work with seven other allies in this way, you can instead entangle a creature as if you were three size categories larger."
+    },
+    {
+      "key": "Lovable Scoundrel",
+      "category": "General",
+      "name": "Lovable Scoundrel",
+      "description": "You're charming enough that others assume your criminal inclinations are delightful quirks. If you fail a Bluff check to deceive, an Intimidate check to gain a target's cooperation, or a Sleight of Hand check to steal from another creature, you can immediately attempt a Diplomacy check against the same DC as a free action. If you succeed, your target assumes your actions were in jest or just some awkward tengu tradition, and its attitude toward you does not immediately worsen (though later actions can still shift its attitude toward hostile). You can use this feat only once per day per target."
+    },
+    {
+      "key": "Lucky",
+      "category": "General",
+      "name": "Lucky",
+      "description": "Your luck-based abilities seem limitless. You gain additional uses of your chosen luck-based feat."
+    },
+    {
+      "key": "Mobile Acrobat",
+      "category": "General",
+      "name": "Mobile Acrobat",
+      "description": "You harness your acrobatic momentum to quickly propel yourself forward. When attempting an Acrobatics check that would reduce your speed, treat your base speed as 10 feet faster before making speed reductions."
+    },
+    {
+      "key": "Rat Stack",
+      "category": "Combat",
+      "name": "Rat Stack",
+      "description": "You coordinate efficiently in tight spaces. You can occupy the same square with up to two other creatures that also have this feat. If all participants also have the Tunnel Rat feat, up to four creatures can share the same space."
+    },
+    {
+      "key": "Rending Swarm",
+      "category": "Combat",
+      "name": "Rending Swarm",
+      "description": "Together, you and your allies tear through enemies' defenses. You gain a +1 bonus on all melee damage rolls for each allied creature you share a square with that also has this feat. If two or more allies sharing a square have this feat and hit the same adjacent creature in a round, they tear it in different directions, dealing additional damage at the end of the round. This rend attack deals an amount of damage equal to 1d6 + the highest Strength modifier of all qualifying allies in the same square who struck the target this round."
+    },
+    {
+      "key": "Shapechanging Savage",
+      "category": "General",
+      "name": "Shapechanging Savage",
+      "description": "You catch foes off guard when changing your shape. Whenever you use your change shape ability to assume a new form or to return to your true form, you can attempt a Bluff check as a swift action to feint one opponent within 30 feet who witnessed your transformation. You take a -4 penalty on Bluff checks to feint an opponent who is aware that you are a shapechanger. You don't take the usual penalties for feinting a creature of a different type or a creature with an Intelligence score of 1 or 2 when feinting in this manner. [Special] A character with the wild shape class feature counts as having the change shape ability and shapechanger subtype for the purpose of meeting this feat's prerequisites. A character with wild shape can use this feat's benefit whenever she uses wild shape to assume a new form or return to her true form."
+    },
+    {
+      "key": "Squirming Pile",
+      "category": "Combat",
+      "name": "Squirming Pile",
+      "description": "Your body is easily lost in the muddy chaos of fighting as a swarm, making your vital areas difficult to target. While sharing a square with an ally who has this feat, you gain a 25% chance of negating the additional damage from a successful critical hit or sneak attack; if you negate the damage, it is instead rolled normally. This negation chance doesn't stack with similar protection provided by any other source, such as the fortification armor special ability."
+    },
+    {
+      "key": "Startling Shapechange",
+      "category": "General",
+      "name": "Startling Shapechange",
+      "description": "You use your shapechanging abilities in order to demoralize your enemies. You abruptly change shape, startling those who aren't prepared for your reveal. Whenever you use your change shape ability to assume a new form or return to your true form, you can also use Dazzling Display as a free action. Reduce the result of your Intimidate check by 5 against opponents who know that you are a shapechanger. When using Dazzling Display in this manner, you can use the feat without needing a weapon in hand. [Special] A character with the wild shape class feature counts as having the change shape ability and shapechanger subtype for the purpose of meeting this feat's prerequisites. A character with wild shape can use this feat's benefit whenever she uses wild shape to assume a new form or return to her true form."
+    },
+    {
+      "key": "Underfoot",
+      "category": "Combat",
+      "name": "Underfoot",
+      "description": "You clamber in and around your enemies' personal space to devastating effect. Benefit: You are able to share a space with a hostile creature at least one size category larger than you. You gain a +2 shield bonus to your AC while occupying an opponent's space, as well as a +2 bonus on all attack rolls against the creature whose space you share. Creatures you share a square with take a -2 penalty on all concentration checks. Entering a space occupied by an opponent provokes an attack of opportunity. This ability does not stack with similar abilities providing a creature benefits for being in another creature's space, such as a mouser swashbuckler's underfoot attack deed. Special: This feat counts as the Disruptive feat for the purpose of qualifying for other feats that have Disruptive as a prerequisite."
+    },
+    {
+      "key": "Venomous Stare",
+      "category": "General",
+      "name": "Venomous Stare",
+      "description": "Your stare is toxic to your enemies. When you trigger your painful stare, the target immediately becomes envenomed by the following poison: painful stare-injury; save Fort DC ; frequency 1/round for 6 rounds; effect 1d3 Dex; cure 2 saves. Whether your target succeeds at or fails its save, you can't use Venomous Stare against that particular foe for 24 hours."
+    },
+    {
+      "key": "Demon Hunter",
+      "category": "Combat",
+      "name": "Demon Hunter",
+      "description": "You are well-versed in demonic lore. Gain Knowledge and combat bonuses vs. demons. You are well-versed in demonic lore. You gain a +2 bonus on Knowledge (planes) checks to know the powers and abilities of demons. You gain a +2 morale bonus on all attack rolls and a +2 morale bonus on caster level checks to penetrate spell resistance made against creatures with the demon subtype you recognize as demons."
+    },
+    {
+      "key": "Combat Stamina",
+      "category": "Combat",
+      "name": "Combat Stamina",
+      "description": "You stop at nothing to drive your attack home. You gain a stamina pool. After you make an attack roll with a manufactured weapon, unarmed strike, or natural weapon attack with which you are proficient, but before the results are revealed, you can spend up to 5 stamina points. If you do, you gain a competence bonus on the attack roll equal to the number of stamina points you spent. If you miss with the attack, the stamina points you spent are still lost. Special: Since you have a stamina pool, you can spend your stamina points to use any combat tricks associated with combat feats you possess. [Stamina Pool = ]"
+    },
+    {
+      "key": "Extra Stamina",
+      "category": "Combat",
+      "name": "Extra Stamina",
+      "description": "You can push yourself to higher limits. Your stamina pool increases by 3 points. Special: You can select this feat up to three times. Each time you do, your stamina pool grows by 3 points."
+    },
+    {
+      "key": "Extended Combat Meditation",
+      "category": "Combat",
+      "name": "Extended Combat Meditation",
+      "description": "You are able to glean insight from your momentary meditation for longer than most can. Add your Wisdom bonus (if any) to the number of rounds that you gain the benefits of your meditation feats when using Combat Meditation."
+    },
+    {
+      "key": "Greater Meditation Master",
+      "category": "Meditation",
+      "name": "Greater Meditation Master",
+      "description": "You are able to glean insight from your momentary meditation longer than most. When you meditate, you gain a +2 insight bonus instead of a +1 insight bonus. You can split this bonus between any two d20 rolls made over the duration of the feat that you used to meditate, adding +1 to each d20 roll, or using the full bonus on any one d20 roll, adding +2 to that single roll."
+    },
+    {
+      "key": "Mindful Meditation",
+      "category": "Meditation",
+      "name": "Mindful Meditation",
+      "description": "You clear your mind of stress and emotion by focusing on calming breathing exercises. For 24 hours after you meditate, you gain a bonus on Will saving throws against charm, compulsion, emotion, and fear effects, and increase the Bluff DC to feint you and the Intimidate DC to demoralize you by ."
+    },
+    {
+      "key": "Mindfulness Mastery",
+      "category": "Meditation",
+      "name": "Mindfulness Mastery",
+      "description": "The act of meditation allows you to steel your mind against mental attacks. For 24 hours after you meditate, whenever you fail your saving throw against a charm, compulsion, emotion, or fear effect, you can attempt a new saving throw again 1 round later at the same DC. You get only this one extra chance to succeed at your saving throw."
+    },
+    {
+      "key": "Sensory Control",
+      "category": "Meditation",
+      "name": "Sensory Control",
+      "description": "Meditation focuses your powers of observation. Benefit: For 24 hours after you meditate, you gain low-light vision and scent, as per the universal monster abilities. If you already have low-light vision, you gain the ability to see three times as far as a human in conditions of dim light for 24 hours. If you already have scent, the range at which you detect smells using scent doubles for 24 hours (60 feet normally, 30 feet upwind, and 120 feet downwind). [Special - NOT IMPLEMENTED] A monk with this feat can select Improved Blind-Fight as a bonus feat beginning at 6th level, and Greater Blind-Fight as a bonus feat beginning at 10th level. He doesn't need to meet the prerequisites of those feats."
+    },
+    {
+      "key": "Fox Shape",
+      "category": "General",
+      "name": "Fox Shape",
+      "description": "You can change into a fox in addition to your other forms You can take the form of a fox whose appearance is static and cannot be changed each time you assume this form. Your bite attack's damage is reduced to 1d3 points of damage on a hit, but you gain a +10 racial bonus on Disguise checks made to appear as a fox. Changing from kitsune to fox shape is a standard action. This ability otherwise functions as beast shape II, and your ability scores change accordingly."
+    }
+  ]
+}

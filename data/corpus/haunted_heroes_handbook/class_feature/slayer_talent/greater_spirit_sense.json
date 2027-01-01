@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Slayer Talent ~ Greater Spirit Sense",
+    "name": "Greater Spirit Sense",
+    "class": "Slayer",
+    "description": "A spiritslayer who selects this talent gains Greater Blind-Fight as a bonus feat, ignoring its prerequisites. In addition, he adds %1 to his Perception checks to pinpoint the location of ethereal creatures, and once per round he can attempt a Perception check to pinpoint the locations of all invisible creatures within 30 feet of him without needing to take an action.|SlayerLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Greater Spirit Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SlayerTalent.LesserSlayerTalent.Slayer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Slayer Talent ~ Improved Spirit Sense"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SlayerTalentLVL,10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "A spiritslayer who selects this talent gains Greater Blind-Fight as a bonus feat, ignoring its prerequisites. In addition, he adds %1 to his Perception checks to pinpoint the location of ethereal creatures, and once per round he can attempt a Perception check to pinpoint the locations of all invisible creatures within 30 feet of him without needing to take an action.|SlayerLVL/2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Greater Blind-Fight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 148,
+    "record_key": "Slayer Talent ~ Greater Spirit Sense"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

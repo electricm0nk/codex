@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 8000.0,
+    "description": null,
+    "key": "Mockingskull",
+    "name": "Mockingskull",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equip_magic_items.lst",
+    "record_key": "Mockingskull",
+    "sha256": "383281662e1e2faf7758e48cf2cd025f1ab5e75589ed760a4a8d95dae502036d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

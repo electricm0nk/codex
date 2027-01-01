@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Psicrystal (Sympathetic)",
+    "name": "Psicrystal (Sympathetic)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Psicrystal (Sympathetic)",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 43,
+    "record_key": "CATEGORY=Special Ability|Psicrystal (Sympathetic).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

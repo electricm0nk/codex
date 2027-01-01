@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Toad",
+    "name": "Toad",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "D"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5"
+      },
+      {
+        "key": "FACE",
+        "value": "1,1"
+      },
+      {
+        "key": "REACH",
+        "value": "0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Stealth|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-6"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Notice|Stealth"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "CR",
+        "value": "1/10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_races_companion.lst",
+    "sha256": "43d4ed1c1e77f8cd04c85b6ca47ffde3e8f97028e48930c83822700093f20d7f",
+    "line": 47,
+    "record_key": "Toad"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

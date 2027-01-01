@@ -43,8 +43,8 @@ while [ $# -gt 0 ]; do
   shift $(($# > 1 ? 2 : 1))
 done
 
-NOTES_FILE="${RELEASE_NOTES_PATH:-$RELEASE_NOTES_REPO_PATH}"
-MANIFEST_FILE="${TRANCHE_MANIFEST_PATH:-$DEFAULT_TRANCHE_MANIFEST_PATH}"
+NOTES_FILE="${RELEASE_NOTES_PATH:-$(current_notes_path)}"
+MANIFEST_FILE="${TRANCHE_MANIFEST_PATH:-}"
 
 # G_ALPHA_RELEASE_EXISTS -- a published (non-draft) alpha release for the
 # develop candidate must exist.

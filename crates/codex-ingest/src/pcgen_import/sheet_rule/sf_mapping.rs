@@ -24,7 +24,7 @@ use serde::Deserialize;
 
 /// Repo-relative path of the table (the E3 row's `artifacts/epic_3/**`; E3.3 fixed the path).
 pub const SF_MAPPING_TABLE: &str =
-    "docs/release/SD-37-starfinder-1e/artifacts/epic_3/token-mapping/sf-mapping-table.v1.json";
+    "data/token_mapping/sf-mapping-table.v1.json";
 
 #[derive(Debug, Clone, Deserialize)]
 pub struct SfMappingTable {

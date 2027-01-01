@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Savant_PoS",
+    "name": "Savant_PoS",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PREABILITY",
+        "value": "2,CHECKMULT,CATEGORY=Special Ability,Skill Mastery(Decipher Script,Diplomacy,Disguise,Gather Information,Bluff,Search,Spot,Innuendo,Sense Motive)"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Slippery Mind"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Alertness,Skill Focus(Decipher Script,Diplomacy,Disguise,Gather Information,Bluff,Search,Spot,Innuendo,Sense Motive)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "9,Decipher Script=8,Diplomacy=8,Disguise=8,Gather Information=8,Bluff=10,Search=10,Spot=10,Innuendo=15,Sense Motive=15"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 188,
+        "head": "CLASS:Savant_PoS",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|TYPE=Knowledge|Listen|Mimic Voice|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Scry|Search|Sense Motive|Spellcraft|Spot|Swim|Tumble|Urban Lore|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Savant_PoS I|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "VeiledLore|0"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Savant_PoS II|1"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Savant_PoS III|1"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Savant_PoS IV|1"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Savant_PoS V|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_legendary.lst",
+    "sha256": "6b5672288a6e93d969a381ea7301696cb18c47748558cc771e8079ec2683d02a",
+    "line": 186,
+    "record_key": "Savant_PoS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

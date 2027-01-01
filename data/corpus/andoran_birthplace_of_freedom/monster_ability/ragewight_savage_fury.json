@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ragewight ~ Savage Fury",
+    "delivery": "Extraordinary",
+    "description": "A ragewight can trigger a savage fury as a free action. It can use this fury for 24 rounds each day. These rounds don't need to be consecutive. The ragewight gains a +6 profane bonus to its Strength and Charisma and a +3 profane bonus on Will saves when using this fury. When a ragewight ends its fury, it is staggered for 1d4 rounds and can't resume its fury during this time. This ability otherwise functions as the greater rage barbarian class feature, treating the ragewight's racial Hit Dice as its barbarian level for the purposes of rage and any rage powers. NOTE: Stats given are for during a savage fury. Typical rage powers are animal fury, intimidating glare, knockback, superstition (+4 morale bonus vs. spells, supernatural abilities, and spell-like abilities), unexpected strike",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "pi_birthplace_of_freedom:monster_ability:ragewight_savage_fury",
+    "name": "Savage Fury",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:ragewight"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 46,
+    "record_key": "Ragewight ~ Savage Fury"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

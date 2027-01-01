@@ -1,0 +1,71 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Variant Tiefling Ability 041",
+    "name": "Spell Resistance",
+    "description": "You possess spell resistance equal to 10 + 1/2 your Hit Dice.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Tiefling Ability 041"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Tiefling Ability 041"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait.Variant Tiefling Ability.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Tiefling_VariantAbility041_SR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You possess spell resistance equal to 10 + 1/2 your Hit Dice."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Tiefling_VariantAbility041_SR|10+TL/2"
+      },
+      {
+        "key": "SR",
+        "value": "Tiefling_VariantAbility041_SR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 230,
+    "record_key": "Variant Tiefling Ability 041"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

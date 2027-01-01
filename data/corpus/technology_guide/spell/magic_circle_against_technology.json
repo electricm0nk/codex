@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:37Z",
+  "data": {
+    "key": "Magic Circle Against Technology",
+    "school": "Abjuration",
+    "level": 4,
+    "description": "All creatures within the area gain the effects of a protection from technology spell. Creatures in the area, or that later enter the area, receive only one attempt to suppress technological effects that are controlling them. If a creature succeed at this save, such effects are suppressed as long as the creature remains in the area. Creatures that leave the area and then return are not protected. Robots receive a saving throw an spell resistance to avoid being kept at bay, but the deflection and resistance bonuses and the protection from mental control apply to non-technological creatures in the area even if a robot succeeds at its saving throw and is thus able to enter the area. This spell is not cumulative with protection from technology and vice versa."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+    "sha256": "ed2d09c42bd86f34faf74c249581c798defd60de966be824f648d3aea3817dda",
+    "line": 10,
+    "record_key": "Magic Circle Against Technology"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Charger ~ Mounted Challenge",
+    "name": "Mounted Challenge",
+    "class": "Charger",
+    "description": "When ridden by a cavalier, chargers gain half of the bonuses and penalties granted by the cavalier's challenge class feature. This ability replaces share spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charger ~ Mounted Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When ridden by a cavalier, chargers gain half of the bonuses and penalties granted by the cavalier's challenge class feature. This ability replaces share spells."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 131,
+    "record_key": "Charger ~ Mounted Challenge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

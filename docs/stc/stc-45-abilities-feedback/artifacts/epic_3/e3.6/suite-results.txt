@@ -1,0 +1,4 @@
+root-suite	8784 passed 0 failed 194 result lines (root.log)
+desktop-suite	1547 passed 0 failed 6 result lines
+desktop-slow-named	verbatim-detail + print_pf_blocks 78 passed 0 failed
+desktop-parity	10 passed 0 failed (committed_characters, pf_cleric/paladin/rogue/goldielocks, operator_file)

@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipwondrousitems_lst_13)",
+    "name": "Codex-Named Unit (equipment_35e_dragons_dragonsequipwondrousitems_lst_13)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Eyegear"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsequipwondrousitems.lst",
+    "sha256": "8036e4db6273a7b19b126947e84694bf3fb5789cedfa51831e5c09ced43bc64a",
+    "line": 13,
+    "record_key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipwondrousitems_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsequipwondrousitems.lst:13"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "[redacted PI] Bloodline (Ardakene)",
+    "name": "[redacted PI] Bloodline (Ardakene)",
+    "description": "You may cast Cure Light Wounds 1/day (no level max)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Ardakene"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Cure Light Wounds,11+WIS"
+      },
+      {
+        "key": "DESC",
+        "value": "You may cast Cure Light Wounds 1/day (no level max)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.163"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_feats.lst",
+    "sha256": "928d815f825cf216f810e0d9ba4095eab98e9bc1e3da069a485d75cba637145e",
+    "line": 18,
+    "record_key": "[redacted PI] Bloodline (Ardakene)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (Gaurok's Iron Fist)",
+    "name": "Covenant Item (Gaurok's Iron Fist)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Gaurok's Iron Fist"
+      },
+      {
+        "key": "TYPE",
+        "value": "Glove.Enhancement.Magic.Specific.Gauntlet"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can only be worn by large humaniods and giants"
+      },
+      {
+        "key": "SPROP",
+        "value": "Acts as Protection from Arrows and prevents up to 50 points of damage per day|PREPCLEVEL:MIN=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 50,
+    "record_key": "Covenant Item (Gaurok's Iron Fist)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

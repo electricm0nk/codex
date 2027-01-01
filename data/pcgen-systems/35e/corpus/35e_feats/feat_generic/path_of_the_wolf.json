@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Path of the Wolf",
+    "name": "Path of the Wolf",
+    "description": "You are independent and fierce, able to fight alone and keep fighting.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "3,DEX=15,CON=13,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are independent and fierce, able to fight alone and keep fighting."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 435,
+    "record_key": "Path of the Wolf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

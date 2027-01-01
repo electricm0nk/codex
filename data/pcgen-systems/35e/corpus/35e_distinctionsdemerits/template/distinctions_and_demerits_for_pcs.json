@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Distinctions and Demerits for PCs",
+    "name": "Distinctions and Demerits for PCs",
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "Distinctions|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Demerits|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Distinctions|Distinctions"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Demerits|Demerits"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Distinctions|TL*4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Demerits|(Distinctions/2)-2"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_templates.lst",
+    "sha256": "54d0e802d4eaff520f506299cec21e1a715e16ecdeda5b7bbe69fd7e30d5e8eb",
+    "line": 6,
+    "record_key": "Distinctions and Demerits for PCs"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

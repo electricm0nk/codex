@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Cleric ~ Spontaneous Casting",
+    "name": "Spontaneous Casting",
+    "description": "A good cleric (or a neutral cleric of a good deity) can channel stored spell energy into healing spells that the cleric did not prepare ahead of time. The cleric can \"lose\" any prepared spell that is not a domain spell in order to cast any cure spell of the same spell level or lower (a cure spell is any spell with \"cure\" in its name).  An evil cleric (or a neutral cleric of an evil deity), can't convert prepared spells to cure spells but can convert them to inflict spells (an inflict spell is one with \"inflict\" in its name). A cleric who is neither good nor evil and whose deity is neither good nor evil can convert spells to either cure spells or inflict spells (player's choice). Once the player makes this choice, it cannot be reversed. This choice also determines whether the cleric turns or commands undead (see below).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric ~ Spontaneous Casting"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Cleric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A good cleric (or a neutral cleric of a good deity) can channel stored spell energy into healing spells that the cleric did not prepare ahead of time. The cleric can \"lose\" any prepared spell that is not a domain spell in order to cast any cure spell of the same spell level or lower (a cure spell is any spell with \"cure\" in its name).  An evil cleric (or a neutral cleric of an evil deity), can't convert prepared spells to cure spells but can convert them to inflict spells (an inflict spell is one with \"inflict\" in its name). A cleric who is neither good nor evil and whose deity is neither good nor evil can convert spells to either cure spells or inflict spells (player's choice). Once the player makes this choice, it cannot be reversed. This choice also determines whether the cleric turns or commands undead (see below)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Spontaneous casting ~ Cure spells|!PREABILITY:1,CATEGORY=ACF,TYPE.ClericSpontaneousCasting|PREABILITY:1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Spontaneous casting ~ Inflict spells|!PREABILITY:1,CATEGORY=ACF,TYPE.ClericSpontaneousCasting|PREABILITY:1,CATEGORY=Special Ability,Rebuke Undead"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Revised (v.3.5) System Reference Document"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "RSRD"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "classesI"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 170,
+    "record_key": "Cleric ~ Spontaneous Casting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

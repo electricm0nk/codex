@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Breath Weapon ~ Cone of Fire",
+    "name": "Breath Weapon ~ Cone of Fire",
+    "description": "%1 ft Cone of Fire %2d%3 Fire DC %4",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Breath Weapon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDamageDie|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 ft Cone of Fire %2d%3 Fire DC %4|BreathWeaponRange|BreathWeaponDice|BreathWeaponDamageDie|BreathWeaponDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|(2*DragonAge)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponRange|(SIZE-1)*10|PRERACE:1,Dragon%"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_monster.lst",
+    "sha256": "6b29dcc4bc73c2ca60ddd70a454b2c22140770c30819bfb9fd57e307421f601e",
+    "line": 311,
+    "record_key": "Breath Weapon ~ Cone of Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

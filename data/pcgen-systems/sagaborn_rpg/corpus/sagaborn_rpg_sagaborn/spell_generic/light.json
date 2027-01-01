@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Light",
+    "name": "Light",
+    "description": "This spell causes an object to glow like a torch, shedding bright light in a 20' radius (and dim light for an additional 20') from the point you touch. The effect is immobile, but it can be cast on a movable object. Light taken into an area of magical darkness does not function. A Light spell (one with the light descriptor) counters and dispels a Darkness spell (one with the darkness descriptor) of an equal or lower level.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=0"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "10 minutes per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell causes an object to glow like a torch, shedding bright light in a 20' radius (and dim light for an additional 20') from the point you touch. The effect is immobile, but it can be cast on a movable object. Light taken into an area of magical darkness does not function. A Light spell (one with the light descriptor) counters and dispels a Darkness spell (one with the darkness descriptor) of an equal or lower level."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 117,
+    "record_key": "Light"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

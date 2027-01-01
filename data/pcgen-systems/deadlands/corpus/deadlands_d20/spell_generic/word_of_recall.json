@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Word of Recall",
+    "name": "Word of Recall",
+    "description": "Teleports the caster back to designated place.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Unlimited"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "The character and objects and willing creatures totaling up to (CASTERLEVEL*50) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates (Harmless object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No or Yes (Harmless object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsuvwxyz"
+      },
+      {
+        "key": "DESC",
+        "value": "Teleports the caster back to designated place."
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+        "line": 1103,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Shaman (DL)=8"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Unlimited"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "The character and objects and willing creatures totaling up to (CASTERLEVEL*50) lb."
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will negates (Harmless object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No or Yes (Harmless object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsuvwxyz"
+      },
+      {
+        "key": "DESC",
+        "value": "Teleports the caster back to designated place."
+      },
+      {
+        "key": "CLASSES",
+        "value": "Shaman (DL)=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_spells.lst",
+    "sha256": "e52ad4fd51595fd62da4bc103fce5bc15ac9654242e14ab78dc3092edcd9f5ff",
+    "line": 611,
+    "record_key": "Word of Recall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

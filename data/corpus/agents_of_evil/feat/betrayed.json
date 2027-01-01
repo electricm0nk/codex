@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Betrayed",
+    "category": "Story",
+    "name": "Betrayed",
+    "description": "Believing in a just cause left you with a knife in your back. Now you hoard your trust in others, rarely sharing it. When you are in a harmful area of effect created by an ally (through a spell or other means), you can roll your saving throw twice and take the better result. If you do so, your shaken trust means you do not provide flanking bonuses to any allies for 1 hour. [Goal] Track down the people who betrayed you, and either bring them to justice or slay them. At the GM’s discretion, certain members of this group can be spared if they provide important information leading to more prominent targets. [Completion Benefit] You grow more confident in reading others, if not exactly more trusting of them. Your allies and enemies no longer provide cover bonuses on attacks you make against other creatures. You also gain a 20% miss chance against any attacks of opportunity made against you, as long as an ally is threatening the creature making the attack.",
+    "prerequisites": [
+      "PRETEXT:You must have had a valuable item (worth at least 1,000 gp per character level) stolen by a former ally, have been left for dead by a former ally, or have the Wrong Enemy background."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst",
+    "sha256": "5dc104f35a0309d87f35a4fb23340b18f0ea533a9ad75d9c1edaed87e5acaa75",
+    "line": 17,
+    "record_key": "Betrayed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

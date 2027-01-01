@@ -1,0 +1,43 @@
+run_tests.sh: running on guest test-01 at c5cb565faa565dc8c8a2d0bac89c01a91fb8dcab plus the uncommitted tree
+    Finished `test` profile [optimized] target(s) in 0.07s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex-b63d3f1d10a568ed)
+
+running 35 tests
+test rules_core::ability_budget::tests::ability_budget_background_every_character_takes_one_region_of_origin_and_a_second_is_refused ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_archetype_replaced_features_match_across_spellings_and_read_as_words ... ok
+test rules_core::ability_budget::tests::ability_budget_background_and_misc_categories_match_the_census ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_an_add_list_is_a_parameter_pick ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_is_granted_two_rage_powers ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_rage_power_options_include_powerful_blow ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_granted_class_owned_pool_lists_a_member_or_is_a_listed_gap ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_cleric_1_is_granted_two_domains_one_the_creation_choice ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_every_member_typed_pool_lists_a_member_to_a_holder_of_its_grant ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_taken_twice_holds_both_spells ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_ninja_2_is_granted_one_ninja_trick_and_ninja_1_none ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_now_serves_the_same_numbers_without_levels ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_rogue_6_is_granted_three_rogue_talents_at_levels_2_4_6 ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_favored_class_counts_only_levels_of_the_favored_class ... ok
+test rules_core::ability_budget::tests::ability_budget_favored_class_the_hit_point_taken_twice_reads_two ... ok
+test rules_core::ability_budget::tests::ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_traits_a_drawback_and_additional_traits_each_grant_more ... ok
+test rules_core::ability_budget::tests::ability_budget_traits_options_carry_qualified_and_the_unmet_reason ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_traits_two_at_level_one_leave_none_and_a_third_is_refused_naming_the_pool ... ok
+test rules_core::ability_budget::tests::ability_budget_traits_two_of_one_category_are_refused_naming_the_category ... ok
+test rules_core::ability_budget::tests::no_ability_category_carries_a_blacklist_term ... ok
+test rules_core::ability_budget::tests::oracle_flame_mystery_lists_revelation_options ... ignored, slow
+test rules_core::ability_budget::tests::ranger_1_lists_favored_enemy_options ... ignored, slow
+test rules_core::ability_budget::tests::sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies ... ignored, slow
+test rules_core::ability_budget::tests::sorcerer_bloodline_pool_is_granted_one_at_level_one ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_vow_monk_can_pick_a_vow ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_resonant_power_opens_at_three_copies_of_its_implement_focus ... ok
+
+test result: ok. 14 passed; 0 failed; 21 ignored; 0 measured; 3294 filtered out; finished in 5.27s
+

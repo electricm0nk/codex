@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Expanded Awareness ~ Enhanced Darkvision",
+    "name": "Expanded Awareness ~ Enhanced Darkvision",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.Extraordinary"
+      },
+      {
+        "key": "PREVISION",
+        "value": "1,Darkvision=ANY"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|DarkVision|30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 25,
+    "record_key": "Expanded Awareness ~ Enhanced Darkvision"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

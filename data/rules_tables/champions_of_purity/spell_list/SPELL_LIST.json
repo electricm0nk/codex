@@ -1,0 +1,95 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "champions_of_purity/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "champions_of_purity",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 10,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Accept Affliction",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "The caster can transfer the effects of afflictions such as curses, diseases, and poisons from the target creature to himself. This spell can also transfer the blinded, deafened, fatigued, nauseated, shaken, and sickened conditions. All aspects of the transferred afflictions (save DCs, remaining duration, removal conditions, and so on) remain the same, but affect the caster instead of the original target. After transferring the affliction or condition, the caster is free to cure it in any way he can."
+    },
+    {
+      "key": "Angelic Aspect",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain low-light vision, darkvision 60, resistance to acid 10, resistance to cold 10, and DR 5/evil, and you sprout white feathered wings allowing you to fly at a speed of 30 feet with average maneuverability. In addition, your natural weapons and any weapons you wield are considered good-aligned for the purpose of overcoming damage reduction."
+    },
+    {
+      "key": "Angelic Aspect (Greater)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain low-light vision; darkvision 60 feet; DR 10/evil; immunity to acid, cold, and petrification; resistance to electricity 10 and fire 10; a +4 racial bonus on saves against poison; and protective aura and truespeech as supernatural abilities for the duration of the spell. Also, your wings give you a fly speed of 60 feet with good maneuverability. Protective aura provides a +4 deflection bonus to AC and a +4 resistance bonus on saving throws against attacks made or effects created by evil creatures to anyone within 20 feet. Otherwise, it functions as a Magic Circle Against Evil and a Lesser Globe of Invulnerability, both with a radius of 20 feet.Truespeech allows you to speak with any creature that has a language, as though using the Tongues spell."
+    },
+    {
+      "key": "Angelic Aspect (Lesser)",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "You take on an aspect of an angelic being, including some of its physical characteristics. You gain low-light vision, resistance to acid 5, resistance to cold 5, and the benefits of Protection from Evil."
+    },
+    {
+      "key": "Archon's Trumpet",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 4,
+      "description": "Upon hearing a booming report, as if from a trumpet archon's mighty horn, all creatures in the area of the burst are paralyzed for 1d4 rounds."
+    },
+    {
+      "key": "Burst of Radiance",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 2,
+      "description": "This spell fills the area with a brilliant flash of shimmering light. Creatures in the area are blinded for 1d4 rounds, or dazzled for 1d4 rounds if they succeed at a Reflex save. Evil creatures in the area of the burst take 1d4 points of damage per caster level (max 5d4), whether they succeed at the Reflex save or not."
+    },
+    {
+      "key": "Chains of Light",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 4,
+      "description": "A creature targeted by this spell is held immobile by glowing golden chains composed of pure light. The creature is paralyzed and held in place, but may attempt a new saving throw each round to end the effect. While held by the golden chains, a creature cannot use any sort of extradimensional travel, such as Astral Projection, Blink, Dimension Door, Ethereal Jaunt, Etherealness, Gate, Maze, Plane Shift, Shadow Walk, Teleport, and similar spells and spell-like abilities. The spell does not affect creatures that are already in ethereal or astral form when the spell is cast."
+    },
+    {
+      "key": "Hymn of Mercy",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 5,
+      "description": "Creature in the spell's area deal only nonlethal damage with all of their weapon attacks. Damage taken by creatures or objects that are not subject to nonlethal damage is not converted to nonlethal and remains lethal damage. The weapons retain all of thetr other normal properties."
+    },
+    {
+      "key": "Hymn of Peace",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 6,
+      "description": "Each time a subject of this spell attempts to attack another creature  or object, or otherwise perform an aggressive or damaging action toward a creature or object, it must attempt a Will save. If the save succeeds, the subject can attack normally. If the save fails, the subject cannot follow through with the attack and loses that part of its action. Creatures not taking violent actions are unaffected by this spell."
+    },
+    {
+      "key": "Touch of Mercy",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": "The target creature deals only nonlethal damage with all of its weapon attacks. Damage taken by creatures or objects that are not subject to nonlethal damage is not converted to nonlethal and remains lethal damage. The weapon retains all of its other normal properties."
+    },
+    {
+      "key": "Martyr's Bargain",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "[redacted PI]"
+    }
+  ]
+}

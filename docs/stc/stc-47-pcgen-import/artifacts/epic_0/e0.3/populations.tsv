@@ -1,0 +1,15 @@
+card	rows	mechanisms
+E4.13b	19	skill-parts-no-engine-row:19
+E4.13d	13	armour-check-penalty:7,armour-or-shield-bonus-of-an-item:3,armour-and-shield-lines-no-engine-row:2,armour-or-load-slows-speed:1
+E4.13e	89	gear-weight-not-read:57,load-and-carried-weight-no-engine-row:32
+E4.13f	21	weapon-attack-total:21
+E4.13g	68	special-ability-no-engine-row:53,feat-only-codex-holds:5,feat-target-not-resolved:4,class-granted-bonus-feats:3,feat-target-only-codex-holds:3
+E4.13h	17	per-spell-numbers-no-engine-row:7,spell-only-codex-holds:6,casting-no-engine-row:2,class-spell-not-imported:2
+E4.13j	7	natural-armour-bonus:3,worn-item-skill-bonus:3,item-granted-skill-ranks:1
+E4.13k	3	class-speed-bonus:3
+E4.13l2	59	drone-values-not-on-the-import:59
+E4.13m	7	starfinder-ability-names:5,starfinder-bulk-and-credits:2
+E4.13o	16	weapon-with-no-codex-row:10,weapon-damage-ability:6
+E4.13q	1	psionic-manifesting-numbers:1
+E4.13	16	natural-attack-as-a-gear-line:8,casting-total-unattributed:6,thrown-weapon-line:2
+E4.13l1	100	creature-race-not-on-the-sheet:100

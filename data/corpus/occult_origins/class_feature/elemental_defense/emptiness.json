@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Elemental Defense ~ Emptiness",
+    "name": "Emptiness",
+    "class": "Elemental Defense",
+    "description": "Element void; Type defense (Su); Level ; Burn 0 &nl; Your body becomes an empty husk, fueled by an internal void. You gain negative energy resistance 2, a 5%% chance to ignore critical hits and sneak attacks, and a +1 bonus on Will saves against emotion effects. By accepting 1 point of burn, you can increase the resistance to negative energy by 2, the chance to ignore critical hits and sneak attacks by 5%%, and the bonus on Will saves against emotion effects by 1 until the next time your burn is removed. The chance of ignoring critical hits and sneak attacks granted by this wild talent stacks with the chance granted by elemental overflow to a maximum of 100%%. When you accept burn while using a void wild talent, your bonus on Will saves applies against all mind-affecting effects for 1 round. You can dismiss and restore this effect as an immediate action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Defense ~ Emptiness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Defense Wild Talent"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type defense (Su); Level ; Burn 0"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Your body becomes an empty husk, fueled by an internal void. You gain negative energy resistance 2, a 5%% chance to ignore critical hits and sneak attacks, and a +1 bonus on Will saves against emotion effects. By accepting 1 point of burn, you can increase the resistance to negative energy by 2, the chance to ignore critical hits and sneak attacks by 5%%, and the bonus on Will saves against emotion effects by 1 until the next time your burn is removed. The chance of ignoring critical hits and sneak attacks granted by this wild talent stacks with the chance granted by elemental overflow to a maximum of 100%%. When you accept burn while using a void wild talent, your bonus on Will saves applies against all mind-affecting effects for 1 round. You can dismiss and restore this effect as an immediate action."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 38,
+    "record_key": "Elemental Defense ~ Emptiness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

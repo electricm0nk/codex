@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Forge of Will ~ Negative",
+    "name": "Path of Infusion / Forge of Will / Negative",
+    "description": "(6 CP). You may expend a Channeling attempt to temporarily neutralize (negative energy) the powers of a magical item within 60 feet. Neutralization affects an item with a Caster Level of up to (Intensity) and renders it effectively non-magical for (Magnitude) hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Forge of Will ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_7e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutputOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Hand of the Unmaker"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to temporarily neutralize (negative energy) the powers of a magical item within 60 feet. Neutralization affects an item with a Caster Level of up to (Intensity) and renders it effectively non-magical for (Magnitude) hours."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 151,
+    "record_key": "Path of Infusion ~ Forge of Will ~ Negative"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

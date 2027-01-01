@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Law",
+    "name": "Law",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Aura of Law"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|DESCRIPTOR.Lawful|1|PRERULE:1,SYS_DOMAIN"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AuraLaw|AlignmentAuraBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellListI"
+      },
+      {
+        "key": "DESC",
+        "value": "You cast law spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Law=1|Protection from Chaos|Law=2|Calm Emotions|Law=3|Magic Circle against Chaos|Law=4|Order's Wrath|Law=5|Dispel Chaos|Law=6|Hold Monster|Law=7|Dictum|Law=8|Shield of Law|Law=9|Summon Monster IX"
+      }
+    ],
+    "description": "You cast law spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 17,
+    "record_key": "Law"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

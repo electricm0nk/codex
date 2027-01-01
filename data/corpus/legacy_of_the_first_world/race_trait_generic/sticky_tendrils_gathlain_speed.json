@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:40Z",
+  "data": {
+    "key": "Sticky Tendrils ~ Gathlain ~ Speed",
+    "name": "Normal Speed",
+    "description": "Gathlains with sticky tendrils have a base speed of 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sticky Tendrils ~ Gathlain ~ Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Gathlain Racial Trait.SpecialQuality.Racial Speed"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,ABILITIES,Gathlain_ReplaceSpeed=True"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MOVEBASE|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Gathlains with sticky tendrils have a base speed of 30 feet."
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MOVEBASE|30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_race_uw.lst",
+    "sha256": "24d6a275e739f011671c84510bbf32814fe9070d7e26fa6911890908a29b9fd5",
+    "line": 21,
+    "record_key": "Sticky Tendrils ~ Gathlain ~ Speed"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

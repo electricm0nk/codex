@@ -1,0 +1,87 @@
+{
+ "card": "E4.13n2",
+ "run": "B2",
+ "rows": [
+  {
+   "id": "20261209T182635Z-2011509",
+   "stage": "RED",
+   "sha": "f948268f3e",
+   "command": "cd apps/desktop/src-tauri && cargo test --locked specialt",
+   "exit": 101,
+   "passed_line": "test result: FAILED. 1 passed; 2 failed; 0 ignored; 0 measured; 1576 filtered out",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/red-desktop.log"
+  },
+  {
+   "id": "20261209T183332Z-2087460",
+   "stage": "clippy",
+   "sha": "f948268f3e+uncommitted GREEN",
+   "command": "cd apps/desktop/src-tauri && cargo clippy --locked --tests",
+   "exit": 0,
+   "passed_line": "Finished dev profile, no warning or error lines",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/clippy-desktop.log"
+  },
+  {
+   "id": "20261209T183522Z-2109526",
+   "stage": "clippy",
+   "sha": "f948268f3e+uncommitted GREEN",
+   "command": "cargo clippy --locked --tests -p codex",
+   "exit": 0,
+   "passed_line": "Finished dev profile, no warning or error lines",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/clippy-root.log"
+  },
+  {
+   "id": "20261209T183622Z-2122902",
+   "stage": "verify",
+   "sha": "3dd7bcb737",
+   "command": "cd apps/desktop && npm ci && npm run typecheck && npm test",
+   "exit": 0,
+   "passed_line": "231/231 test files passed.",
+   "host": "guest test-01",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/npm.log"
+  },
+  {
+   "id": "20261209T183630Z-2124778",
+   "stage": "comparison (card head, lists not yet folded)",
+   "sha": "3dd7bcb737",
+   "command": "PCG_PARITY_OUT=$HAND/parity cd apps/desktop/src-tauri && cargo test --locked --bin codex-desktop -- --include-ignored specialt pcg_import_parity_desktop",
+   "exit": 101,
+   "passed_line": "test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 1563 filtered out",
+   "failures": "pcg_import_parity_desktop_pf_paladin and _pf_rogue: only 'a listed difference is no longer measured' for the 4 population rows (2 each); the fold deletes them",
+   "host": "local: oracle (PCGEN_ORACLE_SHA 7f818006e3)",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/desktop-local.log"
+  },
+  {
+   "id": "20261209T194615Z-2693328",
+   "stage": "comparison",
+   "sha": "6964ac3745",
+   "command": "cargo test --locked -p codex-ingest --test pcg_import_parity -- --include-ignored",
+   "exit": 0,
+   "passed_line": "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out",
+   "host": "local: oracle",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/root-parity-local.log"
+  },
+  {
+   "id": "20261209T195025Z-2730740",
+   "stage": "verify",
+   "sha": "6964ac3745 (+ uncommitted retro event file only)",
+   "command": "cargo test --locked --no-fail-fast -p codex",
+   "exit": 0,
+   "passed_line": "17 test result lines, all ok: 6970 passed, 0 failed (awk sum of $4/$6)",
+   "host": "guest test-02",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/root-codex.log"
+  },
+  {
+   "id": "20261209T195551Z-2799412",
+   "stage": "verify",
+   "sha": "6964ac3745 (+ uncommitted retro event file only)",
+   "command": "cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast",
+   "exit": 0,
+   "passed_line": "6 test result lines, all ok: 1590 passed, 0 failed (awk sum)",
+   "host": "guest test-02",
+   "log": "/home/ubuntu/cargo-target/stc47-handoff/B2/e4.13n2/logs/desktop-full.log"
+  }
+ ]
+}

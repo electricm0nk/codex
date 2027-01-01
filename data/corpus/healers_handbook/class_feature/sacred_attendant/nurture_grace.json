@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Attendant ~ Nurture Grace",
+    "name": "Nurture Grace",
+    "class": "Cleric",
+    "description": "The sacred attendant can coax forth the charm and beauty within a willing, touched creature as a standard action. For 1 round, the subject gains a +%1 enhancement bonus on Charisma checks and Charisma-based skill checks. The sacred attendant can spend two uses of this ability to instead counsel a subject for 10 minutes; in this case, the ability's duration lasts for 1 day. The sacred attendant can use this ability %2 times per day.|max((classlevel(\"Cleric\")/2),1)|NutureGraceTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Attendant ~ Nurture Grace"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Features.SacredAttendantClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NutureGraceTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The sacred attendant can coax forth the charm and beauty within a willing, touched creature as a standard action. For 1 round, the subject gains a +%1 enhancement bonus on Charisma checks and Charisma-based skill checks. The sacred attendant can spend two uses of this ability to instead counsel a subject for 10 minutes; in this case, the ability's duration lasts for 1 day. The sacred attendant can use this ability %2 times per day.|max((classlevel(\"Cleric\")/2),1)|NutureGraceTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NutureGraceTimes|3+WIS"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 202,
+    "record_key": "Sacred Attendant ~ Nurture Grace"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

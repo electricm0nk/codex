@@ -1,0 +1,47 @@
+[
+  {
+    "key": "Sapper ~ Destructive Dismantle",
+    "class": "Rogue",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+      "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+      "line": 59
+    }
+  },
+  {
+    "key": "Sapper ~ Fence",
+    "class": "Rogue",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+      "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+      "line": 59
+    }
+  },
+  {
+    "key": "Sapper ~ Sapping",
+    "class": "Rogue",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+      "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+      "line": 59
+    }
+  }
+]

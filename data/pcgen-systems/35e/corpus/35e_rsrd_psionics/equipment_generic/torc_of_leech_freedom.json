@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:23Z",
+  "data": {
+    "key": "Torc of Leech Freedom",
+    "name": "Torc of Leech Freedom",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic.Universal.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "12000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "resist up to two uses of Power Leech per day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_equip.lst",
+    "sha256": "ee850ecc645aa11c2141e634000009f03791ca2fddac722ceaf34c432e75b01f",
+    "line": 127,
+    "record_key": "Torc of Leech Freedom"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

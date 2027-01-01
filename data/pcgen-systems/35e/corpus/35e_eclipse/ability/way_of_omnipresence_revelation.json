@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Omnipresence ~ Revelation",
+    "name": "Way of Omnipresence / Revelation",
+    "description": "(+6 CP, requires The Spark Within). Revelation is used for large-scale conversion of groups to your cause or religion. It does not compel individuals, but the effects are noticeable on a grand level involving thousands. First, you must a select a target, usually a society, class, or subculture of no less than 500 people and no more than 5000. You spend 6 DP, and roll percentile dice. The dice indicate the percentage of followers you convert. Note that doing this is an open invitation to reprisals from other lords, and the individuals in question will not at first be particularly loyal or faithful. If you don't deliver better conditions or otherwise please the targets, they will revert to their original attitudes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Omnipresence ~ Revelation"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_2f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.WayOfOmnipresence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Omnipresence ~ The Spark Within"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires The Spark Within). Revelation is used for large-scale conversion of groups to your cause or religion. It does not compel individuals, but the effects are noticeable on a grand level involving thousands. First, you must a select a target, usually a society, class, or subculture of no less than 500 people and no more than 5000. You spend 6 DP, and roll percentile dice. The dice indicate the percentage of followers you convert. Note that doing this is an open invitation to reprisals from other lords, and the individuals in question will not at first be particularly loyal or faithful. If you don't deliver better conditions or otherwise please the targets, they will revert to their original attitudes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 218,
+    "record_key": "Way of Omnipresence ~ Revelation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

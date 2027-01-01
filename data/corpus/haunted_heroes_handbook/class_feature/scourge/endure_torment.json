@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Scourge ~ Endure Torment",
+    "name": "Endure Torment",
+    "class": "Scourge",
+    "description": "A scourge’s phantom gains immunity to pain effects and gains a +4 bonus on saving throws against effects that could cause it to become staggered or stunned.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scourge ~ Endure Torment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.ScourgeClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MasterIsScourge|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A scourge’s phantom gains immunity to pain effects and gains a +4 bonus on saving throws against effects that could cause it to become staggered or stunned."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MasterIsScourge|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 205,
+    "record_key": "Scourge ~ Endure Torment"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

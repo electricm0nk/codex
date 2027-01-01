@@ -1,0 +1,79 @@
+run_tests.sh: running on guest test-02 at e99a20b55ed6439c408c6d4f8a3ef2f5acbbaf71 plus the uncommitted tree
+   Compiling codex-pack v0.1.0 (/home/ubuntu/trees/stc46-checker/crates/codex-pack)
+    Finished `test` profile [optimized] target(s) in 1.26s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/codex_pack-f7f4db5caf19726c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/manifest.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/manifest-bea42e1b38b7bf20)
+
+running 16 tests
+test manifest_absent_member_is_refused ... ok
+test manifest_blank_maker_is_refused_as_missing ... ok
+test manifest_licence_as_spdx_and_text_passes ... ok
+test manifest_blank_licence_text_is_refused_as_missing ... ok
+test manifest_missing_licence_is_refused_with_its_message ... ok
+test manifest_missing_maker_is_refused_with_its_message ... ok
+test manifest_not_json_is_refused ... ok
+test manifest_good_passes_and_is_returned ... ok
+test manifest_newer_major_says_update_the_app ... ok
+test manifest_newer_minor_says_update_the_app ... ok
+test manifest_rules_version_constant_equals_the_schema ... ok
+test manifest_older_major_says_the_pack_maker_must_update_it ... ok
+test manifest_reports_every_error_not_the_first ... ok
+test manifest_older_minor_of_the_same_major_passes ... ok
+test manifest_rules_version_not_major_minor_is_a_schema_error ... ok
+test manifest_schema_examples_hold ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/read.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/read-63efb8657994704e)
+
+running 14 tests
+test read_refuses_a_file_over_the_pack_limit ... ok
+test read_refuses_a_member_name_given_twice ... ok
+test read_accepts_a_good_pack_and_returns_every_member ... ok
+test read_refuses_a_member_missing_from_the_sha_list_and_a_listed_name_that_is_absent ... ok
+test read_refuses_a_member_whose_sha_does_not_match_the_list ... ok
+test read_refuses_a_member_path_with_a_leading_slash ... ok
+test read_refuses_a_member_path_with_a_parent_step ... ok
+test read_refuses_a_pack_without_a_sha_list_or_with_a_malformed_line ... ok
+test read_refuses_a_symbolic_link_and_a_hard_link ... ok
+test read_refuses_a_png_whose_bytes_are_not_png ... ok
+test read_refuses_a_script_member ... ok
+test read_refuses_bytes_that_are_not_a_gzip_tar ... ok
+test read_refuses_an_image_over_the_image_limit ... ok
+test read_refuses_contents_that_unpack_past_the_pack_limit ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+     Running tests/records.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/records-f7e315ea1e7a1b9f)
+
+running 16 tests
+test records_embedded_schemas_are_the_docs_schema_folder ... ok
+test records_every_error_is_reported_not_the_first ... ok
+test records_count_differing_from_the_manifest_is_refused ... ok
+test records_good_kinds_pass_and_return_the_record_total ... ok
+test records_kind_differing_from_its_file_is_refused ... ok
+test records_kind_file_the_manifest_does_not_count_is_refused ... ok
+test records_limit_constant_equals_the_schema ... ok
+test records_kind_without_a_schema_is_held_to_the_envelope ... ok
+test records_kind_the_manifest_counts_without_a_file_is_refused_unless_zero ... ok
+test records_manifest_layout_and_images_are_not_kind_files ... ok
+test records_member_not_json_or_not_an_array_is_refused ... ok
+test records_schema_break_names_member_record_and_field ... ok
+test records_without_a_name_are_labelled_by_index ... ok
+test records_schema_change_in_docs_changes_the_check_without_code_change ... ok
+test records_every_record_example_piece_holds ... ok
+test records_over_the_limit_are_refused ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+   Doc-tests codex_pack
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

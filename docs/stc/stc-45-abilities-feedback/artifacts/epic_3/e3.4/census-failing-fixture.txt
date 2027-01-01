@@ -1,0 +1,7 @@
+rules: 3; unclassified: 1
+UNCLASSIFIED: Strange Grace
+rule	kind	read_by	disposition	chains	records
+Strange Grace	feat	token	UNCLASSIFIED	WEAPONPROF=Club|DAMAGE|CHA-STR	data/corpus/book/feat/strange_grace.json
+Two-handed: 1.5 times Strength	core_rule	rule	applied: damage_total::str_damage_modifier_for (WIELD:TwoHanded)	-	Core Rulebook, Strength Bonus
+Off hand: half Strength	core_rule	rule	applied: damage_total::str_damage_modifier_for (WeaponHandSlot::OffHand); the weapon rows read the primary hand, since no input records a hand	-	Core Rulebook, Strength Bonus
+exit 1

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Fort Bonus ~ Treasure Hunter",
+    "name": "Fort Bonus",
+    "description": "+%1 bonus to Fort vs. Poison",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fort Bonus ~ Treasure Hunter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PoisonSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 bonus to Fort vs. Poison|PoisonSave"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PoisonSave|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "456d66b2b61d8e69268ba8800192df5742c3bb5c9f2a18f149d91e7a33fce921",
+    "line": 30,
+    "record_key": "Fort Bonus ~ Treasure Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

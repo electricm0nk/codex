@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Spear (Cursed Backbiter)",
+    "name": "Spear (Cursed Backbiter)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Spear, Cursed Backbiter"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Shortspear"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Enhancement.Weapon.Melee.Ranged.Thrown.Simple.Standard.Piercing.Spear.Specific.Cursed"
+      },
+      {
+        "key": "COST",
+        "value": "7500"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MagicItemsVI"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|2|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 Shortspear. Damages wielder on a natural 1."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst",
+    "sha256": "96ba07aa564c1d358957a25c5324d4d3bdd0c06721fe6776eaf60c031d3d7eae",
+    "line": 1613,
+    "record_key": "Spear (Cursed Backbiter)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

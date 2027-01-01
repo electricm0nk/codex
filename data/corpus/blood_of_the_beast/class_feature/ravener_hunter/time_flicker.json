@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Time Mystery ~ Time Flicker",
+    "name": "Time Flicker",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can flicker in and out of time, gaining concealment (as the blur spell). You can use this ability for %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterTimeFlickerDuration Each time you activate this ability, you can treat it as the blink spell, though each round spent this way counts as 1 minute of your normal time flicker duration.|PRECLASS:1,Inquisitor=7",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Time Mystery ~ Time Flicker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterTimeRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterTimeFlickerDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can flicker in and out of time, gaining concealment (as the blur spell). You can use this ability for %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterTimeFlickerDuration"
+      },
+      {
+        "key": "DESC",
+        "value": "Each time you activate this ability, you can treat it as the blink spell, though each round spent this way counts as 1 minute of your normal time flicker duration.|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterTimeFlickerDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 558,
+    "record_key": "Ravener Hunter ~ Time Mystery ~ Time Flicker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

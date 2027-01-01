@@ -1,0 +1,13 @@
+test tests::cross_book_key_collisions_are_exactly_the_known_set ... FAILED
+
+failures:
+
+---- tests::cross_book_key_collisions_are_exactly_the_known_set stdout ----
+
+thread 'tests::cross_book_key_collisions_are_exactly_the_known_set' (23791) panicked at crates/codex-ingest/tests/rules_core_feats_all_via_converter.rs:248:9:
+assertion `left == right` failed
+  left: [("Endurance", Crb, Pu), ("Extended Animal Focus", Acg, Uw), ("Feral Combat Training", Uc, Upsi), ("Returning Throw", Upsi, Isr), ("Desert Dweller", Uw, Iswg), ("Strangler", Uc, MonsterCodex), ("Aquatic Combatant", Uw, MeleeTacticsToolbox), ("Aquatic Spell", Uw, MeleeTacticsToolbox), ("One Eye Open", Uw, MeleeTacticsToolbox), ("Equipment Trick", AdventurersArmory2, AdventurersArmory), ("Boon Companion", Uw, AnimalArchive), ("Fencing Grace", Ui, AdvancedClassOrigins), ("Dervish Dance", Iswg, AdvancedClassOrigins), ("Deific Obedience", Isg, OccultOrigins), ("Underfoot", Apg, BloodOfTheBeast), ("Demon Hunter", Iswg, BloodOfTheBeast), ("Combat Stamina", Pu, BloodOfTheBeast), ("Extra Stamina", Pu, BloodOfTheBeast), ("Equipment Trick", AdventurersArmory, PathfinderSocietyFieldGuide)]
+ right: [("Endurance", Crb, Pu), ("Extended Animal Focus", Acg, Uw), ("Feral Combat Training", Uc, Upsi), ("Returning Throw", Upsi, Isr), ("Desert Dweller", Uw, Iswg), ("Strangler", Uc, MonsterCodex), ("Aquatic Combatant", Uw, MeleeTacticsToolbox), ("Aquatic Spell", Uw, MeleeTacticsToolbox), ("One Eye Open", Uw, MeleeTacticsToolbox), ("Equipment Trick", AdventurersArmory2, AdventurersArmory), ("Boon Companion", Uw, AnimalArchive), ("Fencing Grace", Ui, AdvancedClassOrigins), ("Dervish Dance", Iswg, AdvancedClassOrigins), ("Deific Obedience", Isg, OccultOrigins), ("Underfoot", Apg, BloodOfTheBeast), ("Demon Hunter", Iswg, BloodOfTheBeast), ("Combat Stamina", Pu, BloodOfTheBeast), ("Extra Stamina", Pu, BloodOfTheBeast)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+

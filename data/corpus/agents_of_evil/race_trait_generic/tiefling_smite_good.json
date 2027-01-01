@@ -1,0 +1,103 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:21Z",
+  "data": {
+    "key": "Tiefling ~ Smite Good",
+    "name": "Smite Good",
+    "description": "Once per day, a tiefling with this racial trait can smite a good-aligned creature. As a swift action, the tiefling chooses one target within sight to smite. If this target is good, the tiefling adds her Charisma bonus (if any) to attack rolls against the target and gains a bonus on damage rolls against the target equal to her number of Hit Dice. This effect lasts until the first time the tiefling successfully hits her designated target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tiefling ~ Smite Good"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait.SpecialAttack.Special Attack"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Tiefling ~ Smite Good],[!PREFACT:1,ABILITIES,Tiefling_ReplaceFiendishSorcery=True,Tiefling_ReplaceSpellLikeAbility=True]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Tiefling_SmiteGood_AttackBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Tiefling_SmiteGood_DamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Tiefling_SmiteGood_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, a tiefling with this racial trait can smite a good-aligned creature. As a swift action, the tiefling chooses one target within sight to smite. If this target is good, the tiefling adds her Charisma bonus (if any) to attack rolls against the target and gains a bonus on damage rolls against the target equal to her number of Hit Dice. This effect lasts until the first time the tiefling successfully hits her designated target."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces fiendish sorcery and the tiefling's spell-like ability.|!PREABILITY:1,CATEGORY=Special Ability,Tiefling ~ Smite Good"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Tiefling_SmiteGood_AttackBonus|max(CHA,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Tiefling_SmiteGood_DamageBonus|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Tiefling_SmiteGood_Times|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|%1/day (+%2 attack, +%3 damage)|Tiefling_SmiteGood_Times|Tiefling_SmiteGood_AttackBonus|Tiefling_SmiteGood_DamageBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Tiefling_SmiteGood_Times"
+      },
+      {
+        "key": "FACT",
+        "value": "Tiefling_ReplaceFiendishSorcery|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Tiefling_ReplaceSpellLikeAbility|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_race.lst",
+    "sha256": "55d5e6cafea90a62130145a4d5f336ae0e12c88bf67e697813a3fb240d6003c3",
+    "line": 25,
+    "record_key": "Tiefling ~ Smite Good"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

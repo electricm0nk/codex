@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 1.0,
+    "description": null,
+    "key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+    "name": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Service"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_equip_general.lst",
+    "record_key": "Codex-Named Unit (equipment_dark_markets_dm_equip_general_lst_13)",
+    "sha256": "bac58a8c074a34d276d659fccefe4d24f26653bf300390b20a059824bda6fb3b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

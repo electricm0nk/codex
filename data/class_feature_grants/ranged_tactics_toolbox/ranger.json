@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Toxophilite ~ Arrow-Splitter",
+    "class": "Ranger",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+      "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+      "line": 86
+    }
+  },
+  {
+    "key": "Toxophilite ~ Combat Style",
+    "class": "Ranger",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+      "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+      "line": 86
+    }
+  },
+  {
+    "key": "Toxophilite ~ Greater Intercept",
+    "class": "Ranger",
+    "level": 19,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+      "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+      "line": 86
+    }
+  },
+  {
+    "key": "Toxophilite ~ Improved Intercept",
+    "class": "Ranger",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+      "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+      "line": 86
+    }
+  },
+  {
+    "key": "Toxophilite ~ Intercept Arrow",
+    "class": "Ranger",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+      "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+      "line": 86
+    }
+  }
+]

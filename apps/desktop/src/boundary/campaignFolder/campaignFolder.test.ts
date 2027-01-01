@@ -1,6 +1,7 @@
-import { createCampaignFolder, listKnownCampaigns, openCampaignFolder, saveCampaignJson } from './knownCampaigns';
+import { createCampaignFolder, listKnownCampaigns, openCampaignFolder, relocateCampaignFolder, saveCampaignJson } from './knownCampaigns';
 import { listCampaignTree, readCampaignFile, writeCampaignFile } from './campaignFiles';
 import { getDeviceIdentity, setDeviceName } from './characters';
+import { deleteAdventureLogEntry } from './adventureLog';
 import { assertEqual } from '../../testSupport/asserts';
 
 /**
@@ -28,6 +29,11 @@ async function main() {
     await messageOf(() => openCampaignFolder('/x')),
     'Tauri runtime not available for opening a campaign folder',
     'open'
+  );
+  assertEqual(
+    await messageOf(() => relocateCampaignFolder('/x', '/y')),
+    'Tauri runtime not available for moving the campaign folder',
+    'relocate'
   );
   assertEqual(
     await messageOf(() =>
@@ -79,6 +85,11 @@ async function main() {
     await messageOf(() => listCampaignTree('/x')),
     'Tauri runtime not available for listing the campaign folder',
     'tree'
+  );
+  assertEqual(
+    await messageOf(() => deleteAdventureLogEntry('/x', 'Adventure Log/a.md')),
+    'Tauri runtime not available for deleting an Adventure Log entry',
+    'delete log entry'
   );
 }
 

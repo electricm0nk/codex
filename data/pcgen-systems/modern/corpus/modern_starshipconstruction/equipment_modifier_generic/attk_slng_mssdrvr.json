@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:59Z",
+  "data": {
+    "key": "ATTK_SLNG_MSSDRVR",
+    "name": "Slingshot Massdriver",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ATTK_SLNG_MSSDRVR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation.Starship"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PL6,PL7,PL8,PL9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attack (Slingshot Massdriver)"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Slingshot Massdriver"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_equipmods_starships.lst",
+    "sha256": "ef568ddb497e694aa7221cb9424990972694efd76d8a67c197c0bdf83ee1cde9",
+    "line": 7,
+    "record_key": "ATTK_SLNG_MSSDRVR"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

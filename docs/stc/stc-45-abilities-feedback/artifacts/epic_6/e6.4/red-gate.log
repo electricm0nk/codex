@@ -1,0 +1,23 @@
+run_tests.sh: running on guest test-02 at 60822216fba2684734a9b1614099fb8a0a49a4ae plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 32.23s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 1 test
+test sf_choices::tests::an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused ... FAILED
+
+failures:
+
+---- sf_choices::tests::an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused stdout ----
+
+thread 'sf_choices::tests::an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused' (127959) panicked at src/sf_choices.rs:845:48:
+a seed slot with an option its gate leaves out
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sf_choices::tests::an_option_whose_gate_excludes_the_character_is_not_offered_and_its_pick_is_refused
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1547 filtered out; finished in 0.88s
+
+error: test failed, to rerun pass `--bin codex-desktop`

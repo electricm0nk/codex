@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Jaguar XJS",
+    "name": "Jaguar XJS",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian.Car.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*275"
+      },
+      {
+        "key": "COST",
+        "value": "32"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vt_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vdefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentvehicles"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|275"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vt_speed|230"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_vehicles.lst",
+    "sha256": "973a07d7815c11bcbc337548b5275049f65022ae9d3bd67f7132d41a24619d41",
+    "line": 21,
+    "record_key": "Jaguar XJS"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

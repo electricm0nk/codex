@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ice Devil ~ Fear Aura",
+    "name": "Fear Aura",
+    "description": "An ice devil can radiate a 10-foot-radius fear aura as a free action. A creature in the area must succeed on a DC 22 Will save or be affected as though by a fear spell (caster level 13th). A creature that successfully saves cannot be affected again by the same ice devil's aura for 24 hours. Other devils are immune to the aura. The save DC is Charisma-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ice Devil ~ Fear Aura"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ice DevilRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "An ice devil can radiate a 10-foot-radius fear aura as a free action. A creature in the area must succeed on a DC 22 Will save or be affected as though by a fear spell (caster level 13th). A creature that successfully saves cannot be affected again by the same ice devil's aura for 24 hours. Other devils are immune to the aura. The save DC is Charisma-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1496,
+    "record_key": "Ice Devil ~ Fear Aura"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -123,12 +123,9 @@ struct CorpusClassFacts {
 /// `"class:oracle"` / `"class:fighter"` -- the id shape the frontend and
 /// `class_spell_levels` already use.
 fn normalize_class_id(identity: &str) -> String {
-    let slug: String = identity
-        .trim()
-        .chars()
-        .map(|c| if c == ' ' || c == '-' { '_' } else { c.to_ascii_lowercase() })
-        .collect();
-    format!("class:{slug}")
+    // Each run of other characters is one `_`, so "Sorcerer/Cleric (Arcane)" is `class:sorcerer_cleric_arcane`.
+    let words: Vec<String> = identity.split(|c: char| !c.is_ascii_alphanumeric()).filter(|word| !word.is_empty()).map(str::to_ascii_lowercase).collect();
+    format!("class:{}", words.join("_"))
 }
 
 /// Every `data/sheet_rules/<book>/class/*.json` record's facts, keyed by
@@ -185,7 +182,13 @@ fn corpus_class_facts() -> &'static BTreeMap<String, CorpusClassFacts> {
                         tag.split_once(" Class Selection").map(|(base, _)| normalize_class_id(base))
                     })
                 });
-                index.insert(normalize_class_id(&identity), CorpusClassFacts { spell_type, base_selection_of });
+                let facts = CorpusClassFacts { spell_type, base_selection_of };
+                // The engine names a class by its record id (`bestiary:class:couatl_outsider` ->
+                // `class:couatl_outsider`), which a label ("Outsider") does not always give.
+                if let Some(stem) = rules.first().and_then(|rule| rule.id.rsplit(':').next()) {
+                    index.entry(format!("class:{stem}")).or_insert_with(|| facts.clone());
+                }
+                index.insert(normalize_class_id(&identity), facts);
             }
         }
         index
@@ -286,7 +289,7 @@ pub struct ClassSpellLevelsRequest {
 /// Returns the per-class spell levels for each requested `class:<id>`.
 /// See `ClassSpellLevelsDto`'s own doc comments for how an unknown class
 /// is reported.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_class_spell_levels(request: ClassSpellLevelsRequest) -> ClassSpellLevelsResponse {
     build_class_spell_levels(&request.class_ids)
 }
@@ -330,19 +333,19 @@ mod tests {
         assert!(!levels_for("class:fighter").known);
     }
 
-    /// The three classes F-10 had to hand-list: each corpus record carries
-    /// `FACT:SpellType`, and none has an ingested spell list.
+    /// Two of the three classes F-10 had to hand-list: each corpus record carries `FACT:SpellType`,
+    /// and each has a list now (the Oracle reads the Cleric's and its own; the Magus its Ultimate
+    /// Magic list), so the list is served, not reported missing.
     #[test]
-    fn oracle_summoner_and_magus_are_casters_whose_list_is_not_ingested() {
+    fn oracle_and_magus_are_casters_whose_list_is_served() {
         for (class_id, spell_type) in [
             ("class:oracle", "Divine"),
-            ("class:summoner", "Arcane"),
             ("class:magus", "Arcane"),
         ] {
             let (status, kind) = status_of(class_id);
-            assert_eq!(status, SpellcastingStatus::CasterListNotIngested, "{class_id}");
+            assert_eq!(status, SpellcastingStatus::ListIngested, "{class_id}");
             assert_eq!(kind.as_deref(), Some(spell_type), "{class_id}");
-            assert!(!levels_for(class_id).known, "{class_id}");
+            assert!(levels_for(class_id).known, "{class_id}");
         }
     }
 
@@ -354,7 +357,7 @@ mod tests {
     /// this test's earlier form said a converting cycle should re-derive. The three martial
     /// shells are non-casters (their bases declare no `FACT:SpellType`); the Unchained Summoner
     /// is the Summoner's `Arcane`, whose list is not ingested -- exactly as `class:summoner`
-    /// reports in `oracle_summoner_and_magus_are_casters_whose_list_is_not_ingested`.
+    /// is the one caster here whose list is still not served.
     #[test]
     fn unchained_classes_answer_through_their_base_class_selection() {
         for class_id in ["class:unchained_barbarian", "class:unchained_monk", "class:unchained_rogue"] {
@@ -401,7 +404,7 @@ mod tests {
     /// honest answer is `NonCaster`, not `ClassNotInCorpus`.
     #[test]
     fn a_class_whose_only_label_is_a_placeholder_is_still_indexed_under_its_real_id() {
-        assert_eq!(status_of("class:hellknight"), (SpellcastingStatus::NonCaster, None));
+        assert_eq!(status_of("class:codex_named_unit_class_adventurers_guide_ag_classes_lst_170"), (SpellcastingStatus::NonCaster, None));
     }
 
     /// The corpus token and the engine's own transcribed-list set agree:
@@ -433,7 +436,7 @@ mod tests {
 
     #[test]
     fn a_class_with_no_ingested_list_is_reported_unknown_with_no_entries() {
-        for class_id in ["class:magus", "class:summoner", "class:oracle", "class:fighter"] {
+        for class_id in ["class:unchained_summoner", "class:fighter"] {
             let answer = levels_for(class_id);
             assert_eq!(answer.class_id, class_id);
             assert!(!answer.known, "{class_id} should not claim a known list");
@@ -462,8 +465,9 @@ mod tests {
     /// Re-derive rather than relax these when another book lands.
     #[test]
     fn the_wizard_and_sorcerer_lists_carry_every_ingested_books_rows() {
-        assert_eq!(levels_for("class:wizard").entries.len(), 642);
-        assert_eq!(levels_for("class:sorcerer").entries.len(), 640);
+        // STC-47 E4.1: every held book's Wizard and Sorcerer rows (class/spell census).
+        assert_eq!(levels_for("class:wizard").entries.len(), 1273);
+        assert_eq!(levels_for("class:sorcerer").entries.len(), 1270);
     }
 
     /// **The join is one-directional, and that is what makes the known
@@ -526,7 +530,7 @@ mod tests {
         assert_eq!(
             gaps,
             Vec::<(&str, usize)>::new(),
-            "SD31-E6-F2-004 chained ultimate_combat::spell_list into the catalog, and the \
+            "chained ultimate_combat::spell_list into the catalog, and the \
              remaining 20-entry Bloodrager gap this test used to pin was exactly that book's \
              remainder (see this test's own doc comment) -- it closes to zero, not shrinks"
         );
@@ -536,7 +540,7 @@ mod tests {
     fn a_multi_class_request_answers_each_class_in_request_order() {
         let response = build_class_spell_levels(&[
             "class:wizard".to_owned(),
-            "class:magus".to_owned(),
+            "class:unchained_summoner".to_owned(),
             "class:bard".to_owned(),
         ]);
         let ids: Vec<&str> = response
@@ -544,7 +548,7 @@ mod tests {
             .iter()
             .map(|entry| entry.class_id.as_str())
             .collect();
-        assert_eq!(ids, vec!["class:wizard", "class:magus", "class:bard"]);
+        assert_eq!(ids, vec!["class:wizard", "class:unchained_summoner", "class:bard"]);
         assert!(response.classes[0].known);
         assert!(!response.classes[1].known);
         assert!(response.classes[2].known);
@@ -578,10 +582,10 @@ mod tests {
     /// `loadClassSpellLevels.ts` declares.
     #[test]
     fn the_response_serialises_to_the_camel_case_shape_the_frontend_reads() {
-        let response = build_class_spell_levels(&["class:magus".to_owned()]);
+        let response = build_class_spell_levels(&["class:unchained_summoner".to_owned()]);
         let json = serde_json::to_value(&response).expect("serialisable");
         let entry = &json["classes"][0];
-        assert_eq!(entry["classId"], "class:magus");
+        assert_eq!(entry["classId"], "class:unchained_summoner");
         assert_eq!(entry["known"], false);
         assert!(entry["entries"].as_array().expect("array").is_empty());
 
@@ -642,15 +646,16 @@ mod tests {
                 .into_iter()
                 .map(|class_id| (class_id, wrong_for(class_id)))
                 .collect();
+        // Each rose again when STC-47 E4.1 gave the lists every held book's rows.
         assert_eq!(
             measured,
             vec![
-                ("class:wizard", 79),
-                ("class:sorcerer", 79),
-                ("class:druid", 57),
-                ("class:cleric", 60),
-                ("class:bard", 16),
-                ("class:ranger", 10),
+                ("class:wizard", 311),
+                ("class:sorcerer", 311),
+                ("class:druid", 110),
+                ("class:cleric", 177),
+                ("class:bard", 63),
+                ("class:ranger", 17),
             ]
         );
     }

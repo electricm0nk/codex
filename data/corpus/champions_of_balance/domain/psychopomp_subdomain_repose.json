@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:49Z",
+  "data": {
+    "key": "Psychopomp Subdomain (Repose)",
+    "name": "Psychopomp Subdomain (Repose)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Psychopomp Subdomain (Repose)],[PREVARLT:ReposeDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Gentle Rest|PREVARGTEQ:DomainReposeAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Spirit Touch (Repose)|PREVARGTEQ:DomainReposeAbilityTriggerLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReposeDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReposeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReposeDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReposeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainReposeAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReposeDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReposeLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReposeDC|10+(DomainReposeLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReposeTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainReposeAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Psychopomp Subdomain (Repose)=1|Deathwatch|Psychopomp Subdomain (Repose)=2|Gentle Repose|Psychopomp Subdomain (Repose)=3|Chain of Perdition|Psychopomp Subdomain (Repose)=4|Death Ward|Psychopomp Subdomain (Repose)=5|Slay Living|Psychopomp Subdomain (Repose)=6|Planar Ally (Psychopomps only)|Psychopomp Subdomain (Repose)=7|Destruction|Psychopomp Subdomain (Repose)=8|Trap the Soul|Psychopomp Subdomain (Repose)=9|Wail of the Banshee"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|Repose"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_domains.lst",
+    "sha256": "9bd6f3bfc46b9881a378da6850c5b8f63b82ecc2596d3604fef5478f4819f5e4",
+    "line": 18,
+    "record_key": "Psychopomp Subdomain (Repose)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,370 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Demolitionist",
+    "name": "Demolitionist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ae2"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeonsclasses_35e.lst",
+        "line": 7,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Craft Wondrous Item"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,Craft (Alchemy)=8],[PRESKILL:1,Craft (Blacksmithing)=8,Craft (Metalworking)=8]"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeonsclasses_35e.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ae2"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Wondrous Item"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRESKILL:1,Craft (Alchemy)=8],[PRESKILL:1,Craft (Blacksmithing)=8,Craft (Metalworking)=8]"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=3"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 32,
+        "head": "CLASS:Demolitionist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Craft Wondrous Item"
+          },
+          {
+            "key": "PREMULT",
+            "value": "2,[PRESKILL:1,Alchemy=8],[PRESKILL:1,Craft (Blacksmithing)=8,Craft (Metalworking)=8]"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "CLASS:Demolitionist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "CLASS:Demolitionist",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Demolitionist|CL"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ProduceExplosive|(CL+2)/3+1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Produce Explosives ~ Demolitionist"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Time Delay Explosives ~ Demolitionist"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Craft Flash Bombs ~ Demolitionist"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Craft Musket ~ Demolitionist"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Exotic Weapon Proficiency(Musket)|Exotic Weapon Proficiency(Pistol)"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master of Destruction ~ Demolitionist"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeonsclasses.lst",
+    "sha256": "d116fd563fa0b4514e280915504983bf93aef75b0a6a7a4da0832485ac00bdfa",
+    "line": 30,
+    "record_key": "Demolitionist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

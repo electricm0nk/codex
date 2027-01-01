@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Dweomer of Transference",
+    "name": "Dweomer of Transference",
+    "description": "You form a radiating corona around the head of a psionic ally, then convert some of your spells into power points (see text).",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Sorcerer,Wizard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing psionic creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "You form a radiating corona around the head of a psionic ally, then convert some of your spells into power points (see text).|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants up to 320 temporary PP"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|BonusPowerPoints|%CHOICE|TYPE=Temporary|PREABILITY:1,CATEGORY=Special Ability,Psionic"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=320|TITLE=Choose temporary PP"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 653,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "With this spell, you form a radiating corona around the head of a psionic ally, then convert some of your spells into psionic power points. When you finish casting dweomer of transference, a red-orange glow surrounds the psionic creature's head. For the duration of the spell, any spells cast at the subject don't have their usual effect, instead converting themselves harmlessly into psionic energy that the subject can use as energy for psionic powers. You can cast any spell you like at the subject, even area spells, effect spells, and spells for whom the subject would ordinarily not be a legitimate target. The spells don't do anything other than provide the subject with power points, but you must still cast them normally, obeying the component and range requirements listed in the description of each spell. For each spell you cast into the dweomer of transference, the psionic creature gets temporary power points, according to the following table. The transference isn't perfectly efficient. The temporary power points acquired through a dweomer of transference dissipate after 1 hour if they haven't already been spent.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Sorcerer,Wizard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One willing psionic creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates (Harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "You form a radiating corona around the head of a psionic ally, then convert some of your spells into power points (see text).|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants up to 320 temporary PP"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|BonusPowerPoints|%CHOICE|TYPE=Temporary|PREABILITY:1,CATEGORY=Special Ability,Psionic"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=320|TITLE=Choose temporary PP"
+      },
+      {
+        "key": "DESC",
+        "value": "With this spell, you form a radiating corona around the head of a psionic ally, then convert some of your spells into psionic power points. When you finish casting dweomer of transference, a red-orange glow surrounds the psionic creature's head. For the duration of the spell, any spells cast at the subject don't have their usual effect, instead converting themselves harmlessly into psionic energy that the subject can use as energy for psionic powers. You can cast any spell you like at the subject, even area spells, effect spells, and spells for whom the subject would ordinarily not be a legitimate target. The spells don't do anything other than provide the subject with power points, but you must still cast them normally, obeying the component and range requirements listed in the description of each spell. For each spell you cast into the dweomer of transference, the psionic creature gets temporary power points, according to the following table. The transference isn't perfectly efficient. The temporary power points acquired through a dweomer of transference dissipate after 1 hour if they haven't already been spent.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 642,
+    "record_key": "Dweomer of Transference"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

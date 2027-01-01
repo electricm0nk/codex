@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Eclipse Armor ~ Smooth Output",
+    "name": "Smooth",
+    "description": "Smooth doubles the total cost of any armor or shield proficiency (6 CP in total for Light, 18 for Light and Medium, etc) and allows the user to ignore armor check penalties and spell failure checks. You must buy Smooth for Light before Medium, and Medium before Heavy. It may also be applied to Shield Use.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eclipse Armor ~ Smooth Output"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Smooth doubles the total cost of any armor or shield proficiency (6 CP in total for Light, 18 for Light and Medium, etc) and allows the user to ignore armor check penalties and spell failure checks. You must buy Smooth for Light before Medium, and Medium before Heavy. It may also be applied to Shield Use."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+    "sha256": "752f1aa4f3e9fb2066dffc8a99adef121c8b2b75dc9a2fb48593348741572b19",
+    "line": 20,
+    "record_key": "Eclipse Armor ~ Smooth Output"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

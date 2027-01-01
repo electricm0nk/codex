@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Noble Defender",
+    "name": "Noble Defender",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|NoD"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 106,
+        "head": "CLASS:Noble Defender",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Leadership"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,NG,TN"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Diplomacy=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "9"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "CLASS:Noble Defender",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Gather Information|Intimidate|Knowledge (Nobility and Royalty)|Sense Motive"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NobleCommand|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "NobleCommand|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Noble Command ~ Noble Defender"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Noble Renown ~ Noble Defender"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NobleCommand|1"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Castle ~ Noble Defender"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NobleCommand|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+    "sha256": "24e7761183f056aefb848f71c1bfee6154c72d1619abd315c8a2cf584ca369b4",
+    "line": 104,
+    "record_key": "Noble Defender"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

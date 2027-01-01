@@ -1,0 +1,178 @@
+{
+  "campaign": "AEG - Dungeons Source Book - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "d_profs_weapon.lst",
+      "dungeons_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/alderac_entertainment_group/dungeons/d_profs_weapon.lst": {
+        "rows": 2,
+        "tag": "WEAPONPROF"
+      },
+      "35e/alderac_entertainment_group/dungeons/dungeons_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeonsclasses_35e.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeonsfeats_35e.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeons_abilitycategories.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsclasses.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsequip.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsequipwondrousitems.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsfeats.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsskills.lst",
+      "35e/alderac_entertainment_group/dungeons/dungeonsspells.lst",
+      "35e/alderac_entertainment_group/dungeons/d_profs_weapon.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_dungeons",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 25,
+      "pcgen": 25
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "skill": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "spell": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 76,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeons_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 5,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "dungeonsclasses.lst:14",
+        "dungeonsclasses.lst:15",
+        "dungeonsclasses.lst:16",
+        "dungeonsclasses.lst:18",
+        "dungeonsclasses.lst:19",
+        "dungeonsclasses.lst:20",
+        "dungeonsclasses.lst:21",
+        "dungeonsclasses.lst:22",
+        "dungeonsclasses.lst:23",
+        "dungeonsclasses.lst:24",
+        "dungeonsclasses.lst:25",
+        "dungeonsclasses.lst:26",
+        "dungeonsclasses.lst:27",
+        "dungeonsclasses.lst:37",
+        "dungeonsclasses.lst:38",
+        "dungeonsclasses.lst:40",
+        "dungeonsclasses.lst:41",
+        "dungeonsclasses.lst:42",
+        "dungeonsclasses.lst:43",
+        "dungeonsclasses.lst:44",
+        "dungeonsclasses.lst:45",
+        "dungeonsclasses.lst:46",
+        "dungeonsclasses.lst:47",
+        "dungeonsclasses.lst:48",
+        "dungeonsclasses.lst:49",
+        "dungeonsclasses.lst:57",
+        "dungeonsclasses.lst:58",
+        "dungeonsclasses.lst:59",
+        "dungeonsclasses.lst:61",
+        "dungeonsclasses.lst:62",
+        "dungeonsclasses.lst:63",
+        "dungeonsclasses.lst:64",
+        "dungeonsclasses.lst:65",
+        "dungeonsclasses.lst:66",
+        "dungeonsclasses.lst:67",
+        "dungeonsclasses.lst:68",
+        "dungeonsclasses.lst:69",
+        "dungeonsclasses.lst:70",
+        "dungeonsclasses.lst:78",
+        "dungeonsclasses.lst:79",
+        "dungeonsclasses.lst:81",
+        "dungeonsclasses.lst:82",
+        "dungeonsclasses.lst:83",
+        "dungeonsclasses.lst:84",
+        "dungeonsclasses.lst:85",
+        "dungeonsclasses.lst:86",
+        "dungeonsclasses.lst:87",
+        "dungeonsclasses.lst:88"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "dungeonsclasses.lst:11",
+        "dungeonsclasses.lst:13",
+        "dungeonsclasses.lst:32",
+        "dungeonsclasses.lst:34",
+        "dungeonsclasses.lst:36",
+        "dungeonsclasses.lst:54",
+        "dungeonsclasses.lst:56",
+        "dungeonsclasses.lst:75",
+        "dungeonsclasses.lst:77",
+        "dungeonsclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 139
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeons_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alderac_entertainment_group/dungeons/dungeons_35e/dungeons_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dungeons/dungeons_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/dungeons/dungeons_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dungeons/d_profs_weapon.lst\"",
+      "what": "2 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/dungeons/d_profs_weapon.lst"
+    }
+  ]
+}

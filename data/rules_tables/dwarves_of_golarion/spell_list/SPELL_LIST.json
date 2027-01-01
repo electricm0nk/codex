@@ -1,0 +1,118 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dwarves_of_golarion/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "dwarves_of_golarion",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bloodsworn Retribution",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 4,
+      "description": "You cut yourself and swear an oath of retribution on your own blood. You gain morale bonus equal to damage dealt."
+    },
+    {
+      "key": "Dwarven Veil",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "The target gains a +2 circumstance bonus to checks to influence dwarves (such as Diplomacy, Intimidate, and so on)."
+    },
+    {
+      "key": "Invigorating Repose",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 5,
+      "description": "This spell enhances your spells that bring the dead back to life."
+    },
+    {
+      "key": "Mighty Strength",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 4,
+      "description": "As bull's strength, except it grants a +8 enhancement bonus to Strength."
+    },
+    {
+      "key": "Oath of Justice",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 2,
+      "description": "This spell seals a solemn vow between two creatures"
+    },
+    {
+      "key": "Peacemakers Parley",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 2,
+      "description": "You can attempt to influence unfriendly or hostile creatures, altering their attitudes toward you."
+    },
+    {
+      "key": "Planned Assault",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "This spell increases the effectiveness of a planned action."
+    },
+    {
+      "key": "Tactical Formation",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 3,
+      "description": "This spell increases the effectiveness of a group's formation in battle."
+    },
+    {
+      "key": "Watchful Eye",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 1,
+      "description": "This spell wards the subject  so that some of its wounds are transferred to you."
+    },
+    {
+      "key": "Ancestral Communion",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 2,
+      "description": "You contact the spirits of your ancestors and use their great wisdom to bolster your own knowledge."
+    },
+    {
+      "key": "Ancestral Gift",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 4,
+      "description": "A ghostly manifestation of one of your ancestors appears before you bearing a weapon of your choice in its hands."
+    },
+    {
+      "key": "Summon Ancestral Guardian",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 3,
+      "description": "You call the spirits of two ancestors to manifest in the mortal world and attack your enemies."
+    },
+    {
+      "key": "See through Stone",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 3,
+      "description": "You gain the ability to see through solid rock as if it were transparent glass."
+    },
+    {
+      "key": "Rune of Durability",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 3,
+      "description": "You inscribe an angular rune upon the surface of a weapon, increasing its hit points."
+    },
+    {
+      "key": "Rune of Warding",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 3,
+      "description": "You inscribe a series of runes upon the surface of a door or around the border of an entryway."
+    }
+  ]
+}

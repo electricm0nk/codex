@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:59Z",
+  "data": {
+    "key": "Masquerade",
+    "name": "Masquerade",
+    "description": "Illusion completely conceals and disguises (min(CASTERLEVEL,25)) subjects",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=9"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Glamer"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates, see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes, see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "Illusion completely conceals and disguises (min(CASTERLEVEL,25)) subjects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/bloodstone_press/spellbinders_sourcebook_2/spellbinder2_spells.lst",
+    "sha256": "6947426e150c99a6ceec0f74dcee9a5b8dc3e4d2b4f31d9659ab3d149ddc4deb",
+    "line": 43,
+    "record_key": "Masquerade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

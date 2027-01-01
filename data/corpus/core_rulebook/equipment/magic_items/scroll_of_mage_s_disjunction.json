@@ -5,7 +5,7 @@
     "cost_gp": 3825.0,
     "description": "Dispels magic, disenchants magic items.",
     "key": "Scroll of Mage's Disjunction",
-    "name": "Scroll",
+    "name": "Scroll of Mage's Disjunction",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

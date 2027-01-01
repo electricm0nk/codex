@@ -14,10 +14,10 @@ import { fileURLToPath } from 'node:url';
 import type { ClassCreationRosterResponse, LevelUpClassOptionsResponse } from '../characterHub/classRoster';
 
 const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../../../..');
-const WIRE_DIR = join(REPO_ROOT, 'docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5');
+const WIRE_DIR = join(REPO_ROOT, 'tests/fixtures/desktop_wire');
 
-export const CLASS_ROSTER_WIRE_PATH = join(WIRE_DIR, 'f4c-class-roster-wire.json');
-export const LEVEL_UP_FIGHTER6_WIRE_PATH = join(WIRE_DIR, 'f4c-level-up-fighter6-wire.json');
+export const CLASS_ROSTER_WIRE_PATH = join(WIRE_DIR, 'class-roster-wire.json');
+export const LEVEL_UP_FIGHTER6_WIRE_PATH = join(WIRE_DIR, 'level-up-fighter6-wire.json');
 
 export function classRosterWire(): ClassCreationRosterResponse {
   return JSON.parse(readFileSync(CLASS_ROSTER_WIRE_PATH, 'utf8')) as ClassCreationRosterResponse;

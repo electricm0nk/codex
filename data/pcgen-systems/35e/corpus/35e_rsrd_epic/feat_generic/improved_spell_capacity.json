@@ -1,0 +1,564 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBard",
+      "EpicCleric",
+      "EpicDruid",
+      "EpicPaladin",
+      "EpicRanger",
+      "EpicSorcerer",
+      "EpicWizard",
+      "EpicArcaneTrickster",
+      "EpicAssassin",
+      "EpicBlackguard",
+      "EpicDragonDisciple",
+      "EpicEldritchKnight",
+      "EpicLoremaster",
+      "EpicMysticTheurge",
+      "AgentRetriever",
+      "CosmicDescryer",
+      "DivineEmissary",
+      "HighProselytizer"
+    ],
+    "key": "Improved Spell Capacity",
+    "name": "Improved Spell Capacity",
+    "description": "You gain one spell slot per day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=9,Divine=9"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain one spell slot per day"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLLEVEL|SpellType=Arcane|0|MAXLEVEL+30|SpellType=Divine|0|MAXLEVEL+30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|%LIST|1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 261,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 292,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 332,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 425,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 452,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 504,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 535,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 574,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 588,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 610,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 639,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDragonDisciple"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 702,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 760,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 788,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 829,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 861,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 887,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 950,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicCleric"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 114,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDruid"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 207,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicPaladin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 234,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 286,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicSorcerer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 317,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicWizard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 356,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneTrickster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 370,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicAssassin"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 392,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBlackguard"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 421,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDragonDisciple"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 484,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicEldritchKnight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 542,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicLoremaster"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 570,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMysticTheurge"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 611,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 643,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CosmicDescryer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 669,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DivineEmissary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 732,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "HighProselytizer"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=9,Divine=9"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain one spell slot per day"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLLEVEL|SpellType=Arcane|0|MAXLEVEL+30|SpellType=Divine|0|MAXLEVEL+30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|%LIST|1"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicCleric"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDruid"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicPaladin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicSorcerer"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicWizard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicArcaneTrickster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicAssassin"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBlackguard"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDragonDisciple"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicEldritchKnight"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicLoremaster"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMysticTheurge"
+      },
+      {
+        "key": "TYPE",
+        "value": "AgentRetriever"
+      },
+      {
+        "key": "TYPE",
+        "value": "CosmicDescryer"
+      },
+      {
+        "key": "TYPE",
+        "value": "DivineEmissary"
+      },
+      {
+        "key": "TYPE",
+        "value": "HighProselytizer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 89,
+    "record_key": "Improved Spell Capacity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

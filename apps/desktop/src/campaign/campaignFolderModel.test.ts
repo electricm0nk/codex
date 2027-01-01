@@ -1,4 +1,7 @@
-import { notACampaignFolder, partyCharacterIds } from './campaignFolderModel';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { CreateCampaignScreen } from './CreateCampaignScreen';
+import { NEW_CAMPAIGN_SHOW_DATE, notACampaignFolder, partyCharacterIds, relocationNotice, showDateColumn, withDateOption } from './campaignFolderModel';
 import type { CampaignTreeEntry } from '../boundary/campaignFolder/types';
 import { assert, assertEqual } from '../testSupport/asserts';
 
@@ -35,6 +38,39 @@ function testNotACampaignFolderIsRecognised() {
   assert(!notACampaignFolder('permission denied'), 'another error');
 }
 
+function testRelocationNoticeNamesBothFolders() {
+  const base = { campaignDir: '/new/Rise', previousDir: '/old/Rise' };
+  assertEqual(
+    relocationNotice({ ...base, copiedFiles: 12 }),
+    'Moved: 12 files copied to /new/Rise and checked byte for byte. The old folder is kept, unchanged, at /old/Rise; delete it yourself once you no longer need it.',
+    'a copy names the count, the new folder and the kept old folder'
+  );
+  assertEqual(
+    relocationNotice({ ...base, copiedFiles: 1 }).startsWith('Moved: 1 file copied'),
+    true,
+    'one file is singular'
+  );
+  assertEqual(
+    relocationNotice({ ...base, copiedFiles: 0 }),
+    '/new/Rise already holds this campaign, so it was opened as is and nothing was copied. The old folder is kept, unchanged, at /old/Rise; delete it yourself once you no longer need it.',
+    'a synced copy is opened, nothing copied'
+  );
+}
+
+function testDateColumnOptionDefaultsOffAndIsSaved() {
+  assertEqual(showDateColumn({}), false, 'a campaign.json without the field hides the column');
+  assertEqual(showDateColumn({ showAdventureLogDate: true }), true, 'a saved true shows it');
+  assertEqual(NEW_CAMPAIGN_SHOW_DATE, false, 'Create starts unchecked');
+  assertEqual(withDateOption({ name: 'x' }, true).showAdventureLogDate, true, 'both dialogs save the check box value');
+  assertEqual(withDateOption({ name: 'x' }, false).showAdventureLogDate, false, 'and an unchecked box saves false');
+  const html = renderToStaticMarkup(createElement(CreateCampaignScreen, { onCancel: () => {}, onCreated: () => {} }));
+  const box = html.match(/<input[^>]*id="campaign-show-date"[^>]*>/);
+  assert(box !== null, 'the Create dialog has the check box');
+  assert(!/checked/.test(box![0]), 'the Create dialog renders it unchecked');
+}
+
 testPartyIsTheFolderCharactersThisInstallHolds();
 testNotACampaignFolderIsRecognised();
-console.log('campaignFolderModel.test.ts: 2 cases passed');
+testRelocationNoticeNamesBothFolders();
+testDateColumnOptionDefaultsOffAndIsSaved();
+console.log('campaignFolderModel.test.ts: 4 cases passed');

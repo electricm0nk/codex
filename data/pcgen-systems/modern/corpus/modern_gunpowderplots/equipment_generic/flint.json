@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:05Z",
+  "data": {
+    "key": "Flint",
+    "name": "Flint",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern_equip_weap_ranged.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_equip.lst",
+    "sha256": "3d879974e333c7df95dd5ace9ee431231feb4056d7cd0a1ef160c50bbf411634",
+    "line": 6,
+    "record_key": "Flint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

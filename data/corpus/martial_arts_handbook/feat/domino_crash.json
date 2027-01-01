@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Domino Crash",
+    "category": "Combat",
+    "name": "Domino Crash",
+    "description": "You knock your opponents into each other, using one enemy to shove aside another. When you successfully reposition an opponent, if you attempt to reposition it into a square already occupied by another creature, you can attempt a combat maneuver check as an immediate action to reposition that creature. You take a –4 penalty on this check. If you are successful, the second creature is pushed 5 feet in the direction of your original target's movement. You can move the secondary target an additional 5 feet for every 5 by which you exceed the secondary target's CMD. The secondary target does not provoke attacks of opportunity because of this movement unless you have the Greater Reposition feat. If you fail your combat maneuver check, the movement of your original target ends in front of the secondary target.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Improved Reposition,Whipcrack",
+      "PREMULT:1,[PRETOTALAB:6],[PREVARGTEQ:MonkLVL,3]",
+      "PRETEXT:Int 13",
+      "PREVARGTEQ:PreStatScore_INT,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 59,
+    "record_key": "Domino Crash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Cause Fear",
+    "name": "Cause Fear",
+    "description": "One creature of 5 HD or less flees for 1d4 rounds.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Adept,Bard,Cleric,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fear|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature with 5 or fewer HD"
+      },
+      {
+        "key": "DURATION",
+        "value": "1d4 rounds or 1 round; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "One creature of 5 HD or less flees for 1d4 rounds.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 816,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The affected creature becomes frightened. If the subject succeeds on a Will save, it is shaken for 1 round. Creatures with 6 or more Hit Dice are immune to this effect. Cause fear counters and dispels remove fear.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1400,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Blackguard=1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Adept,Bard,Cleric,Sorcerer,Wizard=1"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fear|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature with 5 or fewer HD"
+      },
+      {
+        "key": "DURATION",
+        "value": "1d4 rounds or 1 round; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will partial"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "One creature of 5 HD or less flees for 1d4 rounds.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The affected creature becomes frightened. If the subject succeeds on a Will save, it is shaken for 1 round. Creatures with 6 or more Hit Dice are immune to this effect. Cause fear counters and dispels remove fear.|PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Blackguard=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 70,
+    "record_key": "Cause Fear"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

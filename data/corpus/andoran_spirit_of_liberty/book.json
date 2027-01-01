@@ -1,0 +1,341 @@
+{
+  "campaign": "Andoran, Spirit of Liberty",
+  "generated_by": "scripts/book_lane.py",
+  "id": "andoran_spirit_of_liberty",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "asol_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:class:steel_falcon"
+        ]
+      },
+      "files": [
+        "asol_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "asol_abilities_class.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "asol_equip.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "andoran_spirit_of_liberty:feat:talmandor_s_lifting"
+        ]
+      },
+      "files": [
+        "asol_feats.lst"
+      ],
+      "held": 5,
+      "pcgen": 6
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "asol_races.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "asol_spells.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "asol_templates.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "asol_abilities_traits.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 52,
+    "records_redacted": 21,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 56,
+        "date": "2009-11"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 45,
+        "module": "andoran_spirit_of_liberty"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 19
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 38,
+        "file": "asol_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 40,
+        "code": "ASoL"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 50,
+        "code": "ASoL"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 50
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 46
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 41,
+        "variant": "Asol"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 41
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 0
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 0
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 0
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 22,
+        "comment": [
+          "        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its",
+          "        // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under.",
+          "        // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's",
+          "        // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses)."
+        ],
+        "monster_name": "ASoL"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 22,
+        "code": "ASoL",
+        "comment": [
+          "  // A title holding a product-identity term (scripts/pi_scrub.py) is not printed: the book id's",
+          "  // words when the id holds none, else the book code (the neutral form `rule_set_variant` uses)."
+        ],
+        "label": "ASoL"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 22,
+        "code": "ASoL",
+        "comment": [
+          "        // Name: the book's `campaign` in `data/corpus/<book>/book.json`; code: its",
+          "        // `SOURCESHORT:`, the code `equipment_catalog` or `spell_catalog` already serves it under."
+        ]
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 58,
+        "variant": "Asol"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 58,
+        "variant": "Asol"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 58,
+        "variant": "Asol"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 36,
+        "code": "ASoL"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 30,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Andoran, Spirit of Liberty",
+        "lst_rel": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_spells.lst",
+        "spell_id": "andoran_spirit_of_liberty",
+        "table_id": "andoran_spirit_of_liberty/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 0,
+        "spell_id": "andoran_spirit_of_liberty"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 0,
+        "spell_file": "asol_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 0
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 0,
+        "code": "ASoL"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/class/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id andoran_spirit_of_liberty --pcgen-path pathfinder/paizo/player_companion/andoran_spirit_of_liberty (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/andoran_spirit_of_liberty/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/andoran_spirit_of_liberty\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/*.pcc"
+    }
+  ]
+}

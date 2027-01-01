@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Innate Enchantment ~ L9 ~ Grand Haste",
+    "name": "Grand Haste",
+    "description": "Extra full action each round, +3 to Hit, +3 Dodge bonus to Reflex Saves and AC. (Level Nine)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L9 ~ Grand Haste"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_09_Grand Haste"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Extra full action each round, +3 to Hit, +3 Dodge bonus to Reflex Saves and AC. (Level Nine)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Dodge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|3|TYPE=Dodge"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+    "sha256": "7be048264784687642fa58e7dd63baae2e98abc10fa6ec784fd9f54ef046bbf6",
+    "line": 225,
+    "record_key": "Innate Enchantment ~ L9 ~ Grand Haste"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

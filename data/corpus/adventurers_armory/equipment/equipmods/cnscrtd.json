@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 150.0,
+    "description": "Channel Smite (1/2 dmg) when charged, on next hit",
+    "key": "CNSCRTD",
+    "name": "CNSCRTD",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Consecrated Weapon ~ Weapon"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Consecrated"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Melee"
+      },
+      {
+        "key": "SPROP",
+        "value": "Channel Smite (1/2 dmg) when charged, on next hit"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 40,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equipmods.lst",
+    "record_key": "CNSCRTD",
+    "sha256": "75f7e294a7bc4a1aff30fbee4129d5376387018b7d6ac7cb81066ac006106004"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

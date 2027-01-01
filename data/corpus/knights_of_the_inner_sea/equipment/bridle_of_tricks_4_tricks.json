@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 1600.0,
+    "description": null,
+    "key": "Bridle of Tricks (4 tricks)",
+    "name": "Bridle of Tricks (4 tricks)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bridle of Tricks, 4 tricks"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "1600"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 13,
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_equip.lst",
+    "record_key": "Bridle of Tricks (4 tricks)",
+    "sha256": "7461fe37e53f0a826c0694f9cdbeb34ffe4de21e54a1e62ebf674bdd1e71e02d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

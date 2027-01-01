@@ -1,0 +1,6 @@
+producers (1)
+  scripts/receipt_return_check.py
+tests (1)
+  scripts/tests/test_receipt_return_check.py
+docs (1)
+  docs/stc/stc-46-rule-packs/workflow-instruction.md

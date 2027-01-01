@@ -1,0 +1,576 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Druid",
+    "name": "Druid",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex Druid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdbasiccharacterclassesi"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Sylvan"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLvl|0"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Druidic"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Drd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 176,
+        "head": "CLASS:Druid",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,NE,CN"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "CLASS:Druid",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Knowledge (Nature)|TYPE=Profession|Scry|Spellcraft|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "CLASS:Druid",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Druid|CL"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|Druid Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 189,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DruidWildShape|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "DruidWildShape|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wild Shape"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeElementalTimes|1|PREVARGTEQ:DruidWildShape,16"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeElementalTimes|2|PREVARGTEQ:DruidWildShape,18"
+          }
+        ]
+      },
+      {
+        "line": 191,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,14"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeTimes|1|PREVARGTEQ:DruidWildShape,18"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,8"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,11"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,12"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,15"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,16"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WildShapeProgression|1|PREVARGTEQ:DruidWildShape,20"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 198,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Good|PREDEITYALIGN:LE,NE,CE"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Evil|PREDEITYALIGN:LG,NG,CG"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Lawful|PREDEITYALIGN:CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "ALIGNMENT.Chaotic|PREDEITYALIGN:LG,LN,LE"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalCompanionLVL|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Companion"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nature Sense"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Woodland Stride"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Trackless Step"
+          }
+        ]
+      },
+      {
+        "line": 208,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Resist Nature's Lure"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 210,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Immune to Poisons"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|A Thousand Faces"
+          }
+        ]
+      },
+      {
+        "line": 218,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Timeless Body"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "Timeless Body"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_classes_base.lst",
+    "sha256": "c852dc7e44f33ef64d28236233f68c89ad73c7239d58d6ac3acbd6d6e6e6ce2f",
+    "line": 174,
+    "record_key": "Druid"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

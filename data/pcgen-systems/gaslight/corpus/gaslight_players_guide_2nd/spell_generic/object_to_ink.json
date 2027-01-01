@@ -1,0 +1,122 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Object to Ink",
+    "name": "Object to Ink",
+    "description": "Transforms a single non-magical object into a tattoo that reverts back to its normal physical form when activated by the bearer.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Apprentice=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched creature and one touched object of the same size category or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "One day/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless); Spell Resistance:Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.303"
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+        "line": 319,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "Transforms a single non-magical object into a tattoo that reverts back to its normal physical form when activated by the bearer."
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Apprentice=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "30 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One touched creature and one touched object of the same size category or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "One day/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless); Spell Resistance:Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.303"
+      },
+      {
+        "key": "DESC",
+        "value": "Transforms a single non-magical object into a tattoo that reverts back to its normal physical form when activated by the bearer."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_spells.lst",
+    "sha256": "c0af58c4f12871cd301b63a03f5b8af815477c9c60e278deacd031d0c50f399f",
+    "line": 127,
+    "record_key": "Object to Ink"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

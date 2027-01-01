@@ -39,9 +39,8 @@ for it): a guard that shared the production resolver's bug would be blind
 to exactly the failure this program has already shipped once.
 
 Usage:
-    python3 scripts/ground_truth_evidence_guard.py [SAMPLE_JSON ...]
-    (defaults to every docs/release/*/artifacts/*ground-truth-sample*.json
-    file in the repo, so a future sample is covered without an edit here)
+    python3 scripts/ground_truth_evidence_guard.py SAMPLE_JSON [SAMPLE_JSON ...]
+    (the caller names each sample; code does not search package folders)
 
 Exit 0 if every record in every sample file passes all three checks; exit 1
 and print every violation otherwise.
@@ -49,7 +48,6 @@ and print every violation otherwise.
 from __future__ import annotations
 
 import argparse
-import glob
 import json
 import os
 import sys
@@ -58,8 +56,6 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 MIN_QUOTE_LEN = 20
-
-DEFAULT_SAMPLE_GLOB = "docs/release/*/artifacts/*ground-truth-sample*.json"
 
 # Reimplemented independently from src/pcgen_import/wiring_class.rs's
 # `book_paths` construction (see module docstring: sharing the production
@@ -277,9 +273,9 @@ def main(argv=None) -> int:
     )
     parser.add_argument(
         "samples",
-        nargs="*",
-        help="ground-truth-sample JSON file(s); default: every "
-        "docs/release/*/artifacts/*ground-truth-sample*.json in the repo",
+        nargs="+",
+        help="ground-truth-sample JSON file(s) to check (the caller names them; "
+        "no package folder is searched by default)",
     )
     parser.add_argument(
         "--corpus-root",
@@ -291,13 +287,6 @@ def main(argv=None) -> int:
     corpus_root = args.corpus_root or default_corpus_root()
 
     sample_paths = args.samples
-    if not sample_paths:
-        sample_paths = sorted(glob.glob(str(REPO_ROOT / DEFAULT_SAMPLE_GLOB)))
-
-    if not sample_paths:
-        print("ground-truth-evidence-guard: no ground-truth-sample JSON files found "
-              f"(glob: {DEFAULT_SAMPLE_GLOB}) -- nothing to check")
-        return 0
 
     all_violations = []
     total_units = 0

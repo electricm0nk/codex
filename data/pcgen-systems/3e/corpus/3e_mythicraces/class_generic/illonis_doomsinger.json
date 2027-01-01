@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Illonis Doomsinger",
+    "name": "Illonis Doomsinger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65-66"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")-1|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)/2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 172,
+        "head": "CLASS:Illonis Doomsinger",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Illonis"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Perform=10,Move Silently=4,Sense Motive=4"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "CLASS:Illonis Doomsinger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Concentration|TYPE=Craft|Diplomacy|Escape Artist|Gather Information|Hide|TYPE=Knowledge|Listen|Move Silently|Perform|Scry|Sense Motive|Speak Language|Spellcraft|Tumble|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Aura of Sorrow"
+          },
+          {
+            "key": "SAB",
+            "value": "Song of Sadness"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Veil of Darkness"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Touch of Despair"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Scream of Fury"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Wail of Destruction"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 170,
+    "record_key": "Illonis Doomsinger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

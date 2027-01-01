@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Master of the Staff",
+    "name": "Master of the Staff",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MotS"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 240,
+        "head": "CLASS:Master of the Staff",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Stunning Staff,Combat Expertise,Improved Trip"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus (Shortstaff),Weapon Focus (Tipstaff)"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "CLASS:Master of the Staff",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Jump|Knowledge (geography)|Knowledge (local)|Listen|Move Silently|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Spinning Defence"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShortstaffQuicknessBonus|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shortstaff's Quickness"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Shortstaff's Nimbleness"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SkullCrackTimes|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Skull Crack"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShortstaffQuicknessBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Whirling Sweep"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SkullCrackTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ShortstaffQuicknessBonus|1"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SkullCrackTimes|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_classes_prestige.lst",
+    "sha256": "24162f533d5a0a688d544ab1cc5d636ab771c76f473340ec79bb1a3abd040ef4",
+    "line": 238,
+    "record_key": "Master of the Staff"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -68,10 +68,8 @@ pub fn marksman_power_points_total(level: u8, wis_mod: i16) -> Option<i16> {
     let ladder = crate::rules_core::rules_catalog::rows::<
         crate::rules_core::rules_data_package::PowerPointsBaseRow,
     >("ultimate_psionics/marksman_features/marksman_power_points_total");
-    let base = ladder
-        .iter()
-        .find(|row| row.level == level.min(20))?
-        .base_power_points;
+    // Each row is the points one level adds: PCGen sums every `BasePowerPoints` row whose level is reached.
+    let base: i16 = ladder.iter().filter(|row| row.level <= level.min(20)).map(|row| row.base_power_points).sum();
     Some(base + (wis_mod * i16::from(level)) / 2)
 }
 pub fn marksman_max_power_level(level: u8, wis_score: i16) -> Option<i16> {
@@ -130,7 +128,7 @@ mod tests {
     #[test]
     fn marksman_power_points_total_uses_the_slower_ladder_and_wis_bonus() {
         assert_eq!(marksman_power_points_total(1, 0), Some(1));
-        assert_eq!(marksman_power_points_total(20, 0), Some(6));
+        assert_eq!(marksman_power_points_total(20, 0), Some(70));
         assert_eq!(marksman_power_points_total(0, 0), None);
     }
 

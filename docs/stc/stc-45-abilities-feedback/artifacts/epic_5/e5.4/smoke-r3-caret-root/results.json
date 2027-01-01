@@ -1,0 +1,100 @@
+[
+  {
+    "id": "sheet-notes-markdown-heading-and-list",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/sheet-notes-markdown-heading-and-list.FAILED.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nUnknown\nSIZE\nUnknown\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when y",
+    "reason": "marker not found on screen: 'Ranger tactics'",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-notes-stored-aldric",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/sheet-notes-stored-aldric.FAILED.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nUnknown\nSIZE\nUnknown\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when y",
+    "reason": "marker not found on screen: 'Take Whirlwind as the next feat.'",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-biography-stored-aldric",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/sheet-biography-stored-aldric.FAILED.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nUnknown\nSIZE\nUnknown\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when y",
+    "reason": "marker not found on screen: 'Born in Absalom; once a sellsword of the Ironhand company.'",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-market-create-item-carried",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/sheet-market-create-item-carried.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nUnknown\nSIZE\nUnknown\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when y",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-edit",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/campaign-edit.FAILED.png",
+    "rendered_excerpt": "☰ Menu\nEdit campaign\nHelp\nBack\n/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex/Edit Campaign\nMove campaign folder…\nCampaign name\n\nCampaign rule set\n\nCampaign description\n\n\n\nBlock type\n\n\n\nEdited by\n\n the\n\n s\n\nmo\n\nke r\n\nun\n\nCampaign members (1)\n×\n+ Add member\nSave\n",
+    "reason": "marker not found on screen: 'Edited by the smoke run'",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "dm-toolkit-create-record",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/dm-toolkit-create-record.png",
+    "rendered_excerpt": "☰ Menu\nDMCAMPAIGN CONSOLE\nWorld\nTimeline\nPlaces\nPeople\nClues\nScenes\nRules\n\nExport GM copy\nExport player handout\nEncounter builder\nBack\nWORLD\n1 WORLD NOTES\n+ New world note\n\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record\nWORLD NOTE\nGM ONLY\nEdit\nDelete\nSmoke Test World Record\nLINKS\n\nNo links yet.\n\nCreate another record to link to.",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "dm-toolkit-edit-record",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor/docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.4/smoke/dm-toolkit-edit-record.png",
+    "rendered_excerpt": "☰ Menu\nDMCAMPAIGN CONSOLE\nWorld\nTimeline\nPlaces\nPeople\nClues\nScenes\nRules\n\nExport GM copy\nExport player handout\nEncounter builder\nBack\nWORLD\n2 WORLD NOTES\n+ New world note\n\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record Edited\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record\nWORLD NOTE\nGM ONLY\nEdit\nDelete\nSmoke Test World Record Edited\nLINKS\n\nNo links yet.\n\n\n\nAdd link",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-editor-7byn0j/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

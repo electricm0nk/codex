@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "-6 to an ability score; -4 on attack rolls, saves, and checks; or 50%% chance of losing each action.",
     "key": "Wand of Bestow Curse",
-    "name": "Wand",
+    "name": "Wand of Bestow Curse",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

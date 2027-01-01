@@ -1,0 +1,1 @@
+{"var":"v51392b2b45071fbf","label":"Sorcerer Harrow Bloodline Progression LVL","declared_by":["harrow_handbook:class_feature:sorcerer_bloodline_harrow"],"contributions":[{"rule_id":"harrow_handbook:class_feature:harrow_bloodline","expr":{"Var":"v5ba9906cdec338a6"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Conjure Deadfall",
+    "school": "Conjuration",
+    "level": 4,
+    "description": "You conjure a large metal cube covered in sharp spikes."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_spells.lst",
+    "sha256": "98867fcf94bedaba89688d05d4990b422aedc6964091ae9efc4a8318e8fdedbe",
+    "line": 8,
+    "record_key": "Conjure Deadfall"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

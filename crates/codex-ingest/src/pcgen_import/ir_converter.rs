@@ -26,9 +26,9 @@
 //! parse-result containers into `SourceContentDiagnostic`s.
 //!
 //! The authoritative specification is
-//! `docs/release/SD-17/artifacts/canonical-ir-contract-2026-07-12.md` (Slice C,
+//! `docs/stc/stc-17/artifacts/canonical-ir-contract-2026-07-12.md` (Slice C,
 //! IR-conversion surface); the source-IR shape is authoritative at
-//! `docs/release/SD-17/artifacts/canonical-source-ir-contract-2026-07-12.md`
+//! `docs/stc/stc-17/artifacts/canonical-source-ir-contract-2026-07-12.md`
 //! (Slice E, canonical envelope).
 //!
 //! ## Public API (post-Slice-E)
@@ -90,7 +90,7 @@ use codex::rules_core::equipment_effects::general::{SkillCheckBonus, VarBonus};
 use codex::rules_core::equipment_effects::magic_items::AbilityScoreBonus;
 use codex::rules_core::equipment_effects::EquipmentStatEffect;
 use codex::rules_core::equipment_effects::skill_set_rows;
-use codex::rules_core::equipment_record::{ContainerCapacity, CorpusEquipmentRecord, ModifierPrice, PriceTerm, StatedBonus};
+use codex::rules_core::equipment_record::{ContainerCapacity, CorpusEquipmentRecord, ItemSpell, ModifierPrice, PriceTerm, StatedBonus};
 use codex::rules_core::spell_record::CorpusSpellRecord;
 use crate::pcgen_import::ir_content_payload::{
     record_to_live, IrContentPayload, IrContentRecord, IrPackageContent,
@@ -239,7 +239,7 @@ impl IRDiagnostic {
             raw_line: raw_line.into(),
             severity: IRDiagnosticSeverity::Error,
             code,
-            source_kind: "SD17-C",
+            source_kind: "ir-converter",
             message: message.into(),
         }
     }
@@ -259,7 +259,7 @@ impl IRDiagnostic {
             raw_line: raw_line.into(),
             severity: IRDiagnosticSeverity::Warning,
             code,
-            source_kind: "SD17-C",
+            source_kind: "ir-converter",
             message: message.into(),
         }
     }
@@ -520,6 +520,7 @@ pub fn equipment_record_to_corpus(record: &EquipmentRecord) -> CorpusEquipmentRe
         critical_multiplier: critical_multiplier_of(record),
         damage_size_steps: damage_size_steps_of(record),
         weight_divisor: weight_divisor_of(record),
+        comes_with_a_suit: comes_with_a_suit_of(record),
         is_natural_attack: is_natural_attack_of(record),
         is_shield: is_shield_of(record),
         is_modifier: matches!(record.kind, EquipmentRecordKind::EquipMod),
@@ -531,7 +532,74 @@ pub fn equipment_record_to_corpus(record: &EquipmentRecord) -> CorpusEquipmentRe
         ammunition_kinds: ammunition_kinds_of(record),
         base_quantity: base_quantity_of(record),
         modifier_price: modifier_price_of(record),
+        item_spells: item_spells_of(record),
     }
+}
+
+/// Each spell the item lets its user cast, read as PCGen reads it (`plugin/lsttokens/SpellsLst.java`).
+/// `SPELLS:<book>|TIMES=n|TIMEUNIT=u|CASTERLEVEL=c|<spell>[,DC]|...|<PRE...>`: no `TIMES` is 1, no
+/// `TIMEUNIT` is a day, `ATWILL` is at will, a `Charge`/`Charges` unit is what one use costs a staff.
+/// A spell-effect modifier on a wand, potion or scroll, `SPELLNAME[s]...CHARGES[n]`: `n` charges, and
+/// the single-use (`Single Use`) and scroll (`Completion`) effects one use each, as their modifier
+/// records (`SPL_1USE`, `A_1USE*`, `D_1USE*`) are keyed. A token our record holds redacted names no spell.
+fn item_spells_of(record: &EquipmentRecord) -> Vec<ItemSpell> {
+    let mut spells = Vec::new();
+    for token in &record.tokens {
+        match token.key.as_str() {
+            "SPELLS" => {
+                let parts: Vec<&str> = token.value.split('|').skip(1).collect();
+                let option = |name: &str| parts.iter().find_map(|part| part.strip_prefix(name));
+                let times = option("TIMES=").unwrap_or("1");
+                let count = times.parse::<u16>().unwrap_or(0);
+                let uses = match option("TIMEUNIT=").map(str::to_ascii_lowercase) {
+                    _ if times.eq_ignore_ascii_case("ATWILL") => "at will".to_string(),
+                    Some(unit) if unit.starts_with("charge") => format!("{times} charge{} a use", if count == 1 { "" } else { "s" }),
+                    Some(unit) => format!("{times}/{unit}"),
+                    None => format!("{times}/day"),
+                };
+                let prerequisite = parts.iter().any(|part| part.trim_start_matches('!').starts_with("PRE"));
+                for part in &parts {
+                    let option_or_pre = ["TIMES=", "TIMEUNIT=", "CASTERLEVEL="].iter().any(|name| part.starts_with(name))
+                        || part.trim_start_matches('!').starts_with("PRE");
+                    let spell = part.split(',').next().unwrap_or("").trim();
+                    if option_or_pre || spell.is_empty() {
+                        continue;
+                    }
+                    spells.push(ItemSpell {
+                        spell: spell.to_string(),
+                        uses: uses.clone(),
+                        times: if uses == "at will" { 0 } else { count },
+                        caster_level: option("CASTERLEVEL=").map(str::to_string),
+                        prerequisite,
+                    });
+                }
+            }
+            "EQMOD" => {
+                for modifier in token.value.split('.').filter(|modifier| modifier.contains("SPELLNAME[")) {
+                    let bracket = |name: &str| {
+                        let start = modifier.find(&format!("{name}["))? + name.len() + 1;
+                        modifier[start..].split(']').next()
+                    };
+                    let head = modifier.split('|').next().unwrap_or("");
+                    let (uses, times) = match bracket("CHARGES").and_then(|n| n.parse::<u16>().ok()) {
+                        Some(n) => (format!("{n} charges"), n),
+                        None if head.contains("Single Use") || head.contains("Completion") => ("1 use".to_string(), 1),
+                        None => continue,
+                    };
+                    let Some(spell) = bracket("SPELLNAME").filter(|spell| !spell.is_empty()) else { continue };
+                    spells.push(ItemSpell {
+                        spell: spell.to_string(),
+                        uses,
+                        times,
+                        caster_level: bracket("CASTERLEVEL").map(str::to_string),
+                        prerequisite: false,
+                    });
+                }
+            }
+            _ => {}
+        }
+    }
+    spells
 }
 
 /// The record's price as an equipment modifier on another item (SD-41 E2.6, `decisions.md §24`):
@@ -774,6 +842,8 @@ fn bonus_type_word(raw: &str) -> Option<String> {
     if raw.to_ascii_uppercase().ends_with(".STACK") {
         return None;
     }
+    // A type is one word; a token glued on with a space (`TYPE=Armor SPROP: ...`) is not part of it.
+    let raw = raw.split_whitespace().next().unwrap_or("");
     let word = WORDS.iter().find(|word| word.eq_ignore_ascii_case(raw)).map_or(raw, |word| word);
     (!word.is_empty()).then(|| word.to_string())
 }
@@ -1016,6 +1086,20 @@ fn weight_divisor_of(record: &EquipmentRecord) -> Option<f32> {
     })
 }
 
+/// Whether the item's weight is cancelled while a medium or heavy suit is worn: a
+/// `BONUS:EQM|WEIGHTADD|-<its weight>` chain under `PREEQUIP:1,TYPE.Medium,TYPE.Heavy` (CRB Gauntlet
+/// and Spiked Gauntlet, `cr_equip_arms_armor.lst`).
+fn comes_with_a_suit_of(record: &EquipmentRecord) -> bool {
+    record.bonus_chains.iter().any(|bonus| {
+        let qualifiers = &bonus.qualifiers;
+        qualifiers.len() >= 4
+            && qualifiers[0] == "EQM"
+            && qualifiers[1] == "WEIGHTADD"
+            && qualifiers[2].starts_with('-')
+            && qualifiers[3..].iter().any(|pre| pre.contains("PREEQUIP:1,TYPE.Medium,TYPE.Heavy"))
+    })
+}
+
 /// Whether the item is one of PF1's natural attacks. Moved here verbatim from
 /// `equipment_effects::is_natural_attack_weapon`, including the exact-segment
 /// match that keeps `Weapon Group Natural` from firing it.
@@ -1037,15 +1121,15 @@ fn is_shield_of(record: &EquipmentRecord) -> bool {
 /// stated in that module's own doc comments, which stayed with the numbers.
 fn arms_armor_stat_effect_of(record: &EquipmentRecord) -> EquipmentStatEffect {
     EquipmentStatEffect {
-        armor_class_bonus: armor_class_chain_bonus_of(record)
-            .or_else(|| tempbonus_combat_ac_of(record)),
+        armor_class_bonus: armor_class_chain_bonus_of(record),
         max_dex: equipment_token_i16(record, "MAXDEX")
             .or_else(|| eqmarmor_chain_value_of(record, "MAXDEX")),
         spell_failure: equipment_token_value(record, "SPELLFAILURE")
             .and_then(|value| value.parse().ok())
             .or_else(|| eqmarmor_chain_value_of(record, "SPELLFAILURE").map(f32::from)),
         armor_check_penalty: equipment_token_i16(record, "ACCHECK")
-            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK")),
+            .or_else(|| eqmarmor_chain_value_of(record, "ACCHECK"))
+            .or_else(|| printed_armor_check_penalty_of(record)),
     }
 }
 
@@ -1081,23 +1165,29 @@ fn armor_class_chain_bonus_of(record: &EquipmentRecord) -> Option<i16> {
     })
 }
 
-/// The consumable-triggered sibling of the standing AC chain, read only for
-/// the item's own total and never for a referenced modifier's contribution.
-fn tempbonus_combat_ac_of(record: &EquipmentRecord) -> Option<i16> {
-    record.tokens.iter().find_map(|token| {
-        if token.key != "TEMPBONUS" {
-            return None;
-        }
-        let parts: Vec<&str> = token.value.split('|').collect();
-        if parts.len() < 4
-            || (parts[0] != "PC" && parts[0] != "ANYPC")
-            || parts[1] != "COMBAT"
-            || parts[2] != "AC"
-        {
-            return None;
-        }
-        parts[3].parse::<i16>().ok()
+/// One row of `data/armor_check_overrides/armor-check-penalties.json`: an item whose line holds
+/// only `BASEITEM` (its material is in its name) and whose book text states its armor check penalty.
+#[derive(Debug, serde::Deserialize)]
+struct ArmorCheckOverride {
+    key: String,
+    armor_check_penalty: i16,
+    #[allow(dead_code)] // parsed so an uncited row fails; read by the tests and by people.
+    source: CapacitySource,
+}
+
+/// The override list, compiled in so every conversion sees it.
+fn armor_check_overrides() -> &'static [ArmorCheckOverride] {
+    static ROWS: std::sync::OnceLock<Vec<ArmorCheckOverride>> = std::sync::OnceLock::new();
+    ROWS.get_or_init(|| {
+        serde_json::from_str(include_str!("../../../../data/armor_check_overrides/armor-check-penalties.json"))
+            .expect("data/armor_check_overrides/armor-check-penalties.json parses")
     })
+}
+
+/// The book's stated penalty for a record with none of its own, by identity (`KEY`, else name).
+fn printed_armor_check_penalty_of(record: &EquipmentRecord) -> Option<i16> {
+    let identity = equipment_token_value(record, "KEY").unwrap_or(record.name.as_str());
+    armor_check_overrides().iter().find(|row| row.key == identity).map(|row| row.armor_check_penalty)
 }
 
 /// A modifier record's own `BONUS:EQMARMOR|<field>|<n>` magnitude -- the
@@ -1271,8 +1361,15 @@ fn weapon_enhancement_of(record: &EquipmentRecord) -> Option<WeaponEnhancementBo
             continue;
         }
 
+        // A chain typed other than Enhancement (the archery bracers' Proficiency and Competence
+        // chains) is a typed bonus of its own, carried by the item's sheet rules, not the weapon's.
+        let other_type = qualifiers
+            .iter()
+            .filter_map(|q| q.strip_prefix("TYPE="))
+            .any(|t| !t.eq_ignore_ascii_case("Enhancement"));
         if let Some(name) = subject.and_then(|s| s.strip_prefix("WEAPONPROF="))
             && !name.starts_with("TYPE.")
+            && !other_type
             && is_roll_shape
             && qualifiers.len() >= 3
             && let Ok(bonus_value) = qualifiers[2].parse::<i16>()
@@ -1738,7 +1835,7 @@ fn forward_class_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B1",
-            source_kind: "SD17-B-1",
+            source_kind: "lst-class",
             message: d.message.clone(),
         })
         .collect()
@@ -1764,7 +1861,7 @@ fn forward_spellcasting_class_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B2",
-            source_kind: "SD17-B-2",
+            source_kind: "lst-spellcasting-class",
             message: d.message.clone(),
         })
         .collect()
@@ -1797,7 +1894,7 @@ fn forward_spell_container_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B4",
-            source_kind: "SD17-B-4",
+            source_kind: "lst-spell",
             message: d.message.clone(),
         })
         .collect()
@@ -1813,7 +1910,7 @@ fn forward_metadata_record_diagnostics(record: &LstRecord, source_path: &str) ->
             raw_line: record.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B6",
-            source_kind: "SD17-B-6",
+            source_kind: "lst-metadata",
             message: d.message.clone(),
         })
         .collect()
@@ -1833,7 +1930,7 @@ fn forward_equipment_diagnostics(
             raw_line: d.raw_line.clone(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B5",
-            source_kind: "SD17-B-5",
+            source_kind: "lst-equipment",
             message: d.message.clone(),
         });
     }
@@ -1851,7 +1948,7 @@ fn forward_equipment_diagnostics(
                 raw_line: d.raw_line.clone(),
                 severity: IRDiagnosticSeverity::Warning,
                 code: "IR_FORWARDED_B5",
-                source_kind: "SD17-B-5",
+                source_kind: "lst-equipment",
                 message: d.message.clone(),
             });
         }
@@ -1968,6 +2065,28 @@ impl EqmodPrice {
                 .collect(),
         }
     }
+}
+
+/// One piece's weight in lb as PCGen weighs a row (`Equipment.getWeightAsDouble`): the `WT` a
+/// `.MOD` row of a held book states (`mod_wt`), else the row's own, else its `.COPY=` base's,
+/// divided by each `EQMOD`'s `BONUS:EQM|WEIGHTDIV` (`divisor`; darkwood and mithral halve it).
+/// `EQMOD` is the row's own, else the base's, as for the price. `None` when no row states a `WT`.
+pub fn equipment_weight_lbs(
+    own: &[(String, String)],
+    base: Option<&[(String, String)]>,
+    mod_wt: Option<f64>,
+    divisor: &dyn Fn(&str) -> Option<f64>,
+) -> Option<f64> {
+    let base = base.unwrap_or(&[]);
+    let stated = || own.iter().chain(base).find(|(k, _)| k == "WT").and_then(|(_, v)| v.trim().parse::<f64>().ok());
+    let weight = mod_wt.or_else(stated)?;
+    let eqmods = |tokens: &[(String, String)]| -> Vec<String> {
+        let parts = tokens.iter().filter(|(k, _)| k == "EQMOD").flat_map(|(_, v)| v.split('.'));
+        parts.map(|p| p.split('|').next().unwrap_or("").trim().to_string()).filter(|p| !p.is_empty()).collect()
+    };
+    let own_eqmods = eqmods(own);
+    let keys = if own_eqmods.is_empty() { eqmods(base) } else { own_eqmods };
+    Some(keys.iter().filter_map(|key| divisor(key)).filter(|d| *d > 0.0).fold(weight, |w, d| w / d))
 }
 
 /// Why an item has no price the converter can state.
@@ -2089,7 +2208,25 @@ pub fn equipment_price_gp(
             }
         }
     }
+    // A kit whose data states `COST:0` sells for the price its own text prints ("Price 995 gp",
+    // a special property or its description):
+    // the book prices the bundle as one, and its parts are not on the row.
+    if total <= 0.0 && types.iter().any(|word| word == "KIT")
+        && let Some(printed) = ["SPROP", "DESC"].into_iter().find_map(|key| first(key).and_then(printed_price_gp))
+    {
+        return Ok(printed);
+    }
     Ok(total)
+}
+
+/// The price a record's text prints as "Price <N> gp" (`1,665`, `999.6`), in any letter case, if any.
+fn printed_price_gp(text: &str) -> Option<f64> {
+    // ASCII lowering keeps every byte offset, so the index found in it is an index into `text`.
+    let at = text.to_ascii_lowercase().find("price ")?;
+    let after = &text[at + "price ".len()..];
+    let number: String = after.chars().take_while(|c| c.is_ascii_digit() || *c == ',' || *c == '.').collect();
+    let number = number.trim_end_matches(['.', ',']);
+    after[number.len()..].trim_start().starts_with("gp").then(|| number.replace(',', "").parse().ok()).flatten()
 }
 
 /// One cost formula over `vars` (`%NAME` and `NAME` both read `vars["NAME"]`), in `f64`.
@@ -2215,6 +2352,13 @@ mod tests {
     }
 
     #[test]
+    fn a_bonus_type_with_a_glued_special_property_is_its_first_word() {
+        let q = |v: &[&str]| v.iter().map(|s| s.to_string()).collect::<Vec<_>>();
+        // aa_equip_arms_armor.lst:13, Rosewood: a space, not a tab, before SPROP.
+        assert_eq!(chain_bonus_type(&q(&["COMBAT", "AC", "2", "TYPE=Armor SPROP: Must be watered each day."])), Some("Armor".to_string()));
+    }
+
+    #[test]
     fn schema_version_follows_source_ir_version() {
         let s = IRSchema::canonical_v1();
         assert_eq!(s.schema_version, SOURCE_IR_VERSION);
@@ -2265,7 +2409,7 @@ mod tests {
             raw_line: "raw".to_string(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B5",
-            source_kind: "SD17-B-5",
+            source_kind: "lst-equipment",
             message: "msg".to_string(),
         };
         let canonical = d.to_canonical();
@@ -2294,7 +2438,7 @@ mod tests {
             raw_line: String::new(),
             severity: IRDiagnosticSeverity::Warning,
             code: "IR_FORWARDED_B1",
-            source_kind: "SD17-B-1",
+            source_kind: "lst-class",
             message: "container-wide".to_string(),
         };
         let canonical = d.to_canonical();
@@ -2314,6 +2458,49 @@ mod tests {
             })
             .collect();
         record
+    }
+
+    /// Each spell an item lets its user cast, with its uses as the record states them, the way PCGen
+    /// reads them: no `TIMES` is 1, no `TIMEUNIT` is a day; a wand's `CHARGES`; a potion's and a
+    /// scroll's spell effect is one use.
+    #[test]
+    fn item_spells_of_settles_each_spell_with_its_uses() {
+        let spell = |spell: &str, uses: &str, times: u16, caster_level: &str, prerequisite: bool| ItemSpell {
+            spell: spell.to_string(),
+            uses: uses.to_string(),
+            times,
+            caster_level: Some(caster_level.to_string()),
+            prerequisite,
+        };
+        let plate = equipment_with(&[
+            ("SPELLS", "Daystar Half-Plate|TIMES=ATWILL|CASTERLEVEL=15|Daylight"),
+            ("SPELLS", "Daystar Half-Plate|TIMES=1|CASTERLEVEL=15|Sunburst"),
+        ]);
+        assert_eq!(item_spells_of(&plate), vec![spell("Daylight", "at will", 0, "15", false), spell("Sunburst", "1/day", 1, "15", false)]);
+        let rod = equipment_with(&[("SPELLS", "Rod of the Alicorn|CASTERLEVEL=9|Cure Moderate Wounds|Neutralize Poison")]);
+        assert_eq!(item_spells_of(&rod), vec![spell("Cure Moderate Wounds", "1/day", 1, "9", false), spell("Neutralize Poison", "1/day", 1, "9", false)]);
+        let staff = equipment_with(&[("SPELLS", "Staff of Curing|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Moderate Wounds")]);
+        assert_eq!(item_spells_of(&staff), vec![spell("Cure Moderate Wounds", "2 charges a use", 2, "5", false)]);
+        let avenger = equipment_with(&[(
+            "SPELLS",
+            "Magic Item|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=HolyAvengerCL|Dispel Magic (Greater),19|PREVARGTEQ:AllowHolyAvenger,1",
+        )]);
+        assert_eq!(item_spells_of(&avenger), vec![spell("Dispel Magic (Greater)", "1/round", 1, "HolyAvengerCL", true)]);
+        let wand = equipment_with(&[(
+            "EQMOD",
+            "Special Ability ~ Spell Effect / Spell Trigger|SPELLNAME[Acid Arrow]SPELLLEVEL[2]CASTERLEVEL[3]CHARGES[50]",
+        )]);
+        assert_eq!(item_spells_of(&wand), vec![spell("Acid Arrow", "50 charges", 50, "3", false)]);
+        let potion = equipment_with(&[("EQMOD", "Special Ability ~ Spell Effect / Single Use|SPELLNAME[Bless Weapon]SPELLLEVEL[1]CASTERLEVEL[1]")]);
+        let scroll = equipment_with(&[(
+            "EQMOD",
+            "Special Ability ~ Spell Effect / Completion / Scroll / Arcane|SPELLNAME[Acid Arrow]SPELLLEVEL[2]CASTERLEVEL[3]",
+        )]);
+        assert_eq!(item_spells_of(&potion), vec![spell("Bless Weapon", "1 use", 1, "1", false)]);
+        assert_eq!(item_spells_of(&scroll), vec![spell("Acid Arrow", "1 use", 1, "3", false)]);
+        let redacted = equipment_with(&[("SPELLS", "[redacted PI]")]);
+        assert_eq!(item_spells_of(&redacted), Vec::new(), "a token our record holds redacted names no spell");
+        assert_eq!(equipment_record_to_corpus(&plate).item_spells.len(), 2, "the settled record carries them");
     }
 
     /// SD-41 E1.1 (`decisions.md §31` R2, "Container tag, but not weapons").
@@ -2437,6 +2624,86 @@ mod tests {
         assert!(corpus.len() > 1000, "settled equipment identities read: {}", corpus.len());
         assert_eq!(unmatched_capacity_override_keys(capacity_overrides(), &corpus), Vec::<&str>::new());
     }
+
+    /// Every row of the armor-check list is cited and names a record of the settled corpus.
+    #[test]
+    fn armor_check_override_rows_are_cited_and_name_settled_records() {
+        let rows = armor_check_overrides();
+        assert!(!rows.is_empty() && rows.iter().all(|row| !row.source.kind.is_empty() && !row.source.reference.is_empty()));
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut corpus = std::collections::BTreeSet::new();
+        for book in codex::rules_core::settled_corpus::corpus_book_dirs(&root.join("data/corpus")) {
+            if let Ok(bundle) = codex::rules_core::settled_corpus::read_equipment_bundle(&book) {
+                corpus.extend(bundle.records.into_values().map(|entry| entry.record.identity));
+            }
+        }
+        let missing: Vec<&str> = rows.iter().map(|row| row.key.as_str()).filter(|key| !corpus.contains(*key)).collect();
+        assert_eq!(missing, Vec::<&str>::new());
+    }
+
+    /// The penalty a record's own description prints, read from its words alone: "no armor check
+    /// penalty" is 0, "an armor check penalty of -2" and "a -1 armor check penalty" are the number.
+    fn printed_penalty(description: &str) -> Option<i16> {
+        let text = description.to_ascii_lowercase();
+        if text.contains("no armor check penalty") {
+            return Some(0);
+        }
+        let number = |s: &str| s.trim_start().split(|c: char| !(c == '-' || c.is_ascii_digit())).next().and_then(|n| n.parse::<i16>().ok());
+        if let Some((_, after)) = text.split_once("armor check penalty of ") {
+            return number(after);
+        }
+        let (before, _) = text.split_once(" armor check penalty")?;
+        number(before.rsplit(' ').next()?)
+    }
+
+    #[test]
+    fn printed_penalty_reads_the_three_forms_the_book_writes() {
+        assert_eq!(printed_penalty("It has no armor check penalty."), Some(0));
+        assert_eq!(printed_penalty("a maximum Dexterity bonus of +8, an armor check penalty of -2, and"), Some(-2));
+        assert_eq!(printed_penalty("it has a -1 armor check penalty and deals"), Some(-1));
+        assert_eq!(printed_penalty("otherwise identical to masterwork full plate"), None);
+    }
+
+    /// The armor-check list against the book, not against itself: each row's number is the one its
+    /// record's own description prints (read from the corpus record's words, never from the list),
+    /// or, for a record whose words name a masterwork base ("otherwise identical to masterwork full
+    /// plate"), the base's settled penalty lessened by masterwork's 1.
+    #[test]
+    fn every_armor_check_override_is_the_number_its_record_prints() {
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let mut words = std::collections::BTreeMap::<String, String>::new();
+        let mut stack = vec![root.join("data/corpus/core_rulebook/equipment")];
+        while let Some(dir) = stack.pop() {
+            for entry in std::fs::read_dir(&dir).expect("the equipment folder reads").flatten() {
+                let path = entry.path();
+                if path.is_dir() {
+                    if !path.ends_with("_settled") {
+                        stack.push(path);
+                    }
+                    continue;
+                }
+                let Ok(doc) = serde_json::from_str::<serde_json::Value>(&std::fs::read_to_string(&path).unwrap_or_default()) else { continue };
+                if let (Some(key), Some(text)) = (doc["data"]["key"].as_str(), doc["data"]["description"].as_str()) {
+                    words.insert(key.to_string(), text.to_string());
+                }
+            }
+        }
+        let bundle = codex::rules_core::settled_corpus::read_equipment_bundle(&root.join("data/corpus/core_rulebook")).expect("the settled bundle reads");
+        let settled_penalty = |identity: &str| bundle.records.values().find(|e| e.record.identity == identity).and_then(|e| e.record.stat_effect.armor_check_penalty);
+        let mut wrong = Vec::new();
+        for row in armor_check_overrides() {
+            let text = words.get(&row.key).unwrap_or_else(|| panic!("{}: no description in the corpus", row.key));
+            let printed = printed_penalty(text).or_else(|| {
+                let base = text.to_ascii_lowercase().split_once("masterwork ").map(|(_, rest)| rest.split(|c: char| !c.is_ascii_alphabetic() && c != ' ').next().unwrap_or("").trim().to_string())?;
+                let base = base.split(' ').map(|w| format!("{}{}", w[..1].to_ascii_uppercase(), &w[1..])).collect::<Vec<_>>().join(" ");
+                settled_penalty(&format!("{base} (Base)")).map(|p| (p + 1).min(0))
+            });
+            if printed != Some(row.armor_check_penalty) {
+                wrong.push(format!("{}: list {} printed {printed:?}", row.key, row.armor_check_penalty));
+            }
+        }
+        assert_eq!(wrong, Vec::<String>::new());
+    }
 }
 
 #[cfg(test)]
@@ -2485,6 +2752,22 @@ mod price_tests {
         })
     }
 
+    /// CRB Darkwood Buckler (`.COPY=` of Light Wooden Shield (Base), WT 5, `EQMOD:Material ~ Darkwood`,
+    /// `BONUS:EQM|WEIGHTDIV|2`) weighs 2.5; UE's `Celestial Armor.MOD` `WT:20` replaces the Chainmail
+    /// base's 40; a row with no `WT` anywhere has no weight.
+    #[test]
+    fn a_rows_weight_is_its_mod_or_stated_wt_over_its_eqmods_divisors() {
+        let darkwood = |key: &str| (key == "Material ~ Darkwood").then_some(2.0);
+        let shield_base = tokens(&[("KEY", "Light Wooden Shield (Base)"), ("WT", "5")]);
+        let buckler = tokens(&[("KEY", "Darkwood Buckler"), ("EQMOD", "Material ~ Darkwood")]);
+        assert_eq!(equipment_weight_lbs(&buckler, Some(&shield_base), None, &darkwood), Some(2.5));
+        let chain_base = tokens(&[("KEY", "Chainmail (Base)"), ("WT", "40"), ("EQMOD", "Material ~ Steel")]);
+        let celestial = tokens(&[("KEY", "Celestial Armor"), ("EQMOD", "Material ~ Steel.Special Ability ~ +3 ~ Armor")]);
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), None, &darkwood), Some(40.0));
+        assert_eq!(equipment_weight_lbs(&celestial, Some(&chain_base), Some(20.0), &darkwood), Some(20.0));
+        assert_eq!(equipment_weight_lbs(&tokens(&[("KEY", "Rope")]), None, None, &darkwood), None);
+    }
+
     fn price(own: &[(&str, &str)], base: Option<&[(&str, &str)]>) -> Result<f64, Unpriced> {
         let base = base.map(tokens);
         equipment_price_gp(&tokens(own), base.as_deref(), &crb_eqmod, &|_| 0.0)
@@ -2511,6 +2794,50 @@ mod price_tests {
             is_record_start: true,
             diagnostics: Vec::new(),
         }
+    }
+
+    /// A `WEAPONPROF=<weapon>` chain typed other than Enhancement is no enhancement of the weapon:
+    /// the Greater Bracers of Archery (`cr_equip_magic_items.lst`) state a +4 Proficiency (when not
+    /// proficient) and a +2 Competence (when proficient) for each of two bows, and summing them read
+    /// +12 to hit, scoped to the last bow named. Enhancement-typed and untyped chains are kept.
+    #[test]
+    fn a_weapon_bonus_typed_other_than_enhancement_is_not_the_weapons_enhancement() {
+        let bracers = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Bracers of Archery (Greater)")],
+            &[
+                &["WEAPONPROF=Longbow", "TOHIT", "4", "!PREWEAPONPROF:1,Longbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "4", "!PREWEAPONPROF:1,Shortbow", "TYPE=Proficiency"],
+                &["WEAPONPROF=Longbow", "TOHIT", "2", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Longbow", "DAMAGE", "1", "PREWEAPONPROF:1,Longbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "TOHIT", "2", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+                &["WEAPONPROF=Shortbow", "DAMAGE", "1", "PREWEAPONPROF:1,Shortbow", "TYPE=Competence"],
+            ],
+        ));
+        assert_eq!(bracers.weapon_enhancement, None);
+        let horseshoes = equipment_record_to_corpus(&eqmod_record(
+            &[("KEY", "Horseshoes of Crushing Blows +1")],
+            &[&["WEAPONPROF=Hoof", "DAMAGE,TOHIT", "1", "TYPE=Enhancement", "PREWEAPONPROF:1,Hoof"]],
+        ));
+        let hoof = horseshoes.weapon_enhancement.expect("an enhancement-typed chain is kept");
+        assert_eq!((hoof.tohit_bonus, hoof.damage_bonus, hoof.weapon_prof_scope.as_deref()), (Some(1), Some(1), Some("Hoof")));
+        let sword = equipment_record_to_corpus(&eqmod_record(&[("KEY", "Cursed Sword -2")], &[&["WEAPONPROF=Longsword", "TOHIT,DAMAGE", "-2"]]));
+        assert_eq!(sword.weapon_enhancement.and_then(|w| w.tohit_bonus), Some(-2), "an untyped chain is kept");
+    }
+
+    /// Celestial Armor (`cr_equip_arms_armor.lst:66`, `Chainmail (Base).COPY=Celestial Armor`:
+    /// `EQMOD:...Special Ability ~ +3 ~ Armor...`, `MAXDEX:8`, `SPELLFAILURE:15`; CRB "This bright
+    /// silver or gold +3 chainmail ... maximum Dexterity bonus of +8 ... arcane spell failure chance
+    /// of 15%") settles with its +3 armour modifier, its own maximum Dexterity bonus and its spell
+    /// failure, not the chainmail's.
+    #[test]
+    fn celestial_armor_settles_its_plus_three_max_dex_and_spell_failure() {
+        let path = crate::repo_root().join("data/corpus/core_rulebook/_settled/equipment.json");
+        let bundle: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).expect("the settled bundle reads")).expect("parses");
+        let record = &bundle["records"]["arms_armor/celestial_armor.json"]["record"];
+        let eqmods: Vec<&str> = record["eqmod_references"].as_array().expect("a list").iter().filter_map(|v| v.as_str()).collect();
+        assert!(eqmods.iter().any(|e| e.contains("+3 ~ Armor")), "{eqmods:?}");
+        assert_eq!(record["stat_effect"]["max_dex"], serde_json::json!(8));
+        assert_eq!(record["stat_effect"]["spell_failure"].as_f64(), Some(15.0));
     }
 
     /// SD-41 E2.6: the settled terms price an item as [`equipment_price_gp`] does from the tokens
@@ -2578,6 +2905,23 @@ mod price_tests {
         // Astral Armor (Ultimate Psionics): COST:-150 beside the masterwork eqmod's +150.
         let own = [("TYPE", "Armor.Medium.Suit"), ("COST", "-150"), ("EQMOD", "Special Quality ~ Masterwork ~ Armor")];
         assert_eq!(price(&own, None), Ok(0.0));
+    }
+
+    /// A kit stated at `COST:0` whose text prints its price takes it ("Price 1,665 gp",
+    /// "Price 999.6 gp.", "PRICE 257 gp"); a kit with no printed price, and an item that is not a kit, stay at 0.
+    #[test]
+    fn equipment_price_a_kit_at_zero_takes_the_price_its_text_prints() {
+        let kit = |desc: &str| price(&[("TYPE", "Kit"), ("COST", "0"), ("DESC", desc)], None);
+        assert_eq!(kit("Contents: a lantern. Price 1,665 gp. Weight 20 lbs."), Ok(1665.0));
+        assert_eq!(kit("A pack. Price 999.6 gp. Weight approx 67 lbs."), Ok(999.6));
+        assert_eq!(kit("Price 995 gp"), Ok(995.0));
+        // Some books print the word in capitals ("PRICE 257 gp. Weight 15.5 lbs.").
+        assert_eq!(kit("PRICE 257 gp. Weight 15.5 lbs. This kit includes a bottle."), Ok(257.0));
+        // The data row prints it as a special property.
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "0"), ("WT", "0"), ("SPROP", "Price 999.6 gp. Weight approx 67 lbs.")], None), Ok(999.6));
+        assert_eq!(kit("Provides details on a region. Price varies."), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Goods.Tools.Book"), ("COST", "0"), ("DESC", "Price 5 gp.")], None), Ok(0.0));
+        assert_eq!(price(&[("TYPE", "Kit"), ("COST", "12"), ("DESC", "Price 5 gp.")], None), Ok(12.0));
     }
 
     #[test]

@@ -13,7 +13,7 @@ fn record_row(kind: &str, record: &CustomRecordDto) -> SheetRow {
     SheetRow::new(format!("{kind}: {}", record.name), Vec::<String>::new())
         .with_notes(stats)
         .with_notes(bonuses)
-        .with_notes(record.description.split('\n').map(str::to_owned))
+        .with_markdown(&record.description)
 }
 
 fn signed_i32(value: i32) -> String {
@@ -43,9 +43,9 @@ pub fn custom(sources: &SheetSources) -> SheetBlock {
         (flags.spells_outside_class_list, crate::character_ledger::OverrideFlag::SpellsOutsideClassList),
         (flags.armor_without_proficiency, crate::character_ledger::OverrideFlag::ArmorWithoutProficiency),
         (flags.ignore_slot_limits, crate::character_ledger::OverrideFlag::IgnoreSlotLimits),
-        (flags.ignore_feat_budget, crate::character_ledger::OverrideFlag::IgnoreFeatBudget),
         (flags.ignore_alignment_restrictions, crate::character_ledger::OverrideFlag::IgnoreAlignmentRestrictions),
         (flags.ignore_encumbrance, crate::character_ledger::OverrideFlag::IgnoreEncumbrance),
+        (flags.abilities_without_prerequisites, crate::character_ledger::OverrideFlag::AbilitiesWithoutPrerequisites),
     ]
     .into_iter()
     .filter(|(set, _)| *set)
@@ -54,6 +54,10 @@ pub fn custom(sources: &SheetSources) -> SheetBlock {
     // SD-41 `decisions.md §32`: no admitted record stands behind it, so it is no `OverrideFlag`.
     if flags.ignore_container_capacity {
         on.push("Override: Ignore container capacity limits".to_owned());
+    }
+    // SD-43 E6.4: a house rule that moves the off-hand attack row, no admitted record.
+    if flags.ambidextrous {
+        on.push("Override: Ambidextrous".to_owned());
     }
     if !on.is_empty() {
         rows.push(SheetRow::new("Overrides on", Vec::<String>::new()).with_notes(on));

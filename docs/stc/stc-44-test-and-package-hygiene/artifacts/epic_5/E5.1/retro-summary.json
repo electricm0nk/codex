@@ -1,0 +1,449 @@
+{
+  "corrections": {
+    "by_corrector": {
+      "stc44-author": 4,
+      "stc44-e0.1": 1,
+      "stc44-e0.3": 1,
+      "stc44-e0.4": 2,
+      "stc44-e1.1": 1,
+      "stc44-e1.10": 1,
+      "stc44-e1.6": 1,
+      "stc44-e1.7": 1,
+      "stc44-e1.9": 3,
+      "stc44-e2.1": 2,
+      "stc44-e3.1": 2,
+      "stc44-e3.2": 2,
+      "stc44-e3.3": 3,
+      "stc44-e3.4": 1,
+      "stc44-e3.6": 1,
+      "stc44-e4.1": 1,
+      "stc44-e4.2": 1,
+      "stc44-e4.3": 3,
+      "stc44-e4.mc": 2
+    },
+    "by_subject": {
+      ".github/workflows/promotion-gates.yml blocked-gate comment": 1,
+      "1796258734144-stc44-e4.3-5ba01f (E4.3 r7 guard-lexer correction)": 1,
+      "E3.1 shard dispatch (no shared SLOW threshold)": 1,
+      "E3.1 shard dispatch schema": 1,
+      "E3.1 verdict shard (rules_core_equipment_record_via_converter.rs)": 1,
+      "E3.1 verdict shard (sd27_advanced_race_guide_parity.rs evidence)": 1,
+      "E3.1/E3.2 verdicts.tsv": 1,
+      "E3.6 build_inventory.py run_cost attribution (my first build)": 1,
+      "E4.4a receipt (root suite figure)": 1,
+      "E4.MC r9 dispatch prompt (kanban row quote)": 1,
+      "SD-43 retrospective run count": 1,
+      "STC-44 E2.1 acceptance grep scope (epic-breakdown.md E2.1, acceptance-and-verification.md G-E2)": 1,
+      "STC-44 content-unit-inventory.md \u00a71 planning total": 1,
+      "STC-44 dispatch prefix oracle command": 1,
+      "STC-44 epic-breakdown E1 speed lane": 1,
+      "STC-44 intake item 2 file list": 1,
+      "STC-44 intake item 3 test population": 1,
+      "STC-44 intake item 4 package folder count": 1,
+      "committed completion-atlas.json in the SD-34 package": 1,
+      "content-unit-inventory.md": 1,
+      "decisions.md \u00a717 / E0.1 per-test timings": 1,
+      "derive_derived_evaluator_fixtures.py HELD_STATUSES": 1,
+      "dispatch-prompt-environment": 1,
+      "docs/architecture/desktop-app.md + build.rs comment": 1,
+      "epic-breakdown.md": 1,
+      "package_name_guard first draft (.txt/.tsv/.lst/.pcg and .html classed as all-data)": 1,
+      "run-plan (E0.4) / E1.9 r1 receipt": 1,
+      "run-plan.md \u00a72 S1 desktop estimate": 1,
+      "scripts/package_name_guard.py (E4.1 lexer)": 1,
+      "stc-44 dispatch prefix": 1,
+      "stc44-e3.3 receipt and INVENTORY.tsv": 1,
+      "stc44-e4.1": 1,
+      "technical-design.md E1.1 row": 1
+    },
+    "by_verification_method": {
+      "artifacts/epic_0/timing-baseline.md 'Where the gap is'; python3 artifacts/epic_0/E0.4/projection.py": 1,
+      "awk '/^- \\*\\*Run [0-9]*\\*\\*/' docs/release/SD-43-market-inventory-and-abilities/progress.md | awk 'END{print NR}'": 1,
+      "awk '{sub(/^[0-9T:.Z-]+ /,\"\")} /^test result:/{n++;for(i=1;i<=NF;i++)if($(i+1)~/^passed/)p+=$i} END{print n,p}' /home/ubuntu/cargo-target/stc44-guard-logs/e4mc/root.log -> 192 8711; Python re.findall second implementation agrees; E4.4a receipt line 9 quotes 'cargo test --locked'": 1,
+      "awk -F'\\t' 'NR>1 && $3==\"SLOW\" && $8<60' artifacts/epic_3/verdicts.tsv | awk 'END{print NR}' -> 11": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env -> 'unknown argument: --print-env'; bash scripts/fetch-pcgen-oracle.sh --check --quiet | awk 'END{print NR}' -> 2": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env; bash scripts/fetch-pcgen-oracle.sh --check --quiet": 1,
+      "bash scripts/fetch-pcgen-oracle.sh --print-env; echo rc=$? -> rc=2; --check --quiet -> rc=0": 1,
+      "cargo test --locked -- --list --ignored in apps/desktop/src-tauri after the change: 271 ignored = 4 pre-existing + 267 slow": 1,
+      "diff of the two extracted fn bodies (awk) shows one changed line, the format! prefix": 1,
+      "gh api repos/electricm0nk/codex/branches/develop/protection (no required_status_checks key); gh api repos/electricm0nk/codex/rulesets (only Copilot Auto Review)": 1,
+      "gh run view 46334744996 --log | grep FAIL; gh release list --limit 5; python3 scripts/release/check_promotion_evidence.py --self-test at 02fe93b163~1 with the new CLI tests (2 failed)": 1,
+      "git checkout --detach changes $(git rev-parse --git-path HEAD) contents ('ref: refs/heads/stc44/speed' -> sha) and head-moved-1.log has 1 Compiling codex-desktop line; git commit on a branch leaves the HEAD file's text 'ref: refs/heads/<branch>' unchanged (git docs, gitrepository-layout)": 1,
+      "git grep -l -E '#\\[(tokio::)?test\\]' -- '*.rs' | awk 'END{print NR}'; git ls-files | awk '/\\.test\\.(ts|tsx|mjs|js)$/' | awk 'END{print NR}'": 1,
+      "git grep -l sample_pcg -- ':!*.md' | awk 'END{print NR}'": 1,
+      "git grep -n -e <old-folder> -e <old-var> -- ':!*.md' | cut -d: -f1 | sort | uniq -c -> 4 files, all docs/; same with ':!docs/' | awk 'END{print NR}' -> 0": 1,
+      "git log --oneline -4 after git rebase origin/tranche-44": 1,
+      "git ls-files | awk '/(^|\\/)tests?\\// && /\\.(rs|py|ts|tsx|mjs)$/' | awk -F/ 'tolower($NF) ~ /(^|[_-])sd[0-9]+/' -> 4, all under archived-tests/": 1,
+      "git show HEAD:scripts/completion_atlas.py > scripts/_tmp_atlas.py && python3 scripts/_tmp_atlas.py --check; git status --porcelain docs/release/SD-34-book-completion": 1,
+      "git show origin/tranche-44:docs/stc/stc-44-test-and-package-hygiene/kanban.md | awk -F'|' '$2~/E4\\.(4a|MC)/' at f3fb43c178": 1,
+      "gunzip -c artifacts/epic_0/E0.1/local-root-cold.tsv.gz | awk -F'\\t' '$0 ~ /token_reads_produced/'; git log --format=%h -- crates/codex-ingest/tests/rules_core_equipment_record_via_converter.rs": 1,
+      "ls -d docs/release/SD-* | awk 'END{print NR}'": 1,
+      "python3 -c \"import json;r=json.load(open('artifacts/epic_1/E1.9/root-run4.json'));print(r['build_seconds'],r['run_seconds'])\"; awk '$2>1' artifacts/epic_1/E1.9/load-run4.log | wc -l -> 0": 1,
+      "python3 -m unittest scripts/tests/test_package_name_guard.py (RED {'string_or_data': 1} != {} on an odd-apostrophe JSX fixture; GREEN after the line-end stop)": 1,
+      "python3 docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.3/hand_check_sample.py <hits.tsv> 44 and 45; src/rules_core/character_input.rs:264 treats '#' lines as comments": 1,
+      "python3 scripts/package_name_guard.py --hits h.tsv; awk -F'\\t' '$4==\"tranche-*\" && $3!=\"comment\"' h.tsv | awk 'END{print NR}' -> 0": 1,
+      "python3 scripts/test_inventory.py census | awk 'END{print NR}'": 1,
+      "python3 scripts/test_timing.py run desktop (artifacts/epic_1/E1.9/desktop-run{1,2}.json)": 1,
+      "read each pair: different fixture file, different render deps, or a different function under test (indexSource.ts channelIndexFetchUrl vs fetch.ts channelIndexUrl)": 1,
+      "sandbox run: 11 fresh rows, fixture byte-equal after adding the two rungs; test_derive_derived_evaluator_fixtures.py 9/9 OK": 1,
+      "sccache --show-stats after the second-tree build (artifacts/epic_1/E1.1/run1-env-var-in-key/stats-after-second-tree.txt); itoa probe: CARGO_TARGET_DIR q1 vs q2 miss, --target-dir q3 vs q4 hit": 1,
+      "scratchpad fncheck.py: fn defined only in another file 330 -> 38 of 10677 timed tests (the 38 are one macro-made test name per class level file)": 1,
+      "sed -n 77,78p docs/stc/stc-44-test-and-package-hygiene/acceptance-and-verification.md": 1,
+      "sed -n on each line; E4.3/remainder.tsv sub-cause M": 1
+    },
+    "caught_before": {
+      "implementation": 3,
+      "merge": 1
+    },
+    "recent": [
+      {
+        "actor": "stc44-e3.4",
+        "id": "1796177951602-stc44-e3.4-38b57d",
+        "summary": "content-unit-inventory.md claimed \u00a72 row 1 prints 0 once E3.4 renames every SD-named test file; actual row 1 prints 4 after E3.4: the 4 archived-tests/ files keep their names by operator ruling decisions.md \u00a716; row 1 corrected to exclude archived-tests/",
+        "ts": "2026-12-02T02:19:11Z"
+      },
+      {
+        "actor": "stc44-e3.6",
+        "id": "1796185992250-stc44-e3.6-e47d14",
+        "summary": "E3.6 build_inventory.py run_cost attribution (my first build) claimed tests of #[path]-included modules belong to the including file (e.g. character_hub.rs, market_price_census.rs); actual they belong to the included module's file; 16 inventory rows changed run_cost, units with a cost 1007 -> 1012",
+        "ts": "2026-12-02T04:33:12Z"
+      },
+      {
+        "actor": "stc44-e1.1",
+        "id": "1796200072155-stc44-e1.1-682643",
+        "summary": "technical-design.md E1.1 row claimed setting sccache as the compiler wrapper reuses compiles across worktrees and empty build folders; actual with RUSTC_WRAPPER=sccache alone, a second tree with its own CARGO_TARGET_DIR got 0 Rust cache hits of 654 (sccache hashes CARGO_TARGET_DIR, a CARGO_* env var, into every key)",
+        "ts": "2026-12-02T08:27:52Z"
+      },
+      {
+        "actor": "stc44-e4.1",
+        "id": "1796233673145-stc44-e4.1-749b2c",
+        "summary": "stc44-e4.1 claimed the ratchet baseline holds 1 counted tranche-* workflow glob hit; actual 0 counted tranche-* glob hits at 5bd2a1d43c",
+        "ts": "2026-12-02T17:47:53Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796240112309-stc44-e4.2-887cd4",
+        "summary": "committed completion-atlas.json in the SD-34 package claimed matches its generator (completion_atlas.py --check exits 0); actual --check exits 0 but rewrites the file: the committed copy still carries the citation blocks SD-36 D3 retired; every verify run dirties the package file",
+        "ts": "2026-12-02T19:35:12Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796258734144-stc44-e4.3-5ba01f",
+        "summary": "scripts/package_name_guard.py (E4.1 lexer) claimed 6 hits are other_identifier; actual they are JSDoc/JSX comment text (App.tsx:425,654; CharacterSheet.tsx:1573,1958,1960,1961)",
+        "ts": "2026-12-03T00:45:34Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796262981230-stc44-e4.3-8c8293",
+        "summary": "1796258734144-stc44-e4.3-5ba01f (E4.3 r7 guard-lexer correction) claimed 6 guard hits are JSDoc/JSX comment lines counted as identifiers; actual 4 are JSDoc lines lexed as code because an apostrophe in earlier JSX text opened a JS string that ran across lines; 2 are JSX text prose (App.tsx 425, 654), correctly counted",
+        "ts": "2026-12-03T01:56:21Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796269628945-stc44-e4.3-d1adc4",
+        "summary": "derive_derived_evaluator_fixtures.py HELD_STATUSES claimed zero fresh rows means HELD_STATUSES regressed; actual the inventory moved the derived units on to oracle-agree/oracle-unverifiable, rungs that supersede fixture-verified and were missing from HELD_STATUSES",
+        "ts": "2026-12-03T03:47:08Z"
+      },
+      {
+        "actor": "stc44-e4.mc",
+        "id": "1796277330113-stc44-e4.mc-12d3ba",
+        "summary": "E4.MC r9 dispatch prompt (kanban row quote) claimed E4.MC Depends on: E4.5; actual E4.MC Depends on: E4.5, E4.4a (E4.4a status todo)",
+        "ts": "2026-12-03T05:55:30Z"
+      },
+      {
+        "actor": "stc44-e4.mc",
+        "id": "1796285119899-stc44-e4.mc-ef37ad",
+        "summary": "E4.4a receipt (root suite figure) claimed root cargo test --locked: 6883 passed (16 suites); actual root at the widest scope (cargo test --locked --workspace --no-fail-fast) at bd0c151331: 8711 passed, 0 failed, 166 ignored over 192 result lines; E4.4a ran the root package only (no --workspace, Cargo.toml has no default-members, so crates/* did not run)",
+        "ts": "2026-12-03T08:05:19Z"
+      }
+    ],
+    "repeat_subjects": [],
+    "total": 33,
+    "with_blast_radius": 4
+  },
+  "deferrals": {
+    "open": 0,
+    "open_items": [],
+    "recent": [
+      {
+        "actor": "stc44-e4.4",
+        "id": "1796273993585-stc44-e4.4-50cca7",
+        "summary": "deferred 332 lines in 205 files outside docs/ (code comments in scripts, src, crates, tests, apps, archived-tests) still name old docs/release/SD-* folder paths; git grep -n 'docs/release/SD-' -- ':!docs' | grep -v 'SD-16/release-notes.md' | awk 'END{print NR}': not in E4.4's named surfaces (docs, AGENTS.md, skills, tools/release, workflows, package); Rust/TS comment edits need full root+desktop+frontend suites; filed as discovered card E4.4a, before E4.MC",
+        "ts": "2026-12-03T04:59:53Z"
+      }
+    ],
+    "resolved": 1,
+    "total": 1
+  },
+  "events": {
+    "by_actor": {
+      "stc44-author": 4,
+      "stc44-c1": 5,
+      "stc44-ci": 1,
+      "stc44-e0.1": 3,
+      "stc44-e0.3": 2,
+      "stc44-e0.4": 2,
+      "stc44-e1.1": 4,
+      "stc44-e1.10": 3,
+      "stc44-e1.2": 2,
+      "stc44-e1.3": 1,
+      "stc44-e1.4": 1,
+      "stc44-e1.5": 2,
+      "stc44-e1.6": 1,
+      "stc44-e1.7": 2,
+      "stc44-e1.8": 1,
+      "stc44-e1.9": 7,
+      "stc44-e1.mc": 1,
+      "stc44-e2.1": 3,
+      "stc44-e3.1": 2,
+      "stc44-e3.2": 2,
+      "stc44-e3.3": 8,
+      "stc44-e3.4": 5,
+      "stc44-e3.6": 3,
+      "stc44-e4.1": 3,
+      "stc44-e4.2": 9,
+      "stc44-e4.3": 11,
+      "stc44-e4.4": 2,
+      "stc44-e4.mc": 4,
+      "stc44-guard": 11,
+      "stc44-speed": 3,
+      "stc44-tests": 4
+    },
+    "by_origin": {
+      "agent": 82,
+      "derived": 30
+    },
+    "by_type": {
+      "correction": 33,
+      "deferral": 1,
+      "incident": 16,
+      "note": 1,
+      "resolution": 13,
+      "rework": 18,
+      "verification": 30
+    },
+    "total": 112
+  },
+  "generated_at": "2026-12-03T08:09:22Z",
+  "generated_by": "scripts/retro.py summary",
+  "git_join": {
+    "authors": 1,
+    "available": true,
+    "commits": 117,
+    "events_per_commit": 0.9573,
+    "top_authors": [
+      [
+        "Todd Hintzmann",
+        117
+      ]
+    ]
+  },
+  "incidents": {
+    "by_recurrence_key": {
+      "E4.3 r8 fence exits: docs/architecture/release-pipeline.md, docs/architecture/status.md (references to the renamed workflow), docs/testing/ui-smoke-inventory.md (rendered from spec.json), docs/governance/branch-rulesets-archive/ (D-19 target)": 1,
+      "cargo-no-card-runs-cargo-stage": 1,
+      "closure-check-after-first-write": 2,
+      "dead-workflow-gate": 1,
+      "desktop-rebuild-in-worktree": 1,
+      "files-you-own-fence-exit": 1,
+      "files-you-own-late": 1,
+      "pointer-and-pin-disagree": 1,
+      "prose-map-quote-escape": 1,
+      "scripts/tests/test_derive_derived_evaluator_fixtures.py fails 3 tests at HEAD dfe161ffb6 before any E4.3 r8 change (HELD_STATUSES zero fresh rows)": 1,
+      "timing-on-busy-box": 2,
+      "timing-run-busy-box": 2,
+      "unpushed-lane-commit": 1
+    },
+    "recent": [
+      {
+        "actor": "stc44-e1.10",
+        "id": "1796163621391-stc44-e1.10-6da665",
+        "summary": "another lane's cargo ran during E1.10's desktop after-run (test_timing.py run desktop): 2 cargo processes in 6 of 40 load samples, ~150 s of the 1,181.7 s run phase",
+        "ts": "2026-12-01T22:20:21Z"
+      },
+      {
+        "actor": "stc44-e3.4",
+        "id": "1796179591421-stc44-e3.4-69d303",
+        "summary": "files_you_own run after first write on a population rename",
+        "ts": "2026-12-02T02:46:31Z"
+      },
+      {
+        "actor": "stc44-e3.6",
+        "id": "1796185911550-stc44-e3.6-024879",
+        "summary": "E3.6 wrote outside the E3 file-touch row: .github/workflows/pr-tests.yml (changes job) and scripts/tests/test_pr_tests_workflow.py",
+        "ts": "2026-12-02T04:31:51Z"
+      },
+      {
+        "actor": "stc44-e1.1",
+        "id": "1796195677030-stc44-e1.1-c5b2b3",
+        "summary": "E1.1 ran scripts/files_you_own.py after its first write (the new test) instead of before; the listed set (verify.sh, compile-cache.sh, the test, inventory tsv/md) matched what was written, no fence exit (detected by self, while assembling the receipt's closure-check field)",
+        "ts": "2026-12-02T07:14:37Z"
+      },
+      {
+        "actor": "stc44-e1.2",
+        "id": "1796208015772-stc44-e1.2-6c3dd0",
+        "summary": "FILES YOU OWN closure command (scripts/files_you_own.py) ran after the first write (evidence scripts, then the new test), not before; the set it listed matched what was written, no fence exit (detected by receipt drafting: shell history order in this session)",
+        "ts": "2026-12-02T10:40:15Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796255276965-stc44-e4.2-451903",
+        "summary": "release writer pinned the notes folder the pointer no longer uses",
+        "ts": "2026-12-02T23:47:56Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796255283311-stc44-e4.2-136470",
+        "summary": "tranche-3 coverage job could never pass",
+        "ts": "2026-12-02T23:48:03Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796262982078-stc44-e4.3-d8cc58",
+        "summary": "scripts/tests/test_derive_derived_evaluator_fixtures.py fails 3 tests at HEAD dfe161ffb6 before any E4.3 r8 change (HELD_STATUSES zero fresh rows)",
+        "ts": "2026-12-03T01:56:22Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796262982423-stc44-e4.3-295987",
+        "summary": "E4.3 r8 fence exits: docs/architecture/release-pipeline.md, docs/architecture/status.md (references to the renamed workflow), docs/testing/ui-smoke-inventory.md (rendered from spec.json), docs/governance/branch-rulesets-archive/ (D-19 target)",
+        "ts": "2026-12-03T01:56:22Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796269629116-stc44-e4.3-b6e629",
+        "summary": "rework: TS single-quoted strings broke when a repair inserted ARG's; typecheck caught it (detected by npm run typecheck TS1002)",
+        "ts": "2026-12-03T03:47:09Z"
+      }
+    ],
+    "recurring": [
+      {
+        "count": 2,
+        "recurrence_key": "timing-on-busy-box"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "timing-run-busy-box"
+      },
+      {
+        "count": 2,
+        "recurrence_key": "closure-check-after-first-write"
+      }
+    ],
+    "silent": 1,
+    "time_lost_minutes": 295,
+    "total": 16
+  },
+  "log": {
+    "invalid_lines": 0,
+    "path": "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-main/docs/retro/events",
+    "problems": [],
+    "shards": 31
+  },
+  "near_misses": {
+    "by_caught_by": {},
+    "escaped": 0,
+    "recent": [],
+    "total": 0
+  },
+  "rework": {
+    "by_cause": {
+      "a blanket rewrite applied to text that describes the move itself (old and new) and to E4.5's generic forms": 1,
+      "a byte copy moves a doc into a tree with stricter audits than docs/": 1,
+      "a comment under scripts/ named a bundle-tagged file; the audit greps scripts/ comments too. Reworded; suite re-run alone green": 1,
+      "a package read hidden in a relative join off a repointed directory; the default suites do not run the #[ignore = slow] test": 1,
+      "a removal block that starts with the line break it must keep; caught by the first --no-run build (unclosed delimiter)": 1,
+      "apply rule keyed folders as '<parent>/<name>' (fixtures/sd14); callers relative to tests/fixtures/ spell 'sd14/...'": 1,
+      "code that enumerates tests/ by depth, not found by the pre-change hazard scan (it searched for tests/*.rs strings, not find -maxdepth 1)": 1,
+      "edits keyed per map row, not per source site; fixed to a per-site set and the duplicates removed before any build": 1,
+      "git grep -w -F treats . and - as word breaks: 4 false collisions; per-token git grep took 9.5 min": 1,
+      "made the type optional and ran the test file with tsx (no type check) instead of tsc before the full gate": 1,
+      "measurement script output path inside the tree it releases from": 1,
+      "nextest cannot list the harness=false test old_save_loads_unchanged (creating test list failed, exit 104) so the first desktop run stopped after its 721 s build without running a test": 1,
+      "one regex per old path/stem (~700) applied to every tracked file": 1,
+      "tally trusted every 'test X ... ok' line; now only suites with libtest's 'running N tests' header count (red-first test added)": 1,
+      "the first after-run measured a wrapper that got 0 Rust hits across build folders": 1,
+      "the test shares its stem with a binary that keeps its name, so the script skipped bare-stem rewrites for it": 1,
+      "wave 2 dropped citations by a broad rule without reading each sentence": 1,
+      "writeln! to an O_APPEND file is two writes; parallel test threads interleaved 'c_ok' and 'c_seeded' into one line, failing a mutation run for the wrong reason": 1
+    },
+    "recent": [
+      {
+        "actor": "stc44-e1.3",
+        "id": "1796214906318-stc44-e1.3-a33bff",
+        "summary": "redid E1.3 timing run: first launch wrote evidence into the lane tree, so verify.sh --release refused the dirty caller tree (exit 2) and all 4 builds were skipped: measurement script output path inside the tree it releases from",
+        "ts": "2026-12-02T12:35:06Z"
+      },
+      {
+        "actor": "stc44-e1.4",
+        "id": "1796222082385-stc44-e1.4-a681e6",
+        "summary": "redid desktop nextest run re-run with explicit targets: nextest cannot list the harness=false test old_save_loads_unchanged (creating test list failed, exit 104) so the first desktop run stopped after its 721 s build without running a test",
+        "ts": "2026-12-02T14:34:42Z"
+      },
+      {
+        "actor": "stc44-e1.5",
+        "id": "1796222463460-stc44-e1.5-5c4382",
+        "summary": "redid E1.5 wrapper test fixture: marker writes rewritten: writeln! to an O_APPEND file is two writes; parallel test threads interleaved 'c_ok' and 'c_seeded' into one line, failing a mutation run for the wrong reason",
+        "ts": "2026-12-02T14:41:03Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796239986245-stc44-e4.2-bc184d",
+        "summary": "redid copied the CPR content-unit inventory into tests/fixtures byte-identical; it carried 3 /home/ubuntu paths, which source_audits no_foreign_home_paths refuses under tests/: a byte copy moves a doc into a tree with stricter audits than docs/",
+        "ts": "2026-12-02T19:33:06Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796241741783-stc44-e4.2-65deec",
+        "summary": "redid repointing the abilities census dir to tests/fixtures/abilities broke the slow census test, which also read SD-43's kanban.md as dir.join(\"../../../kanban.md\") \u2014 a relative path the guard does not count: a package read hidden in a relative join off a repointed directory; the default suites do not run the #[ignore = slow] test",
+        "ts": "2026-12-02T20:02:21Z"
+      },
+      {
+        "actor": "stc44-e4.2",
+        "id": "1796255283183-stc44-e4.2-4590ba",
+        "summary": "typecheck missed after making a field optional",
+        "ts": "2026-12-02T23:48:03Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796258733864-stc44-e4.3-1b1d12",
+        "summary": "redid E4.3 folder rename: two relative 'sd14/<root>' strings (fixture_root, fixtures.join) not rewritten: apply rule keyed folders as '<parent>/<name>' (fixtures/sd14); callers relative to tests/fixtures/ spell 'sd14/...'",
+        "ts": "2026-12-03T00:45:33Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796258734003-stc44-e4.3-188977",
+        "summary": "redid E4.3 map maker collision check: git grep -w -F treats . and - as word breaks: 4 false collisions; per-token git grep took 9.5 min",
+        "ts": "2026-12-03T00:45:34Z"
+      },
+      {
+        "actor": "stc44-e4.3",
+        "id": "1796269628718-stc44-e4.3-765c71",
+        "summary": "redid E4.3 wave-2 code-string rule left 23 broken sentences (',,', '(,', 'by own', 'is batch', lost 'Update-action command failed:' prefix): wave 2 dropped citations by a broad rule without reading each sentence",
+        "ts": "2026-12-03T03:47:08Z"
+      },
+      {
+        "actor": "stc44-e4.4",
+        "id": "1796273993455-stc44-e4.4-9032c2",
+        "summary": "redid E4.4 move script rewrote generic package-path forms (SD-NN, SD-*, SD-<) and the pointer path inside this package's own text; card text then read 'git mv docs/stc/stc-NN docs/stc/stc-NN': a blanket rewrite applied to text that describes the move itself (old and new) and to E4.5's generic forms",
+        "ts": "2026-12-03T04:59:53Z"
+      }
+    ],
+    "total": 18
+  },
+  "schema_version": 1,
+  "verification": {
+    "by_failing_stage": {
+      "class-census": 1,
+      "frontend-typecheck": 1
+    },
+    "fail_rate": 0.0667,
+    "failed_runs": 2,
+    "runs": 30
+  },
+  "window": {
+    "since": "2026-11-30T00:00:00+00:00",
+    "spec": "2026-11-30",
+    "until": null
+  }
+}

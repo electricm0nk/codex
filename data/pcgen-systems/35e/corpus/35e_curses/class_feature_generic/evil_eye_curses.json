@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:29Z",
+  "data": {
+    "key": "Evil Eye ~ Curses",
+    "name": "Evil Eye",
+    "description": "%1 uses/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Evil Eye ~ Curses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeature.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EvilEyeProgression|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Bane,11+CHA|Curse of Ineptitude,11+CHA|Doom,11+CHA|PREVARGTEQ:EvilEyeProgression,1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Blindness/Deafness,12+CHA|Glossolalia ~ Curses,13+CHA|Mute,12+CHA|PREVARGTEQ:EvilEyeProgression,2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Bestow Curse,14+CHA|Contagion,14+CHA|Toady,13+CHA|PREVARGTEQ:EvilEyeProgression,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Diminish Plants,13+CHA|Mark of Justice,15+CHA|Raven's Curse,14+CHA|PREVARGTEQ:EvilEyeProgression,4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=ATWILL|CASTERLEVEL=(max(TL,1))|Baleful Polymorph,15+CHA|Pariah,16+CHA|Troglodyte's Curse,15+CHA|PREVARGTEQ:EvilEyeProgression,5"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 uses/day|EvilEyeProgression*2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/12_to_midnight/curses/curses_abilities_class.lst",
+    "sha256": "8c11cc7c6ddd618a0998f45bba27956a55a6163d5dcd5e2064c23210a0e38a3c",
+    "line": 26,
+    "record_key": "Evil Eye ~ Curses"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

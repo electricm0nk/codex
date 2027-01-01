@@ -1,0 +1,11 @@
+[
+  {
+    "kind": "track",
+    "name": "Oil",
+    "max": "GRT + 3",
+    "start": "max",
+    "boxes": 9,
+    "source_page": "Lantern Road, p. 7",
+    "text": "Your lamp's oil. Strike a box for each night on the road; at none, the dark comes for you."
+  }
+]

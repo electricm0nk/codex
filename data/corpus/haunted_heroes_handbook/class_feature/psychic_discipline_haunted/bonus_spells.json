@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Psychic Discipline Haunted ~ Bonus Spells",
+    "name": "Bonus Spells",
+    "class": "Psychic Discipline Haunted",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Haunted ~ Bonus Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=1|Detect Undead|PRECLASS:1,Psychic=1|PREVAREQ:Psychic_CF_DisciplineSpell1,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=2|Calm Spirit|PRECLASS:1,Psychic=4|PREVAREQ:Psychic_CF_DisciplineSpell2,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=3|Halt Undead|PRECLASS:1,Psychic=6|PREVAREQ:Psychic_CF_DisciplineSpell3,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=4|Speak with Haunt|PRECLASS:1,Psychic=8|PREVAREQ:Psychic_CF_DisciplineSpell4,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=5|Disrupting Weapon|PRECLASS:1,Psychic=10|PREVAREQ:Psychic_CF_DisciplineSpell5,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=6|Undeath to Death|PRECLASS:1,Psychic=12|PREVAREQ:Psychic_CF_DisciplineSpell6,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=7|Ethereal Jaunt|PRECLASS:1,Psychic=14|PREVAREQ:Psychic_CF_DisciplineSpell7,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=8|Possession (Greater)|PRECLASS:1,Psychic=16|PREVAREQ:Psychic_CF_DisciplineSpell8,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=9|Etherealness|PRECLASS:1,Psychic=18|PREVAREQ:Psychic_CF_DisciplineSpell9,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 133,
+    "record_key": "Psychic Discipline Haunted ~ Bonus Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

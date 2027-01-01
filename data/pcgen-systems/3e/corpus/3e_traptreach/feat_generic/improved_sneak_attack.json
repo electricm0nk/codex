@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Improved Sneak Attack",
+    "name": "Improved Sneak Attack",
+    "description": "Your Sneak attacks use a d8. This does not add to critical damage. Thug Backstab only moves up to a d6.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:SneakAttackDice,1],[PREVARGTEQ:BackstabDice,1]"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "2"
+      },
+      {
+        "key": "DESC",
+        "value": "Your Sneak attacks use a d8. This does not add to critical damage. Thug Backstab only moves up to a d6."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BackstabDieSize|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDie|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_feats.lst",
+    "sha256": "b88ef6292165d6536e4a09cdacfd925c4bcc2aa49eae9e5357d5ad79b06dfda3",
+    "line": 14,
+    "record_key": "Improved Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

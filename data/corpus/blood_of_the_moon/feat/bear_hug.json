@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Bear Hug",
+    "category": "Combat",
+    "name": "Bear Hug",
+    "description": null,
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Beartrap Bite,Weapon Focus (Bite)",
+      "PRESTAT:1,STR=17",
+      "PRETEXT:Prerequisites: Str 17, Beartrap Bite, Weapon Focus (bite), base attack bonus +8.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_feats.lst",
+    "sha256": "597c557c1867da7c6418ebb6e5f0243f1a9c149cd0c634b0f30f64468c7a9161",
+    "line": 11,
+    "record_key": "Bear Hug"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

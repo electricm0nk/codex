@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Will-O'-Wisp ~ Natural Invisibility",
+    "name": "Natural Invisibility",
+    "description": "A startled or frightened will-o'-wisp can extinguish its glow, effectively becoming invisible as the spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Will-O'-Wisp ~ Natural Invisibility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Will-O'-WispRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A startled or frightened will-o'-wisp can extinguish its glow, effectively becoming invisible as the spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2588,
+    "record_key": "Will-O'-Wisp ~ Natural Invisibility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,5 @@
+# cd apps/desktop && npx vite build --outDir <dir> --emptyOutDir; then python3 size.py <dir>/assets (sum of file sizes by extension) and find <dir>/assets -type f -printf '%s\n' | awk '{s+=$1} END{print NR" files "s" bytes"}'
+before (3d89e6ae05): .css=53603 .js=3659550 total= 3713153 | 119 files 3713153 bytes
+after  (3e98d80335): .css=53603 .js=3659235 total= 3712838 | 119 files 3712838 bytes
+vite main chunk before: index-yngcmiJE.js         2,411.87 kB │ gzip: 700.27 kB
+vite main chunk after:  index-ChRF0Yuy.js         2,411.55 kB │ gzip: 700.17 kB

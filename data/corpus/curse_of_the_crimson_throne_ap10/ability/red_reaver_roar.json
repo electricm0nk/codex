@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:23Z",
+  "data": {
+    "key": "Red Reaver Roar",
+    "name": "Red Reaver Roar",
+    "description": "DC %1 Will save (Mind-affecting fear effect)|RoarSaveDC",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Roar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RoarSaveDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 Will save (Mind-affecting fear effect)|RoarSaveDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RoarSaveDC|10+(HD/2)+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_abilities.lst",
+    "sha256": "f8e57df92858e31671b079d0b2a67929feba18e9503d28a4e85d4f9b22bffe08",
+    "line": 45,
+    "record_key": "Red Reaver Roar"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

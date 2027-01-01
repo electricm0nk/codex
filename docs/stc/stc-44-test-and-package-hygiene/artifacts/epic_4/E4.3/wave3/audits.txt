@@ -1,0 +1,29 @@
+# range merge-base(HEAD, origin/develop)...HEAD
+== identifier
+28077:+# fighter_pilot_pcgen_parity, sd27_advanced_race_guide_parity,
+28078:+# sd27_pathfinder_unchained_parity, wizard_pilot_pcgen_parity). Those
+28146:+# tests/class_level_progression_11_to_20/main.rs and tests/sd13_*progression*.rs (95 files) into
+30036:+//! `tests/class_features/bard_fascinate_dc.rs`, `tests/sd13_bard_level2_progression.rs`,
+30042:+//! `tests/class_features/bard_fascinate_dc.rs`, `tests/sd13_bard_level2_progression.rs`,
+30117:+//! `tests/class_features/druid_base_attack_and_saves.rs`, `tests/sd13_druid_level2_progression.rs`,
+30122:+//! `tests/class_features/druid_base_attack_and_saves.rs`, `tests/sd13_druid_level2_progression.rs`,
+30254:+//! `tests/class_features/ranger_base_attack_and_saves.rs`, `tests/sd13_ranger_level2_progression.rs`,
+30255:+//! `tests/sd13_ranger_level3_progression.rs`, `tests/class_features/ranger_favored_terrain.rs`,
+30258:+//! `tests/class_features/ranger_base_attack_and_saves.rs`, `tests/sd13_ranger_level2_progression.rs`,
+30259:+//! `tests/sd13_ranger_level3_progression.rs`, `tests/class_features/ranger_favored_terrain.rs`,
+30262:+//! `tests/class_features/ranger_base_attack_and_saves.rs`, `tests/sd13_ranger_level2_progression.rs`,
+30263:+//! `tests/sd13_ranger_level3_progression.rs`, `tests/class_features/ranger_favored_terrain.rs`,
+30266:+//! `tests/class_features/ranger_base_attack_and_saves.rs`, `tests/sd13_ranger_level2_progression.rs`,
+30267:+//! `tests/sd13_ranger_level3_progression.rs`, `tests/class_features/ranger_favored_terrain.rs`,
+105418:+//! (`pcgen_runner_wrapper`, `sd27_advanced_race_guide_parity`,
+105424:+/// copies (`corpus_records_carry_valid_license_fields.rs`, `sd29_...`, `sd30_...`,
+== tokens
+OK_NO_TOKENS
+== noop
+OK_NO_NOOP_HANDLERS
+== mocks
+OK_NO_MOCK_LEAKS
+== would
+OK_NO_WOULD_STRINGS
+# identifier audit, range ad6ca2a08c...HEAD (this run)
+OK_NO_BUNDLE_TAGS

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Codex-Named Unit (template_blood_of_the_elements_bote_templates_lst_13)",
+    "name": "Codex-Named Unit (template_blood_of_the_elements_bote_templates_lst_13)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "REGION",
+        "value": "Eye of Abendego"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_templates.lst",
+    "sha256": "da1e813fd63c3727baac3a7c98db65d10c50e6aef3beb13615b14bb81f5d85a5",
+    "line": 13,
+    "record_key": "Codex-Named Unit (template_blood_of_the_elements_bote_templates_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "blood_of_the_elements:bote_templates.lst:13"
+  }
+}

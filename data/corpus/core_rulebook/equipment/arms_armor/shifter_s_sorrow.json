@@ -5,10 +5,16 @@
   "data": {
     "key": "Shifter's Sorrow",
     "category": "arms_armor",
-    "name": "Two-Bladed Sword (Base)",
+    "name": "Shifter's Sorrow",
     "cost_gp": 12780.0,
     "weight_lbs": null,
-    "description": "This +1/+1 two-bladed sword has blades of alchemical silver. The weapon deals an extra 2d6 points of damage against any creature with the shapechanger subtype. When a shapechanger or a creature in an alternate form (such as a druid using wild shape) is struck by the weapon, it must make a DC 15 Will save or return to its natural form."
+    "description": "This +1/+1 two-bladed sword has blades of alchemical silver. The weapon deals an extra 2d6 points of damage against any creature with the shapechanger subtype. When a shapechanger or a creature in an alternate form (such as a druid using wild shape) is struck by the weapon, it must make a DC 15 Will save or return to its natural form.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Two-Bladed Sword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",
@@ -16,7 +22,7 @@
     "sha256": "93dbb7ca43793137955851a68d745a069885e059f5eed8d77402380fea934f3a",
     "line": 275,
     "record_key": "Shifter's Sorrow",
-    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel (SD-25 criterion 7.N fix)"
+    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel"
   },
   "wiring_class": "display",
   "wiring_class_signals": [

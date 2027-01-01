@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Throat Ripper",
+    "name": "Throat Ripper",
+    "description": "Fort Save DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical.CriticalDC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "5,CATEGORY=FEAT,Deadly Precision,Improved Critical,Improved Weapon Finesse,Weapon Finesse,Weapon Focus"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=19"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "11"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseCriticalDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ThroatRipperDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Fort Save DC %1|ThroatRipperDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ThroatRipperDC|BaseCriticalDC+10+TL/2+DEX"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 46,
+    "record_key": "Throat Ripper"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

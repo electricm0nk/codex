@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Eagle Arrow",
+    "name": "Eagle Arrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ammunition.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "407"
+      },
+      {
+        "key": "WT",
+        "value": "0.05"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "SPROP",
+        "value": "Transforms itself into a celestial eagle which attacks the intended target."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_weap_ammo_specific.lst",
+    "sha256": "829e7b9adb66c6ff7687b9e958d77f7f3580548727cd7db839f15f1c72ee2cd8",
+    "line": 8,
+    "record_key": "Eagle Arrow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

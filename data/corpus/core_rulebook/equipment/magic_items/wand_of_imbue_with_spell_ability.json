@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Transfer spells to subject.",
     "key": "Wand of Imbue with Spell Ability",
-    "name": "Wand",
+    "name": "Wand of Imbue with Spell Ability",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

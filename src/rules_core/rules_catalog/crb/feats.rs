@@ -21,7 +21,7 @@ pub struct ConditionItem {
 /// One condition gating a feat's bonus, in this crate's own schema.
 ///
 /// The ingest format writes these as `PRE<FAMILY>:<argument>` tokens (negated
-/// with a leading `!`). SD-35 `AT-35-E6-003-SWEEP` cycle 7 converted them:
+/// with a leading `!`). the ingest-vocabulary sweep (cycle 7) converted them:
 /// `family` is the family name with the format's prefix removed, `items` is the
 /// argument comma-split exactly as the record wrote it, and `alternatives`
 /// carries the sub-conditions the `MULT` family nests. Nothing was
@@ -189,8 +189,7 @@ pub struct FeatEffectBonus {
     /// these are re-parsed or evaluated here -- this table stores what the
     /// corpus says, not a resolved game-mechanical delta.
     ///
-    /// **The trailing qualifiers are no longer here.** SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 7 moved the stacking label into
+    /// **The trailing qualifiers are no longer here.** the ingest-vocabulary sweep (cycle 7) moved the stacking label into
     /// `bonus_type` and every guard into `conditions`, in this crate's own
     /// schema, because the ingest spellings of both are the format's
     /// vocabulary and `decisions.md` §11 keeps that off the live side. The
@@ -214,8 +213,7 @@ pub struct FeatEffectBonus {
     /// supplies anything. `None` -- the overwhelming majority -- when every
     /// slot of `qualifiers` is fixed by the record.
     ///
-    /// **The selection slot is no longer in `qualifiers`.** SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 12 removed it, for the same reason cycle 7
+    /// **The selection slot is no longer in `qualifiers`.** the ingest-vocabulary sweep (cycle 12) removed it, for the same reason cycle 7
     /// removed the stacking label and the guards: the ingest spellings
     /// (`WEAPONPROF=%LIST` in the category slot, `%LIST` / `SCHOOL.%LIST` in
     /// the target slot, `var("SKILLRANK=%LIST")` /
@@ -266,8 +264,7 @@ pub struct FeatTableEntry {
     /// is. Forcing every feat's effect into a single resolved integer
     /// here would fabricate a number the corpus does not give as a
     /// constant; resolving these formulas against real character state
-    /// is a future cycle's job (SD-20 Epic 6's `feat_effect` damage-class
-    /// criterion), not this table's.
+    /// is a future cycle's job (the `feat_effect` damage-class criterion), not this table's.
     #[serde(deserialize_with = "crate::rules_core::rules_data_package::leak_opt_slice")]
     pub effect: Option<&'static [FeatEffectBonus]>,
     // The `prerequisites: Option<&'static [&'static str]>` field that stood

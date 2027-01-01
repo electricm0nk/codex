@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Tiefling Wings",
+    "name": "Tiefling Wings",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wings"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TieflingRacialTransformation.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Fiendish Form"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Tiefling Outsider"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_abilities_racial.lst",
+    "sha256": "7c322833f6a2fa525d82ca571ec9de511e5fbce5f5ba54ffb7582d2ec50e2d1a",
+    "line": 502,
+    "record_key": "Tiefling Wings"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

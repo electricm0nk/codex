@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Monkey Grabs The Peach",
+    "name": "Monkey Grabs The Peach",
+    "description": "This is the most dangerous and vile of monk techniques, involving a strong, powerful crushing attack to the opponent's groin. We were going to make rules for this, but for the sake of the children we opted to leave such graphic and painful descriptions out of the book",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=9"
+      },
+      {
+        "key": "DESC",
+        "value": "This is the most dangerous and vile of monk techniques, involving a strong, powerful crushing attack to the opponent's groin. We were going to make rules for this, but for the sake of the children we opted to leave such graphic and painful descriptions out of the book"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_appendix.lst",
+    "sha256": "342c06e67cb1c4a24d7ebca345fe003ccc3e238c9d7ea453becf9eca88198ad9",
+    "line": 14,
+    "record_key": "Monkey Grabs The Peach"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Terminal Limb Deficiency (Leg)",
+    "name": "Terminal Limb Deficiency (Leg)",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.45,46"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,1st Generation Mutant"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DPoints,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Ride,Swim|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Tumble|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Jump|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPoints|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DPointsSpent|3"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulestemplatesdefects.lst",
+    "sha256": "a1b3dc774a279462ee8d77e844efc9598bf9270d9a52ac028641b5c16e36fead",
+    "line": 56,
+    "record_key": "Terminal Limb Deficiency (Leg)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

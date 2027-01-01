@@ -1,0 +1,24 @@
+# Cycle C2 — cycle_0 / Version 0.44.0, release pointer, interim notes
+
+- **Card ID:** C2   **Model:** sonnet   **RETRO_ACTOR:** stc44-c2
+- **Commit SHA(s):** the commit carrying this file (`git log -1 --format=%H -- docs/stc/stc-44-test-and-package-hygiene/artifacts/cycle_0/C2_cycle_receipt.md`)   **Base SHA:** dcb546ce81   **Lane / tree:** main / .worktrees/stc44-main
+- **Files touched:** the 14 version surfaces SD-42 C1 used (publish-tester-release.yml `VERSION=`, apps/desktop package.json, src-tauri Cargo.toml, Cargo.lock, tauri.conf.json, 9 test/fixture files incl. both buildVersionTriple tests); docs/release/current-release.json; this package's release-notes.md (new); tools/release/resolve_release_notes.py + test_resolve_release_notes.py (path pattern, see Rulings); kanban row; progress rows.
+- **FILES YOU OWN closure check:** callers of the pointer: `git grep -ln current-release.json -- tools .github scripts` = resolve_release_notes.py (changed), publish-tester-release.yml (calls the resolver, unchanged). `tools/release/check_release_manifest.py` `_coherence_check` still requires `docs/release/<spec-dir>/release-notes.md`: a fence exit NOT changed here; it runs only at publish and E4.4 owns "fix every tool that reads the pointer". Named in Does not cover.
+- **Acceptance criterion (verbatim):** Version files read `0.44.0`; `docs/release/current-release.json` = tranche 44 and this package's `release-notes.md`; an interim `release-notes.md` with the sentinel line `STC-44 INTERIM NOTES`. Acceptance: node version -> 0.44.0; resolver prints this package's notes path; release-tooling-tests.yml's test command passes locally.
+- **RED (pre-change):** `node -p "require('./apps/desktop/package.json').version"` -> `0.43.0` (wanted 0.44.0); matches the lead's RED. Second RED, resolver test first: `python3 -m unittest tools/release/test_resolve_release_notes.py` -> `AssertionError: 2 != 0 : FAIL: notes_path 'docs/stc/stc-99-example/release-notes.md' must be docs/release/<spec-dir>/release-notes.md` (FAILED failures=1).
+- **GREEN:** node -> `0.44.0`; `python3 tools/release/resolve_release_notes.py --repo-root .` -> `docs/stc/stc-44-test-and-package-hygiene/release-notes.md`; `python3 -m unittest discover -s tools/release -p 'test_*.py'` -> `Ran 55 tests ... OK`; 7 of 7 `scripts/release/__tests__/*.sh` exit 0; 8 of 8 changed frontend `*.test.ts` exit 0 (via main checkout's tsx; this worktree has no node_modules); `cargo metadata --locked --offline --no-deps` exit 0 in apps/desktop/src-tauri.
+- **Figures:** residual `0.43` outside docs/data: `git grep -n '0\.43' -- . ':!docs' ':!graphify-out' ':!data' | awk 'END{print NR}'` -> 4 (1 historical workflow comment, 3 literal "0.43.0" arguments in report_api.rs tests, untouched in SD-42's 14-surface set; not version surfaces).
+- **Row-count command output:** n/a, no population.
+- **Timing:** n/a. **Conservation:** tests run before 54 -> after 55 in tools/release (one test added: docs/stc path accepted); no test removed or assertion changed. The two buildVersionTriple assertions now check `0.44.`/minor=44 (same check, new number).
+- **Build scope verified:** scripts/tools (unittest, shell self-tests), frontend changed files only, cargo metadata; pytest is not installed on this box so the workflow's `pytest tools/release -q` was run as unittest discover. No full desktop `npm test`/typecheck (no node_modules in the lane tree); no cargo build. No `test result: FAILED` anywhere.
+- **Identifier audit:** run after commit; see commit-time output below (added lines are version strings and comments only).
+- **Wired-integration four-check audit:** no code logic added; see commit-time output.
+- **Read:** read the new notes and resolver diff end to end.
+- **Movement, four buckets:** closure 0, reclassification 0, reachability 0, measurement-correction 0 (version bump).
+- **Rulings and defaults applied:** decisions.md §8 (pointer stays at docs/release/current-release.json until E4.4); §1 (version 0.44.0, publish stamps 0.44.<run>). Resolver pattern widened to `docs/(release|stc)/<dir>/release-notes.md` because the card requires the pointer to name a docs/stc path; alternative (put notes under docs/release) rejected: contradicts the card.
+- **Does not cover:** check_release_manifest.py / validate path layout for a docs/stc notes path (publish-time; E4.4 owns); full desktop typecheck + npm test; root cargo suite (no .rs change).
+- **Status:** complete
+- **Remainder (partial only):** n/a
+- **Retro events emitted:** none
+- **Discovered cards:** none (check_release_manifest layout is inside E4.4's stated scope: "tools/release/").
+- **Next-cycle plan:** E0.1.

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Rage of Mordrin",
+    "name": "Rage of Mordrin",
+    "description": "You may channel Mordrin's righteous wrath",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.TurnUndead"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf (DF)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Stormfells)"
+      },
+      {
+        "key": "DESC",
+        "value": "You may channel Mordrin's righteous wrath"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 12,
+    "record_key": "Rage of Mordrin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

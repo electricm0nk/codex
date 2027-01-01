@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:21Z",
+  "data": {
+    "key": "Reclaiming your Roots_Trait",
+    "name": "Reclaiming Your Roots",
+    "description": "Your interest in the village of Kelmarane is more personal than most of the others who are heading out to aid in the reclamation. You aren't seeking revenge against gnolls, glory, money, or anything else--to you, this is purely a matter of honor, as Kelmarane is where you were born.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reclaiming your Roots_Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Reclaiming your Roots_Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your interest in the village of Kelmarane is more personal than most of the others who are heading out to aid in the reclamation. You aren't seeking revenge against gnolls, glory, money, or anything else--to you, this is purely a matter of honor, as Kelmarane is where you were born."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_abilities.lst",
+    "sha256": "c58579f0c30652c95c228d1d9106c50fd1437f2bb711fba45b842dcb35d9141f",
+    "line": 51,
+    "record_key": "Reclaiming your Roots_Trait"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

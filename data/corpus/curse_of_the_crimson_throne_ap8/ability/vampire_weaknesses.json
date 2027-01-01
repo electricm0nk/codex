@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Weaknesses",
+    "name": "Vampire Weaknesses",
+    "description": "A nosferatu can't tolerate the strong odor of garlic, and won't enter an area laced with it. Similarly, it recoils from mirrors or strongly presented holy symbols. These things don't harm the nosferatu--they merely keep it at bay. A recoiling nosferatu must stay at least 5 feet away from the mirror or holy symbol and can't touch or make melee attacks against that creature. Holding a nosferatu at bay takes a standard action. After 1 round, a nosferatu can overcome its revulsion of the object and function normally each round it succeeds at a DC 25 Will save.&nl;A nosferatu cannot enter a private home or dwelling unless invited in by someone with the authority to do so.&nl;Reducing a nosferatu's hit points to 0 incapacitates it but doesn't always destroy it (see fast healing). However, certain attacks can slay nosferatu. Exposing any nosferatu to direct sunlight staggers it on the first round of exposure and destroys it utterly on the second consecutive round of exposure if it does not escape. Each round of immersion in running water deals an amount of damage to a nosferatu equal to one-third of its full normal hit points--a nosferatu reduced to 0 hit points in this manner is destroyed. Driving a wooden stake through a helpless nosferatu's heart instantly slays it (this is a full-round action). However, it returns to life if the stake is removed, unless its head is also severed and anointed with holy water.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Weaknesses"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Weakness"
+      },
+      {
+        "key": "DESC",
+        "value": "A nosferatu can't tolerate the strong odor of garlic, and won't enter an area laced with it. Similarly, it recoils from mirrors or strongly presented holy symbols. These things don't harm the nosferatu--they merely keep it at bay. A recoiling nosferatu must stay at least 5 feet away from the mirror or holy symbol and can't touch or make melee attacks against that creature. Holding a nosferatu at bay takes a standard action. After 1 round, a nosferatu can overcome its revulsion of the object and function normally each round it succeeds at a DC 25 Will save.&nl;A nosferatu cannot enter a private home or dwelling unless invited in by someone with the authority to do so.&nl;Reducing a nosferatu's hit points to 0 incapacitates it but doesn't always destroy it (see fast healing). However, certain attacks can slay nosferatu. Exposing any nosferatu to direct sunlight staggers it on the first round of exposure and destroys it utterly on the second consecutive round of exposure if it does not escape. Each round of immersion in running water deals an amount of damage to a nosferatu equal to one-third of its full normal hit points--a nosferatu reduced to 0 hit points in this manner is destroyed. Driving a wooden stake through a helpless nosferatu's heart instantly slays it (this is a full-round action). However, it returns to life if the stake is removed, unless its head is also severed and anointed with holy water."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 13,
+    "record_key": "Nosferatu Weaknesses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

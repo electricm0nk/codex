@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Prophecy",
+    "name": "Prophecy",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.178"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to \"see\" into the immediate future, allowing you once per day to re-roll a saving throw or attack roll that you have just made. You may then choose whether to keep the original roll, or the new one."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Prophecy=1|True Strike|Prophecy=2|Augury|Prophecy=3|Locate Object|Prophecy=4|Divination|Prophecy=5|Commune|Prophecy=6|Find the Path|Prophecy=7|Vision|Prophecy=8|Discern Location|Prophecy=9|Foresight"
+      }
+    ],
+    "description": "You are able to \"see\" into the immediate future, allowing you once per day to re-roll a saving throw or attack roll that you have just made. You may then choose whether to keep the original roll, or the new one."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_domains.lst",
+    "sha256": "b19bb5c2a1c6c7276cd2f334d86b4f4fe9768bd72c3da56fa993ecb18e034afa",
+    "line": 9,
+    "record_key": "Prophecy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

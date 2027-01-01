@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:17:54Z",
+  "data": {
+    "key": "Tiefling ~ Blessing of Darkness",
+    "name": "Blessing of Darkness",
+    "description": "Your innate connection with the powers of darkness serves you well when evil zealots pray on your behalf. Whenever a spellcaster capable of channeling negative energy casts a beneficial spell on you, she acts as if she were one level higher for the purpose of determining that spell's effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tiefling ~ Blessing of Darkness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Tiefling ~ Blessing of Darkness],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling],[PREABILITY:1,CATEGORY=Special Ability,Adopted Race ~ Tiefling]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your innate connection with the powers of darkness serves you well when evil zealots pray on your behalf. Whenever a spellcaster capable of channeling negative energy casts a beneficial spell on you, she acts as if she were one level higher for the purpose of determining that spell's effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities.lst",
+    "sha256": "bc33b53641c499f4ba5215e8b20a6ff46cb7260a112fff3b8dc8604f000bc83a",
+    "line": 43,
+    "record_key": "Tiefling ~ Blessing of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

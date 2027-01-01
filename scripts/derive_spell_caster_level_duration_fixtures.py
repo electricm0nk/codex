@@ -149,12 +149,12 @@ def main() -> int:
         help=(
             "merge the derived entries into tests/fixtures/rules_core/"
             "derived-evaluator-fixtures.json's `spell_entries` in place, "
-            "instead of printing them for a caller to paste. Added SD-31 "
+            "instead of printing them for a caller to paste. Added "
             "wave 20, mirroring the sibling RANGE generator's own `--write` "
             "(`derive_spell_range_fixtures.py`) -- this family previously had "
             "no guarded merge path of its own, only stdout for a caller to "
             "hand-paste, which is how a generated fixture stops being "
-            "re-derivable (SD-30 loop-instruction.md, \"generated, never "
+            "re-derivable (loop instruction, \"generated, never "
             "hand-maintained\")."
         ),
     )
@@ -219,7 +219,7 @@ def main() -> int:
         # (e.g. "acg_spells.lst"); the real repo-relative path is
         # `pathfinder/paizo/roleplaying_game/<book>/<source_file>`, matching
         # every corpus record's own `source.path` shape re-derived elsewhere
-        # in this package (see `docs/release/SD-31-corpus-closure-grind/
+        # in this package (see `docs/stc/stc-31-corpus-closure-grind/
         # decisions.md` Decision 9's own `core_essentials` census for the
         # same convention).
         rel_path = f"pathfinder/paizo/roleplaying_game/{book}/{source_file}"

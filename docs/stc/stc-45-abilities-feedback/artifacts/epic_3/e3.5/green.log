@@ -1,0 +1,23 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+    Finished `test` profile [optimized] target(s) in 2m 26s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 15 tests
+test rules_core::damage_total::damage_ability_rule_tests::a_damage_ability_swap_never_lowers_the_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::agile_property_adds_dexterity_in_place_of_strength_to_its_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::finesse_training_puts_dexterity_in_place_of_strength_on_the_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::slashing_grace_adds_dexterity_in_place_of_strength_to_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::keen_doubles_the_threat_range_and_never_stacks_with_improved_critical ... ok
+test rules_core::damage_total::damage_ability_rule_tests::dervish_dance_adds_dexterity_in_place_of_strength_to_a_scimitar ... ok
+test rules_core::damage_total::damage_ability_rule_tests::improved_critical_doubles_the_threat_range_of_its_chosen_weapon ... ok
+test rules_core::damage_total::damage_ability_rule_tests::fencing_grace_adds_dexterity_in_place_of_strength_to_a_rapier ... ok
+test rules_core::damage_total::damage_ability_rule_tests::starry_grace_adds_dexterity_in_place_of_strength_to_a_starknife ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_swashbucklers_slashing_grace_longsword_reads_its_die_plus_dexterity_and_weapon_training ... ok
+test rules_core::damage_total::damage_ability_rule_tests::gun_training_adds_dexterity_to_the_chosen_firearms_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::musket_training_adds_dexterity_to_two_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::pistol_training_adds_dexterity_and_its_step_to_one_handed_firearms ... ok
+test rules_core::damage_total::damage_ability_rule_tests::every_weapon_has_a_threat_range_row_with_improved_critical_or_keen ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 3274 filtered out; finished in 14.68s
+

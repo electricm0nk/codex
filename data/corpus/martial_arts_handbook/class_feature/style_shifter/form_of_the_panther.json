@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Panther",
+    "name": "Form of the Panther",
+    "class": "Style Shifter",
+    "description": "You gain a +%1 bonus to damage rolls for retaliatory unarmed strikes made with Panther Style.|PantherFormBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Panther"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PantherFormBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus to damage rolls for retaliatory unarmed strikes made with Panther Style.|PantherFormBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "If a creature misses an attack of opportunity against you prompted by your movement through a threatened square, you can make a retaliatory unarmed strike against that creature, even if you would not normally be able to make any more retaliatory strikes this turn.|PREVARGTEQ:ShifterLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PantherFormBonus|max(0,WIS)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PantherFormBonus|max(0,WIS)|PREVARGTEQ:ShifterLVL,8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 24,
+    "record_key": "Style Shifter ~ Form of the Panther"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

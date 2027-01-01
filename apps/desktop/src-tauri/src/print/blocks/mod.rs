@@ -10,26 +10,32 @@
 //! bio. A number is printed as the engine computed it, never worked out here (NR-2, `decisions.md
 //! §19`): a value the screen derives in TypeScript and the backend does not hold prints as `—`.
 
+mod abilities;
 mod bio_notes;
 mod core;
 mod extras;
 mod feats;
 mod gear;
+pub(crate) mod markdown;
 mod math;
 mod notes;
 mod progression;
+pub mod rest;
 mod skills;
 mod spells;
 
+pub(crate) use abilities::chosen_abilities_at_root;
+pub use abilities::{chosen_abilities, pick_counts, ChosenAbilities};
 pub use bio_notes::bio_notes;
 pub use core::{abilities, armor_class, attack, character_details, conditional_bonuses, languages, name_campaign, portrait, resistances, saves, speed, square_block};
 pub use extras::{custom, pets};
 pub use feats::{actions, class_features, feats};
 pub(crate) use feats::line_row;
-pub use gear::{armor, inventory, money, weapons};
+pub use gear::{armor, inventory, money, other_weapons, weapons};
 pub use math::{breakdowns, math};
 pub use notes::notes;
 pub use progression::progression;
+pub use rest::rest;
 pub use skills::skills;
 pub use spells::{spellbook, spells};
 
@@ -54,6 +60,9 @@ pub struct SheetSources<'a> {
     /// The Show Progression drawer's rows (`list_progression_ledger_at_root`): Pathfinder only, and
     /// only when the Progression section prints; `None` otherwise.
     pub progression: Option<ProgressionLedgerDto>,
+    /// The Abilities tab's picks per sub-tab (SD-43 E3.11): Pathfinder only, and only when the
+    /// Abilities and Feats section prints; empty otherwise.
+    pub chosen_abilities: Vec<ChosenAbilities>,
     pub request: &'a PrintRequest,
 }
 
@@ -66,6 +75,20 @@ impl SheetSources<'_> {
     /// The derivation of a number the row `id` states: that row, or none recorded.
     pub(crate) fn derivation_of(&self, id: &str) -> Vec<Derivation> {
         self.explanation(id).map(derivation).into_iter().collect()
+    }
+
+    /// The Custom tab's grants to `target`, each its amount and note, as steps of the derivation of the
+    /// number it changes: the saved grant as it is, never a sum.
+    pub(crate) fn grant_steps(&self, target: &str) -> Vec<Derivation> {
+        self.custom
+            .grants
+            .iter()
+            .filter(|grant| grant.target == target)
+            .map(|grant| Derivation {
+                source: format!("the Custom tab grant {} {:+}", grant.label, grant.value),
+                detail: if grant.reason.trim().is_empty() { "(no note)".to_owned() } else { grant.reason.trim().to_owned() },
+            })
+            .collect()
     }
 
     /// The override tags on a record of `kind` held by `id`, in the words the sheet's tag prints.
@@ -93,9 +116,9 @@ pub(crate) fn override_tag(flag: OverrideFlag) -> String {
         OverrideFlag::SpellsOutsideClassList => "Spells outside the class list or level",
         OverrideFlag::ArmorWithoutProficiency => "Armor and shields without proficiency",
         OverrideFlag::IgnoreSlotLimits => "Ignore body slot limits",
-        OverrideFlag::IgnoreFeatBudget => "Ignore the feat budget",
         OverrideFlag::IgnoreAlignmentRestrictions => "Ignore alignment restrictions",
         OverrideFlag::IgnoreEncumbrance => "Ignore encumbrance",
+        OverrideFlag::AbilitiesWithoutPrerequisites => "Abilities without prerequisites",
     };
     format!("Override: {label}")
 }

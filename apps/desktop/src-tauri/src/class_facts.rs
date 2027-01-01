@@ -325,7 +325,7 @@ mod tests {
         let response = build_class_facts(&ListClassFactsRequest { classes });
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6a-class-facts-wire.json");
+            .join("tests/fixtures/desktop_wire/class-facts-wire.json");
         let live = serde_json::to_string_pretty(&response).expect("serialize") + "\n";
         if std::env::var_os("CODEX_WRITE_F6A_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));

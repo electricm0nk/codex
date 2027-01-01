@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Sawbones",
+    "name": "Sawbones",
+    "description": "The character has studied medicine in a formal setting or has apprenticed with another practitioner-be it barber or surgeon-and has learned the skills necessary to perform the most hazardous of medical procedures, putting a knife to a patient.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Heal=4,Treat Injury=4"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has studied medicine in a formal setting or has apprenticed with another practitioner-be it barber or surgeon-and has learned the skills necessary to perform the most hazardous of medical procedures, putting a knife to a patient."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_feats.lst",
+    "sha256": "b7cf0a1c5c7b657aa52732a76f59634491825849b87c62d050e626b0153b1f66",
+    "line": 32,
+    "record_key": "Sawbones"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

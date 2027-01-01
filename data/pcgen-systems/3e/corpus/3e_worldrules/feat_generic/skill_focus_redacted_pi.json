@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Skill Focus [redacted PI]",
+    "name": "Skill Focus [redacted PI]",
+    "description": "Internal for [redacted PI] special ability.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Internal for [redacted PI] special ability."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|SKILL|Craft%|Knowledge%"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesfeats.lst",
+    "sha256": "cde27a03d1d6a60303a62b2471c33e3bf81ca767a6a1ebf4348604e7e0dbdf8f",
+    "line": 42,
+    "record_key": "Skill Focus [redacted PI]"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

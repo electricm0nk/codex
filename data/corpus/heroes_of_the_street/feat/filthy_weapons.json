@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Filthy Weapons",
+    "category": "Combat",
+    "name": "Filthy Weapons",
+    "description": "You spread contagion with your weapons by covering their business ends in virulent muck and sewage. You can take a standard action to cover a weapon in decomposing waste, slimy filth, or other virulent agent. The next attack with that weapon that succeeds against a foe exposes the target to filth fever. If the attack is a critical hit, the filth fever has an onset time of 1 round, and a save DC.",
+    "prerequisites": [
+      "PRESKILL:2,Knowledge (dungeoneering)=1,Knowledge (nature)=1",
+      "PRETEXT:Knowledge (dungeoneering) 1 rank, Knowledge (nature) 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 14,
+    "record_key": "Filthy Weapons"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

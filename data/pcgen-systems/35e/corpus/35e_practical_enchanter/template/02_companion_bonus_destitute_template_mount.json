@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "02 Companion Bonus ~ Destitute Template ~ Mount",
+    "name": "02 Companion Bonus ~ Destitute Template ~ Mount",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|-(HP/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|-5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_templates.lst",
+    "sha256": "d5e8960bd227e9471ef40444284d1277fae53fe0c75fa61f3ef6b8c2f7894ee0",
+    "line": 49,
+    "record_key": "02 Companion Bonus ~ Destitute Template ~ Mount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,12 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/crates/codex-ingest)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 1m 30s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex_desktop-0679d40e62205c01)
+
+running 2 tests
+test print::blocks::abilities::tests::print_chosen_abilities_a_pick_held_twice_prints_once_with_x2 ... ok
+test abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1534 filtered out; finished in 51.66s
+

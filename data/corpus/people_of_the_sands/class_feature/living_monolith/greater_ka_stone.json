@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Greater Ka Stone",
+    "name": "Greater Ka Stone",
+    "class": "Living Monolith",
+    "description": "When a living monolith with a ka stone invokes his ka stone's power to increase his size, the living monolith gains the benefit of righteous might rather than enlarge person. The DR gained from righteous might is based on the living monolith's alignment. A neutral living monolith must choose which DR to gain from this ability. Once made, this choice cannot be changed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Greater Ka Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When a living monolith with a ka stone invokes his ka stone's power to increase his size, the living monolith gains the benefit of righteous might rather than enlarge person. The DR gained from righteous might is based on the living monolith's alignment. A neutral living monolith must choose which DR to gain from this ability. Once made, this choice cannot be changed."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 39,
+    "record_key": "Living Monolith ~ Greater Ka Stone"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

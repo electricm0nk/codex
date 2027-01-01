@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Detect Thoughts",
+    "name": "Detect Thoughts",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Detect Thoughts",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Totem=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsspells.lst",
+    "sha256": "51eb5bc3c3b1a3b4c5ebec10c7931d018642ac2aeaa4c5b352910762a15a4d73",
+    "line": 57,
+    "record_key": "Detect Thoughts.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

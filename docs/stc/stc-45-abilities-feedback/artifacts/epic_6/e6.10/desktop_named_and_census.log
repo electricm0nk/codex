@@ -1,0 +1,856 @@
+run_tests.sh: running on guest test-01 at aa66d211a44ece844dae5fe51e31d6b04a16a765 plus the uncommitted tree
+   Compiling quote v1.0.47
+   Compiling proc-macro2 v1.0.107
+   Compiling serde_core v1.0.229
+   Compiling libc v0.2.189
+   Compiling serde v1.0.229
+   Compiling hashbrown v0.17.1
+   Compiling equivalent v1.0.2
+   Compiling smallvec v1.15.2
+   Compiling heck v0.5.0
+   Compiling autocfg v1.5.1
+   Compiling indexmap v2.14.0
+   Compiling syn v3.0.3
+   Compiling syn v2.0.119
+   Compiling pkg-config v0.3.33
+   Compiling winnow v0.5.40
+   Compiling target-lexicon v0.12.16
+   Compiling memchr v2.8.3
+   Compiling version-compare v0.2.1
+   Compiling cfg-expr v0.15.8
+   Compiling thiserror v2.0.19
+   Compiling bitflags v2.13.1
+   Compiling siphasher v1.0.3
+   Compiling stable_deref_trait v1.2.1
+   Compiling fastrand v2.5.0
+   Compiling icu_properties_data v2.2.0
+   Compiling phf_shared v0.13.1
+   Compiling icu_normalizer_data v2.2.0
+   Compiling crossbeam-utils v0.8.22
+   Compiling parking_lot_core v0.9.12
+   Compiling phf_generator v0.13.1
+   Compiling once_cell v1.21.4
+   Compiling thiserror v1.0.69
+   Compiling time-core v0.1.9
+   Compiling num-conv v0.2.2
+   Compiling synstructure v0.13.2
+   Compiling crc32fast v1.5.0
+   Compiling serde_derive v1.0.229
+   Compiling displaydoc v0.2.7
+   Compiling thiserror-impl v2.0.19
+   Compiling num-traits v0.2.19
+   Compiling slab v0.4.12
+   Compiling pin-project-lite v0.2.17
+   Compiling semver v1.0.28
+   Compiling crossbeam-epoch v0.9.21
+   Compiling cfg-if v1.0.4
+   Compiling crossbeam-deque v0.8.8
+   Compiling winnow v1.0.4
+   Compiling zerofrom-derive v0.1.7
+   Compiling yoke-derive v0.8.2
+   Compiling zerovec-derive v0.11.3
+   Compiling thiserror-impl v1.0.69
+   Compiling phf_macros v0.13.1
+   Compiling zerofrom v0.1.8
+   Compiling yoke v0.8.3
+   Compiling futures-core v0.3.33
+   Compiling zerovec v0.11.6
+   Compiling foldhash v0.2.0
+   Compiling log v0.4.33
+   Compiling rayon-core v1.13.0
+   Compiling toml_parser v1.1.3+spec-1.1.0
+   Compiling toml_datetime v0.6.3
+   Compiling serde_spanned v0.6.9
+   Compiling toml_edit v0.20.2
+   Compiling tinystr v0.8.3
+   Compiling writeable v0.6.3
+   Compiling either v1.19.0
+   Compiling rayon v1.12.0
+   Compiling litemap v0.8.2
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling cobs v0.3.0
+   Compiling bytemuck_derive v1.12.1
+   Compiling shlex v2.0.1
+   Compiling find-msvc-tools v0.1.9
+   Compiling typeid v1.0.3
+   Compiling cc v1.4.0
+   Compiling icu_locale_core v2.2.0
+   Compiling toml v0.8.2
+   Compiling bytemuck v1.25.2
+   Compiling system-deps v6.2.2
+   Compiling zerotrie v0.2.4
+   Compiling postcard v1.1.3
+   Compiling glib-sys v0.18.1
+   Compiling gobject-sys v0.18.0
+   Compiling gio-sys v0.18.1
+   Compiling simd-adler32 v0.3.10
+   Compiling icu_provider v2.2.0
+   Compiling potential_utf v0.1.5
+   Compiling rustc_version v0.4.1
+   Compiling phf_codegen v0.13.1
+   Compiling erased-serde v0.4.10
+   Compiling strsim v0.11.1
+   Compiling libm v0.2.16
+   Compiling utf8_iter v1.0.4
+   Compiling itoa v1.0.18
+   Compiling adler2 v2.0.1
+   Compiling ident_case v1.0.1
+   Compiling darling_core v0.23.0
+   Compiling miniz_oxide v0.8.9
+   Compiling icu_collections v2.2.0
+   Compiling zlib-rs v0.6.8
+   Compiling gdk-sys v0.18.2
+   Compiling proc-macro-error-attr v1.0.4
+   Compiling scopeguard v1.2.0
+   Compiling anyhow v1.0.104
+   Compiling syn v1.0.109
+   Compiling new_debug_unreachable v1.0.6
+   Compiling serde_json v1.0.151
+   Compiling darling_macro v0.23.0
+   Compiling lock_api v0.4.14
+   Compiling darling v0.23.0
+   Compiling phf v0.13.1
+   Compiling string_cache_codegen v0.6.1
+   Compiling zmij v1.0.23
+   Compiling proc-macro-error v1.0.4
+   Compiling utf_types v1.0.0
+   Compiling getrandom v0.4.3
+   Compiling futures-io v0.3.33
+   Compiling precomputed-hash v0.1.1
+   Compiling arrayvec v0.7.8
+   Compiling utf16_iter v1.1.0
+   Compiling web_atoms v0.2.5
+   Compiling parking_lot v0.12.5
+   Compiling serde_with_macros v3.21.0
+   Compiling icu_properties v2.2.0
+   Compiling icu_normalizer v2.2.0
+   Compiling serde_spanned v1.1.1
+   Compiling flate2 v1.1.9
+   Compiling ctor-proc-macro v0.0.7
+   Compiling base64 v0.22.1
+   Compiling write16 v1.0.0
+   Compiling toml_writer v1.1.2+spec-1.1.0
+   Compiling idna_adapter v1.2.2
+   Compiling string_cache v0.9.0
+   Compiling futures-macro v0.3.33
+   Compiling time-macros v0.2.32
+   Compiling futures-task v0.3.33
+   Compiling percent-encoding v2.3.2
+   Compiling deranged v0.5.8
+   Compiling powerfmt v0.2.0
+   Compiling dtoa v1.0.11
+   Compiling form_urlencoded v1.2.2
+   Compiling futures-util v0.3.33
+   Compiling dtoa-short v0.3.5
+   Compiling uuid v1.24.0
+   Compiling idna v1.1.0
+   Compiling polycool v0.4.0
+   Compiling tendril v0.5.1
+   Compiling time v0.3.55
+   Compiling selectors v0.36.1
+   Compiling pango-sys v0.18.0
+   Compiling atk-sys v0.18.2
+   Compiling cairo-sys-rs v0.18.2
+   Compiling gdk-pixbuf-sys v0.18.0
+   Compiling proc-macro-crate v2.0.2
+   Compiling derive_more-impl v2.1.1
+   Compiling cssparser-macros v0.6.1
+   Compiling aho-corasick v1.1.4
+   Compiling indexmap v1.9.3
+   Compiling alloc-no-stdlib v2.0.4
+   Compiling regex-syntax v0.8.11
+   Compiling unic-char-range v0.9.0
+   Compiling unic-common v0.9.0
+   Compiling camino v1.2.5
+   Compiling heck v0.4.1
+   Compiling byteorder v1.5.0
+   Compiling glib-macros v0.18.5
+   Compiling derive_more v2.1.1
+   Compiling unic-ucd-version v0.9.0
+   Compiling unic-char-property v0.9.0
+   Compiling alloc-stdlib v0.2.4
+   Compiling futures-executor v0.3.33
+   Compiling cssparser v0.36.0
+   Compiling markup5ever v0.38.0
+   Compiling url v2.5.8
+   Compiling regex-automata v0.4.16
+   Compiling kurbo v0.13.1
+   Compiling toml v1.1.4+spec-1.1.0
+   Compiling futures-channel v0.3.33
+   Compiling serde_derive_internals v0.29.1
+   Compiling servo_arc v0.4.3
+   Compiling fnv v1.0.7
+   Compiling hashbrown v0.12.3
+   Compiling bit-vec v0.8.0
+   Compiling rustc-hash v2.1.3
+   Compiling schemars v0.8.22
+   Compiling bit-set v0.8.0
+   Compiling regex v1.13.1
+   Compiling cfb v0.7.3
+   Compiling schemars_derive v0.8.22
+   Compiling glib v0.18.5
+   Compiling html5ever v0.38.0
+   Compiling unic-ucd-ident v0.9.0
+   Compiling brotli-decompressor v5.0.3
+   Compiling jsonptr v0.6.3
+   Compiling cargo-platform v0.1.9
+   Compiling quick-xml v0.41.0
+   Compiling dyn-clone v1.0.20
+   Compiling dunce v1.0.5
+   Compiling same-file v1.0.6
+   Compiling bytes v1.12.1
+   Compiling walkdir v2.5.0
+   Compiling plist v1.10.0
+   Compiling dom_query v0.27.0
+   Compiling http v1.5.0
+   Compiling cargo_metadata v0.19.2
+   Compiling json-patch v3.0.1
+   Compiling brotli v8.0.4
+   Compiling urlpattern v0.3.0
+   Compiling serde-untagged v0.1.9
+   Compiling infer v0.19.0
+   Compiling ctor v0.8.0
+   Compiling serde_with v3.21.0
+   Compiling gtk-sys v0.18.2
+   Compiling glob v0.3.4
+   Compiling tinyvec_macros v0.1.1
+   Compiling tinyvec v1.12.0
+   Compiling core_maths v0.1.1
+   Compiling fdeflate v0.3.7
+   Compiling fearless_simd v0.4.1
+   Compiling tauri-utils v2.9.3
+   Compiling zune-core v0.5.3
+   Compiling gio v0.18.4
+   Compiling zune-jpeg v0.5.15
+   Compiling png v0.18.1
+   Compiling weezl v0.1.12
+   Compiling unicode-ident v1.0.24
+   Compiling rand_core v0.10.1
+   Compiling zerocopy v0.8.63
+   Compiling ttf-parser v0.25.1
+   Compiling zerocopy-derive v0.8.63
+   Compiling unicode-segmentation v1.13.3
+   Compiling hayro-ccitt v0.4.0
+   Compiling unicode-properties v0.1.5
+   Compiling fearless_simd v1.2.0
+   Compiling hayro-jpeg2000 v0.3.5
+   Compiling float-cmp v0.9.0
+   Compiling proc-macro-hack v0.5.20+deprecated
+   Compiling quick-error v2.0.1
+   Compiling byteorder-lite v0.1.0
+   Compiling hayro-ccitt v0.3.0
+   Compiling color_quant v1.1.0
+   Compiling ryu v1.0.23
+   Compiling gif v0.14.2
+   Compiling image-webp v0.2.4
+   Compiling strict-num v0.1.1
+   Compiling font-types v0.11.3
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling slotmap v1.1.1
+   Compiling memoffset v0.9.1
+   Compiling hayro-jbig2 v0.3.1
+   Compiling icu_locale_data v2.2.0
+   Compiling winnow v0.7.15
+   Compiling unicode-script v0.5.9
+   Compiling option-ext v0.2.0
+   Compiling arrayref v0.3.9
+   Compiling unicode-bidi v0.3.18
+   Compiling pxfm v0.1.30
+   Compiling hayro-syntax v0.7.2
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling pango v0.18.3
+   Compiling gdk-pixbuf v0.18.5
+   Compiling tiny-skia-path v0.12.0
+   Compiling dirs-sys v0.5.0
+   Compiling read-fonts v0.39.2
+   Compiling unicode-normalization v0.1.26
+   Compiling cairo-rs v0.18.5
+   Compiling embed-resource v3.0.11
+   Compiling field-offset v0.3.6
+   Compiling unic-langid-impl v0.9.6
+   Compiling toml_edit v0.19.15
+   Compiling unicode-ccc v0.4.0
+   Compiling unicode-bidi-mirroring v0.4.0
+   Compiling roxmltree v0.20.0
+   Compiling parking v2.2.1
+   Compiling proc-macro-crate v1.3.1
+   Compiling fontconfig-parser v0.5.8
+   Compiling rustybuzz v0.20.1
+   Compiling unic-langid-macros-impl v0.9.6
+   Compiling tauri-winres v0.3.6
+   Compiling gdk v0.18.2
+   Compiling dirs v6.0.0
+   Compiling moxcms v0.8.1
+   Compiling cargo_toml v0.22.3
+   Compiling javascriptcore-rs-sys v1.1.1
+   Compiling soup3-sys v0.5.0
+   Compiling gtk v0.18.2
+   Compiling memmap2 v0.9.12
+   Compiling imagesize v0.14.0
+   Compiling portable-atomic v1.15.0
+   Compiling xmlwriter v0.1.0
+   Compiling icu_collator_data v2.2.0
+   Compiling paste v1.0.15
+   Compiling fontdb v0.23.0
+   Compiling unic-langid-macros v0.9.6
+   Compiling tauri-build v2.6.3
+   Compiling icu_locale v2.2.0
+   Compiling gtk3-macros v0.18.2
+   Compiling skrifa v0.42.1
+   Compiling atk v0.18.2
+   Compiling half v2.7.1
+   Compiling svgtypes v0.16.2
+   Compiling webkit2gtk-sys v2.0.2
+   Compiling generic-array v0.14.7
+   Compiling simplecss v0.2.2
+   Compiling comemo-macros v0.5.1
+   Compiling strum_macros v0.27.2
+   Compiling num-integer v0.1.47
+   Compiling enum-ordinalize-derive v4.4.2
+   Compiling roxmltree v0.21.2
+   Compiling x11 v2.21.0
+   Compiling pico-args v0.5.0
+   Compiling ciborium-io v0.2.2
+   Compiling unicode-vo v0.1.0
+   Compiling data-url v0.3.2
+   Compiling linked-hash-map v0.5.6
+   Compiling typenum v1.20.1
+   Compiling typst-utils v0.15.1
+   Compiling unscanny v0.1.0
+   Compiling rand_core v0.6.4
+   Compiling wasmparser v0.239.0
+   Compiling yaml-rust v0.4.5
+   Compiling usvg v0.47.0
+   Compiling ciborium-ll v0.2.2
+   Compiling strum v0.27.2
+   Compiling enum-ordinalize v4.4.2
+   Compiling num-bigint v0.4.8
+   Compiling comemo v0.5.1
+   Compiling unic-langid v0.9.6
+   Compiling fancy-regex v0.16.2
+   Compiling image v0.25.10
+   Compiling ppv-lite86 v0.2.21
+   Compiling tauri-plugin v2.6.3
+   Compiling wasmi_core v1.1.0
+   Compiling gdkx11-sys v0.18.2
+   Compiling quick-xml v0.38.4
+   Compiling bincode v1.3.3
+   Compiling serde_path_to_error v0.1.20
+   Compiling roman-numerals-rs v3.1.0
+   Compiling thin-vec v0.2.21
+   Compiling chinese-variant v1.1.6
+   Compiling unsafe-libyaml v0.2.11
+   Compiling unicode-math-class v0.1.0
+   Compiling codex v0.3.0
+   Compiling by_address v1.2.1
+   Compiling rust_decimal v1.43.0
+   Compiling bumpalo v3.20.3
+   Compiling bitflags v1.3.2
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling palette_derive v0.7.7
+   Compiling chinese-number v0.7.8
+   Compiling citationberg v0.7.0
+   Compiling biblatex v0.12.0
+   Compiling syntect v5.3.0
+   Compiling wasmi_ir v1.1.0
+   Compiling rand_chacha v0.3.1
+   Compiling icu_collator v2.2.1
+   Compiling ciborium v0.2.2
+   Compiling rand v0.8.8
+   Compiling tauri v2.11.5
+   Compiling typst-timing v0.15.1
+   Compiling palette_math v0.7.7
+   Compiling toml_edit v0.25.13+spec-1.1.0
+   Compiling ecow v0.2.6
+   Compiling dpi v0.1.2
+   Compiling enumflags2_derive v0.7.12
+   Compiling approx v0.5.1
+   Compiling csv-core v0.1.13
+   Compiling x11-dl v2.21.0
+   Compiling libdbus-sys v0.2.7
+   Compiling cookie v0.18.1
+   Compiling wasmi_collections v1.1.0
+   Compiling icu_segmenter_data v2.2.0
+   Compiling object v0.39.1
+   Compiling raw-window-handle v0.6.2
+   Compiling mutate_once v0.1.2
+   Compiling spin v0.9.9
+   Compiling kamadak-exif v0.6.2
+   Compiling csv v1.4.0
+   Compiling palette v0.7.7
+   Compiling wasmi v1.1.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling typst-syntax v0.15.1
+   Compiling lipsum v0.9.1
+   Compiling hayagriva v0.10.1
+   Compiling two-face v0.4.5
+   Compiling javascriptcore-rs v1.1.2
+   Compiling soup3 v0.5.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling event-listener v5.4.2
+   Compiling color v0.3.3
+   Compiling zvariant_utils v3.5.0
+   Compiling typst-macros v0.15.1
+   Compiling euclid v0.22.14
+   Compiling concurrent-queue v2.5.0
+   Compiling typst-assets v0.15.1
+   Compiling glidesort v0.1.2
+   Compiling hayro-postscript v0.2.0
+   Compiling rustix v1.1.4
+   Compiling linebender_resource_handle v0.1.1
+   Compiling az v1.3.0
+   Compiling zeroize v1.9.1
+   Compiling typed-arena v2.0.2
+   Compiling peniko v0.6.1
+   Compiling hayro-cmap v0.1.1
+   Compiling png v0.17.16
+   Compiling typst-library v0.15.1
+   Compiling guillotiere v0.7.0
+   Compiling webkit2gtk v2.0.2
+   Compiling zvariant_derive v5.13.1
+   Compiling event-listener-strategy v0.5.4
+   Compiling digest v0.10.7
+   Compiling futures-lite v2.6.1
+   Compiling block-padding v0.3.3
+   Compiling dlopen2_derive v0.4.3
+   Compiling crossbeam-channel v0.5.16
+   Compiling rustversion v1.0.23
+   Compiling cpufeatures v0.2.17
+   Compiling tauri-runtime v2.11.3
+   Compiling wry v0.55.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling sha2 v0.10.9
+   Compiling ar_archive_writer v0.5.3
+   Compiling dlopen2 v0.8.2
+   Compiling inout v0.1.4
+   Compiling icu_segmenter v2.2.0
+   Compiling dbus v0.9.12
+   Compiling vello_common v0.0.8
+   Compiling ico v0.5.0
+   Compiling hayro-interpret v0.7.0
+   Compiling gdkx11 v0.18.2
+   Compiling gdkwayland-sys v0.18.2
+   Compiling icu_provider_blob v2.2.0
+   Compiling ring v0.17.14
+   Compiling async-io v2.6.0
+   Compiling hypher v0.1.8
+   Compiling tauri-runtime-wry v2.11.4
+   Compiling getrandom v0.3.4
+   Compiling tao v0.35.3
+   Compiling typst-layout v0.15.1
+   Compiling tauri-codegen v2.6.3
+   Compiling polling v3.11.0
+   Compiling vello_cpu v0.0.8
+   Compiling cipher v0.4.4
+   Compiling psm v0.1.32
+   Compiling rustls-pki-types v1.15.1
+   Compiling enumflags2 v0.7.12
+   Compiling tauri-plugin-fs v2.5.1
+   Compiling pic-scale v0.7.12
+   Compiling keyboard-types v0.7.0
+   Compiling serialize-to-javascript-impl v0.1.2
+   Compiling serde_repr v0.1.21
+   Compiling errno v0.3.14
+   Compiling endi v1.1.1
+   Compiling async-task v4.7.1
+   Compiling zvariant v5.13.1
+   Compiling signal-hook-registry v1.4.8
+   Compiling serialize-to-javascript v0.1.2
+   Compiling muda v0.19.3
+   Compiling hayro v0.7.1
+   Compiling encoding_rs v0.8.44
+   Compiling tauri-macros v2.6.3
+   Compiling hayro-svg v0.7.0
+   Compiling async-channel v2.5.0
+   Compiling tokio v1.53.1
+   Compiling write-fonts v0.48.1
+   Compiling pdf-writer v0.15.0
+   Compiling stacker v0.1.25
+   Compiling getrandom v0.2.17
+   Compiling untrusted v0.9.0
+   Compiling cpufeatures v0.3.1
+   Compiling mime v0.3.17
+   Compiling subtle v2.6.1
+   Compiling atomic-waker v1.1.2
+   Compiling piper v0.2.5
+   Compiling chacha20 v0.10.2
+   Compiling subsetter v0.2.6
+   Compiling hayro-write v0.7.0
+   Compiling typst-svg v0.15.1
+   Compiling async-signal v0.2.14
+   Compiling zbus_names v4.3.4
+   Compiling async-lock v3.4.2
+   Compiling tauri-plugin-dialog v2.7.2
+   Compiling tauri-plugin-opener v2.5.4
+   Compiling tiny-skia v0.12.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling rgb v0.8.53
+   Compiling tracing-attributes v0.1.31
+   Compiling tracing-core v0.1.36
+   Compiling is-docker v0.2.0
+   Compiling rfd v0.16.0
+   Compiling jiff-core v0.1.2
+   Compiling core_detect v1.0.0
+   Compiling rustls v0.23.45
+   Compiling multiversion_no_op v1.0.0
+   Compiling iana-time-zone v0.1.65
+   Compiling simdutf8 v0.1.5
+   Compiling xmp-writer v0.3.3
+   Compiling pom v1.1.0
+   Compiling krilla v0.8.2
+   Compiling jiff v0.2.39
+   Compiling chrono v0.4.45
+   Compiling is-wsl v0.4.0
+   Compiling tracing v0.1.44
+   Compiling resvg v0.47.0
+   Compiling zbus_macros v5.18.0
+   Compiling async-process v2.5.0
+   Compiling typst-html v0.15.1
+   Compiling rustls-webpki v0.103.15
+   Compiling rand v0.10.3
+   Compiling blocking v1.6.2
+   Compiling async-executor v1.14.0
+   Compiling webpki-roots v1.0.9
+   Compiling cbc v0.1.2
+   Compiling aes v0.8.4
+   Compiling ecb v0.1.2
+   Compiling async-broadcast v0.7.2
+   Compiling md-5 v0.10.6
+   Compiling stringprep v0.1.5
+   Compiling ordered-stream v0.2.0
+   Compiling async-recursion v1.1.1
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling async-trait v0.1.91
+   Compiling nom v8.0.0
+   Compiling rangemap v1.8.0
+   Compiling hex v0.4.3
+   Compiling signature v2.2.0
+   Compiling ed25519 v2.2.3
+   Compiling zbus v5.18.0
+   Compiling webpki-roots v0.26.11
+   Compiling typst-realize v0.15.1
+   Compiling lopdf v0.42.0
+   Compiling typst-eval v0.15.1
+   Compiling krilla-svg v0.8.1
+   Compiling open v5.4.0
+   Compiling adobe-cmap-parser v0.4.1
+   Compiling type1-encoding-parser v0.1.1
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-systems)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+   Compiling euclid v0.20.14
+   Compiling cff-parser v0.2.0
+   Compiling postscript v0.14.1
+   Compiling pdf-extract v0.12.1
+   Compiling ureq v2.12.1
+   Compiling typst v0.15.1
+   Compiling typst-pdf v0.15.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-systems/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 6m 19s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 3 tests
+test sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count ... ok
+test sf_creation::tests::the_cache_capacitor_opens_one_slot_at_6th_12th_and_18th_level_and_each_is_typed ... ok
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card has been running for over 60 seconds
+refused	Some("alien_archive_2:race:aasimar")	Some("character_operations_manual:class:biohacker")	["core:pool_option:scholar_theme_chosen_skill_life_science"]	["core:ability:another_field_of_biological_science"]
+refused	Some("alien_archive_2:race:aasimar")	Some("character_operations_manual:class:biohacker")	["core:pool_option:scholar_theme_chosen_skill_physical_science"]	["core:ability:another_field_of_physical_science"]
+census	site	kind	given by	level	pick	change	gate	count	verdict	card	note
+census	alien_archive:ability:ryphorian_default_bonus_feat pool feat	feat pool	race alien_archive:race:ryphorian	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+census	alien_archive:ability:skittermander	option	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	alien_archive:ability:verthani_default_skill_focus pool skill_focus	pool	race alien_archive:race:verthani	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	alien_archive:race:barathu	language	race alien_archive:race:barathu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:contemplative	language	race alien_archive:race:contemplative	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:draelik	language	race alien_archive:race:draelik	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:dragonkin	language	race alien_archive:race:dragonkin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:drow	language	race alien_archive:race:drow	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:formian	language	race alien_archive:race:formian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:gray	language	race alien_archive:race:gray	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:haan	language	race alien_archive:race:haan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:ikeshti	language	race alien_archive:race:ikeshti	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:kalo	language	race alien_archive:race:kalo	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:maraquoi	language	race alien_archive:race:maraquoi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:nuar	language	race alien_archive:race:nuar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:reptoid	language	race alien_archive:race:reptoid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:ryphorian	language	race alien_archive:race:ryphorian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:sarcesian	language	race alien_archive:race:sarcesian	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:shobhad	language	race alien_archive:race:shobhad	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:skittermander	language	race alien_archive:race:skittermander	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:space_goblin	language	race alien_archive:race:space_goblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:urog	language	race alien_archive:race:urog	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:verthani	language	race alien_archive:race:verthani	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:witchwyrd	language	race alien_archive:race:witchwyrd	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive:race:wrikreechee	language	race alien_archive:race:wrikreechee	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:ability:ghoran_default_dimorphic	option	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	alien_archive_2:ability:vlaka_default_vlaka_senses	option	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	alien_archive_2:race:aasimar	language	race alien_archive_2:race:aasimar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:bolida	language	race alien_archive_2:race:bolida	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:damai	language	race alien_archive_2:race:damai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:embri	language	race alien_archive_2:race:embri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:ghoran	language	race alien_archive_2:race:ghoran	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:hobgoblin	language	race alien_archive_2:race:hobgoblin	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:oni	language	race alien_archive_2:race:oni	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:orc	language	race alien_archive_2:race:orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:osharu	language	race alien_archive_2:race:osharu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:pahtra	language	race alien_archive_2:race:pahtra	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:phentomite	language	race alien_archive_2:race:phentomite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:quorlu	language	race alien_archive_2:race:quorlu	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:tiefling	language	race alien_archive_2:race:tiefling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:trox	language	race alien_archive_2:race:trox	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:uplifted_bear	language	race alien_archive_2:race:uplifted_bear	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_2:race:vlaka	language	race alien_archive_2:race:vlaka	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:ability:cephalume_default_symbiote_adaption	option	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	alien_archive_3:ability:dessamar_default_size_and_type	option	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	alien_archive_3:ability:ijtikri pool ijtikri_variant_ability	pool	race alien_archive_3:race:ijtikri	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	alien_archive_3:ability:ijtikri_default_mineral_signature	option	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	alien_archive_3:race:brenneri	language	race alien_archive_3:race:brenneri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:cephalume	language	race alien_archive_3:race:cephalume	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:dessamar	language	race alien_archive_3:race:dessamar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:dirindi	language	race alien_archive_3:race:dirindi	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:dromada	language	race alien_archive_3:race:dromada	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:espraksa	language	race alien_archive_3:race:espraksa	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:hanakan	language	race alien_archive_3:race:hanakan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:hortus	language	race alien_archive_3:race:hortus	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:ijtikri	language	race alien_archive_3:race:ijtikri	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:izalguun	language	race alien_archive_3:race:izalguun	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:morlamaw	language	race alien_archive_3:race:morlamaw	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:raxilite	language	race alien_archive_3:race:raxilite	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:sazaron	language	race alien_archive_3:race:sazaron	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:shakalta	language	race alien_archive_3:race:shakalta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:shatori	language	race alien_archive_3:race:shatori	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:shimreen	language	race alien_archive_3:race:shimreen	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:spathinae	language	race alien_archive_3:race:spathinae	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:telia	language	race alien_archive_3:race:telia	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	alien_archive_3:race:varculak	language	race alien_archive_3:race:varculak	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	armory:ability:mechanic_trick_technological_innovator	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 2
+census	character_operations_manual:ability:android_xenometric_android	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:athlete_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	character_operations_manual:ability:athlete_theme_benefit_theme_knowledge#bonus1	option	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	character_operations_manual:ability:battleflower_battleflower_training pool bellflower_training_feat	feat pool	archetype character_operations_manual:ability:envoy_archetype_battleflower	-	yes	yes	yes	yes	ok	-	its member list names feats: chosen in the feats dialog; the pool's count joins the feats count it refuses past
+census	character_operations_manual:ability:biohacker	option	class character_operations_manual:class:biohacker	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+census	character_operations_manual:ability:biohacker_class_feature_primary_field_of_study	option	class character_operations_manual:class:biohacker	1	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	character_operations_manual:ability:biohacker_class_feature_scientific_method	option	class character_operations_manual:class:biohacker	1	yes	yes	yes	yes	ok	-	2 option(s), count 1
+census	character_operations_manual:ability:biohacker_class_feature_secondary_field_of_study	option	class character_operations_manual:class:biohacker	7	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	character_operations_manual:ability:biohacker_class_feature_tertiary_field_of_study	option	class character_operations_manual:class:biohacker	13	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	character_operations_manual:ability:biohacker_class_feature_theorem	option	class character_operations_manual:class:biohacker	2	yes	yes	yes	yes	ok	-	16 option(s), count 10
+census	character_operations_manual:ability:combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:envoy_acf_combat_expertise	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:grifter_theme_benefit_theme_knowledge pool grifter_theme_skill	pool	theme character_operations_manual:ability:grifter	-	yes	n/a	n/a	granted	granted	-	holds character_operations_manual:ability:grifter_theme_skill, whose own choice is its own site
+census	character_operations_manual:ability:grifter_theme_skill	skill	theme character_operations_manual:ability:grifter	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+census	character_operations_manual:ability:guard_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	character_operations_manual:ability:kasatha_crew_member	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:noble_scion_theme_benefit_theme_knowledge	option	theme character_operations_manual:ability:noble_scion	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	character_operations_manual:ability:operative_acf_stunt_and_strike	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:shirren_individual_obsession	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:technomancer_acf_cache_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:vanguard	option	class character_operations_manual:class:vanguard	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_entropic_attunement_critical_effect	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_entropic_attunement_second_special_property	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_entropic_attunement_special_property	option	class character_operations_manual:class:vanguard	5	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_first_vanguard_aspect	option	class character_operations_manual:class:vanguard	1	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_second_vanguard_aspect	option	class character_operations_manual:class:vanguard	8	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	character_operations_manual:ability:vanguard_class_feature_vanguard_discipline	option	class character_operations_manual:class:vanguard	2	yes	yes	yes	yes	ok	-	29 option(s), count 10
+census	character_operations_manual:ability:vesk_observant	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:ability:witchwarper	option	class character_operations_manual:class:witchwarper	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+census	character_operations_manual:ability:witchwarper_class_feature_paradigm_shift	option	class character_operations_manual:class:witchwarper	2	yes	yes	yes	yes	ok	-	23 option(s), count 7
+census	character_operations_manual:feat:eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:environmental_adaptation	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:greater_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:lesser_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:major_eldritch	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:minor_eldritch_lore	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:feat:nanite_integration	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	character_operations_manual:pool_option:athlete_1_ability_score_choose_athlete_ability_score	ability	theme character_operations_manual:ability:athlete	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	character_operations_manual:pool_option:athlete_theme_skill_acrobatics pool acrobatics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	character_operations_manual:pool_option:athlete_theme_skill_athletics pool athletics_specialty	pool	theme character_operations_manual:ability:athlete	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	character_operations_manual:pool_option:guard_1_ability_score_choose_guard_ability_score	ability	theme character_operations_manual:ability:guard	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	character_operations_manual:pool_option:noble_scion_theme_skill_bluff pool bluff_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	character_operations_manual:pool_option:noble_scion_theme_skill_diplomacy pool diplomacy_specialty	pool	theme character_operations_manual:ability:noble_scion	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:ability:1_bonus_feat pool feat	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_1_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_2_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_2_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_3_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_3_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_4_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_4_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_5_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_5_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_6_spell_cast	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_level_6_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_skill_bonus	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_skill_rank	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_spell_known	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:1_spell_per_day	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:2_racial_bonus_to_skill	skill	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	58 option(s), count 2
+census	core:ability:2_racial_stat_bonus	ability	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	core:ability:add_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:android	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	core:ability:android_default_upgrade_slot	option	race core:race:android	-	yes	yes	n/a	yes	ok	-	32 option(s), count 1
+census	core:ability:another_field_of_biological_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+census	core:ability:another_field_of_physical_science	text	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+census	core:ability:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:drone_mod_greater_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:drone_mod_resistance	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:drone_mod_skill_subroutines	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:drone_mod_skill_subroutines_ii	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:drone_mod_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:ability:envoy	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:envoy_class_feature_envoy_improvisation	option	class core:class:envoy	1	yes	yes	yes	yes	ok	-	44 option(s), count 11
+census	core:ability:envoy_class_feature_expertise_talent	option	class core:class:envoy	3	yes	yes	yes	yes	ok	-	3 option(s), count 5
+census	core:ability:envoy_class_feature_skill_expertise	option	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	1 option(s), count 5
+census	core:ability:exocortex_memory_module pool skill_focus	pool	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:ability:expertise_talent_additional_skill_expertise	option	class core:class:envoy	3	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:gnome_default_dimorphic	option	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:half_elf pool 2_racial_stat_bonus	pool	race core:race:half_elf	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+census	core:ability:half_elf_default_adaptability pool skill_focus	pool	race core:race:half_elf	-	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:ability:half_orc pool 2_racial_stat_bonus	pool	race core:race:half_orc	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+census	core:ability:hit_and_run_fighting_style_opening_volley	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	1 option(s), count 1
+census	core:ability:human	option	race core:race:human	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	core:ability:human pool 2_racial_stat_bonus	pool	race core:race:human	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_stat_bonus, whose own choice is its own site
+census	core:ability:human_default_bonus_feat pool feat	feat pool	race core:race:human	-	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+census	core:ability:icon_profession	skill	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+census	core:ability:icon_theme_benefit_theme_knowledge	option	theme core:ability:icon	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:kasatha	option	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+census	core:ability:lashunta	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	3 option(s), count 1
+census	core:ability:lashunta_default_dimorphic	option	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:lashunta_default_student pool 2_racial_bonus_to_skill	pool	race core:race:lashunta	-	yes	n/a	n/a	granted	granted	-	holds core:ability:2_racial_bonus_to_skill, whose own choice is its own site
+census	core:ability:mechanic	option	class core:class:mechanic	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:mechanic_artificial_intelligence_drone	other	class core:class:mechanic	1	no	no	n/a	no	cannot pick	E6.4	printed as chosen on the sheet
+census	core:ability:mechanic_class_feature_artificial_intelligence	option	class core:class:mechanic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:mechanic_class_feature_control_net	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:mechanic_class_feature_mechanic_trick	option	class core:class:mechanic	2	yes	yes	yes	yes	ok	-	45 option(s), count 10
+census	core:ability:mystic	option	class core:class:mystic	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:mystic#bonus1	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:mystic_class_feature_connection	option	class core:class:mystic	1	yes	yes	n/a	yes	ok	-	11 option(s), count 1
+census	core:ability:operative	option	class core:class:operative	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:operative_class_feature_operative_exploit pool operative_exploit	pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:ability:operative_class_feature_specialization	option	class core:class:operative	1	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+census	core:ability:operative_exploit_combat_trick pool feat	feat pool	class core:class:operative	2	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the pool's count joins the feats count it refuses past
+census	core:ability:priest_theme_benefit_divine_boon#bonus1	option	theme core:ability:priest	-	yes	yes	yes	yes	ok	-	17 option(s), count 1
+census	core:ability:scholar_theme_benefit_theme_knowledge	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:ability:shirren	option	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+census	core:ability:skill_expertise	skill	class core:class:envoy	1	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+census	core:ability:solarian	option	class core:class:solarian	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:solarian_class_feature_skill_adept	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	1 option(s), count 2
+census	core:ability:solarian_class_feature_solar_manifestation	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+census	core:ability:solarian_class_feature_solar_manifestation#bonus1	option	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	5 option(s), count 1
+census	core:ability:solarian_class_feature_stellar_revelation	option	class core:class:solarian	1	yes	yes	yes	yes	ok	-	58 option(s), count 10
+census	core:ability:solarian_class_feature_zenith_revelations	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
+census	core:ability:solarian_class_feature_zenith_revelations#bonus1	option	class core:class:solarian	9	yes	yes	yes	yes	ok	-	6 option(s), count 2
+census	core:ability:soldier	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:soldier_class_feature_combat_feat	feat pool	class core:class:soldier	2	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
+census	core:ability:soldier_class_feature_gear_boost	option	class core:class:soldier	3	yes	yes	yes	yes	ok	-	27 option(s), count 5
+census	core:ability:soldier_class_feature_primary_fighting_style	option	class core:class:soldier	1	yes	yes	yes	yes	ok	-	15 option(s), count 1
+census	core:ability:soldier_class_feature_secondary_fighting_style	option	class core:class:soldier	9	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+census	core:ability:technomacer_gain_magic_hack	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:technomancer	option	class core:class:technomancer	1	yes	yes	yes	yes	ok	-	24 option(s), count 1
+census	core:ability:technomancer_cache_capacitor_slot_1	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+census	core:ability:technomancer_cache_capacitor_slot_2	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+census	core:ability:technomancer_cache_capacitor_slot_3	text	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	0 option(s), count 1
+census	core:ability:technomancer_class_feature_cache_capacitor	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:technomancer_class_feature_cache_capacitor#bonus1	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:technomancer_class_feature_cache_capacitor#bonus2	option	class core:class:technomancer	6	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:technomancer_class_feature_magic_hack	option	class core:class:technomancer	2	yes	yes	yes	yes	ok	-	49 option(s), count 7
+census	core:ability:themeless_theme_benefit_general_knowledge	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:themeless_theme_benefit_general_knowledge#bonus1	option	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	core:ability:understand_language	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	core:ability:vesk	option	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	core:ability:ysoki	option	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+census	core:companion_mod:drone	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:companion_mod:drone#bonus1	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:companion_mod:drone#bonus2	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:companion_mod:drone#bonus3	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:equipment:personal_upgrade_mk_1#pool_personal_upgrade_lvl_03	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:personal_upgrade_mk_2#pool_personal_upgrade_lvl_07	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:personal_upgrade_mk_3#pool_personal_upgrade_lvl_14	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:ring_of_resistance_mk_1	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:ring_of_resistance_mk_2	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:ring_of_resistance_mk_3	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:ring_of_resistance_mk_4	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:equipment:ring_of_resistance_mk_5	never offered	out of scope (equipment)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:adaptive_fighting	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:connection_inkling	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:connection_inkling#bonus1	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:enhanced_resistance	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:improved_combat_maneuver	option	out of scope (feat)	-	yes	yes	yes	yes	not a class, theme, race or archetype choice	-	7 option(s), count 1
+census	core:feat:major_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:master_crafter	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:minor_psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:psychic_power	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:skill_focus	skill	out of scope (feat)	-	yes	yes	n/a	yes	not a class, theme, race or archetype choice	-	58 option(s), count 1
+census	core:feat:skill_synergy	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:technomantic_dabbler	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:technomantic_dabbler#bonus1	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:weapon_focus	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:feat:weapon_specialization	never offered	out of scope (feat)	-	no	no	n/a	no	not a class, theme, race or archetype choice	-	no census build holds it open: nothing in the app offers it
+census	core:pool_option:drone_chassis_selection_combat pool combat_drone_initial_mod	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:pool_option:drone_chassis_selection_combat pool drone_weapon_proficiency	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:pool_option:drone_feat_skill_focus pool skill_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:pool_option:drone_feat_weapon_focus pool weapon_focus	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:pool_option:drone_feat_weapon_specialization pool weapon_specialization	never offered	race core:race:drone	-	no	no	n/a	no	cannot pick	E6.4	no census build holds it open: nothing in the app offers it
+census	core:pool_option:mechanic_control_net_selection_add_another_ai	option	class core:class:mechanic	17	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	core:pool_option:mechanic_control_net_selection_add_another_ai pool mechanic_ai_level_divestment	pool	class core:class:mechanic	17	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:pool_option:opening_volley_choice_choose_combat_feat	feat pool	class core:class:soldier	1	yes	yes	yes	yes	ok	-	feats are chosen in the feats dialog; the offer's count joins the feats count it refuses past
+census	core:pool_option:scholar_theme_chosen_skill_life_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	8 option(s), count 1
+census	core:pool_option:scholar_theme_chosen_skill_physical_science	option	theme core:ability:scholar	-	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+census	core:pool_option:solarian_skill_adept_solarian_skill_adept_choice	skill	class core:class:solarian	1	yes	yes	n/a	yes	ok	-	9 option(s), count 1
+census	core:pool_option:solarian_solar_manifestation_weapon pool solarian_weapon_damage_type	pool	class core:class:solarian	1	yes	yes	yes	yes	ok	-	added and removed on the Abilities tab's Class Features: count and gate refused in the backend
+census	core:pool_option:themeless_1_ability_score_choose_ability_score	ability	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	core:pool_option:themeless_class_skill_choose_class_skill	skill	theme core:ability:themeless	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+census	core:race:android	language	race core:race:android	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:dwarf	language	race core:race:dwarf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:elf	language	race core:race:elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:gnome	language	race core:race:gnome	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:half_elf	language	race core:race:half_elf	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:half_orc	language	race core:race:half_orc	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:halfling	language	race core:race:halfling	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:human	language	race core:race:human	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:kasatha	language	race core:race:kasatha	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:lashunta	language	race core:race:lashunta	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:shirren	language	race core:race:shirren	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:vesk	language	race core:race:vesk	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:race:ysoki	language	race core:race:ysoki	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	core:template:class_soldier	key ability	class core:class:soldier	-	yes	n/a	n/a	creation fact	creation fact	-	answered by the class's key ability
+census	core:template:first_level_base_class	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	near_space:ability:battle_leader_victory_cry	option	archetype near_space:ability:envoy_archetype_battle_leader	-	yes	yes	yes	yes	ok	-	7 option(s), count 5
+census	near_space:ability:bureaucrat_theme_benefit_theme_knowledge	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	4 option(s), count 1
+census	near_space:ability:bureaucrat_theme_benefit_theme_knowledge#bonus1	option	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	1 option(s), count 1
+census	near_space:ability:commando_exceptional_endurance	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
+census	near_space:ability:commando_exposure_training	option	archetype near_space:ability:envoy_archetype_commando	-	yes	yes	yes	yes	ok	-	11 option(s), count 1
+census	near_space:ability:skittermander_curious	never offered	no record grants it (no grant, offer or pool member list reaches it)	-	no	no	n/a	no	no record grants it	-	no census build holds it open: nothing in the app offers it
+census	near_space:pool_option:bureaucrat_1_ability_score_choose_bureaucrat_ability_score	ability	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	6 option(s), count 1
+census	near_space:pool_option:bureaucrat_theme_skill_profession	skill	theme near_space:ability:bureaucrat	-	yes	yes	n/a	yes	ok	-	58 option(s), count 1
+census	pact_worlds:ability:sro_default_size_and_type	option	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	2 option(s), count 1
+census	pact_worlds:race:astrazoan	language	race pact_worlds:race:astrazoan	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	pact_worlds:race:bantrid	language	race pact_worlds:race:bantrid	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	pact_worlds:race:borai	language	race pact_worlds:race:borai	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	pact_worlds:race:khizar	language	race pact_worlds:race:khizar	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	pact_worlds:race:sro	language	race pact_worlds:race:sro	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	pact_worlds:race:strix	language	race pact_worlds:race:strix	-	yes	yes	n/a	yes	ok	-	33 option(s), count 2
+census	character_operations_manual:class:biohacker skill ranks	skill ranks	class character_operations_manual:class:biohacker	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:envoy skill ranks	skill ranks	class core:class:envoy	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:mechanic skill ranks	skill ranks	class core:class:mechanic	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:mystic skill ranks	skill ranks	class core:class:mystic	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:operative skill ranks	skill ranks	class core:class:operative	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:solarian skill ranks	skill ranks	class core:class:solarian	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:soldier skill ranks	skill ranks	class core:class:soldier	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	core:class:technomancer skill ranks	skill ranks	class core:class:technomancer	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	character_operations_manual:class:vanguard skill ranks	skill ranks	class character_operations_manual:class:vanguard	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	character_operations_manual:class:witchwarper skill ranks	skill ranks	class character_operations_manual:class:witchwarper	1-20	no	no	n/a	yes	cannot pick	E6.5	creation saves no ranks; the level-up adds ranks (refused over the maximum); no screen edits them after
+census	character feats	advancement feats	character level	1, 3, 5, ...	yes	yes	yes	yes	ok	-	the feats dialog checks prerequisites and repeats, and refuses a feat past the count (advancement, feat pools, the Custom tab's feat add)
+census	character ability increases	ability increases	character level	5, 10, 15, 20	yes	no	yes	yes	cannot change	E6.4	the level-up refuses an increase not due or not four different scores; no screen changes one after
+builds	1020	refused	2	sites	285
+verdict	cannot change	1
+verdict	cannot pick	26
+verdict	creation fact	1
+verdict	granted	5
+verdict	no record grants it	30
+verdict	not a class, theme, race or archetype choice	30
+verdict	ok	192
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1562 filtered out; finished in 317.07s
+

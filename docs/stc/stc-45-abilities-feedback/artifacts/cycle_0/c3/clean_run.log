@@ -1,0 +1,5 @@
+run_tests.sh: --clean: reset started (task 2409)
+run_tests.sh: --clean: guest test-02 has a new host key after 35 s; dropping the old one
+run_tests.sh: running on guest test-02 at 49a6ec3b72ae818a8e25f27bed975af638e7d2c5 plus the uncommitted tree
+ed0be5a70e22c7f302d46b9b8162cef743a9d056
+ls: cannot access '/home/ubuntu/before-reset-marker': No such file or directory

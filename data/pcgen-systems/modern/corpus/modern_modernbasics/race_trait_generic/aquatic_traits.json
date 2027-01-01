@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Aquatic Traits",
+    "name": "Aquatic Traits",
+    "description": "Can move in water without making Swim checks, and cannot drown in water",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "Can move in water without making Swim checks, and cannot drown in water"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 293,
+    "record_key": "Aquatic Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Snailfolk",
+    "name": "Snailfolk",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Climb,10"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsense (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|9|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Move Silently|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Escape Artist,Open Lock,Sleight of Hand|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Climb|Escape Artist|Hide|Listen|Move Silently|Open Lock|Sleight of Hand"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsense|Pliable Body|Telepathy ~Su"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Monstrous Humanoid:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Monstrous Humanoid"
+      },
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_races.lst",
+    "sha256": "bf5c21010b45734c2dc7af5b204110b940a615eae40338a09a248e1736956432",
+    "line": 17,
+    "record_key": "Snailfolk"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

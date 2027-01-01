@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (feat_35e_midnight35_midnight_feats_lst_31)",
+    "name": "Codex-Named Unit (feat_35e_midnight35_midnight_feats_lst_31)",
+    "description": "You have untained Sarcosan Ancestry.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Human (Sarcosan)"
+      },
+      {
+        "key": "DESC",
+        "value": "You have untained Sarcosan Ancestry."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Wild Empathy (Horses)|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|TYPE.Charisma=Sarcosans,TYPE.Charisma=Horse|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "124"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "b4ce41353951dfda2c6b7d81b5a67c63e946480c4dc242c4f2157e6969a1bbdf",
+    "line": 31,
+    "record_key": "Codex-Named Unit (feat_35e_midnight35_midnight_feats_lst_31)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_feats.lst:31"
+  }
+}

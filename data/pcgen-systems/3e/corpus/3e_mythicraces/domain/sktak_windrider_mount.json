@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Sktak Windrider Mount",
+    "name": "Sktak Windrider Mount",
+    "raw_tokens": [
+      {
+        "key": "PRECLASS",
+        "value": "1,Sktak Windrider=1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.145"
+      },
+      {
+        "key": "DESC",
+        "value": "The spells in this domain can only be cast on the Windrider's mount."
+      }
+    ],
+    "description": "The spells in this domain can only be cast on the Windrider's mount."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesdomains.lst",
+    "sha256": "ed8cf7585e02c66f136e39a61a7a9924055519048593e731c2d588ada5dbb983",
+    "line": 5,
+    "record_key": "Sktak Windrider Mount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

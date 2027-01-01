@@ -1,0 +1,41 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "apg/oracle_spell_list/ORACLE_SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "apg",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    [
+      "Amplify Stench",
+      2
+    ],
+    [
+      "Blessing of Fervor",
+      4
+    ],
+    [
+      "Borrow Fortune",
+      3
+    ],
+    [
+      "Divine Vessel",
+      8
+    ],
+    [
+      "Mark of the Reptile God",
+      4
+    ],
+    [
+      "Oracle's Burden",
+      2
+    ],
+    [
+      "Oracle's Vessel",
+      4
+    ]
+  ]
+}

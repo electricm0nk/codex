@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FAERIES_WYRDWVE",
+    "name": "WyrdWeave",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FAERIES_WYRDWVE"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|TYPE.Arcane|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "acts as one caster level higher."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+    "sha256": "4bc80f5915697e4fa56072fb866f1975453eb5e70af00c72f11b67e8bbfd9886",
+    "line": 33,
+    "record_key": "FAERIES_WYRDWVE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

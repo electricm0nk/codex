@@ -1,0 +1,196 @@
+466c466
+< class:cryptic	10	class_feature.untabled.cryptic.cryptic_manifesting.power_points	4
+---
+> class:cryptic	10	class_feature.untabled.cryptic.cryptic_manifesting.power_points	28
+470c470
+< class:cryptic	20	class_feature.untabled.cryptic.cryptic_manifesting.power_points	12
+---
+> class:cryptic	20	class_feature.untabled.cryptic.cryptic_manifesting.power_points	128
+475c475
+< class:cryptic	4	class_feature.untabled.cryptic.cryptic_manifesting.power_points	2
+---
+> class:cryptic	4	class_feature.untabled.cryptic.cryptic_manifesting.power_points	6
+483c483
+< class:dread	10	class_feature.untabled.dread.dread_manifesting.power_points	-1
+---
+> class:dread	10	class_feature.untabled.dread.dread_manifesting.power_points	23
+487c487
+< class:dread	20	class_feature.untabled.dread.dread_manifesting.power_points	2
+---
+> class:dread	20	class_feature.untabled.dread.dread_manifesting.power_points	118
+491c491
+< class:dread	4	class_feature.untabled.dread.dread_manifesting.power_points	0
+---
+> class:dread	4	class_feature.untabled.dread.dread_manifesting.power_points	4
+606a607,609
+> class:gifted_blade	1	class_feature.untabled.gifted_blade.gifted_blade_manifesting.max_power_level	1
+> class:gifted_blade	1	class_feature.untabled.gifted_blade.gifted_blade_manifesting.power_points	0
+> class:gifted_blade	1	class_feature.untabled.gifted_blade.gifted_blade_manifesting.powers_known	1
+607a611,613
+> class:gifted_blade	10	class_feature.untabled.gifted_blade.gifted_blade_manifesting.max_power_level	2
+> class:gifted_blade	10	class_feature.untabled.gifted_blade.gifted_blade_manifesting.power_points	22
+> class:gifted_blade	10	class_feature.untabled.gifted_blade.gifted_blade_manifesting.powers_known	5
+608a615,617
+> class:gifted_blade	20	class_feature.untabled.gifted_blade.gifted_blade_manifesting.max_power_level	2
+> class:gifted_blade	20	class_feature.untabled.gifted_blade.gifted_blade_manifesting.power_points	61
+> class:gifted_blade	20	class_feature.untabled.gifted_blade.gifted_blade_manifesting.powers_known	7
+609a619,621
+> class:gifted_blade	4	class_feature.untabled.gifted_blade.gifted_blade_manifesting.max_power_level	1
+> class:gifted_blade	4	class_feature.untabled.gifted_blade.gifted_blade_manifesting.power_points	5
+> class:gifted_blade	4	class_feature.untabled.gifted_blade.gifted_blade_manifesting.powers_known	2
+610a623,625
+> class:gifted_blade_marksman_power_list	1	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.max_power_level	1
+> class:gifted_blade_marksman_power_list	1	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.power_points	0
+> class:gifted_blade_marksman_power_list	1	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.powers_known	1
+611a627,629
+> class:gifted_blade_marksman_power_list	10	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.max_power_level	2
+> class:gifted_blade_marksman_power_list	10	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.power_points	22
+> class:gifted_blade_marksman_power_list	10	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.powers_known	5
+612a631,633
+> class:gifted_blade_marksman_power_list	20	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.max_power_level	2
+> class:gifted_blade_marksman_power_list	20	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.power_points	61
+> class:gifted_blade_marksman_power_list	20	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.powers_known	7
+613a635,637
+> class:gifted_blade_marksman_power_list	4	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.max_power_level	1
+> class:gifted_blade_marksman_power_list	4	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.power_points	5
+> class:gifted_blade_marksman_power_list	4	class_feature.untabled.gifted_blade_marksman_power_list.gifted_blade_marksman_power_list_manifesting.powers_known	2
+905c929
+< class:marksman	10	class_feature.untabled.marksman.marksman_manifesting.power_points	8
+---
+> class:marksman	10	class_feature.untabled.marksman.marksman_manifesting.power_points	25
+909c933
+< class:marksman	2	class_feature.untabled.marksman.marksman_manifesting.power_points	2
+---
+> class:marksman	2	class_feature.untabled.marksman.marksman_manifesting.power_points	3
+913c937
+< class:marksman	20	class_feature.untabled.marksman.marksman_manifesting.power_points	16
+---
+> class:marksman	20	class_feature.untabled.marksman.marksman_manifesting.power_points	80
+917c941
+< class:marksman	4	class_feature.untabled.marksman.marksman_manifesting.power_points	4
+---
+> class:marksman	4	class_feature.untabled.marksman.marksman_manifesting.power_points	7
+1186c1210
+< class:psion	10	class_feature.untabled.psion.psion_manifesting.power_points	16
+---
+> class:psion	10	class_feature.untabled.psion.psion_manifesting.power_points	88
+1190c1214
+< class:psion	20	class_feature.untabled.psion.psion_manifesting.power_points	32
+---
+> class:psion	20	class_feature.untabled.psion.psion_manifesting.power_points	343
+1194c1218
+< class:psion	4	class_feature.untabled.psion.psion_manifesting.power_points	6
+---
+> class:psion	4	class_feature.untabled.psion.psion_manifesting.power_points	17
+1307a1332,1334
+> class:psychic_fist	1	class_feature.untabled.psychic_fist.psychic_fist_manifesting.max_power_level	1
+> class:psychic_fist	1	class_feature.untabled.psychic_fist.psychic_fist_manifesting.power_points	1
+> class:psychic_fist	1	class_feature.untabled.psychic_fist.psychic_fist_manifesting.powers_known	1
+1309a1337,1339
+> class:psychic_fist	10	class_feature.untabled.psychic_fist.psychic_fist_manifesting.max_power_level	2
+> class:psychic_fist	10	class_feature.untabled.psychic_fist.psychic_fist_manifesting.power_points	76
+> class:psychic_fist	10	class_feature.untabled.psychic_fist.psychic_fist_manifesting.powers_known	10
+1311a1342,1344
+> class:psychic_fist	20	class_feature.untabled.psychic_fist.psychic_fist_manifesting.max_power_level	2
+> class:psychic_fist	20	class_feature.untabled.psychic_fist.psychic_fist_manifesting.power_points	76
+> class:psychic_fist	20	class_feature.untabled.psychic_fist.psychic_fist_manifesting.powers_known	10
+1313a1347,1349
+> class:psychic_fist	4	class_feature.untabled.psychic_fist.psychic_fist_manifesting.max_power_level	2
+> class:psychic_fist	4	class_feature.untabled.psychic_fist.psychic_fist_manifesting.power_points	12
+> class:psychic_fist	4	class_feature.untabled.psychic_fist.psychic_fist_manifesting.powers_known	4
+1321c1357
+< class:psychic_warrior	10	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	9
+---
+> class:psychic_warrior	10	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	33
+1326c1362
+< class:psychic_warrior	20	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	22
+---
+> class:psychic_warrior	20	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	138
+1330c1366
+< class:psychic_warrior	4	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	4
+---
+> class:psychic_warrior	4	class_feature.untabled.psychic_warrior.psychic_warrior_manifesting.power_points	8
+1410a1447,1449
+> class:sighted_seeker	1	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.max_power_level	1
+> class:sighted_seeker	1	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.power_points	2
+> class:sighted_seeker	1	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.powers_known	1
+1411a1451,1453
+> class:sighted_seeker	10	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.max_power_level	2
+> class:sighted_seeker	10	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.power_points	91
+> class:sighted_seeker	10	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.powers_known	12
+1412a1455,1457
+> class:sighted_seeker	20	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.max_power_level	2
+> class:sighted_seeker	20	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.power_points	91
+> class:sighted_seeker	20	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.powers_known	12
+1413a1459,1461
+> class:sighted_seeker	4	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.max_power_level	2
+> class:sighted_seeker	4	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.power_points	16
+> class:sighted_seeker	4	class_feature.untabled.sighted_seeker.sighted_seeker_manifesting.powers_known	5
+1801c1849
+< class:tactician	10	class_feature.untabled.tactician.tactician_manifesting.power_points	16
+---
+> class:tactician	10	class_feature.untabled.tactician.tactician_manifesting.power_points	88
+1806c1854
+< class:tactician	20	class_feature.untabled.tactician.tactician_manifesting.power_points	32
+---
+> class:tactician	20	class_feature.untabled.tactician.tactician_manifesting.power_points	343
+1810c1858
+< class:tactician	4	class_feature.untabled.tactician.tactician_manifesting.power_points	6
+---
+> class:tactician	4	class_feature.untabled.tactician.tactician_manifesting.power_points	17
+1812a1861,1863
+> class:unlocked_talent	1	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.max_power_level	1
+> class:unlocked_talent	1	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.power_points	2
+> class:unlocked_talent	1	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.powers_known	1
+1813a1865,1867
+> class:unlocked_talent	10	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.max_power_level	1
+> class:unlocked_talent	10	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.power_points	2
+> class:unlocked_talent	10	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.powers_known	1
+1814a1869,1871
+> class:unlocked_talent	20	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.max_power_level	1
+> class:unlocked_talent	20	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.power_points	2
+> class:unlocked_talent	20	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.powers_known	1
+1815a1873,1875
+> class:unlocked_talent	4	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.max_power_level	1
+> class:unlocked_talent	4	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.power_points	2
+> class:unlocked_talent	4	class_feature.untabled.unlocked_talent.unlocked_talent_manifesting.powers_known	1
+1879c1939
+< class:vitalist	10	class_feature.untabled.vitalist.vitalist_manifesting.power_points	21
+---
+> class:vitalist	10	class_feature.untabled.vitalist.vitalist_manifesting.power_points	93
+1884c1944
+< class:vitalist	20	class_feature.untabled.vitalist.vitalist_manifesting.power_points	42
+---
+> class:vitalist	20	class_feature.untabled.vitalist.vitalist_manifesting.power_points	353
+1889c1949
+< class:vitalist	4	class_feature.untabled.vitalist.vitalist_manifesting.power_points	8
+---
+> class:vitalist	4	class_feature.untabled.vitalist.vitalist_manifesting.power_points	19
+1946a2007,2009
+> class:war_mind	1	class_feature.untabled.war_mind.war_mind_manifesting.max_power_level	1
+> class:war_mind	1	class_feature.untabled.war_mind.war_mind_manifesting.power_points	2
+> class:war_mind	1	class_feature.untabled.war_mind.war_mind_manifesting.powers_known	1
+1947a2011,2013
+> class:war_mind	10	class_feature.untabled.war_mind.war_mind_manifesting.max_power_level	2
+> class:war_mind	10	class_feature.untabled.war_mind.war_mind_manifesting.power_points	75
+> class:war_mind	10	class_feature.untabled.war_mind.war_mind_manifesting.powers_known	6
+1948a2015,2017
+> class:war_mind	20	class_feature.untabled.war_mind.war_mind_manifesting.max_power_level	2
+> class:war_mind	20	class_feature.untabled.war_mind.war_mind_manifesting.power_points	75
+> class:war_mind	20	class_feature.untabled.war_mind.war_mind_manifesting.powers_known	6
+1949a2019,2021
+> class:war_mind	4	class_feature.untabled.war_mind.war_mind_manifesting.max_power_level	2
+> class:war_mind	4	class_feature.untabled.war_mind.war_mind_manifesting.power_points	16
+> class:war_mind	4	class_feature.untabled.war_mind.war_mind_manifesting.powers_known	3
+2019c2091
+< class:wilder	10	class_feature.untabled.wilder.wilder_manifesting.power_points	11
+---
+> class:wilder	10	class_feature.untabled.wilder.wilder_manifesting.power_points	83
+2023c2095
+< class:wilder	20	class_feature.untabled.wilder.wilder_manifesting.power_points	22
+---
+> class:wilder	20	class_feature.untabled.wilder.wilder_manifesting.power_points	333
+2027c2099
+< class:wilder	4	class_feature.untabled.wilder.wilder_manifesting.power_points	4
+---
+> class:wilder	4	class_feature.untabled.wilder.wilder_manifesting.power_points	15

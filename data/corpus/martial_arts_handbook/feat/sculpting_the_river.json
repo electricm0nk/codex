@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Sculpting the River",
+    "category": "Combat",
+    "name": "Sculpting the River",
+    "description": "Your deft strikes and canny positioning control the flow of combat. When you deal damage with an unarmed attack to an opponent you have already damaged this round, you can impose a –1 penalty on that target's attacks against creatures other than you. The penalties stack and remain until the target misses an attack or the start of your next turn, whichever comes first.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dodge,Improved Unarmed Strike",
+      "PREMULT:1,[PRETOTALAB:6],[PREVARGTEQ:MonkLVL,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 87,
+    "record_key": "Sculpting the River"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

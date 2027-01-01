@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Call the Void",
+    "school": "Evocation",
+    "level": 3,
+    "description": "Surrounds you with an aura of nothingness that channels the mysterious energies of the Dark Tapestry."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_spells.lst",
+    "sha256": "00ca52bcfb1845f0629e9eeb8378d6b26c2f22a101c1cd3bf130dc67c4bb10d0",
+    "line": 8,
+    "record_key": "Call the Void"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

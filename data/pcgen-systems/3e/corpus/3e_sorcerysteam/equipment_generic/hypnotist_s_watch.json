@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Hypnotist's Watch",
+    "name": "Hypnotist's Watch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "36000"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      },
+      {
+        "key": "SPROP",
+        "value": "If held in hand grants the user free use of the Spell Focus and Spell Penetration Feats for Spells of the Enchantment School"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_magic.lst",
+    "sha256": "d30d0573c12df9486d2b712a231fb10bb06382f764f9049070e3312a9492e971",
+    "line": 6,
+    "record_key": "Hypnotist's Watch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

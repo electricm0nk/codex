@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)_VigilanteTalent2=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)_VigilanteTalent6=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)_SocialTalent7=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300)_SocialTalent15=True]"
       },
       {
         "key": "DESCISPI",
@@ -42,23 +42,23 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300) ~ Tongue Sacrifice|PRECLASS:1,Vigilante=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300) ~ Monastic Communication|PRECLASS:1,Vigilante=2"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300) ~ Silent to Magic|PRECLASS:1,Vigilante=6"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300) ~ Thought-Scent|PRECLASS:1,Vigilante=7"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_300) ~ False Reading|PRECLASS:1,Vigilante=15"
       },
       {
         "key": "COST",

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Druid Wild Shape Times",
+    "name": "Druid Wild Shape Times",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "DruidClassFeatures.Internal.ClassFeatures.DruidWildshape"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeTimes|WildShapeProgression"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 80,
+    "record_key": "Druid Wild Shape Times"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

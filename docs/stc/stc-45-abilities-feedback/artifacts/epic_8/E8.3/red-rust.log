@@ -1,0 +1,9 @@
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 1m 41s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_desktop-101a584240131c41)
+
+running 1 test
+test spell_catalog::tests::the_catalog_serves_each_spells_component_codes ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1536 filtered out; finished in 2.66s
+

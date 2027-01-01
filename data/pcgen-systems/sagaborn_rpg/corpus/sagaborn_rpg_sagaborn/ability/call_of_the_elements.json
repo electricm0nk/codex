@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Luminar ~ Call of the Elements",
+    "name": "Call of the Elements",
+    "description": "Once per day, a luminar can summon a raging storm of chosen energy (fire, ice, acid, stone or air) to do 8d6+8 damage to a 40' radius of creatures. Range 80'. DC (Difficulty Class) 18, Reflex save for half damage. The luminar can also use this ability to instead Stun all creatures in a 40' radius. A DC 18 Will save to negate.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Luminar ~ Call of the Elements"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Luminar Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, a luminar can summon a raging storm of chosen energy (fire, ice, acid, stone or air) to do 8d6+8 damage to a 40' radius of creatures. Range 80'. DC (Difficulty Class) 18, Reflex save for half damage. The luminar can also use this ability to instead Stun all creatures in a 40' radius. A DC 18 Will save to negate."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 184,
+    "record_key": "Luminar ~ Call of the Elements"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

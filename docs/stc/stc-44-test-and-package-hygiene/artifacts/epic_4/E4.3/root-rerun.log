@@ -1,0 +1,4 @@
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc44-guard/debug/deps/codex-8125a8ff6c0cd01d)
+test result: ok. 3209 passed; 0 failed; 53 ignored; 0 measured; 0 filtered out; finished in 32.37s
+     Running tests/character_records/main.rs (/home/ubuntu/cargo-target/stc44-guard/debug/deps/character_records-3a3b53b7f2eee7a4)
+test result: ok. 189 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.87s

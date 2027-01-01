@@ -6,7 +6,7 @@
 # NOT vendored: the identifier-discipline skill is inline-only and ships no
 # script. This is authored from the form SD-26 actually ran and recorded as
 # passing, at:
-#   docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/
+#   docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/
 #     loop-instruction.md §6 (the `OK_NO_BUNDLE_TAGS` grep)
 # Its receipt at artifacts/epic_6/final-criterion-scan-cycle_receipt.md
 # records the `OK_NO_BUNDLE_TAGS` result token this script reproduces.

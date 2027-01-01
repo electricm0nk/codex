@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Kurgun Dwarf ~ Natural Mountaineers",
+    "name": "Natural Mountaineers",
+    "description": "These mountain fey are natural climbers and scramblers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kurgun Dwarf ~ Natural Mountaineers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.KurgunDwarfRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "These mountain fey are natural climbers and scramblers."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|2|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 124,
+    "record_key": "Kurgun Dwarf ~ Natural Mountaineers"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

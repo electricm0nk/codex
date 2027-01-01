@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Whispers in the Dark",
+    "name": "Whispers in the Dark",
+    "description": "You have heard the voices of dark things among the root of the mountain",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Empower Spell"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Foothills)"
+      },
+      {
+        "key": "DESC",
+        "value": "You have heard the voices of dark things among the root of the mountain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 71,
+    "record_key": "Whispers in the Dark"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

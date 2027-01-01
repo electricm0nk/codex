@@ -1,0 +1,140 @@
+{
+  "campaign": "BP - Alchemy and Herbalists - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistequipwondrousitems.lst",
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistequipherbs.lst",
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistfeats.lst",
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistclasses.lst",
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistskills.lst",
+      "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistspells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_alchemyherbalist",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 256,
+      "pcgen": 256
+    },
+    "feat": {
+      "excluded": {},
+      "held": 15,
+      "pcgen": 15
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 289,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalist.pcc",
+  "rows": {
+    "mod_rows_as_records": 13,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "alchemyherbalistclasses.lst:11",
+        "alchemyherbalistclasses.lst:12",
+        "alchemyherbalistclasses.lst:13",
+        "alchemyherbalistclasses.lst:14",
+        "alchemyherbalistclasses.lst:15",
+        "alchemyherbalistclasses.lst:16",
+        "alchemyherbalistclasses.lst:17",
+        "alchemyherbalistclasses.lst:18",
+        "alchemyherbalistclasses.lst:19",
+        "alchemyherbalistclasses.lst:20",
+        "alchemyherbalistclasses.lst:28",
+        "alchemyherbalistclasses.lst:29",
+        "alchemyherbalistclasses.lst:30",
+        "alchemyherbalistclasses.lst:31",
+        "alchemyherbalistclasses.lst:32",
+        "alchemyherbalistclasses.lst:33",
+        "alchemyherbalistclasses.lst:34",
+        "alchemyherbalistclasses.lst:35",
+        "alchemyherbalistclasses.lst:36",
+        "alchemyherbalistclasses.lst:37",
+        "alchemyherbalistclasses.lst:45",
+        "alchemyherbalistclasses.lst:46",
+        "alchemyherbalistclasses.lst:47",
+        "alchemyherbalistclasses.lst:48",
+        "alchemyherbalistclasses.lst:49",
+        "alchemyherbalistclasses.lst:50",
+        "alchemyherbalistclasses.lst:51",
+        "alchemyherbalistclasses.lst:52",
+        "alchemyherbalistclasses.lst:53",
+        "alchemyherbalistclasses.lst:54",
+        "alchemyherbalistclasses.lst:62",
+        "alchemyherbalistclasses.lst:63",
+        "alchemyherbalistclasses.lst:64",
+        "alchemyherbalistclasses.lst:65",
+        "alchemyherbalistclasses.lst:66",
+        "alchemyherbalistclasses.lst:67",
+        "alchemyherbalistclasses.lst:68",
+        "alchemyherbalistclasses.lst:69",
+        "alchemyherbalistclasses.lst:70",
+        "alchemyherbalistclasses.lst:71",
+        "alchemyherbalistclasses.lst:81",
+        "alchemyherbalistclasses.lst:82",
+        "alchemyherbalistclasses.lst:83",
+        "alchemyherbalistclasses.lst:84",
+        "alchemyherbalistclasses.lst:85"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "alchemyherbalistclasses.lst:10",
+        "alchemyherbalistclasses.lst:25",
+        "alchemyherbalistclasses.lst:27",
+        "alchemyherbalistclasses.lst:42",
+        "alchemyherbalistclasses.lst:44",
+        "alchemyherbalistclasses.lst:59",
+        "alchemyherbalistclasses.lst:61",
+        "alchemyherbalistclasses.lst:76",
+        "alchemyherbalistclasses.lst:78",
+        "alchemyherbalistclasses.lst:8",
+        "alchemyherbalistclasses.lst:80"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 345
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalist.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalist.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_alchemyherbalist -path '*_mod/*.json' | wc -l",
+      "what": "13 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "alchemyherbalistskills.lst"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 3m 05s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+
+running 1 test
+test character_hub::tests::emptied_container_joins_its_stack ... FAILED
+
+failures:
+
+---- character_hub::tests::emptied_container_joins_its_stack stdout ----
+
+thread 'character_hub::tests::emptied_container_joins_its_stack' (2651958) panicked at src/character_hub.rs:23277:9:
+assertion `left == right` failed: the filled Sack is its own row: [("Sack", Carried, 2), ("Kept Sack", Carried, 1), ("Sack", NotCarried, 1)]
+  left: [2]
+ right: [1, 1]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    character_hub::tests::emptied_container_joins_its_stack
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1512 filtered out; finished in 19.12s
+
+error: test failed, to rerun pass `--bin codex-desktop`

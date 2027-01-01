@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Countering Loophole",
+    "category": "General",
+    "name": "Countering Loophole",
+    "description": "You can spot loopholes in magical commands, escape their effect, and bind the caster in turn. When you successfully counter a charm or compulsion spell, you immediately redirect the spell against the caster as though you were the caster of the spell and the caster were the target (as long as you can cast a spell of that level). Even if the spell originally targeted multiple creatures, the caster becomes the sole target of the redirected spell. The spell’s save DC remains the same, but you make any decisions about the effects of the spell (revising a suggestion or the conditions of a lesser geas, for example). [Normal] If you successfully counter a spell, both spells automatically negate each other with no other results.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Counterspell"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 8,
+    "record_key": "Countering Loophole"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

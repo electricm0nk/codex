@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:39Z",
+  "data": {
+    "key": "Trait ~ Frost Spitter",
+    "name": "Frost Spitter",
+    "description": "Once per day, you can quickly exhale to produce a frigid cloud of dense fog that quickly sinks to the ground. This freezing mist covers a 10-foot-square area with slippery ice that's as difficult to traverse as an ice sheet (CRB p.430).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Frost Spitter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Kobold Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Frost Spitter]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsKobold=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can quickly exhale to produce a frigid cloud of dense fog that quickly sinks to the ground. This freezing mist covers a 10-foot-square area with slippery ice that's as difficult to traverse as an ice sheet (CRB p.430)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities.lst",
+    "sha256": "de2738ba9de79d0e6225ceb12bb90b445f2e0e68e4895a3ae73f5e4a0878794b",
+    "line": 40,
+    "record_key": "Trait ~ Frost Spitter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

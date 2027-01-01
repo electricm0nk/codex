@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Water ~ Flesh Like Mist ~ Advanced",
+    "name": "Path of Water / Flesh Like Mist, Advanced",
+    "description": "For +6 CP the user may take on gaseous form ~ for 3 power and reduces the base costs by 1 Power each.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Water ~ Flesh Like Mist ~ Advanced"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "For +6 CP the user may take on gaseous form ~ for 3 power and reduces the base costs by 1 Power each."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 683,
+    "record_key": "The Path of Water ~ Flesh Like Mist ~ Advanced"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

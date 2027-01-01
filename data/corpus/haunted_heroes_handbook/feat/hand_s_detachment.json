@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:37Z",
+  "data": {
+    "key": "Hand's Detachment",
+    "category": "General",
+    "name": "Hand's Detachment",
+    "description": "Your possessed hand can painlessly pull free of your body or reattach itself, leaving you with a bloodless but raw-looking stump at the end of one arm while the hand itself performs remote tasks under your command, acting in many ways like a strange familiar. You can remove your possessed hand, allowing the possessing spirit to animate and control its motion. Removing or reattaching your possessed hand is a full-round action. This deals no damage to you, but you can’t use the hand while it is removed. The hand acts as a wizard’s familiar, using your character level as your effective wizard level, except it doesn’t gain the alertness, share spells, deliver touch spells, spell resistance, or scry on familiar abilities. Use the statistics for a crawling hand (Pathfinder RPG Bestiary 2 59) to represent the detached hand, save that the hand isn’t undead, doesn’t have the mark quarry ability, and shares your alignment. If the hand is destroyed, the spirit regenerates your missing hand in 2d4 days. This process can be accelerated by regenerate or similar magic. You cannot use the Possessed Hand feat or any feat with the Possessed Hand feat as a prerequisite until the hand is fully regenerated. If you have the familiar class feature, you can choose for your possessed hand to become your familiar, granting it all familiar abilities as normal. If selected as a familiar, your possessed hand grants you a +3 bonus on Sleight of Hand checks.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst",
+    "sha256": "844d33423c0440c2d3d7f91260d9735f6d2626da4126485a1d36ef79ae1889e8",
+    "line": 8,
+    "record_key": "Hand's Detachment"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

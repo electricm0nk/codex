@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_advanced_players_guide_apg_abilities_class_lst_375)"
       },
       {
         "key": "CATEGORY",
@@ -22,11 +22,11 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (class_feature_advanced_players_guide_apg_abilities_class_lst_375) ~ Death codex_named_unit_term_pi_blacklist_pi_screening_rs_15],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Death Domain],[PREVARLT:DeathDomain,1]"
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:Codex-Named Unit (class_feature_advanced_players_guide_apg_abilities_class_lst_375),1]"
       },
       {
         "key": "DEFINE",

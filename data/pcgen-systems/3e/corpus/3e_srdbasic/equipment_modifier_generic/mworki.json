@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "MWORKI",
+    "name": "Masterwork",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MWORKI"
+      },
+      {
+        "key": "FORMATCAT",
+        "value": "FRONT"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "TYPE",
+        "value": "MasterworkQuality.Instrument"
+      },
+      {
+        "key": "COST",
+        "value": "95"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Instrument"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Masterwork,Mithral,Adamantine,Darkwood"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform|2|TYPE=Circumstance"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "YES"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_mundane.lst",
+    "sha256": "f1ce8f01b4c21a5346a618c06f6fba11b8082ab620e2ed77952e63fad971477e",
+    "line": 8,
+    "record_key": "MWORKI"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -31,7 +31,7 @@ assertEqual(bio.eyes, 'grey', 'eyes verbatim');
 assertEqual(bio.hair, 'red', 'hair verbatim');
 assertEqual(bio.height, `4'2"`, 'height formatted the way the form displayed it');
 assertEqual(bio.weight, '140 lb', 'weight with unit');
-assertEqual(JSON.stringify(bio.languages), '[]', 'the wizard records no languages (SD-40 E2.27: the engine reads Common)');
+assertEqual(JSON.stringify(bio.languages), '[]', 'the wizard records no languages (the engine reads Common)');
 assertEqual(Object.keys(bio).length, 12, 'exactly the twelve fields the DTO carries');
 assertEqual(bio.biography + bio.notes, '', 'creation writes no Biography or Notes (E3.6: the sheet tabs edit them)');
 

@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Teleport without Error (Psionics)",
+    "name": "Teleport without Error",
+    "description": "As teleport but no off target arrival",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleport without Error (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (50*CASTERLEVEL) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "As teleport but no off target arrival|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 587,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power instantly transports the manifester to a designated destination. Distance is not a factor, but interplanar travel is not possible. The manifester can bring along objects and willing creatures totaling up to 50 pounds per manifester level. Only objects held or in use (attended) by another person receive saving throws and power resistance. The manifester must have at least a reliable description of the place to which he or she is teleporting. If the manifester attempts to teleport with insufficient information (or with misleading information), he or she disappears and simply reappear in the original location.  Areas of strong physical, psionic, or magical energies may make teleportation more hazardous or even impossible. Note: Teleportation is instantaneous travel through the Astral Plane. Anything that blocks astral travel also blocks teleportation.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleport without Error (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal and touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures weighing up to (50*CASTERLEVEL) lbs"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "As teleport but no off target arrival|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power instantly transports the manifester to a designated destination. Distance is not a factor, but interplanar travel is not possible. The manifester can bring along objects and willing creatures totaling up to 50 pounds per manifester level. Only objects held or in use (attended) by another person receive saving throws and power resistance. The manifester must have at least a reliable description of the place to which he or she is teleporting. If the manifester attempts to teleport with insufficient information (or with misleading information), he or she disappears and simply reappear in the original location.  Areas of strong physical, psionic, or magical energies may make teleportation more hazardous or even impossible. Note: Teleportation is instantaneous travel through the Astral Plane. Anything that blocks astral travel also blocks teleportation.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 285,
+    "record_key": "Teleport without Error (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

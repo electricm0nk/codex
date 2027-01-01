@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Chu Ye Enforcer ~ Deceitful Form",
+    "name": "Deceitful Form",
+    "class": "Chu Ye Enforcer",
+    "description": "A Chu Ye enforcer gains the shapechanger subtype and the ability to change his form, as per Alter Self, for %1 minutes per day. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.|ChuYeShapeTime|PREMULT:2,[PREVARGTEQ:VigilanteLVL,4],[PREVARLT:VigilanteLVL,14] ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chu Ye Enforcer ~ Deceitful Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VigilanteClassFeatures.ChuYeEnforcerClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChuYeShapeTime|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A Chu Ye enforcer gains the shapechanger subtype and the ability to change his form, as per Alter Self, for %1 minutes per day. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.|ChuYeShapeTime|PREMULT:2,[PREVARGTEQ:VigilanteLVL,4],[PREVARLT:VigilanteLVL,14] "
+      },
+      {
+        "key": "DESC",
+        "value": "A Chu Ye enforcer gains the shapechanger subtype and the ability to change his form, as per Giant Form I, for %1 minutes per day. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.|ChuYeShapeTime|PREMULT:2,[PREVARGTEQ:VigilanteLVL,14],[PREVARLT:VigilanteLVL,18]"
+      },
+      {
+        "key": "DESC",
+        "value": "A Chu Ye enforcer gains the shapechanger subtype and the ability to change his form, as per Giant Form II, for %1 minutes per day. These minutes do not need to be consecutive, but they must be spent in 1-minute increments.|ChuYeShapeTime|PREVARGTEQ:VigilanteLVL,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChuYeShapeTime|VigilanteLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_ui.lst",
+    "sha256": "f330d0828a61dd0b1e40ab7b138dcff6cead5090e3d1d950a0f64fd3c137e40a",
+    "line": 15,
+    "record_key": "Chu Ye Enforcer ~ Deceitful Form"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

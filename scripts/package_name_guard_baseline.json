@@ -1,0 +1,28 @@
+{
+  "total": 0,
+  "by_class": {
+    "file_or_folder_name": 0,
+    "test_or_function_name": 0,
+    "other_identifier": 0,
+    "string_or_data": 0,
+    "package_path_read": 0
+  },
+  "by_top_folder": {},
+  "by_class_and_top_folder": {},
+  "comment_hits_not_counted": 10368,
+  "legacy_wire_values": [],
+  "does_not_cover": [
+    "a package referenced another way (a card id alone, a date, a bundle title)",
+    "JS regex literals and template ${...} nesting: a template is one string",
+    "JSX text between tags is read as code (other_identifier), not as a string",
+    "Python docstrings are recognised by shape (a bare triple-quoted statement), not by AST",
+    "shell: $'...' strings and nested command substitution quoting",
+    "YAML/TOML multi-line quoted scalars: a quote closes at end of line",
+    "binary files (git grep -I) and untracked files",
+    "extensions outside the C-style, hash-comment and data maps are read as data",
+    "HTML: script code is read as data (string_or_data), not split into identifiers and strings",
+    "txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data"
+  ],
+  "head": "59fc28ca0cd590dc58b64bc72f80ed8c4b512841",
+  "command": "python3 scripts/package_name_guard.py --json <out>"
+}

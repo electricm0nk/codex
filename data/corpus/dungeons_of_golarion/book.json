@@ -1,0 +1,233 @@
+{
+  "campaign": "Dungeons of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "dungeons_of_golarion",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dung_equip_arms_armor.lst",
+        "dung_equip_magic_items.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "dung_languages.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "dung_races.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "dung_abilities_race.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dung_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "dung_templates.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 25,
+    "records_redacted": 4,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 59,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 48,
+        "module": "dungeons_of_golarion"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 43,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 53,
+        "code": "DUNG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 53
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 49
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 3
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 3
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 1
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 1
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 23,
+        "monster_name": "DUNG"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 23,
+        "code": "DUNG",
+        "label": "DUNG"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 23,
+        "code": "DUNG"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 39,
+        "code": "DUNG"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 33,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Dungeons of Golarion",
+        "lst_rel": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_spells.lst",
+        "spell_id": "dungeons_of_golarion",
+        "table_id": "dungeons_of_golarion/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 3,
+        "spell_id": "dungeons_of_golarion"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 3,
+        "spell_file": "dung_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 3
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 3
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 3,
+        "code": "DUNG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

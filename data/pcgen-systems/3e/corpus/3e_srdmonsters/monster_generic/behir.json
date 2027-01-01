@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Behir",
+    "name": "Behir",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Climb,15"
+      },
+      {
+        "key": "FACE",
+        "value": "10,30"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|7|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Hide|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon|Can't Be Tripped|Constrict|Immunity To Electricity|Improved Grab|Scent|Swallow Whole"
+      },
+      {
+        "key": "LEGS",
+        "value": "12"
+      },
+      {
+        "key": "HANDS",
+        "value": "7"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,1,2d4|Claw,Weapon.Natural.Melee.Piercing.Slashing,*6,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:9"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "13,27"
+      },
+      {
+        "key": "CR",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersb"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_abc.lst",
+    "sha256": "7382b8d149563e6c0e3162d2acba523d657c6fa3c7ec2205522b5e9aedd840ff",
+    "line": 37,
+    "record_key": "Behir"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

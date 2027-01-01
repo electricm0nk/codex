@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8000.0,
+    "description": "This stone statuette is shaped like a humanoid, but it lacks a face and fine detail. A character holding the statue can call upon her deity as a full-round action, imbuing the statue with divine energy and reshaping it in the image of her deity for 24 hours, after which it reverts to its original appearance. For this duration, followers of that deity who are within 100 feet of the statue gain a +2 morale bonus on saving throws against fear effects. Additionally, followers of the wielder's deity can use the statue as the origin point for channel energy effects as long as the statue is within 100 feet. A follower of the deity can drive the statue into the ground and spend 10 minutes praying to cast hallow or unhallow centered on the statue. This functions as the chosen spell except all effects end after 24 hours or when the statue is destroyed. The statue loses all abilities after using this effect, but it retains its reshaped image. A malleable monument has hardness 8 and 25 hit points.",
+    "key": "Malleable Monument",
+    "name": "Malleable Monument",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "8000"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "This stone statuette is shaped like a humanoid, but it lacks a face and fine detail. A character holding the statue can call upon her deity as a full-round action, imbuing the statue with divine energy and reshaping it in the image of her deity for 24 hours, after which it reverts to its original appearance. For this duration, followers of that deity who are within 100 feet of the statue gain a +2 morale bonus on saving throws against fear effects. Additionally, followers of the wielder's deity can use the statue as the origin point for channel energy effects as long as the statue is within 100 feet. A follower of the deity can drive the statue into the ground and spend 10 minutes praying to cast hallow or unhallow centered on the statue. This functions as the chosen spell except all effects end after 24 hours or when the statue is destroyed. The statue loses all abilities after using this effect, but it retains its reshaped image. A malleable monument has hardness 8 and 25 hit points."
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate evocation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|9th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|4,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, hallow, remove fear, stone shape, unhallow"
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_equip_general.lst",
+    "record_key": "Malleable Monument",
+    "sha256": "c981284b0cfd4663b5be234f2af5d9e2c3a68bc7f723bad0211192062e311f0f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

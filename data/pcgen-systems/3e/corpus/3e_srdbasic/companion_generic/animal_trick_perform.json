@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Animal Trick ~ Perform",
+    "name": "Perform",
+    "description": "The animal performs a variety of simple tricks, such as sitting up, rolling over, roaring or barking, and so on.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Trick ~ Perform"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick"
+      },
+      {
+        "key": "DESC",
+        "value": "The animal performs a variety of simple tricks, such as sitting up, rolling over, roaring or barking, and so on."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_companions.lst",
+    "sha256": "7328294c29e238a454e9b51091b4d2c6943fb24d1e97429a3713542ead554349",
+    "line": 81,
+    "record_key": "Animal Trick ~ Perform"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

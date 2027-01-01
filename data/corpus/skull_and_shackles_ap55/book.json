@@ -1,0 +1,282 @@
+{
+  "campaign": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny",
+  "generated_by": "scripts/book_lane.py",
+  "id": "skull_and_shackles_ap55",
+  "kinds": {
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "ap55_abilities_class.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "companion": {
+      "excluded": {},
+      "files": [
+        "ap55_races_companions.lst"
+      ],
+      "held": 32,
+      "pcgen": 32
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap55_equip_arms_armor.lst",
+        "ap55_equip_magic_items.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap55_races.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "ap55_abilities_race.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "skull_and_shackles_ap55:spell:freedom_of_movement_self_only"
+        ]
+      },
+      "files": [
+        "_pfs/pfs_ap55_spells.lst",
+        "ap55_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 65,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Skull and Shackles Player's Guide",
+      "path": "pathfinder/paizo/adventure_path/skull_and_shackles/players_guide",
+      "status": "held:skull_and_shackles_players_guide"
+    },
+    {
+      "campaign": "Pirates of the Inner Sea",
+      "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea",
+      "status": "held:pirates_of_the_inner_sea"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 96,
+        "date": "2012-04"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 59,
+        "module": "skull_and_shackles_ap55"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 45,
+        "file": "ap55_abilities_class.lst"
+      }
+    ],
+    "companion_data_package": [
+      {
+        "at": 2
+      }
+    ],
+    "companion_data_replaced": [
+      {
+        "at": 2
+      }
+    ],
+    "companion_screen_label": [
+      {
+        "at": 19,
+        "code": "AP55",
+        "label": "The Wormwood Mutiny"
+      }
+    ],
+    "companion_wire_code": [
+      {
+        "at": 19,
+        "code": "AP55"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 68,
+        "code": "AP55"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 78
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 78
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 78
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 78,
+        "code": "AP55"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 78
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 74
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 14
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 14
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 17
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 17
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 39,
+        "monster_name": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 39,
+        "code": "AP55",
+        "label": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 39,
+        "code": "AP55"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 50,
+        "code": "AP55"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 44,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Skull and Shackles, Chapter 1 - The Wormwood Mutiny",
+        "lst_rel": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_spells.lst",
+        "spell_id": "skull_and_shackles_ap55",
+        "table_id": "skull_and_shackles_ap55/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 14,
+        "spell_id": "skull_and_shackles_ap55"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 14,
+        "spell_file": "ap55_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 14
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 14
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 14,
+        "code": "AP55"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id skull_and_shackles_ap55 --pcgen-path pathfinder/paizo/adventure_path/skull_and_shackles/ap55 (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/skull_and_shackles_ap55/spell/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/skull_and_shackles/ap55\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/*.pcc"
+    }
+  ]
+}

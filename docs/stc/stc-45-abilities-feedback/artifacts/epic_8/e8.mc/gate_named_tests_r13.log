@@ -1,0 +1,51 @@
+run_tests.sh: running on guest test-01 at 25352ac62a47957a2212bb6258fa1a8151f6af5d plus the uncommitted tree
+===SF
+  stale on disk: _pool_members.json
+  stale on disk: _vars/v16b355a43c428daa.json
+records=8582 converted=8582 refused=0 rules=11416 var_tables=238 verdict=FAIL problems=2
+convert_exit=1
+records=8582 redacted=289 renamed=137 description_redacted=192 files=8590 verdict=PASS
+corpus_exit=0
+===FAILED_LINES
+===NOT_OK
+===TALLY
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 3290 filtered out; finished in 1133.72s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 145.36s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 368 filtered out; finished in 108.59s
+slow tier root: 99 of 99 listed tests passed; cargo exit 0
+test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1495.11s
+slow tier desktop: 277 of 277 listed tests passed; cargo exit 0
+===NAMED
+test character_hub::tests::a_ledger_saved_before_spells_recorded_their_way_in_loads_and_reads_each_spell_as_added ... ok
+test character_hub::tests::a_spell_past_the_known_count_is_refused_for_every_known_caster_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does ... ok
+test character_hub::tests::a_spellbook_add_of_a_spell_level_not_yet_castable_is_refused_and_a_copy_of_it_is_admitted ... ok
+test character_hub::tests::a_spellbook_add_past_the_per_level_number_is_refused_and_a_copy_of_it_is_admitted_and_recorded ... ok
+test character_hub::tests::a_spellbook_copy_admits_fifty_spells_of_one_level ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ignored, slow
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ok
+test package_on_disk_is_fresh_and_clean ... ignored, slow
+test package_on_disk_is_fresh_and_clean ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_a_psions_power_points_with_a_box_per_point ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spell_page_prints_per_day_boxes_number_known_codes_and_item_spells ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ignored, slow
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_absent_once_the_helm_is_put_away ... ok
+test rules_core::pilot_compute_corpus::item_spell_row_tests::item_spell_row_equipped_helm_gives_teleport_three_a_day ... ok
+test rules_core::spell_resolver::spell_catalog_rows_tests::catalog_rows_carry_the_domains_their_record_names ... ok
+test spell_catalog::tests::every_row_whose_rule_states_components_serves_them ... ok
+spellDialogModel.test.ts: all assertions passed
+PASS src/characterHub/spellDialogModel.test.ts
+PASS src/characterHub/spellsTabModel.test.ts
+===SWEEP
+corpus-literal-sweep: 17 tokens matched their corpus line with Product Identity parts redacted
+corpus-literal-sweep: CLEAN
+kind template: records=2248 converted=2248 refused=0
+kind trait: records=487 converted=487 refused=0

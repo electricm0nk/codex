@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Viking ~ Viking Bonus Feat",
+    "name": "Viking Bonus Feat",
+    "class": "Viking",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Viking ~ Viking Bonus Feat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VikingBonusFeatChoice"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Fighter Bonus Feat|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 41,
+    "record_key": "Viking ~ Viking Bonus Feat"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

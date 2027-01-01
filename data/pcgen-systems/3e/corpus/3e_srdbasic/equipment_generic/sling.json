@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Sling",
+    "name": "Sling",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sling"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Standard.Bludgeoning.Container.Projectile.Sling"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|SlingStone"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "LEATHER"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equip_weap_ranged.lst",
+    "sha256": "72cb80a0961d7b94f7e5d562fa4e9744b2b4761666f5935c48cafa8b4f566955",
+    "line": 36,
+    "record_key": "Sling"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

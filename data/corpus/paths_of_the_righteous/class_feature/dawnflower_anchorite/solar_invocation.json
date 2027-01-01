@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dawnflower Anchorite ~ Solar Invocation",
+    "name": "Solar Invocation",
+    "class": "Dawnflower Anchorite",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dawnflower Anchorite ~ Solar Invocation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Dawnflower Anchorite Class Feature.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolarInvocationBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SolarInvocationCount|0"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolarInvocationBonus|1+(DawnflowerAnchoriteLVL>=5)+(DawnflowerAnchoriteLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SolarInvocationCount|DawnflowerAnchoriteLVL*2+CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|SolarInvocationCount"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per days"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Solar Invocation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_iswg.lst",
+    "sha256": "422b691b3f99394835d8782ad7a4e44d0c3fdfb08e211593312d0c3627a03a66",
+    "line": 7,
+    "record_key": "Dawnflower Anchorite ~ Solar Invocation"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

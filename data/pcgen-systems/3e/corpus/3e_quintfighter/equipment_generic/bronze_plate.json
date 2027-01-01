@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Bronze Plate",
+    "name": "Bronze Plate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Full Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Standard.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "900"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "30"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequiparmorshields.lst",
+    "sha256": "31ae9185f6593da819f5f54ea1bce62b6bdea8c7674e83352b2268a4f39ad7e6",
+    "line": 13,
+    "record_key": "Bronze Plate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

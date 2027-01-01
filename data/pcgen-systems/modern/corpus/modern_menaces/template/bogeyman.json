@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Bogeyman",
+    "name": "Bogeyman",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesA-I"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealingRate|5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Death's Door|Fast Healing|Immunity To Disease|Immunity To Mind-Affecting|Immunity To Necromantic Effects|Immunity To Nonlethal Damage|Immunity To Paralysis|Immunity To Poison|Immunity To Sleep"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Great Fortitude|Improved Damage Threshold"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_templates.lst",
+    "sha256": "426183117e8fbaf0dd6c3499de35a29c8016d5c8e69ee6e09eff2877174a2b03",
+    "line": 5,
+    "record_key": "Bogeyman"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

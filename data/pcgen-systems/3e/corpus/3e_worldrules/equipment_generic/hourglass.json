@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "Hourglass",
+    "name": "Hourglass",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Resizable"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "GLASS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentII"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+    "sha256": "1336091cecdfc0ffa20f1a70f6a36dc67adc4bd5f0c0c69ff8494347fae3f430",
+    "line": 337,
+    "record_key": "Hourglass"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

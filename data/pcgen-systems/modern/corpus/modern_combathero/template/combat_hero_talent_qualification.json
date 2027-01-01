@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:10Z",
+  "data": {
+    "key": "Combat Hero Talent Qualification",
+    "name": "Combat Hero Talent Qualification",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "QUALIFY",
+        "value": "ABILITY=Talent|Defensive Roll|Opportunist|Stamina"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_template.lst",
+    "sha256": "229f8122c8b6a52fc3e09f3ef528affe0e47a83b13bb420783238fbeb6f947ad",
+    "line": 6,
+    "record_key": "Combat Hero Talent Qualification"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

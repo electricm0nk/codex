@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Dishonest",
+    "name": "Dishonest",
+    "description": "You are naturally deceitful and insincere with others. You have a talent for lying, but have difficulty convincing others when you do speak truthfully.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Dishonest"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are naturally deceitful and insincere with others. You have a talent for lying, but have difficulty convincing others when you do speak truthfully."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|-2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on Bluff checks. Drawback - You take a -2 penalty on Diplomacy checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 283,
+    "record_key": "Trait ~ Dishonest"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

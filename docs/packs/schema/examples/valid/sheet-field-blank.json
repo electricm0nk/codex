@@ -1,0 +1,11 @@
+{
+  "schema": "kinds/sheet_field.schema.json",
+  "instance": {
+    "kind": "sheet_field",
+    "name": "Notes",
+    "sheet_page": 2,
+    "position": 0,
+    "section": "Notes",
+    "filled_by": null
+  }
+}

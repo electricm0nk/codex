@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:52Z",
+  "data": {
+    "key": "Acid Blood",
+    "name": "Acid Blood",
+    "description": "Any time target receives bludeoning, piercing or slashing damage, the damaging weapon receives 1 point of damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Sanguiomancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Any valid sanguiomantic target"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "DESC",
+        "value": "Any time target receives bludeoning, piercing or slashing damage, the damaging weapon receives 1 point of damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/goodman_games/dungeon_crawl_classics/025_the_dread_crypt_of_srihoz/dcc25_spells.lst",
+    "sha256": "2426782e487b28a695746084b5a645202bab9bd2cdc231c5c011f28313b8c480",
+    "line": 4,
+    "record_key": "Acid Blood"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

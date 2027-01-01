@@ -1,0 +1,91 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:10Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_25)",
+    "name": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_25)",
+    "description": "This spell summons a wall of human bones into existence.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "None"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round/level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.78"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell summons a wall of human bones into existence."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/undead/undeadspells.lst",
+    "sha256": "671ffd72842fead1d1ecb3792ef48aeadf10e6608a2b866bea988e09dbd82c33",
+    "line": 25,
+    "record_key": "Codex-Named Unit (spell_3e_undead_undeadspells_lst_25)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_undead:undeadspells.lst:25"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ Expert in Your Field",
+    "name": "Expert in Your Field",
+    "description": "You are considered a master of connections, such that your reputation precedes you in your dealings with others. You gain a circumstance bonus equal to your Reputation bonus when making skill checks that are directly involved with Gather Information and Diplomacy skills. In addition, your may add your Reputation bonus on Wealth checks for new purchases.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Expert in Your Field"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Arcane Arranger Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "You are considered a master of connections, such that your reputation precedes you in your dealings with others. You gain a circumstance bonus equal to your Reputation bonus when making skill checks that are directly involved with Gather Information and Diplomacy skills. In addition, your may add your Reputation bonus on Wealth checks for new purchases."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 20,
+    "record_key": "Arcane Arranger ~ Expert in Your Field"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+S0=4.69 h  S1=1.54 h  D1=0.71 h  desk_ci_run(EST)=1220.3 s
+OH_NOCARGO=0.29 h  OH_CARGO=1.80 h  (E0.1 cargo 36532.0 s of 43022 s)
+verdict 11.7 s measured, 117 s planned; E3.1 shards 35, rounds 6
+
+== WITH E1.9 (plan): sweep = 1.54 h; E3.2 population 502 (DELETE+MERGE 456)
+  E0.4     0.50 h
+  E1.9     3.34 h
+  E1.10    2.51 h
+  E1.1     4.88 h
+  E1.2     4.88 h
+  E1.3     5.88 h
+  E1.4     4.88 h
+  E1.5     3.34 h
+  E1.MC    3.59 h
+  E3.1     9.78 h
+  E3.2     3.00 h
+  E3.3     9.32 h
+  E3.4    10.81 h
+  E3.5     3.34 h
+  E3.6     2.09 h
+  E3.MC    3.59 h
+  E4.1     0.57 h
+  E4.2     8.92 h
+  E4.3    12.79 h
+  E4.4     3.38 h
+  E4.5     0.29 h
+  E4.MC    3.59 h
+  E5.1     5.38 h
+  E5.2     0.29 h
+  E5.3     2.54 h
+  Run A 75.76 h = 3.16 days;  Run B 37.74 h = 1.57 days
+
+== WITHOUT E1.9: sweep = 4.69 h; E3.2 population 502 (DELETE+MERGE 456)
+  E0.4     0.50 h
+  E1.9     0.00 h
+  E1.10    4.34 h
+  E1.1    11.18 h
+  E1.2    11.18 h
+  E1.3    12.18 h
+  E1.4    11.18 h
+  E1.5     6.49 h
+  E1.MC    6.74 h
+  E3.1     9.78 h
+  E3.2     3.00 h
+  E3.3    15.61 h
+  E3.4    26.56 h
+  E3.5     6.49 h
+  E3.6     2.09 h
+  E3.MC    6.74 h
+  E4.1     0.57 h
+  E4.2    12.07 h
+  E4.3    22.24 h
+  E4.4     3.38 h
+  E4.5     0.29 h
+  E4.MC    6.74 h
+  E5.1    11.68 h
+  E5.2     0.29 h
+  E5.3     2.54 h
+  Run A 134.07 h = 5.59 days;  Run B 59.78 h = 2.49 days
+
+warm baseline root+desktop = 11193.7 + 4568.9 = 15762.6 s
+root at CI profile (cold) = 3888.5 s; x1.05 = 4082.9
+desktop at CI profile (EST) = 1657.3 s; x1.05 = 1740.2
+target 4100 + 1800 = 5900 s = 37.4 % of the warm baseline

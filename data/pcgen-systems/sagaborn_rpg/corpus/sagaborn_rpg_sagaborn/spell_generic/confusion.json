@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Confusion",
+    "name": "Confusion",
+    "description": "This spell causes the targets to become confused, making them unable to independently determine what they will do. Roll on the following table at the beginning of each subject's turn each round to see what the subject does in that round. d%% Behavior 01-10 Attack caster with melee or ranged weapons (or close with caster if attack is not possible). 11-20 Act normally. 21-50 Do nothing but babble incoherently. 51-70 Flee away from caster at top possible speed. 71-100 Attack nearest creature (for this purpose, a familiar counts as part of the subject's self). A confused character who can't carry out the indicated action does nothing but babble incoherently. Attackers are not at any special advantage when attacking a confused character. Any confused character who is attacked automatically attacks its attackers on its next turn, as long as it is still confused when its turn comes. Note that a confused character will not make attacks of opportunity against any creature that it is not already devoted to attacking (either because of its most recent action or because it has just been attacked).",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "All creatures in 15' radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell causes the targets to become confused, making them unable to independently determine what they will do. Roll on the following table at the beginning of each subject's turn each round to see what the subject does in that round. d%% Behavior 01-10 Attack caster with melee or ranged weapons (or close with caster if attack is not possible). 11-20 Act normally. 21-50 Do nothing but babble incoherently. 51-70 Flee away from caster at top possible speed. 71-100 Attack nearest creature (for this purpose, a familiar counts as part of the subject's self). A confused character who can't carry out the indicated action does nothing but babble incoherently. Attackers are not at any special advantage when attacking a confused character. Any confused character who is attacked automatically attacks its attackers on its next turn, as long as it is still confused when its turn comes. Note that a confused character will not make attacks of opportunity against any creature that it is not already devoted to attacking (either because of its most recent action or because it has just been attacked)."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 32,
+    "record_key": "Confusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

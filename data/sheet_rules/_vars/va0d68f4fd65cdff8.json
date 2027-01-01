@@ -1,0 +1,1 @@
+{"var":"va0d68f4fd65cdff8","label":"Sorcerer Shapechanger Bloodline Progression LVL","declared_by":["legacy_of_the_first_world:class_feature:sorcerer_bloodline_shapechanger"],"contributions":[{"rule_id":"legacy_of_the_first_world:pool_option:sorcerer_bloodline_shapechanger_bloodline","expr":{"Var":"v5ba9906cdec338a6"},"when":"Always"}],"provenance":{}}

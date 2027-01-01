@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:44Z",
+  "data": {
+    "key": "Moon",
+    "name": "Moon",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day add cleric level to one of Intelligence, Wisdom or Charisma for one round per level"
+      }
+    ],
+    "description": "Once per day add cleric level to one of Intelligence, Wisdom or Charisma for one round per level"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/slayers_guides/amazons/slayersamazonsdomains.lst",
+    "sha256": "1dd5f694ddb76afc64b145843932aa481e14b1bc623fb237eaf97ab1a2086fec",
+    "line": 5,
+    "record_key": "Moon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

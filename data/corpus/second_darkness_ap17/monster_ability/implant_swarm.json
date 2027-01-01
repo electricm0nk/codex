@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Implant Swarm",
+    "delivery": "Extraordinary",
+    "description": "Once per day as a standard action, the Menotherian can use her stinger to implant a cluster of eggs in a target, DC %1",
+    "description_variables": [
+      "10+(HD/2)+CON",
+      "Base"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap17:monster_ability:implant_swarm",
+    "name": "Implant Swarm",
+    "owners": [
+      "second_darkness_ap17:monster:menotherian"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_abilities_race.lst",
+    "sha256": "c7d955ef0736ff8be7ea9864b97c5b6d9141e9d8644e1461247f1cac1a1b5c88",
+    "line": 28,
+    "record_key": "Implant Swarm"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

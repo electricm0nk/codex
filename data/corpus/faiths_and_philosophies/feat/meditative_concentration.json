@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Meditative Concentration",
+    "category": "Meditation",
+    "name": "Meditative Concentration",
+    "description": "Meditation clears your mind, allowing you to concentrate on your spells as if not distracted. For rounds after you perform combat meditation, whenever you attempt a concentration check to avoid losing a spell or a Fortitude save to resist a distraction effect (such as the distraction ability of a swarm), you gain a +4 bonus on the check. If you choose to use the benefits of Combat Meditation on the check, the bonus applies to both die rolls.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master",
+      "PRELEVEL:MIN=5",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, Combat Meditation, Meditation Master, character level 5th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 25,
+    "record_key": "Meditative Concentration"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

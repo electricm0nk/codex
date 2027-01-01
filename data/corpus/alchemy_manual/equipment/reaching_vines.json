@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 4000.0,
+    "description": null,
+    "key": "Reaching Vines",
+    "name": "Reaching Vines",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Alchemical.Graft.Bracer"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 176,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Reaching Vines",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

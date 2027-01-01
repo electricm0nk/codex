@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "ShadowHunter"
+    ],
+    "key": "Improved Grapple",
+    "name": "Improved Grapple",
+    "description": "You are skilled at grappling opponents",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Brawl"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at grappling opponents"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "ShadowHunter"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Brawl"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at grappling opponents"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.GRAPPLE|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShadowHunter"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 22,
+    "record_key": "Improved Grapple"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

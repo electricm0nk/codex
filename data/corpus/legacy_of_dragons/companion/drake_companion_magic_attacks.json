@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Drake Companion ~ Magic Attacks",
+    "delivery": null,
+    "description": "The drake's attacks count as magic.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialAttack",
+    "key": "legacy_of_dragons:companion:drake_companion_magic_attacks",
+    "name": "Magic Attacks",
+    "owners": [
+      "legacy_of_dragons:companion:companion_aether_drake"
+    ],
+    "record_type": "ability",
+    "source_page": "p.24",
+    "stat_adjustments": [],
+    "type_segments": [
+      "DrakeCompanionPower",
+      "SpecialAttack"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 40,
+    "record_key": "Drake Companion ~ Magic Attacks"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Scroll (Call Loyal Servant)",
+    "name": "Scroll (Call Loyal Servant)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Consumable.Arcane.Divine"
+      },
+      {
+        "key": "COST",
+        "value": "2275"
+      },
+      {
+        "key": "WT",
+        "value": "0.01"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Urbanmancer,SpeakerSpells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_equip_potionsscrolls.lst",
+    "sha256": "79a7a04d817edef408df6110a4cef30b89cd99f0eace43192106c3e70a7beca2",
+    "line": 18,
+    "record_key": "Scroll (Call Loyal Servant)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

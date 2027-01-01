@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Vigor",
+    "name": "Vigor",
+    "description": "Gain 5 temporary hit points.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior,Wilder=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) min."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersQ-W"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain 5 temporary hit points.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants temporary HP based on power points spent"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|5*(%CHOICE)|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=20|TITLE=Choose power point spent"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 621,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You suffuse yourself with power, gaining 5 temporary hit points. Using this power again when an earlier manifestation has not expired merely replaces the older temporary hit points (if any remain) with the newer ones. Augment: For every additional power point you spend, the number of temporary hit points you gain increases by 5.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior,Wilder=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma, Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) min."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersQ-W"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain 5 temporary hit points.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants temporary HP based on power points spent"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|5*(%CHOICE)|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=20|TITLE=Choose power point spent"
+      },
+      {
+        "key": "DESC",
+        "value": "You suffuse yourself with power, gaining 5 temporary hit points. Using this power again when an earlier manifestation has not expired merely replaces the older temporary hit points (if any remain) with the newer ones. Augment: For every additional power point you spend, the number of temporary hit points you gain increases by 5.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 319,
+    "record_key": "Vigor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Wayang ~ Shadow Inheritor",
+    "name": "Shadow Inheritor",
+    "description": "Wayangs with exceptional ties to their shadowy heritage have great skill at manipulating shadows. A wayang with this trait treats his caster level as being 1 higher for all level-based calculations of illusion spells he casts with the darkness or shadow descriptor, powers of the Darkness domain, bloodline powers of the shadow bloodline, and revelations of the oracle's shadow mystery. This trait doesn't give wayangs early access to level-based powers; it affects their effective level only for powers they could already use without this trait.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wayang ~ Shadow Inheritor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wayang Racial Trait.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Shadow Inheritor],[!PREFACT:1,ABILITIES,Wayang_ReplaceShadowMagic=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Wayangs with exceptional ties to their shadowy heritage have great skill at manipulating shadows. A wayang with this trait treats his caster level as being 1 higher for all level-based calculations of illusion spells he casts with the darkness or shadow descriptor, powers of the Darkness domain, bloodline powers of the shadow bloodline, and revelations of the oracle's shadow mystery. This trait doesn't give wayangs early access to level-based powers; it affects their effective level only for powers they could already use without this trait."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces shadow magic.|!PREABILITY:1,CATEGORY=Special Ability,Wayang ~ Shadow Inheritor"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "FACT",
+        "value": "Wayang_ReplaceShadowMagic|True"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 44,
+    "record_key": "Wayang ~ Shadow Inheritor"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

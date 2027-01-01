@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:42Z",
+  "data": {
+    "key": "Free-Style Martial Flexibility",
+    "name": "Free-Style Martial Flexibility",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_Martial_Flexibility_Feat|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Brawler Martial Flexibility Feat|AUTOMATIC|TYPE=Combat|PREVAREQ:FighterLVL,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_Martial_Flexibility_Feat|1+(FighterLVL>=6)+(FighterLVL>=10)|PREVARLT:FighterLVL,20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_abilities.lst",
+    "sha256": "9ce6b11fbf4374c28cbed4da7a91d353503ddfb54a74a01cdd0c691b1a267d64",
+    "line": 68,
+    "record_key": "Free-Style Martial Flexibility"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

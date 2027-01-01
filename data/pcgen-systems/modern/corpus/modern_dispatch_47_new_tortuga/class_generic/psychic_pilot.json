@@ -1,0 +1,138 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:26Z",
+  "data": {
+    "key": "Psychic Pilot",
+    "name": "Psychic Pilot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+2)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL/4)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 18,
+        "head": "CLASS:Psychic Pilot",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Precognition,Starship Operation (Ultralight)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Concentration=10,Pilot=10"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "CLASS:Psychic Pilot",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Computer Use|Concentration|Knowledge (Tactics)|Knowledge (Technology)|Navigate|Pilot|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Zen Piloting"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Psyche|CL/2"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empathic Dog Fighting"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Empathic Evasion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/047_new_tortuga/md_047_class.lst",
+    "sha256": "4f1f569397927a621c9f2e39190fa2674c81a01f47fd774c3b433e9c2ea15ea2",
+    "line": 16,
+    "record_key": "Psychic Pilot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

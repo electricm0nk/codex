@@ -19,7 +19,7 @@ const ACTUAL_MISMATCH = 'c'.repeat(64);
 
 const BASE_STATE: ControlledDefectOperatorState = {
   manifestUrl: 'https://updates.example.test/alpha/update-manifest.json',
-  trancheId: 'codex-tranche-2-5',
+  trancheId: 'codex-desktop',
   channel: 'alpha',
   installedState: {
     version: '0.0.0-pre-e8',
@@ -55,10 +55,7 @@ function correctedVerdict(): ControlledDefectVerdict {
 
 function verifiesPositiveFixtureControlledMismatch() {
   const payload = buildControlledDefectIssuePayload(controlledVerdict(), BASE_STATE);
-  assertEqual(payload.labels.length, 3, 'labels.length');
-  assert(payload.labels.includes('area:shell-update'), 'labels contains area:shell-update');
-  assert(payload.labels.includes('controlled-defect'), 'labels contains controlled-defect');
-  assert(payload.labels.includes('sd-16-e8'), 'labels contains sd-16-e8');
+  assertEqual(payload.labels.join(','), 'area:shell-update,controlled-defect', 'labels named by function only');
   assert(payload.title.startsWith('[alpha][controlled-defect]'), 'title channel+tag');
   assert(payload.title.includes('mismatch'), 'title mentions mismatch on controlled');
   assert(payload.body.includes('Summary'), 'body has Summary heading');

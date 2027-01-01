@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 1000.0,
+    "description": "hardness 15, 30 hit points, and a break DC of 30",
+    "key": "Manacles (Mithral)",
+    "name": "Manacles (Mithral)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Manacles"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "1000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Mithril ~ Weapon / Item"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SPROP",
+        "value": "hardness 15, 30 hit points, and a break DC of 30"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-14T03:09:25Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 45,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory/aa_equip.lst",
+    "record_key": "Manacles (Mithral)",
+    "sha256": "94f7b9f9a47fe5312579f7e309a5b3014da2a417e8026ed913cac1a2bd99051f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

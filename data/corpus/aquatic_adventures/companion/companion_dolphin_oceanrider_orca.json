@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:28Z",
+  "data": {
+    "ability_keys": [
+      "aquatic_adventures:companion:dolphin_oceanrider_orca_hold_breath",
+      "aquatic_adventures:companion:companion_advancement_dolphin_oceanrider_orca"
+    ],
+    "corpus_key": "Companion (Dolphin (Oceanrider Orca))",
+    "external_ability_refs": [],
+    "key": "aquatic_adventures:companion:companion_dolphin_oceanrider_orca",
+    "monster_class": "Companion:2",
+    "name": "Companion (Dolphin (Oceanrider Orca))",
+    "natural_armor": 6,
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Companion",
+    "reach_feet": 5,
+    "record_type": "creature",
+    "size": "L",
+    "source_page": null,
+    "speeds": [
+      {
+        "feet": 80,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "DEX",
+        "amount": 8
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 4
+      },
+      {
+        "ability": "CHA",
+        "amount": -4
+      }
+    ],
+    "type_segments": [
+      "Companion",
+      "AnimalCompanion"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_races_companion.lst",
+    "sha256": "b172af4262b4c3ee1ae4beaab1e5ecfe206d2be01fbef7ffdaf079c7741b0867",
+    "line": 7,
+    "record_key": "Companion (Dolphin (Oceanrider Orca))"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

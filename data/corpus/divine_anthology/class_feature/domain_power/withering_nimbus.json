@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Domain Power ~ Withering Nimbus",
+    "name": "Withering Nimbus",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "You can emit a 30-foot nimbus of light for %1 rounds per day. This acts as a Daylight spell. In addition, plants and creatures with the aquatic or water subtype within this radius take %1 points of damage each round that they remain inside the nimbus. Spells and spell-like abilities with the Darkness descriptor are automatically dispelled if brought inside this nimbus. These rounds do not need to be consecutive.|DomainSunLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Withering Nimbus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "You can emit a 30-foot nimbus of light for %1 rounds per day. This acts as a Daylight spell. In addition, plants and creatures with the aquatic or water subtype within this radius take %1 points of damage each round that they remain inside the nimbus. Spells and spell-like abilities with the Darkness descriptor are automatically dispelled if brought inside this nimbus. These rounds do not need to be consecutive.|DomainSunLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds/day)|DomainSunLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainSunLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 67,
+    "record_key": "Domain Power ~ Withering Nimbus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

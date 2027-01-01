@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Blessberry",
+    "name": "Blessberry",
+    "description": "You enchant berries to enhance those who eat them. A single berry gives the consumer a +1 bonus to attack rolls and  saving throws.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Edible berries"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 hour per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You enchant berries to enhance those who eat them. A single berry gives the consumer a +1 bonus to attack rolls and  saving throws."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 16,
+    "record_key": "Blessberry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

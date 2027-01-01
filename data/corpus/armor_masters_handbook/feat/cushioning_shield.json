@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "ShieldMastery"
+    ],
+    "key": "Cushioning Shield",
+    "category": "Combat",
+    "name": "Cushioning Shield",
+    "description": "You let your shield absorb some of the damage from a fall. When you fall 10 or more feet, you can direct half of the falling damage you would take to your shield. This damage ignores the shield's hardness.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4],[PREVARGTEQ:ImprovedShieldFocusBonus,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 42,
+    "record_key": "Cushioning Shield"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

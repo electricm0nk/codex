@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Allies",
+    "name": "Elemental Allies",
+    "class": "Oracle",
+    "description": "The beings tied to the fundamental elements can hear your calls plainly when you seek aid from them. When casting summon monster spells to summon elementals with the air, earth, fire, or water subtype, you can cast the spell as a standard action instead of a casting time of 1 round. You can use this ability %1 times per day.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Allies"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "The beings tied to the fundamental elements can hear your calls plainly when you seek aid from them. When casting summon monster spells to summon elementals with the air, earth, fire, or water subtype, you can cast the spell as a standard action instead of a casting time of 1 round. You can use this ability %1 times per day.|OracleLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 175,
+    "record_key": "Elemental Mystery ~ Elemental Allies"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

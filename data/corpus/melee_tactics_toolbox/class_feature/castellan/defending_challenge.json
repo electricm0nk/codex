@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Castellan ~ Defending Challenge",
+    "name": "Defending Challenge",
+    "class": "Cavalier",
+    "description": "The castellan takes no penalty to Armor Class when using his challenge ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Castellan ~ Defending Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Feature.ArchetypeAbility.SpecialQuality.CavalierDemandingChallenge"
+      },
+      {
+        "key": "DESC",
+        "value": "The castellan takes no penalty to Armor Class when using his challenge ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 32,
+    "record_key": "Castellan ~ Defending Challenge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

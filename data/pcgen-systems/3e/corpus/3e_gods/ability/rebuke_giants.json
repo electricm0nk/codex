@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Rebuke Giants",
+    "name": "Rebuke Giants",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Turning.TurnGiant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Rebuke Giant (Su) %/day (turn level %) (turn damage %d%+%)|TurnTimesGiant|TurnLevelGiant|TurnDiceGiant|TurnDieSizeGiant|TurnDamagePlusGiant"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusGiant|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckGiant|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesGiant|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelGiant|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceGiant|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeGiant|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusGiant|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckGiant|TurnCheckBase"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_abilities.lst",
+    "sha256": "8448d45c27eae0261eb583fb9c13258ca3aa57fa316c5a3e828fd5c18c448acc",
+    "line": 6,
+    "record_key": "Rebuke Giants"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

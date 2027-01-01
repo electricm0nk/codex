@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Divine Defiance",
+    "category": "General",
+    "name": "Divine Defiance",
+    "description": "You distrust, disrespect, or doubt the gods, which helps you fight off their power. You gain a +2 bonus on saving throws against divine spells and the spell-like abilities granted by levels in a divine casting class.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 18,
+    "record_key": "Divine Defiance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

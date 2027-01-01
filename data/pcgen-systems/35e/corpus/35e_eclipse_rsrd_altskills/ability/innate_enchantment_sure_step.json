@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Sure Step",
+    "name": "Innate Enchantment / Sure Step",
+    "description": "The user gains a +10 enhancement bonus on Balance, Climb, Jump, and Tumble and retains his or her Dexterity bonus to AC when balancing or climbing for one minute per level of the caster.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Sure Step"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Sure Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "The user gains a +10 enhancement bonus on Balance, Climb, Jump, and Tumble and retains his or her Dexterity bonus to AC when balancing or climbing for one minute per level of the caster."
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+        "line": 261,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Climb,Jump,Tumble|10|TYPE=Competence"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Sure Step"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Sure Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "The user gains a +10 enhancement bonus on Balance, Climb, Jump, and Tumble and retains his or her Dexterity bonus to AC when balancing or climbing for one minute per level of the caster."
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Jump,Tumble|10|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 423,
+    "record_key": "Innate Enchantment ~ L1 ~ Sure Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

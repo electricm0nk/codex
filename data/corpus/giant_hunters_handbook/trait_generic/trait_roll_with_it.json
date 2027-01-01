@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:25Z",
+  "data": {
+    "key": "Trait ~ Roll With It",
+    "name": "Roll With It",
+    "description": "You gain a +1 trait bonus on Reflex saves. In addition, once per day, when a creature with the giant subtype successfully confirms a critical hit against you with a weapon or a slam attack (not a spell or special ability), you can roll with the attack. You take normal damage from the blow, as if the critical had not been confirmed. You must be aware of the attack and able to react to it-if you are denied your Dexterity bonus to AC, you can't use this ability. If you are a dwarf or a gnome, you can use this ability twice per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Roll With It"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Roll With It]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +1 trait bonus on Reflex saves. In addition, once per day, when a creature with the giant subtype successfully confirms a critical hit against you with a weapon or a slam attack (not a spell or special ability), you can roll with the attack. You take normal damage from the blow, as if the critical had not been confirmed. You must be aware of the attack and able to react to it-if you are denied your Dexterity bonus to AC, you can't use this ability. If you are a dwarf or a gnome, you can use this ability twice per day."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities.lst",
+    "sha256": "95b512980463304aaf193b66d05cb6936d4d263da7f9aeb5e184e334b679d734",
+    "line": 32,
+    "record_key": "Trait ~ Roll With It"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

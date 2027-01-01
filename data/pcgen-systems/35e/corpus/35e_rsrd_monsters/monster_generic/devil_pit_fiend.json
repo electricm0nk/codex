@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Devil (Pit Fiend)",
+    "name": "Devil (Pit Fiend)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|23|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,CON,INT,WIS,CHA|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRadius|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|3"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Bluff|Climb|Concentration|Diplomacy|Disguise|Hide|Intimidate|Jump|Knowledge (Arcana)|Knowledge (Nature)|Knowledge (Religion)|Knowledge (The Planes)|Listen|Move Silently|Search|Spellcraft|Spot|Survival|Tumble"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Celestial|Draconic|Infernal"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Devil (Pit Fiend)"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "HANDS",
+        "value": "6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Finesseable.Piercing.Slashing,*2,2d8|Wing,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d6|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing.Poison.Disease,*1,4d6|Tail Slap,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,2d8"
+      },
+      {
+        "key": "SR",
+        "value": "32"
+      },
+      {
+        "key": "DR",
+        "value": "15/Good and Silver"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:18"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Devil|Extraplanar|Evil|Lawful"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "36,54"
+      },
+      {
+        "key": "CR",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersD-De"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=18|Blasphemy,17+CHA|Create Undead,16+CHA|Dispel Magic (Greater),16+CHA|Fireball,13+CHA|Hold Monster (Mass),19+CHA|Invisibility,12+CHA|Magic Circle Against Good,13+CHA|Persistent Image,15+CHA|Power Word Stun,18+CHA|Teleport (Greater/Self Only),17+CHA|Unholy Aura,18+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=18|Meteor Swarm,19+CHA"
+      },
+      {
+        "key": "KIT",
+        "value": "1|LE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 102,
+    "record_key": "Devil (Pit Fiend)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

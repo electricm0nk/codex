@@ -1,0 +1,1 @@
+{"var":"v631efda3dca443bf","label":"Animal Focus Owl Disabled","declared_by":["advanced_class_guide:class_feature:hunter_animal_focus_owl","disciples_doctrine:ability:hunter_animal_focus_owl"],"contributions":[{"rule_id":"disciples_doctrine:trait:codex_named_unit_trait_disciples_doctrine_dd_abilities_lst_29","expr":{"Const":1},"when":"Always"}],"provenance":{}}

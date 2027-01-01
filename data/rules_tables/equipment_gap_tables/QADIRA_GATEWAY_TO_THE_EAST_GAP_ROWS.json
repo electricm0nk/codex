@@ -1,0 +1,36 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/QADIRA_GATEWAY_TO_THE_EAST_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "QGTTE",
+      "key": "Codex-Named Unit (equipment_pi_gateway_to_the_east_qgtte_equip_magic_items_lst_9)",
+      "name": "Codex-Named Unit (equipment_pi_gateway_to_the_east_qgtte_equip_magic_items_lst_9)",
+      "category": "MagicItems",
+      "cost_gp": 13000.0,
+      "weight_lbs": 5.0,
+      "description": "Once per day, when an adjacent foe attempts to take a 5-foot step away from you, you may make a 5-foot step as an immediate action so long as you end up adjacent to that foe. If you take this step, you cannot take a 5-foot step during your next turn. If you take an action to move during your next turn, subtract 5 feet from your total movement.",
+      "name_pi_citation": [
+        "qgtte_equip_magic_items",
+        9
+      ]
+    },
+    {
+      "book": "QGTTE",
+      "key": "Healy Myrrh",
+      "name": "Healy Myrrh",
+      "category": "MagicItems",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "When you burn this powerful resin, it fills 8,000 cubic feet with faint smoke that persists for 8 full hours. Any creatures resting or receiving long-term care in the area while the healy myrrh is active regain 1 additional hit point per level. Multiple uses of healy myrrh in a 24-hour period do not stack.",
+      "name_pi_citation": null
+    }
+  ]
+}

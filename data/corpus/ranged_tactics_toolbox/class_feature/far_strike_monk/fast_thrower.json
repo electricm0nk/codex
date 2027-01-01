@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Far Strike Monk ~ Fast Thrower",
+    "name": "Fast Thrower",
+    "class": "Monk",
+    "description": "At 1st level, a far strike monk gains Quick Draw as a bonus feat, even if he doesn't meet the prerequisites. At 4th level, he gains Shot on the Run as a bonus feat, even if he doesn't meet the prerequisites. At 8th level, when using the Shot on the Run feat, he can make a second ranged attack with a -5 penalty at any point during his movement. At 15th level, he can make a third ranged attack with a -10 penalty at any point during his movement.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Far Strike Monk ~ Fast Thrower"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Monk Class Feature.SpecialQuality.MonkStunningFist"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a far strike monk gains Quick Draw as a bonus feat, even if he doesn't meet the prerequisites. At 4th level, he gains Shot on the Run as a bonus feat, even if he doesn't meet the prerequisites. At 8th level, when using the Shot on the Run feat, he can make a second ranged attack with a -5 penalty at any point during his movement. At 15th level, he can make a third ranged attack with a -10 penalty at any point during his movement."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Quick Draw"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Shot on the Run|PREVARGTEQ:MonkBonusFeatLVL,4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 65,
+    "record_key": "Far Strike Monk ~ Fast Thrower"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,28 @@
+run_tests.sh: running on guest test-01 at 14e365f148aed9ee1bae2fc642eadf94f70ba1d3 plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-gear)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-gear/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 45.40s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_ingest-32a695d93ab0bf42)
+
+running 3 tests
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_capacity_is_the_most_of_one_load ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_the_value_its_special_property_opens_with ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one ... FAILED
+
+failures:
+
+---- pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one stdout ----
+
+thread 'pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one' (136200) panicked at crates/codex-ingest/src/pcgen_import/sheet_rule/convert.rs:3738:9:
+assertion `left == right` failed
+  left: None
+ right: Some("[Text(\"1-2\")]")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p codex-ingest --lib`

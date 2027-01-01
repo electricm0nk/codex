@@ -1,0 +1,1 @@
+not-run: root cargo test --workspace, then desktop cargo test

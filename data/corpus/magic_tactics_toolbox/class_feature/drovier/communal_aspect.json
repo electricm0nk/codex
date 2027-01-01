@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Drovier ~ Communal Aspect",
+    "name": "Communal Aspect",
+    "class": "Druid",
+    "description": "A drovier can imbue her allies (including herself) with an aspect of a wild animal. As a standard action, she chooses an animal totem and grants the abilities of that totem to every ally within 30 feet. This otherwise functions like the spell animal aspect (UC).|!PRECLASS:1,Druid=6 This otherwise functions like the spell greater animal aspect (UC), however the drovier can choose only one aspect to grant her allies.|PRECLASS:1,Druid=6 She can use this ability for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 10-minute increments.|DruidLVL*10|!PRECLASS:1,Druid=20 The drovier can use this ability at will.|PRECLASS:1,Druid=20 The drovier can choose to grant her allies the benefits of the spell aspect of the falcon (APG) instead of an animal aspect.|PRECLASS:1,Druid=8|!PRECLASS:1,Druid=10 The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG) or aspect of the bear (APG) instead of an animal aspect.|PRECLASS:1,Druid=10|!PRECLASS:1,Druid=12 The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG), aspect of the bear (APG), or aspect of the stag (APG) instead of an animal aspect.|PRECLASS:1,Druid=12|!PRECLASS:1,Druid=14 The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG), aspect of the bear (APG), aspect of the stag (APG), or aspect of the wolf (APG) instead of an animal aspect.|PRECLASS:1,Druid=14 If she uses the ability to grant a new aspect, any previous aspect immediately ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drovier ~ Communal Aspect"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.DrovierClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "A drovier can imbue her allies (including herself) with an aspect of a wild animal. As a standard action, she chooses an animal totem and grants the abilities of that totem to every ally within 30 feet."
+      },
+      {
+        "key": "DESC",
+        "value": "This otherwise functions like the spell animal aspect (UC).|!PRECLASS:1,Druid=6"
+      },
+      {
+        "key": "DESC",
+        "value": "This otherwise functions like the spell greater animal aspect (UC), however the drovier can choose only one aspect to grant her allies.|PRECLASS:1,Druid=6"
+      },
+      {
+        "key": "DESC",
+        "value": "She can use this ability for %1 minutes per day. This duration does not need to be consecutive, but it must be used in 10-minute increments.|DruidLVL*10|!PRECLASS:1,Druid=20"
+      },
+      {
+        "key": "DESC",
+        "value": "The drovier can use this ability at will.|PRECLASS:1,Druid=20"
+      },
+      {
+        "key": "DESC",
+        "value": "The drovier can choose to grant her allies the benefits of the spell aspect of the falcon (APG) instead of an animal aspect.|PRECLASS:1,Druid=8|!PRECLASS:1,Druid=10"
+      },
+      {
+        "key": "DESC",
+        "value": "The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG) or aspect of the bear (APG) instead of an animal aspect.|PRECLASS:1,Druid=10|!PRECLASS:1,Druid=12"
+      },
+      {
+        "key": "DESC",
+        "value": "The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG), aspect of the bear (APG), or aspect of the stag (APG) instead of an animal aspect.|PRECLASS:1,Druid=12|!PRECLASS:1,Druid=14"
+      },
+      {
+        "key": "DESC",
+        "value": "The drovier can choose to grant her allies the benefits of the spells aspect of the falcon (APG), aspect of the bear (APG), aspect of the stag (APG), or aspect of the wolf (APG) instead of an animal aspect.|PRECLASS:1,Druid=14"
+      },
+      {
+        "key": "DESC",
+        "value": "If she uses the ability to grant a new aspect, any previous aspect immediately ends."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 76,
+    "record_key": "Drovier ~ Communal Aspect"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

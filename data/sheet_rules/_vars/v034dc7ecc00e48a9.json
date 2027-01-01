@@ -1,0 +1,1 @@
+{"var":"v034dc7ecc00e48a9","label":"Beast Rider Lvl","declared_by":["ultimate_combat:class_feature:beast_rider_exotic_mount"],"contributions":[{"rule_id":"ultimate_combat:class_feature:beast_rider_exotic_mount","expr":{"Var":"v92fd06113d454d82"},"when":"Always"}],"provenance":{}}

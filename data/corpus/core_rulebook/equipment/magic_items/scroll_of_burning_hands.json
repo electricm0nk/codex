@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "1d4/level fire damage (max 5d4).",
     "key": "Scroll of Burning Hands",
-    "name": "Scroll",
+    "name": "Scroll of Burning Hands",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

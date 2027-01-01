@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "True Silvered Throne ~ Scarab of the Second Throne",
+    "name": "Scarab of the Second Throne",
+    "class": "Shaman",
+    "description": "A true silvered throne successfully constructs a golden scarab that is infused with some of his occult potential. Treat this construct as a clockwork spy (Bestiary 3 p58), except it has half its master’s total hit points regardless of its Hit Dice and can write and take dictation rather than record audio. If worn in the true silvered throne’s amulet slot, the golden scarab provides a +4 bonus to AC against sneak attacks and attacks of opportunity, as the scarab animates and moves to intercept attacks. If lost or destroyed, the golden scarab can be replaced in a week-long ritual costing 250 gp.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "True Silvered Throne ~ Scarab of the Second Throne"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shaman Class Features.TrueSilveredThroneClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "A true silvered throne successfully constructs a golden scarab that is infused with some of his occult potential. Treat this construct as a clockwork spy (Bestiary 3 p58), except it has half its master’s total hit points regardless of its Hit Dice and can write and take dictation rather than record audio. If worn in the true silvered throne’s amulet slot, the golden scarab provides a +4 bonus to AC against sneak attacks and attacks of opportunity, as the scarab animates and moves to intercept attacks. If lost or destroyed, the golden scarab can be replaced in a week-long ritual costing 250 gp."
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Scarab of the Second Throne"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 357,
+    "record_key": "True Silvered Throne ~ Scarab of the Second Throne"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

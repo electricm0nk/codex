@@ -1,0 +1,373 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBarbarian",
+      "EpicMonk",
+      "EpicRanger",
+      "EpicRogue",
+      "EpicArcaneArcher",
+      "EpicDuelist",
+      "EpicHorizonWalker",
+      "EpicShadowdancer",
+      "AgentRetriever",
+      "GuardianParamount",
+      "PerfectWight"
+    ],
+    "key": "Epic Speed",
+    "name": "Epic Speed",
+    "description": "Your speed increases by 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Run"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=21"
+      },
+      {
+        "key": "DESC",
+        "value": "Your speed increases by 30 feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|30|PREVARLT:ENCUMBERANCE,2,COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY],1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 234,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 395,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 445,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 473,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 557,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneArcher"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 650,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDuelist"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 734,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 805,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 824,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 910,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 992,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 16,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 177,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicMonk"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 227,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 255,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRogue"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 339,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicArcaneArcher"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 432,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDuelist"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 516,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 587,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicShadowdancer"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 606,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 692,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 774,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "PerfectWight"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Run"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=21"
+      },
+      {
+        "key": "DESC",
+        "value": "Your speed increases by 30 feet."
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE=Walk|30|PREVARLT:ENCUMBERANCE,2,COUNT[EQTYPE.ARMOR.EQUIPPED.IS.HEAVY],1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBarbarian"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicMonk"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRogue"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicArcaneArcher"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDuelist"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicHorizonWalker"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicShadowdancer"
+      },
+      {
+        "key": "TYPE",
+        "value": "AgentRetriever"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      },
+      {
+        "key": "TYPE",
+        "value": "PerfectWight"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 47,
+    "record_key": "Epic Speed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

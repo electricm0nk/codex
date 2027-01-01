@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:50Z",
+  "data": {
+    "key": "Half-Elf ~ Fraudulent",
+    "name": "Fraudulent",
+    "description": "Half-elves with this racial trait gain a +1 racial bonus on Bluff checks, Knowledge (nobility) checks, and Linguistics checks to create forgeries. They need to spend only half as much on accessories (such as the jewelry required to accessorize a courtier’s or noble’s outfit) to appear suitable in a courtly setting.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Elf ~ Fraudulent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTrait.SpecialQuality.Extraordinary.Half-Elf Racial Trait.HalfElfSenses"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Half-Elf ~ Fraudulent],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.HalfElfSenses]"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-elves with this racial trait gain a +1 racial bonus on Bluff checks, Knowledge (nobility) checks, and Linguistics checks to create forgeries. They need to spend only half as much on accessories (such as the jewelry required to accessorize a courtier’s or noble’s outfit) to appear suitable in a courtly setting."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Knowledge (nobility)|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Linguistics=Forgery|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_race.lst",
+    "sha256": "a37828e88c8ce743cc72f4877b6d94f92057dea50296b470abb8420ab3d2b1d2",
+    "line": 10,
+    "record_key": "Half-Elf ~ Fraudulent"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

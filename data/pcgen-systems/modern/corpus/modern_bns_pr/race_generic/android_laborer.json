@@ -1,0 +1,246 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Android (Laborer)",
+    "name": "Android (Laborer)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Constitution|CHA-CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-5"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Robotic"
+      },
+      {
+        "key": "SAB",
+        "value": "Critical Systems"
+      },
+      {
+        "key": "SAB",
+        "value": "Cybernetic Incompatibility"
+      },
+      {
+        "key": "SAB",
+        "value": "Lifelike Appearance"
+      },
+      {
+        "key": "SAB",
+        "value": "Manipulators"
+      },
+      {
+        "key": "SAB",
+        "value": "Rejuvenation Cycle"
+      },
+      {
+        "key": "SAB",
+        "value": "Repairable"
+      },
+      {
+        "key": "SAB",
+        "value": "Robot Resurrection"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Android Stats|Construct"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Base Programming|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Occupation|-1|PRETEMPLATE:1,Occupation"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Wealth|-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WealthBonus|1"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Constitution|CHA-CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-5"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Robotic"
+      },
+      {
+        "key": "SAB",
+        "value": "Critical Systems"
+      },
+      {
+        "key": "SAB",
+        "value": "Cybernetic Incompatibility"
+      },
+      {
+        "key": "SAB",
+        "value": "Lifelike Appearance"
+      },
+      {
+        "key": "SAB",
+        "value": "Manipulators"
+      },
+      {
+        "key": "SAB",
+        "value": "Rejuvenation Cycle"
+      },
+      {
+        "key": "SAB",
+        "value": "Repairable"
+      },
+      {
+        "key": "SAB",
+        "value": "Robot Resurrection"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Android Stats|Construct"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Base Programming|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Occupation|-1|PRETEMPLATE:1,Occupation"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wealth|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+    "sha256": "72391e59da7235b7dcc0681f42ebb8da6426c77b52ee86e7285e1487a305af5f",
+    "line": 5,
+    "record_key": "Android (Laborer)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

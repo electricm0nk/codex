@@ -1,0 +1,42 @@
+Lantern Road character
+
+Lantern Road
+Who
+
+Name and calling
+
+                                             Oil
+
+Grit                                    4     Oil current                               7    Stamina                               4
+ chosen: 4                                    Oil max                                   7      (Grit + Wits) / 2, round up: 4
+                                                GRT + 3: 7
+
+Wits                                    3                                                    Guard                                10
+ chosen: 3                                                                                     6 + Nerve: 10
+
+Nerve                                   4
+ chosen: 4
+
+Pack Frame slots                                                                                                                □□□□
+
+Gear
+
+Tin Lantern
+Coil of Rope
+
+               Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely.
+                                                 Lantern Road character · page 1 of 2
+Rules at hand
+Oil
+
+Your lamp's oil. Strike a box for each night on the road; at none, the dark comes for you.
+
+More rows
+
+Pack Frame slots                                                                                                           4
+Pack Frame used                                                                                                            3
+ Tin Lantern: 1
+ Coil of Rope: 2
+
+              Lantern Road 0.1.0 · Example Maker · CC0-1.0: No rights reserved: copy, change and share this pack freely.
+                                                Lantern Road character · page 2 of 2

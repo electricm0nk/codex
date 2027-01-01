@@ -1,0 +1,75 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Increase the total number of points in the swashbuckler's panache pool by 1/4.",
+    "key": "Favored Class Bonus ~ Bonus Swashbuckler Panache ~ Kitsune",
+    "name": "Bonus Swashbuckler Panache",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Bonus Swashbuckler Panache ~ Kitsune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassSwashbuckler"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Swashbuckler=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsKitsune=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Increase the total number of points in the swashbuckler's panache pool by 1/4."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Blood of the Beast Favored Class Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KitsuneSwashbucklerFavClassBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 103,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Bonus Swashbuckler Panache ~ Kitsune",
+    "sha256": "fb610484bfc5ca8519276ba64fc264a6255432b6587a6e0f8bc70b7cb35a6630"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

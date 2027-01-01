@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Wildborn ~ Jungle Affinity",
+    "name": "Jungle Affinity",
+    "description": "Wildborn gain a +4 racial bonus on Stealth checks while within jungle terrain, and can move through natural difficult terrain at their normal speed while within jungle.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildborn ~ Jungle Affinity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Wildborn ~ Jungle Affinity],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Elf ~ Ekuaje"
+      },
+      {
+        "key": "DESC",
+        "value": "Wildborn gain a +4 racial bonus on Stealth checks while within jungle terrain, and can move through natural difficult terrain at their normal speed while within jungle."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the multitalented racial trait.|!PREABILITY:1,CATEGORY=Special Ability,Wildborn ~ Jungle Affinity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Stealth=within jungle|4|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 17,
+    "record_key": "Wildborn ~ Jungle Affinity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

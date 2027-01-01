@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:56Z",
+  "data": {
+    "key": "Emotional Focus / Desperation ~ Burst of Desperation",
+    "name": "Burst of Desperation",
+    "description": "Once per day as a standard action, the phantom can affect itself and the spiritualist with the effects of haste. The caster level of this effect is equal to the spiritualist's caster level. The phantom or the spiritualist can dismiss this effect as a free action. The duration of this ability must be used all at once, and any of the effect's remaining rounds per day are lost after this ability is dismissed.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Emotional Focus / Desperation ~ Burst of Desperation"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Emotional Focus 2g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Emotional Focus / Desperation.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a standard action, the phantom can affect itself and the spiritualist with the effects of haste. The caster level of this effect is equal to the spiritualist's caster level. The phantom or the spiritualist can dismiss this effect as a free action. The duration of this ability must be used all at once, and any of the effect's remaining rounds per day are lost after this ability is dismissed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_race.lst",
+    "sha256": "274f3c80397c041c2b15e899d296eb3fa2dfa6656abf52bdf029632682b0ab47",
+    "line": 18,
+    "record_key": "Emotional Focus / Desperation ~ Burst of Desperation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

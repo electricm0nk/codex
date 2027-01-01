@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Spell Resistance ~ Companion",
+    "name": "Spell Resistance",
+    "description": "Companion has Spell Resistance of %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Resistance ~ Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_3_g1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompResChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell or Power Resistance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionSpellResistance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionResistanceBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Companion has Spell Resistance of %1|CompanionSpellResistance"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionSpellResistance|CompanionResistanceBonus"
+      },
+      {
+        "key": "SR",
+        "value": "CompanionSpellResistance"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.189"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 40,
+    "record_key": "Spell Resistance ~ Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

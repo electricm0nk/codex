@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wind Wall",
+    "name": "Wind Wall",
+    "description": "An invisible vertical curtain of wind appears. It is 2' thick and of considerable strength. It is a roaring blast sufficient to blow away any bird smaller than an eagle, or tear papers and similar materials from unsuspecting hands. (A Reflex save allows a creature to maintain its grasp on an object.) Tiny and Small flying creatures cannot pass through the barrier. Loose materials and cloth garments fly upward when caught in a Wind Wall. Arrows and bolts are deflected upward and miss, while any other normal ranged weapon passing through the Wall has a 30%% miss chance. (A giant-thrown boulder, a siege engine projectile, and other massive ranged weapons are not affected.) Gases, most gaseous breath weapons, and creatures in gaseous form cannot pass through the Wall (although it is no barrier to incorporeal creatures). While the Wall must be vertical, you can shape it in any continuous path along the ground that you like. It is possible to create cylindrical or square Wind Walls to enclose specific points.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100') + 10' per level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Chosen location"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None; see text"
+      },
+      {
+        "key": "DESC",
+        "value": "An invisible vertical curtain of wind appears. It is 2' thick and of considerable strength. It is a roaring blast sufficient to blow away any bird smaller than an eagle, or tear papers and similar materials from unsuspecting hands. (A Reflex save allows a creature to maintain its grasp on an object.) Tiny and Small flying creatures cannot pass through the barrier. Loose materials and cloth garments fly upward when caught in a Wind Wall. Arrows and bolts are deflected upward and miss, while any other normal ranged weapon passing through the Wall has a 30%% miss chance. (A giant-thrown boulder, a siege engine projectile, and other massive ranged weapons are not affected.) Gases, most gaseous breath weapons, and creatures in gaseous form cannot pass through the Wall (although it is no barrier to incorporeal creatures). While the Wall must be vertical, you can shape it in any continuous path along the ground that you like. It is possible to create cylindrical or square Wind Walls to enclose specific points."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 215,
+    "record_key": "Wind Wall"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

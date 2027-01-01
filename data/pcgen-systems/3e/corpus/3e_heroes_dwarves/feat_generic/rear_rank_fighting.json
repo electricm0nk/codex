@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Rear Rank Fighting",
+    "name": "Rear Rank Fighting",
+    "description": "You are accustomed to fighting as part of a phalanx or spear hedge.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "1"
+      },
+      {
+        "key": "DESC",
+        "value": "You are accustomed to fighting as part of a phalanx or spear hedge."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 17,
+    "record_key": "Rear Rank Fighting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

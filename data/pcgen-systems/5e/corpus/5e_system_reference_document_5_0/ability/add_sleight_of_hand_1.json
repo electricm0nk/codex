@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Add Sleight of Hand +1",
+    "name": "Add Sleight of Hand +1",
+    "description": "Adds +1 to the listed skill.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rules"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GMAward_Sleight_of_Hand|1"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Adds +1 to the listed skill."
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 517,
+    "record_key": "Add Sleight of Hand +1"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

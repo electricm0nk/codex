@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import { catalogOnce } from './catalogOnce';
 import type { SpellCatalogResponse } from './loadSpellCatalog';
 
 /**
@@ -19,7 +20,7 @@ export interface SpellCatalogFilter {
   school: string | null;
 }
 
-export async function listSpells(filter: SpellCatalogFilter): Promise<SpellCatalogResponse> {
+export const listSpells = catalogOnce(async (filter: SpellCatalogFilter): Promise<SpellCatalogResponse> => {
   if (!hasTauriRuntime()) {
     throw new Error('Tauri runtime not available for listing spells');
   }
@@ -29,4 +30,4 @@ export async function listSpells(filter: SpellCatalogFilter): Promise<SpellCatal
   } catch (cause: unknown) {
     throw new Error(`Failed to list spells: ${formatError(cause)}`);
   }
-}
+});

@@ -1,0 +1,5 @@
+corpus-literal-sweep: 48727 records examined of 51523 read, 413346 tokens compared (9 synthesized), 51463 digests checked, 0 findings
+corpus-literal-sweep: 1241 of 10862 typed fields compared were cost_gp values re-derived by the converter, not read from a flat COST: token
+corpus-literal-sweep: 2577 tokens exempted under decisions.md §24 redaction across 1052 codex_generated_name records
+corpus-literal-sweep: 17 tokens matched their corpus line with Product Identity parts redacted
+corpus-literal-sweep: CLEAN

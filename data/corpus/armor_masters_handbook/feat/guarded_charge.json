@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "ShieldMastery"
+    ],
+    "key": "Guarded Charge",
+    "category": "Combat",
+    "name": "Guarded Charge",
+    "description": "Your raised shield protects you as you charge forward. When performing a bull rush or overrun combat maneuver as part of a charge, you don't provoke an attack of opportunity for that maneuver. If you already have the Improved Bull Rush or Improved Overrun feats, you gain an additional +2 bonus on your combat maneuver check when attempting the respective maneuver. [Special] This feat counts as having a Strength score of 13 and Power Attack for the purposes of meeting the prerequisites of Improved Bull Rush and Improved Overrun, and for feats that require either of those two feats as prerequisites.[NOTE:Unable to implement 13 Strength ONLY for these feats]",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4],[PREVARGTEQ:ImprovedShieldFocusBonus,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 46,
+    "record_key": "Guarded Charge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

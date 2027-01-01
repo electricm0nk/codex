@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Flotsam Subdomain",
+    "name": "Flotsam Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Flotsam Subdomain],[PREVARLT:WaterDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Water Domain ~ Icicle|PREVARGTEQ:DomainWaterAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flotsam Subdomain ~ Sift|PREVARGTEQ:DomainWaterAbilityTriggerLVL,6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WaterDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainWaterLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainWaterDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainWaterTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainWaterAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WaterDomain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainWaterLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainWaterDC|10+(DomainWaterLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainWaterTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainWaterAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Flotsam Subdomain=1|Obscuring Mist|Flotsam Subdomain=2|Make Whole|Flotsam Subdomain=3|Water Breathing|Flotsam Subdomain=4|Control Water|Flotsam Subdomain=5|Major Creation|Flotsam Subdomain=6|Animate Objects|Flotsam Subdomain=7|Elemental Body IV (Water Only)|Flotsam Subdomain=8|Horrid Wilting|Flotsam Subdomain=9|Elemental Swarm (Water Spell Only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_domains.lst",
+    "sha256": "99d680b6ea48ca0c2001ba572ec884e34e1b0d880df48f105016b7e9c9db0fe3",
+    "line": 10,
+    "record_key": "Flotsam Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Enlightened Step",
+    "school": "Transmutation",
+    "level": 6,
+    "description": "Through careful regulation of your body's mystical energies, thoughtful control of your poise and balance, and the focus in your mind on the surety of each and every step you take, you are able to make your steps lighter than air. This grants you the benefits of air walk, except as noted above. Additionally, at any time during the spell's duration, you can expend the spell's remaining duration as a swift action in order to gain a fly speed of 120 feet with perfect maneuverability for 1 minute. After this time, the spell ends. [MATERIAL COMPONENT] soothing incense worth 600 gp."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_spells.lst",
+    "sha256": "aaff37b471f46ccebd18de31fe71653a869ce257c9e23f2fca339d0eb8a5979c",
+    "line": 5,
+    "record_key": "Enlightened Step"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

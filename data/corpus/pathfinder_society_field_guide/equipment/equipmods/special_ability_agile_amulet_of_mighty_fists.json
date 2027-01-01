@@ -1,0 +1,77 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "dex bonus to damage using Weapon Finesse and Finessable weapon",
+    "key": "Special Ability ~ Agile ~ Amulet of Mighty Fists",
+    "name": "Agile",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPONPROF=TYPE.Natural",
+          "DAMAGE",
+          "(max(STR,DEX)-STR)",
+          "TYPE=NotRanged"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Agile ~ Amulet of Mighty Fists"
+      },
+      {
+        "key": "TYPE",
+        "value": "Amulet of Mighty Fists"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,EQMOD=Special Ability ~ Amulet of Mighty Fists Base"
+      },
+      {
+        "key": "SPROP",
+        "value": "dex bonus to damage using Weapon Finesse and Finessable weapon"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Unarmed Agile"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "+1"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equipmods.lst",
+    "record_key": "Special Ability ~ Agile ~ Amulet of Mighty Fists",
+    "sha256": "c25f2c5f90d50495de20572248f655725ca3634bebc493e418511db016ce5440"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

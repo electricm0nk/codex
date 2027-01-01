@@ -1,0 +1,154 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Goblin Protector",
+    "name": "Goblin Protector",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 284,
+        "head": "CLASS:Goblin Protector",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Alertness,Power Attack"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Goblin"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Craft (apothecary)=2,Spot=4"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "CLASS:Goblin Protector",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Craft (Apothecary)|Escape Artist|Hide|Listen|Spot|Survival"
+          }
+        ]
+      },
+      {
+        "line": 289,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 290,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "ARMORPROF|ARMORTYPE=Light|ARMORTYPE=Medium"
+          }
+        ]
+      },
+      {
+        "line": 291,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "SHIELDPROF|Buckler|Shield (Heavy)|Shield (Light)|Tower Shield"
+          }
+        ]
+      },
+      {
+        "line": 293,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Assassin ~ Poison Use|Swarm ~ Goblin Protector"
+          }
+        ]
+      },
+      {
+        "line": 294,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Toughness ~ Goblin Protector"
+          }
+        ]
+      },
+      {
+        "line": 295,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Evasion"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 282,
+    "record_key": "Goblin Protector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

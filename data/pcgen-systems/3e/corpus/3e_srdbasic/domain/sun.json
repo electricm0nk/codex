@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Sun",
+    "name": "Sun",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day you can perform a greater turning against undead in place of a regular turning (or rebuking). Undead creatures that are affected are destroyed."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Sun=1|Endure Elements|Sun=2|Heat Metal|Sun=3|Searing Light|Sun=4|Fire Shield|Sun=5|Flame Strike|Sun=6|Fire Seeds|Sun=7|Sunbeam|Sun=8|Sunburst|Sun=9|Prismatic Sphere"
+      }
+    ],
+    "description": "Once per day you can perform a greater turning against undead in place of a regular turning (or rebuking). Undead creatures that are affected are destroyed."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 23,
+    "record_key": "Sun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

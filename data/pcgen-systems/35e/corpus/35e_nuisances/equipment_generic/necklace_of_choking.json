@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Necklace of Choking",
+    "name": "Necklace of Choking",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "7000"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.85"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_equipment.lst",
+    "sha256": "5d89cfde0ee1bdcaee05903423a661cd57701a504879ff4278ddca72d05d7178",
+    "line": 42,
+    "record_key": "Necklace of Choking"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

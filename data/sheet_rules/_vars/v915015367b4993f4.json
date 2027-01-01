@@ -1,0 +1,1 @@
+{"var":"v915015367b4993f4","label":"Celestial Boon LVL","declared_by":["chronicle_of_the_righteous:ability:celestial_obedience_benefits"],"contributions":[{"rule_id":"chronicle_of_the_righteous:ability:celestial_obedience_benefits","expr":"Level","when":"Always"}],"provenance":{}}

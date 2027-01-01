@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wogren Rider",
+    "name": "Wogren Rider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WogrenRiderLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WogrenRiderLvl|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 299,
+        "head": "CLASS:Wogren Rider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Mounted Combat,Mounted Archery"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRERACE:1,Halfling],[PREMULT:2,[PRERACE:1,Elfling],[PRETEMPLATE:1,Raised On Plains]]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Ride=8,Survival=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must complete a quest given to them by the riders of their tribe."
+          }
+        ]
+      },
+      {
+        "line": 301,
+        "head": "CLASS:Wogren Rider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Handle Animal|Heal|Hide|Jump|Listen|Move Silently|TYPE=Profession|Ride|Speak Language|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 303,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 304,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 305,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Coordinated Attack|Wogren Rider ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 306,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Worgen Rider Mounted Ability|CL/2"
+          }
+        ]
+      },
+      {
+        "line": 307,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Speed Mount"
+          }
+        ]
+      },
+      {
+        "line": 308,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Mounted Hide"
+          }
+        ]
+      },
+      {
+        "line": 309,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Wogren Dodge"
+          }
+        ]
+      },
+      {
+        "line": 310,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wogren Rider ~ Wogren's Sight"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 297,
+    "record_key": "Wogren Rider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

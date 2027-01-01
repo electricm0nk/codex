@@ -1,0 +1,370 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Disciple",
+    "name": "Disciple",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Dis"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 14,
+        "head": "CLASS:Disciple",
+        "raw_tokens": [
+          {
+            "key": "PRETEXT",
+            "value": "A Disciple's alignment must be within one step of the immortal that grants him his spells."
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "CLASS:Disciple",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (arcana)|Knowledge (history)|Knowledge (religion)|Knowledge (the Planes)|Listen|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "CLASS:Disciple",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Disciple|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Intercession %/day (Su)|Intercession"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|Intercession|CL/10+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "Intercession|0"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Disciple Innate Spells|(CL+1)/2"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          },
+          {
+            "key": "SAB",
+            "value": "Immortal's Gift (Su)"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes.lst",
+    "sha256": "bbc1ac6d610147856767b1d5acd6234d08440dbedd1ec80e1df4d0a025d47b32",
+    "line": 12,
+    "record_key": "Disciple"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

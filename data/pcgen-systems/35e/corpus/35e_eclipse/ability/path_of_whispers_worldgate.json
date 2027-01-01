@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Whispers ~ Worldgate",
+    "name": "Path of Whispers / Worldgate",
+    "description": "(+6 CP, Requires Undertow). You may carry those affected by your art into another realm, essentially plane-shifting them into a world you describe. While fine details are beyond your control, you can carry a group into a historical setting, a myth, or a popular tale. Those affected are generally given a general role to work with but are not obligated to follow the plot. The artist may accompany the group affected, but need not do so. Once the plot is complete or utterly disfigured beyond all recognition, they all are released back home again. Characters with their own dimension-hopping abilities can escape at any time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Whispers ~ Worldgate"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_6f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistOfWhispers"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Whispers ~ Undertow"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Undertow). You may carry those affected by your art into another realm, essentially plane-shifting them into a world you describe. While fine details are beyond your control, you can carry a group into a historical setting, a myth, or a popular tale. Those affected are generally given a general role to work with but are not obligated to follow the plot. The artist may accompany the group affected, but need not do so. Once the plot is complete or utterly disfigured beyond all recognition, they all are released back home again. Characters with their own dimension-hopping abilities can escape at any time."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 397,
+    "record_key": "Path of Whispers ~ Worldgate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

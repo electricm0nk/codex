@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Death Knell",
+    "name": "Death Knell",
+    "description": "Kill dying creature and gain 1d8 temporary hp, +2 to Str, and +1 caster level.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=2"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Death|Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Living creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous/10 minutes per HD of subject; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Kill dying creature and gain 1d8 temporary hp, +2 to Str, and +1 caster level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus STR, casterlevel, and teporary HP"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 664,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|CASTERLEVEL|ALL|1|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|HP|CURRENTMAX|%CHOICE|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPBONUS",
+            "value": "PC|STAT|STR|2|TYPE=Temporary"
+          },
+          {
+            "key": "TEMPVALUE",
+            "value": "MIN=1|MAX=8|TITLE=Choose temporary HP"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 877,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You draw forth the ebbing life force of a creature and use it to fuel your own power. Upon casting this spell, you touch a living creature that has -1 or fewer hit points. If the subject fails its saving throw, it dies, and you gain 1d8 temporary hit points and a +2 bonus to Strength. Additionally, your effective caster level goes up by +1, improving spell effects dependent on caster level. [This increase in effective caster level does not grant you access to more spells.] These effects last for 10 minutes per HD of the subject creature.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1408,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Blackguard=2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=2"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Death=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Death|Evil"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Living creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous/10 minutes per HD of subject; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsD-E"
+      },
+      {
+        "key": "DESC",
+        "value": "Kill dying creature and gain 1d8 temporary hp, +2 to Str, and +1 caster level.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus STR, casterlevel, and teporary HP"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|CASTERLEVEL|ALL|1|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|%CHOICE|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|2|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=8|TITLE=Choose temporary HP"
+      },
+      {
+        "key": "DESC",
+        "value": "You draw forth the ebbing life force of a creature and use it to fuel your own power. Upon casting this spell, you touch a living creature that has -1 or fewer hit points. If the subject fails its saving throw, it dies, and you gain 1d8 temporary hit points and a +2 bonus to Strength. Additionally, your effective caster level goes up by +1, improving spell effects dependent on caster level. [This increase in effective caster level does not grant you access to more spells.] These effects last for 10 minutes per HD of the subject creature.|PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Blackguard=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 131,
+    "record_key": "Death Knell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

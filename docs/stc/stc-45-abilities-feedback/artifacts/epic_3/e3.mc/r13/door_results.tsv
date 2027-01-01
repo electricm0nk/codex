@@ -1,0 +1,6 @@
+20261206T003023Z-388944	guest	test-02	7eed21f1a8	True	1	7602	bash scripts/verify.sh --local -j 6 --show-actuals
+20261206T003126Z-390926	guest	test-01	7eed21f1a8	False	0	114	bash -c cd apps/desktop/src-tauri && rm -rf /tmp/e3mc-pdf && PRINT_PF_BLOCKS_OUT=/tmp/e3mc-pdf cargo test --locked -j 6 
+20261206T003342Z-402526	guest	test-01	7eed21f1a8	False	0	13	bash -c cd apps/desktop && { [ -d node_modules ] || npm ci >/dev/null 2>&1; } && RUN_DESKTOP_AGENT=stc45-gear node scrip
+20261206T023730Z-823713	guest	test-02	7eed21f1a8	False	0	6	bash -c L=/tmp/codex-verify-2Ysrzk; echo ===SF; tail -60 $L/sf-sheet-rules-check.log; echo ===FAILED_LINES; grep -c "tes
+20261206T023903Z-849965	guest	test-02	be26d95b63	False	0	3	bash -c L=/tmp/codex-verify-2Ysrzk; echo ===NAMED; grep -h -E "^test .*(discard_filled_container|drop_container_keeps|em
+20261206T023916Z-854562	guest	test-02	be26d95b63	False	0	2	bash -c L=/tmp/codex-verify-2Ysrzk; echo ===NAMED; for f in root-lib desktop ingest-full slow; do echo "--- stage $f"; g

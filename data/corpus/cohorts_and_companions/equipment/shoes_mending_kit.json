@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 5.0,
+    "description": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type.",
+    "key": "Shoes Mending Kit",
+    "name": "Shoes Mending Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "5"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants a +2 bonus on Craft checks to repair a damaged item of the appropriate type."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_equip_general.lst",
+    "record_key": "Shoes Mending Kit",
+    "sha256": "aa6c5ed1807a3e0de2de599a6bebe707f650095c3a0b420842d5f4506585eab2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

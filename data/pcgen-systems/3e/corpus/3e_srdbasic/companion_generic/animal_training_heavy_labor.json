@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Animal Training ~ Heavy Labor",
+    "name": "Trained for Heavy Labor",
+    "description": "An animal trained for heavy labor knows the tricks come and work. Training an animal for heavy labor takes 2 weeks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Training ~ Heavy Labor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Trained for Heavy Labor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick.AnimalTraining.General"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.AnimalTraining"
+      },
+      {
+        "key": "DESC",
+        "value": "An animal trained for heavy labor knows the tricks come and work. Training an animal for heavy labor takes 2 weeks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Animal Trick ~ Come|Animal Trick ~ Work"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_companions.lst",
+    "sha256": "7328294c29e238a454e9b51091b4d2c6943fb24d1e97429a3713542ead554349",
+    "line": 92,
+    "record_key": "Animal Training ~ Heavy Labor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

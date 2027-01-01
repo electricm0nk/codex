@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Talent ~ Whirlwind Attack",
+    "name": "Whirlwind Attack",
+    "description": "Once per round, you can attack all of those within reach with your full base attack bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ Whirlwind Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round, you can attack all of those within reach with your full base attack bonus."
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Once per round, you can attack all of those within reach with your full base attack bonus."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 310,
+    "record_key": "Talent ~ Whirlwind Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

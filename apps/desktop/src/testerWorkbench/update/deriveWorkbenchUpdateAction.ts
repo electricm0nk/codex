@@ -147,7 +147,7 @@ function deriveFromManifest(
       detail:
         `A newer governed ${context.testerChannelLabel} release is available for ${context.platformLabel}: ` +
         `${manifest.latestEligibleBuild.buildLabel} (${manifest.latestEligibleBuild.releaseId}). ` +
-        'This Linux build satisfies the SD-12 integrity gate, so it is automatic-update eligible. ' +
+        'This Linux build satisfies the release integrity gate, so it is automatic-update eligible. ' +
         'This slice surfaces the eligible state only; it does not apply installers.',
       automaticEligible: true,
       replacementTarget: manifest.replacementReleaseId,
@@ -204,7 +204,7 @@ function manualReason(
     return 'The governed manifest marks this release manual-only rather than automatic for this platform.';
   }
   if (!gateSatisfied) {
-    return 'The SD-12 integrity gate is not fully satisfied (checksum, provenance, manifest asset, Linux artifact, and recovery posture must all be present), so automatic update is withheld.';
+    return 'The release integrity gate is not fully satisfied (checksum, provenance, manifest asset, Linux artifact, and recovery posture must all be present), so automatic update is withheld.';
   }
   return 'Automatic update is not available; update manually from the governed release unit.';
 }

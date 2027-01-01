@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Restoration Inquisition",
+    "name": "Restoration Inquisition",
+    "class": "Inquisitor Domain",
+    "description": "You are a healer, not just of people but also of sacred sites tainted by enemies of your faith.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Restoration Inquisition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain.Inquisition"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRestorationLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRestorationDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainRestorationTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a healer, not just of people but also of sacred sites tainted by enemies of your faith."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Restoration Domain ~ Mend the Broken"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Restoration Domain ~ Cleanse Impurity|PREVARGTEQ:DomainRestorationLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRestorationLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRestorationDC|10+(DomainRestorationLVL/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainRestorationTimes|DomainPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities_class.lst",
+    "sha256": "846127760d48ac05a4f56b030eabb02cf15ddb6c81d750860ae52df90f052fa8",
+    "line": 27,
+    "record_key": "Inquisitor Domain ~ Restoration Inquisition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hatred's Weal ~ The Living Darkness",
+    "name": "Hatred's Weal / The Living Darkness",
+    "description": "(6 CP). You may expend a Channeling attempt to manifest an astral construct (as per Call Inner Demons) around yourself. You gain its Strength if it's higher than yours, it takes damage and makes saves before you do (you don't need to save if it succeeds), and you gain access to all of its other Path.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hatred's Weal ~ The Living Darkness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_2f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HatredsWeal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Negative,Hatred's Weal ~ Touch of Annihilation"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to manifest an astral construct (as per Call Inner Demons) around yourself. You gain its Strength if it's higher than yours, it takes damage and makes saves before you do (you don't need to save if it succeeds), and you gain access to all of its other Path."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 108,
+    "record_key": "Hatred's Weal ~ The Living Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Profession",
+    "name": "Profession",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Profession",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "PREVAREQ",
+        "value": "AllowedProfessionSkill,100"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_skills.lst",
+    "sha256": "e54792e05df03923434a0afe710f2709d39b31f034fe71642c0c12efe14ee72b",
+    "line": 8,
+    "record_key": "Profession.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

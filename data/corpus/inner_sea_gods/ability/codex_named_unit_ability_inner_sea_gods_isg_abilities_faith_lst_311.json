@@ -9,7 +9,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_311)"
       },
       {
         "key": "CATEGORY",
@@ -17,7 +17,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Faith Based Boon.SpecialQuality.SpellLike"
       },
       {
         "key": "DESC",
@@ -25,7 +25,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Temp Bonus ~ Sentinel of Codex-Named Unit (ability_inner_sea_gods_isg_abilities_faith_lst_311)|PREMULT:2,[PREVARGTEQ:DeificObedienceActive,1],[PRECLASS:1,Sentinel=1]"
       },
       {
         "key": "SOURCEPAGE",

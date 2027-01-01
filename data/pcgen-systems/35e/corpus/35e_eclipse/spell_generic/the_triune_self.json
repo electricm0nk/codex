@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "The Triune Self",
+    "name": "The Triune Self",
+    "description": "The Triune Self - User may act physically, magically, and psychically each round.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=15"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment|Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "None"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fort negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.138"
+      },
+      {
+        "key": "DESC",
+        "value": "The Triune Self - User may act physically, magically, and psychically each round."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 155,
+    "record_key": "The Triune Self"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

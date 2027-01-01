@@ -1,0 +1,319 @@
+{
+  "campaign": "Divine Anthology",
+  "generated_by": "scripts/book_lane.py",
+  "id": "divine_anthology",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "da_abilities.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "da_abilities_class.lst",
+        "support/da_abilities_class_isg.lst",
+        "support/da_abilities_class_ma_oa.lst",
+        "support/da_abilities_class_oa.lst",
+        "support/da_abilities_class_ui.lst"
+      ],
+      "held": 121,
+      "pcgen": 121
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "da_domains.lst",
+        "support/da_domains_oa.lst",
+        "support/da_domains_oa_ma.lst",
+        "support/da_domains_ui.lst"
+      ],
+      "held": 18,
+      "pcgen": 18
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "divine_anthology:equipment:staff_of_nethys"
+        ]
+      },
+      "files": [
+        "da_equip_arms_armor.lst",
+        "da_equip_general.lst",
+        "da_equip_magic_items.lst",
+        "support/da_equip_magic_items_isg.lst"
+      ],
+      "held": 4,
+      "pcgen": 5
+    },
+    "feat": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "divine_anthology:feat:diverse_obedience"
+        ]
+      },
+      "files": [
+        "support/da_feats_ism.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "da_spells.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "da_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "da_abilities.lst"
+      ],
+      "held": 37,
+      "pcgen": 37
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 209,
+    "records_redacted": 49,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    },
+    {
+      "campaign": "Dragon Empires Gazetteer",
+      "path": "pathfinder/paizo/campaign_setting/dragon_empires_gazetteer",
+      "status": "held:dragon_empires_gazetteer"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/divine_anthology",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 82,
+        "date": "2016-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 127,
+        "module": "divine_anthology"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 55,
+        "file": "da_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 62,
+        "code": "DA"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 72,
+        "code": "DA"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 72
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 69
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 82
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 82
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 81,
+        "variant": "DivineAnthology"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 81,
+        "variant": "DivineAnthology"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 81,
+        "variant": "DivineAnthology"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 118,
+        "code": "DA"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 82,
+        "code": "DA"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 82,
+        "code": "DA"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 112,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Divine Anthology",
+        "lst_rel": "pathfinder/paizo/player_companion/divine_anthology/da_spells.lst",
+        "spell_id": "divine_anthology",
+        "table_id": "divine_anthology/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 82,
+        "spell_id": "divine_anthology"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 82,
+        "spell_file": "da_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 82
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 82
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 82,
+        "code": "DA"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id divine_anthology --pcgen-path pathfinder/paizo/player_companion/divine_anthology (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/divine_anthology/equipment/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id divine_anthology --pcgen-path pathfinder/paizo/player_companion/divine_anthology (after the join's generators), then check",
+      "what": "feat: 1 unit(s) not made in the lane",
+      "where": "data/corpus/divine_anthology/feat/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/divine_anthology\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/divine_anthology/*.pcc"
+    }
+  ]
+}

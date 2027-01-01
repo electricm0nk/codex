@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 12.0,
+    "description": "Fragile, Reach. When used to attack a prone, flying, or larger opponent, a melee attack at -4 breaks off barbed head in opponent's foot for 1 point of damage, acts as a caltrop, wounding the creature's foot and halving its speed.",
+    "key": "Barbed Spear",
+    "name": "Barbed Spear",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Barbed Spear"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.Reach.TwoHanded.Exotic.Standard.Piercing.Spear.Weapon Group Spears.Fragile"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel.Material ~ Wood"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "SPROP",
+        "value": "Fragile, Reach. When used to attack a prone, flying, or larger opponent, a melee attack at -4 breaks off barbed head in opponent's foot for 1 point of damage, acts as a caltrop, wounding the creature's foot and halving its speed."
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_arms_armor.lst",
+    "record_key": "Barbed Spear",
+    "sha256": "d61e03845a873674f1f4cc0ab32abd6f57e59b28fb52bbaff1872f33e8446f97"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

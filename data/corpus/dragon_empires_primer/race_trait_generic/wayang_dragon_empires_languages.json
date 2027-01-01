@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:26Z",
+  "data": {
+    "key": "Wayang ~ Dragon Empires Languages",
+    "name": "Languages",
+    "description": "Wayangs begin play speaking Tien and Wayang. Wayangs with high Intelligence scores can choose from the following: any human tongue, Abyssal, Aklo, Draconic, Goblin, Infernal, Nagaji, Samsaran, Senzar, and Tengu.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wayang ~ Dragon Empires Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wayang Racial Trait.Wayang Racial Default.SpecialQuality.Racial Language"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,ABILITIES,Wayang_ReplaceLanguages=True"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Wayang_AlternateLanguages,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Wayangs begin play speaking Tien and Wayang. Wayangs with high Intelligence scores can choose from the following: any human tongue, Abyssal, Aklo, Draconic, Goblin, Infernal, Nagaji, Samsaran, Senzar, and Tengu."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Any Human Language|Bonus Language ~ Abyssal|Bonus Language ~ Aklo|Bonus Language ~ Draconic|Bonus Language ~ Goblin|Bonus Language ~ Infernal|Bonus Language ~ Nagaji|Bonus Language ~ Samsaran|Bonus Language ~ Senzar|Bonus Language ~ Tengu"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Tien|Wayang"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_race.lst",
+    "sha256": "7e762581497f7e2ead8993723efc112e91594320dddaad4d170a6dfd9f3f3099",
+    "line": 163,
+    "record_key": "Wayang ~ Dragon Empires Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

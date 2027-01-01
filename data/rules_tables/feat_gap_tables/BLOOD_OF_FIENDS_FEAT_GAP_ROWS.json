@@ -1,0 +1,127 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_FIENDS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Ancestral Scorn",
+      "category": "General",
+      "name": "Ancestral Scorn",
+      "description": "The fury you harbor for your fiendish ancestors gives evil outsiders great reason to fear you. Whenever you successfully demoralize an outsider of the evil subtype with an Intimidate check, it becomes sickened for 1 round in addition to being affected by the normal effects of being demoralized. If you beat the DC by 5 or more, the creature is nauseated for 1 round instead."
+    },
+    {
+      "key": "Banner of Doom",
+      "category": "Combat",
+      "name": "Banner of Doom",
+      "description": "The mere sight of your fiendish banner is enough to send ripples of fear through your enemies. As long your banner is clearly visible, all enemies within 60 feet take a -2 penalty on saving throws against fear. This penalty does not stack with other effects that provide enemies with penalties on saving throws against fear."
+    },
+    {
+      "key": "Blinding Sneak Attack",
+      "category": "Combat",
+      "name": "Blinding Sneak Attack",
+      "description": "When you strike from the cover of darkness, you inject foes with a fraction of your foul magic. When you successfully deal sneak attack damage to a foe while you are within an area of magical darkness, you temporarily blind your opponent for 1 round. A successful Fortitude save (DC 10 + the amount of sneak attack damage dealt) negates this effect."
+    },
+    {
+      "key": "Fiendish Darkness",
+      "category": "General",
+      "name": "Fiendish Darkness",
+      "description": "You can use your darkness spell-like ability more often. You can use darkness three times per day as a spell-like ability."
+    },
+    {
+      "key": "Fiendish Facade",
+      "category": "General",
+      "name": "Fiendish Facade",
+      "description": "You are easily mistaken for a member of another race. Your fiendish physical traits are normally hidden by clothing or appear to be markings of another race. You gain a +5 racial bonus on Disguise checks when attempting to impersonate a particular race. You must select the race you are able to impersonate when you select this feat, and thereafter you cannot change the race you have chosen. That race must be Medium size."
+    },
+    {
+      "key": "Fiendish Resilience (Cold)",
+      "category": "General",
+      "name": "Fiendish Resilience (Cold)",
+      "description": "You dodge cold attacks with amazing agility. Anytime you make a Reflex saving throw against an attack that deals cold damage and is subject to your evasion class feature, you gain a +4 competence bonus on the save."
+    },
+    {
+      "key": "Fiendish Resilience (Electricity)",
+      "category": "General",
+      "name": "Fiendish Resilience (Electricity)",
+      "description": "You dodge electricity attacks with amazing agility. Anytime you make a Reflex saving throw against an attack that deals electricity damage and is subject to your evasion class feature, you gain a +4 competence bonus on the save."
+    },
+    {
+      "key": "Fiendish Resilience (Fire)",
+      "category": "General",
+      "name": "Fiendish Resilience (Fire)",
+      "description": "You dodge fire attacks with amazing agility. Anytime you make a Reflex saving throw against an attack that deals fire damage and is subject to your evasion class feature, you gain a +4 competence bonus on the save."
+    },
+    {
+      "key": "Fury of the Tainted",
+      "category": "Combat",
+      "name": "Fury of the Tainted",
+      "description": "The unstoppable anger you feel toward do-gooders and self-proclaimed saints makes you a force to be reckoned with. While raging, you gain a +4 competence bonus on saving throws made against spells and effects with the good descriptor."
+    },
+    {
+      "key": "Improved Fiendish Darkness",
+      "category": "General",
+      "name": "Improved Fiendish Darkness",
+      "description": "Your innate ability to shroud others in darkness is further empowered. You gain a +2 bonus to your effective caster level when using your Darkness spell-like ability. In addition, whenever you cast a spell with the evil descriptor that targets another creature, you can spend a swift action to apply the effects of your Darkness spell-like ability to the spell cast, with the Darkness effect centered on the spell's target. Using the Darkness spell-like ability in this way expends all three uses of it for the day, and it cannot be used if fewer than three uses of it remain for that day."
+    },
+    {
+      "key": "Improved Fiendish Sorcery",
+      "category": "General",
+      "name": "Improved Fiendish Sorcery",
+      "description": "Your skill with foul sorcery is even more potent than that of others of your race. If you are a sorcerer and possess the Rakshasa bloodline or Shadow bloodline, treat your Charisma score as 2 points higher for all sorcerer class abilities."
+    },
+    {
+      "key": "Improved Fury of the Tainted",
+      "category": "Combat",
+      "name": "Improved Fury of the Tainted",
+      "description": "Your hatred for goodness is rivaled only by your ability to repel it. While raging, you gain spell resistance equal to 10 + your class level against spells with the good descriptor."
+    },
+    {
+      "key": "Monstrous Mask",
+      "category": "General",
+      "name": "Monstrous Mask",
+      "description": "Your fiendish physical traits give you a twisted and fearsome appearance that strikes fear into others' hearts. You get a +5 racial bonus on Intimidate checks made against all creatures of the humanoid type."
+    },
+    {
+      "key": "Reckless Aim",
+      "category": "Combat",
+      "name": "Reckless Aim",
+      "description": "Your lack of regard for others proves a boon when you fire projectiles into melee. When you shoot or throw ranged weapons at an opponent engaged in melee, you can choose to take a -1 penalty to your AC and gain a +2 competence  bonus on your attack roll. However, when you roll a natural 1 on a ranged attack roll made with this bonus, you automatically hit a random adjacent creature that threatens your intended target."
+    },
+    {
+      "key": "Terrifying Mask",
+      "category": "General",
+      "name": "Terrifying Mask",
+      "description": "Your fiendish visage has made you a truly terrifying spectacle to behold, and you can force others to betray their feelings with a single look. Anytime you can make a Sense Motive check to get a hunch or detect whether someone is trustworthy or not, you can choose to instead make an Intimidate check at a -2 penalty. This ability only works on creatures of the humanoid type."
+    },
+    {
+      "key": "Wicked Valor",
+      "category": "General",
+      "name": "Wicked Valor",
+      "description": "The fiendish blood that courses through your body causes your wounds to heal faster than usual. When you regain hit points by resting, you heal double the normal amount of damage. This feat does not stack with items or effects that also affect the amount of damage you recover from while resting. This feat only functions with a full night's rest; complete bed rest is not affected by this feat."
+    },
+    {
+      "key": "Masterpiece (Dance of Kindled Desires)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Dance of Kindled Desires)",
+      "description": "You learn the masterpiece The Dance of Kindled Desires."
+    },
+    {
+      "key": "Masterpiece (Melody of Frightful Death)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Melody of Frightful Death)",
+      "description": "You learn the masterpiece Melody of Frightful Death."
+    },
+    {
+      "key": "Masterpiece (Rheumy Refrain)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Rheumy Refrain)",
+      "description": "You learn the masterpiece The Rheumy Refrain."
+    }
+  ]
+}

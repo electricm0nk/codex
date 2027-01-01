@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Protection from Light",
+    "name": "Protection from Light",
+    "description": "creates a dull radius of shade that absorbs light and lessens its effect on creatures with eyes sensitive to the sun and other bright lights.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "(CASTERLEVEL/2*5+25) ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL*5) ft. radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*5) minute(s)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "DESC",
+        "value": "creates a dull radius of shade that absorbs light and lessens its effect on creatures with eyes sensitive to the sun and other bright lights."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_spells.lst",
+    "sha256": "f9a1c5944b0e825458c9e3956cffe648330acf1d44780bec13ce858229df4d99",
+    "line": 70,
+    "record_key": "Protection from Light"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

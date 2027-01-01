@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:27:09Z",
+  "data": {
+    "key": "Drill Sergeant ~ Tactician",
+    "name": "Tactician",
+    "class": "Fighter",
+    "description": "A drill sergeant gains the cavalier's tactician class feature, treating his fighter level as his cavalier level for the purposes of this ability. He receives a teamwork feat as a bonus feat. He must meet the prerequisites for this feat. As a standard action, the drill sergeant can grant this feat to all allies within 30 feet who can see and hear him. Allies retain the use of this bonus feat for %1 rounds. Allies do not need to meet the prerequisites of these bonus feats. The drill sergeant can use this ability %2 times per day.|3+FighterLVL/2|1+FighterLVL/5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drill Sergeant ~ Tactician"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.ArchetypeAbility.SpecialQuality.Extraordinary.FighterBravery"
+      },
+      {
+        "key": "DESC",
+        "value": "A drill sergeant gains the cavalier's tactician class feature, treating his fighter level as his cavalier level for the purposes of this ability. He receives a teamwork feat as a bonus feat. He must meet the prerequisites for this feat. As a standard action, the drill sergeant can grant this feat to all allies within 30 feet who can see and hear him. Allies retain the use of this bonus feat for %1 rounds. Allies do not need to meet the prerequisites of these bonus feats. The drill sergeant can use this ability %2 times per day.|3+FighterLVL/2|1+FighterLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teamwork Feat|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Tactician"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_abilities_class.lst",
+    "sha256": "e34778d22f859f1d8526b7d5c06ed2528032f7ca0a304c5338a5e6d8e2585181",
+    "line": 41,
+    "record_key": "Drill Sergeant ~ Tactician"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

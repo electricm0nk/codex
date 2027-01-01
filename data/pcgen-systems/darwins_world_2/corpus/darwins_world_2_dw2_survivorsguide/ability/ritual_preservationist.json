@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Ritual Preservationist",
+    "name": "Ritual Preservationist",
+    "description": "Ritual Preservationist characters come from communities who know how to use the technology of the Ancients but have lost the understanding of why that technology works.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Ritual Preservationist characters come from communities who know how to use the technology of the Ancients but have lost the understanding of why that technology works."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Ritual Preservationist)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 8,
+    "record_key": "Ritual Preservationist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

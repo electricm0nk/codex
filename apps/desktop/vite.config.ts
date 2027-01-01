@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
  * The dev-server port, per agent rather than per machine.
  *
  * This was a hardcoded `1420` with `strictPort: true` until SD-29 Epic 7
- * round 8 (`docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md §65.7`).
+ * round 8 (`docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md §65.7`).
  * Under two concurrent agents that combination fails in a way that looks like
  * success: the second agent's vite cannot bind, dies, and `tauri dev` attaches
  * to the FIRST agent's server instead — so agent B's Rust backend gets painted

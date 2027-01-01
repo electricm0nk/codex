@@ -1,0 +1,30 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-346c12b7d701f02b)
+test abilities::tests::abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot ... ignored, slow
+test abilities::tests::abilities_class_features_a_repeatable_talent_taken_twice_is_served_repeatable_and_prints_x2 ... ignored, slow
+test abilities::tests::abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused ... ignored, slow
+test abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice ... ignored, slow
+test abilities::tests::abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held ... ignored, slow
+test abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target ... ignored, slow
+test abilities::tests::abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool ... ignored, slow
+test abilities::tests::abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses ... ignored, slow
+test abilities::tests::abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command ... ok
+test abilities::tests::abilities_class_features_a_starfinder_character_made_by_creation_has_its_choices_charged_to_their_pools ... ok
+test abilities::tests::abilities_traits_add_until_the_pool_is_full_then_refuse_and_remove ... ok
+test abilities::tests::abilities_racial_abilities_a_human_alternate_replaces_the_bonus_feat_and_a_second_replacing_it_is_refused ... ok
+test abilities::tests::abilities_a_custom_pick_grant_admits_a_pick_past_the_full_pool_and_removing_it_leaves_one_over ... ok
+test abilities::tests::abilities_background_one_region_of_origin_then_refused_and_misc_lists_the_gm_awards ... ok
+test abilities::tests::abilities_favored_class_an_imported_bonus_is_not_counted_twice ... ok
+test abilities::tests::abilities_favored_class_a_fighter_3_takes_a_hit_point_at_levels_1_to_3_and_the_sheet_adds_3 ... ok
+test result: ok. 1318 passed; 0 failed; 226 ignored; 0 measured; 0 filtered out; finished in 226.83s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/build_script_git_head-9634f09100611006)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/every_character_root_writer_mirrors-aa2dd0bf15658aa2)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_counts-94b301fcd09afcdb)
+test result: ok. 117 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 19.24s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_price_census-a93a6ec8ff4a1d76)
+test result: ok. 119 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 22.08s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/old_save_loads_unchanged-cb72bda049fd6e66)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/packaged_resources-08adad2d3999900f)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s

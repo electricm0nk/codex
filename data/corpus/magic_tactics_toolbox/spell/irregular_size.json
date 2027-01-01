@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Irregular Size",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You curse a creature so one set of its limbs (typically its arms, legs, or wings) shrivels in size. [Arms]-The creature counts as one size category smaller for the purpose of determining the size of weapon it can wield. If the creature is capable of making natural attacks with its arms, the damage dealt by those attacks decreases as though the target were one size category smaller than its actual size. [Legs]-The creature's base speed decreases by 10 feet (to a minimum of 5 feet) and its Strength score counts as 4 lower for the purpose of determining its carrying capacity. [Wings]-The creature's Fly speed decreases by 10 feet (to a minimum of 5 feet), the damage dealt by any wing attacks decreases as though the target were one size category smaller than its actual size, and its fly maneuverability decreases by a step (to a minimum of clumsy)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+    "sha256": "f1472b9a8ef45d6d60e38293fa3dec7b711f052bc302bff5635a7745743fc640",
+    "line": 15,
+    "record_key": "Irregular Size"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

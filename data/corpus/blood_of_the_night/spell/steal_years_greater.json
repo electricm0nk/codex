@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Steal Years (Greater)",
+    "school": "Transmutation",
+    "level": 5,
+    "description": "You temporarily drain youth and vitality from the target and channel it into yourself. If the target fails its Fortitude save, it physically ages %1d6 years, and you decrease your age by the same number of years. If this changes the age category of you or the target, only adjust physical ability scores. When the spell ends, the sudden weight of aging makes you fatigued for 1d4 hours."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_spells.lst",
+    "sha256": "42b56937ef4ea82fe8b47cbad2e76b3fd35c92032a32d16e4c784fef52950b03",
+    "line": 16,
+    "record_key": "Steal Years (Greater)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

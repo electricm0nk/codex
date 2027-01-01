@@ -1,0 +1,27 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 2m 15s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+
+running 1 test
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... FAILED
+
+failures:
+
+---- character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named stdout ----
+
+thread 'character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named' (1356603) panicked at src/pcg_import_parity_desktop.rs:564:5:
+assertion `left == right` failed
+  left: {"weapon.dagger_thrown.range": "10", "weapon.stake_thrown_wooden.range": "10", "weapon.stake_wood.range": "0"}
+ right: {"weapon.dagger_thrown.range": "10", "weapon.stake_thrown_wood.range": "10", "weapon.stake_wood.range": "0"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin codex-desktop`

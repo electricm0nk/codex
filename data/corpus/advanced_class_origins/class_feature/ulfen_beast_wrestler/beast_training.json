@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Ulfen Beast-Wrestler ~ Beast Training",
+    "name": "Beast Training",
+    "class": "Brawler",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ulfen Beast-Wrestler ~ Beast Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.UlfenBeastWrestlerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BeastTrainingEnemyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BeastTrainingEnemyCount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BeastTrainingBonusCount|0"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Beast Training"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Beast Training Enemy|BeastTrainingEnemyCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Beast Training Bonus|BeastTrainingBonusCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BeastTrainingEnemyCount|min(5,(BeastTrainingEnemyLVL+1)/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BeastTrainingBonusCount|(min(5,(BeastTrainingEnemyLVL+1)/4))-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BeastTrainingEnemyLVL|BrawlerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 131,
+    "record_key": "Ulfen Beast-Wrestler ~ Beast Training"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

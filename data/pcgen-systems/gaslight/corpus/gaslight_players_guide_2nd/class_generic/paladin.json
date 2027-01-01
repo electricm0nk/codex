@@ -1,0 +1,236 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Paladin",
+    "name": "Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Prestige.Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.133"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaladinLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|if(PaladinLVL==3,2,0)+(PaladinLVL>=5)+(PaladinLVL>=9)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PaladinLVL|CL"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 560,
+        "head": "CLASS:Paladin",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Mounted Combat"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=Special Ability,Turn Undead"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (Theology and Religion)=8,Knowledge (Nobility and Royalty)=8,Ride=8"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Protection from Good,Protection from Evil"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=1"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Base Attack Bonus: +4. Skills: Knowledge (theology and religion) 8 ranks, Knowledge (nobility and royalty) 8 ranks, Ride 8 ranks.  Feats: Mounted Combat.  Spellcasting: Ability to cast protection from good/evil as a divine spell.  Special: Ability to turn undead.  Other: At the time that the character receives his 1st level in the Paladin prestige class, he must decide whether his faith leans toward the positive (good) or negative (evil) energy of the universe. This choice adds either the good or evil allegiance to the character, and determines how the Paladin uses certain aspects of his faith."
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 562,
+        "head": "CLASS:Paladin",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Handle Animal|Knowledge (nobility and royalty)|Persuasion|Profession|Ride|Sense Motive|Treat Injury|Knowledge (Theology and Philosophy)"
+          }
+        ]
+      },
+      {
+        "line": 563,
+        "head": "1:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 565,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 566,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Spells per Day"
+          }
+        ]
+      },
+      {
+        "line": 567,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Sense Allegiance"
+          }
+        ]
+      },
+      {
+        "line": 568,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Smite Allegiance"
+          }
+        ]
+      },
+      {
+        "line": 569,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Turn Undead"
+          }
+        ]
+      },
+      {
+        "line": 570,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Divine Grace"
+          }
+        ]
+      },
+      {
+        "line": 571,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 572,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Aura of Courage"
+          }
+        ]
+      },
+      {
+        "line": 573,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Divine Health"
+          }
+        ]
+      },
+      {
+        "line": 574,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Paladin ~ Remove Disease"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_class.lst",
+    "sha256": "afe3e60fb3bb0c399f75675108bdd75103f3a81a8acd2430baf62798999fb777",
+    "line": 558,
+    "record_key": "Paladin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

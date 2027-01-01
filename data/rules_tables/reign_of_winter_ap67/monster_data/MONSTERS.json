@@ -1,0 +1,455 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "reign_of_winter_ap67/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "reign_of_winter_ap67",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bear (Polar)",
+      "name": "Bear (Polar)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Swim",
+          "feet": 20
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "5",
+      "monster_class": "Animal:5",
+      "source_page": "p.82",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 14
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 12
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 8
+    },
+    {
+      "key": "Weasel (Giant)",
+      "name": "Weasel (Giant)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "3",
+      "monster_class": "Animal:4",
+      "source_page": "p.82",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 9
+    },
+    {
+      "key": "Wolf (Timber)",
+      "name": "Wolf (Timber)",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Animal",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Animal:2",
+      "source_page": "p.83",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 8
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 10
+    },
+    {
+      "key": "Frost Fir",
+      "name": "Frost Fir",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Plant",
+      "race_subtype": "Cold",
+      "challenge_rating": "1",
+      "monster_class": "Plant:2",
+      "source_page": "p.84",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 11
+    },
+    {
+      "key": "House Spirit (Domovoi)",
+      "name": "House Spirit (Domovoi)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        }
+      ],
+      "race_type": "Fey",
+      "race_subtype": null,
+      "challenge_rating": "3",
+      "monster_class": "Fey:5",
+      "source_page": "p.86",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 12
+    },
+    {
+      "key": "House Spirit (Dvorovoi)",
+      "name": "House Spirit (Dvorovoi)",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        }
+      ],
+      "race_type": "Fey",
+      "race_subtype": null,
+      "challenge_rating": "4",
+      "monster_class": "Fey:7",
+      "source_page": "p.86",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "6",
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 13
+    },
+    {
+      "key": "House Spirit (Ovinnik)",
+      "name": "House Spirit (Ovinnik)",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 30
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Fey",
+      "race_subtype": null,
+      "challenge_rating": "2",
+      "monster_class": "Fey:4",
+      "source_page": "p.87",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 14
+    },
+    {
+      "key": "Witchcrow",
+      "name": "Witchcrow",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 50
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "1",
+      "monster_class": "Magical Beast:3",
+      "source_page": "p.88",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -2
+        },
+        {
+          "ability": "CON",
+          "amount": -2
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "3",
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 15
+    },
+    {
+      "key": "Witchcrow (Greater)",
+      "name": "Witchcrow (Greater)",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Magical Beast",
+      "race_subtype": null,
+      "challenge_rating": "3",
+      "monster_class": "Magical Beast:5",
+      "source_page": "p.88",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "5",
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "ap67_races",
+      "source_line": 16
+    }
+  ]
+}

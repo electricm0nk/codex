@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:33Z",
+  "data": {
+    "key": "Draconic Heritage ~ Outer",
+    "name": "Outer Heritage",
+    "description": "As a swift action, you can generate an alien aura around yourself with a 5-foot radius that lasts for 1 round. Any enemy who enters your aura must succeed at a Will (DC %1) save or become sickened for 1 round. A creature who successfully saves against your alien aura is immune to its effects for 24 hours. You can generate an alien aura %2/day. This is a mind-affecting effect.|10+TL/2+CHA|MAX(1,TL/4)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Draconic Heritage ~ Outer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.DraconicHeritage"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can generate an alien aura around yourself with a 5-foot radius that lasts for 1 round. Any enemy who enters your aura must succeed at a Will (DC %1) save or become sickened for 1 round. A creature who successfully saves against your alien aura is immune to its effects for 24 hours. You can generate an alien aura %2/day. This is a mind-affecting effect.|10+TL/2+CHA|MAX(1,TL/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities.lst",
+    "sha256": "4f6faf5d16ae90a204e19f6b72710e2117e1f5a243598b6c2dd49be3f8594071",
+    "line": 38,
+    "record_key": "Draconic Heritage ~ Outer"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

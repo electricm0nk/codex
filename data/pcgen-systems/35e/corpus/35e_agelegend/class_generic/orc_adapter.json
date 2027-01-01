@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Orc Adapter",
+    "name": "Orc Adapter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|OAd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 225,
+        "head": "CLASS:Orc Adapter",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Orc (DF)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,TYPE.Strength=8,TYPE.Dexterity=8,TYPE.Constitution=8,TYPE.Intelligence=8,TYPE.Wisdom=8,TYPE.Charisma=8"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must have contact with at least one non-orc culture."
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "CLASS:Orc Adapter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Concentration|TYPE=Craft|Decipher Script|Disable Device|Diplomacy|Gather Information|Heal|TYPE=Knowledge|TYPE=Perform|TYPE=Profession|Search|Sense Motive|Survival|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Orc Adapter Cultural Choice|1|PRERACE:1,Orc (DF)"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Adopt Talent (TBD)"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Familiar Eye (TBD)"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Adopt Transformation (TBD)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 223,
+    "record_key": "Orc Adapter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

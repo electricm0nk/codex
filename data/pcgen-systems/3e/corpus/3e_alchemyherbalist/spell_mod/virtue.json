@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Virtue",
+    "name": "Virtue",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Virtue",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Taraston Apothecary=0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/alchemy_and_herbalists/alchemyherbalistspells.lst",
+    "sha256": "b9f6f83c97bbb6ba5d6eec92f3f599374e5955e1c31e0abb197001495651fef0",
+    "line": 15,
+    "record_key": "Virtue.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Garden Gnome",
+    "name": "Garden Gnome",
+    "description": "You gain a +3 competence bonus to Hide checks and Move Silently checks while in tall grass and rose bushes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Isn't being a gnome enough?"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +3 competence bonus to Hide checks and Move Silently checks while in tall grass and rose bushes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.143"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_appendix.lst",
+    "sha256": "328ef7980df61548611747dae5e401600408bd4827323d88ca8169cbad203648",
+    "line": 10,
+    "record_key": "Garden Gnome"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

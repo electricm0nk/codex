@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_15)",
+    "name": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_15)",
+    "class": "[redacted PI]",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fighter codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Swordlord ~ Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_15)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.FighterArmorTraining1.FighterArmorTraining4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "codex_named_unit_term_pi_blacklist_pi_screening_rs_55SwordlordDefensiveParryBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|codex_named_unit_term_pi_blacklist_pi_screening_rs_55SwordlordDefensiveParryBonus|(FighterLVL+1)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 15,
+    "record_key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_15)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens,class",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities_class.lst:15"
+  }
+}

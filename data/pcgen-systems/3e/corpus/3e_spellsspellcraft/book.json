@@ -1,0 +1,77 @@
+{
+  "campaign": "FFG - Spells and Spellcraft - Source Book",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_spells.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_feats.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_wondrousitems.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_weap_melee.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_rodsstaffswands.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_potions.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_rings.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_armorshields.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_familiars.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_potionsscrolls.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_spellsspellcraft",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 346,
+      "pcgen": 346
+    },
+    "feat": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "spell": {
+      "excluded": {},
+      "held": 120,
+      "pcgen": 120
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 469,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 469
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft.pcc"
+    }
+  ]
+}

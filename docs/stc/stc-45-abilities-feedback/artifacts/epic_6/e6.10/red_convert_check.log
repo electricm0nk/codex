@@ -1,0 +1,3 @@
+  stale on disk: _pool_members.json
+  stale on disk: _vars/v16b355a43c428daa.json
+records=8582 converted=8582 refused=0 rules=11416 var_tables=238 verdict=FAIL problems=2

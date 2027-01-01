@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Fated Guide ~ Phantom",
+    "name": "Phantom",
+    "class": "Fated Guide",
+    "description": "A phantom who bonds with a fated guide must have the remorse emotional focus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fated Guide ~ Phantom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Features.FatedGuideClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "A phantom who bonds with a fated guide must have the remorse emotional focus."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Phantom Emotional Focus|-1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Phantom Emotional Focus ~ Remorse"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 207,
+    "record_key": "Fated Guide ~ Phantom"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

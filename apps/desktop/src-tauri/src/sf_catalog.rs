@@ -1,4 +1,4 @@
-//! Starfinder 1e catalogs (SD-37 E6.4, `docs/release/SD-37-starfinder-1e/epic-breakdown.md`
+//! Starfinder 1e catalogs (SD-37 E6.4, `docs/stc/stc-37-starfinder-1e/epic-breakdown.md`
 //! Epic E6): the races, themes, classes, feats, spells and equipment of the converted
 //! Starfinder package (`data/starfinder-1e/sheet_rules`), served to the landing screen's
 //! "Browse" links when Starfinder 1e is the selected rule set.

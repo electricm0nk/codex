@@ -1,0 +1,68 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 2m 44s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_ingest-9d665337e0fafc37)
+
+running 35 tests
+test pcgen_import::corpus_literal_sweep::tests::a_corrected_ingest_record_is_out_of_population ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_copy_rows_closure_without_its_base_cannot_prove_an_inherited_cost ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_codex_generated_name_record_still_catches_a_non_redacted_drifted_token ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_cost_gp_the_closure_never_states_is_a_finding_even_with_empty_raw_tokens ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_cost_gp_the_converter_rederives_is_derivable_and_a_different_one_is_not ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_codex_generated_name_record_still_catches_a_non_self_referential_drifted_token ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_copy_rows_closure_with_its_resolved_base_proves_the_inherited_cost ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_codex_generated_name_records_multi_field_redaction_is_exempt_and_counted ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_cost_gp_present_in_the_closure_is_not_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_declared_pi_redacted_desc_token_is_exempt_from_the_byte_match ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_counter_named_by_the_records_own_neutral_identifier_is_exempt ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_digest_that_no_longer_matches_the_corpus_file_is_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_matching_digest_produces_no_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_line_whose_blacklisted_deity_part_is_redacted_matches_its_corpus_line ... FAILED
+test pcgen_import::corpus_literal_sweep::tests::a_non_desc_token_whose_raw_corpus_value_independently_reconfirms_as_blacklisted_is_exempt ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_faithful_record_produces_no_findings ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_non_desc_token_whose_value_only_the_concatenated_scan_reconfirms_is_exempt ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_multi_field_pi_field_list_including_description_still_exempts_desc ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_plain_rows_own_tokens_are_unaffected_by_an_absent_copy_base ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_record_claiming_no_digest_makes_no_claim_to_check ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_record_outside_the_token_population_still_makes_a_checkable_digest_claim ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_record_with_no_typed_fields_is_unaffected ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_record_with_no_raw_tokens_is_out_of_population_not_a_pass ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_self_referential_token_containing_the_records_own_neutral_name_is_exempt ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_renamed_records_own_name_redacted_as_a_part_matches_its_corpus_line ... FAILED
+test pcgen_import::corpus_literal_sweep::tests::a_synthesized_token_absent_from_the_book_corpus_is_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_synthesized_token_present_in_the_book_corpus_is_faithful ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_tag_naming_another_renamed_record_by_its_neutral_name_is_exempt_and_counted ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_token_carried_by_a_mod_row_in_the_same_book_is_faithful ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_token_the_corpus_row_never_carried_is_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_part_redaction_that_is_not_product_identity_or_drifts_elsewhere_is_still_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_token_merely_reading_the_marker_string_with_no_real_blacklist_backing_it_is_still_flagged ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_trailing_space_the_real_corpus_row_carries_is_kept_not_normalised_away ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_value_that_drifted_by_one_byte_is_a_finding ... ok
+test pcgen_import::corpus_literal_sweep::tests::a_token_whose_term_was_replaced_by_its_neutral_key_is_exempt_only_when_the_row_re_derives_it ... ok
+
+failures:
+
+---- pcgen_import::corpus_literal_sweep::tests::a_line_whose_blacklisted_deity_part_is_redacted_matches_its_corpus_line stdout ----
+
+thread 'pcgen_import::corpus_literal_sweep::tests::a_line_whose_blacklisted_deity_part_is_redacted_matches_its_corpus_line' (69984) panicked at crates/codex-ingest/src/pcgen_import/corpus_literal_sweep.rs:1832:9:
+assertion `left == right` failed
+  left: [TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "SPELLS:Boots|TIMES=1|CASTERLEVEL=3|Daze Monster|PREDEITY:1,[redacted PI]" }]
+ right: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- pcgen_import::corpus_literal_sweep::tests::a_renamed_records_own_name_redacted_as_a_part_matches_its_corpus_line stdout ----
+
+thread 'pcgen_import::corpus_literal_sweep::tests::a_renamed_records_own_name_redacted_as_a_part_matches_its_corpus_line' (69998) panicked at crates/codex-ingest/src/pcgen_import/corpus_literal_sweep.rs:1845:9:
+assertion `left == right` failed
+  left: [TokenNotInClosure { record: "data/corpus/x/equipment/general/thing.json", token: "SPELLS:[redacted PI]|TIMES=1|CASTERLEVEL=3|Charm Person,11" }]
+ right: []
+
+
+failures:
+    pcgen_import::corpus_literal_sweep::tests::a_line_whose_blacklisted_deity_part_is_redacted_matches_its_corpus_line
+    pcgen_import::corpus_literal_sweep::tests::a_renamed_records_own_name_redacted_as_a_part_matches_its_corpus_line
+
+test result: FAILED. 33 passed; 2 failed; 0 ignored; 0 measured; 720 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p codex-ingest --lib`

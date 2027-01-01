@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Barbarian",
+    "name": "Barbarian",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Barbarian",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Totem Barbarian|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Barbarian Rage Variant|1"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 6,
+    "record_key": "CLASS:Barbarian.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

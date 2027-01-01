@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Supernaturalist ~ Eldritch Botanist",
+    "name": "Eldritch Botanist",
+    "class": "Druid",
+    "description": "A supernaturalist can affect plants with mind-affecting effects she creates and with spells that normally affect animals. Any such spell that allows a Will save can instead be negated by the target plant with a successful Fortitude save at the same DC. She also can choose plant bond and green empathy, as a treesinger druid (Advanced Race Guide 25), in place of nature bond and wild empathy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Supernaturalist ~ Eldritch Botanist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SupernaturalistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "A supernaturalist can affect plants with mind-affecting effects she creates and with spells that normally affect animals. Any such spell that allows a Will save can instead be negated by the target plant with a successful Fortitude save at the same DC. She also can choose plant bond and green empathy, as a treesinger druid (Advanced Race Guide 25), in place of nature bond and wild empathy."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Supernaturalist Nature Bond Choice|Supernaturalist Wild Empathy Choice"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/support/oo_abilities_class_arg.lst",
+    "sha256": "4cf218107910af0d62e008cab66361445eab5485755b2330e0b2b08fee59bdfc",
+    "line": 9,
+    "record_key": "Supernaturalist ~ Eldritch Botanist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

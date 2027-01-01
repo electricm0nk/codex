@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Implement Mastery",
+    "category": "Item Mastery",
+    "name": "Implement Mastery",
+    "description": "You can use your implements to unlock secrets of mastering relics and other items of power. For the purposes of using item mastery feats, you treat your implements as magic items with all spells that you know from each implement's associated implement school functioning as their effective construction requirements. When using an implement to activate an item mastery feat, you can spend a number of points of mental focus equal to half of the feat's base Fortitude save bonus prerequisite to activate the feat without counting the use against the item mastery feat's total number of daily uses. [Special] An occultist who has this feat can select item mastery feats in place of focus powers, provided he meets the feats' prerequisites.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Occultist ~ Implements,Occultist ~ Mental Focus"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 36,
+    "record_key": "Implement Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

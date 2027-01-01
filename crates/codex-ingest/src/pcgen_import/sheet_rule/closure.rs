@@ -26,26 +26,9 @@ use crate::pcgen_import::system_books;
 /// `PCGEN_CORPUS_ROOT`, per game system (SD-37 E1.3). Pathfinder 1e: every core PF1 book lives
 /// under `pathfinder/paizo/roleplaying_game`. A system registers exactly one subtree; one with
 /// none registered is refused by [`PinnedTree::load_for`] (Starfinder's include structure is
-/// registered by the card that converts it).
+/// registered by the card that converts it). Which books are read is the one table,
+/// [`system_books::BOOK_DIRS`]; a child of this subtree that is not a row is not read.
 pub const BOOKS_RELATIVE: BookRegistry<&str> = BookRegistry::pathfinder_only(&["pathfinder/paizo/roleplaying_game"]);
-
-/// Books outside a system's [`BOOKS_RELATIVE`] subtree that the corpus ships, per game system.
-/// Pathfinder 1e: the books outside `roleplaying_game/` (mirrors `v06_work_inventory`).
-pub const EXTRA_BOOK_DIRS: BookRegistry<&str> = BookRegistry::pathfinder_only(&[
-    "pathfinder/dreamscarred_press/ultimate_psionics",
-    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_1",
-    "pathfinder/paizo/campaign_setting/book_of_the_damned_volume_2",
-    "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
-    "pathfinder/paizo/campaign_setting/inner_sea_combat",
-    "pathfinder/paizo/campaign_setting/inner_sea_faiths",
-    "pathfinder/paizo/campaign_setting/inner_sea_gods",
-    "pathfinder/paizo/campaign_setting/inner_sea_magic",
-    "pathfinder/paizo/campaign_setting/inner_sea_races",
-    "pathfinder/paizo/campaign_setting/inner_sea_temples",
-    "pathfinder/paizo/campaign_setting/inner_sea_taverns",
-    "pathfinder/paizo/campaign_setting/inner_sea_bestiary",
-    "pathfinder/paizo/campaign_setting/inner_sea_intrigue",
-]);
 
 /// Resolve the pinned corpus root: `$PCGEN_CORPUS_ROOT`, else `$HOME/workspace/repos/pcgen/data`.
 pub fn corpus_root() -> PathBuf {
@@ -169,6 +152,9 @@ pub struct PinnedTree {
     pub fact_index: BTreeMap<String, Vec<(String, RowRef)>>,
     /// `_pfs/` files: every `(family, CATEGORY, KEY)` whose BASE row sits in an overlay file.
     pub pfs_base_keys: BTreeSet<(FileFamily, String, String)>,
+    /// `_pfs/` files: KEY-else-name (upper) -> the overlay `.MOD` rows targeting it. A corpus record
+    /// whose shipped tokens absorbed such a row has them taken out again ([`Self::strip_overlay_mod_tokens`]).
+    pub pfs_mod_index: BTreeMap<String, Vec<RowRef>>,
     /// Child `ABILITYCATEGORY` name (upper) -> its declared parent `CATEGORY` (upper), for every
     /// `ABILITYCATEGORY:<name>...CATEGORY:<parent>...` row in the tree whose parent differs from
     /// its own name (a category that names itself under its own `CATEGORY:` token, e.g. `Special
@@ -197,10 +183,112 @@ pub struct PinnedTree {
     /// feeds every split whose removal list does not name its type. Empty for Pathfinder, whose
     /// `AC` is one total.
     pub armor_class_split: BTreeMap<String, BTreeSet<String>>,
+    /// The plain rows of books the converter does not convert that a converted book's `.MOD`
+    /// rows can modify ([`PinnedTree::mod_target_cite`]); none of them is a row of the tree.
+    pub foreign: ForeignRows,
+}
+
+/// The plain rows of the books a converted book's `.pcc` requires (`PRECAMPAIGN:...,INCLUDES=`)
+/// that are not converted themselves. PCGen loads a support file only beside the book it names,
+/// and applies its `.MOD` rows to that book's rows; here they are held only as `.MOD` targets.
+#[derive(Default)]
+pub struct ForeignRows {
+    /// `(family, CATEGORY upper, KEY-else-name upper)` -> `(rel_path, line)` of the plain row (first wins).
+    pub keyed: BTreeMap<(FileFamily, String, String), (String, usize)>,
+    /// `(rel_path, line)` -> the row's text.
+    pub rows: BTreeMap<(String, usize), String>,
+}
+
+impl ForeignRows {
+    pub fn index(files: impl IntoIterator<Item = LstFile>) -> ForeignRows {
+        let mut out = ForeignRows::default();
+        for file in files.into_iter().filter(|f| !f.is_pfs) {
+            for (li, raw) in file.lines.iter().enumerate() {
+                let id = row_identity(raw);
+                let slot = (file.family, id.category, id.key);
+                if id.shape != RowShape::Plain || out.keyed.contains_key(&slot) {
+                    continue;
+                }
+                let cite = (file.rel_path.clone(), li + 1);
+                out.keyed.insert(slot, cite.clone());
+                out.rows.insert(cite, raw.clone());
+            }
+        }
+        out
+    }
+}
+
+/// Every campaign name a `.pcc` text requires: each `INCLUDES=` of a `PRECAMPAIGN:` clause.
+fn required_campaigns(pcc: &str) -> Vec<String> {
+    pcc.lines()
+        .flat_map(|line| line.split(['|', '\t']))
+        .filter_map(|clause| clause.trim().strip_prefix("PRECAMPAIGN:"))
+        .flat_map(|clause| clause.split(','))
+        .filter_map(|part| part.trim().strip_prefix("INCLUDES="))
+        .map(|name| name.trim().to_string())
+        .collect()
+}
+
+/// The name a `.pcc` text declares (`CAMPAIGN:<name>`).
+fn campaign_name(pcc: &str) -> Option<String> {
+    pcc.lines().find_map(|line| line.split('\t').next()?.trim().strip_prefix("CAMPAIGN:").map(|n| n.trim().to_string()))
+}
+
+/// [`ForeignRows`] for `book_paths`: the books their `.pcc` files require, found by the campaign
+/// name a `.pcc` under `search` declares (a name two directories declare is never guessed), less
+/// the books already in `book_paths`.
+fn foreign_rows(root: &Path, search: &Path, book_paths: &BTreeMap<String, PathBuf>) -> ForeignRows {
+    let read_pccs = |dir: &Path| -> Vec<String> {
+        let Ok(entries) = std::fs::read_dir(dir) else { return Vec::new() };
+        let mut pccs: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "pcc")).collect();
+        pccs.sort();
+        pccs.iter().filter_map(|p| std::fs::read_to_string(p).ok()).collect()
+    };
+    let required: BTreeSet<String> = book_paths.values().flat_map(|d| read_pccs(d)).flat_map(|t| required_campaigns(&t)).collect();
+    let mut pcc_paths = Vec::new();
+    walk_files(search, "pcc", &mut pcc_paths);
+    let mut dirs_of: BTreeMap<String, BTreeSet<PathBuf>> = BTreeMap::new();
+    for p in &pcc_paths {
+        if let (Some(name), Some(dir)) = (std::fs::read_to_string(p).ok().as_deref().and_then(campaign_name), p.parent()) {
+            dirs_of.entry(name).or_default().insert(dir.to_path_buf());
+        }
+    }
+    let converted: BTreeSet<&PathBuf> = book_paths.values().collect();
+    let mut files = Vec::new();
+    for name in &required {
+        let Some(dirs) = dirs_of.get(name) else { continue };
+        let [dir] = dirs.iter().collect::<Vec<_>>()[..] else { continue };
+        if converted.contains(dir) {
+            continue;
+        }
+        let book = dir.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+        let mut paths = Vec::new();
+        walk_files(dir, "lst", &mut paths);
+        for p in paths {
+            if let Ok(text) = std::fs::read_to_string(&p) {
+                files.push(LstFile::read(root, &p, &book, &text));
+            }
+        }
+    }
+    ForeignRows::index(files)
 }
 
 /// Split a raw row into its name field and `(KEY, VALUE)` tokens, tab-separated. A field with
 /// no `:` is kept as `(field, "")`. Empty fields (runs of tabs) are dropped.
+/// Remove the last contiguous occurrence of `run` (keys and values compared trimmed) from
+/// `tokens`; `false` when `run` is empty or absent.
+pub fn remove_last_run(tokens: &mut Vec<(String, String)>, run: &[(String, String)]) -> bool {
+    let same = |a: &(String, String), b: &(String, String)| a.0.trim() == b.0.trim() && a.1.trim() == b.1.trim();
+    if run.is_empty() || run.len() > tokens.len() {
+        return false;
+    }
+    let Some(at) = (0..=tokens.len() - run.len()).rev().find(|&i| tokens[i..i + run.len()].iter().zip(run).all(|(a, b)| same(a, b))) else {
+        return false;
+    };
+    tokens.drain(at..at + run.len());
+    true
+}
+
 pub fn tokenize_row(row: &str) -> (String, Vec<(String, String)>) {
     let mut fields = row.trim_end_matches('\r').split('\t').filter(|f| !f.trim().is_empty());
     let name = fields.next().unwrap_or("").trim().to_string();
@@ -386,6 +474,10 @@ pub fn armor_class_split(mode: &[system_books::GameModeFile]) -> Result<BTreeMap
 }
 
 fn walk_lst(dir: &Path, out: &mut Vec<PathBuf>) {
+    walk_files(dir, "lst", out)
+}
+
+fn walk_files(dir: &Path, ext: &str, out: &mut Vec<PathBuf>) {
     let mut stack = vec![dir.to_path_buf()];
     while let Some(d) = stack.pop() {
         let Ok(entries) = std::fs::read_dir(&d) else { continue };
@@ -393,7 +485,7 @@ fn walk_lst(dir: &Path, out: &mut Vec<PathBuf>) {
             let path = entry.path();
             if path.is_dir() {
                 stack.push(path);
-            } else if path.extension().and_then(|e| e.to_str()) == Some("lst") {
+            } else if path.extension().and_then(|e| e.to_str()) == Some(ext) {
                 out.push(path);
             }
         }
@@ -451,19 +543,13 @@ impl PinnedTree {
                 books_dir.display()
             ));
         }
-        let mut book_paths: BTreeMap<String, PathBuf> = std::fs::read_dir(&books_dir)
-            .map_err(|e| e.to_string())?
-            .flatten()
-            .filter(|e| e.path().is_dir())
-            .map(|e| (e.file_name().to_string_lossy().into_owned(), e.path()))
-            .collect();
-        for extra in EXTRA_BOOK_DIRS.books(system) {
-            let path = root.join(extra);
+        let mut book_paths: BTreeMap<String, PathBuf> = BTreeMap::new();
+        for dir in system_books::BOOK_DIRS.books(system) {
+            let path = root.join(dir);
             if !path.is_dir() {
-                return Err(format!("extra book directory not found at {}", path.display()));
+                return Err(format!("book directory not found at {} (system_books::BOOK_DIRS)", path.display()));
             }
-            let id = path.file_name().map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
-            book_paths.insert(id, path);
+            book_paths.insert(system_books::pathfinder_book_id(dir), path);
         }
         let source_dates = book_source_dates(&book_paths);
         let mut files: Vec<LstFile> = Vec::new();
@@ -475,7 +561,12 @@ impl PinnedTree {
                 files.push(LstFile::read(root, &p, book, &text));
             }
         }
-        Ok(PinnedTree::indexed(system, root, book_paths, source_dates, files, BTreeMap::new()))
+        // A campaign name is looked up among the system's own books (`pathfinder/`) only.
+        let system_dir = root.join(books_relative.split('/').next().unwrap_or_default());
+        let foreign = foreign_rows(root, &system_dir, &book_paths);
+        let mut tree = PinnedTree::indexed(system, root, book_paths, source_dates, files, BTreeMap::new());
+        tree.foreign = foreign;
+        Ok(tree)
     }
 
     /// SD-37 E3.4: a system whose books are registered by `.pcc`
@@ -531,16 +622,18 @@ impl PinnedTree {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split,
+            foreign: ForeignRows::default(),
         };
         tree.build_indexes();
         tree
     }
 
-    fn build_indexes(&mut self) {
+    pub(super) fn build_indexes(&mut self) {
         let mut mod_index: BTreeMap<(FileFamily, String, String), Vec<RowRef>> = BTreeMap::new();
         let mut base_index: BTreeMap<(FileFamily, String), RowRef> = BTreeMap::new();
         let mut keyed_index: BTreeMap<(FileFamily, String, String), RowRef> = BTreeMap::new();
@@ -550,6 +643,7 @@ impl PinnedTree {
         let mut level_lines: BTreeMap<String, Vec<LevelLine>> = BTreeMap::new();
         let mut fact_index: BTreeMap<String, Vec<(String, RowRef)>> = BTreeMap::new();
         let mut pfs_base_keys = BTreeSet::new();
+        let mut pfs_mod_index: BTreeMap<String, Vec<RowRef>> = BTreeMap::new();
         let mut ability_category_parent: BTreeMap<String, String> = BTreeMap::new();
         let mut ability_category_ambiguous: BTreeSet<String> = BTreeSet::new();
         let mut ability_category_type: BTreeMap<String, Vec<String>> = BTreeMap::new();
@@ -587,6 +681,8 @@ impl PinnedTree {
                     RowShape::Mod => {
                         if !file.is_pfs {
                             mod_index.entry((file.family, id.category.clone(), id.key.clone())).or_default().push(row);
+                        } else {
+                            pfs_mod_index.entry(id.key.clone()).or_default().push(row);
                         }
                     }
                     RowShape::Plain | RowShape::Copy(_) => {
@@ -727,7 +823,7 @@ impl PinnedTree {
                                 // Inner Sea Gods' `Winter Witch` row's `BONUS:VAR|WinterWitchLVL|
                                 // EvangelistLVL-1` declares a name no OTHER row in the pinned tree
                                 // ever claims (the Reign of Winter book that would is an Adventure
-                                // Path, outside `BOOKS_RELATIVE`/`EXTRA_BOOK_DIRS`), so excluding it
+                                // Path, outside `system_books::BOOK_DIRS`), so excluding it
                                 // left `WinterWitchLVL` DEFINEd nowhere -- `resolve_variable`
                                 // (`ctx.rs`) reads that as C1(c), undefined, and flattened
                                 // `winter_witch#bonus1`'s caster level to a constant. The correct,
@@ -798,9 +894,22 @@ impl PinnedTree {
         self.level_lines = level_lines;
         self.fact_index = fact_index;
         self.pfs_base_keys = pfs_base_keys;
+        self.pfs_mod_index = pfs_mod_index;
         self.ability_category_parent = ability_category_parent;
         self.ability_category_type = ability_category_type;
         self.ability_category_pool = ability_category_pool;
+    }
+
+    /// Take out of a record's shipped tokens every run of tokens an organized-play overlay
+    /// `.MOD` row of `key` contributed. The corpus generator folds `_pfs/` `.MOD` rows into a
+    /// record's `raw_tokens` (`_pfs/pfs_apg_abilities_class.lst`: Brew Potion gains `ABILITY:FEAT|
+    /// AUTOMATIC|Extra Bombs` and `REMOVE:FEAT|Brew Potion`); the closure never reads overlay rows,
+    /// so neither does a record that ships its tokens.
+    pub fn strip_overlay_mod_tokens(&self, key: &str, tokens: &mut Vec<(String, String)>) {
+        for row in self.pfs_mod_index.get(&key.to_ascii_uppercase()).into_iter().flatten() {
+            let (_, run) = tokenize_row(self.row_text(*row));
+            remove_last_run(tokens, &run);
+        }
     }
 
     pub fn row_text(&self, r: RowRef) -> &str {
@@ -813,6 +922,36 @@ impl PinnedTree {
 
     pub fn file_index(&self, rel_path: &str) -> Option<usize> {
         self.files.iter().position(|f| f.rel_path == rel_path)
+    }
+
+    /// The plain row the `.MOD` row of `key` at `rel_path:line` modifies (same family, the category
+    /// and key it names), or `None` when that row is not a `.MOD` row of `key`, sits in a `_pfs/`
+    /// overlay file, or no such plain row exists outside one. PCGen applies a `.MOD` row to that
+    /// row, so a record converted from a `.MOD` row reads it first (a race's
+    /// `Racial Traits ~ <race>`, whose plain row holds the race's template).
+    pub fn mod_target(&self, rel_path: &str, line: usize, key: &str) -> Option<RowRef> {
+        let file = self.file_index(rel_path)?;
+        let row = RowRef { file, line };
+        let id = row_identity(self.files[file].lines.get(line.checked_sub(1)?)?);
+        if id.shape != RowShape::Mod || self.files[file].is_pfs || !id.key.eq_ignore_ascii_case(key.trim()) {
+            return None;
+        }
+        let target = *self.keyed_index.get(&(self.files[file].family, id.category, id.key))?;
+        (target != row && !self.files[target.file].is_pfs).then_some(target)
+    }
+
+    /// [`Self::mod_target`] as a cite `(rel_path, line)`, or else the plain row of an unconverted
+    /// book the tree's books require ([`ForeignRows`]), which [`Self::closure`] reads by that cite.
+    pub fn mod_target_cite(&self, rel_path: &str, line: usize, key: &str) -> Option<(String, usize)> {
+        if let Some(t) = self.mod_target(rel_path, line, key) {
+            return Some((self.files[t.file].rel_path.clone(), t.line));
+        }
+        let file = &self.files[self.file_index(rel_path)?];
+        let id = row_identity(file.lines.get(line.checked_sub(1)?)?);
+        if id.shape != RowShape::Mod || file.is_pfs || !id.key.eq_ignore_ascii_case(key.trim()) {
+            return None;
+        }
+        self.foreign.keyed.get(&(file.family, id.category, id.key)).cloned()
     }
 
     /// The `.MOD` rows targeting `(family, category, key)`, corpus-wide, tree order.
@@ -963,7 +1102,10 @@ impl PinnedTree {
             out.overlay = Some("pfs".to_string());
         }
         // `.COPY=` base first (PCGen order: base -> own row -> mods).
-        let base_row_text = base_ref.map(|r| self.row_text(r).to_string()).unwrap_or_default();
+        let base_row_text = base_ref
+            .map(|r| self.row_text(r).to_string())
+            .or_else(|| self.foreign.rows.get(&(rel_path.to_string(), line)).cloned())
+            .unwrap_or_default();
         let base_identity = row_identity(&base_row_text);
         let copy_from = copy_base_key
             .map(|s| s.to_ascii_uppercase())
@@ -976,9 +1118,24 @@ impl PinnedTree {
             out.rows.push(ClosureRow { cite: self.cite(*r), row: Some(*r), tokens, kind: ClosureRowKind::CopyBase, level_gate: None });
         }
         // Own row(s).
-        let own_tokens = match shipped_tokens {
-            Some(t) if !t.is_empty() => copy_own_tokens_last(t, &base_row_text, &base_identity),
-            _ => tokenize_row(&base_row_text).1,
+        // A shipped list that omits a key its base row states is not the row's token list (an
+        // item's `SPELLS:` tokens given to a record that held none): the row is read as for a
+        // record with no list, so its bonuses, grants and prose stay.
+        let base_tokens = tokenize_row(&base_row_text).1;
+        let omits_a_base_key = |t: &[(String, String)]| base_tokens.iter().any(|(key, _)| !t.iter().any(|(k, _)| k == key));
+        let shipped_list = shipped_tokens.filter(|t| !t.is_empty() && !omits_a_base_key(t));
+        let own_tokens = match shipped_list {
+            Some(t) => copy_own_tokens_last(t, &base_row_text, &base_identity),
+            None => base_tokens.clone(),
+        };
+        // The ingest folds a record's own-book `.MOD` row into its shipped list: that row is
+        // already read once, as the record's own tokens, when the list holds each of its tokens
+        // as many times over as the base row and the `.MOD` row state it together.
+        let count = |list: &[(String, String)], tok: &(String, String)| list.iter().filter(|t| *t == tok).count();
+        let already_folded = |mod_tokens: &[(String, String)]| {
+            shipped_list.is_some_and(|shipped| {
+                !mod_tokens.is_empty() && mod_tokens.iter().all(|tok| count(shipped, tok) >= count(&base_tokens, tok) + count(mod_tokens, tok))
+            })
         };
         if let Some(r) = base_ref {
             out.own_rows.insert(r);
@@ -996,9 +1153,15 @@ impl PinnedTree {
         // dropped the class's continuation rows, level lines and `.MOD` rows -- its prerequisites,
         // class skills and `ABILITY:` grants (SD-36 F1c-3; 21 of 189 class records, e.g. Golden
         // Legionnaire's `ABILITY:Internal|AUTOMATIC|Weapon Prof ~ ...`, `ag_classes.lst:140`).
-        let key_u = if family == FileFamily::Class
-            && base_row_text.trim_start().to_ascii_uppercase().starts_with("CLASS:")
-            && !base_identity.key.is_empty()
+        // Any other family keyed on that codex-named key is found the same way: another book's
+        // `.MOD` row names the real record (`Gozreh's Trident.MOD`, `aco_spells_isg.lst:19`).
+        let own_name_key = !base_identity.key.is_empty()
+            && matches!(base_identity.shape, RowShape::Plain | RowShape::Copy(_))
+            && super::is_codex_placeholder_key(key);
+        let key_u = if own_name_key
+            || (family == FileFamily::Class
+                && base_row_text.trim_start().to_ascii_uppercase().starts_with("CLASS:")
+                && !base_identity.key.is_empty())
         {
             base_identity.key.clone()
         } else {
@@ -1044,8 +1207,14 @@ impl PinnedTree {
             FileFamily::Companion => FileFamily::Ability,
             other => other,
         };
-        for r in self.mods_for(mod_family, &cat_u, &key_u) {
-            let (_, tokens) = tokenize_row(self.row_text(*r));
+        // A record with no category (no corpus record, e.g. a race trait) is keyed by the
+        // `CATEGORY:` its own plain row states, the category its `.MOD` rows name.
+        let mod_cat = if cat_u.is_empty() && matches!(base_identity.shape, RowShape::Plain | RowShape::Copy(_)) { &base_identity.category } else { &cat_u };
+        for r in self.mods_for(mod_family, mod_cat, &key_u) {
+            let (_, mut tokens) = tokenize_row(self.row_text(*r));
+            if already_folded(&tokens) {
+                tokens.clear(); // still cited; its tokens are the record's own
+            }
             out.rows.push(ClosureRow { cite: self.cite(*r), row: Some(*r), tokens, kind: ClosureRowKind::Mod, level_gate: None });
         }
         out
@@ -1053,24 +1222,58 @@ impl PinnedTree {
 }
 
 #[cfg(test)]
-mod tests {
+pub(crate) mod tests {
     use super::*;
 
     /// SD-37 E1.3: the Pathfinder 1e registry entries are the paths the converter has always
-    /// read (one book subtree, thirteen extra book dirs). E3.4: Starfinder registers no subtree;
-    /// it is read through its converted books' `.pcc` (`system_books::CONVERTED_BOOKS`), so a
-    /// missing checkout is refused naming the `.pcc` -- never converted from Pathfinder's books.
+    /// read: the one book table holds 45 books, 20 of them outside the one book subtree. E3.4:
+    /// Starfinder registers no subtree; it is read through its converted books' `.pcc`
+    /// (`system_books::CONVERTED_BOOKS`), so a missing checkout is refused naming the `.pcc` --
+    /// never converted from Pathfinder's books.
     #[test]
     fn the_book_subtree_is_keyed_by_game_system() {
         assert_eq!(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e), &["pathfinder/paizo/roleplaying_game"]);
-        assert_eq!(EXTRA_BOOK_DIRS.books(GameSystem::Pathfinder1e).len(), 13);
-        assert!(EXTRA_BOOK_DIRS.books(GameSystem::Pathfinder1e).iter().all(|d| d.starts_with("pathfinder/")));
+        let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
+        // + 8 batch 3 books, + 9 batch 4 books.
+        assert_eq!(table.len(), 178); // + 11 STC-50 batch 1 books, + 7 batch 2 books; 42 + monster_hunters_handbook + animal_archive + martial_arts_handbook + advanced_class_origins
+        // + occult_origins + haunted_heroes_handbook + heroes_of_golarion + blood_of_the_beast
+        assert!(table.iter().all(|d| d.starts_with("pathfinder/")));
+        let ids: Vec<String> = table.iter().map(|d| system_books::pathfinder_book_id(d)).collect();
+        assert!(ids.windows(2).all(|w| w[0] < w[1]), "rows sorted by book id, no id twice: {ids:?}");
+        let outside = table.iter().filter(|d| !d.starts_with("pathfinder/paizo/roleplaying_game/")).count();
+        // + 8 batch 3 books (player_companion), + 9 batch 4 books (player_companion).
+        assert_eq!(outside, 153); // + 11 STC-50 batch 1 books (campaign_setting), + 7 batch 2 books; + advanced_class_origins, occult_origins, haunted_heroes_handbook, heroes_of_golarion, blood_of_the_beast (player_companion)
+        for other in GameSystem::ALL.into_iter().filter(|s| *s != GameSystem::Pathfinder1e) {
+            assert!(system_books::BOOK_DIRS.books(other).is_empty(), "{other}");
+        }
         assert!(BOOKS_RELATIVE.books(GameSystem::Starfinder1e).is_empty());
         let err = match PinnedTree::load_for(GameSystem::Starfinder1e, Path::new("/nonexistent")) {
             Ok(_) => panic!("a missing Starfinder checkout must not load"),
             Err(e) => e,
         };
         assert!(err.contains("starfinder/paizo/core/_starfinder_core_rulebook.pcc"), "{err}");
+    }
+
+    /// Before the one table, every child of the book subtree was read, so a folder added under
+    /// it at a pin move was converted silently. Now only table rows are read, so a pin move that
+    /// adds one fails here, loudly, until the folder is a row (or ruled out). Skips, never
+    /// false-passes, when the pinned checkout is absent.
+    #[test]
+    fn every_folder_of_the_book_subtree_is_a_row_of_the_book_table() {
+        let root = corpus_root();
+        let subtree = root.join(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0]);
+        let Ok(entries) = std::fs::read_dir(&subtree) else {
+            eprintln!("skipping: no pinned PCGen corpus checkout at {root:?}");
+            return;
+        };
+        let table = system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e);
+        let missing: Vec<String> = entries
+            .flatten()
+            .filter(|e| e.path().is_dir())
+            .map(|e| format!("{}/{}", BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0], e.file_name().to_string_lossy()))
+            .filter(|dir| !table.contains(&dir.as_str()))
+            .collect();
+        assert!(missing.is_empty(), "book folders that are not rows of system_books::BOOK_DIRS: {missing:?}");
     }
 
     /// SD-37 E3.4: the Starfinder game mode's `ACTYPE:EAC` / `ACTYPE:KAC` rows are read as the
@@ -1133,7 +1336,7 @@ mod tests {
     /// A `PinnedTree` built directly from in-memory lines (no corpus checkout on disk), for
     /// indexer unit tests that must not pay the ~75s cold build / whole-tree-load cost the live
     /// oracle checkout carries.
-    fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
+    pub(crate) fn tree_from_lines(files: Vec<(&str, Vec<&str>)>) -> PinnedTree {
         let mut tree = PinnedTree {
             system: GameSystem::Pathfinder1e,
             root: PathBuf::new(),
@@ -1158,13 +1361,27 @@ mod tests {
             level_lines: BTreeMap::new(),
             fact_index: BTreeMap::new(),
             pfs_base_keys: BTreeSet::new(),
+            pfs_mod_index: BTreeMap::new(),
             ability_category_parent: BTreeMap::new(),
             ability_category_type: BTreeMap::new(),
             ability_category_pool: BTreeMap::new(),
             armor_class_split: BTreeMap::new(),
+            foreign: ForeignRows::default(),
         };
         tree.build_indexes();
         tree
+    }
+
+    #[test]
+    fn an_overlay_rows_tokens_leave_only_as_the_whole_run() {
+        let t = |k: &str, v: &str| (k.to_string(), v.to_string());
+        let mut tokens = vec![t("KEY", "Brew"), t("ABILITY", "FEAT|VIRTUAL|Brew Potion"), t("DESC", "x"), t("ABILITY", "FEAT|AUTOMATIC|Extra Bombs"), t("REMOVE", "FEAT|Brew Potion")];
+        let run = vec![t("DESC", "x"), t("ABILITY", "FEAT|AUTOMATIC|Extra Bombs"), t("REMOVE", "FEAT|Brew Potion")];
+        assert!(super::remove_last_run(&mut tokens, &run));
+        assert_eq!(tokens, vec![t("KEY", "Brew"), t("ABILITY", "FEAT|VIRTUAL|Brew Potion")]);
+        // A run the tokens hold only in part is left alone.
+        assert!(!super::remove_last_run(&mut tokens, &[t("KEY", "Brew"), t("DESC", "x")]));
+        assert_eq!(tokens.len(), 2);
     }
 
     /// SD-36 Epic F1-1 -- the closure-indexer silent miss (`epic-f-class-completion.md` §0.3):
@@ -1307,7 +1524,7 @@ mod tests {
     /// row (real corpus shape, `abilities_rowpg.lst:24`) is the record that OWNS
     /// `WinterWitchLVL` -- no `CLASS:Winter Witch` row exists ANYWHERE in the pinned tree (the
     /// Reign of Winter Player's Guide that carries one is an Adventure Path book, outside both
-    /// `BOOKS_RELATIVE` and `EXTRA_BOOK_DIRS`) -- so this row must stay indexed: excluding it
+    /// `system_books::BOOK_DIRS`) -- so this row must stay indexed: excluding it
     /// turns `WinterWitchLVL` into a name DEFINEd nowhere in the tree, which `resolve_variable`
     /// (`ctx.rs`) reads as C1(c) (undefined -> `Const(0)` + an `undefined-variables` defect),
     /// flattening `inner_sea_gods:ability:winter_witch#bonus1`'s caster-level bonus from
@@ -1329,5 +1546,158 @@ mod tests {
             1,
             "no CLASS:Winter Witch row exists anywhere in the pinned tree -- this Aligned Class row is the ONLY declarer, so it must stay indexed: {rows:?}"
         );
+    }
+
+    /// A record that holds no full token list, given only the tokens of one key (an item's
+    /// `SPELLS:` line), reads its whole base row as it did before: the list does not stand for
+    /// the row, so the row's bonuses, grants and description stay. A full shipped list still
+    /// replaces the row.
+    #[test]
+    fn a_shipped_list_that_omits_a_key_of_its_base_row_reads_the_base_row() {
+        let row = "Holy Blade\tTYPE:Weapon\tBONUS:VAR|SR|5\tSPELLS:Magic Item|TIMES=1|Dispel Magic\tDESC:A sword.";
+        let tree = tree_from_lines(vec![("cr_equip.lst", vec![row])]);
+        let own = |shipped: &[(&str, &str)]| {
+            let shipped: Vec<(String, String)> = shipped.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+            tree.closure("cr_equip.lst", 1, Some(&shipped), "", "Holy Blade", None).rows[0].tokens.clone()
+        };
+        assert_eq!(own(&[("SPELLS", "Magic Item|TIMES=1|Dispel Magic")]), tokenize_row(row).1);
+        let full = [("TYPE", "Weapon"), ("BONUS", "VAR|SR|5"), ("SPELLS", "Magic Item|TIMES=1|Dispel Magic"), ("DESC", "[redacted PI]")];
+        assert_eq!(own(&full), full.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect::<Vec<_>>());
+    }
+
+    /// A shipped token list that already holds a `.MOD` row's tokens (the ingest folded its own
+    /// book's `.MOD` row into the record) does not get that row a second time: the item's
+    /// bonus and description are read once. A `.MOD` row the shipped list does not hold (another
+    /// book's printing of the same item) still applies.
+    #[test]
+    fn a_mod_row_the_shipped_list_already_holds_is_read_once() {
+        let base = "Leather Armor (Base)\tTYPE:Armor\tACCHECK:-1";
+        let copy = "Leather Armor (Base).COPY=Red Armor\tEQMOD:Special Ability ~ +1 ~ Armor\tVISIBLE:YES";
+        let modr = "Red Armor.MOD\tTYPE:Magic\tBONUS:SITUATION|Bluff=Feint|5|TYPE=Competence\tDESC:Red.";
+        let tree = tree_from_lines(vec![("isg_equip.lst", vec![base, copy, modr])]);
+        let bonus_rows = |shipped: Option<&[(String, String)]>| -> usize {
+            tree.closure("isg_equip.lst", 2, shipped, "", "Red Armor", None)
+                .rows
+                .iter()
+                .filter(|r| r.tokens.iter().any(|(k, v)| k == "BONUS" && v.starts_with("SITUATION")))
+                .count()
+        };
+        let folded: Vec<(String, String)> = [("TYPE", "Magic"), ("DESC", "Red."), ("BONUS", "SITUATION|Bluff=Feint|5|TYPE=Competence"), ("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")]
+            .iter()
+            .map(|(k, v)| (k.to_string(), v.to_string()))
+            .collect();
+        assert_eq!(bonus_rows(Some(&folded)), 1, "the folded .MOD row is read once");
+        let own_only: Vec<(String, String)> = [("EQMOD", "Special Ability ~ +1 ~ Armor"), ("VISIBLE", "YES")].iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        assert_eq!(bonus_rows(Some(&own_only)), 1, "a .MOD row the list does not hold still applies");
+        assert_eq!(bonus_rows(None), 1);
+    }
+
+    /// A record whose own row is a `.MOD` row reads the plain row it modifies first, as PCGen does:
+    /// a race's `Racial Traits ~ <race>` record is converted from its `.MOD` row, and the plain row
+    /// holds the race's identity template. Every `.MOD` row of the key attaches, the record's own once.
+    #[test]
+    fn a_mod_rows_plain_target_is_read_first() {
+        let plain = "Racial Traits ~ Human\tCATEGORY:Internal\tTEMPLATE:Race ~ Human";
+        let own = "CATEGORY=Internal|Racial Traits ~ Human.MOD\tDEFINE:Human_ReplaceSize|0";
+        let other = "CATEGORY=Internal|Racial Traits ~ Human.MOD\tBONUS:VAR|Human_ReplaceSize|1";
+        let tree = tree_from_lines(vec![("human_abilities_race.lst", vec![plain]), ("human_abilities_globalvar.lst", vec![own, other])]);
+        let target = tree.mod_target("human_abilities_globalvar.lst", 1, "Racial Traits ~ Human").expect("the plain row");
+        assert!(tree.mod_target("human_abilities_globalvar.lst", 1, "Fiery Body").is_none(), "a row of another key is not the record's");
+        assert_eq!(tree.cite(target), "human_abilities_race.lst:1");
+        let closure = tree.closure("human_abilities_race.lst", 1, None, "", "Racial Traits ~ Human", None);
+        let cites: Vec<&str> = closure.rows.iter().map(|r| r.cite.as_str()).collect();
+        assert_eq!(cites, ["human_abilities_race.lst:1", "human_abilities_globalvar.lst:1", "human_abilities_globalvar.lst:2"]);
+        assert!(closure.rows[0].tokens.iter().any(|(k, v)| k == "TEMPLATE" && v == "Race ~ Human"));
+        assert!(tree.mod_target("human_abilities_race.lst", 1, "Racial Traits ~ Human").is_none(), "a plain row modifies nothing");
+    }
+
+    /// A support file's `.MOD` row modifies a row of a book the converter does not convert (the
+    /// book its `.pcc` line names by `PRECAMPAIGN:...,INCLUDES=`): that book's plain row is read
+    /// first, as for a plain row in the tree, cited by its own path; none of its rows is in the tree.
+    #[test]
+    fn a_mod_rows_plain_target_in_an_unconverted_book_is_read_first() {
+        let plain = "Divert Harm\tCATEGORY:FEAT\tTYPE:General\tBONUS:COMBAT|AC|1";
+        let own = "CATEGORY=FEAT|Divert Harm.MOD\tTYPE:StyleCombatFeat";
+        let mut tree = tree_from_lines(vec![("botb/support/botb_feats_bog.lst", vec![own])]);
+        tree.foreign = ForeignRows::index([LstFile {
+            rel_path: "bog/bog_feats.lst".into(),
+            book: "bog".into(),
+            family: file_family("bog_feats.lst"),
+            is_pfs: false,
+            lines: vec!["# a comment".into(), plain.into()],
+        }]);
+        assert!(tree.mod_target("botb/support/botb_feats_bog.lst", 1, "Divert Harm").is_none(), "no plain row in the tree");
+        assert_eq!(tree.mod_target_cite("botb/support/botb_feats_bog.lst", 1, "Divert Harm"), Some(("bog/bog_feats.lst".to_string(), 2)));
+        assert_eq!(tree.mod_target_cite("botb/support/botb_feats_bog.lst", 1, "Fiery Body"), None, "a row of another key is not the record's");
+        assert!(tree.file_index("bog/bog_feats.lst").is_none(), "the unconverted book's rows stay out of the tree");
+        let closure = tree.closure("bog/bog_feats.lst", 2, None, "", "Divert Harm", None);
+        let cites: Vec<&str> = closure.rows.iter().map(|r| r.cite.as_str()).collect();
+        assert_eq!(cites, ["bog/bog_feats.lst:2", "botb/support/botb_feats_bog.lst:1"]);
+        assert!(closure.rows[0].tokens.iter().any(|(k, v)| k == "BONUS" && v == "COMBAT|AC|1"), "{:?}", closure.rows[0]);
+    }
+
+    /// The campaigns a book's `.pcc` requires: every `INCLUDES=` of a `PRECAMPAIGN:` clause, on a
+    /// line of its own or on an include line; a negated clause requires nothing.
+    #[test]
+    fn a_pcc_names_the_campaigns_it_requires() {
+        let pcc = "CAMPAIGN:Book A\nPRECAMPAIGN:1,INCLUDES=Core Book\n\
+                   ABILITY:support/botb_feats_bog.lst|PRECAMPAIGN:1,INCLUDES=Book B\n\
+                   ABILITY:support/x.lst|PRECAMPAIGN:2,INCLUDES=Book C,INCLUDES=Book D\n\
+                   ABILITY:support/y.lst|!PRECAMPAIGN:1,INCLUDES=Not Read";
+        assert_eq!(
+            required_campaigns(pcc),
+            ["Core Book", "Book B", "Book C", "Book D"].map(String::from).to_vec()
+        );
+        assert_eq!(campaign_name("SOURCELONG:x\nCAMPAIGN:Book B\tRANK:5\n"), Some("Book B".to_string()));
+    }
+
+    /// The lane tool's `needs` (`scripts/book_lane.py`) reads the same campaigns from a book's
+    /// `.pcc` files as [`required_campaigns`], on every row of the book table. Skips, never
+    /// false-passes, when the pinned checkout is absent.
+    #[test]
+    fn the_lane_tool_reads_the_same_required_campaigns_on_every_held_book() {
+        let root = corpus_root();
+        if !root.join(BOOKS_RELATIVE.books(GameSystem::Pathfinder1e)[0]).is_dir() {
+            eprintln!("skipping: no pinned PCGen corpus checkout at {root:?}");
+            return;
+        }
+        let repo = crate::repo_root();
+        let mut compared = 0;
+        for rel in system_books::BOOK_DIRS.books(GameSystem::Pathfinder1e) {
+            let dir = root.join(rel);
+            let mut pccs: Vec<PathBuf> = std::fs::read_dir(&dir).unwrap().flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "pcc")).collect();
+            pccs.sort();
+            let mut want: Vec<String> = Vec::new();
+            for name in pccs.iter().flat_map(|p| required_campaigns(&std::fs::read_to_string(p).unwrap())) {
+                if !want.contains(&name) {
+                    want.push(name);
+                }
+            }
+            let out = std::process::Command::new("python3")
+                .arg(repo.join("scripts/book_lane.py"))
+                .args(["needs", rel])
+                .env("PCGEN_CORPUS_ROOT", &root)
+                .output()
+                .expect("python3 runs the lane tool");
+            assert!(out.status.success(), "book_lane.py needs {rel}: {}", String::from_utf8_lossy(&out.stderr));
+            let got: Vec<String> = String::from_utf8_lossy(&out.stdout).lines().map(|l| l.split('\t').next().unwrap_or("").to_string()).collect();
+            assert_eq!(got, want, "{rel}");
+            compared += 1;
+        }
+        assert!(compared > 40, "compared only {compared} books");
+    }
+
+    /// A record whose name is product identity ships a codex-named key; another
+    /// book's `.MOD` row names the real spell and must still attach, matched on the name the
+    /// record's own base row declares (as for classes), for every family.
+    #[test]
+    fn a_mod_row_attaches_to_a_record_keyed_by_a_codex_named_key() {
+        let base = "Sea God's Trident\tTYPE:Divine\tCLASSES:Cleric=2";
+        let modr = "Sea God's Trident.MOD\tCLASSES:Bloodrager=2";
+        let tree = tree_from_lines(vec![("isg_spells.lst", vec![base]), ("aco_spells_isg.lst", vec![modr])]);
+        let closure = tree.closure("isg_spells.lst", 1, None, "", "Codex-Named Unit (spell_isg_spells_lst_1)", None);
+        let mods: Vec<&ClosureRow> = closure.rows.iter().filter(|r| r.kind == ClosureRowKind::Mod).collect();
+        assert_eq!(mods.len(), 1, "the .MOD row attaches: {:?}", closure.rows);
+        assert_eq!(mods[0].cite, "aco_spells_isg.lst:1");
     }
 }

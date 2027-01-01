@@ -27,6 +27,8 @@
 #                   and /tmp: the per-agent convention the SD-29 operating
 #                   discipline mandates, whose dirs are orphaned whenever an
 #                   agent dies or is stopped before its own cleanup runs.
+#                   And the per-tree build folders under $HOME/cargo-target
+#                   (never `release-check`; kept while their tree exists).
 #   verify-logs    Stale scripts/verify.sh log directories under /tmp
 #                   (codex-verify-XXXXXX).
 #   worktrees      git worktrees whose branch is merged into develop or
@@ -83,6 +85,8 @@
 #   scripts/reclaim.sh --workspace-root <p> --orphan-tmp-root <p>
 #                                         # override the codex-target-* scan
 #                                         # roots (defaults: ~/workspace, /tmp)
+#   scripts/reclaim.sh --cargo-target-root <p>
+#                                         # the per-tree build folders (default ~/cargo-target)
 #   scripts/reclaim.sh --help
 #
 # Records every --apply run that actually reclaims bytes, and records it as the
@@ -129,6 +133,7 @@ CACHE_ROOT="${RECLAIM_CACHE_ROOT:-$HOME/.cache}"
 VERIFY_TMP_ROOT="${RECLAIM_VERIFY_TMP_ROOT:-${TMPDIR:-/tmp}}"
 WORKSPACE_ROOT="${RECLAIM_WORKSPACE_ROOT:-$HOME/workspace}"
 ORPHAN_TMP_ROOT="${RECLAIM_ORPHAN_TMP_ROOT:-/tmp}"
+CARGO_TARGET_ROOT="${RECLAIM_CARGO_TARGET_ROOT:-$HOME/cargo-target}"
 DEVELOP_REF="${RECLAIM_DEVELOP_REF:-origin/develop}"
 
 ALL_CATEGORIES=(cargo-target verify-logs worktrees branches)
@@ -164,6 +169,9 @@ while [[ $# -gt 0 ]]; do
         --orphan-tmp-root)
             [[ $# -ge 2 ]] || { printf 'reclaim.sh: --orphan-tmp-root needs a path\n' >&2; exit 2; }
             ORPHAN_TMP_ROOT="$2"; shift ;;
+        --cargo-target-root)
+            [[ $# -ge 2 ]] || { printf 'reclaim.sh: --cargo-target-root needs a path\n' >&2; exit 2; }
+            CARGO_TARGET_ROOT="$2"; shift ;;
         --develop-ref)
             [[ $# -ge 2 ]] || { printf 'reclaim.sh: --develop-ref needs a ref\n' >&2; exit 2; }
             DEVELOP_REF="$2"; shift ;;
@@ -559,6 +567,31 @@ reclaim_cargo_target() {
         done < <(find "$root" -maxdepth 1 -type d -name 'codex-target-*' -print0 2>/dev/null)
     done
     say "    considered $candidates codex-target-* candidate(s) under $WORKSPACE_ROOT and $ORPHAN_TMP_ROOT"
+
+    # Pass 3: one build folder per agent per tree under $HOME/cargo-target (AGENTS.md "Concurrency and
+    # Measurement"). `release-check` is permanent and never a candidate. A folder whose `.source-tree`
+    # (written by verify.sh) names a tree that still exists is kept; the folder of a removed (merged)
+    # tree, or one with no record, goes through the same liveness and age ladder as above.
+    local src
+    candidates=0
+    if [[ -d "$CARGO_TARGET_ROOT" ]]; then
+        while IFS= read -r -d '' dir; do
+            [[ "$(basename -- "$dir")" == release-check ]] && continue
+            src=$(head -n1 "$dir/.source-tree" 2>/dev/null)
+            if [[ -n "$src" && -d "$src" ]]; then
+                SKIPPED_LINES+=("cargo-target  $dir  SKIPPED (its tree $src still exists)")
+                continue
+            fi
+            real=$(cd -- "$dir" 2>/dev/null && pwd -P) || real="$dir"
+            [[ "$seen" == *"|$real|"* ]] && continue
+            seen="$seen|$real|"
+            candidates=$(( candidates + 1 ))
+            consider_cargo_target_dir "$real" 1
+        done < <(find "$CARGO_TARGET_ROOT" -mindepth 1 -maxdepth 1 -type d -print0 2>/dev/null)
+    else
+        say "    (root does not exist, skipping: $CARGO_TARGET_ROOT)"
+    fi
+    say "    considered $candidates build folder(s) under $CARGO_TARGET_ROOT"
 }
 
 # ---------------------------------------------------------------------------

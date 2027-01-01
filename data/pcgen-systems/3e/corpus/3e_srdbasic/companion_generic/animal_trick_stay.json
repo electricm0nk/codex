@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "Animal Trick ~ Stay",
+    "name": "Stay",
+    "description": "The animal stays in place, waiting for you to return. It does not challenge other creatures that come by, though it still defends itself if it needs to.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Trick ~ Stay"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick"
+      },
+      {
+        "key": "DESC",
+        "value": "The animal stays in place, waiting for you to return. It does not challenge other creatures that come by, though it still defends itself if it needs to."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_companions.lst",
+    "sha256": "7328294c29e238a454e9b51091b4d2c6943fb24d1e97429a3713542ead554349",
+    "line": 83,
+    "record_key": "Animal Trick ~ Stay"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

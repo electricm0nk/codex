@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_modifier_spycraft_book_spycraft_gadget_mods_lst_79)",
+    "name": "Codex-Named Unit (equipment_modifier_spycraft_book_spycraft_gadget_mods_lst_79)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.145"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gadget_mods.lst",
+    "sha256": "370f89a6e0047eb27aa8f5b143f7ac2eacd32030231775e747dee64efa2bda42",
+    "line": 79,
+    "record_key": "Codex-Named Unit (equipment_modifier_spycraft_book_spycraft_gadget_mods_lst_79)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_book:spycraft_gadget_mods.lst:79"
+  }
+}

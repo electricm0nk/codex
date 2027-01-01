@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wendo Domain ~ Crocodile",
+    "name": "Crocodile Domain",
+    "class": "Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wendo Domain ~ Crocodile"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WendoDomainChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Crocodile Domain ~ Familiar|Crocodile Domain ~ Death Roll"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCrocodileLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCrocodileDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainCrocodileTimes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCrocodileLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCrocodileDC|10+(DomainCrocodileLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainCrocodileTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Medium=1|Touch of the Sea|Medium=2|Savage Maw|Medium=3|Water Walk|Medium=4|Strong Jaw|Medium=5|Legend Lore|Medium=6|Owl's Wisdom (Mass)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_fap.lst",
+    "sha256": "768818e4f0bd2844795acb45d7cc2b106e1ef54cea60bc118803c9180bd91138",
+    "line": 5,
+    "record_key": "Wendo Domain ~ Crocodile"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

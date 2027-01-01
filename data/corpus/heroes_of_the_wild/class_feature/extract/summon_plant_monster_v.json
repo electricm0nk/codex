@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Extract ~ Summon Plant Monster V",
+    "name": "Summon Plant Monster V",
+    "class": "Alchemist",
+    "description": "This extract acts as summon monster V. Using this extract takes 1 round, and the creature summoned must be placed in a space adjacent to the horticulturist. The horticulturist can't use this extract to summon any of the elementals or outsiders listed on the spells' summoning tables. Creatures the horticulturist summons with this extract become creatures with the plant type (gaining low-light vision and immunity to mind-affecting effects, paralysis, poison, polymorph, sleep effects, and stun) rather than their normal type, but their attack bonuses, Hit Dice, saving throws, and skills don't change.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extract ~ Summon Plant Monster V"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Horticulturist Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "This extract acts as summon monster V. Using this extract takes 1 round, and the creature summoned must be placed in a space adjacent to the horticulturist. The horticulturist can't use this extract to summon any of the elementals or outsiders listed on the spells' summoning tables. Creatures the horticulturist summons with this extract become creatures with the plant type (gaining low-light vision and immunity to mind-affecting effects, paralysis, poison, polymorph, sleep effects, and stun) rather than their normal type, but their attack bonuses, Hit Dice, saving throws, and skills don't change."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Alchemist=5|Summon Monster V"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 25,
+    "record_key": "Extract ~ Summon Plant Monster V"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

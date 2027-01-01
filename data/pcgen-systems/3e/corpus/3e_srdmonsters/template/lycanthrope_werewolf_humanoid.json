@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Lycanthrope (Werewolf/Humanoid)",
+    "name": "Lycanthrope (Werewolf/Humanoid)",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonsterstemplates"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Lycanthrope (Affliction)"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Lycanthrope (Werewolf/Animal),Lycanthrope (Werewolf/Hybrid)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search,Spot,Listen|4"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Werewolf"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_templates.lst",
+    "sha256": "74d4e10374dde365b42aee85da34d87880e2446fecc6b41b4da374eca0cfc4f9",
+    "line": 94,
+    "record_key": "Lycanthrope (Werewolf/Humanoid)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

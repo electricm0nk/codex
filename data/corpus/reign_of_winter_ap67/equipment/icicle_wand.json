@@ -1,0 +1,87 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 2.0,
+    "description": "deals 1 extra point of cold damage, cast Ice Spears",
+    "key": "Icicle Wand",
+    "name": "Icicle Wand",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Dagger"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Ranged.Thrown.Simple.Specific.Piercing.Slashing.Dagger.Magic.Wand"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Wand"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|698.Special Quality ~ Masterwork ~ Weapon.Special Ability ~ Spell Effect / Spell Trigger|SPELLNAME[Ice Spears]SPELLLEVEL[3]CASTERLEVEL[5]CHARGES[50].Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "SPROP",
+        "value": "deals 1 extra point of cold damage, cast Ice Spears"
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_equip_magic_items.lst",
+    "record_key": "Icicle Wand",
+    "sha256": "c36c854a1daf56f092965164937ca3e82012ff69e5142da3ebfc5825f1ce8b45"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

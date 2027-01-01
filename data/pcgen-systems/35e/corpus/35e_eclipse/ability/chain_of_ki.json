@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chain of Ki",
+    "name": "Chain of Ki",
+    "description": "A martial arts technique with broad applications, this allows the use of a length of rope, cloth, or chain as a whip-like weapon without penalty. Such weapons inflict 1d4 (ribbons, string), 1d6 (rope, cloak, light chain, barbed whip), or 1d8 (spiked or heavy chain) points of damage and have reach.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "A martial arts technique with broad applications, this allows the use of a length of rope, cloth, or chain as a whip-like weapon without penalty. Such weapons inflict 1d4 (ribbons, string), 1d6 (rope, cloak, light chain, barbed whip), or 1d8 (spiked or heavy chain) points of damage and have reach."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.51"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 65,
+    "record_key": "Chain of Ki"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

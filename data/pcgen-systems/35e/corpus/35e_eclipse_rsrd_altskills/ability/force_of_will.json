@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L9 ~ Force of Will",
+    "name": "Force of Will",
+    "description": "+4 Effective Levels (in Eclipse: +4d8 HD, +4 all Saves, +4 BAB, +24 CP. The CP are invested in Immunity/Antimagic and Dispelling versus personally-maintained spells (Uncommon/ Minor/ Epic, 9 CP) and Luck with +6 Bonus Uses, 15 CP). (Only level seven, but the highest-level spell available in this category; the next step in the sequence would be level twelve).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L9 ~ Force of Will"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_09_Force of Will"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 Effective Levels (in Eclipse: +4d8 HD, +4 all Saves, +4 BAB, +24 CP. The CP are invested in Immunity/Antimagic and Dispelling versus personally-maintained spells (Uncommon/ Minor/ Epic, 9 CP) and Luck with +6 Bonus Uses, 15 CP). (Only level seven, but the highest-level spell available in this category; the next step in the sequence would be level twelve)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 491,
+    "record_key": "Innate Enchantment ~ L9 ~ Force of Will"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,87 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "[Ranger] Add a +1/4 bonus on initiative checks and Survival checks when the ranger is in a favored terrain.",
+    "key": "Favored Class Bonus ~ Ranger ~ Ghoran",
+    "name": "Favored Terrain Skill Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Ranger ~ Ghoran"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FavoredClassBonus.FavoredClassRanger"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Ranger"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsGhoran=true"
+      },
+      {
+        "key": "DESC",
+        "value": "[Ranger] Add a +1/4 bonus on initiative checks and Survival checks when the ranger is in a favored terrain."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Ultimate Wilderness Favored Bonus Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GhoranRangerSkillBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1 on initiative checks in favored terrain|GhoranRangerSkillBonus/4"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 188,
+    "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness/uw_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Ranger ~ Ghoran",
+    "sha256": "0c4ae15128009d48586ea7794a6aeae96d492e10d49f8200529fca2dbb801284"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

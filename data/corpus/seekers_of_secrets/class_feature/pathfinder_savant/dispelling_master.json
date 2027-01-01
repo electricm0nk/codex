@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Dispelling Master",
+    "name": "Dispelling Master",
+    "class": "Pathfinder Savant",
+    "description": "You can spontaneously convert any prepared spell into dispel magic or greater dispel magic as a cleric converts prepared spells into cure spells.|PRESPELLCAST:MEMORIZE=Y You add dispel magic and greater dispel magic to your spell known.|PRESPELLCAST:MEMORIZE=N Every time you successfully use either of these spells to make a targeted dispel or counterspell, you heal hit points equal to the caster level of the effect dispelled or counterspelled.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Dispelling Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spontaneously convert any prepared spell into dispel magic or greater dispel magic as a cleric converts prepared spells into cure spells.|PRESPELLCAST:MEMORIZE=Y"
+      },
+      {
+        "key": "DESC",
+        "value": "You add dispel magic and greater dispel magic to your spell known.|PRESPELLCAST:MEMORIZE=N"
+      },
+      {
+        "key": "DESC",
+        "value": "Every time you successfully use either of these spells to make a targeted dispel or counterspell, you heal hit points equal to the caster level of the effect dispelled or counterspelled."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 36,
+    "record_key": "Pathfinder Savant ~ Dispelling Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

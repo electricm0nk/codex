@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { listKnownCampaigns } from '../boundary/campaignFolder/knownCampaigns';
 import { DM_KIND_FIELDS, DM_KIND_LABELS, DM_RECORD_KINDS, dmConsoleCampaigns, getDmRecords, type DmConsoleCampaign, type DmRecord, type DmRecordKind } from './dmRecordModel';
 import { buildDmConsoleView, nextSelectionForKind } from './dmConsoleModel';
+import { MarkdownField } from '../editor/MarkdownField';
 import { DM_LINK_LABELS, backlinksTo, createDmRecord, deleteDmRecord, linkDmRecords, unlinkDmRecords, updateDmRecord } from './dmRecordModel';
 import { linkCandidates, resolveLinks } from './dmLinksModel';
 import { historyFor } from './dmHistoryModel';
@@ -415,20 +416,24 @@ function RecordForm(props: {
         <span style={labelStyle}>One-line summary</span>
         <input value={draft.summary} onChange={(event) => set({ summary: event.target.value })} style={inputStyle} />
       </label>
-      {DM_KIND_FIELDS[draft.kind].map((spec) => (
-        <label key={spec.key}>
-          <span style={labelStyle}>{spec.label}</span>
-          {spec.multiline ? (
-            <textarea rows={5} value={draft.fields[spec.key] ?? ''} onChange={(event) => set({ fields: { ...draft.fields, [spec.key]: event.target.value } })} style={inputStyle} />
-          ) : (
+      {DM_KIND_FIELDS[draft.kind].map((spec) =>
+        spec.multiline ? (
+          // A div, not a label: a label would pass a click on its text to the editor toolbar's first button.
+          <div key={spec.key}>
+            <span style={labelStyle}>{spec.label}</span>
+            <MarkdownField label={spec.label} value={draft.fields[spec.key] ?? ''} onChange={(text) => set({ fields: { ...draft.fields, [spec.key]: text } })} />
+          </div>
+        ) : (
+          <label key={spec.key}>
+            <span style={labelStyle}>{spec.label}</span>
             <input value={draft.fields[spec.key] ?? ''} onChange={(event) => set({ fields: { ...draft.fields, [spec.key]: event.target.value } })} style={inputStyle} />
-          )}
-        </label>
-      ))}
-      <label>
+          </label>
+        ),
+      )}
+      <div>
         <span style={labelStyle}>Notes (Markdown)</span>
-        <textarea rows={10} value={draft.body} onChange={(event) => set({ body: event.target.value })} style={inputStyle} />
-      </label>
+        <MarkdownField label="Notes" value={draft.body} onChange={(body) => set({ body })} />
+      </div>
       {props.errors.map((error) => (
         <p key={error} style={{ color: 'var(--color-error)', margin: 0 }}>
           {error}

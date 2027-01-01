@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Bow of the Red Rainbow",
+    "name": "Bow of the Red Rainbow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Ranged.Standard.Piercing.Container.Projectile.Bow.Longbow.Composite"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "DISTNC.PLUS2W.QRII_FAVNEMES_WEAP.QRII_THRTSEEK_WEAP.WOOD"
+      },
+      {
+        "key": "RANGE",
+        "value": "110"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_equip.lst",
+    "sha256": "ca092517d1a8a0ba899fe87b0d7b60f8e1a205a03b73d268b6d141d4ae49b3fd",
+    "line": 42,
+    "record_key": "Bow of the Red Rainbow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

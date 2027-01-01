@@ -5,7 +5,7 @@
     "cost_gp": 82000.0,
     "description": "This smooth hickory or yew staff allows use of the following spells:\n* Fireball (1 charge)\n* Magic missile (1 charge)\n* Shatter (1 charge)\n* Ice storm (2 charges)\n* Wall of force (2 charges)\n* Chain lightning (3 charges)",
     "key": "Staff of Evocation",
-    "name": "Staff",
+    "name": "Staff of Evocation",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

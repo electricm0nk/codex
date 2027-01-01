@@ -1,0 +1,74 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "faiths_of_purity/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "faiths_of_purity",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 0,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Deadeye's Lore",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 1,
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Enhance Water",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Transform water into an alcoholic beverage, typically ale, beer, mead, or wine."
+    },
+    {
+      "key": "Hairline Fractures",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "You create momentary hairline fractures in a piece of stone or a creature with the earth subtype."
+    },
+    {
+      "key": "Haze of Dreams",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 1,
+      "description": "You fill an enemy's head with waking dreams, reducing the target's speet by half."
+    },
+    {
+      "key": "Sun Metal",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Target weapon ignites into flame that does not hurt the weapon or the wielder, but damages those hit by the weapon."
+    },
+    {
+      "key": "Tap Inner Beauty",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 1,
+      "description": "You gain a +2 insight bonus on all Charisma ability checks and Charisma-based skill checks."
+    },
+    {
+      "key": "Trail of the Rose",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 2,
+      "description": "Creates an illusory trail that can only be followed by your allies."
+    },
+    {
+      "key": "Weapons Against Evil",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Target weapons shed light and ignore the DR of some evil creatures."
+    }
+  ]
+}

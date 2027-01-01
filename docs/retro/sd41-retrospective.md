@@ -20,18 +20,18 @@ python3 scripts/retro.py summary --since 2026-11-12 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_5/E5.2/retro-summary.json` (`generated_at`
+`docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_5/E5.2/retro-summary.json` (`generated_at`
 `2026-11-17T04:39:40Z`; the log keeps growing, so a later re-run reads higher). The window also holds SD-40's
 closure tail (`sd40-*` actors); the SD-41 figures below are filtered by actor prefix `sd41-` (Python over
 `docs/retro/events/*.jsonl`, 943 shards, 0 invalid lines).
 
 **State at writing.** 55 of 58 `kanban.md` rows `complete`; the three that are not are E5.2 (this card) to E5.4,
-the closure chain (`cd docs/release/SD-41-gear-and-equipment-sets && awk -F'|' '{ gsub(/\\\|/, "") } $2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/ { print $2 }' kanban.md`
+the closure chain (`cd docs/stc/stc-41-gear-and-equipment-sets && awk -F'|' '{ gsub(/\\\|/, "") } $2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/ { print $2 }' kanban.md`
 -> ` E5.2 `, ` E5.3 `, ` E5.4 ` before this card's row moves; total `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` -> 58).
 The bundle ran 2026-11-12 to 2026-11-16 on `tranche-21`: 137 non-merge commits past the merge-base with
 `develop` (`git log --oneline --no-merges $(git merge-base origin/tranche-21 origin/develop)..origin/tranche-21 | awk 'END{print NR}'`
 -> 137 before this card's commit). The package launched with 23 cards
-(`git show 2fea61de8f:docs/release/SD-41-gear-and-equipment-sets/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'` -> 23)
+(`git show 2fea61de8f:docs/stc/stc-41-gear-and-equipment-sets/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'` -> 23)
 and closed with 58.
 
 ## What shipped
@@ -41,7 +41,7 @@ equipment sets and the projection, container loads, the carried-weapon entry poi
 quantities, the campaign mirror, 1,763 unpriced Market rows cut to 356 with every source tried listed) in Phase 1
 beside SD-40; the desktop backend (E2), the gear screen, Market and campaign dialog (E3), the print (E4), and the
 widest verify plus a clean `.deb` / AppImage (E5.1). The operator signed E4.G's three lines
-(`grep -c '^- \(Gear screen\|Inventory page\|Page 1 ([^)]*)\) — usable: yes' docs/release/SD-41-gear-and-equipment-sets/artifacts/epic_4/E4.G_cycle_receipt.md`
+(`grep -c '^- \(Gear screen\|Inventory page\|Page 1 ([^)]*)\) — usable: yes' docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_4/E4.G_cycle_receipt.md`
 -> 3), the gear screen "accepted without screen review" until the release build. 16 cards were discovered inside the
 run and finished (`awk -F'|' '/discovered by/ && $2 ~ /^ (C|E)[0-9]/ {print $2}' kanban.md` -> E1.13, E1.15, E2.8–E2.13,
 E3.7–E3.10, E3.12, E4.5, E4.6, E5.5); seven more came from operator requests mid-run (E1.12, E1.14, E3.6, E3.11,

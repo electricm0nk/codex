@@ -1,0 +1,159 @@
+{
+  "campaign": "FFG - Sorcery and Steam - Full Steampunk Campaign",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_weap_ranged.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_weaponprofs.lst"
+    ],
+    "not_enumerated": [
+      "sorcerysteam_weaponprofs_alt.lst"
+    ],
+    "not_ingested": {
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_weaponprofs_alt.lst": {
+        "rows": 14,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_classes_alt.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_equip_weap_ranged_alt.lst",
+      "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_weaponprofs_alt.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_sorcerysteam_alt",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 19,
+      "pcgen": 19
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 32,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "FFG - Sorcery and Steam - Source Book",
+      "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam.pcc",
+      "status": "held:3e_sorcerysteam"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_alt.pcc",
+  "rows": {
+    "mod_rows_as_records": 11,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "sorcerysteam_classes_alt.lst:100",
+        "sorcerysteam_classes_alt.lst:101",
+        "sorcerysteam_classes_alt.lst:102",
+        "sorcerysteam_classes_alt.lst:104",
+        "sorcerysteam_classes_alt.lst:106",
+        "sorcerysteam_classes_alt.lst:107",
+        "sorcerysteam_classes_alt.lst:108",
+        "sorcerysteam_classes_alt.lst:109",
+        "sorcerysteam_classes_alt.lst:110",
+        "sorcerysteam_classes_alt.lst:111",
+        "sorcerysteam_classes_alt.lst:112",
+        "sorcerysteam_classes_alt.lst:113",
+        "sorcerysteam_classes_alt.lst:114",
+        "sorcerysteam_classes_alt.lst:115",
+        "sorcerysteam_classes_alt.lst:116",
+        "sorcerysteam_classes_alt.lst:117",
+        "sorcerysteam_classes_alt.lst:118",
+        "sorcerysteam_classes_alt.lst:119",
+        "sorcerysteam_classes_alt.lst:120",
+        "sorcerysteam_classes_alt.lst:121",
+        "sorcerysteam_classes_alt.lst:122",
+        "sorcerysteam_classes_alt.lst:123",
+        "sorcerysteam_classes_alt.lst:50",
+        "sorcerysteam_classes_alt.lst:51",
+        "sorcerysteam_classes_alt.lst:52",
+        "sorcerysteam_classes_alt.lst:57",
+        "sorcerysteam_classes_alt.lst:58",
+        "sorcerysteam_classes_alt.lst:59",
+        "sorcerysteam_classes_alt.lst:60",
+        "sorcerysteam_classes_alt.lst:62",
+        "sorcerysteam_classes_alt.lst:63",
+        "sorcerysteam_classes_alt.lst:64",
+        "sorcerysteam_classes_alt.lst:65",
+        "sorcerysteam_classes_alt.lst:66",
+        "sorcerysteam_classes_alt.lst:67",
+        "sorcerysteam_classes_alt.lst:68",
+        "sorcerysteam_classes_alt.lst:69",
+        "sorcerysteam_classes_alt.lst:71",
+        "sorcerysteam_classes_alt.lst:72",
+        "sorcerysteam_classes_alt.lst:73",
+        "sorcerysteam_classes_alt.lst:74",
+        "sorcerysteam_classes_alt.lst:75",
+        "sorcerysteam_classes_alt.lst:76",
+        "sorcerysteam_classes_alt.lst:77",
+        "sorcerysteam_classes_alt.lst:78",
+        "sorcerysteam_classes_alt.lst:79",
+        "sorcerysteam_classes_alt.lst:80",
+        "sorcerysteam_classes_alt.lst:81",
+        "sorcerysteam_classes_alt.lst:82",
+        "sorcerysteam_classes_alt.lst:83",
+        "sorcerysteam_classes_alt.lst:84",
+        "sorcerysteam_classes_alt.lst:85",
+        "sorcerysteam_classes_alt.lst:86",
+        "sorcerysteam_classes_alt.lst:87",
+        "sorcerysteam_classes_alt.lst:88",
+        "sorcerysteam_classes_alt.lst:89",
+        "sorcerysteam_classes_alt.lst:90"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "sorcerysteam_classes_alt.lst:44",
+        "sorcerysteam_classes_alt.lst:46",
+        "sorcerysteam_classes_alt.lst:48",
+        "sorcerysteam_classes_alt.lst:96",
+        "sorcerysteam_classes_alt.lst:98"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 94
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_alt.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_alt.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_weaponprofs_alt.lst\"",
+      "what": "14 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/altpcc/sorcerysteam_weaponprofs_alt.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/3e/corpus/3e_sorcerysteam_alt -path '*_mod/*.json' | wc -l",
+      "what": "11 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "sorcerysteam_classes_alt.lst"
+    }
+  ]
+}

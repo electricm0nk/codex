@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Drider Cleric",
+    "name": "Drider Cleric",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Drider"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersDr-Dw"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 103,
+        "head": "CLASS:Drider Cleric",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Drider (Cleric)"
+          },
+          {
+            "key": "PRERACETYPE",
+            "value": "Aberration"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "CLASS:Drider Cleric",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "YES"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Spontaneous casting ~ Cure spells|PREABILITY:1,CATEGORY=Special Ability,Turn Undead"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Spontaneous casting ~ Inflict spells|PREABILITY:1,CATEGORY=Special Ability,Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Turn Undead|1|TYPE=ClassAbility"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase,TurnDamagePlusBase|classlevel()|TYPE=Level.REPLACE"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowExtraTurning|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowExtraTurning|0"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Cleric"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Basic Turning"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_classes_monsters_specific.lst",
+    "sha256": "20b8dfc1f80b59918109ceee4b2eb949cdaf735617357adb729692fc61988fb3",
+    "line": 101,
+    "record_key": "Drider Cleric"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

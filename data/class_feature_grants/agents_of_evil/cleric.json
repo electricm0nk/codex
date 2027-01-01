@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Appeaser ~ Aura",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 42
+    }
+  },
+  {
+    "key": "Appeaser ~ Channel Utility",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 42
+    }
+  },
+  {
+    "key": "Appeaser ~ Divine Apologist",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 42
+    }
+  },
+  {
+    "key": "Appeaser ~ Mollified Domain",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 42
+    }
+  },
+  {
+    "key": "Cleric ~ Channel Positive Energy",
+    "class": "Cleric",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 45
+    }
+  }
+]

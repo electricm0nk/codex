@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "3rd Degree Mastery - Cloudy Night",
+    "name": "3rd Degree Mastery - Cloudy Night",
+    "description": "The Cloudy Night School developed from a need for people who could do things the warrior classes were prohibited from doing, if not by law then by their own codes of behavior. Such things included espionage, murder, sabotage, and theft. The basis of Cloudy Night is very similar to Japanese ninjutsu (also called taijutsu) and Chinese an ch'i.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MartialArtsSchool"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,1st Degree Mastery - Cloudy Night"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "9,CATEGORY=FEAT,Acrobatic,Archaic Weapons Proficiency,Athletic,Combat Martial Arts,Deceptive,Defensive Martial Arts,Focused,Improved Combat Martial Arts,Martial Weapons Proficiency"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRESA:1,Improved Evasion%],[PREABILITY:1,CATEGORY=FEAT,Evasion]"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "6,Climb=7,Hide=7,Move Silently=7,Tumble=7,Bluff=4,Disguise=4"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "DESC",
+        "value": "The Cloudy Night School developed from a need for people who could do things the warrior classes were prohibited from doing, if not by law then by their own codes of behavior. Such things included espionage, murder, sabotage, and theft. The basis of Cloudy Night is very similar to Japanese ninjutsu (also called taijutsu) and Chinese an ch'i."
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|Spring Attack"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_schools.lst",
+    "sha256": "a6dbca59795b1077a768849ce02cab628ec29f47444cff7244d493b8cda0f9d6",
+    "line": 24,
+    "record_key": "3rd Degree Mastery - Cloudy Night"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

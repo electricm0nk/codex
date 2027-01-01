@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "First World Innovator ~ Limited Bombs",
+    "name": "Limited Bombs",
+    "class": "Alchemist",
+    "description": "A First World innovator can use a number of bombs per day equal to half his class level + his Intelligence modifier (minimum 1) per day. This ability alters the bombs class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First World Innovator ~ Limited Bombs"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.FirstWorldInnovatorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "A First World innovator can use a number of bombs per day equal to half his class level + his Intelligence modifier (minimum 1) per day. This ability alters the bombs class feature."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AlchemistBombTimes|-(AlchemistBombLVL-AlchemistBombLVL/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 13,
+    "record_key": "First World Innovator ~ Limited Bombs"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Survival",
+    "name": "Survival",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Standard.Base.Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Nature)|SynergyBonus|PRESKILL:1,Survival=5|TYPE=Synergy.STACK"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 101,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Underground"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 102,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "The Planes"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Natural environments"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Lost/Natural hazards"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "SITUATION",
+            "value": "Find or follow tracks"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.Standard.Base.Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Nature)|SynergyBonus|PRESKILL:1,Survival=5|TYPE=Synergy.STACK"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Underground"
+      },
+      {
+        "key": "SITUATION",
+        "value": "The Planes"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Natural environments"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Lost/Natural hazards"
+      },
+      {
+        "key": "SITUATION",
+        "value": "Find or follow tracks"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+    "sha256": "f3240ee4aaa13d9fb040303c8306db2e3d58513f4ad1a00356383db11355e316",
+    "line": 76,
+    "record_key": "Survival"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

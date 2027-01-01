@@ -1,0 +1,12 @@
+id	host	guest	sha	exit	seconds	reason	command
+20261206T065824Z-1634061	guest	test-01	aac8273fdf	1	19		--out /home/ubuntu/cargo-target/stc45-e7.1-smoke --only spell-catalog-open-and-search,spel
+20261206T065920Z-1635919	local	None	aac8273fdf	1	2529	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke --only spell-catalog-open-and-search,spel
+20261206T074145Z-1775819	local	None	aac8273fdf	1	212	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun --only sheet-spells-items-section-w
+20261206T074541Z-1785027	local	None	aac8273fdf	1	53	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-longwait --only sheet-spells-items-sectio
+20261206T075643Z-1820386	local	None	aac8273fdf	1	215	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun2 --only sheet-spells-items-section-
+20261206T080032Z-1827207	local	None	aac8273fdf	1	269	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-longwait --only sheet-spells-items-sectio
+20261206T080526Z-1835491	local	None	aac8273fdf	1	200	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-keep --only sheet-spells-items-section-wo
+20261206T080928Z-1842665	local	None	aac8273fdf	0	221	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun3 --only sheet-spells-items-section-
+20261206T081323Z-1850212	local	None	aac8273fdf	1	2568	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-final --only spell-catalog-open-and-searc
+20261206T090848Z-1995403	local	None	aac8273fdf	0	406	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-final-rerun --only sheet-abilities-repeat
+20261206T100520Z-2095077	local	None	aac8273fdf	0	2167	no guest configured	--out /home/ubuntu/cargo-target/stc45-e7.1-smoke-clean --only spell-catalog-open-and-searc

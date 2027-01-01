@@ -1,0 +1,28 @@
+#!/bin/bash
+# E1.MC timing driver: root then desktop, WARM (lane build folder already built), every kept E1 change on:
+# config profile (E1.9), build.rs (E1.10), sccache via scripts/compile-cache.sh (E1.1), mold via .cargo/config.toml (E1.2).
+export PATH="$HOME/.cargo/bin:$PATH"
+T=/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed
+L=/home/ubuntu/cargo-target/stc44-speed-logs/e1mc
+export CARGO_TARGET_DIR=/home/ubuntu/cargo-target/stc44-speed
+cd $T
+eval "$(bash scripts/fetch-pcgen-oracle.sh --check --quiet)" || { echo ORACLE_OFF_PIN >> $L/progress; exit 1; }
+[ -n "$PCGEN_CORPUS_ROOT" ] || { echo ORACLE_ENV_EMPTY >> $L/progress; exit 1; }
+source scripts/compile-cache.sh
+echo "RUSTC_WRAPPER=$RUSTC_WRAPPER sha=$(git rev-parse HEAD)" >> $L/progress
+( while true; do echo "$(date +%s) $(pgrep -x cargo | awk 'END{print NR}')"; sleep 15; done ) > $L/cargo-samples.txt 2>&1 &
+SAMPLER=$!
+quiet() { for i in $(seq 1 40); do n=$(pgrep -x cargo | awk 'END{print NR}'); [ "$n" = 0 ] && return 0; echo "$(date -u +%T) waiting, cargo=$n" >> $L/progress; sleep 60; done; return 1; }
+one() { # name suite
+  local name=$1 suite=$2
+  quiet || { echo "$name: box never quiet" > $L/$name.status; return; }
+  echo "$(date -u +%FT%TZ) start $name" >> $L/progress
+  env -u CARGO_PROFILE_TEST_OPT_LEVEL -u CARGO_PROFILE_TEST_DEBUG -u CARGO_PROFILE_DEV_DEBUG \
+    python3 scripts/test_timing.py run $suite --out $L/$name.json --tests-tsv $L/$name.tsv --log $L/$name.log
+  echo "$name exit=$?" > $L/$name.status
+  echo "$(date -u +%FT%TZ) end $name" >> $L/progress
+}
+one root-warm root
+one desktop-warm desktop
+kill $SAMPLER
+echo ALL_DONE >> $L/progress

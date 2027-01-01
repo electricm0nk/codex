@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:23Z",
+  "data": {
+    "key": "Sense Fey Portal",
+    "name": "Sense Fey Portal",
+    "description": "Sense the direction of any fey portal",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Druid=2"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Fey=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(400+(CASTERLEVEL*40))ft. radius circle"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      },
+      {
+        "key": "DESC",
+        "value": "Sense the direction of any fey portal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_spells.lst",
+    "sha256": "c2dac5acbd464e7f5cc6b2b931d9466065e370bd23cf2a4594a203dd39cc3c4a",
+    "line": 16,
+    "record_key": "Sense Fey Portal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

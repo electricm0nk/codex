@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Fire ~ The Inner Fire",
+    "name": "Path of Fire / The Inner Fire",
+    "description": "Inner Fire activates all bonus spell slots for one of the Witch's attributes up to his or her current level. This may seem powerful, and it is, but the magic comes with a vicious price: attempting to use this ability on magic beyond the character's control leads to nasty side effects. The user must choose a specific type of magic ~ e.g., Druidic, Sorcery, Wizardry and a source of spells ~ e.g., a bargain with a Nature spirit, an infusion of blood from a demon, a tome of ancient spells. The GM, of course, must let him or her get away with it. The user gains access to six spells of each level he or she can now cast. The Caster Level equals only half the character's level. The maximum level of spell which he or she may cast safely is equal to his or her level/4, rounded down. Attempts to exceed this require a Will save at a DC of ~ 12 + the number of levels until the spell could safely be cast. If the user succeeds, the spell goes off, but a failure on the check means that the caster must refer to the table below.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Fire ~ The Inner Fire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Inner Fire activates all bonus spell slots for one of the Witch's attributes up to his or her current level. This may seem powerful, and it is, but the magic comes with a vicious price: attempting to use this ability on magic beyond the character's control leads to nasty side effects. The user must choose a specific type of magic ~ e.g., Druidic, Sorcery, Wizardry and a source of spells ~ e.g., a bargain with a Nature spirit, an infusion of blood from a demon, a tome of ancient spells. The GM, of course, must let him or her get away with it. The user gains access to six spells of each level he or she can now cast. The Caster Level equals only half the character's level. The maximum level of spell which he or she may cast safely is equal to his or her level/4, rounded down. Attempts to exceed this require a Will save at a DC of ~ 12 + the number of levels until the spell could safely be cast. If the user succeeds, the spell goes off, but a failure on the check means that the caster must refer to the table below."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 710,
+    "record_key": "The Path of Fire ~ The Inner Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

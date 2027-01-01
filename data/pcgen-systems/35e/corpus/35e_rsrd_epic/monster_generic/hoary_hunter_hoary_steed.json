@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Hoary Hunter (Hoary Steed)",
+    "name": "Hoary Hunter (Hoary Steed)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,90"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Normal"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "NE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceSizeIsLong|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Jump|Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Air Walk|Astral Projection|Etherealness|Flight Maneuverability|Immunities|Immunity To Cold|Magic Circle Against Good|Misty Breath|Vulnerability To Fire"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Hoof,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,3d6|Bite,Weapon.Natural.Melee.Finesseable.Bludgeoning.Piercing.Slashing,*1,5d8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RaceSizeIsLong|0"
+      },
+      {
+        "key": "SR",
+        "value": "20"
+      },
+      {
+        "key": "DR",
+        "value": "5/Magic and Cold Iron"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Cold"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Cold"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "24,36"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(G-W)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=23|Discern Location,18+CHA|Fog Cloud,12+CHA|Hold Monster,15+CHA|Plane Shift,17+CHA|True Strike,11+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=23|Dimensional Anchor,14+CHA|Dispel Magic (Greater),16+CHA|Dominate Monster,19+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=23|Mage's Disjunction,19+CHA|Resurrection,17+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=23|Mount,11+CHA|Resurrection,17+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 66,
+    "record_key": "Hoary Hunter (Hoary Steed)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,6 @@
+verify --quick through the door at ec42a7be2f (door result 20261206T212330Z-1048580.json)
+SUMMARY
+  passed:  44  preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census corpus-sweep sheet-rules-check sf-sheet-rules-check
+
+RESULT: PASS (--quick subset only; run without --quick before merging)
+logs in /tmp/codex-verify-jEeWsk

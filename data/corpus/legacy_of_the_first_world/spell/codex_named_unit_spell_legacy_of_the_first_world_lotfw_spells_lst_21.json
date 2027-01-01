@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_legacy_of_the_first_world_lotfw_spells_lst_21)",
+    "school": null,
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_spells.lst",
+    "sha256": "d218a6d5332803d1aff5581355d594073b6c4b86e0b29fdf4d8a0fea3282c42c",
+    "line": 21,
+    "record_key": "Codex-Named Unit (spell_legacy_of_the_first_world_lotfw_spells_lst_21)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "legacy_of_the_first_world:lotfw_spells.lst:21"
+  }
+}

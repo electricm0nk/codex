@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Phase Door (Psionics)",
+    "name": "Phase Door",
+    "description": "Invisible passage through wood or stone",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Phase Door (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ethereal 5-ft. by 8-ft. opening, (CASTERLEVEL) ft. deep"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL/2) usages"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Invisible passage through wood or stone|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 533,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester creates an ethereal passage through wooden, plaster, or stone walls, but not other materials. The phase door is invisible and inaccessible to all creatures except the manifester, and only the manifester can use the passage. The manifester disappears when he or she enters the phase door and appears when he or she exits. If the manifester desires, he or she can take one other creature (Medium-size or smaller) through the door. This counts as two uses of the door. The door does not allow light, sound, psionic effects, or spell effects through it, nor can the manifester see through it without using it. True seeing psionics or magical effects reveal a phase door but do not allow its use. A phase door is subject to negate psionics. If anyone is within the passage when it is negated, he or she is harmlessly ejected out the nerest exit. A phase door can be made permanent with a incarnate power. The manifester can allow other creatures to use the phase door by setting some triggering condition for the door. Such conditions can be as simple or elaborate as desired. They can be based on a creature's name, identity, or alignment, but otherwise must be based on observable actions or qualities. Intangibles such as level, class, HD, and hit points don't qualify.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Phase Door (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=7"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ethereal 5-ft. by 8-ft. opening, (CASTERLEVEL) ft. deep"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL/2) usages"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Invisible passage through wood or stone|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester creates an ethereal passage through wooden, plaster, or stone walls, but not other materials. The phase door is invisible and inaccessible to all creatures except the manifester, and only the manifester can use the passage. The manifester disappears when he or she enters the phase door and appears when he or she exits. If the manifester desires, he or she can take one other creature (Medium-size or smaller) through the door. This counts as two uses of the door. The door does not allow light, sound, psionic effects, or spell effects through it, nor can the manifester see through it without using it. True seeing psionics or magical effects reveal a phase door but do not allow its use. A phase door is subject to negate psionics. If anyone is within the passage when it is negated, he or she is harmlessly ejected out the nerest exit. A phase door can be made permanent with a incarnate power. The manifester can allow other creatures to use the phase door by setting some triggering condition for the door. Such conditions can be as simple or elaborate as desired. They can be based on a creature's name, identity, or alignment, but otherwise must be based on observable actions or qualities. Intangibles such as level, class, HD, and hit points don't qualify.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 226,
+    "record_key": "Phase Door (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

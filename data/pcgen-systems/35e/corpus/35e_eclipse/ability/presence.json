@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Presence",
+    "name": "Presence",
+    "description": "(6 CP). With Presence, your character influences those around you. The base level extends to a 10-foot radius and can induce simple effects such as courage (immunity to fear), a -2 morale penalty, or some other specific effect similar to a L1 spell. &nl;10' Radius effect of the Selected Spell Effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Presence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Presence_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Presence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). With Presence, your character influences those around you. The base level extends to a 10-foot radius and can induce simple effects such as courage (immunity to fear), a -2 morale penalty, or some other specific effect similar to a L1 spell."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;10' Radius effect of the Selected Spell Effect."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Choose Spell Effect"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 638,
+    "record_key": "Presence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

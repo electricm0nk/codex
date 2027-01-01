@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Ancestor Mystery ~ Voice of the Grave",
+    "name": "Voice of the Grave",
+    "class": "Inquisitor",
+    "description": "You can speak with the dead, as per the spell, for %1 rounds per day. These rounds do not need to be consecutive.  The dead creature you question takea a -%2 penalty on its Will save to resist this effect.|RavenerHunterVoiceOfTheGraveRounds|RavenerHunterVoiceOfTheGravePenalty",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Ancestor Mystery ~ Voice of the Grave"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterAncestorRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterVoiceOfTheGraveRounds|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterVoiceOfTheGravePenalty|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can speak with the dead, as per the spell, for %1 rounds per day. These rounds do not need to be consecutive.  The dead creature you question takea a -%2 penalty on its Will save to resist this effect.|RavenerHunterVoiceOfTheGraveRounds|RavenerHunterVoiceOfTheGravePenalty"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterVoiceOfTheGraveRounds|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterVoiceOfTheGravePenalty|(InquisitorLVL/5)*2"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 400,
+    "record_key": "Ravener Hunter ~ Ancestor Mystery ~ Voice of the Grave"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

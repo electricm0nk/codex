@@ -1,0 +1,165 @@
+{
+  "campaign": "Mongoose - Encyclopaedia Arcane - Enchantment - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "enchantment_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_spells.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_templates.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_weap.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_potionsscrolls.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_rodsstaffswands.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equipmods.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_35e/enchantment_classes_35e.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilities_class.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilitycategories.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_enchantment",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 89,
+      "pcgen": 89
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {},
+      "held": 38,
+      "pcgen": 38
+    },
+    "template": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 188,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_35e/enchantment_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 2,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "enchantment_classes_35e.lst:16",
+        "enchantment_classes_35e.lst:17",
+        "enchantment_classes_35e.lst:18",
+        "enchantment_classes_35e.lst:19",
+        "enchantment_classes_35e.lst:20",
+        "enchantment_classes_35e.lst:21",
+        "enchantment_classes_35e.lst:22",
+        "enchantment_classes_35e.lst:23",
+        "enchantment_classes_35e.lst:24",
+        "enchantment_classes_35e.lst:25",
+        "enchantment_classes_35e.lst:33",
+        "enchantment_classes_35e.lst:34",
+        "enchantment_classes_35e.lst:35",
+        "enchantment_classes_35e.lst:36",
+        "enchantment_classes_35e.lst:37",
+        "enchantment_classes_35e.lst:38",
+        "enchantment_classes_35e.lst:39",
+        "enchantment_classes_35e.lst:40",
+        "enchantment_classes_35e.lst:41",
+        "enchantment_classes_35e.lst:42",
+        "enchantment_classes_35e.lst:50",
+        "enchantment_classes_35e.lst:51",
+        "enchantment_classes_35e.lst:52",
+        "enchantment_classes_35e.lst:53",
+        "enchantment_classes_35e.lst:54",
+        "enchantment_classes_35e.lst:55",
+        "enchantment_classes_35e.lst:56",
+        "enchantment_classes_35e.lst:57",
+        "enchantment_classes_35e.lst:58",
+        "enchantment_classes_35e.lst:59",
+        "enchantment_classes_35e.lst:67",
+        "enchantment_classes_35e.lst:68",
+        "enchantment_classes_35e.lst:69",
+        "enchantment_classes_35e.lst:70",
+        "enchantment_classes_35e.lst:71",
+        "enchantment_classes_35e.lst:72",
+        "enchantment_classes_35e.lst:73",
+        "enchantment_classes_35e.lst:74",
+        "enchantment_classes_35e.lst:75",
+        "enchantment_classes_35e.lst:76"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "enchantment_classes_35e.lst:13",
+        "enchantment_classes_35e.lst:15",
+        "enchantment_classes_35e.lst:30",
+        "enchantment_classes_35e.lst:32",
+        "enchantment_classes_35e.lst:47",
+        "enchantment_classes_35e.lst:49",
+        "enchantment_classes_35e.lst:64",
+        "enchantment_classes_35e.lst:66"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 238
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_35e/enchantment_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_35e/enchantment_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_abilitycategories.lst"
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     "cost_gp": 1700.0,
     "description": null,
     "key": "Companion Stone (Diplomacy)",
-    "name": "Companion Stone of [NAME]",
+    "name": "Companion Stone (Diplomacy)",
     "raw_bonus_chains": [
       {
         "qualifiers": [

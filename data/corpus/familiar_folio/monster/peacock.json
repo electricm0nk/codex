@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:05:01Z",
+  "data": {
+    "ability_keys": [
+      "familiar_folio:monster_ability:peacock_drift"
+    ],
+    "challenge_rating": "1/4",
+    "corpus_key": "Peacock",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "familiar_folio:monster:peacock",
+    "monster_class": "Animal:1",
+    "name": "Peacock",
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Talons"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Animal",
+    "size": "S",
+    "source_page": "p.27",
+    "speeds": [
+      {
+        "feet": 20,
+        "mode": "Walk"
+      },
+      {
+        "feet": 40,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": -4
+      },
+      {
+        "ability": "DEX",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -10
+      },
+      {
+        "ability": "WIS",
+        "amount": -4
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_races.lst",
+    "sha256": "2620ac77fb54b70a342b027f65891fd984e57f42e17848290d7512d598ecc4af",
+    "line": 13,
+    "record_key": "Peacock"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

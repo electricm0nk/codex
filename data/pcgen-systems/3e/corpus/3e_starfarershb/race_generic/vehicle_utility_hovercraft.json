@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Vehicle (Utility Hovercraft)",
+    "name": "Vehicle (Utility Hovercraft)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "TopSpd,25,Acc,3,Dec,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Pilot|-3|TYPE=Racial"
+      },
+      {
+        "key": "SAB",
+        "value": "Vehicle"
+      },
+      {
+        "key": "SAB",
+        "value": "Hardness 10"
+      },
+      {
+        "key": "SAB",
+        "value": "Stealth 4"
+      },
+      {
+        "key": "SAB",
+        "value": "Fuel 250"
+      },
+      {
+        "key": "SAB",
+        "value": "Cargo:1000 lbs"
+      },
+      {
+        "key": "SAB",
+        "value": "Stations:Pilot 1, Passenger 6"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Vehicle"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_races.lst",
+    "sha256": "8fee75693e58a6c677744b8baea192cdf1a4983d781594a28a99ad570f5f2172",
+    "line": 43,
+    "record_key": "Vehicle (Utility Hovercraft)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

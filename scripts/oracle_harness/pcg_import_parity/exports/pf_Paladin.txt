@@ -284,66 +284,159 @@ WEAPON.0.TOTALHIT=+12/+7
 WEAPON.0.DAMAGE=1d10+7
 WEAPON.0.CRIT=19-20
 WEAPON.0.MULT=2
+WEAPON.0.CATEGORY=Martial-Melee
+WEAPON.0.RANGE=0 ft.
+WEAPON.0.BASEDAMAGE=1d10
+WEAPON.0.ATTACK.COUNT=2
+WEAPON.0.ATTACK.0=+12
+WEAPON.0.ATTACK.1=+7
 WEAPON.1.NAME=*Flail +1 (Heavy) [Power Attack (Two-Handed)]
 WEAPON.1.TOTALHIT=+10/+5
 WEAPON.1.DAMAGE=1d10+13
 WEAPON.1.CRIT=19-20
 WEAPON.1.MULT=2
+WEAPON.1.CATEGORY=Martial-Melee
+WEAPON.1.RANGE=0 ft.
+WEAPON.1.BASEDAMAGE=1d10
+WEAPON.1.ATTACK.COUNT=2
+WEAPON.1.ATTACK.0=+10
+WEAPON.1.ATTACK.1=+5
 WEAPON.2.NAME=*Spiked Gauntlet
 WEAPON.2.TOTALHIT=+10/+5
 WEAPON.2.DAMAGE=1d4+4
 WEAPON.2.CRIT=20
 WEAPON.2.MULT=2
+WEAPON.2.CATEGORY=Simple-Melee
+WEAPON.2.RANGE=0 ft.
+WEAPON.2.BASEDAMAGE=1d4
+WEAPON.2.ATTACK.COUNT=2
+WEAPON.2.ATTACK.0=+10
+WEAPON.2.ATTACK.1=+5
 WEAPON.3.NAME=Holy Water
 WEAPON.3.TOTALHIT=+7/+2
 WEAPON.3.DAMAGE=1d6-4
 WEAPON.3.CRIT=20
 WEAPON.3.MULT=2
+WEAPON.3.CATEGORY=Non-Standard-Ranged
+WEAPON.3.RANGE=10 ft.
+WEAPON.3.BASEDAMAGE=1d6
+WEAPON.3.ATTACK.COUNT=2
+WEAPON.3.ATTACK.0=+7
+WEAPON.3.ATTACK.1=+2
 WEAPON.4.NAME=Oil
 WEAPON.4.TOTALHIT=+7/+2
 WEAPON.4.DAMAGE=1d6-4
 WEAPON.4.CRIT=20
 WEAPON.4.MULT=2
+WEAPON.4.CATEGORY=Non-Standard-Ranged
+WEAPON.4.RANGE=10 ft.
+WEAPON.4.BASEDAMAGE=1d6
+WEAPON.4.ATTACK.COUNT=2
+WEAPON.4.ATTACK.0=+7
+WEAPON.4.ATTACK.1=+2
 WEAPON.5.NAME=Dagger
 WEAPON.5.TOTALHIT=+10/+5
 WEAPON.5.DAMAGE=1d4+4
 WEAPON.5.CRIT=19-20
 WEAPON.5.MULT=2
+WEAPON.5.CATEGORY=Simple-Both (Melee)
+WEAPON.5.RANGE=0 ft.
+WEAPON.5.BASEDAMAGE=1d4
+WEAPON.5.ATTACK.COUNT=2
+WEAPON.5.ATTACK.0=+10
+WEAPON.5.ATTACK.1=+5
 WEAPON.6.NAME=Dagger (Thrown)
 WEAPON.6.TOTALHIT=+7/+2
 WEAPON.6.DAMAGE=1d4
 WEAPON.6.CRIT=19-20
 WEAPON.6.MULT=2
+WEAPON.6.CATEGORY=Simple-Both (Ranged)
+WEAPON.6.RANGE=10 ft.
+WEAPON.6.BASEDAMAGE=1d4
+WEAPON.6.ATTACK.COUNT=2
+WEAPON.6.ATTACK.0=+7
+WEAPON.6.ATTACK.1=+2
 WEAPON.7.NAME=Javelin
 WEAPON.7.TOTALHIT=+7/+2
 WEAPON.7.DAMAGE=1d6
 WEAPON.7.CRIT=20
 WEAPON.7.MULT=2
+WEAPON.7.CATEGORY=Simple-Ranged
+WEAPON.7.RANGE=30 ft.
+WEAPON.7.BASEDAMAGE=1d6
+WEAPON.7.ATTACK.COUNT=2
+WEAPON.7.ATTACK.0=+7
+WEAPON.7.ATTACK.1=+2
 WEAPON.8.NAME=Longsword (Alchemical Silver)
 WEAPON.8.TOTALHIT=+10/+5
 WEAPON.8.DAMAGE=1d8+3
 WEAPON.8.CRIT=19-20
 WEAPON.8.MULT=2
+WEAPON.8.CATEGORY=Martial-Melee
+WEAPON.8.RANGE=0 ft.
+WEAPON.8.BASEDAMAGE=1d8
+WEAPON.8.ATTACK.COUNT=2
+WEAPON.8.ATTACK.0=+10
+WEAPON.8.ATTACK.1=+5
 WEAPON.9.NAME=Wooden Stake
 WEAPON.9.TOTALHIT=+10/+5
 WEAPON.9.DAMAGE=1d4+4
 WEAPON.9.CRIT=20
 WEAPON.9.MULT=2
+WEAPON.9.CATEGORY=Simple-Both (Melee)
+WEAPON.9.RANGE=0 ft.
+WEAPON.9.BASEDAMAGE=1d4
+WEAPON.9.ATTACK.COUNT=2
+WEAPON.9.ATTACK.0=+10
+WEAPON.9.ATTACK.1=+5
 WEAPON.10.NAME=Wooden Stake (Thrown)
 WEAPON.10.TOTALHIT=+7/+2
 WEAPON.10.DAMAGE=1d4
 WEAPON.10.CRIT=20
 WEAPON.10.MULT=2
+WEAPON.10.CATEGORY=Simple-Both (Ranged)
+WEAPON.10.RANGE=10 ft.
+WEAPON.10.BASEDAMAGE=1d4
+WEAPON.10.ATTACK.COUNT=2
+WEAPON.10.ATTACK.0=+7
+WEAPON.10.ATTACK.1=+2
 WEAPON.11.NAME=Wooden Stake
 WEAPON.11.TOTALHIT=+10/+5
 WEAPON.11.DAMAGE=1d4+4
 WEAPON.11.CRIT=20
 WEAPON.11.MULT=2
+WEAPON.11.CATEGORY=Simple-Both (Melee)
+WEAPON.11.RANGE=0 ft.
+WEAPON.11.BASEDAMAGE=1d4
+WEAPON.11.ATTACK.COUNT=2
+WEAPON.11.ATTACK.0=+10
+WEAPON.11.ATTACK.1=+5
 WEAPON.12.NAME=Wooden Stake (Thrown)
 WEAPON.12.TOTALHIT=+7/+2
 WEAPON.12.DAMAGE=1d4
 WEAPON.12.CRIT=20
 WEAPON.12.MULT=2
+WEAPON.12.CATEGORY=Simple-Both (Ranged)
+WEAPON.12.RANGE=10 ft.
+WEAPON.12.BASEDAMAGE=1d4
+WEAPON.12.ATTACK.COUNT=2
+WEAPON.12.ATTACK.0=+7
+WEAPON.12.ATTACK.1=+2
+FIREARM.COUNT=0
+MAXDEX=+1
+SPELLFAILURE=35
+ARMOR.COUNT=1
+ARMOR.0.NAME=*Full Plate +1
+ARMOR.0.TOTALAC=+10
+ARMOR.0.MAXDEX=+1
+ARMOR.0.ACCHECK=-5
+ARMOR.0.SPELLFAIL=35
+SHIELD.COUNT=0
+TOTAL.WEIGHT=98 lbs.
+TOTAL.LOAD=Light
+WEIGHT.LIGHT=100
+WEIGHT.MEDIUM=200
+WEIGHT.HEAVY=300
 POOL.COUNT=0
 SPELLBOOK.COUNT=4
 SPELLBOOK.0.NAME=Known Spells
@@ -577,32 +670,32 @@ pcg.classes=1
 pcg.class.Paladin=6
 pcg.gold=488
 pcg.gear=29
-pcg.gear.0=Flail +1 (Heavy)|long=Flail +1 (Heavy)|qty=1|location=Equipped
-pcg.gear.1=Flail +1 (Heavy)|long=Flail +1 (Heavy)|qty=1|location=Equipped
-pcg.gear.2=Spiked Gauntlet|long=Gauntlet, Spiked|qty=1|location=Equipped
-pcg.gear.3=Ring of Protection +1|long=Ring of Protection +1|qty=1|location=Equipped
-pcg.gear.4=Full Plate +1|long=Full Plate +1|qty=1|location=Equipped
-pcg.gear.5=Backpack|long=Backpack|qty=1|location=Equipped
-pcg.gear.6=Antitoxin|long=Antitoxin|qty=1|location=Backpack
-pcg.gear.7=Flint and Steel|long=Flint and Steel|qty=1|location=Backpack
-pcg.gear.8=Silver Holy Symbol|long=Holy Symbol, Silver|qty=1|location=Backpack
-pcg.gear.9=Holy Water|long=Holy Water|qty=2|location=Backpack
-pcg.gear.10=Iron Spike|long=Iron Spike|qty=3|location=Backpack
-pcg.gear.11=Bullseye Lantern|long=Lantern, Bullseye|qty=1|location=Backpack
-pcg.gear.12=Oil|long=Oil, 1 Pint Flask|qty=2|location=Backpack
-pcg.gear.13=Sunrod|long=Sunrod|qty=2|location=Backpack
-pcg.gear.14=Dagger|long=Dagger|qty=1|location=Carried
-pcg.gear.15=Javelin|long=Javelin|qty=3|location=Carried
-pcg.gear.16=Javelin|long=Javelin|qty=2|location=Heavy Horse (Combat Trained)
-pcg.gear.17=Longsword (Alchemical Silver)|long=Longsword (Alchemical Silver)|qty=1|location=Carried
-pcg.gear.18=Wooden Stake|long=Wooden Stake|qty=2|location=Saddlebags
-pcg.gear.19=Heavy Horse (Combat Trained)|long=Heavy Horse (Combat Trained)|qty=1|location=
-pcg.gear.20=Military Saddle|long=Saddle, Military|qty=1|location=Heavy Horse (Combat Trained)
-pcg.gear.21=Saddlebags|long=Saddlebags|qty=1|location=Heavy Horse (Combat Trained)
-pcg.gear.22=Bedroll|long=Bedroll|qty=1|location=Saddlebags
-pcg.gear.23=Grappling Hook|long=Grappling Hook|qty=1|location=Saddlebags
-pcg.gear.24=Explorer's Outfit|long=Explorer's Outfit|qty=1|location=Saddlebags
-pcg.gear.25=Waterskin|long=Waterskin, Filled|qty=1|location=Saddlebags
-pcg.gear.26=Silk Rope (50 ft.)|long=Rope, Silk (50 ft.)|qty=1|location=Backpack
-pcg.gear.27=Wooden Stake|long=Stake (Wood)|qty=2|location=Carried
-pcg.gear.28=Traveler's Outfit|long=Traveler's Outfit|qty=1|location=Equipped
+pcg.gear.0=Flail +1 (Heavy)|long=Flail +1 (Heavy)|qty=1|location=Equipped|wt=10
+pcg.gear.1=Flail +1 (Heavy)|long=Flail +1 (Heavy)|qty=1|location=Equipped|wt=0
+pcg.gear.2=Spiked Gauntlet|long=Gauntlet, Spiked|qty=1|location=Equipped|wt=0
+pcg.gear.3=Ring of Protection +1|long=Ring of Protection +1|qty=1|location=Equipped|wt=0
+pcg.gear.4=Full Plate +1|long=Full Plate +1|qty=1|location=Equipped|wt=50
+pcg.gear.5=Backpack|long=Backpack|qty=1|location=Equipped|wt=2
+pcg.gear.6=Antitoxin|long=Antitoxin|qty=1|location=Backpack|wt=0
+pcg.gear.7=Flint and Steel|long=Flint and Steel|qty=1|location=Backpack|wt=0
+pcg.gear.8=Silver Holy Symbol|long=Holy Symbol, Silver|qty=1|location=Backpack|wt=1
+pcg.gear.9=Holy Water|long=Holy Water|qty=2|location=Backpack|wt=2
+pcg.gear.10=Iron Spike|long=Iron Spike|qty=3|location=Backpack|wt=3
+pcg.gear.11=Bullseye Lantern|long=Lantern, Bullseye|qty=1|location=Backpack|wt=3
+pcg.gear.12=Oil|long=Oil, 1 Pint Flask|qty=2|location=Backpack|wt=2
+pcg.gear.13=Sunrod|long=Sunrod|qty=2|location=Backpack|wt=2
+pcg.gear.14=Dagger|long=Dagger|qty=1|location=Carried|wt=1
+pcg.gear.15=Javelin|long=Javelin|qty=3|location=Carried|wt=6
+pcg.gear.16=Javelin|long=Javelin|qty=2|location=Heavy Horse (Combat Trained)|wt=4
+pcg.gear.17=Longsword (Alchemical Silver)|long=Longsword (Alchemical Silver)|qty=1|location=Carried|wt=4
+pcg.gear.18=Wooden Stake|long=Wooden Stake|qty=2|location=Saddlebags|wt=2
+pcg.gear.19=Heavy Horse (Combat Trained)|long=Heavy Horse (Combat Trained)|qty=1|location=|wt=0
+pcg.gear.20=Military Saddle|long=Saddle, Military|qty=1|location=Heavy Horse (Combat Trained)|wt=30
+pcg.gear.21=Saddlebags|long=Saddlebags|qty=1|location=Heavy Horse (Combat Trained)|wt=8
+pcg.gear.22=Bedroll|long=Bedroll|qty=1|location=Saddlebags|wt=5
+pcg.gear.23=Grappling Hook|long=Grappling Hook|qty=1|location=Saddlebags|wt=4
+pcg.gear.24=Explorer's Outfit|long=Explorer's Outfit|qty=1|location=Saddlebags|wt=8
+pcg.gear.25=Waterskin|long=Waterskin, Filled|qty=1|location=Saddlebags|wt=4
+pcg.gear.26=Silk Rope (50 ft.)|long=Rope, Silk (50 ft.)|qty=1|location=Backpack|wt=5
+pcg.gear.27=Wooden Stake|long=Stake (Wood)|qty=2|location=Carried|wt=2
+pcg.gear.28=Traveler's Outfit|long=Traveler's Outfit|qty=1|location=Equipped|wt=5

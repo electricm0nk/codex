@@ -1,0 +1,121 @@
+{
+  "campaign": "PE - Deadlands Supplement - The Way of the Huckster",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "woth_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/woth_abilitycategories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/woth_abilitycategories.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_classes.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_equip_weap_ranged.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_equip_wondrousitems.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_feats.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_feats_hidden.lst",
+      "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Deadlands",
+  "generated_by": "scripts/book_lane.py",
+  "id": "deadlands_wayhuckster",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 64,
+      "pcgen": 64
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 81,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "wayhuckster_classes.lst:10",
+        "wayhuckster_classes.lst:11",
+        "wayhuckster_classes.lst:12",
+        "wayhuckster_classes.lst:13",
+        "wayhuckster_classes.lst:14",
+        "wayhuckster_classes.lst:15",
+        "wayhuckster_classes.lst:16",
+        "wayhuckster_classes.lst:17",
+        "wayhuckster_classes.lst:18",
+        "wayhuckster_classes.lst:19",
+        "wayhuckster_classes.lst:29",
+        "wayhuckster_classes.lst:30",
+        "wayhuckster_classes.lst:31",
+        "wayhuckster_classes.lst:32",
+        "wayhuckster_classes.lst:33"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "wayhuckster_classes.lst:24",
+        "wayhuckster_classes.lst:26",
+        "wayhuckster_classes.lst:28",
+        "wayhuckster_classes.lst:7",
+        "wayhuckster_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 101
+  },
+  "schema_version": 1,
+  "system": "deadlands",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/wayhuckster.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/woth_abilitycategories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_huckster/woth_abilitycategories.lst"
+    }
+  ]
+}

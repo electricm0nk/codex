@@ -1,0 +1,1 @@
+{"var":"v217711ee08e082d9","label":"Apply School Familiar","declared_by":["familiar_folio:feat:school_familiar"],"contributions":[{"rule_id":"familiar_folio:feat:school_familiar","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Equipage",
+    "name": "Equipage",
+    "description": "A character with Equipage can always find minor items (With a maximum value of %1 gp per level per week) on his or her person. It does not matter if the character is locked naked in a dimesional vault; he or she can always locate the required goods. Sadly, all versions of Equipage are limited to things that the user can reasonable carry; normal humans cannot pull five tons of dirt out of their back pocket just because it's cheap. &nl;Can find %1 GP/Level worth of equipment 1/week.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Equipage_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EquipageValue|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A character with Equipage can always find minor items (With a maximum value of %1 gp per level per week) on his or her person. It does not matter if the character is locked naked in a dimesional vault; he or she can always locate the required goods. Sadly, all versions of Equipage are limited to things that the user can reasonable carry; normal humans cannot pull five tons of dirt out of their back pocket just because it's cheap.|EquipageValue"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Can find %1 GP/Level worth of equipment 1/week.|EquipageValue"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EquipageValue|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EquipageValue|3|PREABILITY:2,CATEGORY=Special Ability,Equipage"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EquipageValue|5|PREABILITY:3,CATEGORY=Special Ability,Equipage"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 258,
+    "record_key": "Equipage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

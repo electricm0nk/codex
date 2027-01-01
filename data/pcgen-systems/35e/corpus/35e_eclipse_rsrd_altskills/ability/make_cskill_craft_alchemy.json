@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Make CSKILL ~ Craft (Alchemy)",
+    "name": "Make CSKILL ~ Craft (Alchemy)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Craft (Alchemy)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_skills.lst",
+    "sha256": "532629721e36c86a3b8df987171e0efbd8f71177777e039ecbfbc718fc5adc65",
+    "line": 18,
+    "record_key": "Make CSKILL ~ Craft (Alchemy)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

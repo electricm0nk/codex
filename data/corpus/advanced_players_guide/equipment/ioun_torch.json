@@ -5,6 +5,7 @@
     "cost_gp": 75.0,
     "description": "A burned-out, dull gray ioun stone bearing a continual flame spell; it still floats and orbits its bearer, letting them carry light while keeping both hands free.",
     "key": "Ioun Torch",
+    "weight_lbs": 0.0,
     "name": "Ioun Torch",
     "raw_bonus_chains": [],
     "raw_tokens": [

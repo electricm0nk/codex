@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:40Z",
+  "data": {
+    "key": "Poison (Shadow essence)",
+    "name": "Poison (Shadow essence)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "AbilitiesandConditions"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury DC 17, Init.:1 STR (permanent), Sec.:2d6 STR"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_general.lst",
+    "sha256": "d3795900c99c708aa3014c0347fd3963d0eea3a3275ed4bcd4c467b997e5ea59",
+    "line": 267,
+    "record_key": "Poison (Shadow essence)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

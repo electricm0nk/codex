@@ -1,0 +1,83 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "[Kineticist] Gain 1/5 of the Extra Wild Talent feat. This feat must be spent on a wood-element talent.",
+    "key": "Favored Class Bonus ~ Kineticist ~ Vine Leshy",
+    "name": "Bonus Wild Talent",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Kineticist ~ Vine Leshy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FavoredClassBonus.FavoredClassKineticist"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Kineticist"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Kineticist=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Vine Leshy"
+      },
+      {
+        "key": "DESC",
+        "value": "[Kineticist] Gain 1/5 of the Extra Wild Talent feat. This feat must be spent on a wood-element talent."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Ultimate Wilderness Favored Bonus Tracker"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeshyBonusWildTalent|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 228,
+    "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness/uw_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Kineticist ~ Vine Leshy",
+    "sha256": "0c4ae15128009d48586ea7794a6aeae96d492e10d49f8200529fca2dbb801284"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

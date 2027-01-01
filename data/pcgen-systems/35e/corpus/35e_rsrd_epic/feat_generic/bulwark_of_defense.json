@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicDwarvenDefender",
+      "GuardianParamount"
+    ],
+    "key": "Bulwark of Defense",
+    "name": "Bulwark of Defense",
+    "description": "You gain additional bonuses when using defensive stance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DefensiveStance,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain additional bonuses when using defensive stance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 662,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 900,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 444,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 682,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "GuardianParamount"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=25"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DefensiveStance,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain additional bonuses when using defensive stance."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDwarvenDefender"
+      },
+      {
+        "key": "TYPE",
+        "value": "GuardianParamount"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 11,
+    "record_key": "Bulwark of Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

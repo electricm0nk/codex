@@ -1,0 +1,382 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Upper Planes",
+    "name": "Upper Planes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 476,
+        "head": "CLASS:Upper Planes",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          }
+        ]
+      },
+      {
+        "line": 478,
+        "head": "CLASS:Upper Planes",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Upper Planes|CL"
+          }
+        ]
+      },
+      {
+        "line": 479,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=0|Detect Poison,Guidance,Resistance,Virtue"
+          }
+        ]
+      },
+      {
+        "line": 480,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=1|Bless,Bless Weapon,Detect Evil,Protection from Evil"
+          }
+        ]
+      },
+      {
+        "line": 481,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=2|Aid,Align Weapon,Consecrate,Shield Other"
+          }
+        ]
+      },
+      {
+        "line": 482,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=3|Heroism,Magic Circle against Evil,Prayer,Remove Curse"
+          }
+        ]
+      },
+      {
+        "line": 483,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=4|Death Ward,Holy Smite,Neutralize Poison"
+          }
+        ]
+      },
+      {
+        "line": 484,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=5|Atonement,Dispel Evil,Hallow"
+          }
+        ]
+      },
+      {
+        "line": 485,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=6|Forbiddance,Heroes' Feast,Heroism (Greater)"
+          }
+        ]
+      },
+      {
+        "line": 486,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=7|Holy Word,Refuge,Sunbeam"
+          }
+        ]
+      },
+      {
+        "line": 487,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=8|Holy Aura,Sunburst"
+          }
+        ]
+      },
+      {
+        "line": 488,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Upper Planes=9|Freedom,Shapechange"
+          }
+        ]
+      },
+      {
+        "line": 490,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3"
+          }
+        ]
+      },
+      {
+        "line": 491,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4"
+          }
+        ]
+      },
+      {
+        "line": 492,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5"
+          }
+        ]
+      },
+      {
+        "line": 493,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,3"
+          }
+        ]
+      },
+      {
+        "line": 494,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 495,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 496,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 497,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 498,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 499,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 500,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 501,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 502,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 503,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 504,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 505,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 506,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 507,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,5,3"
+          }
+        ]
+      },
+      {
+        "line": 508,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,4"
+          }
+        ]
+      },
+      {
+        "line": 509,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,6,6,6,6,6,6,6,6,5"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_classes.lst",
+    "sha256": "6ae1eb0ea8a0567483d9d2bc91023460a8a3883cd5c3dbc3e7b18f00a7335aab",
+    "line": 474,
+    "record_key": "Upper Planes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

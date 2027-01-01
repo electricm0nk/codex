@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Combat Ace",
+    "name": "Combat Ace",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ace"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 42,
+        "head": "CLASS:Combat Ace",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Aircraft Operation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Pilot=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "CLASS:Combat Ace",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Craft (Electronic)|Craft (Mechanical)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Technology)|Navigate|Pilot|Profession|Repair"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatAce"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Defender of the Skies"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatAce"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shake Rattle and Roll"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|To the Max"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatAce"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shake Rattle and Roll"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Keep it Together"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=CombatAce"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shake Rattle and Roll"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_advanced.lst",
+    "sha256": "f8af54a93c910787b32fb901af297fe8cb912293dac3f16c960f68893846ebc1",
+    "line": 40,
+    "record_key": "Combat Ace"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

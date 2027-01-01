@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Construct Rider ~ Craft Mount",
+    "name": "Craft Mount",
+    "class": "Alchemist",
+    "description": "A construct rider assembles a construct mount shaped like a riding animal. A Medium alchemist can select a camel or a horse. A Small alchemist can select a pony or wolf, but can also select a boar or a dog if he's at least 4th level. The GM may approve other animals as mounts. &nl; This construct mount acts in most ways as a druid animal companion, using the character's alchemist level as his effective druid level. A construct mount is a construct, but uses the appropriate animal companion's statistics, gaining Hit Dice, skills, feats, and Strength and Dexterity adjustments as the alchemist advances in level. A construct mount has no Constitution score, and instead gains bonus hit points appropriate for a construct of its size. It has an Intelligence score (and skill points), a lower base attack bonus, and better saving throws than a normal construct of its Hit Dice. The mount has all the immunities of a construct (except immunity to mind-affecting effects, since it has a mind). A construct rider can use Craft (alchemy) instead of Handle Animal for all purposes involving his construct mount, though the check still takes a -5 penalty due to the construct mount's unusual nature. &nl; To create a construct with a mind and body that are constantly changing and improving, the construct rider must manufacture vast quantities of clockwork or animating reagents. As such, the construct rider can never gain the mutagen or cognatogen ability, even from a discovery or another class. &nl; At first, his mount is a singular masterpiece created during a momentary stroke of brilliance. The construct rider gains Craft Construct as a bonus feat and can use his extracts instead of spells to meet spell prerequisites when crafting other constructs.|PRECLASS:1,Alchemist=4",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Construct Rider ~ Craft Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.ConstructRiderClassFeatures.SpecialQuality.Supernatural.Animal Companion"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionIsConstruct|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "DESC",
+        "value": "A construct rider assembles a construct mount shaped like a riding animal. A Medium alchemist can select a camel or a horse. A Small alchemist can select a pony or wolf, but can also select a boar or a dog if he's at least 4th level. The GM may approve other animals as mounts. &nl; This construct mount acts in most ways as a druid animal companion, using the character's alchemist level as his effective druid level. A construct mount is a construct, but uses the appropriate animal companion's statistics, gaining Hit Dice, skills, feats, and Strength and Dexterity adjustments as the alchemist advances in level. A construct mount has no Constitution score, and instead gains bonus hit points appropriate for a construct of its size. It has an Intelligence score (and skill points), a lower base attack bonus, and better saving throws than a normal construct of its Hit Dice. The mount has all the immunities of a construct (except immunity to mind-affecting effects, since it has a mind). A construct rider can use Craft (alchemy) instead of Handle Animal for all purposes involving his construct mount, though the check still takes a -5 penalty due to the construct mount's unusual nature. &nl; To create a construct with a mind and body that are constantly changing and improving, the construct rider must manufacture vast quantities of clockwork or animating reagents. As such, the construct rider can never gain the mutagen or cognatogen ability, even from a discovery or another class. &nl; At first, his mount is a singular masterpiece created during a momentary stroke of brilliance."
+      },
+      {
+        "key": "DESC",
+        "value": "The construct rider gains Craft Construct as a bonus feat and can use his extracts instead of spells to meet spell prerequisites when crafting other constructs.|PRECLASS:1,Alchemist=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CompanionIsConstruct|1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionMasterLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionMasterLVL|AlchemistLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Animal Companion|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion (Camel),Companion (Horse)|PRESIZEEQ:M"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion (Pony),Companion (Wolf)|PRESIZEEQ:S"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Animal Companion|Companion (Boar),Companion (Dog)|PRESIZEEQ:S|PRECLASS:1,Alchemist=4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 10,
+    "record_key": "Construct Rider ~ Craft Mount"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

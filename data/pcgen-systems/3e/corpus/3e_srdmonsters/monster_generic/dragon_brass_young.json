@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Dragon (Brass Young)",
+    "name": "Dragon (Brass Young)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Young Brass Dragon"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60,Fly,200,Burrow,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (DragonAge*30)|Darkvision (DragonAge*100)|Keen Low-light"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Draconic"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "5"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d8|Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6|Wing,Weapon.Natural.Melee.Bludgeoning,*2,1d4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonAge|0"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Brass Dragon:10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon(Brass)"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersdragons"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races__dragons.lst",
+    "sha256": "ba8112f8919f36ab8131a9ecaa487a368e78a8f42bd12bb087d3a4fff85f40cb",
+    "line": 77,
+    "record_key": "Dragon (Brass Young)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

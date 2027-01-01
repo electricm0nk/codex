@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Shuriken Pouch",
+    "name": "Shuriken Pouch",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.197"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "This small bag can store six user-provided magic missiles; the user may \"pull out\" and throw up to three of them per round. While not guaranteed to hit, this is a ranged touch attack with a +10 bonus and a range increment of 40 feet."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 147,
+    "record_key": "Shuriken Pouch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:57Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Giant Isopod ~ Curl",
+    "delivery": null,
+    "description": "As a standard action, a giant isopod can curl into a ball, increasing its natural armor bonus by +2 but preventing it from taking any move actions. Uncurling also requires a standard action.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "skull_and_shackles_ap55:monster_ability:giant_isopod_curl",
+    "name": "Curl",
+    "owners": [
+      "skull_and_shackles_ap55:monster:giant_isopod"
+    ],
+    "rename": null,
+    "source_page": "p.",
+    "traits": [
+      "Racial Trait",
+      "Giant Isopod Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_abilities_race.lst",
+    "sha256": "e34da5dbb7effabb3a334d82a73c7e8775810bf0177088d8b6d41381fcf5ec21",
+    "line": 15,
+    "record_key": "Giant Isopod ~ Curl"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

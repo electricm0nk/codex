@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Warg ~ Wild Shape",
+    "name": "Wild Shape",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warg ~ Wild Shape"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Warg"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.WargAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WargWildShapeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeWargTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeWargDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildShapeWargProgression|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeWargDuration|TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeWargProgression|1+(TL>=11)+(TL>=19)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildShapeWargTimes|1+(TL>=8)+(TL>=15)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "73"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 598,
+    "record_key": "Warg ~ Wild Shape"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

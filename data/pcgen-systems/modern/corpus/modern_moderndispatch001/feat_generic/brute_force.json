@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:00:04Z",
+  "data": {
+    "key": "Brute Force",
+    "name": "Brute Force",
+    "description": "You are skilled at using hand-to-hand weapons to penetrate armor, using strength to your advantage.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "SAB",
+        "value": "+1 bonus to armor penetration with melee weapons"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at using hand-to-hand weapons to penetrate armor, using strength to your advantage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_feats.lst",
+    "sha256": "01c06867abd0bbb55a2783eece71ae1c4517f871adbbe83948ab8b3820b935e1",
+    "line": 9,
+    "record_key": "Brute Force"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Deals 2d4 fire damage out to 10 ft. and 1d4 out to 20 ft. Passing through wall deals 2d6 damage +1/level.",
     "key": "Wand of Wall of Fire",
-    "name": "Wand",
+    "name": "Wand of Wall of Fire",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

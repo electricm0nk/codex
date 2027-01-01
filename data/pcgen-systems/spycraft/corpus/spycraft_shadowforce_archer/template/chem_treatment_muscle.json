@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Chem Treatment (Muscle)",
+    "name": "Chem Treatment (Muscle)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.173"
+      },
+      {
+        "key": "SAB",
+        "value": "Chem Booster required monthly, grows 6 inches plus another 3 every 3 levels afterwards"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "For every 3 agent levels he advances after his first treatment, he gains another +1 bonus to Strength and grows another 3 inches taller"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=1|MAX=8|TITLE=Additional strength bonus"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_template.lst",
+    "sha256": "873170855ab4b0e9e77f2dbe51ef25119728e2806181964aa71f3c250042af00",
+    "line": 48,
+    "record_key": "Chem Treatment (Muscle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

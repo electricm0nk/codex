@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 20.0,
+    "description": null,
+    "key": "Net of Snaring",
+    "name": "Net of Snaring",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Net"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Magic.Resizable.Exotic.Ranged.Specific.Thrown"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Distance ~ Ranged.Special Ability ~ +1 ~ Weapon"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHandOnly"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 29,
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip_arms_armor.lst",
+    "record_key": "Net of Snaring",
+    "sha256": "564976792557d888b7f30da11072db7afd0fe3f942b650b6da15ef7292c87b5c"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

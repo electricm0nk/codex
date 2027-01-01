@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Character Points For Companions",
+    "name": "Character Points For Companions",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CompanionCPLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharacterPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharacterPointsTotal|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Character Points|CharacterPoints"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|var(\"CompanionCPLvl\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 54,
+    "record_key": "Character Points For Companions"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

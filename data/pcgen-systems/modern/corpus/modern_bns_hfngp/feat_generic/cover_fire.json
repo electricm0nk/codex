@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Cover Fire",
+    "name": "Cover Fire",
+    "description": "You are highly skilled at providing cover fire.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Teamwork"
+      },
+      {
+        "key": "DESC",
+        "value": "You are highly skilled at providing cover fire."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_mod.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "StarshipMarine"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dedicated"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Teamwork"
+      },
+      {
+        "key": "DESC",
+        "value": "You are highly skilled at providing cover fire."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "TYPE",
+        "value": "StarshipMarine"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats.lst",
+    "sha256": "e7c1cc0ed690dd2f1185cb24dd4f053ba1ebac2d69b8e2c5c02074dc45e02e66",
+    "line": 8,
+    "record_key": "Cover Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

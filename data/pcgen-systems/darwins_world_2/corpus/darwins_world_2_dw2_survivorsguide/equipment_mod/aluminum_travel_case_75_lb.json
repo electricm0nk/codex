@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Aluminum Travel Case (75 lb)",
+    "name": "Aluminum Travel Case (75 lb)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Aluminum Travel Case (75 lb)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip.lst",
+    "sha256": "a4201b1959c83634fcaae86c1c7e2eb738cf7d55025c69ca56f0e36be7477902",
+    "line": 8,
+    "record_key": "Aluminum Travel Case (75 lb).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

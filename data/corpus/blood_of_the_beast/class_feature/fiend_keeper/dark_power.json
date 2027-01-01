@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Fiend Keeper ~ Dark Communion ~ Dark Power",
+    "name": "Dark Power",
+    "class": "Fiend Keeper",
+    "description": "The fiend keeper gains a +%1 profane bonus on attack and damage rolls, and a +%1 profane bonus to AC.|FiendKeeperDarkPowerBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fiend Keeper ~ Dark Communion ~ Dark Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FiendKeeper.DarkCommunionPower"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FiendKeeperDarkPowerBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The fiend keeper gains a +%1 profane bonus on attack and damage rolls, and a +%1 profane bonus to AC.|FiendKeeperDarkPowerBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FiendKeeperDarkPowerBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FiendKeeperDarkPowerBonus|1|PRECLASS:1,Medium=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|MediumLVL|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC,TOHIT,DAMAGE.Melee,DAMAGE.Ranged|FiendKeeperDarkPowerBonus|TYPE=Profane"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 646,
+    "record_key": "Fiend Keeper ~ Dark Communion ~ Dark Power"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

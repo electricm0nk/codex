@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Summoner Archetype ~ Twinned Summoner",
+    "name": "Twinned Summoner",
+    "class": "Summoner Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Summoner Archetype ~ Twinned Summoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SummonerArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Summoner=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Summoner Archetype ~ Twinned Summoner],[!PREFACT:1,ABILITIES,Summoner_Archetype_ShieldAlly=True,Summoner_Archetype_GreaterShieldAlly=True,Summoner_Archetype_MakersCall=True,Summoner_Archetype_Transposition=True,Summoner_Archetype_MergeForms=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twinned Summoner ~ Twinned Eidolon|PREMULT:2,[PRECLASS:1,Summoner=1],[!PREABILITY:1,CATEGORY=CLASS,Summoner ~ Unchained Class]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Unchained Twinned Summoner ~ Twinned Eidolon|PREMULT:2,[PRECLASS:1,Summoner=1],[PREABILITY:1,CATEGORY=CLASS,Summoner ~ Unchained Class]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twinned Summoner ~ Teamwork Feats|PRECLASS:1,Summoner=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twinned Summoner ~ Twinned Transposition|PRECLASS:1,Summoner=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Twinned Summoner ~ Twin Summoner|PRECLASS:1,Summoner=16"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_Archetype_ShieldAlly|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_Archetype_GreaterShieldAlly|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_Archetype_MakersCall|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_Archetype_Transposition|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_Archetype_MergeForms|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_CF_ShieldAlly|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_CF_GreaterShieldAlly|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_CF_MakersCall|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_CF_Transposition|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Summoner_CF_MergeForms|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 282,
+    "record_key": "Summoner Archetype ~ Twinned Summoner"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

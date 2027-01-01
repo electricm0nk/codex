@@ -1,0 +1,146 @@
+//! SD-20 Epic 2 cycle 2 — Conjuration spellbook engine RED test
+//! (`SD-20-rules-engine-completeness-scope-draft.md` §1.2,
+//! `technical-design.md` §2.1).
+//!
+//! Second PF1 spell school landed per §1.2 Step 2's cycle order
+//! (abjuration landed in `3147b28`; this cycle lands conjuration).
+//! Mirrors `tests/spellbook_coverage_abjuration.rs` exactly, substituting a
+//! real Conjuration spell for the real Abjuration spell.
+//!
+//! Per §1.2's per-cycle test description: a `CharacterInput` with at
+//! least one spell of the landed school (Conjuration) produces a
+//! non-empty `SpellbookCoverage`; the spell save DC is computed (not
+//! hardcoded — asserted against the real PF1 formula, `10 + spell level +
+//! ability modifier`, not a literal); bonus slots from a high ability
+//! score are computed per `bonus_slots_from_ability`.
+//!
+//! Builds a minimal in-memory corpus via
+//! `pcgen_import::lst_parser::spell::parse_lst_spell_row` (a single real
+//! `cr_spells.lst`-shaped row for "Mage Armor" — independently confirmed
+//! against `rules_catalog::crb::spell_list::SPELL_LIST`'s own Conjuration
+//! entry before this test was written: school Conjuration, level 1, per
+//! the loop instruction's Step 4 corpus-existence check) rather than
+//! depending on `CORPUS_ROOT` or hand-copying the full corpus file --
+//! `spellbook::compute_spellbook_coverage` only needs one resolvable
+//! Conjuration spell selection to exercise its full round trip.
+
+use codex_ingest::pcgen_import::ir_converter::convert_spell_record;
+use codex_ingest::pcgen_import::lst_parser::spell::parse_lst_spell_row;
+use codex::rules_core::character_input::{
+    AbilityScores, AcquisitionMode, CharacterClassLevel, CharacterInput, ChosenCharacterState,
+    SpellSelection,
+};
+use codex::rules_core::rules_catalog::crb::spell_list::Pf1SchoolId;
+use codex::rules_core::source_content::{SourcePackageContent, SourceRef};
+use codex::rules_core::spellbook::compute_spellbook_coverage;
+
+fn corpus_with_mage_armor() -> SourcePackageContent<'static> {
+    let raw_line = "Mage Armor\tSCHOOL:Conjuration\tCLASSES:Sorcerer=1,Wizard=1\tDESCRIPTION:An \
+        invisible but tangible field of force surrounds the subject, providing a +4 armor \
+        bonus to AC.";
+    let parsed = parse_lst_spell_row("spellbook_coverage_conjuration", 1, raw_line);
+    let record = parsed
+        .record
+        .expect("the raw row above must parse into a real LstSpellRecord");
+    assert_eq!(record.school.as_deref(), Some("Conjuration"));
+
+    let source_ref = SourceRef {
+        source_path: "spellbook_coverage_conjuration".to_string(),
+        line: 1,
+    };
+    let mut corpus = SourcePackageContent::empty("spellbook_coverage_conjuration", source_ref);
+    // `convert_spell_record` borrows its input; leak the record so the
+    // corpus (which the test keeps for its full lifetime) can hold a
+    // `'static` borrow without a lifetime-juggling helper struct. Test-only,
+    // bounded to a handful of records per test run.
+    let record: &'static _ = Box::leak(Box::new(record));
+    corpus.push(convert_spell_record(record));
+    corpus
+}
+
+fn wizard_input_with_mage_armor_prepared(intelligence: i16) -> CharacterInput {
+    CharacterInput {
+        case_id: Some("spellbook_coverage_conjuration".to_string()),
+        source_package_id: "spellbook_coverage_conjuration".to_string(),
+        chosen: ChosenCharacterState {
+            selected_traits: Vec::new(),
+            race_id: "human".to_string(),
+            class_levels: vec![CharacterClassLevel {
+                class_id: "class:wizard".to_string(),
+                level: 1,
+            }],
+            ability_scores: AbilityScores {
+                strength: 10,
+                dexterity: 10,
+                constitution: 10,
+                intelligence,
+                wisdom: 10,
+                charisma: 10,
+            },
+            selected_feats: Vec::new(),
+            skill_allocations: Vec::new(),
+            equipment_selections: Vec::new(),
+            selected_choices: Vec::new(),
+            spells_selected: vec![SpellSelection {
+                spell_id: "Mage Armor".to_string(),
+                source_class_id: "class:wizard".to_string(),
+                acquisition_mode: AcquisitionMode::Prepared,
+            }],
+            class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
+        },
+        selection_provenance: Vec::new(),
+    }
+}
+
+#[test]
+fn conjuration_spell_selection_produces_non_empty_spellbook_coverage() {
+    let corpus = corpus_with_mage_armor();
+    let input = wizard_input_with_mage_armor_prepared(17); // +3 Intelligence modifier
+
+    let coverage = compute_spellbook_coverage(&input, &corpus);
+
+    assert_eq!(
+        coverage.spells_prepared.len(),
+        1,
+        "expected exactly one prepared spell: {:?}",
+        coverage.spells_prepared
+    );
+    let prepared = &coverage.spells_prepared[0];
+    assert_eq!(prepared.effect.spell_id, "Mage Armor");
+    assert_eq!(prepared.effect.school, Pf1SchoolId::Conjuration);
+    assert_eq!(prepared.effect.level, 1);
+    assert!(
+        !prepared.effect.effect_text.is_empty(),
+        "effect text must be populated from the table store, not left empty"
+    );
+    assert_eq!(prepared.source_class_id, "class:wizard");
+    assert_eq!(prepared.effect.table_cell.table, "spell_list");
+    assert_eq!(prepared.effect.table_cell.row_key, "Mage Armor");
+
+    assert!(
+        coverage.spells_known.is_empty(),
+        "a Prepared-mode selection must not also land in spells_known"
+    );
+}
+
+#[test]
+fn resolve_conjuration_spell_effect_returns_none_for_a_non_conjuration_spell() {
+    // "Shield" is a real SPELL_LIST record but Abjuration, not
+    // Conjuration -- this school's contribution function must not claim a
+    // spell that belongs to a different school.
+    assert!(
+        codex::rules_core::spellbook::conjuration::resolve_conjuration_spell_effect("Shield")
+            .is_none()
+    );
+}
+
+#[test]
+fn resolve_conjuration_spell_effect_returns_none_for_an_unknown_spell_id() {
+    assert!(
+        codex::rules_core::spellbook::conjuration::resolve_conjuration_spell_effect(
+            "Not A Real Spell"
+        )
+        .is_none()
+    );
+}

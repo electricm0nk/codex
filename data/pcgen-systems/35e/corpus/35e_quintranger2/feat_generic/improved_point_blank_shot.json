@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Improved Point Blank Shot",
+    "name": "Improved Point Blank Shot",
+    "description": "You are extremely skilled at shooting at close range, using almost any sort of ranged weapon.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Point Blank Shot,Weapon Focus"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Weapon Focus (any ranged weapon)."
+      },
+      {
+        "key": "DESC",
+        "value": "You are extremely skilled at shooting at close range, using almost any sort of ranged weapon."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+    "sha256": "7bba6316ae4a4510b2f5bd9219bf0fae397d340a017e418858bc32fbba302d69",
+    "line": 28,
+    "record_key": "Improved Point Blank Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

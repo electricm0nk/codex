@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Recalcitrant",
+    "category": "General",
+    "name": "Recalcitrant",
+    "description": "You are determined to maintain your own will and bow to no one. Add 2 to the DCs of checks to intimidate you. While you are subject to a charm person, dominate person, or other charm or compulsion effect, orders to perform normal or benign actions are treated as actions you wouldn't normally do. Orders to perform actions you wouldn't normally do are treated as obviously harmful or self-destructive.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Iron Will",
+      "PRERACE:1,Hobgoblin"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst",
+    "sha256": "0c7724b5e7e86e27507ac712993662020eaa20490aab172d395ac2cb4557717e",
+    "line": 10,
+    "record_key": "Recalcitrant"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

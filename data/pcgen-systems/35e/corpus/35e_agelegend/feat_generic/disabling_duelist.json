@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "member_types": [
+      "Bravo"
+    ],
+    "key": "Disabling Duelist",
+    "name": "Disabling Duelist",
+    "description": "You do a greater amount of damage when making skilled hits in nonlethal combat",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Skilled Duelist"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Valhedar Dominion)"
+      },
+      {
+        "key": "DESC",
+        "value": "You do a greater amount of damage when making skilled hits in nonlethal combat"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+        "line": 181,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Bravo"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cultural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Skilled Duelist"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Region (Valhedar Dominion)"
+      },
+      {
+        "key": "DESC",
+        "value": "You do a greater amount of damage when making skilled hits in nonlethal combat"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bravo"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_feats.lst",
+    "sha256": "85f06d6cb1ae7b94edd934fac333f83b037686d24fabc68cf507a080fce6f764",
+    "line": 114,
+    "record_key": "Disabling Duelist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

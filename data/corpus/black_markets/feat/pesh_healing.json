@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Pesh Healing",
+    "category": "General",
+    "name": "Pesh Healing",
+    "description": "Consuming pesh makes you feel healthier. When you take a dose of pesh, in addition to its normal initial effect, you gain temporary hit points for 1 hour. Temporary hit points gained from additional doses of pesh do not stack.",
+    "prerequisites": [
+      "PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 8,
+    "record_key": "Pesh Healing"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

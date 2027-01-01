@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Beast Man (Bat) ~ Blindsight",
+    "name": "Blindsight",
+    "description": "Bat beast men can \"see\" by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 30 feet. Ultrasonic noise forces the bat to rely on its weak vision, which has a maximum range of 5 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Beast Man (Bat) ~ Blindsight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Beast Man (Bat) Racial Trait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Bat beast men can \"see\" by emitting high-frequency sounds, inaudible to most other creatures, that allow them to locate objects and creatures within 30 feet. Ultrasonic noise forces the bat to rely on its weak vision, which has a maximum range of 5 feet."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 36,
+    "record_key": "Beast Man (Bat) ~ Blindsight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

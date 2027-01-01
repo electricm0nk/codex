@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161)"
       },
       {
         "key": "NAMEISPI",
@@ -34,7 +34,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.BardWeaponProficiencies,TYPE.BardDirgeOfDoom,TYPE.BardBardicKnowledge,TYPE.BardLoreMaster,TYPE.BardicPerformance]"
       },
       {
         "key": "DESCISPI",
@@ -46,23 +46,23 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Bard Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161) ~ Weapon And Armor Proficiency|PRECLASS:1,Bard=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Bard Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161) ~ Battle Dance|PRECLASS:1,Bard=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Bard Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161) ~ Dervish Dance|PRECLASS:1,Bard=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Bard Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161) ~ Spinning Spellcaster|PRECLASS:1,Bard=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Bard Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_161) ~ Meditative Whirl|PRECLASS:1,Bard=8"
       },
       {
         "key": "COST",

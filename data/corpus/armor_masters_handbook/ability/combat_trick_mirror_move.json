@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:33:18Z",
+  "data": {
+    "key": "Combat Trick ~ Mirror Move",
+    "name": "Combat Trick / Mirror Move",
+    "description": "You can spend up to 5 stamina points to extend the duration that you benefit from a mirrored feat by 1 round per stamina point spent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Combat Trick ~ Mirror Move"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Combat Trick"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spend up to 5 stamina points to extend the duration that you benefit from a mirrored feat by 1 round per stamina point spent."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/support/amh_abilities_pu_mtt.lst",
+    "sha256": "734a9fac77a8723c2870a3b03f5dcd60028aa625ce89df5f6b29d4c01ee6b190",
+    "line": 21,
+    "record_key": "Combat Trick ~ Mirror Move"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

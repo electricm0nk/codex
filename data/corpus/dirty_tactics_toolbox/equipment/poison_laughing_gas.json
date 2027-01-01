@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 500.0,
+    "description": "Inhaled; Fort DC 12; Onset immediate; Freq 1 rnd (5); Effect uncontrollable laughter and dazed for 1 round; Cure 1 save",
+    "key": "Poison (Laughing Gas)",
+    "name": "Poison (Laughing Gas)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inhaled; Fort DC 12; Onset immediate; Freq 1 rnd (5); Effect uncontrollable laughter and dazed for 1 round; Cure 1 save"
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 48,
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_equip_general.lst",
+    "record_key": "Poison (Laughing Gas)",
+    "sha256": "945c04664ba9c08d4fd3975aa70b9f4fbe39e79ecef1397ce2ec15d809b607fb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Slayer Talent ~ Mystic Veil",
+    "name": "Mystic Veil",
+    "class": "Slayer",
+    "description": "Samsaran slayers are adept at obscuring the passes of their mountain homes from intruders. The slayer can cast Silent Image as a spell-like ability once per day for every 2 slayer levels he has, using his slayer level as his caster level. The slayer uses his Intelligence modifier on concentration checks when using this ability, and the DC to disbelieve the illusion is equal to 11 + the slayer's Intelligence modifier.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Talent ~ Mystic Veil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SlayerTalent.LesserSlayerTalent.Slayer Class Feature.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsSamsaran=true"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=11"
+      },
+      {
+        "key": "DESC",
+        "value": "Samsaran slayers are adept at obscuring the passes of their mountain homes from intruders. The slayer can cast Silent Image as a spell-like ability once per day for every 2 slayer levels he has, using his slayer level as his caster level. The slayer uses his Intelligence modifier on concentration checks when using this ability, and the DC to disbelieve the illusion is equal to 11 + the slayer's Intelligence modifier."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=SlayerLVL/2|CASTERLEVEL=SlayerLVL|Silent Image,11+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 170,
+    "record_key": "Slayer Talent ~ Mystic Veil"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

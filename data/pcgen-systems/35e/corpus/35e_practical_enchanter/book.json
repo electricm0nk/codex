@@ -1,0 +1,179 @@
+{
+  "campaign": "DHG - The Practical Enchanter",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "practical_enchanter_abilitycategories.lst",
+      "practical_enchanter_kits.lst"
+    ],
+    "not_ingested": {
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilitycategories.lst": {
+        "rows": 21,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_kits.lst": {
+        "rows": 8,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_companions.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilitycategories.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_classes.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipmods.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_kits.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_races.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_skills.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+      "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_practical_enchanter",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 243,
+      "pcgen": 243
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "companion": {
+      "excluded": {},
+      "held": 58,
+      "pcgen": 58
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 346,
+      "pcgen": 346
+    },
+    "feat": {
+      "excluded": {},
+      "held": 45,
+      "pcgen": 45
+    },
+    "monster": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 488,
+      "pcgen": 488
+    },
+    "template": {
+      "excluded": {},
+      "held": 46,
+      "pcgen": 46
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 3,
+    "pi_review": "not needed",
+    "records_processed": 1241,
+    "records_redacted": 3,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter.pcc",
+  "rows": {
+    "mod_rows_as_records": 12,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "practical_enchanter_classes.lst:12",
+        "practical_enchanter_classes.lst:13",
+        "practical_enchanter_classes.lst:14",
+        "practical_enchanter_classes.lst:15",
+        "practical_enchanter_classes.lst:18",
+        "practical_enchanter_classes.lst:19",
+        "practical_enchanter_classes.lst:20",
+        "practical_enchanter_classes.lst:21",
+        "practical_enchanter_classes.lst:22",
+        "practical_enchanter_classes.lst:23",
+        "practical_enchanter_classes.lst:24",
+        "practical_enchanter_classes.lst:25",
+        "practical_enchanter_classes.lst:26",
+        "practical_enchanter_classes.lst:27",
+        "practical_enchanter_classes.lst:28",
+        "practical_enchanter_classes.lst:29",
+        "practical_enchanter_classes.lst:30",
+        "practical_enchanter_classes.lst:31",
+        "practical_enchanter_classes.lst:32",
+        "practical_enchanter_classes.lst:33",
+        "practical_enchanter_classes.lst:34",
+        "practical_enchanter_classes.lst:35",
+        "practical_enchanter_classes.lst:36",
+        "practical_enchanter_classes.lst:37"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "practical_enchanter_classes.lst:11",
+        "practical_enchanter_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 58,
+        "tag": "DEFINE",
+        "text": "DEFINE:WealthTemplate|0"
+      },
+      {
+        "line": 60,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:SKILL|DestituteChoice|WellOffChoice|WealthyChoice"
+      }
+    ],
+    "source_rows": 1267
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/the_practical_enchanter/practical_enchanter.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilitycategories.lst\"",
+      "what": "21 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_kits.lst\"",
+      "what": "8 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_kits.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_practical_enchanter -path '*_mod/*.json' | wc -l",
+      "what": "12 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "practical_enchanter_abilities.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(DEFINE|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/the_practical_enchanter/practical_enchanter.pcc\"",
+      "what": "2 .pcc rule line(s) (DEFINE, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter.pcc"
+    }
+  ]
+}

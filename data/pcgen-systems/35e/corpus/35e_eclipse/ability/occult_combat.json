@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Occult Combat",
+    "name": "Occult Combat",
+    "description": "(3+ CP). This talent grants the use of one psionic or mystic combat mode (with a dramatic name of choice) for every 3 CP invested. Each uses and attacks an attribute chosen when this ability is taken. The user and target make opposed (D20 + Attribute Mod + Will Save Bonus) checks (Wis Mod may apply to both). If the target loses he or she takes 1d4 points of damage to the attribute attacked (Con may not be reduced below 1 in this fashion). Such attacks have a range of 60 feet and cost 4 Power, 2 spell levels, or 1 Mana to launch. Upgrades apply to all modes.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Occult Combat_1a_Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3+ CP). This talent grants the use of one psionic or mystic combat mode (with a dramatic name of choice) for every 3 CP invested. Each uses and attacks an attribute chosen when this ability is taken. The user and target make opposed (D20 + Attribute Mod + Will Save Bonus) checks (Wis Mod may apply to both). If the target loses he or she takes 1d4 points of damage to the attribute attacked (Con may not be reduced below 1 in this fashion). Such attacks have a range of 60 feet and cost 4 Power, 2 spell levels, or 1 Mana to launch. Upgrades apply to all modes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 217,
+    "record_key": "Occult Combat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

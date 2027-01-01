@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "General Purpose Machine [redacted PI] (7.62x54mm)",
+    "name": "General Purpose Machine [redacted PI] (7.62x54mm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "7.62x54mm GPMG"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|General Purpose Machine [redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Tactical.Machinegun"
+      },
+      {
+        "key": "COST",
+        "value": "39"
+      },
+      {
+        "key": "WT",
+        "value": "18"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1-2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "110"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_tactical.lst",
+    "sha256": "00e5b2cffc2a8d5a17a634934b70234664196134f34e69ba78fadd3126b83be4",
+    "line": 45,
+    "record_key": "General Purpose Machine [redacted PI] (7.62x54mm)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "key,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

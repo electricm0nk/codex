@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Weapon Finesse",
+    "name": "Weapon Finesse",
+    "description": "With the selected weapon, the character may use a Dexterity modifier instead of a Strength modifier on attack rolls.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "1"
+      },
+      {
+        "key": "DESC",
+        "value": "With the selected weapon, the character may use a Dexterity modifier instead of a Strength modifier on attack rolls."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|PC"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=%LIST|TOHIT|(max(STR,DEX)+SHIELDACCHECK)-STR|TYPE=NotRanged"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+    "sha256": "afbfc67a5d4634f2aaba82c5f1d8506847ec1d1f6a140ec27389a3da3e1f063a",
+    "line": 70,
+    "record_key": "Weapon Finesse"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

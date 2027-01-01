@@ -197,12 +197,15 @@ fn describe(diagnostics: &[SourceDiagnostic]) -> Vec<String> {
         .collect()
 }
 
-/// What the frame is given: the sheet, and the columns it lays its blocks on.
+/// What the frame is given: the sheet, the columns it lays its blocks on, and the line a pack's
+/// sheet prints at the foot of every page (none on the three systems' sheets).
 #[derive(Serialize)]
 struct SheetJson<'a> {
     #[serde(flatten)]
     document: &'a SheetDocument,
     columns: u8,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    foot: Option<&'a str>,
 }
 
 /// Typesets `document` through the shared frame into PDF bytes. A layout the page grid cannot
@@ -210,7 +213,13 @@ struct SheetJson<'a> {
 /// An image Typst cannot print (a portrait file that does not read or decode) never fails the
 /// sheet: it is typeset again without its images, and a warning names each file left out.
 pub fn typeset(document: &SheetDocument) -> Result<TypesetSheet, String> {
-    match typeset_as_given(document) {
+    typeset_with_foot(document, None)
+}
+
+/// `typeset`, with `foot` printed at the foot of every page above the page line (a pack's name,
+/// version, maker and licence, technical-design §6).
+pub fn typeset_with_foot(document: &SheetDocument, foot: Option<&str>) -> Result<TypesetSheet, String> {
+    match typeset_as_given(document, foot) {
         Err(error) if document.blocks.iter().any(|block| block.image.is_some()) => {
             let mut without = document.clone();
             let mut warnings = Vec::new();
@@ -219,7 +228,7 @@ pub fn typeset(document: &SheetDocument) -> Result<TypesetSheet, String> {
                     warnings.push(format!("print.image: {} could not be printed ({error}); the empty box printed", image.source));
                 }
             }
-            let mut typeset = typeset_as_given(&without)?;
+            let mut typeset = typeset_as_given(&without, foot)?;
             warnings.append(&mut typeset.warnings);
             Ok(TypesetSheet { pdf: typeset.pdf, warnings })
         }
@@ -227,8 +236,8 @@ pub fn typeset(document: &SheetDocument) -> Result<TypesetSheet, String> {
     }
 }
 
-fn typeset_as_given(document: &SheetDocument) -> Result<TypesetSheet, String> {
-    let (paged, warnings) = compile(document)?;
+fn typeset_as_given(document: &SheetDocument, foot: Option<&str>) -> Result<TypesetSheet, String> {
+    let (paged, warnings) = compile(document, foot)?;
     let options = PdfOptions { ident: typst::foundations::Smart::Custom(document.title.clone()), ..PdfOptions::default() };
     let pdf = typst_pdf::pdf(&paged, &options)
         .map_err(|errors| format!("the sheet did not export to PDF: {}", describe(&errors).join("; ")))?;
@@ -242,7 +251,7 @@ fn typeset_as_given(document: &SheetDocument) -> Result<TypesetSheet, String> {
 pub fn look_metadata(document: &SheetDocument, label: &str) -> Result<Vec<serde_json::Value>, String> {
     use typst::foundations::{Label, Selector};
     use typst::introspection::Introspector;
-    let (paged, _) = compile(document)?;
+    let (paged, _) = compile(document, None)?;
     let label = Label::new(typst::utils::PicoStr::intern(label)).ok_or_else(|| format!("`{label}` is not a label"))?;
     paged
         .introspector()
@@ -256,12 +265,12 @@ pub fn look_metadata(document: &SheetDocument, label: &str) -> Result<Vec<serde_
 }
 
 /// The sheet typeset into pages, and every warning Typst raised.
-fn compile(document: &SheetDocument) -> Result<(PagedDocument, Vec<String>), String> {
+fn compile(document: &SheetDocument, foot: Option<&str>) -> Result<(PagedDocument, Vec<String>), String> {
     document.check_places()?;
     if let Some(block) = document.blocks.iter().find(|block| !LOOKS.iter().any(|(name, _)| *name == block.look.name())) {
         return Err(format!("print.look: block `{}` ({}) names the look `{}`, which has no template", block.id, block.heading, block.look.name()));
     }
-    let sheet = SheetJson { document, columns: document.columns() };
+    let sheet = SheetJson { document, columns: document.columns(), foot };
     let sheet_json = serde_json::to_vec(&sheet).map_err(|err| format!("the sheet does not serialise: {err}"))?;
     let images = document
         .blocks

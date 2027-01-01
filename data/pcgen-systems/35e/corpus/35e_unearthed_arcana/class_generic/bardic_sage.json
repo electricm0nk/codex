@@ -1,0 +1,586 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Bardic Sage",
+    "name": "Bardic Sage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|floor(classlevel(\"APPLIEDAS=NONEPIC\")/3)-floor(classlevel(\"APPLIEDAS=NONEPIC\")/2+2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|PC"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BrdSge"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 29,
+        "head": "CLASS:Bardic Sage",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE"
+          },
+          {
+            "key": "!PRECLASS",
+            "value": "1,Bard=1,Divine Bard=1,Savage Bard=1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "CLASS:Bardic Sage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Jump|TYPE=Knowledge|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Sense Motive|Sleight of Hand|Speak Language|Spellcraft|Swim|Tumble|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "CLASS:Bardic Sage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Bardic Sage|CL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "2|Bard|Bardic Sage"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Weapon and Armor Proficiency|!PREABILITY:1,CATEGORY=ACF,TYPE.BardProficiencies"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Knowledge|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicKnowledge"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Bard Class Feature|AUTOMATIC|Bard ~ Bardic Music|!PREABILITY:1,CATEGORY=ACF,TYPE.BardBardicMusic"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=1|Detect Chaos,Detect Evil,Detect Good,Detect Law"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=2|Zone of Truth"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=3|Arcane Sight"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=4|Analyze Dweomer,Sending"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=5|Contact Other Plane,Scrying (Greater)"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "CLASS|Bardic Sage=6|True Seeing,Vision"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BardicKnowledge|2"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|InspireDurationBase|-2"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=0|1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=1|1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=2|1"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=3|1"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=4|1"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=5|1"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SPELLKNOWN|CLASS=Bardic Sage;LEVEL=6|1"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "5,2"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,3,2"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,3"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,3,3,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,3,3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,4,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,4,4,4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,4,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,3"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,4,4"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,4,4,4,4,4,4"
+          },
+          {
+            "key": "KNOWN",
+            "value": "6,5,5,5,5,5,4"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 27,
+    "record_key": "Bardic Sage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

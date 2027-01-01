@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Toxicological Timing",
+    "category": "General",
+    "name": "Toxicological Timing",
+    "description": "You know how to adjust the amount of time a poison takes to produce its effects. When you craft a poison with the Craft (alchemy) skill (whether using the normal Craft rules or the rules for spontaneous alchemy), you can increase or decrease the unit of time used to measure the frequency of a poison you craft by up to one step along the following scale: rounds, minutes, hours, days.",
+    "prerequisites": [
+      "PRESKILL:1,Craft (Alchemy)=9",
+      "PRETEXT:Craft (alchemy) 9 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 16,
+    "record_key": "Toxicological Timing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

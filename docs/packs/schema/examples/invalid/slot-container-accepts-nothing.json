@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/slot_container.schema.json",
+  "fails_because": {
+    "keyword": "minItems",
+    "at": "/accepts",
+    "reason": "a slot container accepts at least one kind"
+  },
+  "instance": {
+    "kind": "slot_container",
+    "name": "Pack Frame",
+    "slots": 4,
+    "accepts": []
+  }
+}

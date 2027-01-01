@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Hooded Knight ~ Hero of the Roads",
+    "name": "Hero of the Roads",
+    "class": "Cavalier",
+    "description": "When on a road, a hooded knight gains a +%1 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks.|HeroOfTheRoadsBonus The speed of any mount a hooded knight rides is increased by 10 feet.|PRECLASS:1,Cavalier=9|!PRECLASS:1,Cavalier=17 The speed of any mount a hooded knight rides is increased by 20 feet.|PRECLASS:1,Cavalier=17 By spending 1 minute coaxing his allies' mounts and expending one use of his challenge ability, a hooded knight can grant the same speed increase to the mounts ridden by all allies within 30 feet who can see and hear him. This speed increase to his allies' mounts lasts for 1 hour.|PRECLASS:1,Cavalier=9 A hooded knight and his mount can hustle while traveling on a road without taking damage for %1 hours each day.|2*(1+(CavalierLVL>=5)+(CavalierLVL>=10)+(CavalierLVL>=15))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hooded Knight ~ Hero of the Roads"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.HoodedKnightClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroOfTheRoadsBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "When on a road, a hooded knight gains a +%1 bonus on initiative checks and Knowledge (geography), Perception, Stealth, and Survival checks.|HeroOfTheRoadsBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "The speed of any mount a hooded knight rides is increased by 10 feet.|PRECLASS:1,Cavalier=9|!PRECLASS:1,Cavalier=17"
+      },
+      {
+        "key": "DESC",
+        "value": "The speed of any mount a hooded knight rides is increased by 20 feet.|PRECLASS:1,Cavalier=17"
+      },
+      {
+        "key": "DESC",
+        "value": "By spending 1 minute coaxing his allies' mounts and expending one use of his challenge ability, a hooded knight can grant the same speed increase to the mounts ridden by all allies within 30 feet who can see and hear him. This speed increase to his allies' mounts lasts for 1 hour.|PRECLASS:1,Cavalier=9"
+      },
+      {
+        "key": "DESC",
+        "value": "A hooded knight and his mount can hustle while traveling on a road without taking damage for %1 hours each day.|2*(1+(CavalierLVL>=5)+(CavalierLVL>=10)+(CavalierLVL>=15))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroOfTheRoadsBonus|2*(1+(CavalierLVL>=9)+(CavalierLVL>=17))"
+      },
+      {
+        "key": "ASPECT",
+        "value": "AbilityBenefit|+%1 on initiative checks, Knowledge (geography), Perception, Stealth, and Survival checks while on a road.|HeroOfTheRoadsBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 124,
+    "record_key": "Hooded Knight ~ Hero of the Roads"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,232 @@
+{
+  "campaign": "Advanced Class Guide",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "advanced_class_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 109,
+      "pcgen": 109
+    },
+    "class": {
+      "excluded": {},
+      "held": 11,
+      "pcgen": 11
+    },
+    "class_feature": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_guide:class_feature:aberrant_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:abyssal_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:arcane_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:bloodrager_bloodline_tracker",
+          "advanced_class_guide:class_feature:celestial_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:destined_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:draconic_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:elemental_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:fey_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:infernal_bloodrager_bloodline_feat_tracker",
+          "advanced_class_guide:class_feature:panache_tracker",
+          "advanced_class_guide:class_feature:undead_bloodrager_bloodline_feat_tracker"
+        ]
+      },
+      "held": 2686,
+      "pcgen": 2698
+    },
+    "domain": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 221,
+      "pcgen": 221
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 48,
+      "pcgen": 48
+    },
+    "feat": {
+      "excluded": {},
+      "held": 129,
+      "pcgen": 129
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 128,
+      "pcgen": 128
+    },
+    "spell": {
+      "excluded": {},
+      "held": 144,
+      "pcgen": 144
+    },
+    "template": {
+      "excluded": {},
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 10,
+    "isogl": true,
+    "records_processed": 3648,
+    "records_redacted": 38,
+    "third_party_copyright_lines": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Champions of Balance",
+      "path": "pathfinder/paizo/player_companion/champions_of_balance",
+      "status": "lane:champions_of_balance"
+    },
+    {
+      "campaign": "Dragon Empires Primer",
+      "path": "pathfinder/paizo/player_companion/dragon_empires_primer",
+      "status": "lane:dragon_empires_primer"
+    },
+    {
+      "campaign": "Heroes of Golarion",
+      "path": "pathfinder/paizo/player_companion/heroes_of_golarion",
+      "status": "held:heroes_of_golarion"
+    },
+    {
+      "campaign": "The Harrow Handbook",
+      "path": null,
+      "status": "ambiguous"
+    },
+    {
+      "campaign": "Orcs of Golarion",
+      "path": "pathfinder/paizo/player_companion/orcs_of_golarion",
+      "status": "lane:orcs_of_golarion"
+    },
+    {
+      "campaign": "People of the River",
+      "path": "pathfinder/paizo/player_companion/people_of_the_river",
+      "status": "lane:people_of_the_river"
+    },
+    {
+      "campaign": "People of the Sands",
+      "path": "pathfinder/paizo/player_companion/people_of_the_sands",
+      "status": "lane:people_of_the_sands"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 0,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 0,
+        "module": "acg"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 0,
+        "file": "acg_abilities_class.lst"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 3
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 3
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 0
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 3,
+        "code": "ACG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 3,
+        "shape": 1
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 2
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 2,
+        "variant": "Acg"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 2,
+        "variant": "Acg"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 2,
+        "variant": "Acg"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 2,
+        "code": "ACG"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

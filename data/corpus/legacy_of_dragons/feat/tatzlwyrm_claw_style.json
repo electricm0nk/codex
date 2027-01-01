@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Tatzlwyrm Claw Style",
+    "category": "Combat",
+    "name": "Tatzlwyrm Claw Style",
+    "description": "Your curled fingers can tear into opponents' flesh and snatch free grappled allies. You can choose for your unarmed attacks to deal slashing damage. If you strike a target that has another creature grappled or pinned, as a swift action you can immediately attempt a grapple combat maneuver check against the target's CMD. If you succeed at the check, you can force the target to release a grappled creature or switch a pinned creature to being merely grappled.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike",
+      "PRESKILL:1,Escape Artist=1",
+      "PRETEXT:Dex 13, Improved Grapple, Improved Unarmed Strike, Escape Artist 1 rank.",
+      "PREVARGTEQ:PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 21,
+    "record_key": "Tatzlwyrm Claw Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

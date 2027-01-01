@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Heckle",
+    "school": "Enchantment",
+    "level": 2,
+    "description": "You shift the target's attitude one category toward hostile regarding you and everyone within 30 feet of it at the time the spell is cast."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_spells.lst",
+    "sha256": "e614f1b9692f94520eb02b0c9ff218e13b824f3f849fc17f4c12aba75fd8fde1",
+    "line": 45,
+    "record_key": "Heckle"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

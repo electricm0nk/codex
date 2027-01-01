@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Meditation"
+    ],
+    "key": "Perfect Awareness",
+    "category": "Combat",
+    "name": "Perfect Awareness",
+    "description": "You can set aside all irrelevant sensory information to understand your surroundings perfectly for a moment. Once per day, you can take 20 on a Perception check as a move action.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Combat Meditation,Meditation Master",
+      "PRELEVEL:MIN=9",
+      "PRESTAT:1,WIS=17",
+      "PRETEXT:Wis 17, Combat Meditation, Meditation Master, character level 9th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 29,
+    "record_key": "Perfect Awareness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

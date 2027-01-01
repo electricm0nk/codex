@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Slaying Sprint",
+    "category": "Combat",
+    "name": "Slaying Sprint",
+    "description": "With swift feet and deadly intent, you finish off your target before anyone sees your blade. You can move up to half your speed instead of taking a 5-foot step when taking a full-round action to perform a coup de grace. Performing a coup de grace does not provoke attacks of opportunity. You can use this feat only when wielding a light or one-handed weapon.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Dodge,Mobility,Spring Attack",
+      "PRETOTALAB:13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst",
+    "sha256": "d2977dcf3450c5502a2642fc99ab815a431a860123f87d757f1bce1e2f5d1cc3",
+    "line": 8,
+    "record_key": "Slaying Sprint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

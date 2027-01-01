@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Guild of Alchemists - Rank 5 - Philosopher",
+    "name": "Guild of Alchemists - Rank 5 - Philosopher",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=9,Alchemy=11"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Guild of Alchemists - Rank 4 - Master Alchemist"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_templates.lst",
+    "sha256": "bbbc628c5a10197778830e132af49943cead5e3447acee4b0edf4a7c27732380",
+    "line": 105,
+    "record_key": "Guild of Alchemists - Rank 5 - Philosopher"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Flurry of Snowballs",
+    "school": "Evocation",
+    "level": 2,
+    "description": "You send a flurry of snowballs hurtling at your foes. Any creature in the area takes 4d6 points of cold damage from being pelted with the icy spheres."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_spells.lst",
+    "sha256": "da2bfc340b70f67ebaf7aa32abe99182d2fa79563d12b2beba22fe5fbdfbba7f",
+    "line": 12,
+    "record_key": "Flurry of Snowballs"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

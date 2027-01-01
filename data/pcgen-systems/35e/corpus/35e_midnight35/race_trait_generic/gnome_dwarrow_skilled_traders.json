@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Gnome Dwarrow ~ Skilled Traders",
+    "name": "Skilled Traders",
+    "description": "While not as outgoing or adept as their gnome kin, dwarrow that grow up on the river learn a good deal about making deals and manipulating information.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Dwarrow ~ Skilled Traders"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Racial_GnomeDwarrow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.SpecialQuality.GnomeDwarrowRacialAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "While not as outgoing or adept as their gnome kin, dwarrow that grow up on the river learn a good deal about making deals and manipulating information."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Natural Traders"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NaturalTraderBonus|4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 218,
+    "record_key": "Gnome Dwarrow ~ Skilled Traders"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sheet-spells-psion-powers-and-power-level-heading",
+    "status": "green",
+    "screenshot": "/tmp/claude-1000/s/474365437449/scratchpad/smoke2/sheet-spells-psion-powers-and-power-level-heading.png",
+    "rendered_excerpt": "☰ Menu\n✕\nPsion Smoke Kilo — Psion 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nHuman\nCLASS\nPsion 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you le",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e8-10-BX78LN/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "7c95d6e8-183e-4b46-94cd-ccf346d6fdac"
+      ],
+      "deleted": [
+        "7c95d6e8-183e-4b46-94cd-ccf346d6fdac"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

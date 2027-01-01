@@ -121,14 +121,11 @@ use super::description_completion::{feat_description_completion, ZeroMagnitudeRe
 use super::feat_effects::SelectedSkillRanks;
 use super::feat_prereqs::metamagic::{evaluate_metamagic_feat_prerequisites, resolve_metamagic_feat_effect};
 use super::rules_catalog::acg::{self, AcgClassId};
-use super::rules_catalog::acg::shaman_spell_list;
+#[cfg(test)]
 use super::rules_catalog::acg::hunter_spell_list;
 use super::rules_catalog::advanced_race_guide;
 use super::rules_catalog::apg::{self, ApgClassId};
 use super::rules_catalog::class_spell_levels;
-use super::rules_catalog::apg::alchemist_spell_list;
-use super::rules_catalog::apg::inquisitor_spell_list;
-use super::rules_catalog::apg::witch_spell_list;
 use super::rules_catalog::pathfinder_unchained::class_chassis::{self as pu_class_chassis, PuClassId};
 use super::rules_catalog::pathfinder_unchained::{
     barbarian_features, monk_features, rogue_features, summoner_features,
@@ -144,12 +141,12 @@ use crate::rules_core::pilot_compute::resolved_prose::{resolved_description, Dis
 use crate::rules_core::race_resolver::race_size_for_race_token;
 use crate::rules_core::size::SizeCategory;
 use super::rules_catalog::crb::class_tables::{ClassId, class_tables, good_saves_for};
-use super::rules_catalog::crb::paladin_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::bard_spell_list;
-use super::rules_catalog::crb::cleric_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::druid_spell_list;
+#[cfg(test)]
 use super::rules_catalog::crb::ranger_spell_list;
-use super::rules_catalog::crb::sorcerer_spell_list;
 use super::rules_catalog::crb::spell_list::{Pf1SchoolId, SPELL_LIST};
 use super::rules_catalog::crb::weapon_tables;
 use super::rules_catalog::RuleSetId;
@@ -221,6 +218,8 @@ pub mod sf_loadout;
 /// SD-37 E7.1: the Starfinder 1e melee and ranged attack bonus and each carried weapon's attack
 /// and damage bonus, from the converted Starfinder package.
 pub mod sf_attack;
+/// A Starfinder follower (a mechanic's drone): the held set its master hands out, and its sheet totals.
+pub mod sf_companion;
 /// SD-36 Epic F §3.4: a class's weapon proficiency read from the converted package -- the
 /// source for every class without a `CLASS_WEAPON_PROFICIENCIES` row. `pub` so the
 /// codex-ingest oracle pin (`class_weapon_proficiency_via_converter.rs`) can call it.
@@ -261,7 +260,7 @@ pub use class_slayer::*;
 use class_ultimate_combat::compute_uc_class_chassis;
 use domain_power::*;
 
-/// SD-36 Epic F0a (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+/// SD-36 Epic F0a (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 /// §2): a re-export, not a visibility widening of the `generic_class_chassis`
 /// module itself (still crate-private, `mod generic_class_chassis;` above).
 /// `rules_core::class_census`, a sibling of `pilot_compute` rather than a
@@ -269,8 +268,10 @@ use domain_power::*;
 /// the merged census; this is the one seam that lets it in without widening
 /// anything else this module's own private items rely on staying private.
 pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_covered_classes;
+/// The class-family book list (`scripts/book_registry.py` writes it); the desktop class browser reads the same one.
+pub use generic_class_chassis::CLASS_FAMILY_BOOKS;
 
-// SD-36 Epic C1 (`docs/release/SD-36-consolidation/technical-design.md` §3):
+// SD-36 Epic C1 (`docs/stc/stc-36-consolidation/technical-design.md` §3):
 // this file used to hold ~88,800 lines of per-class dispatch, per-class
 // tests, and shared combat/race/feat/companion/spellcasting machinery
 // directly. It is now split by class/system into the submodules below, each
@@ -283,6 +284,10 @@ pub(crate) use generic_class_chassis::covered_classes as generic_class_chassis_c
 mod class_alchemist_investigator;
 mod class_barbarian;
 mod class_bard_skald;
+mod class_casting_tables;
+pub use class_casting_tables::{creature_ability_adjustments, creature_natural_armor, granted_casting_levels};
+mod creature_race;
+pub use creature_race::{character_legs, character_size, creature_size, creature_speed_rows, held_natural_attacks};
 mod class_cleric;
 mod class_dispatch;
 mod class_druid_shaman;
@@ -325,7 +330,7 @@ pub fn spells_known_table(class_id: &str, class_level: u8) -> Option<Vec<Option<
         "bloodrager" => std::iter::once(None)
             .chain(class_barbarian::bloodrager_spells_known(class_level).unwrap_or_default().into_iter().map(|known| (known > 0).then_some(known)))
             .collect(),
-        _ => return None,
+        _ => return class_casting_tables::tabled_spells_known(class_id, class_level),
     })
 }
 mod untabled_base_class_features;

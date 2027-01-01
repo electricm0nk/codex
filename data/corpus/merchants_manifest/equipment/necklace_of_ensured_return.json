@@ -1,0 +1,71 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 120000.0,
+    "description": "This lavish necklace is crafted from gold and interwoven bands of silver. The coils of precious metal end in a receptacle bearing a pristine opal gemstone. The necklace does not radiate a magic aura unless viewed with true seeing or a similarly powerful spell. If the wearer is slain, her soul is immediately moved into the gemstone on the necklace, as per trap the soul. At the time of her death while wearing this necklace, the wearer whose soul is moved into its gemstone must choose a period of time ranging from 1 to 14 days. (The period of time selected can be more specific but must be measured in an increment no smaller than an hour; for example, 3 days and 6 hours.) After the selected amount of time passes, the gemstone shatters, releasing the dead wearer's soul. Her body then immediately re-forms in a space within 60 feet of where the gem shattered, regardless of the condition of her body at the time of her death, as per true resurrection. If the gem is destroyed prior to the elapsing of the specified time, the dead wearer's body re-forms immediately. The individual whose soul is released from the necklace can choose where her body re-forms at the time the gem shatters. Once the former wearer is resurrected, the necklace turns to lead and becomes worthless.",
+    "key": "Necklace of Ensured Return",
+    "name": "Necklace of Ensured Return",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Neck"
+      },
+      {
+        "key": "COST",
+        "value": "120000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|strong necromancy"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|18th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|60,000 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, nondetection, trap the soul, true resurrection"
+      },
+      {
+        "key": "DESC",
+        "value": "This lavish necklace is crafted from gold and interwoven bands of silver. The coils of precious metal end in a receptacle bearing a pristine opal gemstone. The necklace does not radiate a magic aura unless viewed with true seeing or a similarly powerful spell. If the wearer is slain, her soul is immediately moved into the gemstone on the necklace, as per trap the soul. At the time of her death while wearing this necklace, the wearer whose soul is moved into its gemstone must choose a period of time ranging from 1 to 14 days. (The period of time selected can be more specific but must be measured in an increment no smaller than an hour; for example, 3 days and 6 hours.) After the selected amount of time passes, the gemstone shatters, releasing the dead wearer's soul. Her body then immediately re-forms in a space within 60 feet of where the gem shattered, regardless of the condition of her body at the time of her death, as per true resurrection. If the gem is destroyed prior to the elapsing of the specified time, the dead wearer's body re-forms immediately. The individual whose soul is released from the necklace can choose where her body re-forms at the time the gem shatters. Once the former wearer is resurrected, the necklace turns to lead and becomes worthless."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 60,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Necklace of Ensured Return",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

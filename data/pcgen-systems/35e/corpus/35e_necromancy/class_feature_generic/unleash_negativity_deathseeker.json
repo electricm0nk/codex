@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:15Z",
+  "data": {
+    "key": "Unleash Negativity ~ Deathseeker",
+    "name": "Unleash Negativity",
+    "description": "%1/Day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unleash Negativity ~ Deathseeker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnleashNeg|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1/Day|UnleashNeg"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_abilities_class.lst",
+    "sha256": "6ebd1d658f2dc4fb0be281bf7cce8beaaf378a5b4ebf4172de0dc2ffdbacc133",
+    "line": 23,
+    "record_key": "Unleash Negativity ~ Deathseeker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

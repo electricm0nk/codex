@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Witch ~ Blizzard Sight",
+    "name": "Blizzard Sight",
+    "class": "Winter Witch",
+    "description": "At 6th level, a winter witch can see normally in natural or magical rain, sleet, hail, fog, snowstorms, blizzards, and similar weather conditions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Witch ~ Blizzard Sight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.WinterWitchClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level, a winter witch can see normally in natural or magical rain, sleet, hail, fog, snowstorms, blizzards, and similar weather conditions."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 64,
+    "record_key": "Winter Witch ~ Blizzard Sight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

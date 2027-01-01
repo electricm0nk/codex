@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Eclipse Point Buy (d06)",
+    "name": "Eclipse Point Buy (d06)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "d6E"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC.Eclipse"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseClass|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseClass|1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|d6E"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 67,
+        "head": "CLASS:Eclipse Point Buy (d06)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "01 Point Buy Master Template for All Levels"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "1:REPEATLEVEL:1|SKIP=0|MAX=20",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|HD Taken d6"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Abilities|All Automatic Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|CharacterPointsLevelOffSet|-2*CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|EclipseClassLvl|CL"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 65,
+    "record_key": "Eclipse Point Buy (d06)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

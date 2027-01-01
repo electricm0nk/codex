@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Cast on the Run",
+    "name": "Cast on the Run",
+    "description": "You can keep your wits about you and focus your magic even while running from your enemy or moving to attack.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Combat Casting,Dodge,Mobility"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can keep your wits about you and focus your magic even while running from your enemy or moving to attack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.104"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_magic.lst",
+    "sha256": "16305631731e6617148f3f29ee5512d3290f2e96f5fec6e935beb854035645c5",
+    "line": 63,
+    "record_key": "Cast on the Run"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

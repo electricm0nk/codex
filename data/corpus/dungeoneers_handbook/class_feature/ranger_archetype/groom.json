@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Archetype ~ Groom",
+    "name": "Groom",
+    "class": "Ranger Archetype",
+    "description": "The Groom attends to the needs of the party's mounts and beasts of burden during their adventures, and guards these animals while the party goes underground.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Archetype ~ Groom"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.RangerArchetype.RangerTrack.RangerEndurance.RangerFavoredTerrain1"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Torch Handling"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Ranger Archetype ~ Groom],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RangerTrack,TYPE.RangerEndurance,TYPE.RangerFavoredTerrain1]"
+      },
+      {
+        "key": "DESC",
+        "value": "The Groom attends to the needs of the party's mounts and beasts of burden during their adventures, and guards these animals while the party goes underground."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Groom ~ Hide the Horses|PRECLASS:1,Ranger=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Groom ~ Horse Whisperer|PRECLASS:1,Ranger=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Groom ~ Scout the Area|PRECLASS:1,Ranger=3"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Ranger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_abilities_class.lst",
+    "sha256": "9a1163c48c3c793d5e274e7e7d7582b63f0b9d0fce8d41e90ccebd64693f4976",
+    "line": 53,
+    "record_key": "Ranger Archetype ~ Groom"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

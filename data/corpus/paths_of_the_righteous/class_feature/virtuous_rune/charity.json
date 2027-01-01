@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Virtuous Rune ~ Charity",
+    "name": "Charity",
+    "class": "Virtuous Rune",
+    "description": "A runeguard can use the rune of charity to transfer a single abjuration spell he has prepared or knows (if he’s a spontaneous caster), along with the ability to cast it, to a willing creature by touch, as per imbue with spell ability, save that the recipient’s Hit Dice do not limit options. The level of the spell being transferred can’t exceed the runeguard’s level – 1 (and thus a 1st level runeguard can only transfer a 0-level spells in this way). Once the spell is transferred, that spell slot remains unavailable to the runeguard until the creature that gained the spell casts it, at which point the runeguard regains access to the spell slot the next time he rests and prepares his magic.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Charity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "A runeguard can use the rune of charity to transfer a single abjuration spell he has prepared or knows (if he’s a spontaneous caster), along with the ability to cast it, to a willing creature by touch, as per imbue with spell ability, save that the recipient’s Hit Dice do not limit options. The level of the spell being transferred can’t exceed the runeguard’s level – 1 (and thus a 1st level runeguard can only transfer a 0-level spells in this way). Once the spell is transferred, that spell slot remains unavailable to the runeguard until the creature that gained the spell casts it, at which point the runeguard regains access to the spell slot the next time he rests and prepares his magic."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 12,
+    "record_key": "Virtuous Rune ~ Charity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

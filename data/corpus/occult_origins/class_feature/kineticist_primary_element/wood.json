@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Kineticist Primary Element ~ Wood",
+    "name": "Wood",
+    "class": "Kineticist Primary Element",
+    "description": "Kineticists who focus on the concept of wood as an element are known as phytokineticists. Phytokineticists share a strong bond with the First World and channel the power of primordial life. As there is no “Elemental Plane of Wood,” the phytokineticist draws upon pockets of vital energy that form when the Elemental Planes grind against the borders of the First World. &nl;Class Skills: A telekineticist adds Handle Animal and Knowledge (nature) to her list of class skills. &nl;Wild Talents: 1stbasic phytokinesis, kinetic cover, pushing infusion, roots, wood healer, woodland step; 2ndentangling infusion, merciful foliage; 3rdbrachiation, foxfire infusion, impale, thorn flesh, warp wood; 4thgreensight, healing burst, herbal antivenom, plant disguise, shape wood, toxic infusion; 5thplant puppet, spore infusion, wild growth, woodland step (greater); 6thdeadly earth, green tongue; 7thgreen tongue (greater), toxic infusion (greater), tree step; 8thwood soldiers; 9thforest siege.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kineticist Primary Element ~ Wood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Kineticist Element.Element ~ Wood"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElementTracker_Wood|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElementTracker_Wood|1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KineticistLVL_Wood|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KineticistLVL_Wood|KineticistLVL_Base|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Kineticist Blast|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "DESC",
+        "value": "Kineticists who focus on the concept of wood as an element are known as phytokineticists. Phytokineticists share a strong bond with the First World and channel the power of primordial life. As there is no “Elemental Plane of Wood,” the phytokineticist draws upon pockets of vital energy that form when the Elemental Planes grind against the borders of the First World."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Class Skills: A telekineticist adds Handle Animal and Knowledge (nature) to her list of class skills."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Wild Talents: 1stbasic phytokinesis, kinetic cover, pushing infusion, roots, wood healer, woodland step; 2ndentangling infusion, merciful foliage; 3rdbrachiation, foxfire infusion, impale, thorn flesh, warp wood; 4thgreensight, healing burst, herbal antivenom, plant disguise, shape wood, toxic infusion; 5thplant puppet, spore infusion, wild growth, woodland step (greater); 6thdeadly earth, green tongue; 7thgreen tongue (greater), toxic infusion (greater), tree step; 8thwood soldiers; 9thforest siege."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Kineticist Element ~ Universal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Kineticist Utility Wild Talent|AUTOMATIC|Wild Talent ~ Basic Phytokinesis|PREVARGTEQ:Kineticist_CFP_Level,1|PREVAREQ:Kineticist_CF_BasicUtilityWildTalent,0"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Handle Animal|Knowledge (nature)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 12,
+    "record_key": "Kineticist Primary Element ~ Wood"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

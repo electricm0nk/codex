@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Religion",
+    "name": "Religion",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Religion"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Religion"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Religion, Knowledge/The Planes, and religious ceremonies. At 6+ ranks this includes the ability to cast three 0-level clerical spells per day. At 12+ ranks it provides +1 bonus level of religious spellcasting (cleric, druid, or similar). At 18+ ranks it provides access to a Domain, and at 24+ ranks it provides an additional bonus level of religious spellcasting."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Religion|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Religion),Full Skill Buy (Alt Rule Skill ~ Religion)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Religion"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Religion"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Religion, Knowledge/The Planes, and religious ceremonies. At 6+ ranks this includes the ability to cast three 0-level clerical spells per day. At 12+ ranks it provides +1 bonus level of religious spellcasting (cleric, druid, or similar). At 18+ ranks it provides access to a Domain, and at 24+ ranks it provides an additional bonus level of religious spellcasting."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Religion|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Religion),Full Skill Buy (Alt Rule Skill ~ Religion)"
+      }
+    ],
+    "description": "Includes Knowledge/Religion, Knowledge/The Planes, and religious ceremonies. At 6+ ranks this includes the ability to cast three 0-level clerical spells per day. At 12+ ranks it provides +1 bonus level of religious spellcasting (cleric, druid, or similar). At 18+ ranks it provides access to a Domain, and at 24+ ranks it provides an additional bonus level of religious spellcasting."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 19,
+    "record_key": "Alt Rule Skill ~ Religion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

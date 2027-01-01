@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:45Z",
+  "data": {
+    "key": "Immutable Will",
+    "name": "Immutable Will",
+    "description": "You refuse to be dragged down by the power of chaos.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chaos"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Iron Will"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spellcaster=7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ChaosCasting,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You refuse to be dragged down by the power of chaos."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_feats.lst",
+    "sha256": "3d873b36ab8d76db7b31ed1ede7a89a2efb4db053724008f1728b2db24af1456",
+    "line": 10,
+    "record_key": "Immutable Will"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

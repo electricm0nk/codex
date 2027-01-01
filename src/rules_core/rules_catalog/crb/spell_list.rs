@@ -56,7 +56,7 @@ impl Pf1SchoolId {
 /// SD-24 Epic 6 criterion 6.1 — spell field-coverage audit row. Every
 /// field is computed from `SPELL_LIST`'s real content or a documented
 /// corpus record count (never a hand-guessed or invented number). See
-/// `tests/sd24_equipment_coverage_audit.rs` for the standing regression
+/// `tests/corpus_catalogs/equipment_and_spell_coverage_report.rs` for the standing regression
 /// coverage.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct SpellFieldCoverage {
@@ -104,6 +104,23 @@ pub struct SpellListEntry {
     /// this record (e.g. `CLASSES:Bard,Ranger,Sorcerer,Wizard=1` -> 1).
     pub level: u8,
     pub description: &'static str,
+    /// The record's `DOMAINS:` entries, one per named domain, in token order. Empty (and absent
+    /// from the package row) for a record with no `DOMAINS:` token.
+    #[serde(
+        default,
+        skip_serializing_if = "<[_]>::is_empty",
+        deserialize_with = "crate::rules_core::rules_data_package::leak_slice"
+    )]
+    pub domains: &'static [SpellDomainLevel],
+}
+/// One domain a spell record's `DOMAINS:` token names, and the spell's level in that domain
+/// (`DOMAINS:Community,Luck=9` is two of these). Shared by every book's `SpellListEntry`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+#[cfg_attr(test, derive(schemars::JsonSchema))]
+#[cfg_attr(test, schemars(rename = "crb__spell_list__SpellDomainLevel"))]
+pub struct SpellDomainLevel {
+    pub domain: &'static str,
+    pub level: u8,
 }
 pub fn spell_coverage_report() -> SpellFieldCoverage {
     let total = SPELL_LIST.len() as u32;

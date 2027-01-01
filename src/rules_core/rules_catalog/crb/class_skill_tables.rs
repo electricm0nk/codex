@@ -45,7 +45,7 @@ pub struct ClassSkillList {
     /// concern (`skill_allocation.rs`'s consumer work), not this table's own
     /// "does the engine hold this record's content" question.
     ///
-    /// SD-35 `AT-35-E6-003-SWEEP` cycle 7: these used to ship as the literal
+    /// the ingest-vocabulary sweep (cycle 7): these used to ship as the literal
     /// token strings, so a family wildcard sat here as the ingest spelling
     /// `"TYPE=Craft"` and `decisions.md` §11 counted it on the live side. The
     /// distinction the wildcard carries is real and load-bearing, so it is

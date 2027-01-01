@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Selective Spell",
+    "name": "Selective Spell",
+    "description": "Your allies need not fear friendly fire.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Occult Sciences)=10"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Knowledge (Occult Sciences) 10 ranks."
+      },
+      {
+        "key": "DESC",
+        "value": "Your allies need not fear friendly fire."
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 216,
+    "record_key": "Selective Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

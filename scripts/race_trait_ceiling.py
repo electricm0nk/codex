@@ -3,7 +3,7 @@
 
 Why this exists
 ---------------
-`docs/release/SD-29-corpus-wide-catch-up-lanes/decisions.md` §44.4 established that
+`docs/stc/stc-29-corpus-wide-catch-up-lanes/decisions.md` §44.4 established that
 the lane's denominator (every ``race_trait``-kinded unit in ``docs/work-inventory.json``)
 is not its workload: a racial trait whose race has no chassis is unreachable by
 construction, because ``RaceCorpus::resolve`` returns ``None`` without one. Rounds 1
@@ -76,7 +76,7 @@ def read_in_scope_races(repo_root=REPO_ROOT):
     which is the safe direction for an instrument other cards size their
     workload from.
     """
-    path = os.path.join(repo_root, "src", "bin", "ingest_race_traits.rs")
+    path = os.path.join(repo_root, "crates", "codex-ingest", "src", "bin", "ingest_race_traits.rs")
     try:
         with open(path, encoding="utf-8") as handle:
             src = handle.read()

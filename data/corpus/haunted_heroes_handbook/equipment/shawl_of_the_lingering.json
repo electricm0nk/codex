@@ -1,0 +1,43 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 3200.0,
+    "description": null,
+    "key": "Shawl of the Lingering",
+    "name": "Shawl of the Lingering",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "3200"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T17:53:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_equip_magic_items.lst",
+    "record_key": "Shawl of the Lingering",
+    "sha256": "1ab8f81e5fcd347e4c8e99174e13074d53fdbba0ea774f500395087a9113e5e2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Blue Collar",
+    "name": "Blue Collar",
+    "description": "Blue collar occupations include factory work, food service jobs, construction, service industry jobs, taxi drivers, postal workers, and other jobs that are usually not considered to be desk jobs.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Blue collar occupations include factory work, food service jobs, construction, service industry jobs, taxi drivers, postal workers, and other jobs that are usually not considered to be desk jobs."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Blue Collar Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Occupations"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+    "sha256": "cdb59e072e6b59ebc80a967f97b0e1ea22dd5e3762fd554ae76e0036d6033d5e",
+    "line": 23,
+    "record_key": "Blue Collar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Advanced Armor Training",
+    "category": "Combat",
+    "name": "Advanced Armor Training",
+    "description": "You are specially trained to use your armor proficiencies in new ways. Select one advanced armor training option. [Special] This feat can be taken more than once, but at most once per 3 fighter levels.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PRECLASS:1,Fighter=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 5,
+    "record_key": "Advanced Armor Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

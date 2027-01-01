@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Numbing Blow",
+    "category": "Combat",
+    "name": "Numbing Blow",
+    "description": "You strike the weapons of your opponents so forcefully that they are unable to quickly recover or counterattack. Whenever you succeed at a combat maneuver check to disarm an opponent, the opponent must succeed at a Fortitude save (DC ) or be hampered by the pain of the blow. For 1 round, if the target of your disarm combat maneuver failed its save, it can't use the limb or limbs that had been wielding the disarmed weapon to wield a weapon or shield, provide somatic components for spells, or manipulate objects. This is a pain effect.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Improved Disarm,Power Attack",
+      "PRETEXT:Int 13, Str 13",
+      "PREVARGTEQ:PreStatScore_INT,13,PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 46,
+    "record_key": "Numbing Blow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

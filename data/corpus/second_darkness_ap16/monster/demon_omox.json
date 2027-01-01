@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap16:monster_ability:fluid_form",
+      "second_darkness_ap16:monster_ability:invasive_grapple",
+      "second_darkness_ap16:monster_ability:liquid_leap",
+      "second_darkness_ap16:monster_ability:mothman_telepathy",
+      "second_darkness_ap16:monster_ability:omox_demon_immunities",
+      "second_darkness_ap16:monster_ability:omox_slime",
+      "second_darkness_ap16:monster_ability:omox_summon_demon"
+    ],
+    "challenge_rating": "12",
+    "corpus_key": "Demon (Omox)",
+    "external_ability_refs": [
+      "Resistance To Acid",
+      "Resistance To Cold",
+      "Resistance To Fire"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap16:monster:demon_omox",
+    "monster_class": "Outsider (Fort/Ref):12",
+    "name": "Demon (Omox)",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Slam"
+      },
+      {
+        "damage_dice": "1d6",
+        "name": "Slime"
+      }
+    ],
+    "race_subtype": "Aquatic|Chaotic|Demon|Extraplanar|Evil",
+    "race_type": "Outsider",
+    "size": "M",
+    "source_page": "p.82",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      },
+      {
+        "feet": 80,
+        "mode": "Swim"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 12
+      },
+      {
+        "ability": "DEX",
+        "amount": 14
+      },
+      {
+        "ability": "CON",
+        "amount": 14
+      },
+      {
+        "ability": "INT",
+        "amount": 4
+      },
+      {
+        "ability": "WIS",
+        "amount": 8
+      },
+      {
+        "ability": "CHA",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_races.lst",
+    "sha256": "c538b23a5fb32d24ff9fdd12db801d9b1c804e4ad9c9e8cc4521cead42702940",
+    "line": 7,
+    "record_key": "Demon (Omox)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:spells"
+  ]
+}

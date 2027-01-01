@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Divination (Psionics)",
+    "name": "Divination",
+    "description": "Provide you with a useful piece of advice in reply to a question",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divination (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Provide you with a useful piece of advice in reply to a question|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 421,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Divination can provide a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within 1 week. The advice can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. The base chance for a correct divination is 70%% + 1%% per manifester level. The DM adjusts the chance if unusual circumstances require it. If the dice roll fails, the manifester knows the power failed, unless specific psionics or magic yielding false information is at work. Multiple divinations about the same action by the same manifester use the same dice roll result as the first divination and yield the same answer each time.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divination (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=4"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Provide you with a useful piece of advice in reply to a question|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Divination can provide a useful piece of advice in reply to a question concerning a specific goal, event, or activity that is to occur within 1 week. The advice can be as simple as a short phrase, or it might take the form of a cryptic rhyme or omen. The base chance for a correct divination is 70%% + 1%% per manifester level. The DM adjusts the chance if unusual circumstances require it. If the dice roll fails, the manifester knows the power failed, unless specific psionics or magic yielding false information is at work. Multiple divinations about the same action by the same manifester use the same dice roll result as the first divination and yield the same answer each time.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 106,
+    "record_key": "Divination (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

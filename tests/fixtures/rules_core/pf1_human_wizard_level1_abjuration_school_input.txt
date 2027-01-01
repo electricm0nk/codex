@@ -1,6 +1,6 @@
 # Task #66 deterministic Human Wizard level 1 Abjuration-school fixture.
 # Mirrors the accepted SD13-E4-R3 Human Wizard level-1 fixture
-# (tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt)
+# (tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt)
 # ability/feat posture exactly, swapping only the school specialization
 # choice from Evocation to Abjuration (Necromancy/Transmutation stay as the
 # two opposed schools -- they remain legal opposition choices regardless of

@@ -16,7 +16,7 @@
 //! **The `pi_screen` finding (the highest-stakes part of this collapse).**
 //! The seven binaries' `pi_screen` bodies hashed to THREE distinct byte
 //! sequences. Diffed with whitespace/comments normalized away
-//! (`docs/release/SD-32-compute-library-and-cause-closure/artifacts/
+//! (`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/
 //! gate-0-census-closure/17-pi-screen-drift-diff.py
 //! 6ae4a364b1e42ace9e25df047a2de70bdf4c4948` -- re-run at any time, reads
 //! the deleted binaries via `git show`), all three are
@@ -136,6 +136,7 @@ fn already_ingested_uc() -> BTreeSet<&'static str> {
 }
 
 const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
+    // BEGIN GENERATED book_registry spell_ingest_books (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
     BookInput {
         id: "adventurers_guide",
         display_name: "Adventurer's Guide (AG)",
@@ -181,7 +182,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s
+    // `decisions.md §20`, no_record-to-zero wave: `ultimate_magic`'s
     // SECOND source file -- the Words of Power variant subsystem's three
     // "Example Word Spells" (`um_spells_wordsofpower.lst`), each a normal
     // base spell declaration. A prior cycle's receipt speculated this was
@@ -234,7 +235,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: true,
         copy_variants: false,
     },
-    // SD-32 card 11 (T9 onboarding, decisions.md §19 sign-off): Horror
+    // card 11 (T9 onboarding, decisions.md §19 sign-off): Horror
     // Adventures, the 11th book in this config -- this book's SECOND
     // compiled record family (`RuleSetId::Ha` already exists for its
     // `companion`/`monster`/`monster_ability` tables; see
@@ -252,7 +253,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, card 11 next-cycle-plan item 1: a prior
+    // `decisions.md §20`, card 11 next-cycle-plan item 1: a prior
     // cycle reported `bestiary`'s 109 and `bestiary_4`'s 56 `no_record`
     // `spell` units as "monster-intrinsic with no dedicated `.lst`" without
     // re-verifying. Re-derived: BOTH books carry a real, dedicated spell
@@ -286,7 +287,7 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
-    // SD-32 `decisions.md §20`, no_record-to-zero wave: eight more books
+    // `decisions.md §20`, no_record-to-zero wave: eight more books
     // with a real, dedicated spell `.lst` and zero corpus coverage,
     // re-derived directly against the pinned oracle (`find ... -iname
     // '*spell*.lst'` under each book's directory) rather than assumed --
@@ -379,6 +380,880 @@ const BOOKS: BookRegistry<BookInput> = BookRegistry::pathfinder_only(&[
         dedup_within_book: false,
         copy_variants: false,
     },
+    BookInput {
+        id: "adventurers_armory_2",
+        display_name: "Adventurer's Armory 2",
+        lst_rel: "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_spells.lst",
+        table_id: "adventurers_armory_2/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "melee_tactics_toolbox",
+        display_name: "Melee Tactics Toolbox",
+        lst_rel: "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+        table_id: "melee_tactics_toolbox/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "technology_guide",
+        display_name: "Technology Guide",
+        lst_rel: "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+        table_id: "technology_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "monster_hunters_handbook",
+        display_name: "Monster Hunter's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_spells.lst",
+        table_id: "monster_hunters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "animal_archive",
+        display_name: "Animal Archive",
+        lst_rel: "pathfinder/paizo/player_companion/animal_archive/anar_spells.lst",
+        table_id: "animal_archive/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "advanced_class_origins",
+        display_name: "Advanced Class Origins",
+        lst_rel: "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+        table_id: "advanced_class_origins/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "occult_origins",
+        display_name: "Occult Origins",
+        lst_rel: "pathfinder/paizo/player_companion/occult_origins/oo_spells.lst",
+        table_id: "occult_origins/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "haunted_heroes_handbook",
+        display_name: "Haunted Heroes Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+        table_id: "haunted_heroes_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_the_beast",
+        display_name: "Blood of the Beast",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+        table_id: "blood_of_the_beast/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "andoran_spirit_of_liberty",
+        display_name: "Andoran, Spirit of Liberty",
+        lst_rel: "pathfinder/paizo/player_companion/andoran_spirit_of_liberty/asol_spells.lst",
+        table_id: "andoran_spirit_of_liberty/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "bastards_of_golarion",
+        display_name: "Bastards of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/bastards_of_golarion/bog_spells.lst",
+        table_id: "bastards_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "cheliax_empire_of_devils",
+        display_name: "Cheliax, Empire of Devils",
+        lst_rel: "pathfinder/paizo/player_companion/cheliax_empire_of_devils/ceod_spells.lst",
+        table_id: "cheliax_empire_of_devils/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dungeons_of_golarion",
+        display_name: "Dungeons of Golarion",
+        lst_rel: "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_spells.lst",
+        table_id: "dungeons_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "hells_vengeance_players_guide",
+        display_name: "Hell's Vengeance Player's Guide",
+        lst_rel: "pathfinder/paizo/adventure_path/hells_vengeance/players_guide/hv_spells.lst",
+        table_id: "hells_vengeance_players_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "reign_of_winter_ap67",
+        display_name: "Reign of Winter, Part 1: The Snows of Summer",
+        lst_rel: "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_spells.lst",
+        table_id: "reign_of_winter_ap67/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "rise_of_the_runelords_rise_of_the_runelords_ae",
+        display_name: "Rise of the Runelords Adventure Path",
+        lst_rel: "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_spells.lst",
+        table_id: "rise_of_the_runelords_rise_of_the_runelords_ae/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "second_darkness_ap14",
+        display_name: "Second Darkness, Chapter 2 - Children of the Void (Conversion)",
+        lst_rel: "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_spells.lst",
+        table_id: "second_darkness_ap14/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "second_darkness_ap16",
+        display_name: "Second Darkness, Chapter 4 - Endless Night (Conversion)",
+        lst_rel: "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_spells.lst",
+        table_id: "second_darkness_ap16/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "second_darkness_ap17",
+        display_name: "Second Darkness, Chapter 5 - A Memory of Darkness (Conversion)",
+        lst_rel: "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_spells.lst",
+        table_id: "second_darkness_ap17/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "second_darkness_players_guide",
+        display_name: "Second Darkness Player's Guide (Conversion)",
+        lst_rel: "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_spells.lst",
+        table_id: "second_darkness_players_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "ironfang_invasion_ap115",
+        display_name: "Ironfang Invasion, Chapter 1 - Trail of the Hunted",
+        lst_rel: "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_spells.lst",
+        table_id: "ironfang_invasion_ap115/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "ironfang_invasion_ap116",
+        display_name: "Ironfang Invasion, Chapter 2 - Fangs of War",
+        lst_rel: "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_spells.lst",
+        table_id: "ironfang_invasion_ap116/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "ironfang_invasion_ap117",
+        display_name: "Ironfang Invasion, Chapter 3 - Assault on Longshadow",
+        lst_rel: "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_spells.lst",
+        table_id: "ironfang_invasion_ap117/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "skull_and_shackles_ap55",
+        display_name: "Skull and Shackles, Chapter 1 - The Wormwood Mutiny",
+        lst_rel: "pathfinder/paizo/adventure_path/skull_and_shackles/ap55/ap55_spells.lst",
+        table_id: "skull_and_shackles_ap55/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dragon_empires_primer",
+        display_name: "Dragon Empires Primer",
+        lst_rel: "pathfinder/paizo/player_companion/dragon_empires_primer/dep_spells.lst",
+        table_id: "dragon_empires_primer/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dragonslayers_handbook",
+        display_name: "Dragonslayer's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+        table_id: "dragonslayers_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dungeoneers_handbook",
+        display_name: "Dungeoneer's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_spells.lst",
+        table_id: "dungeoneers_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dwarves_of_golarion",
+        display_name: "Dwarves of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_spells.lst",
+        table_id: "dwarves_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "elemental_masters_handbook",
+        display_name: "Elemental Master's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_spells.lst",
+        table_id: "elemental_masters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "faiths_and_philosophies",
+        display_name: "Faiths & Philosophies",
+        lst_rel: "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_spells.lst",
+        table_id: "faiths_and_philosophies/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "faiths_of_balance",
+        display_name: "Faiths of Balance",
+        lst_rel: "pathfinder/paizo/player_companion/faiths_of_balance/fob_spells.lst",
+        table_id: "faiths_of_balance/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "faiths_of_corruption",
+        display_name: "Faiths of Corruption",
+        lst_rel: "pathfinder/paizo/player_companion/faiths_of_corruption/foc_spells.lst",
+        table_id: "faiths_of_corruption/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "faiths_of_purity",
+        display_name: "Faiths of Purity",
+        lst_rel: "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+        table_id: "faiths_of_purity/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "familiar_folio",
+        display_name: "Familiar Folio",
+        lst_rel: "pathfinder/paizo/player_companion/familiar_folio/ff_spells.lst",
+        table_id: "familiar_folio/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "giant_hunters_handbook",
+        display_name: "Giant Hunter's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_spells.lst",
+        table_id: "giant_hunters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "gnomes_of_golarion",
+        display_name: "Gnomes of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_spells.lst",
+        table_id: "gnomes_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "goblins_of_golarion",
+        display_name: "Goblins of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/goblins_of_golarion/goog_spells.lst",
+        table_id: "goblins_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "harrow_handbook",
+        display_name: "The Harrow Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/harrow_handbook/hh_spells.lst",
+        table_id: "harrow_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "healers_handbook",
+        display_name: "Healer's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/healers_handbook/hhb_spells.lst",
+        table_id: "healers_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "heroes_of_the_high_court",
+        display_name: "Heroes of the High Court",
+        lst_rel: "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_spells.lst",
+        table_id: "heroes_of_the_high_court/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "heroes_of_the_street",
+        display_name: "Heroes of the Streets",
+        lst_rel: "pathfinder/paizo/player_companion/heroes_of_the_street/hots_spells.lst",
+        table_id: "heroes_of_the_street/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "heroes_of_the_wild",
+        display_name: "Heroes of the Wild",
+        lst_rel: "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_spells.lst",
+        table_id: "heroes_of_the_wild/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "humans_of_golarion",
+        display_name: "Humans of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/humans_of_golarion/hog_spells.lst",
+        table_id: "humans_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "knights_of_the_inner_sea",
+        display_name: "Knights of the Inner Sea",
+        lst_rel: "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_spells.lst",
+        table_id: "knights_of_the_inner_sea/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "kobolds_of_golarion",
+        display_name: "Kobolds of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_spells.lst",
+        table_id: "kobolds_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "legacy_of_dragons",
+        display_name: "Legacy of Dragons",
+        lst_rel: "pathfinder/paizo/player_companion/legacy_of_dragons/lod_spells.lst",
+        table_id: "legacy_of_dragons/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "legacy_of_the_first_world",
+        display_name: "Legacy of the First World",
+        lst_rel: "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_spells.lst",
+        table_id: "legacy_of_the_first_world/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "magic_tactics_toolbox",
+        display_name: "Magic Tactics Toolbox",
+        lst_rel: "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_spells.lst",
+        table_id: "magic_tactics_toolbox/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "magical_marketplace",
+        display_name: "Magical Marketplace",
+        lst_rel: "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+        table_id: "magical_marketplace/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "merchants_manifest",
+        display_name: "Merchant's Manifest",
+        lst_rel: "pathfinder/paizo/player_companion/merchants_manifest/mmf_spells.lst",
+        table_id: "merchants_manifest/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "monster_summoners_handbook",
+        display_name: "Monster Summoner's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_spells.lst",
+        table_id: "monster_summoners_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "mythic_origins",
+        display_name: "Mythic Origins",
+        lst_rel: "pathfinder/paizo/player_companion/mythic_origins/mo_spells.lst",
+        table_id: "mythic_origins/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "orcs_of_golarion",
+        display_name: "Orcs of Golarion",
+        lst_rel: "pathfinder/paizo/player_companion/orcs_of_golarion/oog_spells.lst",
+        table_id: "orcs_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "pathfinder_society_primer",
+        display_name: "Pathfinder Society Primer",
+        lst_rel: "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_spells.lst",
+        table_id: "pathfinder_society_primer/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "paths_of_the_righteous",
+        display_name: "Paths of the Righteous",
+        lst_rel: "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_spells.lst",
+        table_id: "paths_of_the_righteous/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "people_of_the_north",
+        display_name: "People of the North",
+        lst_rel: "pathfinder/paizo/player_companion/people_of_the_north/potn_spells.lst",
+        table_id: "people_of_the_north/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "people_of_the_stars",
+        display_name: "People of the Stars",
+        lst_rel: "pathfinder/paizo/player_companion/people_of_the_stars/pots_spells.lst",
+        table_id: "people_of_the_stars/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "pirates_of_the_inner_sea",
+        display_name: "Pirates of the Inner Sea",
+        lst_rel: "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_spells.lst",
+        table_id: "pirates_of_the_inner_sea/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "quests_and_campaigns",
+        display_name: "Quests & Campaigns",
+        lst_rel: "pathfinder/paizo/player_companion/quests_and_campaigns/qac_spells.lst",
+        table_id: "quests_and_campaigns/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "ranged_tactics_toolbox",
+        display_name: "Ranged Tactics Toolbox",
+        lst_rel: "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_spells.lst",
+        table_id: "ranged_tactics_toolbox/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "people_of_the_river",
+        display_name: "People of the River",
+        lst_rel: "pathfinder/paizo/player_companion/people_of_the_river/potr_spells.lst",
+        table_id: "people_of_the_river/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "people_of_the_sands",
+        display_name: "People of the Sands",
+        lst_rel: "pathfinder/paizo/player_companion/people_of_the_sands/psand_spells.lst",
+        table_id: "people_of_the_sands/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "sargava_the_lost_colony",
+        display_name: "Sargava the Lost Colony",
+        lst_rel: "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_spells.lst",
+        table_id: "sargava_the_lost_colony/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "spymasters_handbook",
+        display_name: "Spymaster's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/spymasters_handbook/smh_spells.lst",
+        table_id: "spymasters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "taldor_echoes_of_glory",
+        display_name: "Taldor, Echoes of Glory",
+        lst_rel: "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_spells.lst",
+        table_id: "taldor_echoes_of_glory/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "undead_slayers_handbook",
+        display_name: "Undead Slayer's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_spells.lst",
+        table_id: "undead_slayers_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "agents_of_evil",
+        display_name: "Agents of Evil",
+        lst_rel: "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+        table_id: "agents_of_evil/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "andoran_birthplace_of_freedom",
+        display_name: "Andoran, Birthplace of Freedom",
+        lst_rel: "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_spells.lst",
+        table_id: "andoran_birthplace_of_freedom/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "aquatic_adventures",
+        display_name: "Aquatic Adventures",
+        lst_rel: "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+        table_id: "aquatic_adventures/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "arcane_anthology",
+        display_name: "Arcane Anthology",
+        lst_rel: "pathfinder/paizo/player_companion/arcane_anthology/arca_spells.lst",
+        table_id: "arcane_anthology/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "armor_masters_handbook",
+        display_name: "Armor Master's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/armor_masters_handbook/amh_spells.lst",
+        table_id: "armor_masters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "artifacts_and_legends",
+        display_name: "Artifacts and Legends",
+        lst_rel: "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_spells.lst",
+        table_id: "artifacts_and_legends/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "black_markets",
+        display_name: "Black Markets",
+        lst_rel: "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+        table_id: "black_markets/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_angels",
+        display_name: "Blood of Angels",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_angels/boa_spells.lst",
+        table_id: "blood_of_angels/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_fiends",
+        display_name: "Blood of Fiends",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_fiends/bof_spells.lst",
+        table_id: "blood_of_fiends/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_shadows",
+        display_name: "Blood of Shadows",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+        table_id: "blood_of_shadows/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_the_elements",
+        display_name: "Blood of the Elements",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_the_elements/bote_spells.lst",
+        table_id: "blood_of_the_elements/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_the_moon",
+        display_name: "Blood of the Moon",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_the_moon/botm_spells.lst",
+        table_id: "blood_of_the_moon/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "blood_of_the_night",
+        display_name: "Blood of the Night",
+        lst_rel: "pathfinder/paizo/player_companion/blood_of_the_night/botn_spells.lst",
+        table_id: "blood_of_the_night/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "champions_of_balance",
+        display_name: "Champions of Balance",
+        lst_rel: "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+        table_id: "champions_of_balance/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "champions_of_corruption",
+        display_name: "Champions of Corruption",
+        lst_rel: "pathfinder/paizo/player_companion/champions_of_corruption/coc_spells.lst",
+        table_id: "champions_of_corruption/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "champions_of_purity",
+        display_name: "Champions of Purity",
+        lst_rel: "pathfinder/paizo/player_companion/champions_of_purity/cop_spells.lst",
+        table_id: "champions_of_purity/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "chronicle_of_the_righteous",
+        display_name: "Chronicle of the Righteous",
+        lst_rel: "pathfinder/paizo/campaign_setting/chronicle_of_the_righteous/cotr_spells.lst",
+        table_id: "chronicle_of_the_righteous/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "cities_of_golarion",
+        display_name: "Cities of Golarion",
+        lst_rel: "pathfinder/paizo/campaign_setting/cities_of_golarion/cog_spells.lst",
+        table_id: "cities_of_golarion/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "classic_treasures_revisited",
+        display_name: "Classic Treasures Revisited",
+        lst_rel: "pathfinder/paizo/campaign_setting/classic_treasures_revisited/ctr_spells.lst",
+        table_id: "classic_treasures_revisited/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "cohorts_and_companions",
+        display_name: "Cohorts and Companions",
+        lst_rel: "pathfinder/paizo/player_companion/cohorts_and_companions/cac_spells.lst",
+        table_id: "cohorts_and_companions/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dark_markets",
+        display_name: "Dark Markets - A Guide to Katapesh (Conversion)",
+        lst_rel: "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
+        table_id: "dark_markets/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "demon_hunters_handbook",
+        display_name: "Demon Hunter's Handbook",
+        lst_rel: "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_spells.lst",
+        table_id: "demon_hunters_handbook/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "dirty_tactics_toolbox",
+        display_name: "Dirty Tactics Toolbox",
+        lst_rel: "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_spells.lst",
+        table_id: "dirty_tactics_toolbox/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "disciples_doctrine",
+        display_name: "Disciple's Doctrine",
+        lst_rel: "pathfinder/paizo/player_companion/disciples_doctrine/dd_spells.lst",
+        table_id: "disciples_doctrine/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "distant_worlds",
+        display_name: "Pathfinder Campaign Setting: Distant Worlds",
+        lst_rel: "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
+        table_id: "distant_worlds/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "divine_anthology",
+        display_name: "Divine Anthology",
+        lst_rel: "pathfinder/paizo/player_companion/divine_anthology/da_spells.lst",
+        table_id: "divine_anthology/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "faction_guide",
+        display_name: "Faction Guide",
+        lst_rel: "pathfinder/paizo/campaign_setting/faction_guide/pcfg_spells.lst",
+        table_id: "faction_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "guide_to_the_river_kingdoms",
+        display_name: "Guide to the River Kingdoms",
+        lst_rel: "pathfinder/paizo/campaign_setting/guide_to_the_river_kingdoms/gttrk_spells.lst",
+        table_id: "guide_to_the_river_kingdoms/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "pathfinder_society_field_guide",
+        display_name: "Pathfinder Society Field Guide",
+        lst_rel: "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_spells.lst",
+        table_id: "pathfinder_society_field_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "rival_guide",
+        display_name: "Rival Guide",
+        lst_rel: "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+        table_id: "rival_guide/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    BookInput {
+        id: "seekers_of_secrets",
+        display_name: "Seekers of Secrets - A Guide to the Pathfinder Society",
+        lst_rel: "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_spells.lst",
+        table_id: "seekers_of_secrets/spell_list/SPELL_LIST",
+        already_ingested: None,
+        dedup_within_book: false,
+        copy_variants: false,
+    },
+    // END GENERATED book_registry spell_ingest_books
 ]);
 
 /// Referenced so `cargo build`/`clippy` see these modules as used -- their
@@ -501,6 +1376,24 @@ fn levels_in_field(value: &str) -> Vec<u8> {
 /// neither token yields a parseable level (a genuine corpus gap, never
 /// fabricated here -- it lands `text-complete`, not `ingested-magnitude`,
 /// via `classify()`'s existing `Some(false)` branch).
+/// Every domain a `DOMAINS:` value names, with the spell's level in it, in token order, each
+/// domain once (`Community,Luck=9` -> `[(Community, 9), (Luck, 9)]`). A bracketed `[PRE...]`
+/// clause is dropped before the split, as [`levels_in_field`] drops it.
+fn domain_levels(value: &str) -> Vec<(String, u8)> {
+    let mut out: Vec<(String, u8)> = Vec::new();
+    for group in value.split('|') {
+        let group = group.split('[').next().unwrap_or(group);
+        let Some((names, level)) = group.rsplit_once('=') else { continue };
+        let Ok(level) = level.trim().parse::<u8>() else { continue };
+        for name in names.split(',').map(str::trim).filter(|name| !name.is_empty()) {
+            if !out.iter().any(|(seen, _)| seen == name) {
+                out.push((name.to_string(), level));
+            }
+        }
+    }
+    out
+}
+
 fn min_level(classes: Option<&str>, domains: Option<&str>) -> Option<u8> {
     let mut all: Vec<u8> = Vec::new();
     if let Some(c) = classes {
@@ -562,6 +1455,8 @@ struct SpellEntry {
     school: Option<String>,
     level: Option<u8>,
     description: Option<String>,
+    /// [`domain_levels`] of the row's `DOMAINS:`; empty when it has none.
+    domains: Vec<(String, u8)>,
 }
 
 /// Screens one record with BOTH SD-30 invocation contracts -- the blacklist
@@ -617,6 +1512,7 @@ fn pi_screen(
         school: None, // filled by caller, which also owns school-string normalization
         level: None,  // filled by caller
         description: stored_description,
+        domains: Vec::new(), // filled by caller
     }
 }
 
@@ -662,6 +1558,15 @@ struct SpellListRow<'a> {
     school: Option<&'a str>,
     level: Option<u8>,
     description: Option<&'a str>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    domains: Vec<SpellDomainRow<'a>>,
+}
+
+/// One `domains` element: the serde shape of `crb::spell_list::SpellDomainLevel`.
+#[derive(serde::Serialize)]
+struct SpellDomainRow<'a> {
+    domain: &'a str,
+    level: u8,
 }
 
 fn package_rows(entries: &[SpellEntry]) -> Vec<SpellListRow<'_>> {
@@ -673,6 +1578,7 @@ fn package_rows(entries: &[SpellEntry]) -> Vec<SpellListRow<'_>> {
             school: e.school.as_deref(),
             level: e.level,
             description: e.description.as_deref(),
+            domains: e.domains.iter().map(|(domain, level)| SpellDomainRow { domain, level: *level }).collect(),
         })
         .collect()
 }
@@ -700,6 +1606,16 @@ fn ingest_one_book(
     let mut copy_variants_resolved: Vec<String> = Vec::new();
     let mut copy_variants_unresolved: Vec<String> = Vec::new();
     let mut copy_variants_not_ingested: usize = 0;
+    // A `<name>.MOD` row's `DOMAINS:` adds to the record it names (UM's `Frostbite.MOD` is the
+    // record's only domain), so those are gathered first, in file order.
+    let mut mod_domains: HashMap<String, Vec<(String, u8)>> = HashMap::new();
+    for record in &parsed.records {
+        let Some(target) = record.name.strip_suffix(".MOD") else { continue };
+        let raw_line = raw_lines.get(record.line_number - 1).copied().unwrap_or("");
+        if let Some(value) = domains_field(raw_line) {
+            mod_domains.entry(target.to_string()).or_default().extend(domain_levels(&value));
+        }
+    }
 
     for record in &parsed.records {
         let LstSpellRecord { name: raw_name, .. } = record;
@@ -768,6 +1684,12 @@ fn ingest_one_book(
         }
         entry.description = entry.description.map(|text| soft_hyphens_as_hyphens(&text));
         entry.level = level;
+        entry.domains = domains.as_deref().map(domain_levels).unwrap_or_default();
+        for (domain, level) in mod_domains.get(&entry.key).into_iter().flatten() {
+            if !entry.domains.iter().any(|(seen, _)| seen == domain) {
+                entry.domains.push((domain.clone(), *level));
+            }
+        }
         entry.school = match &school_raw {
             Some(raw_school) => match school_variant_name(raw_school) {
                 Some(v) => Some(v.to_string()),
@@ -922,6 +1844,15 @@ mod tests {
             min_level(Some("Alchemist=4|Druid,Sorcerer,Witch,Wizard=6"), None),
             Some(4)
         );
+    }
+
+    #[test]
+    fn domain_levels_names_each_domain_once_at_its_level() {
+        assert_eq!(
+            domain_levels("Community,Luck=9|Fire=3[PREDEITY:1,Y]|Luck=4"),
+            vec![("Community".to_string(), 9), ("Luck".to_string(), 9), ("Fire".to_string(), 3)]
+        );
+        assert_eq!(domain_levels("Scalykind=5"), vec![("Scalykind".to_string(), 5)]);
     }
 
     #[test]
@@ -1106,6 +2037,105 @@ mod tests {
                 "book_of_the_damned_volume_2",
                 "mythic_adventures",
                 "ultimate_equipment",
+                "adventurers_armory_2",
+                "melee_tactics_toolbox",
+                "technology_guide",
+                "monster_hunters_handbook",
+                "animal_archive",
+                "advanced_class_origins",
+                "occult_origins",
+                "haunted_heroes_handbook",
+                "blood_of_the_beast",
+                // BEGIN GENERATED book_registry spell_ingest_ids (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                "andoran_spirit_of_liberty",
+                "bastards_of_golarion",
+                "cheliax_empire_of_devils",
+                "dungeons_of_golarion",
+                "hells_vengeance_players_guide",
+                "reign_of_winter_ap67",
+                "rise_of_the_runelords_rise_of_the_runelords_ae",
+                "second_darkness_ap14",
+                "second_darkness_ap16",
+                "second_darkness_ap17",
+                "second_darkness_players_guide",
+                "ironfang_invasion_ap115",
+                "ironfang_invasion_ap116",
+                "ironfang_invasion_ap117",
+                "skull_and_shackles_ap55",
+                "dragon_empires_primer",
+                "dragonslayers_handbook",
+                "dungeoneers_handbook",
+                "dwarves_of_golarion",
+                "elemental_masters_handbook",
+                "faiths_and_philosophies",
+                "faiths_of_balance",
+                "faiths_of_corruption",
+                "faiths_of_purity",
+                "familiar_folio",
+                "giant_hunters_handbook",
+                "gnomes_of_golarion",
+                "goblins_of_golarion",
+                "harrow_handbook",
+                "healers_handbook",
+                "heroes_of_the_high_court",
+                "heroes_of_the_street",
+                "heroes_of_the_wild",
+                "humans_of_golarion",
+                "knights_of_the_inner_sea",
+                "kobolds_of_golarion",
+                "legacy_of_dragons",
+                "legacy_of_the_first_world",
+                "magic_tactics_toolbox",
+                "magical_marketplace",
+                "merchants_manifest",
+                "monster_summoners_handbook",
+                "mythic_origins",
+                "orcs_of_golarion",
+                "pathfinder_society_primer",
+                "paths_of_the_righteous",
+                "people_of_the_north",
+                "people_of_the_stars",
+                "pirates_of_the_inner_sea",
+                "quests_and_campaigns",
+                "ranged_tactics_toolbox",
+                "people_of_the_river",
+                "people_of_the_sands",
+                "sargava_the_lost_colony",
+                "spymasters_handbook",
+                "taldor_echoes_of_glory",
+                "undead_slayers_handbook",
+                "agents_of_evil",
+                "andoran_birthplace_of_freedom",
+                "aquatic_adventures",
+                "arcane_anthology",
+                "armor_masters_handbook",
+                "artifacts_and_legends",
+                "black_markets",
+                "blood_of_angels",
+                "blood_of_fiends",
+                "blood_of_shadows",
+                "blood_of_the_elements",
+                "blood_of_the_moon",
+                "blood_of_the_night",
+                "champions_of_balance",
+                "champions_of_corruption",
+                "champions_of_purity",
+                "chronicle_of_the_righteous",
+                "cities_of_golarion",
+                "classic_treasures_revisited",
+                "cohorts_and_companions",
+                "dark_markets",
+                "demon_hunters_handbook",
+                "dirty_tactics_toolbox",
+                "disciples_doctrine",
+                "distant_worlds",
+                "divine_anthology",
+                "faction_guide",
+                "guide_to_the_river_kingdoms",
+                "pathfinder_society_field_guide",
+                "rival_guide",
+                "seekers_of_secrets",
+                // END GENERATED book_registry spell_ingest_ids
             ]
         );
     }

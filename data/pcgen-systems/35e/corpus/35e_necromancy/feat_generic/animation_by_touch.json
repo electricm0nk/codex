@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:15Z",
+  "data": {
+    "key": "Animation by Touch",
+    "name": "Animation by Touch",
+    "description": "As Animate dead spell except Touch only",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Necromantic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Death Touch"
+      },
+      {
+        "key": "PRESPELL",
+        "value": "1,Animate Dead"
+      },
+      {
+        "key": "DESC",
+        "value": "As Animate dead spell except Touch only"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_feats.lst",
+    "sha256": "7a079fe3270aa538d9a6af2087471e20ed61379e013a8f77947a68f868ff659f",
+    "line": 7,
+    "record_key": "Animation by Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

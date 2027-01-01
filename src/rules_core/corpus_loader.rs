@@ -112,8 +112,12 @@ pub fn load_equipment_corpus<'a>(roots: &[BookCorpusRoot<'_>]) -> SourcePackageC
                 package.push_diagnostic(load_diagnostic(&path, "no settled record in this book's bundle"));
                 continue;
             };
-            let record: &'static CorpusEquipmentRecord = Box::leak(Box::new(entry.record.clone()));
-            package.push(SourceContentRecord::equipment(entry.source_ref.clone(), record));
+            let mut record = entry.record.clone();
+            record.name = crate::rules_core::display_name::display_name(&record.identity, &record.name);
+            let record: &'static CorpusEquipmentRecord = Box::leak(Box::new(record));
+            // The book that printed it, so the resolver can rank two books' printings of one item.
+            let source_ref = SourceRef { source_path: root.book_id.to_owned(), ..entry.source_ref.clone() };
+            package.push(SourceContentRecord::equipment(source_ref, record));
         }
     }
     package
@@ -135,7 +139,7 @@ pub fn load_equipment_corpus<'a>(roots: &[BookCorpusRoot<'_>]) -> SourcePackageC
 /// Loads every spell record from every given book's corpus directory into
 /// one `SourcePackageContent`, the spell-side sibling of
 /// [`load_equipment_corpus`] above (SD28-E14-F1: closes the observation gap
-/// `docs/release/SD-28-ultimate-book-content-ingestion/epic-breakdown.md`
+/// `docs/stc/stc-28-ultimate-book-content-ingestion/epic-breakdown.md`
 /// names for `Kind::Spell` -- there was no probe reading a spell's real
 /// on-disk record at all before this).
 ///
@@ -314,7 +318,7 @@ pub fn load_sheet_rules_filtered(dir: &Path, keep: &dyn Fn(&str, &str) -> bool) 
     // 369 more than the loaded package ever held before this loop started checking). Every
     // write is checked against what is already in the map BEFORE it overwrites, so a
     // collision becomes a named, loud `DuplicateRuleId` diagnostic naming the exact id and
-    // the file that lost -- never a silent shadow (`docs/release/SD-36-consolidation/
+    // the file that lost -- never a silent shadow (`docs/stc/stc-36-consolidation/
     // artifacts/epic-f/stage4/rule-gap-receipt.md`).
     for (path, parsed) in rule_paths.iter().zip(parse_all::<Vec<SheetRule>>(&rule_paths)) {
         match parsed {
@@ -333,6 +337,14 @@ pub fn load_sheet_rules_filtered(dir: &Path, keep: &dyn Fn(&str, &str) -> bool) 
         match parsed {
             Ok(table) => package.insert_var(table),
             Err((path, message)) => diagnostics.push(load_diagnostic(&path, message)),
+        }
+    }
+    // The renamed records' old ids (`SheetRulePackage::renamed_slug`); absent when nothing was renamed.
+    let renamed_path = dir.join(crate::rules_core::sheet_rule::RENAMED_IDS_FILE);
+    if let Ok(text) = fs::read_to_string(&renamed_path) {
+        match serde_json::from_str(&text) {
+            Ok(renamed) => package.set_renamed(renamed),
+            Err(_) => diagnostics.push(load_diagnostic(&renamed_path, "failed to parse the renamed-id table")),
         }
     }
     package.finish();
@@ -483,6 +495,17 @@ mod tests {
             equipment_id_resolve("Dogslicer", RuleSetId::Crb, &package).expect("Dogslicer must resolve");
         assert_eq!(record.weight_lbs, Some(1.0), "Dogslicer's real weight from the enriched corpus");
         assert_eq!(record.cost_gp, Some(8.0), "Dogslicer's real price from the enriched corpus");
+    }
+
+    /// Each equipment record says which book printed it, so a resolver can rank two printings.
+    #[test]
+    fn an_equipment_record_carries_the_book_that_printed_it() {
+        let roots = [BookCorpusRoot { book_id: "advanced_race_guide", dir: Path::new("data/corpus/advanced_race_guide") }];
+        let package = load_equipment_corpus(&roots);
+        assert!(!package.records.is_empty());
+        for record in &package.records {
+            assert_eq!(record.source_ref.source_path, "advanced_race_guide");
+        }
     }
 
     /// `AT-34-E3-003` (bucket `M`, EQUIPMENT sub-causes, cycle 6): a real,
@@ -742,9 +765,9 @@ mod tests {
     }
 
     /// SD-36 Epic F1 rule-gap investigation
-    /// (`docs/release/SD-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`,
+    /// (`docs/stc/stc-36-consolidation/artifacts/epic-f/stage4/rule-gap-receipt.md`,
     /// closed by stage 5's population run,
-    /// `docs/release/SD-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
+    /// `docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/population-receipt.md`):
     /// `data/sheet_rules/_report.json`'s `rules_written` -- the converter's own count of
     /// `SheetRule` JSON entries it wrote -- must equal the loaded package's rule count
     /// exactly, with ZERO [`DuplicateRuleId`](crate::rules_core::source_content::

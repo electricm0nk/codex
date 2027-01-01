@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Ascetic Style",
+    "category": "Combat",
+    "name": "Ascetic Style",
+    "description": "You blend arms and martial arts, using weapons with the same ease as unarmed strikes. Choose one weapon from the monk fighter weapon group. While using this style and wielding the chosen weapon, you can apply the effects of feats that have Improved Unarmed Strike as a prerequisite, as well as effects that augment an unarmed strike, as if attacks with the weapon were unarmed attacks. Special: A 5th-level monk or character with the weapon training (monk) class feature can use Ascetic Style with any monk weapon, in addition to the chosen melee weapon.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus (TYPE=Melee)",
+      "PREMULT:1,[PRETOTALAB:1],[PRECLASS:1,Monk=1]",
+      "PRETEXT:Prerequisites: Weapon Focus with the chosen melee weapon; base attack bonus +1 or monk level 1st."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 45,
+    "record_key": "Ascetic Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

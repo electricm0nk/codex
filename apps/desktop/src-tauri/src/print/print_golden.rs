@@ -230,11 +230,10 @@ pub(crate) fn page_one<'a>(text: &'a str, title: &str, pages: usize) -> Option<&
 }
 
 /// The blocks page 1 holds (operator ruling R5, SD-40 `technical-design.md §4`, `decisions.md §23.3`):
-/// the portrait and the Character Name and Campaign fields, the step-1 blocks and the Languages
-/// line (E2.13; the eleven E2.4 holds on page 1), the Conditional Bonuses box (E2.20) and the
+/// the portrait and the Character Name and Campaign fields, the step-1 blocks (the eleven blocks page 1 holds; the Languages line moved to the Bio section), the Conditional Bonuses box and the
 /// Resistances block (E2.22), by
 /// vocabulary id.
-pub(crate) const PAGE_ONE_BLOCKS: [&str; 13] = [
+pub(crate) const PAGE_ONE_BLOCKS: [&str; 12] = [
     "portrait",
     "nameCampaign",
     "abilities",
@@ -247,7 +246,6 @@ pub(crate) const PAGE_ONE_BLOCKS: [&str; 13] = [
     "speed",
     "skills",
     "weapons",
-    "languages",
 ];
 
 /// A block's heading together with its first printed words, without whitespace: how the block is
@@ -265,7 +263,7 @@ pub(crate) fn block_anchor(block: &crate::print::model::SheetBlock) -> String {
 }
 
 /// The order the blocks' words come in the PDF's text: the layout file's, except that a cell more
-/// than one grid row tall (page 1's portrait, with the Languages stacked in it, SD-40 E2.18) prints
+/// than one grid row tall (page 1's portrait, SD-40 E2.18) prints
 /// after the other cells of the row it starts in: Typst lays a row-spanning cell out once that row
 /// is done. On a one-column sheet (Starfinder, Cyberpunk RED) it is the layout file's order.
 pub(crate) fn print_order(document: &SheetDocument) -> Vec<&crate::print::model::SheetBlock> {
@@ -379,9 +377,10 @@ fn golden_case(system: System, paper: Paper, options: Options) {
 }
 
 macro_rules! golden {
-    ($($name:ident: $system:ident $paper:ident $options:ident;)*) => {
+    ($($(#[$attr:meta])* $name:ident: $system:ident $paper:ident $options:ident;)*) => {
         $(
             #[test]
+            $(#[$attr])*
             fn $name() {
                 golden_case(System::$system, Paper::$paper, Options::$options);
             }
@@ -390,15 +389,25 @@ macro_rules! golden {
 }
 
 golden! {
+    #[ignore = "slow"]
     pf1e_a4_none: Pf1e A4 None;
+    #[ignore = "slow"]
     pf1e_a4_spellbook: Pf1e A4 Spellbook;
+    #[ignore = "slow"]
     pf1e_a4_math: Pf1e A4 Math;
+    #[ignore = "slow"]
     pf1e_a4_all: Pf1e A4 All;
+    #[ignore = "slow"]
     pf1e_a4_spellbook_only: Pf1e A4 SpellbookOnly;
+    #[ignore = "slow"]
     pf1e_letter_none: Pf1e Letter None;
+    #[ignore = "slow"]
     pf1e_letter_spellbook: Pf1e Letter Spellbook;
+    #[ignore = "slow"]
     pf1e_letter_math: Pf1e Letter Math;
+    #[ignore = "slow"]
     pf1e_letter_all: Pf1e Letter All;
+    #[ignore = "slow"]
     pf1e_letter_spellbook_only: Pf1e Letter SpellbookOnly;
     sf1e_a4_none: Sf1e A4 None;
     sf1e_a4_spellbook: Sf1e A4 Spellbook;

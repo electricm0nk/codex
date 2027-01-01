@@ -1,0 +1,1 @@
+{"var":"v0559e00805adbe18","label":"Domain Scalykind Ability Trigger LVL","declared_by":["champions_of_purity:domain:dragon_subdomain"],"contributions":[{"rule_id":"champions_of_purity:domain:dragon_subdomain","expr":{"Var":"v31a2de4f4de61f9e"},"bonus_type":{"name":"Domain","mode":"Plain"},"when":"Always"}],"provenance":{}}

@@ -8,7 +8,21 @@
     "name": "Wayfinder (Shining)",
     "cost_gp": 2000.0,
     "weight_lbs": 1.0,
-    "description": "light and detect evil at will, protection from evil 1/day, +2 competence to Survival (avoid becoming lost), can contain an ioun stone"
+    "description": "light and detect evil at will, protection from evil 1/day, +2 competence to Survival (avoid becoming lost), can contain an ioun stone",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Wayfinder|TIMES=ATWILL|CASTERLEVEL=3|Light"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Wayfinder|TIMES=ATWILL|CASTERLEVEL=3|Detect Evil"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Wayfinder|TIMES=1|CASTERLEVEL=3|Protection from Evil,11"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

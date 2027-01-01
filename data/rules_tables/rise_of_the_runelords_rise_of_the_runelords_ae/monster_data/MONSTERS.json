@@ -1,0 +1,552 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "rise_of_the_runelords_rise_of_the_runelords_ae/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "rise_of_the_runelords_rise_of_the_runelords_ae",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Black Magga",
+      "name": "Black Magga",
+      "size": "G",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Swim",
+          "feet": 60
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Aquatic|Native",
+      "challenge_rating": "15",
+      "monster_class": "Outsider (Fort/Ref):15",
+      "source_page": "p.406",
+      "natural_attacks": [
+        {
+          "name": "Tentacle",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 26
+        },
+        {
+          "ability": "CON",
+          "amount": 20
+        },
+        {
+          "ability": "INT",
+          "amount": 14
+        },
+        {
+          "ability": "WIS",
+          "amount": 8
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 7
+    },
+    {
+      "key": "Black Magga (Mothers of Oblivion)",
+      "name": "Black Magga (Mothers of Oblivion)",
+      "size": "H",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Swim",
+          "feet": 60
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Aquatic|Native",
+      "challenge_rating": "15",
+      "monster_class": "Outsider (Fort/Ref):10",
+      "source_page": "p.406",
+      "natural_attacks": [
+        {
+          "name": "Tentacle",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 26
+        },
+        {
+          "ability": "CON",
+          "amount": 20
+        },
+        {
+          "ability": "INT",
+          "amount": 14
+        },
+        {
+          "ability": "WIS",
+          "amount": 8
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 8
+    },
+    {
+      "key": "Carrionstorm",
+      "name": "Carrionstorm",
+      "size": "T",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 40
+        }
+      ],
+      "race_type": "Undead",
+      "race_subtype": "Swarm",
+      "challenge_rating": "1",
+      "monster_class": "Undead:2",
+      "source_page": "p.408",
+      "natural_attacks": [
+        {
+          "name": "Swarm",
+          "damage_dice": "1d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": -10
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 9
+    },
+    {
+      "key": "Forgefiend (Scanderig)",
+      "name": "Forgefiend",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Burrow",
+          "feet": 20
+        },
+        {
+          "mode": "Earthglide",
+          "feet": 20
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Earth",
+      "challenge_rating": "10",
+      "monster_class": "Outsider (Fort/Ref):11",
+      "source_page": "p.409",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "3d6"
+        },
+        {
+          "name": "Claw",
+          "damage_dice": "1d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 18
+        },
+        {
+          "ability": "DEX",
+          "amount": 4
+        },
+        {
+          "ability": "CON",
+          "amount": 14
+        },
+        {
+          "ability": "INT",
+          "amount": 5
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Major Image",
+          "save_dc_token": "11+INT"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Pass without Trace",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Passwall",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Shatter",
+          "save_dc_token": "10+INT"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Stone Shape",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Deeper Darkness",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Dimensional Anchor",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Flesh to Stone",
+          "save_dc_token": "14+INT"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Produce Flame",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Wall of Fire",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "11",
+          "spell": "Wall of Stone",
+          "save_dc_token": null
+        }
+      ],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 10
+    },
+    {
+      "key": "Lamia-Kin (Hungerer)",
+      "name": "Hungerer",
+      "size": "H",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 10
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": null,
+      "challenge_rating": "15",
+      "monster_class": "Monstrous Humanoid:21",
+      "source_page": "p.410",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 20
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 20
+        },
+        {
+          "ability": "INT",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 8
+        },
+        {
+          "ability": "CHA",
+          "amount": 8
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 11
+    },
+    {
+      "key": "Lamia-Kin (Kuchrima)",
+      "name": "Kuchrima",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Fly",
+          "feet": 60
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": null,
+      "challenge_rating": "8",
+      "monster_class": "Monstrous Humanoid:11",
+      "source_page": "p.411",
+      "natural_attacks": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 10
+        },
+        {
+          "ability": "DEX",
+          "amount": 12
+        },
+        {
+          "ability": "CON",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": -4
+        },
+        {
+          "ability": "WIS",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 12
+    },
+    {
+      "key": "Scarlet Walker",
+      "name": "Scarlet Walker",
+      "size": "H",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 40
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Evil|Extraplanar|Lawful",
+      "challenge_rating": "12",
+      "monster_class": "Outsider (Ref/Will):16",
+      "source_page": "p.414",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        },
+        {
+          "name": "Tentacle",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 14
+        },
+        {
+          "ability": "DEX",
+          "amount": 18
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 10
+        },
+        {
+          "ability": "CHA",
+          "amount": 10
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 13
+    },
+    {
+      "key": "Skull Ripper",
+      "name": "Skull Ripper",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 40
+        }
+      ],
+      "race_type": "Construct",
+      "race_subtype": "Mindless",
+      "challenge_rating": "9",
+      "monster_class": "Construct:15",
+      "source_page": "p.415",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": null
+        },
+        {
+          "name": "Sting",
+          "damage_dice": null
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 12
+        },
+        {
+          "ability": "DEX",
+          "amount": 6
+        },
+        {
+          "ability": "INT",
+          "amount": -6
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": 2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [],
+      "external_ability_refs": [],
+      "source_file": "rotr_races",
+      "source_line": 14
+    }
+  ]
+}

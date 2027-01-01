@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wizard Patron ~ Boundaries",
+    "name": "Boundaries Patron",
+    "class": "Wizard Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Patron ~ Boundaries"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PactWizardPatron.SpecialQuality"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=1|Protection From Evil|PREVARGTEQ:WizardLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=2|See Invisibility|PREVARGTEQ:WizardLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=3|Magic Circle Against Evil|PREVARGTEQ:WizardLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=4|Dimensional Anchor|PREVARGTEQ:WizardLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=5|Control Summoned Creature|PREVARGTEQ:WizardLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=6|Banishment|PREVARGTEQ:WizardLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=7|Ethereal Jaunt|PREVARGTEQ:WizardLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=8|Dimensional Lock|PREVARGTEQ:WizardLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=9|Gate|PREVARGTEQ:WizardLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_cop.lst",
+    "sha256": "52d4145eaa4063dc4c43e0a783f7897891d1ae54c7a71618e9eb4f2aafe8c5dd",
+    "line": 4,
+    "record_key": "Wizard Patron ~ Boundaries"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

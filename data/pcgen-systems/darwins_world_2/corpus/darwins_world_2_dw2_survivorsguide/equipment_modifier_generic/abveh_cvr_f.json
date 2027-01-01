@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:05:34Z",
+  "data": {
+    "key": "ABVEH_CVR_F",
+    "name": "Cover Provided (Full)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "ABVEH_CVR_F"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NORMAL"
+      },
+      {
+        "key": "TYPE",
+        "value": "VehicleCover"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "ABVEH_CVR_H,ABVEH_CVR_T,ABVEH_CVR_N,ABVEH_CVR_TH,ABVEH_CVR_HF"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.218"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Transportation"
+      },
+      {
+        "key": "SPROP",
+        "value": "Provides Full Cover to Crew and Passengers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equipmods.lst",
+    "sha256": "0edb9b7ccab89a76749fe4645fbaf7e9ea6954813f824dd7380d11f4bc4644c4",
+    "line": 72,
+    "record_key": "ABVEH_CVR_F"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

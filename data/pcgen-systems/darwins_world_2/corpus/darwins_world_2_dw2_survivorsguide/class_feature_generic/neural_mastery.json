@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Neural Mastery",
+    "name": "Neural Mastery",
+    "description": "Neural Mastery",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.PAHeroTalent.Mutant"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,Mutation Knowledge"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Mutation,Neural Mutation - Precognition,Neural Mutation - Telekinesis,Neural Mutation - Telepathy"
+      },
+      {
+        "key": "DESC",
+        "value": "Neural Mastery"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|precogUses|WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|tkUses|CON"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|teepUses|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_class.lst",
+    "sha256": "61759de7c7f3b1621ae1e8241cf187d918f3e3bf7547ba2aea58499cc5efce71",
+    "line": 19,
+    "record_key": "Neural Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

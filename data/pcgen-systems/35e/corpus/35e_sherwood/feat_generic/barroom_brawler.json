@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "member_types": [
+      "Yeoman"
+    ],
+    "key": "Barroom Brawler",
+    "name": "Barroom Brawler",
+    "description": "You can dish it out and take it in a tavern fight.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Toughness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You can dish it out and take it in a tavern fight."
+      },
+      {
+        "key": "DR",
+        "value": "2/Lethal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Yeoman"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Toughness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You can dish it out and take it in a tavern fight."
+      },
+      {
+        "key": "DR",
+        "value": "2/Lethal"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "TYPE",
+        "value": "Yeoman"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 8,
+    "record_key": "Barroom Brawler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

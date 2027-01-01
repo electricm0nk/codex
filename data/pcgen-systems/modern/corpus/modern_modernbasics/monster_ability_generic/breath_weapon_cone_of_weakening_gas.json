@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Breath Weapon ~ Cone of Weakening Gas",
+    "name": "Breath Weapon ~ Cone of Weakening Gas",
+    "description": "Breath Weapon (Su) - Cone of Weakening Gas (%1 ft long, Fort save (DC %2) or take %3 points of temporary Strength damage)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Breath Weapon (Su) - Cone of Weakening Gas (%1 ft long, Fort save (DC %2) or take %3 points of temporary Strength damage)|BreathWeaponGasRange|BreathWeaponGasDC|BreathWeaponStrengthDamage"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponGasDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponStrengthDamage|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 395,
+    "record_key": "Breath Weapon ~ Cone of Weakening Gas"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

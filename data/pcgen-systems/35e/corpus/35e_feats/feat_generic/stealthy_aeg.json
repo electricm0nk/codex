@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Stealthy ~ AEG",
+    "name": "Stealthy",
+    "description": "You are elusive and hard to find, being able to hide from site and avoid detection, even in daylight.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Stealthy ~ AEG"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Hide=4,Move Silently=4"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Stealthy"
+      },
+      {
+        "key": "DESC",
+        "value": "You are elusive and hard to find, being able to hide from site and avoid detection, even in daylight."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Move Silently|3|TYPE=Competence"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 577,
+    "record_key": "Stealthy ~ AEG"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

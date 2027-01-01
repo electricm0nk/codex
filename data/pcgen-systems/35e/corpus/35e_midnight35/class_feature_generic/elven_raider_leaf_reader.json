@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elven Raider ~ Leaf Reader",
+    "name": "Leaf Reader",
+    "description": "By observing the environment, the elven raider is able to eliminate concealment by vegetation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elven Raider ~ Leaf Reader"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_ElvenRaider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.ElvenRaiderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "By observing the environment, the elven raider is able to eliminate concealment by vegetation."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "103"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 274,
+    "record_key": "Elven Raider ~ Leaf Reader"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

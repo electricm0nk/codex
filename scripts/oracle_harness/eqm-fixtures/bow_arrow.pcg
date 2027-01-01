@@ -12,7 +12,7 @@ AUTOSPELLS:Y
 
 # Character Bio
 CHARACTERNAME:E5R6 bow arrow
-PLAYERNAME:sd-33-r6-eqm
+PLAYERNAME:custom-eqm
 
 # Character Attributes
 STAT:STR|SCORE:16

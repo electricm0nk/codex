@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Hatred ~ Shared Hatred",
+    "name": "Shared Hatred",
+    "class": "Id Rager / Hatred",
+    "description": "While raging, the id rager can grant its hatred to others. When the id rager designates a hated enemy, its allies also gain a +2 bonus on attack rolls and a +4 bonus on damage rolls against that enemy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Hatred ~ Shared Hatred"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2g"
+      },
+      {
+        "key": "DESC",
+        "value": "While raging, the id rager can grant its hatred to others. When the id rager designates a hated enemy, its allies also gain a +2 bonus on attack rolls and a +4 bonus on damage rolls against that enemy."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 316,
+    "record_key": "Id Rager / Hatred ~ Shared Hatred"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

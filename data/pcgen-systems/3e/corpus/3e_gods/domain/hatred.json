@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Hatred",
+    "name": "Hatred",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per level, you may name an individual. Until that individual dies, or you gain a new level, you act as though the named person were part of a favored enemy race, as per the ranger class ability of the same name. Additionally, the target suffers a morale penalty equal to the your cleric level to save against the your divine spells."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Hatred=1|Deathwatch|Hatred=2|Bull's Strength|Hatred=3|Bestow Curse|Hatred=4|Locate Creature|Hatred=5|Slay Living|Hatred=6|Eyebite|Hatred=7|Finger of Death|Hatred=8|Discern Location|Hatred=9|Soul Bind"
+      }
+    ],
+    "description": "Once per level, you may name an individual. Until that individual dies, or you gain a new level, you act as though the named person were part of a favored enemy race, as per the ranger class ability of the same name. Additionally, the target suffers a morale penalty equal to the your cleric level to save against the your divine spells."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "77d232cf27b7f554100ee088905d49fee7b27cebfd3d55afc16b29c07605788f",
+    "line": 25,
+    "record_key": "Hatred"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

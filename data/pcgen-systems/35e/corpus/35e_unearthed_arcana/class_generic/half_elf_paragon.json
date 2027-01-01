@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Half-Elf Paragon",
+    "name": "Half-Elf Paragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Half-Elf Paragon"
+      },
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige.Paragon"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfElfParagonLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfElfParagonLVL|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Par"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1017,
+        "head": "CLASS:Half-Elf Paragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Half-Elf"
+          }
+        ]
+      },
+      {
+        "line": 1019,
+        "head": "CLASS:Half-Elf Paragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Diplomacy|Hide|Jump|Listen|Move Silently|TYPE=Perform|TYPE=Profession|Swim"
+          }
+        ]
+      },
+      {
+        "line": 1021,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonus Feat ~ Half-Elf Paragon|Divided Ancestry ~ Half-Elf Paragon|Elven Vision ~ Half-Elf Paragon|Weapon and Armor Proficiency ~ Half-Elf Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1022,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Persuasion ~ Half-Elf Paragon|Spells ~ Half-Elf Paragon"
+          }
+        ]
+      },
+      {
+        "line": 1023,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ability Boost ~ Half-Elf Paragon"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1015,
+    "record_key": "Half-Elf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

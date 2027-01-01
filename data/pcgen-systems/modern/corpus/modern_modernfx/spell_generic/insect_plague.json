@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Insect Plague",
+    "name": "Insect Plague",
+    "description": "Insect horde limits vision, inflicts damage, and weak creatures flee.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "See text"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full-round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cloud of insects 180 ft. in diameter"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Insect horde limits vision, inflicts damage, and weak creatures flee."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 203,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Insect horde limits vision, inflicts damage, and weak creatures flee.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 323,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A horde of insects swarm in a thick cloud when this spell is cast. The insects limit vision to 10 feet, and spellcasting within the cloud is impossible. Creatures inside the insect plague, regardless of Defense, sustain 1 point of damage at the end of each round they remain within, due to the bites and stings of the insects. Invisibility is no protection. All creatures with 2 or fewer HD are driven from the cloud at their fastest possible speed in a random direction and flee until they are at least 100 feet away from the insects. Creatures with 3 to 5 HD flee as well, though a Will save negates this effect. (This urge to flee is an extraordinary fear effect.) Heavy smoke drives off insects within its bounds. Fire also drives insects away.  The insects return as soon as the fire is extinguished.  A single torch is ineffective against this vast horde of insects. Lightning, cold, and ice are likewise ineffective, while a strong wind (21+ mph) that covers the entire plague area disperses the insects and ends the spell. |PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Summoning"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "See text"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Full-round action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cloud of insects 180 ft. in diameter"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Insect horde limits vision, inflicts damage, and weak creatures flee."
+      },
+      {
+        "key": "DESC",
+        "value": "Insect horde limits vision, inflicts damage, and weak creatures flee.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A horde of insects swarm in a thick cloud when this spell is cast. The insects limit vision to 10 feet, and spellcasting within the cloud is impossible. Creatures inside the insect plague, regardless of Defense, sustain 1 point of damage at the end of each round they remain within, due to the bites and stings of the insects. Invisibility is no protection. All creatures with 2 or fewer HD are driven from the cloud at their fastest possible speed in a random direction and flee until they are at least 100 feet away from the insects. Creatures with 3 to 5 HD flee as well, though a Will save negates this effect. (This urge to flee is an extraordinary fear effect.) Heavy smoke drives off insects within its bounds. Fire also drives insects away.  The insects return as soon as the fire is extinguished.  A single torch is ineffective against this vast horde of insects. Lightning, cold, and ice are likewise ineffective, while a strong wind (21+ mph) that covers the entire plague area disperses the insects and ends the spell. |PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 71,
+    "record_key": "Insect Plague"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

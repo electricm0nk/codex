@@ -9,7 +9,7 @@ Fixture discipline (`epic-breakdown.md` AT-33-E2-003, `stc-authoring`): a
 fixture's expected value is transcribed from bytes the harness's own read
 path does NOT touch. Every literal `oracle=...` value below was read by eye
 from the real, committed BatchExporter output
-(`docs/release/SD-33-computed-value-verification/artifacts/epic-2-oracle-harness/pf1_fighter_l1.computed.txt`,
+(`docs/stc/stc-33-computed-value-verification/artifacts/epic-2-oracle-harness/pf1_fighter_l1.computed.txt`,
 AT-33-E2-002) and typed as a Python literal here -- this test file never
 opens that file at run time, and `oracle_export.parse_oracle_export` (the
 harness's actual read path for that file, exercised separately below in
@@ -120,12 +120,12 @@ class OracleExportParsingTest(unittest.TestCase):
     not read back from what the function under test itself would parse."""
 
     def test_parses_key_equals_value_lines(self):
-        text = "NAME=SD33 E2 Fighter\nHP=12\nBAB=+1\nCLASS.0.NAME=Fighter\n"
+        text = "NAME=Parity E2 Fighter\nHP=12\nBAB=+1\nCLASS.0.NAME=Fighter\n"
         parsed = OE.parse_oracle_export(text)
         self.assertEqual(parsed["HP"], "12")
         self.assertEqual(parsed["BAB"], "+1")
         self.assertEqual(parsed["CLASS.0.NAME"], "Fighter")
-        self.assertEqual(parsed["NAME"], "SD33 E2 Fighter")
+        self.assertEqual(parsed["NAME"], "Parity E2 Fighter")
 
     def test_ignores_blank_and_comment_lines(self):
         text = "# a comment\n\nHP=12\n   \nAC.TOTAL=12\n"

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Void Tentacles",
+    "name": "Void Tentacles",
+    "description": "This spell conjures a field of rubbery black tentacles, each 10' long. These waving members seem to spring forth from the earth, floor, or whatever surface is underfoot-including water. They grasp and entwine around creatures that enter the area, holding them fast and crushing them with great strength. Every creature within the area of the spell must make a Heroic Action vs. the tentacles. Treat the tentacles attacking a particular target as a Large creature with a base +4 attack bonus and a Strength score of 19. The tentacles are immune to all types of damage. Once the tentacles grapple an opponent, they may make a Heroic Action each round on your turn to deal 1d6+4 points of bludgeoning damage. The tentacles continue to crush the opponent until the spell ends or the opponent escapes. Any creature that enters the area of the spell is immediately attacked by the tentacles. Even creatures who aren't grappling with the tentacles may move through the area at only half normal speed.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20' radius"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration + 1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell conjures a field of rubbery black tentacles, each 10' long. These waving members seem to spring forth from the earth, floor, or whatever surface is underfoot-including water. They grasp and entwine around creatures that enter the area, holding them fast and crushing them with great strength. Every creature within the area of the spell must make a Heroic Action vs. the tentacles. Treat the tentacles attacking a particular target as a Large creature with a base +4 attack bonus and a Strength score of 19. The tentacles are immune to all types of damage. Once the tentacles grapple an opponent, they may make a Heroic Action each round on your turn to deal 1d6+4 points of bludgeoning damage. The tentacles continue to crush the opponent until the spell ends or the opponent escapes. Any creature that enters the area of the spell is immediately attacked by the tentacles. Even creatures who aren't grappling with the tentacles may move through the area at only half normal speed."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 208,
+    "record_key": "Void Tentacles"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,2 @@
+root (cargo test --locked --workspace) at 30b2791c2c: exit 0
+desktop (apps/desktop/src-tauri cargo test --locked) at 30b2791c2c: exit 0

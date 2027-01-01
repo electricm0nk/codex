@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Moonlight Bridge",
+    "name": "Moonlight Bridge",
+    "class": "Inquisitor",
+    "description": "You summon a bridge of shimmering moonlight. The 10-foot-wide span touches the ground at a point adjacent to your position. From this point it can extend in any direction for %1 feet. The path persists until you have crossed over the bridge or for 24 hours, whichever is shorter. You may summon a moonlight bridge %2 times per day. Should the bridge be attacked, treat it as a wall of force.|RavenerHunterMoonlightBridgeLength|RavenerHunterMoonlightBridgeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Moonlight Bridge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterMoonlightBridgeLength|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterMoonlightBridgeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You summon a bridge of shimmering moonlight. The 10-foot-wide span touches the ground at a point adjacent to your position. From this point it can extend in any direction for %1 feet. The path persists until you have crossed over the bridge or for 24 hours, whichever is shorter. You may summon a moonlight bridge %2 times per day. Should the bridge be attacked, treat it as a wall of force.|RavenerHunterMoonlightBridgeLength|RavenerHunterMoonlightBridgeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterMoonlightBridgeLength|InquisitorLVL*10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterMoonlightBridgeTimes|CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 462,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Moonlight Bridge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

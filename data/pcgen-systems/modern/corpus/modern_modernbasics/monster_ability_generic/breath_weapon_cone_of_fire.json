@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Breath Weapon ~ Cone of Fire",
+    "name": "Breath Weapon ~ Cone of Fire",
+    "description": "Breath Weapon (Su) - Cone of Fire (%1 ft long, %2d%3 pts of damage, Ref save (DC %4) for half)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Breath Weapon (Su) - Cone of Fire (%1 ft long, %2d%3 pts of damage, Ref save (DC %4) for half)|BreathWeaponRange|BreathWeaponDice|BreathWeaponDamageDie|BreathWeaponDC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDamageDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BreathWeaponDC|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 390,
+    "record_key": "Breath Weapon ~ Cone of Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

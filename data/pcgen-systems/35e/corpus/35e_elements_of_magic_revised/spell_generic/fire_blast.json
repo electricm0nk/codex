@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:14Z",
+  "data": {
+    "key": "Fire Blast",
+    "name": "Fire Blast",
+    "description": "Area of Effect=2;Evoke Air=1;Evoke Fire=3;Range=2 See Book.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EOM"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evoke"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Fire"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Fire"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "30 feet"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and One willing creature within 30'"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Evoke Fire"
+      },
+      {
+        "key": "DESC",
+        "value": "Area of Effect=2;Evoke Air=1;Evoke Fire=3;Range=2"
+      },
+      {
+        "key": "DESC",
+        "value": "See Book."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_spells.lst",
+    "sha256": "e495aeaea3aae4b7d40ea2da48e52d8d53bea56a04489856ed7996fbe5434e5e",
+    "line": 8,
+    "record_key": "Fire Blast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

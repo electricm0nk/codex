@@ -284,20 +284,28 @@ mod tests {
         assert!(elsewhere.iter().all(|l| l.iter().all(|n| !n.rule_id.contains("dwarf_hardy"))), "{notes:#?}");
     }
 
-    /// APG p.333, Veteran of Battle (combat trait): "+1 trait bonus on initiative checks". The
-    /// converted record targets `Initiative` with a situational gate, so the line is printed with
-    /// its condition and never added to the total: it lands in `initiative` with the line's own
-    /// printed value and condition.
+    /// UC p.11, Gunslinger Initiative (3rd-level deed): a bonus on initiative checks "as long as
+    /// the gunslinger has at least 1 grit point". The converted record targets `Initiative` with a
+    /// situational gate, so the line is printed with its condition and never added to the total: it
+    /// lands in `initiative` with the line's own printed value and condition.
+    ///
+    /// APG p.333, Veteran of Battle: "+1 trait bonus on initiative checks", with no condition. Its
+    /// only gate is the trait's own prerequisite (one trait of a kind), which a character who holds
+    /// it meets, so it is a bonus and not a note. (While that prerequisite was redacted whole it was
+    /// read as "requirement withheld".)
     #[test]
     fn conditional_notes_put_a_situational_initiative_line_under_initiative() {
-        let mut input = census("fighter", 1);
+        let mut input = census("gunslinger", 3);
         input.chosen.selected_traits.push("trait:trait_veteran_of_battle".to_owned());
         let notes = notes_for(&input, &[]);
-        let veteran: Vec<&ConditionalNote> =
-            notes.initiative.iter().filter(|n| n.rule_id == "advanced_players_guide:trait:trait_veteran_of_battle").collect();
-        assert_eq!(veteran.len(), 1, "{notes:#?}");
-        assert_eq!(veteran[0].value, "+1");
-        assert_eq!(veteran[0].condition, "requirement withheld", "the engine's own condition words");
+        // The deed's gated bonus is the record's own line (`#bonus0`): the record itself is held always.
+        let deed: Vec<&ConditionalNote> =
+            notes.initiative.iter().filter(|n| n.rule_id.starts_with("ultimate_combat:class_feature:gunslinger_gunslinger_initiative")).collect();
+        assert_eq!(deed.len(), 1, "{notes:#?}");
+        assert_eq!(deed[0].value, "+2");
+        assert_eq!(deed[0].label, "Gunslinger Initiative", "the line keeps the record's words");
+        assert_eq!(deed[0].condition, "when active", "the engine's own condition words");
+        assert!(notes.initiative.iter().all(|n| n.rule_id != "advanced_players_guide:trait:codex_named_unit_trait_advanced_players_guide_apg_abilities_lst_235"), "{notes:#?}");
     }
 
     /// A Human Fighter 3 (Aldric's build on the census fixture): CRB p.55, Bravery "Starting at
@@ -422,7 +430,7 @@ mod tests {
     /// The population the two rules read, counted over the whole converted package: rules with a
     /// situational gate per target list (rule 1), and gathered Aspect prose entries (rule 2).
     /// The same figures as the replan census, a second implementation
-    /// (`python3 -I docs/release/SD-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
+    /// (`python3 -I docs/stc/stc-40-pf-sheet-design/artifacts/epic_2/replan-r1/census.py`:
     /// Hp 15, Initiative 10, Fortitude 52, Reflex 58, Will 78, Ac 178; SaveBonus 407,
     /// AllSaveBonus 3, Save Bonus 2, WillSaveBonus 3, RefSaveBonus 2, ModifyAC 6). A converter
     /// change that moves the population shows here. SD-40 E2.19: + the 22 CombatBonus entries
@@ -468,20 +476,76 @@ mod tests {
         }
         eprintln!("gatherable rules by list: {by_target:?}");
         let expected: std::collections::BTreeMap<&str, usize> = [
-            ("Hp", 15),
-            ("Initiative", 10),
-            ("Fortitude", 52),
-            ("Reflex", 58),
-            ("Will", 78),
-            ("Ac", 178),
-            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6),
+            // + 1 with blood_of_the_beast (this test's own count, its `gatherable rules by list` print).
+            // + 6 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Hp", 10 + 1 + 6),
+            // + 1 with technology_guide (`data/sheet_rules/technology_guide`).
+            // + 6 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Initiative", 11 + 6),
+            // + 1 each to Fortitude, Reflex, Will and Ac with animal_archive (its Shield Companion spell:
+            // `data/sheet_rules/animal_archive/spell/shield_companion.json`, #bonus0..3).
+            // + 3 Fortitude, + 2 Reflex, + 2 Will, + 2 Ac, + 9 aspect entries with heroes_of_golarion
+            // (this test's own count).
+            // + 4 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Fortitude", 41 + 3 + 4),
+            // + 1 with the batch 3 books (J3).
+            // + 3 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Reflex", 46 + 2 + 1 + 3),
+            // Hp, Fortitude, Reflex, Will and Ac fell (15, 52, 58, 77, 178 before) when the converter
+            // stopped reading a `.MOD` row twice that the record already holds: 196 duplicate
+            // situational rules (spell and mutagen bonuses) left the package.
+            // + 1 with blood_of_the_beast (this test's own count).
+            // + 1 with the batch 4 books (J4).
+            // + 5 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Will", 64 + 2 + 1 + 1 + 5),
+            // + 1 with martial_arts_handbook (Brawling Blademaster ~ Nimble, a situational AC bonus:
+            // `data/sheet_rules/martial_arts_handbook/class_feature/brawling_blademaster_nimble.json`).
+            // + 8 with blood_of_the_beast (this test's own count).
+            // + 1 with the race alternate favored class bonuses (`advanced_race_guide/race_trait/
+            // favored_class_bonus_mutagen_natural_armor.json` #bonus0).
+            // + 2 with the STC-50 batch 2 books (J2).
+            // + 6 with the batch 3 books (J3; this test's failing-run count).
+            // + 11 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("Ac", 164 + 2 + 8 + 1 + 2 + 6 + 11),
+            // 9 more aspect entries, all on `print: false` rules (the racial-traits rows of creature
+            // races now convert, without a printed line).
+            // + 1 with adventurers_armory (its Heirloom Weapon trait).
+            // + 1 with technology_guide.
+            // + 1 with monster_hunters_handbook (`data/sheet_rules/monster_hunters_handbook`; this test's own count).
+            // + 3 with advanced_class_origins (Scarab Stalker's Ibis, Scorpion and Uraeus animal foci, a
+            // SaveBonus each, on `print: false` rules: `data/sheet_rules/advanced_class_origins/class_feature/
+            // scarab_stalker_animal_focus_{ibis,scorpion,uraeus}.json`).
+            // + 7 with blood_of_the_beast (this test's own count).
+            // + 4 with the race alternate favored class bonuses, a SaveBonus each: advanced_race_guide
+            // `favored_class_bonus_monk_samsaran`, ultimate_psionics `forgeborn_paladin_fc_option`,
+            // `xeph_cryptic_fc_option`, `xeph_rogue_fc_option` (race_trait).
+            // + 3 SaveBonus entries once a record converted from a `.MOD` row holds its plain race-ability
+            // row: mythic_adventures feat `android_constructed`, `syrinx_pride`, `aquatic_elf_elven_immunities`.
+            // + 35 with the STC-50 batch 1 books (J1; this test's failing-run count, 461 -> 496).
+            // + 21 with the STC-50 batch 2 books (J2; this test's failing-run count, 496 -> 517).
+            // + 28 with the batch 3 books (J3; this test's failing-run count, 517 -> 545).
+            // + 6 with the batch 4 books (J4; this test's failing-run count, 545 -> 551).
+            // + 177 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("aspect entries", 407 + 3 + 2 + 3 + 2 + 6 + 9 + 1 + 1 + 1 + 3 + 9 + 7 + 4 + 3 + 35 + 21 + 28 + 6 + 177),
             // replan-r2/census.py (c): "of the 314 CombatBonus aspects 22 name CMB, CMD or combat
             // maneuver"; situational Cmb 0, Cmd 0 (no entry).
-            ("combat maneuver entries", 22),
+            // + 10 with adventurers_armory: its ten `heirloom_weapon_combat_manuever_*` abilities.
+            // + 21 with advanced_class_origins: the Ulfen Beast Wrestler's 21 `beast_training_*` rules, one
+            // combat maneuver entry each (`data/sheet_rules/advanced_class_origins/class_feature/beast_training_*.json`).
+            // + 1 with the race alternate favored class bonuses (`horror_adventures/race_trait/
+            // fcb_gnome_kineticist_ha.json`, combat maneuver checks in a substance infusion).
+            // + 1 with the STC-50 batch 1 books (J1).
+            // + 1 with the batch 3 books (J3).
+            // + 1 with the batch 4 books (J4).
+            // + 7 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("combat maneuver entries", 22 + 10 + 21 + 1 + 1 + 1 + 1 + 7),
             // SD-40 E2.28: the entries only `render_held_unprinted` reaches (the five ACG Vermin
             // Focus CombatBonus records; eight SaveBonus records), E2.19's receipt "Figures".
             ("combat maneuver entries on print: false rules", 5),
-            ("aspect entries on print: false rules", 8),
+            // + 3 with advanced_class_origins (the three Scarab Stalker foci above).
+            // + 1 with the STC-50 batch 1 books (J1).
+            // + 3 with the lane books of batches 5 to 13 and batches 1 to 4 re-made (the land; this test's failing-run count).
+            ("aspect entries on print: false rules", 17 + 3 + 1 + 3),
         ]
         .into_iter()
         .collect();

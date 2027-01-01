@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Supernaturalist ~ Spirit Bonus",
+    "name": "Spirit Bonus",
+    "class": "Druid",
+    "description": "Your +%1 spirit bonus applies on attack and damage rolls with natural weapons and on skill checks relating to animals and plants.|SpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Supernaturalist ~ Spirit Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SupernaturalistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "Your +%1 spirit bonus applies on attack and damage rolls with natural weapons and on skill checks relating to animals and plants.|SpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Natural|DAMAGE,TOHIT|SpiritBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 on skill checks relating to animals and plants.|SpiritBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/support/oo_abilities_class_arg.lst",
+    "sha256": "4cf218107910af0d62e008cab66361445eab5485755b2330e0b2b08fee59bdfc",
+    "line": 13,
+    "record_key": "Supernaturalist ~ Spirit Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

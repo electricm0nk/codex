@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)"
       },
       {
         "key": "CATEGORY",
@@ -42,31 +42,31 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_ClassSkills=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_ShieldProficiencies=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_MenacingSwordplayDeed=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_SuperiorFeintDeed=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_BleedingWoundDeed=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076)_SwashbucklersEdgeDeed=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_55 Swashbuckler|PRECLASS:1,Swashbuckler=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ Deeds|PRECLASS:1,Swashbuckler=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ Inevitable Victory|PRECLASS:1,Swashbuckler=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ Sweeping Wind Feint|PRECLASS:1,Swashbuckler=7"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ Dragon's Rage|PRECLASS:1,Swashbuckler=11"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1076) ~ Terror of the Great Wyrm|PRECLASS:1,Swashbuckler=15"
       },
       {
         "key": "FACT",

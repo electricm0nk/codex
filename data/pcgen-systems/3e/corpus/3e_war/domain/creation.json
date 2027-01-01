@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Creation",
+    "name": "Creation",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.112"
+      },
+      {
+        "key": "DESC",
+        "value": "Minor Creation, 1/day as a spell-like ability."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Creation=1|Summon Monster I|Creation=2|Make Whole|Creation=3|Create Food and Water|Creation=4|Restoration|Creation=5|Wall of Stone|Creation=6|Heroes' Feast|Creation=7|Resurrection|Creation=8|Mass Heal|Creation=9|Summon Monster IX"
+      }
+    ],
+    "description": "Minor Creation, 1/day as a spell-like ability."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/wardomains.lst",
+    "sha256": "e28deca48f47c8be07b8c7a4a22771b336375cbb937fa74c09d5cc3827ea9bd6",
+    "line": 6,
+    "record_key": "Creation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

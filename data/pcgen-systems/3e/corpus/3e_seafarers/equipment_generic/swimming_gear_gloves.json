@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:37Z",
+  "data": {
+    "key": "Swimming Gear (Gloves)",
+    "name": "Swimming Gear (Gloves)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Resizable.Aquatic.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disable Device,Open Lock,Pick Pocket|-2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/seafarers_handbook/seafarers_equip.lst",
+    "sha256": "f106b39f11e104a62e732480af16884d921a4e5035b6d7b1b6a76136f7210551",
+    "line": 12,
+    "record_key": "Swimming Gear (Gloves)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

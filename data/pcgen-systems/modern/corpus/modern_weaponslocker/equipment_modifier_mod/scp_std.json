@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "SCP_STD",
+    "name": "SCP_STD",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "SCP_STD",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "PRETYPE",
+        "value": "1,Pistol,Scope"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equipmods.lst",
+    "sha256": "f50bb2c4dd76af4ffb9b123cc5ada354dbca27b63fbc37933261ae4a9558989a",
+    "line": 21,
+    "record_key": "SCP_STD.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

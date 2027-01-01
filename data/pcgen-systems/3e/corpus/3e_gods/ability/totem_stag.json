@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Totem (Stag)",
+    "name": "Totem (Stag)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BarbarianTotemSelection"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Endurance (Ex)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Totem (Stag)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_abilities.lst",
+    "sha256": "8448d45c27eae0261eb583fb9c13258ca3aa57fa316c5a3e828fd5c18c448acc",
+    "line": 74,
+    "record_key": "Totem (Stag)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

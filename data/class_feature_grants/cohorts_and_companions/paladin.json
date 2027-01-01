@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Divine Guardian ~ Bonus Feat",
+    "class": "Paladin",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 60
+    }
+  },
+  {
+    "key": "Divine Guardian ~ Courageous Defense",
+    "class": "Paladin",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 60
+    }
+  },
+  {
+    "key": "Divine Guardian ~ Divine Troth",
+    "class": "Paladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 60
+    }
+  },
+  {
+    "key": "Divine Guardian ~ Guarding Hands",
+    "class": "Paladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 60
+    }
+  },
+  {
+    "key": "Divine Guardian ~ Martial Focus",
+    "class": "Paladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+      "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+      "line": 60
+    }
+  }
+]

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:18Z",
+  "data": {
+    "key": "Immunity to Create Spawn",
+    "name": "Immunity to Create Spawn",
+    "description": "You are immune to undead creatures' create spawn special ability.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to undead creatures' create spawn special ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.298"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Immunity|Create Spawn"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities_race.lst",
+    "sha256": "1851f5b0689f07b521ff383a441c5ab90125fc0d605fca6c6b29f5e29e01449a",
+    "line": 248,
+    "record_key": "Immunity to Create Spawn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

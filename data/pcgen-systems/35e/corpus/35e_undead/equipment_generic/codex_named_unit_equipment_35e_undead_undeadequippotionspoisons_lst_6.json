@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_undead_undeadequippotionspoisons_lst_6)",
+    "name": "Codex-Named Unit (equipment_35e_undead_undeadequippotionspoisons_lst_6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Potion.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "750"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadequippotionspoisons.lst",
+    "sha256": "2bd8ac777ed6db2dede881c7e7f47ada4ea9406bf00b6c77df54b68f5ae57659",
+    "line": 6,
+    "record_key": "Codex-Named Unit (equipment_35e_undead_undeadequippotionspoisons_lst_6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadequippotionspoisons.lst:6"
+  }
+}

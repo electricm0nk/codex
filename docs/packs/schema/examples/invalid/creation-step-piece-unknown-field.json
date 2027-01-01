@@ -1,0 +1,14 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "fails_because": {
+    "keyword": "additionalProperties",
+    "at": "/pieces/0",
+    "reason": "a piece is screen data: a field its piece does not have (here a misspelt count) is refused, not printed"
+  },
+  "instance": {
+    "kind": "creation_step",
+    "name": "Knacks",
+    "order": 2,
+    "pieces": [{ "piece": "pick_list", "name": "Knack", "from": { "kind": "knack" }, "cuont": 2 }]
+  }
+}

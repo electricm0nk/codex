@@ -6,6 +6,7 @@ import {
   type SfChoicesPreviewDto,
 } from '../boundary/starfinderChoices';
 import type { DiagnosticDto } from '../boundary/loadCreateCharacter';
+import { StarfinderAbilityIncreases } from './StarfinderAbilityIncreases';
 import { StarfinderChoicesPanel } from './StarfinderChoicesPanel';
 import { blockingChoiceProblems, choicesTotalsLine } from './starfinderChoicesModel';
 
@@ -77,7 +78,10 @@ export function StarfinderChoicesDialog(props: {
     <section role="dialog" aria-label="Feats, spells and gear" data-testid="sf-choices-dialog" style={DIALOG_STYLE}>
       <h3 style={{ margin: '0 0 0.75rem' }}>Feats, spells and gear</h3>
       {preview && choices ? (
-        <StarfinderChoicesPanel preview={preview} choices={choices} onChange={setChoices} />
+        <>
+          <StarfinderChoicesPanel preview={preview} choices={choices} onChange={setChoices} />
+          <StarfinderAbilityIncreases preview={preview} choices={choices} onChange={setChoices} />
+        </>
       ) : (
         <p style={{ color: 'var(--color-text-muted)' }}>Reading the character…</p>
       )}

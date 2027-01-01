@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Tiefling ~ Infernal Legacy",
+    "name": "Infernal Legacy",
+    "description": "You know the thaumaturgy cantrip. Once you reach 3rd level, you can cast the hellish rebuke spell once per day as a 2nd-level spell. Once you reach 5th level, you can also cast the darkness spell once per day. Charisma is your spellcasting ability for these spells. Spell save DC %1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tiefling ~ Infernal Legacy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Race Trait.Tiefling Trait.Base Tiefling Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Infernal Legacy|TIMES=ATWILL|Thaumaturgy"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Infernal Legacy|TIMES=1|TIMEUNIT=Day|Hellish Rebuke,8+CHA+Proficiency_Bonus|PRELEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Infernal Legacy|TIMES=1|TIMEUNIT=Day|Darkness|PRELEVEL:MIN=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You know the thaumaturgy cantrip. Once you reach 3rd level, you can cast the hellish rebuke spell once per day as a 2nd-level spell. Once you reach 5th level, you can also cast the darkness spell once per day. Charisma is your spellcasting ability for these spells. Spell save DC %1.|8+Proficiency_Bonus+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 156,
+    "record_key": "Tiefling ~ Infernal Legacy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

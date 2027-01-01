@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Animal Training ~ Guarding",
+    "name": "Trained for Guarding",
+    "description": "An animal trained to guard knows the tricks attack, defend, down, and guard. Training an animal for guarding takes 4 weeks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Animal Training ~ Guarding"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AnimalTrick.AnimalTraining.General"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.AnimalTraining"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=2"
+      },
+      {
+        "key": "DESC",
+        "value": "An animal trained to guard knows the tricks attack, defend, down, and guard. Training an animal for guarding takes 4 weeks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Animal Trick ~ Attack|Animal Trick ~ Defend|Animal Trick ~ Down|Animal Trick ~ Guard"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_companion.lst",
+    "sha256": "275284718b0050d5a0d54f494301a5e0f39529ce3a5df934a8bca79aa832dad3",
+    "line": 101,
+    "record_key": "Animal Training ~ Guarding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

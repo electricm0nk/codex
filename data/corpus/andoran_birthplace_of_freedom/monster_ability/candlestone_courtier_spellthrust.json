@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Candlestone Courtier ~ Spellthrust",
+    "delivery": "Supernatural",
+    "description": "When a courtier threatens a critical hit, it can trigger a spell-like ability with a range of touch against the target. If the critical hit is confirmed, the target must save twice, using the lower result.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "pi_birthplace_of_freedom:monster_ability:candlestone_courtier_spellthrust",
+    "name": "Spellthrust",
+    "owners": [
+      "pi_birthplace_of_freedom:monster:candlestone_courtier"
+    ],
+    "rename": null,
+    "source_page": null,
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_abilities_race.lst",
+    "sha256": "84147d0e4807b2c5acf94ebcce76ce60164ba04c9aafa693ef90bec450257101",
+    "line": 27,
+    "record_key": "Candlestone Courtier ~ Spellthrust"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

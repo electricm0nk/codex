@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bullet (9mm)",
+    "name": "Bullet (9mm)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Bullet (9mm)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "0.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equip_arms_armor.lst",
+    "sha256": "867b7c9e866066c852e5224cca0184ebf0954ab7fbb5370d5d247591eda638b4",
+    "line": 73,
+    "record_key": "Bullet (9mm).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

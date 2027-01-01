@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "BUMP_RAM",
+    "name": "Bumper of the Ram",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BUMP_RAM"
+      },
+      {
+        "key": "TYPE",
+        "value": "Transportation"
+      },
+      {
+        "key": "COST",
+        "value": "-BASECOST"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "BUMP_BLAST"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE.Transportation|if(BASECOST<29,33,if(BASECOST<32,34,if(BASECOST<33,35,if(BASECOST<35,36,if(BASECOST<37,37,BASECOST+1)))))"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mount bumper on the front or back. On ramming increase damage to the other vehicle by 1 size and 1 speed increment and decrease damage to this vehicle by 1 size and 1 speed increment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equipmods_fx.lst",
+    "sha256": "beccd59c12a7213e4e07593df90d0177bdfaeea43e72ab287826c4e3d173c635",
+    "line": 121,
+    "record_key": "BUMP_RAM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

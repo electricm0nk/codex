@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Elven Raider ~ Intimidating Shot",
+    "name": "Intimidating Shot",
+    "description": "Legends speak of the lone raider turning back an entire squad of orcs with a single shot.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elven Raider ~ Intimidating Shot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_ElvenRaider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialAttack.ElvenRaiderAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Legends speak of the lone raider turning back an entire squad of orcs with a single shot."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "103"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Action Type|Full Round Action"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Intimidate Check|%1 + 1/2 Damage Done to Target|var(\"SKILLRANK=Intimidate\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 273,
+    "record_key": "Elven Raider ~ Intimidating Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

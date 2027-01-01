@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Level Dependent ~ 6",
+    "name": "6th Level",
+    "description": "All Resistances gain +1, +1 Skill Point, 1 Talent Point",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Level Dependent ~ 6"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "6"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "All Resistances gain +1, +1 Skill Point, 1 Talent Point"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_Talent|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 93,
+    "record_key": "Level Dependent ~ 6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

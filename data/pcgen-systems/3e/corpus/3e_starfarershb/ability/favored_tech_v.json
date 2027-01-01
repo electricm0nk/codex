@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:01Z",
+  "data": {
+    "key": "Favored Tech V",
+    "name": "Favored Tech V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "TYPE",
+        "value": "MechTech"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Favored Tech I,Favored Tech II,Favored Tech III,Favored Tech IV"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Favored Tech V"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mechanist=18"
+      },
+      {
+        "key": "SAB",
+        "value": "favored Tech (%CHOICE) +%|FavoredTech5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredTech5|0"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Aircraft|Armor|Electronics|Explosives|Ground Vehicles|Handguns|Heavy Weapons|Machines|Melee Weapons|Rifles|Robots|Spacecraft|Traps|Watercraft"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredTech5|COUNT[FEATTYPE=MechTech]-4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_feats_hidden.lst",
+    "sha256": "3a5b2c507deecd5df97c06b49d0e4ae72e2ed88c9f2370de31c20462fec56deb",
+    "line": 65,
+    "record_key": "Favored Tech V"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

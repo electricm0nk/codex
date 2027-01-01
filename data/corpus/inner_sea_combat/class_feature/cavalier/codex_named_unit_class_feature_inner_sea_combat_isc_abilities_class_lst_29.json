@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29)"
       },
       {
         "key": "NAMEISPI",
@@ -38,31 +38,31 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Weapon and Armor Proficiency|PRECLASS:1,Cavalier=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Mount|PRECLASS:1,Cavalier=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Desert Wind|PRECLASS:1,Cavalier=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Desert Mastery|PRECLASS:1,Cavalier=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Sand Storm|PRECLASS:1,Cavalier=6"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ As One|PRECLASS:1,Cavalier=9"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Cavalier Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_29) ~ Sand Scourge|PRECLASS:1,Cavalier=17"
       },
       {
         "key": "COST",

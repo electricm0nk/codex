@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Sand Viper",
+    "name": "Sand Viper",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Burrow,5,Swim,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-5"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Sting,Weapon.Natural.Melee.Piercing,*1,1d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fluid drain(Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "3,6"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracess.lst",
+    "sha256": "663559a46467399a3fb7189508cc48db0703dee2138268e3110b230efa79b3c5",
+    "line": 5,
+    "record_key": "Sand Viper"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

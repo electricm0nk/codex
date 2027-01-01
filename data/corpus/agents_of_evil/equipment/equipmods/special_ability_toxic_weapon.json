@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "The save DC of a poison applied to the weapon and delivered via an attack increases by 2. In addition, there is a 25% chance that the poison dose is not expended and can be used for a second attack.",
+    "key": "Special Ability ~ Toxic ~ Weapon",
+    "name": "Toxic",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Toxic ~ Weapon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,WeaponEnhancement"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Melee,Ranged"
+      },
+      {
+        "key": "SPROP",
+        "value": "The save DC of a poison applied to the weapon and delivered via an attack increases by 2. In addition, there is a 25%% chance that the poison dose is not expended and can be used for a second attack."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_equipmods.lst",
+    "record_key": "Special Ability ~ Toxic ~ Weapon",
+    "sha256": "53e39c12bd7bf31560b82fb0bc4cc70a634152394921df09f7423463c10a030c"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

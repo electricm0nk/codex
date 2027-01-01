@@ -5,7 +5,7 @@
     "cost_gp": 21000.0,
     "description": "Forces a creature to return to native plane.",
     "key": "Wand of Dismissal",
-    "name": "Wand",
+    "name": "Wand of Dismissal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

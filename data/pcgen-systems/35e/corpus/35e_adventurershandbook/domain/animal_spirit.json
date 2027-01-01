@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Animal Spirit",
+    "name": "Animal Spirit",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Nature)|Survival"
+      },
+      {
+        "key": "DESC",
+        "value": "Knowledge (nature) and Survival are class skills. You cast Calm Animals once per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Animal Spirit=1|Mole Sense|Animal Spirit=2|Claws of the Wolverine|Animal Spirit=3|Eagle Sight|Animal Spirit=4|Birds of a Feather|Animal Spirit=5|Spirit of the Night|Animal Spirit=6|Spirit of the Predator|Animal Spirit=7|Call of the Pack|Animal Spirit=8|Spirit of the Sea|Animal Spirit=9|Spirit of the Grizzly"
+      }
+    ],
+    "description": "Knowledge (nature) and Survival are class skills. You cast Calm Animals once per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_domains.lst",
+    "sha256": "24ebd716a5d72e5a591e592e0f7c83db9a99cf80ed4a36b2aba6936d0e9b9662",
+    "line": 7,
+    "record_key": "Animal Spirit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

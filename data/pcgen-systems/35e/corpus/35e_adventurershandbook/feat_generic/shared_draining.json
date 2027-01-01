@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Shared Draining",
+    "name": "Shared Draining",
+    "description": "You are able to draw the essence of others to help you create magical devices.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.ItemCreation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,INT=13,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to draw the essence of others to help you create magical devices."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 30,
+    "record_key": "Shared Draining"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

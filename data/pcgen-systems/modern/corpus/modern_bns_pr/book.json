@@ -1,0 +1,153 @@
+{
+  "campaign": "RPGObjects - Blood and Space - Prometheus Rising",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "modern/rpg_objects/blood_and_relics/bnr2_feat.lst"
+    ],
+    "not_enumerated": [
+      "bns_pr_ability_categories.lst",
+      "bns_pr_race_kits.lst"
+    ],
+    "not_ingested": {
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_ability_categories.lst": {
+        "rows": 11,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race_kits.lst": {
+        "rows": 5,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [
+      "@/modern/rpg_objects/blood_and_relics/bnr2_feat.lst|(INCLUDE:CATEGORY=FEAT,Teamwork)"
+    ],
+    "own": [
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_abilities_occupation.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_ability_categories.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_classes_advanced.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats_hidden.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats_mod.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_templates.lst",
+      "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race_kits.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_bns_pr",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 12,
+      "pcgen": 12
+    },
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 60,
+      "pcgen": 60
+    },
+    "race": {
+      "excluded": {},
+      "held": 14,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 176,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr.pcc",
+  "rows": {
+    "mod_rows_as_records": 83,
+    "mod_rows_merged": 14,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "bns_pr_classes_advanced.lst:10",
+        "bns_pr_classes_advanced.lst:11",
+        "bns_pr_classes_advanced.lst:12",
+        "bns_pr_classes_advanced.lst:13",
+        "bns_pr_classes_advanced.lst:14",
+        "bns_pr_classes_advanced.lst:15",
+        "bns_pr_classes_advanced.lst:16",
+        "bns_pr_classes_advanced.lst:17",
+        "bns_pr_classes_advanced.lst:18",
+        "bns_pr_classes_advanced.lst:19",
+        "bns_pr_classes_advanced.lst:27",
+        "bns_pr_classes_advanced.lst:28",
+        "bns_pr_classes_advanced.lst:29",
+        "bns_pr_classes_advanced.lst:30",
+        "bns_pr_classes_advanced.lst:31",
+        "bns_pr_classes_advanced.lst:32",
+        "bns_pr_classes_advanced.lst:33",
+        "bns_pr_classes_advanced.lst:41",
+        "bns_pr_classes_advanced.lst:42",
+        "bns_pr_classes_advanced.lst:43",
+        "bns_pr_classes_advanced.lst:44",
+        "bns_pr_classes_advanced.lst:45",
+        "bns_pr_classes_advanced.lst:46",
+        "bns_pr_classes_advanced.lst:47",
+        "bns_pr_classes_advanced.lst:48"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "bns_pr_classes_advanced.lst:24",
+        "bns_pr_classes_advanced.lst:26",
+        "bns_pr_classes_advanced.lst:38",
+        "bns_pr_classes_advanced.lst:40",
+        "bns_pr_classes_advanced.lst:7",
+        "bns_pr_classes_advanced.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 221
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_ability_categories.lst\"",
+      "what": "11 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race_kits.lst\"",
+      "what": "5 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_race_kits.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_bns_pr -path '*_mod/*.json' | wc -l",
+      "what": "83 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "bns_pr_abilities_occupation.lst"
+    }
+  ]
+}

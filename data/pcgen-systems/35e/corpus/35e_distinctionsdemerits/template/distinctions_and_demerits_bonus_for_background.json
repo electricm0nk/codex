@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Distinctions and Demerits ~ Bonus For Background",
+    "name": "Distinctions and Demerits ~ Bonus For Background",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "VAR|Distinctions|4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_templates.lst",
+    "sha256": "54d0e802d4eaff520f506299cec21e1a715e16ecdeda5b7bbe69fd7e30d5e8eb",
+    "line": 10,
+    "record_key": "Distinctions and Demerits ~ Bonus For Background"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

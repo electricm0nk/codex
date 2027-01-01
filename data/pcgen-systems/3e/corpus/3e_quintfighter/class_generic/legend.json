@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Legend",
+    "name": "Legend",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Lgd"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 56,
+        "head": "CLASS:Legend",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "8,CATEGORY=FEAT,Endurance,Great Cleave,Great Fortitude,Improved Critical,Leadership,Run,Toughness,Weapon Specialization"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,LE"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "15"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "CLASS:Legend",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Strength|TYPE=Intelligence|TYPE=Wisdom|TYPE=Constitution|TYPE=Dexterity|TYPE=Charisma"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FavourGods|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FavourGods|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Favour of the Gods ~ Legend"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Pain Driven ~ Legend"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|FavourGods|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Inspiring ~ Legend"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Killing Machine ~ Legend"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|To the Bitter End ~ Legend"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterclasses.lst",
+    "sha256": "e36f1f6d5538a3bbe21d5aedefbf92eba910a7d352ef317677a7138c4656d6ee",
+    "line": 54,
+    "record_key": "Legend"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

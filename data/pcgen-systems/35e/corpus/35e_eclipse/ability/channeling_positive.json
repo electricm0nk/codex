@@ -1,0 +1,220 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling ~ Positive",
+    "name": "Channeling / Positive",
+    "description": "Channel Positive Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Positive"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingBase"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ChannelingBase],[PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Dualism]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseChannelPositive|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingChaBonus|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Positive Normal|PREVAREQ:ChannelPositiveMagnitudeNormal,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Positive Special|PREVAREQ:ChannelPositiveMagnitudeNormal,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseChannelPositive|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingIntensity|EcliseHD+(TL-EclipseLevel)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingUses|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|CHA+EcliseHD+(TL-EclipseLevel)|PREVAREQ:ChannelPositiveMagnitudeNormal,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|((TL-EclipseLevel)+(EcliseHD))|PREVARGTEQ:ChannelPositiveMagnitudeNormal,1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "ChannelPositiveMagnitudeNormal|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ChannelingChangePositive|0"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.66"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+        "line": 23,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Channel Positive Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8|ChannelingUses|ChannelingIntensity|ChannelingMagnitudeDice|ChannelingMagnitudeSize|ChannelingMagnitudeBonus|ChannelingRange|ChannelingCheck|ChannelingLevel|PREVARGTEQ:ChannelPositiveMagnitudeNormal,1"
+          },
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.66"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Channeling ~ Positive"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingBase"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ChannelingBase],[PREABILITY:1,CATEGORY=Special Ability,Basic Upgrade ~ Dualism]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseChannelPositive|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingChaBonus|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Positive Normal|PREVAREQ:ChannelPositiveMagnitudeNormal,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling ~ Positive Special|PREVAREQ:ChannelPositiveMagnitudeNormal,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channeling Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseChannelPositive|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingIntensity|EcliseHD+(TL-EclipseLevel)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingUses|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|CHA+EcliseHD+(TL-EclipseLevel)|PREVAREQ:ChannelPositiveMagnitudeNormal,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeBonus|((TL-EclipseLevel)+(EcliseHD))|PREVARGTEQ:ChannelPositiveMagnitudeNormal,1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelPositiveMagnitudeNormal|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingChangePositive|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Channel Positive Energy %1/day, Channeling Check 1d20+%7 [Intensity Base=%2], Magnitude %3d%4x%5 with a Range of %6 feet, Channeling Level=%8|ChannelingUses|ChannelingIntensity|ChannelingMagnitudeDice|ChannelingMagnitudeSize|ChannelingMagnitudeBonus|ChannelingRange|ChannelingCheck|ChannelingLevel|PREVARGTEQ:ChannelPositiveMagnitudeNormal,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 13,
+    "record_key": "Channeling ~ Positive"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

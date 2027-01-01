@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Fortified Flesh",
+    "name": "Fortified Flesh",
+    "class": "Living Monolith",
+    "description": "The flesh of a living monolith takes on the hardness of stone. A living monolith gains DR %1/- and %2%% immunity to critical hits and sneak attacks (as if wearing fortification armor). When a living monolith uses his soul stone to increase his size, these defenses temporarily increase by an additional 1 and 10%%, respectively.|1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=8)|(1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=8))*10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Fortified Flesh"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LivingMonolithDR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The flesh of a living monolith takes on the hardness of stone. A living monolith gains DR %1/- and %2%% immunity to critical hits and sneak attacks (as if wearing fortification armor). When a living monolith uses his soul stone to increase his size, these defenses temporarily increase by an additional 1 and 10%%, respectively.|1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=8)|(1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=8))*10"
+      },
+      {
+        "key": "DESC",
+        "value": " A living monolith becomes immune to all diseases, including supernatural and magical diseases (such as mummy rot).|PREVARGTEQ:LivingMonolithLVL,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Disease"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LivingMonolithDR|1+(LivingMonolithLVL>=5)+(LivingMonolithLVL>=8)"
+      },
+      {
+        "key": "DR",
+        "value": "LivingMonolithDR/-"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 36,
+    "record_key": "Living Monolith ~ Fortified Flesh"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:dr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

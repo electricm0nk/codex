@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_27)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_27)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RogueTrapfinding,TYPE.RogueTrapSense,TYPE.RogueUncannyDodge]"
       },
       {
         "key": "DESC",
@@ -38,15 +38,15 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Rogue Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_27) ~ Bond Breaker|PRECLASS:1,Rogue=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Rogue Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_27) ~ Covert Commander|PRECLASS:1,Rogue=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Rogue Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_27) ~ Catch Off-Guard|PRECLASS:1,Rogue=4"
       },
       {
         "key": "COST",

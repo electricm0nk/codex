@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:41:53Z",
+  "data": {
+    "key": "Gourd Leshy ~ Ensnare",
+    "name": "Ensnare",
+    "description": "The seeds and slam attack of a gourd leshy entangle the target in vines for 2d4 rounds unless the target makes a DC 12 Reflex save. The target can attempt to burst these entangling vines before the duration expires with a DC 12 Strength check as a full-round action. The save and burst DCs are Constitution-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gourd Leshy ~ Ensnare"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GourdLeshyRacialTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The seeds and slam attack of a gourd leshy entangle the target in vines for 2d4 rounds unless the target makes a DC 12 Reflex save. The target can attempt to burst these entangling vines before the duration expires with a DC 12 Strength check as a full-round action. The save and burst DCs are Constitution-based."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "B3 p.178"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_race.lst",
+    "sha256": "e206fde0c44e6b16bf24a9d7239a88e592d65fa3b2de3aeb8c29898cafb6dae8",
+    "line": 77,
+    "record_key": "Gourd Leshy ~ Ensnare"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

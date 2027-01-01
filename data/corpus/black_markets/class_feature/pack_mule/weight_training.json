@@ -1,0 +1,85 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Pack Mule ~ Weight Training",
+    "name": "Weight Training",
+    "class": "Fighter",
+    "description": "A pack mule learns to be more maneuverable when carrying loads. Whenever he is carrying a medium or heavy load, he reduces the check penalty by 1 (to a minimum of 0) and increases the maximum Dexterity bonus allowed by 1. At 7th, 11th, and 15th levels, these benefits increase by 1 (to a maximum of 4 at 15th level). In addition, a pack mule can move at his normal speed while carrying a medium load. At 7th level, a pack mule can move at his normal speed while carrying a heavy load.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pack Mule ~ Weight Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.PackMuleClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WeightTrainingTier|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "DESC",
+        "value": "A pack mule learns to be more maneuverable when carrying loads. Whenever he is carrying a medium or heavy load, he reduces the check penalty by 1 (to a minimum of 0) and increases the maximum Dexterity bonus allowed by 1. At 7th, 11th, and 15th levels, these benefits increase by 1 (to a maximum of 4 at 15th level). In addition, a pack mule can move at his normal speed while carrying a medium load. At 7th level, a pack mule can move at his normal speed while carrying a heavy load."
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|1|PREMULT:2,[PREMULT:1,[PREVAREQ:ENCUMBERANCE,1],[PREVAREQ:ENCUMBERANCE,2]],[PREVARGTEQ:WeightTrainingTier,1]"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|1|PREMULT:2,[PREMULT:1,[PREVAREQ:ENCUMBERANCE,1],[PREVAREQ:ENCUMBERANCE,2]],[PREVARGTEQ:WeightTrainingTier,2]"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|1|PREMULT:2,[PREMULT:1,[PREVAREQ:ENCUMBERANCE,1],[PREVAREQ:ENCUMBERANCE,2]],[PREVARGTEQ:WeightTrainingTier,3]"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|1|PREMULT:2,[PREMULT:1,[PREVAREQ:ENCUMBERANCE,1],[PREVAREQ:ENCUMBERANCE,2]],[PREVARGTEQ:WeightTrainingTier,4]"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|ACCHECK|WeightTrainingTier|PREMULT:1,[PREVAREQ:ENCUMBERANCE,1],[PREVAREQ:ENCUMBERANCE,2]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WeightTrainingTier|min((ArmorTrainingLVL+1)/4,4)"
+      },
+      {
+        "key": "UNENCUMBEREDMOVE",
+        "value": "MediumLoad"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Weight Training ~ Heavy Load|PRECLASS:1,Fighter=7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 90,
+    "record_key": "Pack Mule ~ Weight Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,219 @@
+agent(model sonnet) board read, wave 1
+wave 1: the board has 93 rows; dispatching 6: E0.MC, E1.4, E2.2, E3.4, E5.4, E0.98; running 0
+DRY dispatch E0.MC (fable, lane main, deps E0.P; section written in; prompt 15783 chars)
+DRY dispatch E1.4 (opus, lane tests, deps E1.3; section written in; prompt 16314 chars)
+DRY dispatch E2.2 (opus, lane engine, deps E2.1; section written in; prompt 16036 chars)
+DRY dispatch E3.4 (opus, lane gear, deps E3.3; section written in; prompt 16036 chars)
+DRY dispatch E5.4 (opus, lane editor, deps E5.3; section written in; prompt 16842 chars)
+DRY dispatch E0.98 (sonnet, lane main, deps none; section added after generation: the agent reads it; prompt 15518 chars)
+agent(model sonnet) board read, wave 2
+wave 2: the board has 93 rows; dispatching 1: C2; running 5
+DRY dispatch C2 (sonnet, lane main, deps E0.MC; section written in; prompt 16607 chars)
+agent(model sonnet) board read, wave 3
+wave 3: the board has 93 rows; dispatching 1: E1.5; running 5
+DRY dispatch E1.5 (opus, lane tests, deps E1.4; section written in; prompt 16061 chars)
+agent(model sonnet) board read, wave 4
+wave 4: the board has 93 rows; dispatching 1: E2.3; running 5
+DRY dispatch E2.3 (opus, lane engine, deps E2.2; section written in; prompt 15888 chars)
+agent(model sonnet) board read, wave 5
+wave 5: the board has 93 rows; dispatching 1: E3.5; running 5
+DRY dispatch E3.5 (opus, lane gear, deps E3.4; section written in; prompt 15738 chars)
+agent(model sonnet) board read, wave 6
+wave 6: the board has 93 rows; dispatching 1: E5.5; running 5
+DRY dispatch E5.5 (opus, lane editor, deps E5.4; section written in; prompt 16002 chars)
+agent(model sonnet) board read, wave 7
+wave 7: the board has 93 rows; dispatching 1: E0.99; running 5
+DRY dispatch E0.99 (sonnet, lane main, deps E0.98; section added after generation: the agent reads it; prompt 15522 chars)
+agent(model sonnet) board read, wave 8
+wave 8: the board has 93 rows; dispatching 1: C3; running 5
+DRY dispatch C3 (opus, lane main, deps C2; section written in; prompt 20085 chars)
+agent(model sonnet) board read, wave 9
+wave 9: the board has 93 rows; dispatching 1: E1.6; running 5
+DRY dispatch E1.6 (opus, lane tests, deps E1.5; section written in; prompt 16104 chars)
+agent(model sonnet) board read, wave 10
+wave 10: the board has 93 rows; dispatching 1: E2.4; running 5
+DRY dispatch E2.4 (opus, lane engine, deps E2.3; section written in; prompt 15818 chars)
+agent(model sonnet) board read, wave 11
+wave 11: the board has 93 rows; dispatching 1: E3.6; running 5
+DRY dispatch E3.6 (opus, lane gear, deps E3.5; section written in; prompt 16895 chars)
+agent(model sonnet) board read, wave 12
+wave 12: the board has 93 rows; dispatching 1: E5.6; running 5
+DRY dispatch E5.6 (opus, lane editor, deps E5.5; section written in; prompt 16062 chars)
+agent(model sonnet) board read, wave 13
+wave 13: the board has 93 rows; dispatching 0: none; running 5
+agent(model sonnet) board read, wave 14
+wave 14: the board has 93 rows; dispatching 0: none; running 4
+agent(model sonnet) board read, wave 15
+wave 15: the board has 93 rows; dispatching 1: E1.7; running 3
+DRY dispatch E1.7 (fable, lane tests, deps E1.6, E0.9; section written in; prompt 16202 chars)
+agent(model sonnet) board read, wave 16
+wave 16: the board has 93 rows; dispatching 1: E2.5; running 3
+DRY dispatch E2.5 (opus, lane engine, deps E2.4; section written in; prompt 17050 chars)
+agent(model sonnet) board read, wave 17
+wave 17: the board has 93 rows; dispatching 2: E3.9, E8.3; running 3
+DRY dispatch E3.9 (opus, lane gear, deps E3.6; section written in; prompt 16769 chars)
+DRY dispatch E8.3 (opus, lane spells, deps E8.2, E2.1, E3.6; section written in; prompt 16842 chars)
+agent(model sonnet) board read, wave 18
+wave 18: the board has 93 rows; dispatching 1: E5.MC; running 4
+DRY dispatch E5.MC (fable, lane editor, deps E5.6; section written in; prompt 15628 chars)
+agent(model sonnet) board read, wave 19
+wave 19: the board has 93 rows; dispatching 1: E1.MC; running 4
+DRY dispatch E1.MC (fable, lane tests, deps E1.7, E0.MC; section written in; prompt 15760 chars)
+agent(model sonnet) board read, wave 20
+wave 20: the board has 93 rows; dispatching 1: E2.6; running 4
+DRY dispatch E2.6 (opus, lane engine, deps E2.5; section written in; prompt 17558 chars)
+agent(model sonnet) board read, wave 21
+wave 21: the board has 93 rows; dispatching 1: E3.7; running 4
+DRY dispatch E3.7 (opus, lane gear, deps E3.9; section written in; prompt 16485 chars)
+agent(model sonnet) board read, wave 22
+wave 22: the board has 93 rows; dispatching 0: none; running 4
+agent(model sonnet) board read, wave 23
+wave 23: the board has 93 rows; dispatching 0: none; running 3
+agent(model sonnet) board read, wave 24
+wave 24: the board has 93 rows; dispatching 0: none; running 2
+agent(model sonnet) board read, wave 25
+wave 25: the board has 93 rows; dispatching 2: E2.7, E8.4; running 1
+DRY dispatch E2.7 (opus, lane engine, deps E2.6; section written in; prompt 15981 chars)
+DRY dispatch E8.4 (opus, lane spells, deps E8.3, E2.6; section written in; prompt 16548 chars)
+agent(model sonnet) board read, wave 26
+wave 26: the board has 93 rows; dispatching 1: E3.8; running 2
+DRY dispatch E3.8 (opus, lane gear, deps E3.7; section written in; prompt 15856 chars)
+agent(model sonnet) board read, wave 27
+wave 27: the board has 93 rows; dispatching 1: E2.8; running 2
+DRY dispatch E2.8 (fable, lane engine, deps E2.7, E5.4, E8.3; section written in; prompt 17171 chars)
+agent(model sonnet) board read, wave 28
+wave 28: the board has 93 rows; dispatching 1: E8.5; running 2
+DRY dispatch E8.5 (opus, lane spells, deps E8.4; section written in; prompt 16672 chars)
+agent(model sonnet) board read, wave 29
+wave 29: the board has 93 rows; dispatching 1: E3.MC; running 2
+DRY dispatch E3.MC (fable, lane gear, deps E3.8; section written in; prompt 15620 chars)
+agent(model sonnet) board read, wave 30
+wave 30: the board has 93 rows; dispatching 1: E2.9; running 2
+DRY dispatch E2.9 (opus, lane engine, deps E2.8; section written in; prompt 16174 chars)
+agent(model sonnet) board read, wave 31
+wave 31: the board has 93 rows; dispatching 1: E8.6; running 2
+DRY dispatch E8.6 (opus, lane spells, deps E8.5; section written in; prompt 16034 chars)
+agent(model sonnet) board read, wave 32
+wave 32: the board has 93 rows; dispatching 0: none; running 2
+agent(model sonnet) board read, wave 33
+wave 33: the board has 93 rows; dispatching 1: E2.10; running 1
+DRY dispatch E2.10 (opus, lane engine, deps E2.9; section written in; prompt 15941 chars)
+agent(model sonnet) board read, wave 34
+wave 34: the board has 93 rows; dispatching 1: E8.10; running 1
+DRY dispatch E8.10 (opus, lane spells, deps E8.8, E8.6; section written in; prompt 18179 chars)
+agent(model sonnet) board read, wave 35
+wave 35: the board has 93 rows; dispatching 1: E2.MC; running 1
+DRY dispatch E2.MC (fable, lane engine, deps E2.10; section written in; prompt 15634 chars)
+agent(model sonnet) board read, wave 36
+wave 36: the board has 93 rows; dispatching 1: E8.MC; running 1
+DRY dispatch E8.MC (fable, lane spells, deps E8.6, E8.7, E8.8, E8.10; section written in; prompt 15655 chars)
+agent(model sonnet) board read, wave 37
+wave 37: the board has 93 rows; dispatching 2: E4.1, E6.2; running 1
+DRY dispatch E4.1 (opus, lane import, deps E2.MC, E3.MC; section written in; prompt 16412 chars)
+DRY dispatch E6.2 (fable, lane systems, deps E6.1, E2.MC; section written in; prompt 15717 chars)
+agent(model sonnet) board read, wave 38
+wave 38: the board has 93 rows; dispatching 0: none; running 2
+agent(model sonnet) board read, wave 39
+wave 39: the board has 93 rows; dispatching 1: E4.2; running 1
+DRY dispatch E4.2 (opus, lane import, deps E4.1; section written in; prompt 15530 chars)
+agent(model sonnet) board read, wave 40
+wave 40: the board has 93 rows; dispatching 1: E6.3; running 1
+DRY dispatch E6.3 (opus, lane systems, deps E6.2; section written in; prompt 15610 chars)
+agent(model sonnet) board read, wave 41
+wave 41: the board has 93 rows; dispatching 1: E4.3; running 1
+DRY dispatch E4.3 (opus, lane import, deps E4.2; section written in; prompt 15714 chars)
+agent(model sonnet) board read, wave 42
+wave 42: the board has 93 rows; dispatching 1: E6.4; running 1
+DRY dispatch E6.4 (opus, lane systems, deps E6.3; section written in; prompt 15679 chars)
+agent(model sonnet) board read, wave 43
+wave 43: the board has 93 rows; dispatching 1: E4.4; running 1
+DRY dispatch E4.4 (fable, lane import, deps E4.3; section written in; prompt 17062 chars)
+agent(model sonnet) board read, wave 44
+wave 44: the board has 93 rows; dispatching 1: E6.5; running 1
+DRY dispatch E6.5 (opus, lane systems, deps E6.4; section written in; prompt 15484 chars)
+agent(model sonnet) board read, wave 45
+wave 45: the board has 93 rows; dispatching 1: E4.5; running 1
+DRY dispatch E4.5 (opus, lane import, deps E4.4; section written in; prompt 15980 chars)
+agent(model sonnet) board read, wave 46
+wave 46: the board has 93 rows; dispatching 1: E6.6; running 1
+DRY dispatch E6.6 (opus, lane systems, deps E6.5; section written in; prompt 15874 chars)
+agent(model sonnet) board read, wave 47
+wave 47: the board has 93 rows; dispatching 1: E4.6; running 1
+DRY dispatch E4.6 (opus, lane import, deps E4.5; section written in; prompt 15807 chars)
+agent(model sonnet) board read, wave 48
+wave 48: the board has 93 rows; dispatching 1: E6.7; running 1
+DRY dispatch E6.7 (opus, lane systems, deps E6.6; section written in; prompt 15517 chars)
+agent(model sonnet) board read, wave 49
+wave 49: the board has 93 rows; dispatching 1: E4.7; running 1
+DRY dispatch E4.7 (opus, lane import, deps E4.6; section written in; prompt 16250 chars)
+agent(model sonnet) board read, wave 50
+wave 50: the board has 93 rows; dispatching 1: E6.8; running 1
+DRY dispatch E6.8 (opus, lane systems, deps E6.7; section written in; prompt 15428 chars)
+agent(model sonnet) board read, wave 51
+wave 51: the board has 93 rows; dispatching 1: E4.8; running 1
+DRY dispatch E4.8 (opus, lane import, deps E4.7; section written in; prompt 15604 chars)
+agent(model sonnet) board read, wave 52
+wave 52: the board has 93 rows; dispatching 1: E6.9; running 1
+DRY dispatch E6.9 (opus, lane systems, deps E6.8; section written in; prompt 15469 chars)
+agent(model sonnet) board read, wave 53
+wave 53: the board has 93 rows; dispatching 1: E4.9; running 1
+DRY dispatch E4.9 (opus, lane import, deps E4.8; section written in; prompt 15789 chars)
+agent(model sonnet) board read, wave 54
+wave 54: the board has 93 rows; dispatching 1: E6.MC; running 1
+DRY dispatch E6.MC (fable, lane systems, deps E6.9; section written in; prompt 15351 chars)
+agent(model sonnet) board read, wave 55
+wave 55: the board has 93 rows; dispatching 1: E4.10; running 1
+DRY dispatch E4.10 (fable, lane import, deps E4.9; section written in; prompt 16040 chars)
+agent(model sonnet) board read, wave 56
+wave 56: the board has 93 rows; dispatching 0: none; running 1
+agent(model sonnet) board read, wave 57
+wave 57: the board has 93 rows; dispatching 1: E4.11; running 0
+DRY dispatch E4.11 (opus, lane import, deps E4.10; section written in; prompt 16422 chars)
+agent(model sonnet) board read, wave 58
+wave 58: the board has 93 rows; dispatching 1: E4.12; running 0
+DRY dispatch E4.12 (opus, lane import, deps E4.11; section written in; prompt 16505 chars)
+agent(model sonnet) board read, wave 59
+wave 59: the board has 93 rows; dispatching 1: E4.13; running 0
+DRY dispatch E4.13 (opus, lane import, deps E4.12; section written in; prompt 15836 chars)
+agent(model sonnet) board read, wave 60
+wave 60: the board has 93 rows; dispatching 1: E4.MC; running 0
+DRY dispatch E4.MC (fable, lane import, deps E4.13; section written in; prompt 15351 chars)
+agent(model sonnet) board read, wave 61
+wave 61: the board has 93 rows; dispatching 1: E7.1; running 0
+DRY dispatch E7.1 (fable, lane main, deps E4.MC, E5.MC, E6.MC, E8.MC, C3; section written in; prompt 16042 chars)
+agent(model sonnet) board read, wave 62
+wave 62: the board has 93 rows; dispatching 1: E7.2; running 0
+DRY dispatch E7.2 (opus, lane main, deps E7.1; section written in; prompt 15408 chars)
+agent(model sonnet) board read, wave 63
+wave 63: the board has 93 rows; dispatching 1: E7.3; running 0
+DRY dispatch E7.3 (opus, lane main, deps E7.2; section written in; prompt 15406 chars)
+agent(model sonnet) board read, wave 64
+wave 64: the board has 93 rows; dispatching 1: E7.4; running 0
+DRY dispatch E7.4 (opus, lane main, deps E7.3; section written in; prompt 15379 chars)
+agent(model sonnet) board read, wave 65
+wave 65: the board has 93 rows; dispatching 1: E7.5; running 0
+DRY dispatch E7.5 (opus, lane main, deps E7.4; section written in; prompt 15437 chars)
+agent(model sonnet) board read, wave 66
+wave 66: the board has 93 rows; dispatching 0: none; running 0
+{
+ "complete": 65,
+ "notDispatched": []
+}
+PASS: E0.99 (added after generation) was dispatched
+--- live path, E0.98 returns partial (only the two probe rows in the run) ---
+agent(model sonnet) board read, wave 1
+wave 1: the board has 93 rows; dispatching 1: E0.98; running 0
+dispatch E0.98 (sonnet, lane main)
+agent(model sonnet) E0.98 Dry-run probe row added after generation
+E0.98: partial
+agent(model sonnet) board read, wave 2
+wave 2: the board has 93 rows; dispatching 0: none; running 0
+{
+ "stopped": [
+  "E0.98: partial"
+ ],
+ "notDispatched": [
+  "E0.99: waits on E0.98"
+ ]
+}
+PASS: a partial card holds its dependants back

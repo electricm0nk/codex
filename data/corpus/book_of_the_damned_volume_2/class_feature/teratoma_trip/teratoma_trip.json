@@ -3,6 +3,9 @@
   "completeness": "full",
   "ingested_at": "2026-08-23T18:50:56Z",
   "data": {
+    "member_types": [
+      "codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaAbility"
+    ],
     "key": "Teratoma (Trip)",
     "name": "Teratoma (Trip)",
     "class": null,
@@ -14,7 +17,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "SpecialQuality.codex_named_unit_term_pi_blacklist_pi_screening_rs_12TeratomaAbility"
       },
       {
         "key": "DESC",

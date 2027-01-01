@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dwarven Fury",
+    "category": "Combat",
+    "name": "Dwarven Fury",
+    "description": "You can channel your hatred against many opponents. When using Dwarven Seething, you can maintain bonuses from both your defensive training racial trait and hatred racial trait's against any number of opponents.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Dwarven Hatred Style",
+      "PREABILITY:2,CATEGORY=Special Ability,Dwarf ~ defensive training,Dwarf ~ hatred",
+      "PREBASESIZEEQ:M",
+      "PRETEXT:Prerequisites: Dwarven Hatred Style, Dwarven Seething, base attack bonus +7, defensive training and hatred racial traits, Medium size.",
+      "PRETOTALAB:7"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 12,
+    "record_key": "Dwarven Fury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

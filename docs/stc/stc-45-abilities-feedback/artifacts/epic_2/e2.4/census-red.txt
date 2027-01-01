@@ -1,0 +1,46 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine)
+    Finished `test` profile [optimized] target(s) in 1m 17s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card has been running for over 60 seconds
+choice-site census (1326 sites): mechanism | state | cause | sites
+| abilitypool | data gap | Canny Foe | 1 |
+| abilitypool | data gap | Swift Powder Choice | 1 |
+| abilitypool | own sub-tab | Favored Class | 36 |
+| abilitypool | own sub-tab | Feats | 188 |
+| abilitypool | reachable |  | 734 |
+| abilitypool | removes picks | an archetype's negative pool line takes the class's pick away | 30 |
+| abilitypool | unreachable | engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet) | 1 |
+| abilitypool | unreachable | engine gate: the gate names a record the converter did not convert ({"name":"Allow Vows","pool":"internal"}) | 1 |
+| abilitypool | unreachable | engine gate: the gate reads a fact the character record does not carry (DeityAlignment) | 1 |
+| abilitypool | unreachable | engine gate: the gate reads a fact the character record does not carry (Race) | 1 |
+| abilitypool | unreachable | engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line | 2 |
+| abilityselection | reachable |  | 31 |
+| add_token | granted (one option) | the one ability is held with the record | 5 |
+| add_token | granted (one option) | the one item prints as granted | 5 |
+| add_token | granted (one option) | the one language is granted | 1 |
+| add_token | granted (one option) | the one spellcasting class prints | 13 |
+| add_token | reachable |  | 6 |
+| domain_count | granted (its class's domains) | the class's own DOMAIN: rows fill the count | 1 |
+| domain_count | reachable |  | 44 |
+| parameter_choose | reachable |  | 224 |
+unreachable cause "engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet)", e.g. Some(["data/corpus/occult_adventures/class_feature/resonant_power/physical_enhancement_transmutation.json -> Occultist Physical Enhancement"])
+unreachable cause "engine gate: the gate names a record the converter did not convert ({\"name\":\"Allow Vows\",\"pool\":\"internal\"})", e.g. Some(["data/corpus/ultimate_magic/class_feature/monk_archetype/vows.json -> Vow"])
+unreachable cause "engine gate: the gate reads a fact the character record does not carry (DeityAlignment)", e.g. Some(["data/corpus/advanced_class_guide/class_feature/divine_hunter/otherworldly_companion.json -> Divine Hunter Companion Template"])
+unreachable cause "engine gate: the gate reads a fact the character record does not carry (Race)", e.g. Some(["data/corpus/inner_sea_world_guide/class_feature/companion_andoren_falconry/companion_andoren_falconry.json -> Andoren Falconry Bonus"])
+unreachable cause "engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line", e.g. Some(["data/corpus/inner_sea_intrigue/class_feature/vigilante_talent/harsh_judgment.json -> Harsh Judgment Effect", "data/corpus/ultimate_intrigue/class_feature/vigilante_talent/environment_weapon.json -> Environment Weapon Terrain"])
+
+thread 'rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card' (957113) panicked at src/rules_core/ability_budget.rs:2951:9:
+5 unreachable cause(s): {"engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet)", "engine gate: the gate names a record the converter did not convert ({\"name\":\"Allow Vows\",\"pool\":\"internal\"})", "engine gate: the gate reads a fact the character record does not carry (DeityAlignment)", "engine gate: the gate reads a fact the character record does not carry (Race)", "engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line"}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card ... FAILED
+
+failures:
+
+failures:
+    rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3289 filtered out; finished in 775.90s
+
+error: test failed, to rerun pass `--lib`

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:15Z",
+  "data": {
+    "key": "Augment Undead",
+    "name": "Augment Undead",
+    "description": "Enhance Undead at creation",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Necromantic"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Necrology)=4"
+      },
+      {
+        "key": "DESC",
+        "value": "Enhance Undead at creation"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/necromancy/necromancy_feats.lst",
+    "sha256": "7a079fe3270aa538d9a6af2087471e20ed61379e013a8f77947a68f868ff659f",
+    "line": 8,
+    "record_key": "Augment Undead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

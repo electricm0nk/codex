@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "[redacted PI]'Mehan Emissary",
+    "name": "[redacted PI]'Mehan Emissary",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.169"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|2+((classlevel(\"APPLIEDAS=NONEPIC\")/7)*5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|2+((classlevel(\"APPLIEDAS=NONEPIC\")/5)*3)"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|vME"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 70,
+        "head": "CLASS:[redacted PI]'Mehan Emissary",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "4,Knowledge (Nobility and Royalty)=8,Diplomacy=4,Sense Motive=4,Bluff=4"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=16"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "CLASS:[redacted PI]'Mehan Emissary",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|Concentration|TYPE=Craft|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Jump|TYPE=Knowledge|Move Silently|Perform|TYPE=Profession|Ride|Scry|Speak Language|Spellcraft|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Silver Tongue (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Heart of Stone (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy,Sense Motive,Bluff|2"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Irresistible Aura (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|TYPE.Charisma|2|TYPE=Training"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Confidant (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Uncanny Judgement (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Voice of Honey (Su)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_classes.lst",
+    "sha256": "654ce091abdad2308d11eb0f883658f13a09cb0efea6459779e4ceb6c725b9b0",
+    "line": 68,
+    "record_key": "[redacted PI]'Mehan Emissary"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines,key,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

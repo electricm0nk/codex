@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 6000.0,
+    "description": "+1 on saves vs. psychic spells and effects originating from incorporeal creatures, mediums can gain +1 spirit bonus.",
+    "key": "Special Ability ~ Spirit-Bonded ~ Armor",
+    "name": "Spirit-Bonded",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Spirit-Bonded ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium"
+      },
+      {
+        "key": "COST",
+        "value": "6000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,ArmorEnhancement,Armor,Medium"
+      },
+      {
+        "key": "SPROP",
+        "value": "+1 on saves vs. psychic spells and effects originating from incorporeal creatures, mediums can gain +1 spirit bonus."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 30,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equipmods.lst",
+    "record_key": "Special Ability ~ Spirit-Bonded ~ Armor",
+    "sha256": "ad514f5c8003f2ce60b00dd8fb4d102fbaae29a105cda521dcad96e5d40669f6"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

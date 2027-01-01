@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Pavaise",
+    "name": "Pavaise",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Buckler"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "45"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/sovereignequiparmorshields.lst",
+    "sha256": "c0f3f76ed52198ab8d4f8fc26742e3eb2212b3d23f129619b083bfea0e1f09c9",
+    "line": 18,
+    "record_key": "Pavaise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

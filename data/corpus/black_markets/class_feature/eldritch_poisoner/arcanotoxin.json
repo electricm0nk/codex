@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Eldritch Poisoner ~ Arcanotoxin",
+    "name": "Arcanotoxin",
+    "class": "Alchemist",
+    "description": "An eldritch poisoner can blend volatile chemicals and her own personal magic to create deadly poisons known as arcanotoxins. She can use this ability %1 times each day. An arcanotoxin functions only when used by the eldritch poisoner and becomes inert if not used within 1 minute. Creating an arcanotoxin is a standard action, and it can be applied to a weapon as a move action. At 1st level, an eldritch poisoner must choose whether her arcanotoxin deals Strength or Dexterity damage. At 3rd level and every 2 alchemist levels thereafter, she can enhance her arcanotoxin in one of several ways. She can’t select the same improvement twice in a row. If an eldritch poisoner can deal different kinds of ability damage, she selects which ability to affect each time she creates a dose of arcanotoxin, and can willingly reduce enhanced aspects of her arcanotoxin, such as the save DC or onset time. Some discoveries apply secondary effects; a dose of arcanotoxin can cause only one secondary effect. Alchemist discoveries that affect mundane poisons do not apply to an arcanotoxin.|AlchemistLVL+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Poisoner ~ Arcanotoxin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.EldritchPoisonerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcanotoxinDC|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "DESC",
+        "value": "An eldritch poisoner can blend volatile chemicals and her own personal magic to create deadly poisons known as arcanotoxins. She can use this ability %1 times each day. An arcanotoxin functions only when used by the eldritch poisoner and becomes inert if not used within 1 minute. Creating an arcanotoxin is a standard action, and it can be applied to a weapon as a move action. At 1st level, an eldritch poisoner must choose whether her arcanotoxin deals Strength or Dexterity damage. At 3rd level and every 2 alchemist levels thereafter, she can enhance her arcanotoxin in one of several ways. She can’t select the same improvement twice in a row. If an eldritch poisoner can deal different kinds of ability damage, she selects which ability to affect each time she creates a dose of arcanotoxin, and can willingly reduce enhanced aspects of her arcanotoxin, such as the save DC or onset time. Some discoveries apply secondary effects; a dose of arcanotoxin can cause only one secondary effect. Alchemist discoveries that affect mundane poisons do not apply to an arcanotoxin.|AlchemistLVL+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanotoxinDC|10+AlchemistLVL/2+INT"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcanotoxin Initial Damage|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcanotoxin Improvement|(AlchemistLVL-1)/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 17,
+    "record_key": "Eldritch Poisoner ~ Arcanotoxin"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

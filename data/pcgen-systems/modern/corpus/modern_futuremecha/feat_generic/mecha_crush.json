@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Crush",
+    "name": "Mecha Crush",
+    "description": "As an attack action, you can maneuver your mecha to jump or fall onto opponents, using the mecha's body to crush them for %1d%2+%3 damage. This attack is useful only against creatures at least two size categories smaller than your mecha.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "DESC",
+        "value": "As an attack action, you can maneuver your mecha to jump or fall onto opponents, using the mecha's body to crush them for %1d%2+%3 damage. This attack is useful only against creatures at least two size categories smaller than your mecha.|Crush_Num|Crush_Dice|STR*1.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 17,
+    "record_key": "Mecha Crush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

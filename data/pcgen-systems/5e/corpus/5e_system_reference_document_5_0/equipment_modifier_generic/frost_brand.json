@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Frost Brand",
+    "name": "Frost Brand",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Brand"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sword"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srd5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Attunement_Frost_Brand|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Attuned to Item - When you hit with an attack using this magic sword, the target takes an extra 1d6 cold damage. In addition, while you hold the sword, you have resistance to fire damage. In freezing temperatures, the blade sheds bright light in a 10-foot radius and dim light for an additional 10 feet. When you draw this weapon, you can extinguish all nonmagical flames within 30 feet of you. This property can be used no more than once per hour.|PREABILITY:1,CATEGORY=Attunement,Frost Brand"
+      },
+      {
+        "key": "SPROP",
+        "value": "Not attuned to Item|!PREABILITY:1,CATEGORY=Attunement,Frost Brand"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Attunement_Frost_Brand|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_equipmods.lst",
+    "sha256": "2d7d2524b871308ead098ee32ba490d05874dacb92f36a422d20d808a3ddd0c0",
+    "line": 41,
+    "record_key": "Frost Brand"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

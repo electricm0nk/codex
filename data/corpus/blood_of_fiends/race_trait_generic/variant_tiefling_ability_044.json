@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:05Z",
+  "data": {
+    "key": "Variant Tiefling Ability 044",
+    "name": "Size Small",
+    "description": "You are unusually short, granting you all the standard traits of a Small creature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Variant Tiefling Ability 044"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Variant Tiefling Ability 044"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tiefling Racial Trait.Variant Tiefling Ability.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tiefling ~ Variant Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "You are unusually short, granting you all the standard traits of a Small creature."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "SIZE_S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Tiefling Racial Trait|AUTOMATIC|Tiefling ~ Size (Small)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Race Size Selection|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Variant Tiefling Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_race.lst",
+    "sha256": "e5f1c1a596559946aa9b3fbb9c50b2c9a9291262b75592848fd175f55d04d960",
+    "line": 233,
+    "record_key": "Variant Tiefling Ability 044"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

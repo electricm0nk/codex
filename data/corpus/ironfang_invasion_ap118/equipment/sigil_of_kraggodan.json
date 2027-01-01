@@ -1,0 +1,56 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 16000.0,
+    "description": "This ring grants Acid Resistance 10. In addition, three times per day as a swift action, the wearer can make himself undetectable by crafted and magical traps and creatures of the construct type for the following minute. This functions like greater invisibility within these limits and also prevents the character's weight or presence from triggering traps.",
+    "key": "Sigil Of Kraggodan",
+    "name": "Sigil Of Kraggodan",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "AcidResistanceBonus",
+          "10",
+          "TYPE=Resistance"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "16000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "SPROP",
+        "value": "This ring grants Acid Resistance 10. In addition, three times per day as a swift action, the wearer can make himself undetectable by crafted and magical traps and creatures of the construct type for the following minute. This functions like greater invisibility within these limits and also prevents the character's weight or presence from triggering traps."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap118/ap118_equip.lst",
+    "record_key": "Sigil Of Kraggodan",
+    "sha256": "407918c1d7723c4c519c43511134ddac7100d69aeb91895a98b118520230208a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

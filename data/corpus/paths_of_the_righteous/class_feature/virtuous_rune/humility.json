@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Virtuous Rune ~ Humility",
+    "name": "Humility",
+    "class": "Virtuous Rune",
+    "description": "When the runeguard gains the benefits of the aid another action from an ally, he can expend a prepared spell or a spell slot (for a spontaneous caster) as an immediate action to gain an insight bonus on attack rolls, on skill checks, or to Armor Class equal to the level of the spell expended. This bonus lasts for a number of rounds equal to the runeguard’s class level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Humility"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "When the runeguard gains the benefits of the aid another action from an ally, he can expend a prepared spell or a spell slot (for a spontaneous caster) as an immediate action to gain an insight bonus on attack rolls, on skill checks, or to Armor Class equal to the level of the spell expended. This bonus lasts for a number of rounds equal to the runeguard’s class level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 15,
+    "record_key": "Virtuous Rune ~ Humility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

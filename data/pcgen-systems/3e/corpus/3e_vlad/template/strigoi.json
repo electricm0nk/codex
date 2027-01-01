@@ -1,0 +1,160 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Strigoi",
+    "name": "Strigoi",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "SAB",
+        "value": "Turn Resistance 5 (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Cold/Electricity Resistance 20"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Healing 5 (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Moroi Subtype"
+      },
+      {
+        "key": "SAB",
+        "value": "Blood Drain (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Command Cats (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Create Spawn (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Domination (Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Milk Drain (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Summon Vukodlak (Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Dependance on Blood or Milk"
+      },
+      {
+        "key": "SAB",
+        "value": "Repelling Strigoi"
+      },
+      {
+        "key": "SAB",
+        "value": "Sunlight Allergy"
+      },
+      {
+        "key": "SAB",
+        "value": "Tied to the Grave"
+      },
+      {
+        "key": "SAB",
+        "value": "Killing Strigoi"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Hide,Intimidate,Jump,Listen,Move Silently,Search,Spot|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Alertness|Combat Reflexes|Dodge|Improved Initiative|Lightning Reflexes"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|Cat's Grace"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d3|Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d4"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_templates.lst",
+    "sha256": "ae8eff6f20aa85605505892cc2c6b6e82ec06486fa69aca70d36dd605923d36f",
+    "line": 6,
+    "record_key": "Strigoi"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Nobility-p",
+    "name": "Nobility-p",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can use any known spell as a quickened spell provided you have adhered to one of your chosen Moral Codes that day."
+      }
+    ],
+    "description": "Once per day, you can use any known spell as a quickened spell provided you have adhered to one of your chosen Moral Codes that day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdomains.lst",
+    "sha256": "3e5f7f51996817beaf8210d94a6b226e4ce287284409d6dc703e9cabed8ca0af",
+    "line": 8,
+    "record_key": "Nobility-p"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

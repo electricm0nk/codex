@@ -1,0 +1,190 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:16Z",
+  "data": {
+    "key": "Windrider",
+    "name": "Windrider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, Windrider"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wind"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 406,
+        "head": "CLASS:Windrider",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "6,Intimidate=5,Ride=5,Wilderness Lore=5,Listen=8,Move Silently=8,Spot=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 408,
+        "head": "CLASS:Windrider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disguise|Escape Artist|Gather Information|Handle Animal|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Perform|Pick Pocket|Read Lips|Ride|Search|Sense Motive|Spot|Tumble|Use Magic Device|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 409,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 410,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 412,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Track"
+          },
+          {
+            "key": "SAB",
+            "value": "Sand-Sight I|PREVARLT:CL,5"
+          }
+        ]
+      },
+      {
+        "line": 413,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|CL/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 414,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Desert Adaption (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 415,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sand-Sight II|PREVARLT:CL,9"
+          }
+        ]
+      },
+      {
+        "line": 416,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Blade Turning (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+          },
+          {
+            "key": "BONUS",
+            "value": "DR|+1|5"
+          }
+        ]
+      },
+      {
+        "line": 417,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sand-Sight III"
+          },
+          {
+            "key": "SAB",
+            "value": "Howl of the Winds (Ex)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_classes_prestige.lst",
+    "sha256": "686bf9693e4f2913e34312e310e7fd81b1d9bff674b18be15022510bdf50f76a",
+    "line": 404,
+    "record_key": "Windrider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

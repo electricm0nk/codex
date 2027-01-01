@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:01Z",
+  "data": {
+    "key": "Overwhelming Phantom",
+    "category": "General",
+    "name": "Overwhelming Phantom",
+    "description": "Your phantom is strong-willed, allowing it to enter and dominate other creature’s minds. Three times per day, as a standard action while it is fully manifested, your phantom can attempt to enter and take control of a living creature; doing so provokes an attack of opportunity. A creature can resist this influence with a successful Will save (DC ). A phantom can maintain this control for minutes, but the victim is allowed a new saving throw each minute. This ability otherwise functions as greater possession.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_feats.lst",
+    "sha256": "0f31b1bb30f4a5518dcf274eed23207e9370f9e961669a47363a9d7ee025e92d",
+    "line": 8,
+    "record_key": "Overwhelming Phantom"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

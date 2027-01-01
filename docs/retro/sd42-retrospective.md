@@ -23,19 +23,19 @@ python3 scripts/retro.py summary --since 2026-11-16 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.2/retro-summary.json` (`generated_at`
+`docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.2/retro-summary.json` (`generated_at`
 `2026-11-20T22:30:18Z`; the log keeps growing, so a later re-run reads higher). The window also holds SD-41's
 closure tail (`sd41-*` actors); the SD-42 figures below are filtered by actor prefix `sd42-`, case-insensitive
 (some cards logged as `sd42-E4.14`), and exclude this card's own events (Python over `docs/retro/events/*.jsonl`,
 996 shards, 0 invalid lines).
 
 **State at writing.** 58 of 61 `kanban.md` rows `complete`; the three that are not are E5.2 (this card) to E5.4,
-the closure chain (`cd docs/release/SD-42-pcgen-import-and-campaign-folder && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/ { print $2 }' kanban.md`
+the closure chain (`cd docs/stc/stc-42-pcgen-import-and-campaign-folder && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 !~ /^ complete *$/ { print $2 }' kanban.md`
 -> ` E5.2 `, ` E5.3 `, ` E5.4 ` before this card's row moves; total `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` -> 61).
 The bundle ran 2026-11-16 to 2026-11-20 on `tranche-22`: 131 non-merge commits whose subject names `sd42`
 (`git log --no-merges --format=%s 1046daefc0..origin/tranche-22 | awk '/\(sd42/' | awk 'END{print NR}'` -> 131
 before this card's commit; `1046daefc0` is the cut point on `tranche-21`). The package launched with 37 cards
-(`git show 54535f54f9:docs/release/SD-42-pcgen-import-and-campaign-folder/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'` -> 37)
+(`git show 54535f54f9:docs/stc/stc-42-pcgen-import-and-campaign-folder/kanban.md | awk -F'|' '$2 ~ /^ (C|E)[0-9]/' | awk 'END{print NR}'` -> 37)
 and closed with 61: 15 discovered inside the run (E1.8, E1.9, E1.10, E2.14, E2.15, E4.13–E4.21, E5.5) and 9 the
 operator added mid-run (E2.12, E2.13, E4.6, E4.7–E4.11, E4.12; `decisions.md §26–§28`), as the count line in
 `kanban.md` names each.
@@ -51,7 +51,7 @@ CPR goldens stayed byte-identical at E4.MC (20 of 20 PDFs). E5.1's widest verify
 `cfa9776b66` (root-full 6909 passed across 300 suites).
 
 **The operator gate was waived, not signed.** E5.G's three `usable: yes` lines exist
-(`grep -c '^- \(Import ([^)]*)\|Campaign Manager ([^)]*)\|Editor\) — usable: yes' docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.G_cycle_receipt.md`
+(`grep -c '^- \(Import ([^)]*)\|Campaign Manager ([^)]*)\|Editor\) — usable: yes' docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_5/E5.G_cycle_receipt.md`
 -> 3), each marked "WAIVED by the operator, 2026-11-20 … no hands-on check was done", written by the lead. E5.1's
 fresh-install check moved, by operator ruling, to the post-merge alpha release. The first human look at the
 import, the Campaign Manager and the editor is that alpha.
@@ -84,7 +84,7 @@ case-insensitive, SD-41's predicate unchanged). Repeat subjects: `SD-42 epic-bre
 and E5 dispatch said "the lead has not run your RED command"; each card ran RED itself and found the row's command
 or premise wrong. SD-41's change 1 (R21 as a mechanism in the script) was not built. The workflow script itself is
 not in the repo: `workflow-instruction.md §2.1` says the prefix is written to `artifacts/cycle_0/sd42-workflow.js`,
-and R26 is checked by a grep of that file, but `git ls-files docs/release/SD-42-pcgen-import-and-campaign-folder/artifacts/cycle_0`
+and R26 is checked by a grep of that file, but `git ls-files docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/cycle_0`
 lists only C0's and C1's receipts and the operator brief.
 
 ### 3. Discovered cards no longer fell off the end

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Weapon Proficiency",
+    "name": "Mecha Weapon Proficiency",
+    "description": "You no longer suffer the standard penalties on attack rolls while you're in your mecha. You can use any feats that refer to firearms with your ranged mecha weapons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Mecha Operation"
+      },
+      {
+        "key": "DESC",
+        "value": "You no longer suffer the standard penalties on attack rolls while you're in your mecha. You can use any feats that refer to firearms with your ranged mecha weapons."
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Mecha"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 23,
+    "record_key": "Mecha Weapon Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

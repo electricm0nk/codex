@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ Greater Spring Attack",
+    "name": "Greater Spring Attack",
+    "class": "Ki Power",
+    "description": "Spend 3 ki points to Spring Attack against three targets instead of one, with a -5 to the attack on the second target and -10 to the third target.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ Greater Spring Attack"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=18"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 3 ki points to Spring Attack against three targets instead of one, with a -5 to the attack on the second target and -10 to the third target."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 34,
+    "record_key": "Ki Power ~ Greater Spring Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Power Word (Intimidate)",
+    "name": "Power Word (Intimidate)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Word, Intimidate"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur,Outcast,Utter Master=1|Bard,Elocutionist,Witch=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 small or medium-sized creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fort. negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.204"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 219,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=2"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 544,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Murmur=1"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 624,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Outcast=1"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 870,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Utter Master=1"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 1067,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Witch=2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Power Word, Intimidate"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur,Outcast,Utter Master=1|Bard,Elocutionist,Witch=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 small or medium-sized creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fort. negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.204"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=2"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Murmur=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Outcast=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Utter Master=1"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Witch=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 71,
+    "record_key": "Power Word (Intimidate)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

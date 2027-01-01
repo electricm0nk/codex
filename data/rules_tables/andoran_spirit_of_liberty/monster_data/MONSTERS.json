@@ -1,0 +1,180 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "andoran_spirit_of_liberty/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "andoran_spirit_of_liberty",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Avoral",
+      "name": "Avoral",
+      "size": "M",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Fly",
+          "feet": 90
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Extraplanar|Good",
+      "challenge_rating": "9",
+      "monster_class": "Outsider (Fort/Ref):9",
+      "source_page": "p.21",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "2d6"
+        },
+        {
+          "name": "Wing",
+          "damage_dice": "2d8"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "WIS",
+          "amount": 6
+        },
+        {
+          "ability": "CHA",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 12
+        },
+        {
+          "ability": "CON",
+          "amount": 10
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": true,
+      "sla_cl_token": "9",
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Aid",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Blur (self only)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Command",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Detect Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Dimension Door",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Dispel Magic",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Gust of Wind",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Hold Person",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Light",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Magic Circle against Evil (self only)",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Magic Missile",
+          "save_dc_token": null
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "9",
+          "spell": "Lightning Bolt",
+          "save_dc_token": "13+CHA"
+        }
+      ],
+      "ability_keys": [],
+      "external_ability_refs": [
+        "Agathion Traits",
+        "Avoral ~ True Seeing",
+        "Detect Magic ~ Constant",
+        "Fear ~ Aura",
+        "Flight Maneuverability",
+        "See Invisibility ~ Constant"
+      ],
+      "source_file": "asol_races",
+      "source_line": 9
+    }
+  ]
+}

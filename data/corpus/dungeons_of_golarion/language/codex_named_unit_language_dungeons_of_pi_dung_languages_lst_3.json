@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:02:44Z",
+  "data": {
+    "key": "Codex-Named Unit (language_dungeons_of_pi_dung_languages_lst_3)",
+    "name": "Codex-Named Unit (language_dungeons_of_pi_dung_languages_lst_3)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spoken.Written.Read"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_languages.lst",
+    "sha256": "18efbd9bc423699e0b3db4b0f563161461ff83a75cb351336f9d4d0fbb2767d2",
+    "line": 3,
+    "record_key": "Codex-Named Unit (language_dungeons_of_pi_dung_languages_lst_3)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dungeons_of_golarion:dung_languages.lst:3"
+  }
+}

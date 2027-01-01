@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Sharps 1859 Rifle (Rifle)",
+    "name": "Sharps 1859 Rifle (Rifle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Firearm.Rifle.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunequipweapranged.lst",
+    "sha256": "230e1574e9bea1710851274d66c26748d284f0994454342a249617dbc6e38953",
+    "line": 79,
+    "record_key": "Sharps 1859 Rifle (Rifle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

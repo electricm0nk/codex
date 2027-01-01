@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Turn/Rebuke Magical Beasts",
+    "name": "Turn/Rebuke Magical Beasts",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special.Turning.MagicalBeasts"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Turn/Rebuke Magical Beasts (Su) ~ %/day (Turn Level % ~ Turn Damage %d%+%)|TurnTimesMagicalBeasts|TurnLevelMagicalBeasts|TurnDiceMagicalBeasts|TurnDieSizeMagicalBeasts|TurnDamagePlusMagicalBeasts"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesMagicalBeasts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelMagicalBeasts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceMagicalBeasts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeMagicalBeasts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusMagicalBeasts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckMagicalBeasts|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesMagicalBeasts|TurnTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelMagicalBeasts|TurnLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceMagicalBeasts|TurnDice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeMagicalBeasts|TurnDieSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusMagicalBeasts|TurnDamagePlus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckMagicalBeasts|TurnCheck"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_class.lst",
+    "sha256": "8fccc88bf634909748a334e5207ca8ea89669e5cfaef2a3f213d3e8954de883d",
+    "line": 31,
+    "record_key": "Turn/Rebuke Magical Beasts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

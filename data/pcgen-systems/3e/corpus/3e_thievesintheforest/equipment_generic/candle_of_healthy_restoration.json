@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:16Z",
+  "data": {
+    "key": "Candle of Healthy Restoration",
+    "name": "Candle of Healthy Restoration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      },
+      {
+        "key": "WT",
+        "value": "0.25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/thieves_in_the_forest/thievesintheforestequipwondrousitems.lst",
+    "sha256": "e091712a366f02253232413e8ababd80d10f28a4edd1b578b07d4db8aeddc671",
+    "line": 5,
+    "record_key": "Candle of Healthy Restoration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -7,7 +7,7 @@
     "category": "ArmsArmor",
     "name": "Elven Vengeance",
     "cost_gp": 16150.0,
-    "weight_lbs": null,
+    "weight_lbs": 20.0,
     "description": null
   },
   "source": {

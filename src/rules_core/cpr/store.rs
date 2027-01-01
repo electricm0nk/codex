@@ -371,7 +371,7 @@ mod tests {
     fn load_refuses_a_directory_of_another_system() {
         let root = tempdir("other-system").join("pf");
         let pf_fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+            .join("tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let pf = SavedCharacterStore::load(&pf_fixture).expect("the PF fixture loads");
         SavedCharacterStore::save(&pf, &root).expect("saves");
 
@@ -386,7 +386,7 @@ mod tests {
     fn list_all_lists_cpr_characters_only_and_reports_a_corrupt_one() {
         let characters_root = tempdir("list-all");
         let pf_fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+            .join("tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let pf = SavedCharacterStore::load(&pf_fixture).expect("the PF fixture loads");
         SavedCharacterStore::save(&pf, &characters_root.join("a-pf")).expect("saves");
         CprCharacterStore::save(&sample("b-cpr"), &characters_root.join("b-cpr")).expect("saves");

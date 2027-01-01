@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Ardor's Onslaught",
+    "school": "Evocation",
+    "level": 4,
+    "description": "You deal (min(5,floor(CASTERLEVEL/2)))d8 points of damage to neutral creatures. Neutral outsiders instead take (min(10,CASTERLEVEL))d6 points of damage and are also nauseated for 1d6 rounds. A successful Will save halves the damage and negates the nauseated effect. The spell deals half damage against creatures that are partially neutral(i.e. lawful neutral), and they are not nauseated. With a successful Will save, the damage is reduced by half again (down to one-quarter)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_spells.lst",
+    "sha256": "9a3947affa51fc8a1b9674077eeb4bcafe5848ebae51e1cc18460700f7c16488",
+    "line": 14,
+    "record_key": "Ardor's Onslaught"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

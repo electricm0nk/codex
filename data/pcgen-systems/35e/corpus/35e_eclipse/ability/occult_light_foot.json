@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "MA_OS ~ Light Foot",
+    "name": "Occult / Light Foot",
+    "description": "(-2 Con) You gain +20' movement and takes half damage from falls for 1d6 minutes. You may expend a single Con point at any time to power an incredible leap (+30 bonus) or a very brief run across an unsuitable surface (such as water or grease).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Light Foot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_D"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerOccult"
+      },
+      {
+        "key": "DESC",
+        "value": "(-2 Con) You gain +20' movement and takes half damage from falls for 1d6 minutes. You may expend a single Con point at any time to power an incredible leap (+30 bonus) or a very brief run across an unsuitable surface (such as water or grease)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 236,
+    "record_key": "MA_OS ~ Light Foot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

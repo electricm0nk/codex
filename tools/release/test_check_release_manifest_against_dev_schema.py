@@ -8,7 +8,7 @@ check_release_manifest.py's `_coherence_check` (tranche_id / release-notes
 binding) against the same manifest. It exists because
 `_coherence_check`'s `tranche_id.startswith("tranche-")` rule does not
 apply to the dev schema, which locks `tranche_id` to the const
-"STC-CODEX-SD-16".
+"codex-desktop".
 
 Run: python3 -m pytest tools/release/test_check_release_manifest_against_dev_schema.py -v
 """
@@ -27,6 +27,11 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 SHIM = REPO_ROOT / "tools" / "release" / "check_release_manifest_against_dev_schema.py"
 COHERENCE_CHECK_MODULE = REPO_ROOT / "tools" / "release" / "check_release_manifest.py"
 MANIFEST_SCHEMA = REPO_ROOT / "schemas" / "update" / "update-manifest.schema.json"
+RESOLVER = REPO_ROOT / "tools" / "release" / "resolve_release_notes.py"
+# The notes the coherence check reads come from the release pointer, never from the update file's label.
+NOTES_REL = "notes/example/release-notes.md"
+# The label update files published before 0.49 carry (decisions.md section 20); the schema refuses it now.
+LEGACY_LABEL = "notes/release-notes.md"
 
 REQUIRED_NOTES_SECTIONS = [
     "Summary",
@@ -44,13 +49,13 @@ def _valid_release_notes() -> str:
     return "\n\n".join(blocks) + "\n"
 
 
-def _dev_manifest(release_notes_path: str) -> dict:
-    return {
+def _dev_manifest(release_notes_path: str | None) -> dict:
+    manifest = {
         "schema_version": "1.0.0",
         "channel": "alpha",
         "version": "0.0.0",
         "tag": "alpha/v0.0.0-abcdef12",
-        "tranche_id": "STC-CODEX-SD-16",
+        "tranche_id": "codex-desktop",
         "source_branch": "develop",
         "source_commit": "a" * 40,
         "release_notes_path": release_notes_path,
@@ -82,6 +87,9 @@ def _dev_manifest(release_notes_path: str) -> dict:
         },
         "signature": None,
     }
+    if release_notes_path is None:
+        del manifest["release_notes_path"]
+    return manifest
 
 
 class TmpRepo(unittest.TestCase):
@@ -99,6 +107,10 @@ class TmpRepo(unittest.TestCase):
         (tools_target / "check_release_manifest.py").write_bytes(
             COHERENCE_CHECK_MODULE.read_bytes()
         )
+        (tools_target / "resolve_release_notes.py").write_bytes(RESOLVER.read_bytes())
+        pointer = self.workdir / "docs" / "stc" / "current-release.json"
+        pointer.parent.mkdir(parents=True)
+        pointer.write_text(json.dumps({"tranche": 0, "notes_path": NOTES_REL}))
 
         schema_target = self.workdir / "schemas" / "update"
         schema_target.mkdir(parents=True, exist_ok=True)
@@ -149,30 +161,35 @@ class TmpRepo(unittest.TestCase):
 
 
 class CheckReleaseManifestAgainstDevSchemaTests(TmpRepo):
-    def test_dev_schema_manifest_passes(self):
-        notes_rel = "docs/release/sd-16-fixture/release-notes.md"
-        notes_path = self.workdir / notes_rel
+    def test_a_manifest_with_the_old_label_is_refused(self):
+        notes_path = self.workdir / NOTES_REL
         self._write(notes_path, _valid_release_notes())
 
-        manifest_payload = _dev_manifest(notes_rel)
+        manifest_payload = _dev_manifest(LEGACY_LABEL)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
 
         self._commit(notes_path, manifest_path)
 
         res = self._run_shim(manifest_path)
+        self.assertNotEqual(res.returncode, 0, msg=res.stderr or res.stdout)
+
+    def test_a_manifest_without_the_label_passes(self):
+        notes_path = self.workdir / NOTES_REL
+        self._write(notes_path, _valid_release_notes())
+        manifest_path = self.workdir / "update-manifest.json"
+        self._write(manifest_path, json.dumps(_dev_manifest(None)))
+        self._commit(notes_path, manifest_path)
+
+        res = self._run_shim(manifest_path)
         self.assertEqual(res.returncode, 0, msg=res.stderr or res.stdout)
-        self.assertIn("PASS", res.stdout)
 
     def test_missing_release_notes_file_fails(self):
-        notes_rel = "docs/release/sd-16-fixture/release-notes.md"
-        # Spec-domain directory exists on disk, but the release-notes file
+        # The folder the pointer names exists on disk, but the release-notes file
         # itself is never written or committed.
-        (self.workdir / "docs" / "release" / "sd-16-fixture").mkdir(
-            parents=True, exist_ok=True
-        )
+        (self.workdir / NOTES_REL).parent.mkdir(parents=True, exist_ok=True)
 
-        manifest_payload = _dev_manifest(notes_rel)
+        manifest_payload = _dev_manifest(None)
         manifest_path = self.workdir / "update-manifest.json"
         self._write(manifest_path, json.dumps(manifest_payload))
         self._commit(manifest_path)

@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Squirrel",
+    "name": "Squirrel",
+    "description": null,
+    "raw_tokens": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_races_companion.lst",
+    "sha256": "43d4ed1c1e77f8cd04c85b6ca47ffde3e8f97028e48930c83822700093f20d7f",
+    "line": 13,
+    "record_key": "Squirrel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

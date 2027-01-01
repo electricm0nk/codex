@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:40Z",
+  "data": {
+    "key": "Pick (Heavy)",
+    "name": "Pick (Heavy)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Pick, Heavy"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Pick"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Melee.Standard.Piercing.Pick"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapmelee.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "TYPE",
+            "value": "Weapon.Simple.Melee.Standard.Piercing.Metal"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Pick, Heavy"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Pick"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x4"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Melee.Standard.Piercing.Metal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+    "sha256": "1336091cecdfc0ffa20f1a70f6a36dc67adc4bd5f0c0c69ff8494347fae3f430",
+    "line": 72,
+    "record_key": "Pick (Heavy)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

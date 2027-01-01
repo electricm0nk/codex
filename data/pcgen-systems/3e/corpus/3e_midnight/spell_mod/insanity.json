@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Insanity",
+    "name": "Insanity",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Insanity",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Channeler=7"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Spellcasting (Enchantment)],[PREVARGT:UnlimitedSpells,0]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MaximumSpellLevel,7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_spells.lst",
+    "sha256": "d7a039d105248d535d781535ea57e8378adba4096d74aa03aca9f7cebceb3306",
+    "line": 304,
+    "record_key": "Insanity.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

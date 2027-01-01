@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Increased Reload",
+    "name": "Increased Reload",
+    "description": "YOu can reload blackpowder weapons faster than others.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Exotic Weapon Proficiency (TYPE=Blackpowder)"
+      },
+      {
+        "key": "DESC",
+        "value": "YOu can reload blackpowder weapons faster than others."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterfeats.lst",
+    "sha256": "bdb72b2f11bedd3ae0dedeb1d91e15400ca3198fafe6b3835ba36577a6e9e73e",
+    "line": 23,
+    "record_key": "Increased Reload"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit Hex ~ Sluggish",
+    "name": "Sluggish",
+    "class": "Witch",
+    "description": "The shaman causes the speed of a creature within 30 feet to be halved. The target can attempt a Fortitude saving throw (DC %1) to negate this effect. The penalty lasts for %2 rounds and does not stack with other effects that reduce speed. Whether or not the save is successful, the creature canâ€™t be the target of this hex again for 24 hours.|ShamanSluggishDC|ShamanSluggishDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit Hex ~ Sluggish"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanFrostHex.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Sluggish"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanFrostSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanSluggishDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanSluggishDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman causes the speed of a creature within 30 feet to be halved. The target can attempt a Fortitude saving throw (DC %1) to negate this effect. The penalty lasts for %2 rounds and does not stack with other effects that reduce speed. Whether or not the save is successful, the creature canâ€™t be the target of this hex again for 24 hours.|ShamanSluggishDC|ShamanSluggishDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanSluggishDuration|ShamanHexLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanSluggishDC|ShamanHexDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 280,
+    "record_key": "Frost Spirit Hex ~ Sluggish"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

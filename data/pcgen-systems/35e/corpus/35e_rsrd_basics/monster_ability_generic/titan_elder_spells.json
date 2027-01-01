@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Titan Elder ~ Spells",
+    "name": "Spells",
+    "description": "An elder titan can use arcane spells as a 29th-level wizard or divine spells as a 29th-level cleric, from the cleric list and from the Knowledge and Magic domains. He will also possess the knowledge of at least three epic spells and the means by which to develop them, though he may not have done so himself.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Titan Elder ~ Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An elder titan can use arcane spells as a 29th-level wizard or divine spells as a 29th-level cleric, from the cleric list and from the Knowledge and Magic domains. He will also possess the knowledge of at least three epic spells and the means by which to develop them, though he may not have done so himself."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Knowledge Domain|Magic Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Titan Elder Casting Class|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Wizard|28|PREABILITY:1,CATEGORY=Internal,Wizard Class"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Cleric|28|PREABILITY:1,CATEGORY=Internal,Cleric Class"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3075,
+    "record_key": "Titan Elder ~ Spells"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

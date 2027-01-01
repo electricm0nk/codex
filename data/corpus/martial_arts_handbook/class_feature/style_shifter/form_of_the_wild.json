@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Wild",
+    "name": "Form of the Wild",
+    "class": "Style Shifter",
+    "description": "A style shifter gains the ability to turn into other creatures. This functions as a druid's wild shape ability, except he does not gain the ability to turn into an elemental. The shifter's effective druid level is equal to his class level. He can use this ability %1 of hours per day. This duration does not need to be consecutive, but must be spent in 1-hour increments. For abilities that function based on uses of wild shape, each hour of form of the wild counts as a use.|StyleShiftHours",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Wild"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StyleShiftHours|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A style shifter gains the ability to turn into other creatures. This functions as a druid's wild shape ability, except he does not gain the ability to turn into an elemental. The shifter's effective druid level is equal to his class level. He can use this ability %1 of hours per day. This duration does not need to be consecutive, but must be spent in 1-hour increments. For abilities that function based on uses of wild shape, each hour of form of the wild counts as a use.|StyleShiftHours"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StyleShiftHours|ShifterLVL/3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 16,
+    "record_key": "Style Shifter ~ Form of the Wild"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

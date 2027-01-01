@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Arquebus",
+    "name": "Arquebus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Arquebus"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Arquebus.Ranged.Projectile"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "4"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "10"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Arquebus|TOHIT|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_weapons.lst",
+    "sha256": "42e9aa5e98f53f0e46cc8ff8b077742b89a27b372d84decef4d598d8a9840118",
+    "line": 7,
+    "record_key": "Arquebus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

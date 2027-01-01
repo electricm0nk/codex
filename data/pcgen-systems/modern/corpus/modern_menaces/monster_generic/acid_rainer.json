@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:24Z",
+  "data": {
+    "key": "Acid Rainer",
+    "name": "Acid Rainer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|H"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Fly,40"
+      },
+      {
+        "key": "FACE",
+        "value": "15,15"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|8|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Move Silently|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus|10"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acid Spray|Acid Touch|Improved Grab|Resistance To Acid"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Bludgeoning,*6,1d4"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Elemental (Air/Fire):8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Air"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental (Air/Fire)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Elemental"
+      },
+      {
+        "key": "CR",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MenaceCreaturesA-I"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/menaces/menaces_races_a-i.lst",
+    "sha256": "c2cc0326a68d95e27f82809f0e962b54f2fd15dc07b3765ff95112ee19abbe4c",
+    "line": 14,
+    "record_key": "Acid Rainer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

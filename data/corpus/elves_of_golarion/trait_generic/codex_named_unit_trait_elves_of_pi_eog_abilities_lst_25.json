@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:16Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_25)",
+    "name": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_25)",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+1 trait bonus on Diplomacy and Gather Information checks when interacting with Forlorn elves and non-elf races"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities.lst",
+    "sha256": "079d28fd3390344d59a022a54f52c8fa74b552338bc90415a6c96d6f0dc92cdb",
+    "line": 25,
+    "record_key": "Codex-Named Unit (trait_elves_of_pi_eog_abilities_lst_25)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "elves_of_golarion:eog_abilities.lst:25"
+  }
+}

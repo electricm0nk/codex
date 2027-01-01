@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Compelling Harmony",
+    "category": "Teamwork",
+    "name": "Compelling Harmony",
+    "description": "Your harmonies reinforce and empower your allies' magic. As a standard action, you may expend one round of bardic performance to boost the effectiveness of the bardic performance of an ally within 60 feet who also has this feat. Until the beginning of your next turn, if that ally uses a bardic performance that allows a saving throw, increase that saving throw DC by 2.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance,TYPE.BardicPerformance",
+      "PREABILITY:1,CATEGORY=FEAT,Basic Harmony",
+      "PRESKILL:1,Perform (Keyboard Instruments)=10,Perform (Percussion Instruments)=10,Perform (Sing)=10,Perform (String Instruments)=10,Perform (Wind Instruments)=10"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 12,
+    "record_key": "Compelling Harmony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

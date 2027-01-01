@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MarkdownEditor } from '../../editor/MarkdownEditor';
+import { MdxMarkdownEditor } from '../../editor/MdxMarkdownEditor';
 import { campaignImageUrl, readCampaignFile, statCampaignFile, writeCampaignFile } from '../../boundary/campaignFolder/campaignFiles';
 import { saveAttachment } from '../../boundary/campaignFolder/attachments';
 import type { CampaignTreeEntry } from '../../boundary/campaignFolder/types';
@@ -263,7 +263,7 @@ export function WikiTab(props: {
           {page ? (
             <div data-testid="wiki-open-page">
               <p style={{ fontWeight: 700, margin: '0 0 0.5rem', overflowWrap: 'anywhere' }}>{page}</p>
-              <MarkdownEditor
+              <MdxMarkdownEditor
                 key={page}
                 campaignDir={campaignDir}
                 path={page}

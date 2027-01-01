@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:36:42Z",
+  "data": {
+    "key": "Werebat-Kin ~ Ability Scores",
+    "name": "Werebat-Kin ~ Ability Scores",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/_pfs/pfs_botm_abilities_traits.lst",
+    "sha256": "1989557eeae0c944547dec0bf562567a7f12150039a296434f171145fc9b6006",
+    "line": 23,
+    "record_key": "Werebat-Kin ~ Ability Scores"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

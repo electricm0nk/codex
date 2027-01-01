@@ -1,0 +1,2 @@
+root exit=101
+desktop exit=0

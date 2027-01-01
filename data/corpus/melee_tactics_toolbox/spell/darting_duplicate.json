@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:20:42Z",
+  "data": {
+    "key": "Darting Duplicate",
+    "school": "Illusion",
+    "level": 1,
+    "description": "An illusory duplicate of you steps clumsily into an adjacent square, presenting a tempting target before winking out of existence. Any creature that threatens that square must succeed at a Will save or make an attack of opportunity against the image. The image's AC is %1, but as a figment, the image is unaffected by any attack."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_spells.lst",
+    "sha256": "6b7a70b715e3baa2291b02d8403a731b0c8b8ee4413b56e04fb0f5b98a23e9de",
+    "line": 14,
+    "record_key": "Darting Duplicate"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

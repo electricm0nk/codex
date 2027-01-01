@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 4200.0,
+    "description": "The body of this wooden flute is elaborately decorated with carved motifs of horses running across grassy plains. Once per day, the user of a horse-caller flute can play a lilting melody with the flute, and while doing so can attempt a DC 10 Perform (wind) check. On a success, a light riding horse appears in an appropriate space adjacent to the player to serve as her mount for 2 hours, plus an additional 2 hours for every 5 points by which the result exceeds the Perform (wind) check DC. The horse does not appear if the terrain cannot support it; in this case, if the user succeeds at the Perform (wind) check, the horse simply does not appear and the item's daily use is not wasted.",
+    "key": "Horse-Caller Flute",
+    "name": "Horse-Caller Flute",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "4200"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 1|CHARGES[1]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate conjuration"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|4th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|2,100 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, ghost sound, mount"
+      },
+      {
+        "key": "DESC",
+        "value": "The body of this wooden flute is elaborately decorated with carved motifs of horses running across grassy plains. Once per day, the user of a horse-caller flute can play a lilting melody with the flute, and while doing so can attempt a DC 10 Perform (wind) check. On a success, a light riding horse appears in an appropriate space adjacent to the player to serve as her mount for 2 hours, plus an additional 2 hours for every 5 points by which the result exceeds the Perform (wind) check DC. The horse does not appear if the terrain cannot support it; in this case, if the user succeeds at the Perform (wind) check, the horse simply does not appear and the item's daily use is not wasted."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 87,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Horse-Caller Flute",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

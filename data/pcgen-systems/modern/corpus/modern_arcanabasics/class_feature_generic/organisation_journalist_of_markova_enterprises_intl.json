@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Organisation ~ Journalist of Markova Enterprises Intl",
+    "name": "Journalist of Markova Enterprises, Intl.",
+    "description": "Use of Markova Enterprises morgue provides a +10 equipment bonus on all Research and Knowledge checks (for any Knowledge category, see text for required searching times)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Organisation ~ Journalist of Markova Enterprises Intl"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SAB",
+        "value": "Journalist of Markova Enterprises, Intl."
+      },
+      {
+        "key": "SAB",
+        "value": "Use of Markova Enterprises morgue provides a +10 equipment bonus on all Research and Knowledge checks (for any Knowledge category, see text for required searching times)"
+      },
+      {
+        "key": "DESC",
+        "value": "Use of Markova Enterprises morgue provides a +10 equipment bonus on all Research and Knowledge checks (for any Knowledge category, see text for required searching times)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 171,
+    "record_key": "Organisation ~ Journalist of Markova Enterprises Intl"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

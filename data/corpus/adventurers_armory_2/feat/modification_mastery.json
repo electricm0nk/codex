@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Modification Mastery",
+    "category": "Combat",
+    "name": "Modification Mastery",
+    "description": "You can create inconceivable bastardizations of the smith's art. You can use Creative Armorsmith or Creative Weaponsmith to add a modification to a weapon or suit of armor that already has a modification. The modification you are adding must be one that you have selected with Armor Adept or Weapon Adept. In addition, others can use armor or weapons with your temporary modifications.",
+    "prerequisites": [
+      "PREMULT:1,[PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Creative Armorsmith,Armor Adept],[PRESKILL:1,Craft (armor)=7]],[PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Creative Weaponsmith,Weapon Adept],[PRESKILL:1,Craft (weapons)=7]]",
+      "PRESKILL:1,Knowledge (engineering)=3",
+      "PRETEXT:Creative Armorsmith, Armor Adept, and Craft (armor) 7 ranks, or Creative Weaponsmith, Weapon Adept, and Craft (weapons) 7 ranks; Knowledge (engineering) 7 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_feats.lst",
+    "sha256": "9ca5df50911cbfc5853b93dc18c3721f91320880dd8b63dcf9f8972e713ea527",
+    "line": 20,
+    "record_key": "Modification Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

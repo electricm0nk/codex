@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Valet ~ Deliver Aid",
+    "name": "Deliver Aid",
+    "class": "Valet",
+    "description": "At 7th level, a valet can move before and after using the aid another action, as long as its total movement does not exceed its speed. This ability replaces speak with animals of its kind.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Valet ~ Deliver Aid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FamiliarClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 7th level, a valet can move before and after using the aid another action, as long as its total movement does not exceed its speed. This ability replaces speak with animals of its kind."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 194,
+    "record_key": "Valet ~ Deliver Aid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,1 @@
+{"var":"vd4b176197b3e10d1","label":"Wisdom Patron Familiar","declared_by":["familiar_folio:class_feature:patron_familiar_preternatural_wisdom"],"contributions":[{"rule_id":"familiar_folio:class_feature:patron_familiar_preternatural_wisdom","expr":{"Const":1},"when":"Always"}],"provenance":{}}

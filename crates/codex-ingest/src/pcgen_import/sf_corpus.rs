@@ -1,5 +1,5 @@
 //! The Starfinder 1e corpus: one licence-screened identity record per inventory unit of the
-//! converted books (SD-37 E3.4, `docs/release/SD-37-starfinder-1e/decisions.md §4`, `§6`, `§7`).
+//! converted books (SD-37 E3.4, `docs/stc/stc-37-starfinder-1e/decisions.md §4`, `§6`, `§7`).
 //!
 //! Pathfinder's `data/corpus/` grew over thirty bundles from per-book, per-kind ingest bins.
 //! Starfinder's is generated whole, by one pass, from the two inputs that already define it: the

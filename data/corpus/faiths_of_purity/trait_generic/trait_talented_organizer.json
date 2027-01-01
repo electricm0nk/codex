@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Trait ~ Talented Organizer",
+    "name": "Talented Organizer",
+    "description": "You are both knowledgeable and skilled when it comes to putting together resistance organizations, thanks to your keen sense of what motivates people. You gain a +1 trait bonus on Sense Motive skill checks, and Sense Motive is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Talented Organizer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Milani"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Talented Organizer],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are both knowledgeable and skilled when it comes to putting together resistance organizations, thanks to your keen sense of what motivates people. You gain a +1 trait bonus on Sense Motive skill checks, and Sense Motive is always a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|1|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Sense Motive"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 36,
+    "record_key": "Trait ~ Talented Organizer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

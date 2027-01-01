@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Master Arcanist",
+    "name": "Master Arcanist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MaA"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 64,
+        "head": "CLASS:Master Arcanist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Improved Counterspell,Skill Focus (Knowledge (Arcana))"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Path of the Learned 5th Circle"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=15,Spellcraft=15"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must have bonded to an arcane aspect"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "CLASS:Master Arcanist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Decipher Script|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|MasterArcanist Level 1 Choice|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|Club|Dagger|Crossbow (Heavy)|Crossbow (Light)|Quarterstaff"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|MasterArcanist Level 2 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|MasterArcanist Level 3 Choice|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|MasterArcanist Level 4 Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|MasterArcanist Level 5 Choice|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Arcane"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_classes_legendary.lst",
+    "sha256": "9d163d4b2e3ec6de32871d94ac34315599a093aad8d79d9ae1119e1847e4384f",
+    "line": 62,
+    "record_key": "Master Arcanist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

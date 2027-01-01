@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Dissonance ~ Banishing",
+    "name": "Path of Dissonance / Banishing",
+    "description": "(+6 CP, Requires Maddening). Your art can drive out various types of spirits and/or creatures, creating effects equivalent to an Antipathy or Dismissal spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Dissonance ~ Banishing"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8j"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistofDissonance"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Dissonance ~ Maddening"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Maddening). Your art can drive out various types of spirits and/or creatures, creating effects equivalent to an Antipathy or Dismissal spell."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 418,
+    "record_key": "Path of Dissonance ~ Banishing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

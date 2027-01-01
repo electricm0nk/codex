@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Darkborn ~ Blended View",
+    "name": "Blended View",
+    "description": "Half-drow whose non-drow parent had low-light vision might be blessed with a legacy of versatile senses. Characters with this trait keep their low-light vision but also gain darkvision to a distance of 60 feet. DESC:Elves or gnome can take this trait in place of keen senses. Half-elves can take this trait in place of multitalented.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Blended View",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Blended View"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.SpecialQuality.Special Quality.BuilderSensesTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Blended View],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceKeenSenses=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceMultitalented=True]]]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: low-light vision."
+      },
+      {
+        "key": "PREVISION",
+        "value": "1,Low-Light Vision=ANY"
+      },
+      {
+        "key": "DESC",
+        "value": "Half-drow whose non-drow parent had low-light vision might be blessed with a legacy of versatile senses. Characters with this trait keep their low-light vision but also gain darkvision to a distance of 60 feet. DESC:Elves or gnome can take this trait in place of keen senses. Half-elves can take this trait in place of multitalented.|!PREABILITY:1,CATEGORY=Special Ability,Darkborn ~ Blended View"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-2"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60)"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceKeenSenses|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceMultitalented|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 21,
+    "record_key": "Darkborn ~ Blended View"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

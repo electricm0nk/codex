@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "White Rose Favored Enemy five",
+    "name": "White Rose Favored Enemy five",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WhiteRoseFavoredEnemy"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,White Rose Favored Enemy four"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Favored Enemy|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Chap.1, White Rose, Special Ability"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden.lst",
+    "sha256": "57138eb02a0bc60a570b8f9f02d441559346418b11bec77404062d3055a3491d",
+    "line": 96,
+    "record_key": "White Rose Favored Enemy five"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

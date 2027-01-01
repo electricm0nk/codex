@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scarab Stalker ~ Sacred Animal Focus",
+    "name": "Sacred Animal Focus",
+    "class": "Hunter",
+    "description": "A scarab stalker can select from the bee, bull, cat, cow, crocodile, falcon, ibis, jackal, kite, leopard, lion, ram, scarab beetle, scorpion, sha, snake, and uraeus animal foci, rather than the foci normally available to a hunter.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scarab Stalker ~ Sacred Animal Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Hunter Class Features.ScarabStalkerClassFeatures.SpecialQuality.Supernatural.Animal Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "A scarab stalker can select from the bee, bull, cat, cow, crocodile, falcon, ibis, jackal, kite, leopard, lion, ram, scarab beetle, scorpion, sha, snake, and uraeus animal foci, rather than the foci normally available to a hunter."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 214,
+    "record_key": "Scarab Stalker ~ Sacred Animal Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

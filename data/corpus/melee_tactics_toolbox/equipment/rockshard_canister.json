@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "Allows bludgeoning weapon to deal piercing damage for 10 minutes.",
+    "key": "Rockshard Canister",
+    "name": "Rockshard Canister",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "WT",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "SPROP",
+        "value": "Allows bludgeoning weapon to deal piercing damage for 10 minutes."
+      }
+    ],
+    "weight_lbs": 25.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 17,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equip_general.lst",
+    "record_key": "Rockshard Canister",
+    "sha256": "794c59b26f662c126b44fd0d8ab06571dfb2bccaf73f364594b57c23b6d4577f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

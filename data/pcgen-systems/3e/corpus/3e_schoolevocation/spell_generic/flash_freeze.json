@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:25Z",
+  "data": {
+    "key": "Flash Freeze",
+    "name": "Flash Freeze",
+    "description": "You generate a wave of extreme cold that freezes water and causes cold damage.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Cold"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Cold"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) contiguous 10-ft. cubes (S)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half (see text)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (see text)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "DESC",
+        "value": "You generate a wave of extreme cold that freezes water and causes cold damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_evocation/schoolevocation_spells.lst",
+    "sha256": "42c7d9e6d7b965c9c6e4a739efd514979c70109e3661d72e9e53f2d1d865c804",
+    "line": 38,
+    "record_key": "Flash Freeze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

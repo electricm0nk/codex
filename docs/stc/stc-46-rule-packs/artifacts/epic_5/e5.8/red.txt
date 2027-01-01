@@ -1,0 +1,18 @@
+$ test -s docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.8_cycle_receipt.md; echo exit=$?
+exit=1
+
+$ python3 (smoke rows whose steps click "Add from GitHub"; rows naming it anywhere) over apps/desktop/scripts/ui-smoke/spec.json
+rows: 255; rows with a step on 'Add from GitHub': 0; rows naming it anywhere: 1 ['settings-tab-packs-add-example-pack-from-file']
+
+$ for c in save_pack_key add_github_pack forget_pack_key list_packs upload_pack remove_pack: callers outside the Rust command files (git grep -lw, apps/desktop/src + apps/desktop/scripts)
+save_pack_key 1 apps/desktop/src/packs/packStore.ts 
+add_github_pack 1 apps/desktop/src/packs/packStore.ts 
+forget_pack_key 1 apps/desktop/src/packs/packStore.ts 
+list_packs 2 apps/desktop/src/characterHub/LandingScreen.tsx apps/desktop/src/packs/packStore.ts 
+upload_pack 1 apps/desktop/src/packs/packStore.ts 
+remove_pack 1 apps/desktop/src/packs/packStore.ts 
+
+$ git grep -n "clicked Add from GitHub\|drove Add from GitHub" -- docs/stc/stc-46-rule-packs/artifacts | awk -F: '{print $1}' | sort -u | awk 'END{print NR" files"}'   (any earlier run on the real screen)
+0 files
+
+RED, as the lead's note restates it: 0 of 255 smoke rows drive 'Add from GitHub'; save_pack_key, add_github_pack and forget_pack_key each have 1 caller (packStore.ts) and no run through the app's command layer is on record.

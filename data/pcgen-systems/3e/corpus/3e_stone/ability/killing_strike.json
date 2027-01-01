@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:49Z",
+  "data": {
+    "key": "Killing Strike",
+    "name": "Killing Strike",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "SAB",
+        "value": "Killing Strike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/sovereign_press/sovereign_stone/ssc_abilities.lst",
+    "sha256": "2f65c4928ffb00b1dbf1ce8fb39bb84e945db21c04e28f168ba671cb67a6c330",
+    "line": 64,
+    "record_key": "Killing Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

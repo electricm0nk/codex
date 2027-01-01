@@ -1,0 +1,20 @@
+test_an_empty_listing_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_an_empty_listing_runs_the_sweep) ... ok
+test_any_other_file_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_any_other_file_runs_the_sweep) ... ok
+test_docs_and_markdown_only_skip_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_docs_and_markdown_only_skip_the_sweep) ... ok
+test_the_api_file_cap_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_the_api_file_cap_runs_the_sweep) ... ok
+test_a_failed_classifier_fails_the_check (scripts.tests.test_pr_tests_workflow.Report.test_a_failed_classifier_fails_the_check) ... ok
+test_code_pr_passes_only_when_both_sweeps_pass (scripts.tests.test_pr_tests_workflow.Report.test_code_pr_passes_only_when_both_sweeps_pass) ... ok
+test_docs_only_pr_passes_with_both_sweeps_skipped (scripts.tests.test_pr_tests_workflow.Report.test_docs_only_pr_passes_with_both_sweeps_skipped) ... ok
+test_frontend_steps_stay_in_the_pr_check (scripts.tests.test_pr_tests_workflow.Shape.test_frontend_steps_stay_in_the_pr_check) ... ok
+test_report_job_always_runs_and_keeps_the_check_name (scripts.tests.test_pr_tests_workflow.Shape.test_report_job_always_runs_and_keeps_the_check_name) ... ok
+test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier (scripts.tests.test_pr_tests_workflow.Shape.test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier) ... ok
+test_ci_log_split_into_build_and_run_per_step (scripts.tests.test_test_timing.ParseLog.test_ci_log_split_into_build_and_run_per_step) ... ok
+test_link_union_merges_overlapping_intervals (scripts.tests.test_test_timing.ParseLog.test_link_union_merges_overlapping_intervals) ... ok
+test_suites_tests_counts_and_slowest (scripts.tests.test_test_timing.ParseLog.test_suites_tests_counts_and_slowest) ... ok
+test_run_writes_the_split (scripts.tests.test_test_timing.RealRun.test_run_writes_the_split) ... ok
+test_runs_here_but_skipped_or_absent_there (scripts.tests.test_test_timing.SkipDiff.test_runs_here_but_skipped_or_absent_there) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 1.255s
+
+OK

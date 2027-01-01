@@ -5,6 +5,7 @@
     "cost_gp": 1800.0,
     "description": "A gray hooded cloak that lets its wearer huddle into a crouch, granting a sanctuary effect (Will save negates) while rendering the wearer effectively blind.",
     "key": "Cowardly Crouching Cloak",
+    "weight_lbs": 1.0,
     "name": "Cowardly Crouching Cloak",
     "raw_bonus_chains": [],
     "raw_tokens": [

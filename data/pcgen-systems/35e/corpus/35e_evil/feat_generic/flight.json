@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:18Z",
+  "data": {
+    "key": "Flight",
+    "name": "Flight",
+    "description": "You can fly at will once per day as a spellcaster equal to your level.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Infernal Pact"
+      },
+      {
+        "key": "DESC",
+        "value": "You can fly at will once per day as a spellcaster equal to your level."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/evil/evil_feats.lst",
+    "sha256": "fd9bd603f31c0b5da88b55ec0fe5a8d36e2e62e427ae35503e18cc1ba64c3301",
+    "line": 10,
+    "record_key": "Flight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

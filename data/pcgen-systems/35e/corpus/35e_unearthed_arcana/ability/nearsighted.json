@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Nearsighted",
+    "name": "Nearsighted",
+    "description": "You have difficulty focusing on distant objects, but your eye for detail is more keen than normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Nearsighted"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You have difficulty focusing on distant objects, but your eye for detail is more keen than normal."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Search|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on Search checks. Drawback - You take a -1 penalty on Spot checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 294,
+    "record_key": "Trait ~ Nearsighted"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

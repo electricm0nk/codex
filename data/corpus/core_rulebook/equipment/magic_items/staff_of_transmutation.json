@@ -5,7 +5,7 @@
     "cost_gp": 82000.0,
     "description": "This staff is generally carved from or decorated with petrified wood or fossilized bone, each etched with tiny but complex runes. It allows use of the following spells:\n* Alter self (1 charge)\n* Blink (1 charge)\n* Expeditious retreat (1 charge)\n* Baleful polymorph (2 charges)\n* Polymorph (2 charges)\n* Disintegrate (3 charges)",
     "key": "Staff of Transmutation",
-    "name": "Staff",
+    "name": "Staff of Transmutation",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

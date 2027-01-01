@@ -1,0 +1,75 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 1850.0,
+    "description": "This thin iron chain holds up to 10 extracted teeth of common predatory animals strung along it. As a move action, the wearer can place up to three teeth into a thrown splash weapon or an alchemist's bomb. When such a splash weapon or bomb hits a target, it deals an additional 1d4 points of slashing damage per tooth used. Each tooth used in such a splash weapon or bomb also increases its splash damage by 2 points of slashing damage per tooth. Once all of the necklace's teeth are used in this way, the necklace's magic is expended. A newly purchased necklace of bloody incisors contains 10 extracted teeth.",
+    "key": "Necklace of Bloody Incisors",
+    "name": "Necklace of Bloody Incisors",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Neck"
+      },
+      {
+        "key": "COST",
+        "value": "1850"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Charged Item / 10 Maximum|CHARGES[10]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint transmutation"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|3rd"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|neck"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|925 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, magic fang (greater)"
+      },
+      {
+        "key": "DESC",
+        "value": "This thin iron chain holds up to 10 extracted teeth of common predatory animals strung along it. As a move action, the wearer can place up to three teeth into a thrown splash weapon or an alchemist's bomb. When such a splash weapon or bomb hits a target, it deals an additional 1d4 points of slashing damage per tooth used. Each tooth used in such a splash weapon or bomb also increases its splash damage by 2 points of slashing damage per tooth. Once all of the necklace's teeth are used in this way, the necklace's magic is expended. A newly purchased necklace of bloody incisors contains 10 extracted teeth."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 45,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Necklace of Bloody Incisors",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

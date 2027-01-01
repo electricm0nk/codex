@@ -35,7 +35,7 @@
 //! granted), the arcane school specialization choice recognition (gated
 //! on the canonical deterministic Evocation-specialist / Necromancy-and-
 //! Transmutation-opposed selection, exactly as
-//! `tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt`
+//! `tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt`
 //! already establishes), the specialist bonus spell slot flat count
 //! ladder, and the two Evocation school powers' flat magnitudes (Intense
 //! Spells' bonus damage, Force Missile's uses-per-day pool) — are
@@ -80,7 +80,7 @@
 //! those real facts was silently dropped from the `LevelUpPlan` even
 //! once the posture was fully met. This audit cycle adds
 //! `WIZARD_SPELL_EXPLANATION_PREFIX` to close that gap; see
-//! `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_4/class_wizard_coverage.md`.
+//! `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_4/class_wizard_coverage.md`.
 //! The posture remains unmet (and the diagnostic above still fires)
 //! outside its own bounded range (levels 4+, non-canonical
 //! specialization, an empty/inconsistent spellbook, or over-preparation
@@ -161,7 +161,7 @@ const WIZARD_EXPLANATION_PREFIX: &str = "class_chassis.wizard.";
 /// to it, so every real `class_spell.wizard.*` explanation was silently
 /// dropped from the `LevelUpPlan` even once a wizard's prepared-
 /// spellbook posture was fully met. Added by this audit cycle —
-/// see `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_4/class_wizard_coverage.md`.
+/// see `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_4/class_wizard_coverage.md`.
 const WIZARD_SPELL_EXPLANATION_PREFIX: &str = "class_spell.wizard.";
 
 /// Explanation ids that `append_class_table_grants` already covers from

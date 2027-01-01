@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:55Z",
+  "data": {
+    "key": "Ioun Stone (Clear Green)",
+    "name": "Ioun Stone (Clear Green)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "40000"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.171"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spell resistance of 25 vs. Transmutation magic"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/spells_and_spellcraft/spellsspellcraft_equip_wondrousitems.lst",
+    "sha256": "3f92441faae8fdb9a2415a3f47aeaf6a43a87e76c826ae204069bf3ff5aa4e5b",
+    "line": 25,
+    "record_key": "Ioun Stone (Clear Green)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

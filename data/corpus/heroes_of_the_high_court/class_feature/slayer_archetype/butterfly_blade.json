@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Slayer Archetype ~ Butterfly Blade",
+    "name": "Butterfly Blade",
+    "class": "Slayer Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Slayer Archetype ~ Butterfly Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SlayerArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Slayer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Slayer Archetype ~ Butterfly Blade],[!PREFACT:1,ABILITIES,Slayer_Archetype_StudiedTarget=True,Slayer_Archetype_Track=True,Slayer_Archetype_Talents=True,Slayer_Archetype_SneakAttack=True,Slayer_Archetype_Stalker=True,Slayer_Archetype_SwiftTracker=True,Slayer_Archetype_Quarry=True,Slayer_Archetype_ImprovedQuarry=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Butterfly Blade ~ Studied Stalker|PRECLASS:1,Slayer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Butterfly Blade ~ Bonus Feats|PRECLASS:1,Slayer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Butterfly Blade ~ Butterfly's Kiss|PRECLASS:1,Slayer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Butterfly Blade ~ Innocent Butterfly|PRECLASS:1,Slayer=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Butterfly Blade ~ Deadly Butterfly|PRECLASS:1,Slayer=19"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_StudiedTarget|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Talents|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_SneakAttack|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Stalker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Quarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_ImprovedQuarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Track|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_SneakAttack|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Stalker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Quarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_ImprovedQuarry|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/support/hothc_abilities_class_ui.lst",
+    "sha256": "23772516d5688cd6be51b495fcbe7c3a4c7bc9b1157633c06104d2efe95db879",
+    "line": 7,
+    "record_key": "Slayer Archetype ~ Butterfly Blade"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

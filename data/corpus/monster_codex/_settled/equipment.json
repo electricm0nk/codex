@@ -434,6 +434,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Burning Hands",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Cloak of the Troll King",
         "skill_check_bonus": {
           "bonus": 5,

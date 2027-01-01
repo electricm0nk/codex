@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Leadership",
+    "name": "Leadership",
+    "description": "Having this feat enables you to attract loyal companions and devoted followers, subordinates who assist you. Cohort Level=%1 Level 1 Followers=%1 Level 2 Followers=%1 Level 3 Followers=%1 Level 4 Followers=%1 Level 5 Followers=%1 Level 6 Followers=%1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipMaxCohortLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Having this feat enables you to attract loyal companions and devoted followers, subordinates who assist you."
+      },
+      {
+        "key": "DESC",
+        "value": "Cohort Level=%1|min(CohortLVL,TL-2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 1 Followers=%1|LeadershipFollowerLVL1"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 2 Followers=%1|LeadershipFollowerLVL2"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 3 Followers=%1|LeadershipFollowerLVL3"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 4 Followers=%1|LeadershipFollowerLVL4"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 5 Followers=%1|LeadershipFollowerLVL5"
+      },
+      {
+        "key": "DESC",
+        "value": "Level 6 Followers=%1|LeadershipFollowerLVL6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Leadership Score"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipMaxCohortLvl|min((TL-2),(((LeadershipScore+6)*7)/10)-4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|(TL+CHA)"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Cohort|1"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 1|LeadershipFollowerLVL1"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 2|LeadershipFollowerLVL2"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 3|LeadershipFollowerLVL3"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 4|LeadershipFollowerLVL4"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 5|LeadershipFollowerLVL5"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Follower LVL 6|LeadershipFollowerLVL6"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Cohort|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 1|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 2|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 3|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 4|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 5|ANY"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Follower LVL 6|ANY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "Feats"
+      },
+      {
+        "key": "ASPECT",
+        "value": "LeadershipCohortLVL|%1|LeadershipMaxCohortLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 75,
+    "record_key": "Leadership"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

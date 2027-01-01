@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Immunity to Blue Whinnis Poison",
+    "name": "Immunity to Blue Whinnis Poison",
+    "description": "You never take damage from blue whinnis poison.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary.Immunity.MediogaltiPoisonImmunity"
+      },
+      {
+        "key": "DESC",
+        "value": "You never take damage from blue whinnis poison."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Immunity|Blue Whinnis Poison"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/serpents_skull/players_guide/sspg_abilities.lst",
+    "sha256": "557e9b113c81c8c91555ad9e2695a4a06a4016b7a8783864f3b1d007560d4cf6",
+    "line": 21,
+    "record_key": "Immunity to Blue Whinnis Poison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

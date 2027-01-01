@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:37Z",
+  "data": {
+    "key": "Discharge",
+    "school": "Abjuration",
+    "level": 3,
+    "description": "Discharge dissipates the charges from one technical object, temporarily depowers one electrically powered technological object that does not use charges, or severely hinders a creature with the robot subtype. If the spell targets an object with charges, the object loses all of its remaining charges. If the object is powered by electrica l means other than charges, its functions a resuppressed for 1d4 rounds. If the spell targets a creature not of the robot subtype, it affects a random charged or electrica lly powered item in that creature's possession. If the target is a robot, the robot is staggered and cannot use any energy-based attacks for 1d4 rounds. A robot that's affected by this spell receives a new saving throw at the end of each round to shrug off the effect."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_spells.lst",
+    "sha256": "ed2d09c42bd86f34faf74c249581c798defd60de966be824f648d3aea3817dda",
+    "line": 6,
+    "record_key": "Discharge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

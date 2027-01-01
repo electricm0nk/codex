@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Tumble",
+    "name": "Tumble",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Tumble",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Maneuver (Cartwheeling),Maneuver (Polework),Maneuver (Swing Kick)|skillinfo(\"TOTALRANK\", \"Tumble\")"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Maneuver (Cartwheeling)|Maneuver (Polework)|Maneuver (Swing Kick)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_skills.lst",
+    "sha256": "efba0149e72ff0cb578230963bbcbc61effc1225052ccfa62872df625c0f35fd",
+    "line": 45,
+    "record_key": "Tumble.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

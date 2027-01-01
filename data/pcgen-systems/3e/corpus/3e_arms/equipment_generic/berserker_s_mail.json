@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "Berserker's Mail",
+    "name": "Berserker's Mail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Chainmail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Armor.Medium.Standard.Suit.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "10400"
+      },
+      {
+        "key": "WT",
+        "value": "40"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Chainmail"
+      },
+      {
+        "key": "EQMOD",
+        "value": "PLUS3A"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equip_armorshield_specific.lst",
+    "sha256": "e01e5ec622e309821e990f7f17df5757abd7a07d563d1f75dd4cd8b4aba85672",
+    "line": 7,
+    "record_key": "Berserker's Mail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

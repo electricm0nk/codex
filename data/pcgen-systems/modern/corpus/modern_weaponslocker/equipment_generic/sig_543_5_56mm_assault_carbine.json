@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "SIG 543 (5.56mm assault carbine)",
+    "name": "SIG 543 (5.56mm assault carbine)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|SIG 543"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Carbine.Container.Ballistic.Military.Compact.Concealable.Automatic.Semiauto.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=30"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30, +2 to Sleight of Hand to conceal,Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S,A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_rifles.lst",
+    "sha256": "f3b8aefdf0f9c06361e4071101816e0f2cf2a779662ff47535af69109bdb91bd",
+    "line": 181,
+    "record_key": "SIG 543 (5.56mm assault carbine)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

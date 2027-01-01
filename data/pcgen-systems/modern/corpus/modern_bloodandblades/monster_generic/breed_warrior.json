@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:20Z",
+  "data": {
+    "key": "Breed (Warrior)",
+    "name": "Breed (Warrior)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Breed"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Tumble|4|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Hide,Move Silently|7|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen|9|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise|10|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Jump|11|TYPE=Species"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Dodge|Multiattack"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Sting,Weapon.Natural.Melee.Piercing,*1,2d4|Claws,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Disguise(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Hive Mind(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to Poison and Cold"
+      },
+      {
+        "key": "SAB",
+        "value": "Electricity Resistance 10"
+      },
+      {
+        "key": "SAB",
+        "value": "Fire Resistance 10"
+      },
+      {
+        "key": "SAB",
+        "value": "Sonic Resistance 10"
+      },
+      {
+        "key": "SAB",
+        "value": "Scent"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Vermin:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "TYPE",
+        "value": "Vermin"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Vermin"
+      },
+      {
+        "key": "CR",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_races.lst",
+    "sha256": "7eec5256b32215577edb514084ba43c49eac176058c2f6d33943195da555fa5e",
+    "line": 13,
+    "record_key": "Breed (Warrior)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Medium ~ Psomeira ~ Spiritual Force",
+    "name": "Spritual Force",
+    "class": "Medium",
+    "description": "Add divine power, greater magic weapon, and magic vestment to the list of spells you can cast once per day, following the same rules as the divine vengeance spirit power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Psomeira ~ Spiritual Force"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Medium|CASTERLEVEL=MediumLVL|Divine Power|Magic Weapon (Greater)|PREVARGTEQ:CHASCORE,14"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Medium|CASTERLEVEL=MediumLVL|Magic Vestment|PREVARGTEQ:CHASCORE,13"
+      },
+      {
+        "key": "DESC",
+        "value": "Add divine power, greater magic weapon, and magic vestment to the list of spells you can cast once per day, following the same rules as the divine vengeance spirit power."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 65,
+    "record_key": "Medium ~ Psomeira ~ Spiritual Force"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

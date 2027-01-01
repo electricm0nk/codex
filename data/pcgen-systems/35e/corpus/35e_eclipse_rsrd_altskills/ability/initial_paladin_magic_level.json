@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Initial Paladin Magic Level",
+    "name": "Initial Paladin Magic Level",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Initial Paladin Magic Level"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Magic_Level_01_Paladin"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagicLevels.BaseLevel"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaladinCasterLevel|0"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Paladin"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Paladin|PaladinCasterLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Paladin|var(\"PaladinMagicLvls\")-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Paladin|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PaladinCasterLevel|-var(\"PaladinMagicLvls\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PaladinCasterLevel|var(\"PointBuyPaladinCasterLvl\")+var(\"CasterLevelAll\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 54,
+    "record_key": "Initial Paladin Magic Level"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

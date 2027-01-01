@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Insurgent Spy ~ Sneak Attack",
+    "name": "Sneak Attack",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insurgent Spy ~ Sneak Attack"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_InsurgentSpy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialAttack.InsurgentSpyAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sneak Attack"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SneakAttackDice|((InsurgentSpyLvl-1)/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "108"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 392,
+    "record_key": "Insurgent Spy ~ Sneak Attack"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

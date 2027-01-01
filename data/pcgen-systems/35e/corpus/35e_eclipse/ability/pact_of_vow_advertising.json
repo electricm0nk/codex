@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Vow ~ Advertising",
+    "name": "Pact of Vow / Advertising",
+    "description": "is a very common vow, and includes recruiting, displaying the power of your patron and the benefits of entering its service, and making dramatic appeals to your patron when spellcasting. Advertising sort of spoils the \"subtle\" aspect of Witchcraft and may or may not be a problem socially; it depends on how others feel about your patron.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Vow ~ Advertising"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_2g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "is a very common vow, and includes recruiting, displaying the power of your patron and the benefits of entering its service, and making dramatic appeals to your patron when spellcasting. Advertising sort of spoils the \"subtle\" aspect of Witchcraft and may or may not be a problem socially; it depends on how others feel about your patron."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.111"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 613,
+    "record_key": "Pact ~ Vow ~ Advertising"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

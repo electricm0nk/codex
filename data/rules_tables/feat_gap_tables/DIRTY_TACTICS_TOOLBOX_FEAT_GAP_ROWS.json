@@ -1,0 +1,260 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/DIRTY_TACTICS_TOOLBOX_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 35,
+        "field": "description"
+      },
+      {
+        "row": 37,
+        "field": "description"
+      },
+      {
+        "row": 38,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Accomplished Sneak Attacker",
+      "category": "General",
+      "name": "Accomplished Sneak Attacker",
+      "description": "Your strikes against a foe's vital spots are extra deadly. Your sneak attack damage increases by 1d6. Your number of sneak attack dice cannot exceed ."
+    },
+    {
+      "key": "Ambuscading Spell",
+      "category": "General",
+      "name": "Ambuscading Spell",
+      "description": "Your spells are particularly effective against those caught unawares. During a surprise round, your opponents that have not yet acted take a -2 penalty on saving throws against spells you cast. Creatures that have already acted take a -1 penalty during the surprise round."
+    },
+    {
+      "key": "Ambush Awareness",
+      "category": "Combat",
+      "name": "Ambush Awareness",
+      "description": "You are always on your toes and rarely caught off guard. If you are unable to act in a surprise round because of failing a Perception check, you still roll initiative normally. You can act on your initiative count in the surprise round, but you can take only the total defense action."
+    },
+    {
+      "key": "Battle Cry",
+      "category": "General",
+      "name": "Battle Cry",
+      "description": "Your songs ring in your foes' ears well before the foes can defend themselves. Bardic performances you use during a surprise round do not count against your number of rounds per day. Any bonuses granted by your performance increase by 1 during a surprise round."
+    },
+    {
+      "key": "Befuddling Initiative",
+      "category": "Combat",
+      "name": "Befuddling Initiative",
+      "description": "Your quick reflexes leave your surprised opponents particularly disoriented. You treat each opponent that begins a surprise round flat-footed as being flat-footed until its action in the first full round of combat, even if it acts on the surprise round."
+    },
+    {
+      "key": "Dastardly Trick",
+      "category": "Combat,Panache",
+      "name": "Dastardly Trick",
+      "description": "Your confident attacks leave your foes wavering and unable to regain their composure. When you attempt a dirty trick combat maneuver check and expend 1 point of panache, if the maneuver is successful, your opponent must succeed at a Will save (DC ) to remove its dirty trick condition."
+    },
+    {
+      "key": "Dedicated Adversary",
+      "category": "Combat",
+      "name": "Dedicated Adversary",
+      "description": "Your repeated encounters with a particular type of enemy have honed your skills against that foe. When you select this feat, choose a specific kind of creature, such as wolf, frost giant, goblin, or babau demon. You gain the ranger's favored enemy class ability against this particular type of creature with a bonus of +2. This feat does not grant the favored enemy class feature for the purposes of prerequisites. If you later gain the favored enemy class feature, you can replace this feat with a feat for which you qualify and whose prerequisites include the favored enemy class feature. Special: You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a different creature."
+    },
+    {
+      "key": "Deep Toxin",
+      "category": "General",
+      "name": "Deep Toxin",
+      "description": "You can deliver poisons deep into a foe's flesh. When you use a poisoned weapon to make a Vital Strike, you increase the poison's duration by one frequency increment (for example, 7 rounds instead of 6). The poison takes effect immediately and does not have an onset time."
+    },
+    {
+      "key": "Dirty Critical Hit",
+      "category": "Combat,Critical",
+      "name": "Dirty Critical Hit",
+      "description": "Your blows are not only deadly, but debilitating as well. Whenever you confirm a critical hit, you can also affect the target as if you had succeeded at a dirty trick combat maneuver check. Doing so normally causes the target to suffer for 1 round one of the conditions applied by a dirty trick, unless you have feats or abilities that give you more dirty trick options. Special: You can apply the effects of only one critical feat to a given critical hit unless you possess Critical Mastery."
+    },
+    {
+      "key": "Dirty Disarm",
+      "category": "Combat",
+      "name": "Dirty Disarm",
+      "description": "You can pull dirty tricks while disarming your foes. You can attempt to perform a dirty trick and a disarm maneuver together against a single target as a full-round action. You attempt a single combat maneuver check for both maneuvers. If your CMB is different for the two types of maneuvers, use the lower of the two bonuses. If your target's CMD is different against the two types of maneuvers, use the higher CMD. If you succeed at the check, you successfully perform both combat maneuvers."
+    },
+    {
+      "key": "Dirty Fighting",
+      "category": "Combat",
+      "name": "Dirty Fighting",
+      "description": "You can take advantage of a distracted foe. When you attempt a combat maneuver check against a foe you are flanking, you can forgo the +2 bonus on your attack roll to instead have the combat maneuver not provoke an attack of opportunity. If you have a feat or ability that allows you to attempt the combat maneuver without provoking an attack of opportunity, you can instead increase the bonus on your attack roll for flanking to +4 for the combat maneuver check. Special: This feat counts as having Dex 13, Int 13, Combat Expertise, and Improved Unarmed Strike for the purposes of meeting the prerequisites of the various improved combat maneuver feats."
+    },
+    {
+      "key": "Dirty Grapple",
+      "category": "Combat",
+      "name": "Dirty Grapple",
+      "description": "You are skilled at pulling dirty tricks during a grapple. You can attempt to perform a dirty trick and a grapple maneuver together against a single target as a full-round action when initiating or maintaining a grapple. You must attempt a single combat maneuver check for both maneuvers. If your CMB is different for the two types of maneuvers, use the lower of the two bonuses. If your target's CMD is different against the two types of maneuvers, use the higher CMD. If you succeed at the check, you successfully perform both combat maneuvers."
+    },
+    {
+      "key": "Equipment Trick",
+      "category": "Combat",
+      "name": "Equipment Trick",
+      "description": "You understand how to use a certain item in combat. You may use any equipment tricks relating to the item if you meet the appropriate trick requirements. If the item would normally be considered an improvised weapon, you may treat it as a normal weapon or an improvised weapon, whichever is more beneficial for you. You can gain the Equipment Trick feat multiple times. Each time you take the feat, it applies to a new type of equipment."
+    },
+    {
+      "key": "Expert Sniper",
+      "category": "Combat",
+      "name": "Expert Sniper",
+      "description": "Your quick ranged attacks make you difficult to locate. You reduce the penalty on your Stealth checks to stay hidden while sniping by 10."
+    },
+    {
+      "key": "Extra Impromptu Sneak Attack",
+      "category": "Combat",
+      "name": "Extra Impromptu Sneak Attack",
+      "description": "You are particularly adept at striking at your opponents who are unaware of your presence. You can perform one additional impromptu sneak attack each day."
+    },
+    {
+      "key": "Flexible Foe",
+      "category": "Combat",
+      "name": "Flexible Foe",
+      "description": "Your expertise aids you against many similar foes. As a swift action times day, you can change the subtype of the humanoid or outsider you chose as your favored enemy. For example, you can change your favored enemy from humanoid (elf) to humanoid (dwarf). The bonus granted by favored enemy when used in this way is always +2, regardless of the original bonus. This change lasts for rounds. Special: You can gain this feat multiple times. Each time you take the feat, you can use this ability one additional time per day."
+    },
+    {
+      "key": "Flying Tackle",
+      "category": "General",
+      "name": "Flying Tackle",
+      "description": "You quickly bring down an off-balanced opponent. When attempting an overrun combat maneuver check against a flat-footed opponent, if the attempt knocks the creature prone, you can also fall prone in order to attempt a grapple combat maneuver check against the creature as a free action. Doing so does not provoke an attack of opportunity from the target of your grapple."
+    },
+    {
+      "key": "Friendly Shroud",
+      "category": "General",
+      "name": "Friendly Shroud",
+      "description": "You can help conceal your allies. Whenever you are adjacent to an ally, and neither you nor that ally move for at least 1 round, and both you and that ally attempt Stealth checks, that ally can use your Stealth check result if it is better than his own."
+    },
+    {
+      "key": "Frightening Ambush",
+      "category": "Combat",
+      "name": "Frightening Ambush",
+      "description": "You are able to leap from hiding and strike great fear in your opponents. As a free action, you can attempt an Intimidate check to demoralize a flat-footed opponent you attack."
+    },
+    {
+      "key": "Improved Lookout",
+      "category": "General",
+      "name": "Improved Lookout",
+      "description": "You and your allies alert each other to surprise attacks. Whenever you are adjacent to an ally who also has the Lookout teamwork feat, when either of you first takes an action, you both lose the flat-footed condition."
+    },
+    {
+      "key": "Inspired Sneak Attack",
+      "category": "Combat",
+      "name": "Inspired Sneak Attack",
+      "description": "Your brilliant insight makes you more dangerous in combat. When dealing sneak attack or studied strike damage, you can expend a use of inspiration from your pool to reroll all of your sneak attack dice that resulted in 1s. If you have the powerful sneak rogue talent, you can reroll all your sneak attack dice that resulted in 1s rather than treat them as 2s. If you have the deadly sneak advanced rogue talent, all 1s and 2s on your sneak attack damage dice can be rerolled. In either case, you must take the result of the rerolls, even if it's worse than the original result."
+    },
+    {
+      "key": "Kitsune Style",
+      "category": "Combat,Style",
+      "name": "Kitsune Style",
+      "description": "Your quick movement and trickery allow you to catch opponents off guard. While using this style, you can attempt to perform a dirty trick in place of an attack at the end of a charge."
+    },
+    {
+      "key": "Kitsune Tricks",
+      "category": "Combat,Style",
+      "name": "Kitsune Tricks",
+      "description": "Your quick wit and even quicker maneuvers leave your opponents reeling. While you are using the Kitsune Style feat, you can apply two different conditions with a single dirty trick combat maneuver check. Removing both conditions imparted in this way requires only one action."
+    },
+    {
+      "key": "Kitsune Vengeance",
+      "category": "Combat,Style",
+      "name": "Kitsune Vengeance",
+      "description": "You cleverly hide your attacks within your devious antics. While using the Kitsune Style feat, when a foe provokes an attack of opportunity from you, you can attempt to perform a dirty trick combat maneuver in place of making a melee attack."
+    },
+    {
+      "key": "Lightning Rager",
+      "category": "General",
+      "name": "Lightning Rager",
+      "description": "Your primal instincts prevent you from being surprised. If caught unawares during a surprise round, you can enter a rage as an immediate action. If you do, you gain a +2 insight bonus to your Armor Class for the remainder of the surprise round."
+    },
+    {
+      "key": "Master Sniper",
+      "category": "Combat",
+      "name": "Master Sniper",
+      "description": "Your sniping is quick enough that you can fire a small volley unnoticed. While hiding, you can make two ranged attacks at your highest attack bonus as a full-round action and then immediately use Stealth again. You take the normal penalties on your Stealth check to remain hidden. Effects that modify sniping apply to this full-round action. These attack rolls take a -2 penalty."
+    },
+    {
+      "key": "Poison Shot Deed",
+      "category": "Grit",
+      "name": "Poison Shot Deed",
+      "description": "You can specially prepare bullets to deliver poisons that are normally used more subtly. You can spend 1 grit point to load your firearm with 1 dose of inhaled or ingested poison as a move action. This action has no chance of exposing you to the poison (as if you had the poison use class feature). Shooting a firearm loaded with a poison in this manner sprays out the poison in a 15-foot cone. Any creatures caught in the blast take no damage but are exposed to this poison and must each immediately attempt a save against the poison as though the onset time had elapsed."
+    },
+    {
+      "key": "Powerful Poisoning",
+      "category": "General",
+      "name": "Powerful Poisoning",
+      "description": "You can make powerful attacks that place more of your weapon's poison into a target's wounds. When you damage an opponent with a Power Attack while using a poisoned weapon, you can forgo the bonus damage from Power Attack to increase the save DC of the poison by 1. When your base attack bonus reaches +4, and every +4 thereafter, the bonus to the poison's save DC increases by an additional 1. This can't cause the save DC to exceed ."
+    },
+    {
+      "key": "Reflexive Caster",
+      "category": "General",
+      "name": "Reflexive Caster",
+      "description": "You are ready to defend yourself with a spell at a moment's notice. If you fail a Perception check that results in you being unable to act in a surprise round, you still roll initiative normally. You can act on your initiative count in the surprise round, but can only take a standard action to cast an abjuration spell that targets only yourself."
+    },
+    {
+      "key": "Scurrying Swarmer",
+      "category": "Combat",
+      "name": "Scurrying Swarmer",
+      "description": "You abandon all notion of personal space when in danger, scurrying about your allies in search of the best vantage point from which to strike at your foes. You can use your swarming racial trait to enter the square of any willing ally the same size as you or one size category larger, granting you the benefits of the swarming trait as if your ally also had it. Your ally gains no benefits from sharing its space with you unless it also has the swarming racial trait. Additionally, you treat any ally who shares its space with you as having the same teamwork feats that you do. Your ally doesn't gain any of the bonuses from these feats unless she actually has the teamwork feats. You and your ally's positioning and actions must still meet the prerequisites in order to gain the teamwork feat's bonus, but your ally is considered to be adjacent to you while you share her space for the purpose of determining whether you or your ally gains a benefit."
+    },
+    {
+      "key": "Sneaking Critical",
+      "category": "Combat",
+      "name": "Sneaking Critical",
+      "description": "Your critical hits are particularly deadly. Whenever you confirm a critical hit on a sneak attack, you can roll an additional number of sneak attack dice equal to your weapon's critical modifier. Special: You can apply the effects of only one critical feat to a given critical hit unless you possess Critical Mastery."
+    },
+    {
+      "key": "Superior Dirty Trick",
+      "category": "Combat",
+      "name": "Superior Dirty Trick",
+      "description": "Your training in a particular dirty trick makes it especially effective. Choose one condition imposed by the dirty trick combat maneuver, such as blinded or entangled. The target must spend a full-round action in order to remove that condition. Special: You can gain this feat multiple times. Each time you take the feat, it applies to a different condition."
+    },
+    {
+      "key": "Terrifying Assault",
+      "category": "Combat",
+      "name": "Terrifying Assault",
+      "description": "Your foes flee when you appear suddenly. When using Intimidate to demoralize an opponent during a surprise round, if you exceed the DC by 10 or more, you can make the target frightened for 1 round instead of shaken."
+    },
+    {
+      "key": "Toxic Spell",
+      "category": "Metamagic",
+      "name": "Toxic Spell",
+      "description": "You can infuse a spell with the power of a poison. You can use 1 dose of poison as an additional material component for a spell you cast. This spell gains the poison descriptor (UM p.138). Select a single creature affected by the spell. If that creature fails its saving throw against the spell, it must also attempt a saving throw against the poison used as a material component. If the target fails the save against the poison, the poison takes effect immediately, ignoring any onset time. The poison uses its save DC (rather than the save DC of the spell), but is modified by any effects that increase the spell's DC (such as Spell Focus). This feat works only with spells whose effects can be negated by a successful Fortitude save. A toxic spell uses up a spell slot 1 level higher than the spell's actual level."
+    },
+    {
+      "key": "Treacherous Toxin",
+      "category": "General",
+      "name": "Treacherous Toxin",
+      "description": "You twist a blade to force more of the poison on it into an enemy's bloodstream. When you make a sneak attack with a poisoned weapon, you can forgo some of your sneak attack damage to increase the save DC of your poison, increasing the poison's save DC by 1 for every 1d6 points of sneak attack damage you forgo. This can't cause the save DC to exceed ."
+    },
+    {
+      "key": "Trick Spell",
+      "category": "Metamagic",
+      "name": "Trick Spell",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Unseen Poison",
+      "category": "General",
+      "name": "Unseen Poison",
+      "description": "You can conceal the magic auras of poisons that you carry. Whenever a creature attempts to magically detect poison you are carrying, the creature must succeed at a caster level check with a DC . On a failed check, that spell or magic ability fails to detect any poison you possess for the duration of the spell."
+    },
+    {
+      "key": "Verify",
+      "category": "General",
+      "name": "Verify",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Wasp Familiar",
+      "category": "General",
+      "name": "Wasp Familiar",
+      "description": "[redacted PI]"
+    }
+  ]
+}

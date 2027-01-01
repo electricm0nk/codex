@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": "Ingested or inhaled; Addiction major, Fortitude DC 18; +1d2 Str, -2 saves vs. illusions and mind-affecting effects, +2 on saves vs other drugs, reduces penalties of other drugs; 1 Con and 1 Wis damage",
+    "key": "Drug (Golden Pesh)",
+    "name": "Drug (Golden Pesh)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Drug.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "SPROP",
+        "value": "Ingested or inhaled; Addiction major, Fortitude DC 18; +1d2 Str, -2 saves vs. illusions and mind-affecting effects, +2 on saves vs other drugs, reduces penalties of other drugs; 1 Con and 1 Wis damage"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 155,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Drug (Golden Pesh)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

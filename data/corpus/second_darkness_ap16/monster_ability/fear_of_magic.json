@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Fear of Magic",
+    "delivery": "Extraordinary",
+    "description": "Deep crows are highly unnerved by magic (or seemingly magical) effects.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap16:monster_ability:fear_of_magic",
+    "name": "Fear of Magic",
+    "owners": [
+      "second_darkness_ap16:monster:deep_crow"
+    ],
+    "rename": null,
+    "source_page": "p.80",
+    "traits": [
+      "Weakness"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 8,
+    "record_key": "Fear of Magic"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

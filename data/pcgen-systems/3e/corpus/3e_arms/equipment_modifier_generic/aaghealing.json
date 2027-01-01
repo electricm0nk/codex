@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAGHEALING",
+    "name": "Healing (Greater)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAGHEALING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AAHEALING"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.67"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day as a free action the wearer can cast cure serious wounds on him/her self."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Healing Armor|TIMES=1|CASTERLEVEL=7|Cure Serious Wounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 43,
+    "record_key": "AAGHEALING"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Linnorm Hunter Retreat",
+    "category": "Combat",
+    "name": "Linnorm Hunter Retreat",
+    "description": "You and your animal companion have learned to cover each other in combat. When an ally with this feat uses Linnorm Hunter Style and hits a target with a melee attack, you can move 5 feet as an immediate action without provoking an attack of opportunity from that target.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Internal,Companion ~ Animal Companion],[PRECLASS:1,Companion=1]",
+      "PREABILITY:2,CATEGORY=FEAT,Linnorm Hunter Style,Dodge",
+      "PRETEXT:Dex 13, Cha 13",
+      "PREVARGTEQ:PreStatScore_CHA,13",
+      "PREVARGTEQ:PreStatScore_DEX,13",
+      "PRETOTALAB:4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 25,
+    "record_key": "Linnorm Hunter Retreat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

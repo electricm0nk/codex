@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Juju Man",
+    "name": "Juju Man",
+    "description": "You never have to roll for Incompatibility with medicines, regardless of your race.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=18"
+      },
+      {
+        "key": "DESC",
+        "value": "You never have to roll for Incompatibility with medicines, regardless of your race."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesfeats.lst",
+    "sha256": "cde27a03d1d6a60303a62b2471c33e3bf81ca767a6a1ebf4348604e7e0dbdf8f",
+    "line": 29,
+    "record_key": "Juju Man"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

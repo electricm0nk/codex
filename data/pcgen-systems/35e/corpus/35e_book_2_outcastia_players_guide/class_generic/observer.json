@@ -1,0 +1,182 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Observer",
+    "name": "Observer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Prestige.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.127"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 539,
+        "head": "CLASS:Observer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Alertness"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Diplomacy=2,Gather Information=4,Intimidate=4,Sense Motive=4"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Special: Must be recommended by a member in good standing of The Order of the Eye and then go on a quest to prove that they are virtuous enough for said post (the details of the quest are up to the CM)"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 541,
+        "head": "CLASS:Observer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Gather Information|Hide|Intimidate|Listen|Move Silently|Ride|Sense Motive|Spot|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 544,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Martial"
+          }
+        ]
+      },
+      {
+        "line": 545,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "ARMORPROF|ARMORTYPE=Heavy|ARMORTYPE=Light|ARMORTYPE=Medium"
+          }
+        ]
+      },
+      {
+        "line": 546,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "SHIELDPROF|Buckler|Shield (Heavy)|Shield (Light)|Tower Shield"
+          }
+        ]
+      },
+      {
+        "line": 548,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Criminal Awareness ~ Observer|Detect Evil ~ Observer"
+          }
+        ]
+      },
+      {
+        "line": 549,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|[redacted PI]'s Calling ~ Observer"
+          }
+        ]
+      },
+      {
+        "line": 550,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bane of Cerberus ~ Observer"
+          }
+        ]
+      },
+      {
+        "line": 552,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ObserverDetectEvilTimes|(CL+1)/2"
+          }
+        ]
+      },
+      {
+        "line": 554,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Observer Bonus Feat|CL/2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_prestige.lst",
+    "sha256": "f801d7a59fddf30598a19b4aa7d19fc478b2380b9a59c34366547d30b9fa5d8b",
+    "line": 537,
+    "record_key": "Observer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

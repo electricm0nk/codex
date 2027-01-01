@@ -1,0 +1,1 @@
+{"var":"v203b9188a5cf5ac4","label":"Bloodrager Bonus Spell L1 Lead Blades","declared_by":["elemental_masters_handbook:class_feature:bloodrager_bloodline_tracker"],"contributions":[{"rule_id":"elemental_masters_handbook:class_feature:crossblooded_bloodrager_bloodline_salamander","expr":{"Const":1},"bonus_type":{"name":"Boolean","mode":"Plain"},"when":"Always"}],"provenance":{}}

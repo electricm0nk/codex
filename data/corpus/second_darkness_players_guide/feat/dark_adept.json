@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dark Adept",
+    "category": "General",
+    "name": "Dark Adept",
+    "description": "You gain additional spell-like abilities from your heritage",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Drow ~ Spell-Like Abilities",
+      "PREMULT:1,[PRERACE:1,Drow%,RACESUBTYPE=Drow],[PREABILITY:1,CATEGORY=FEAT,Half-Drow Paragon]",
+      "PREPCLEVEL:MIN=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_feats.lst",
+    "sha256": "324ab76b321845b7630f3e46abe75c88b27e7864a795fe1a2a3a24aba2fe4a63",
+    "line": 9,
+    "record_key": "Dark Adept"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

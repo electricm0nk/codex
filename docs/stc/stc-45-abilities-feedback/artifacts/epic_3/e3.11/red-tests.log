@@ -1,0 +1,138 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+    Finished `test` profile [optimized] target(s) in 2m 20s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 13 tests
+test rules_core::damage_total::attack_ability_rule_tests::dervish_dance_puts_dexterity_on_a_scimitars_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::classically_trained_puts_dexterity_on_a_longswords_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::musketeer_instruction_puts_dexterity_on_a_rapiers_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::inspired_finesse_puts_dexterity_on_a_rapiers_attack ... FAILED
+test rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack ... FAILED
+
+failures:
+
+---- rules_core::damage_total::attack_ability_rule_tests::dervish_dance_puts_dexterity_on_a_scimitars_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::dervish_dance_puts_dexterity_on_a_scimitars_attack' (3840568) panicked at src/rules_core/damage_total.rs:3020:9:
+assertion `left == right` failed: Attack bonus with the equipped Scimitar: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- rules_core::damage_total::attack_ability_rule_tests::classically_trained_puts_dexterity_on_a_longswords_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::classically_trained_puts_dexterity_on_a_longswords_attack' (3840567) panicked at src/rules_core/damage_total.rs:2955:9:
+assertion `left == right` failed: Attack bonus with the equipped Longsword: base attack bonus (+0) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 0. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack' (3840569) panicked at src/rules_core/damage_total.rs:2995:9:
+assertion `left == right` failed: Attack bonus with the equipped Longbow: base attack bonus (+0) + governing ability modifier (+1) + weapon feats (+0) + nonproficiency penalty (-4) + size modifier (+0) = -3. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. Dexterity (+1) governs a weapon used at range. -4 nonproficiency penalty: nothing this character holds grants proficiency with this weapon -- neither a class grant nor Simple/Martial/Exotic Weapon Proficiency naming it. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 4
+
+---- rules_core::damage_total::attack_ability_rule_tests::sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack' (3840573) panicked at src/rules_core/damage_total.rs:2964:9:
+assertion `left == right` failed: Attack bonus with the equipped Sawtooth Sabre: base attack bonus (+0) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (-4) + size modifier (+0) = -4.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches' (3840575) panicked at src/rules_core/damage_total.rs:3032:9:
+assertion `left == right` failed: Attack bonus with the equipped Rapier: base attack bonus (+10) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 10. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 10
+ right: 18
+
+---- rules_core::damage_total::attack_ability_rule_tests::musketeer_instruction_puts_dexterity_on_a_rapiers_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::musketeer_instruction_puts_dexterity_on_a_rapiers_attack' (3840571) panicked at src/rules_core/damage_total.rs:2938:9:
+assertion `left == right` failed: Attack bonus with the equipped Rapier: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack' (3840572) panicked at src/rules_core/damage_total.rs:3008:9:
+assertion `left == right` failed: Attack bonus with the equipped Kama: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 5
+
+---- rules_core::damage_total::attack_ability_rule_tests::two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack' (3840576) panicked at src/rules_core/damage_total.rs:2947:9:
+assertion `left == right` failed: Attack bonus with the equipped Dagger: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack' (3840574) panicked at src/rules_core/damage_total.rs:2905:9:
+assertion `left == right` failed: Attack bonus with the equipped Rapier: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack' (3840566) panicked at src/rules_core/damage_total.rs:2921:9:
+assertion `left == right` failed: Attack bonus with the equipped Rapier: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty' (3840565) panicked at src/rules_core/damage_total.rs:3055:9:
+assertion `left == right` failed: Attack bonus with the equipped Longsword: base attack bonus (+11) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 11. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 12
+ right: 20
+
+---- rules_core::damage_total::attack_ability_rule_tests::inspired_finesse_puts_dexterity_on_a_rapiers_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::inspired_finesse_puts_dexterity_on_a_rapiers_attack' (3840570) panicked at src/rules_core/damage_total.rs:2930:9:
+assertion `left == right` failed: Attack bonus with the equipped Rapier: base attack bonus (+1) + governing ability modifier (+0) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 1. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. The character is proficient with this weapon (class grant or a Simple/Martial/Exotic Weapon Proficiency feat naming it), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 6
+
+---- rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack stdout ----
+
+thread 'rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack' (3840577) panicked at src/rules_core/damage_total.rs:2978:9:
+assertion `left == right` failed: Attack bonus with the equipped Longbow: base attack bonus (+2) + governing ability modifier (+1) + weapon feats (+0) + nonproficiency penalty (0) + size modifier (+0) = 3. No Weapon Focus or Greater Weapon Focus names this weapon, so no feat bonus applies to the attack roll. Dexterity (+1) governs a weapon used at range. The character is proficient with this weapon (Weapon and Armor Proficiency), so no nonproficiency penalty applies. Only the Focus feats reach this total -- the Specialization feats are damage and Improved Critical is threat range, both grounded separately. Separate from combat.baseline_melee_attack_bonus, which is the Melee number for the first melee weapon in hand.
+  left: 0
+ right: 4
+
+
+failures:
+    rules_core::damage_total::attack_ability_rule_tests::a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty
+    rules_core::damage_total::attack_ability_rule_tests::champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack
+    rules_core::damage_total::attack_ability_rule_tests::classically_trained_puts_dexterity_on_a_longswords_attack
+    rules_core::damage_total::attack_ability_rule_tests::dervish_dance_puts_dexterity_on_a_scimitars_attack
+    rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack
+    rules_core::damage_total::attack_ability_rule_tests::inspired_finesse_puts_dexterity_on_a_rapiers_attack
+    rules_core::damage_total::attack_ability_rule_tests::musketeer_instruction_puts_dexterity_on_a_rapiers_attack
+    rules_core::damage_total::attack_ability_rule_tests::replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack
+    rules_core::damage_total::attack_ability_rule_tests::sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack
+    rules_core::damage_total::attack_ability_rule_tests::swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack
+    rules_core::damage_total::attack_ability_rule_tests::swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches
+    rules_core::damage_total::attack_ability_rule_tests::two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack
+    rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack
+
+test result: FAILED. 0 passed; 13 failed; 0 ignored; 0 measured; 3296 filtered out; finished in 6.37s
+
+error: test failed, to rerun pass `--lib`
+AttributeError: module 'damage_ability_census' has no attribute 'APPLIED_ATTACK'. Did you mean: 'APPLIED_DAMAGE'?
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+FAILED (errors=1)

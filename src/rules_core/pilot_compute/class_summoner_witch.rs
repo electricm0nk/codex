@@ -1007,7 +1007,7 @@ pub(super) fn unmet_witch_prepared_spell_conditions(
     let total_per_day = witch_total_spells_per_day(witch_level, intelligence_modifier);
 
     for spell_id in &stored {
-        if witch_spell_list::witch_spell_level(spell_id).is_none() {
+        if crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:witch", spell_id).is_none() {
             unmet.push(format!(
                 "spell '{spell_id}' stored in the familiar is not on the real PF1 witch spell \
                  list"
@@ -1017,7 +1017,7 @@ pub(super) fn unmet_witch_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 10] = [0; 10];
     for spell_id in &prepared {
-        let Some(spell_level) = witch_spell_list::witch_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:witch", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 witch spell list"
             ));
@@ -1491,11 +1491,27 @@ pub(super) fn arcanist_base_spells_per_day(level: u8) -> [Option<i16>; 10] {
     }
 }
 
+/// ACG Arcanist Spells per Day (the slots, before the Intelligence bonus spells), as PCGen's
+/// `ArcanistCastLVL_n` states it with the bonus term taken out (`acg_abilities_class.lst:77`): a
+/// spell level opens at class level 1 (1st) or twice the spell level, with 2 slots, and gains 1 at
+/// each of the next two class levels. The 0 column is the cantrips prepared, cast at will. The
+/// Spells Prepared table is [`arcanist_base_spells_per_day`].
+pub(super) fn arcanist_spells_per_day(level: u8) -> [Option<i16>; 10] {
+    let mut row = arcanist_base_spells_per_day(level);
+    if row[0].is_none() {
+        return row;
+    }
+    for spell_level in 1..=9u8 {
+        let opens = if spell_level == 1 { 1 } else { 2 * spell_level };
+        row[usize::from(spell_level)] = (level >= opens).then(|| 2 + i16::from(level > opens) + i16::from(level > opens + 1));
+    }
+    row
+}
+
 /// Return the list of unmet conditions for this grounding's bounded
 /// prepared-spellbook posture. An empty list means the posture is fully
-/// supported: an Arcanist at a supported level, with at least one spell
-/// recorded (`AcquisitionMode::Known`) and at least one prepared today
-/// (`AcquisitionMode::Prepared`), every prepared spell already recorded,
+/// supported: an Arcanist at a supported level (its spellbook may be
+/// empty: blank spell lines, not a refusal), every prepared spell already recorded,
 /// and no spell level's prepared count exceeding that level's total slot
 /// budget (base table count + the Intelligence bonus). Mirrors
 /// `unmet_wizard_spellbook_conditions`'s own shape MINUS the school-
@@ -1532,14 +1548,7 @@ pub(super) fn unmet_arcanist_spellbook_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no arcanist spells recorded in the spellbook (AcquisitionMode::Known)".to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no arcanist spells prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty spellbook is a sheet with blank spell lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {
@@ -1642,8 +1651,8 @@ pub(super) fn ground_arcanist_prepared_spellbook(
         ),
     });
 
-    let base_spells_per_day = arcanist_base_spells_per_day(level);
-    for (spell_level, base_count) in base_spells_per_day.iter().enumerate() {
+    let prepared_table = arcanist_base_spells_per_day(level);
+    for (spell_level, base_count) in arcanist_spells_per_day(level).iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
         };
@@ -1656,14 +1665,21 @@ pub(super) fn ground_arcanist_prepared_spellbook(
             id: format!("class_spell.acg.arcanist.base_spells_per_day.spell_level_{spell_level}"),
             value: *base_count,
             detail: format!(
-                // Provenance (ingest tokens, demoted out of the rendered sheet line -- SD-35 AT-35-E6-003-SWEEP):
-                //   BONUS:VAR formulas, hand-evaluated, and legacy.aonprd.com's own printed table
-                //   -- both agree
                 "Arcanist level {level} base spells per day at spell level {spell_level}: \
-                 {base_count}, read directly from the PF1 Advanced Class Guide Arcanist class \
-                 table's spells-prepared row (verified against the raw corpus)"
+                 {base_count}, from the PF1 Advanced Class Guide Arcanist Spells per Day table \
+                 (the 0 level: the cantrips prepared, cast at will)"
             ),
         });
+        if let Some(prepared) = prepared_table[usize::from(spell_level)] {
+            explanations.push(ComputationExplanation {
+                id: format!("class_spell.acg.arcanist.spells_prepared.spell_level_{spell_level}"),
+                value: prepared,
+                detail: format!(
+                    "Arcanist level {level} spells prepared at spell level {spell_level}: \
+                     {prepared}, from the PF1 Advanced Class Guide Arcanist Spells Prepared table"
+                ),
+            });
+        }
         explanations.push(ComputationExplanation {
             id: format!(
                 "class_spell.acg.arcanist.intelligence_bonus_spells_per_day.spell_level_{spell_level}"
@@ -1974,14 +1990,7 @@ pub(super) fn unmet_warpriest_spellbook_conditions(
         .map(|s| s.spell_id.as_str())
         .collect();
 
-    if recorded.is_empty() {
-        unmet.push(
-            "no warpriest spells recorded in the spellbook (AcquisitionMode::Known)".to_owned(),
-        );
-    }
-    if prepared.is_empty() {
-        unmet.push("no warpriest spells prepared today (AcquisitionMode::Prepared)".to_owned());
-    }
+    // An empty spellbook is a sheet with blank spell lines, not a refusal.
 
     for spell_id in &prepared {
         if !recorded.contains(spell_id) {
@@ -2492,7 +2501,7 @@ pub(super) fn ground_or_block_warpriest_class_features(
                 .to_owned()
         } else {
             "This chosen Blessing type's own minor/major power content beyond the single \
-                 generically-resolved magnitude above (SD-36 Epic E PC4-1) remains unmodeled: \
+ generically-resolved magnitude above (PC4-1) remains unmodeled: \
                  the generic pass grounds one real per-member formula or bonus value, never \
                  the type's full minor-then-major power progression. This does not block an \
                  otherwise-valid posture for this Blessing choice"
@@ -2931,9 +2940,16 @@ pub(super) fn push_warpriest_other_features_deferred_diagnostic(
 /// `PanachePoints`, the start-of-day count this engine does not
 /// separately compute); its prose "your maximum panache increases by
 /// two" matches the token exactly.
-pub(super) fn swashbuckler_panache_max(charisma_modifier: i16, selected_feats: &[String]) -> i16 {
+///
+/// A race's favored class bonus to panache adds a quarter point per pick:
+/// `BONUS:VAR|Panache_Cap|floor(PanachePointsFavoredBonus/4)`
+/// (`acg_abilities_class.lst` line 1975), each pick raising
+/// `PanachePointsFavoredBonus` by 1 (the human's, `acg_abilities_race.lst`
+/// lines 283-284). `favored_bonus_picks` is that count.
+pub(super) fn swashbuckler_panache_max(charisma_modifier: i16, selected_feats: &[String], favored_bonus_picks: i16) -> i16 {
     charisma_modifier.max(1)
         + extra_resource_feat_bonus(selected_feats, EXTRA_PANACHE_FEAT_KEY, EXTRA_PANACHE_POINTS)
+        + favored_bonus_picks.max(0) / 4
 }
 
 /// PF1 Advanced Class Guide Swashbuckler Charmed Life uses per day:

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Recruits",
+    "category": "General",
+    "name": "Recruits",
+    "description": "Be they students, retainers, new recruits to your order, or neophyte members of your faith, you have access to a small set of dedicated servants. You gain a number of cohorts (as the Leadership feat) that represent NPCs you are responsible for instructing and overseeing. You have a number of such cohorts equal to half your character level. Unlike normal cohorts, these minor cohorts must be at least 4 levels lower than your character level. Since these students must spend most of their time studying and gaining experience, you can only have one minor cohort travel with you at a time (though they all gain experience at the same rate, as those not present are assumed to be studying and growing independently). Whenever you are in a major town or city, you may exchange your current minor cohort for a different member of your recruits. As minor cohorts are busy learning and studying the basics of their careers, those not traveling with you cannot engage in mundane or magical crafting or Profession checks. Minor cohorts not traveling with you can serve as managers for your holdings if you are using downtime rules (Ultimate Campaign 88). If a minor cohort dies, you take only a -1 penalty to your Leadership score. [Special] Recruits counts as the Leadership feat for purposes of prerequisites. A character cannot have both Leadership and Recruits. A character with Recruits that later qualifies for Leadership may exchange this feat for Leadership immediately upon qualifying (selecting one minor cohort to become a full cohort, while the rest move on).",
+    "prerequisites": [
+      "PREVARGTEQ:PreStatScore_CHA,13",
+      "PRELEVEL:MIN=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_feats.lst",
+    "sha256": "0a70e255e0294e262c62504b01d94f965b789837a46a11dffd6ce72584f0c9a1",
+    "line": 16,
+    "record_key": "Recruits"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

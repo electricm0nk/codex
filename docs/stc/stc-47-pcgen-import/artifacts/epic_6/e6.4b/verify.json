@@ -1,0 +1,6 @@
+{"sha_tested":"f719a8e6421a4834ebb302b7e7a286389b977a43","runs":[
+{"cmd":"cargo test --locked --bin codex-desktop -- <the three named tests>","exit":0,"line":"test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1571 filtered out","host":"local (door: test-01 held, test-02 sync failed no space)"},
+{"cmd":"cargo test --locked --bin codex-desktop choice_census -- --include-ignored --nocapture","exit":0,"line":"test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1572 filtered out; finished in 1514.26s","host":"local"},
+{"cmd":"cd apps/desktop/src-tauri && cargo test --locked --no-fail-fast","exit":0,"line":"test result: ok. 1344 passed; 0 failed; 230 ignored (bin); 0 'test result: FAILED' lines of 6 suites","host":"local"},
+{"cmd":"cargo clippy --locked --tests (desktop)","exit":0,"line":"Finished, no warnings","host":"local"},
+{"cmd":"cd apps/desktop && npm run typecheck && npm test","exit":0,"line":"231/231 test files passed.","host":"local"}]}

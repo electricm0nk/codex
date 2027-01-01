@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Extemporaneous Channeler ~ Withdraw Focus",
+    "name": "Withdraw Focus",
+    "class": "Extemporaneous Channeler",
+    "description": "An extemporaneous channeler can, as a standard action, shift any amount of focus from any number of implements back into herself as generic focus. Doing so costs her no loss of focus (other than what's lost due to her Fleeting Focus ability). Unlike expending focus normally, this shift can reduce the effect of a resonant power in the implement from which the mental focus was taken. This alters shift focus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extemporaneous Channeler ~ Withdraw Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OccultistClassFeatures.ExtemporaneousChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "An extemporaneous channeler can, as a standard action, shift any amount of focus from any number of implements back into herself as generic focus. Doing so costs her no loss of focus (other than what's lost due to her Fleeting Focus ability). Unlike expending focus normally, this shift can reduce the effect of a resonant power in the implement from which the mental focus was taken. This alters shift focus."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 79,
+    "record_key": "Extemporaneous Channeler ~ Withdraw Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Tobongo ~ Treespeech",
+    "delivery": "Extraordinary",
+    "description": "A tobongo has the ability to converse with plants as if subject to a continual Speak with Plants spell, and most plants greet it with an attitude of friendly or helpful.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "heart_of_the_jungle:monster_ability:tobongo_treespeech",
+    "name": "Treespeech",
+    "owners": [
+      "heart_of_the_jungle:monster:treant_tobongo"
+    ],
+    "rename": null,
+    "source_page": "p.61",
+    "traits": [
+      "Communicate"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 25,
+    "record_key": "Tobongo ~ Treespeech"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

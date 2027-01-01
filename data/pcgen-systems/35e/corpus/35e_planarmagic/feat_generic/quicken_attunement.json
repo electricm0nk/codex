@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:14Z",
+  "data": {
+    "key": "Quicken Attunement",
+    "name": "Quicken Attunement",
+    "description": "You require less time than normal to attune yourself to a new plane.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.PlanarMage"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Extra Attunement"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (The Planes)=12"
+      },
+      {
+        "key": "DESC",
+        "value": "You require less time than normal to attune yourself to a new plane."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/lions_den_press/secrets_of_the_planes/planar_magic/planarmagic_feats.lst",
+    "sha256": "5348769a5b579f5ff54f1488753e49b405411bae54515b0ac124008f84c640bc",
+    "line": 10,
+    "record_key": "Quicken Attunement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

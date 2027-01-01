@@ -1,0 +1,138 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Psionist (Alternate)",
+    "name": "Psionist (Alternate)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 191,
+        "head": "CLASS:Psionist (Alternate)",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Autohypnosis|Balance|Bluff|Concentration|TYPE=Craft|Diplomacy|Knowledge (Psionics)|Listen|Psicraft|Sense Motive|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psionist Alt ~ Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionistAltLvl|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsionicPowerPointsAlt|CL*var(\"PSPPowerPointsVariable\")|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psionist Alt ~ Bonus Language|Psionist Alt ~ Powers Known|Psionist Power Points"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionist Feat Choice|PsiBonusFeat"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PsiBonusLang|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Psionist Alt ~ Bonus Language"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Psicrystal Affinity"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsiBonusLang|CL/5"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PsiBonusFeat|CL/6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_base.lst",
+    "sha256": "3fd7a645dad29c1957e2ccc4b66b54467745d98281516e3fb29ffbe3bf57f938",
+    "line": 189,
+    "record_key": "Psionist (Alternate)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

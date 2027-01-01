@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:48:45Z",
+  "data": {
+    "key": "Suli ~ Elemental Assault",
+    "name": "Elemental Assault",
+    "description": "Once per day as a swift action, a suli can shroud her arms in acid, cold, electricity, or fire. This effect lasts for %1 rounds (1 round per level) and can be dismissed as a free action. Unarmed strikes with her arms or hands (or attacks with weapons held in those hands) deal +1d6 points of damage of the appropriate energy type.|Suli_ElementalAssault_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Suli ~ Elemental Assault"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Suli Racial Trait.Suli Racial Default.SpecialAttack.Special Attack.Special Ability.Supernatural"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,ABILITIES,Suli_ReplaceElementalAssault=True"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Suli_ElementalAssault_Duration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a swift action, a suli can shroud her arms in acid, cold, electricity, or fire. This effect lasts for %1 rounds (1 round per level) and can be dismissed as a free action. Unarmed strikes with her arms or hands (or attacks with weapons held in those hands) deal +1d6 points of damage of the appropriate energy type.|Suli_ElementalAssault_Duration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Suli_ElementalAssault_Duration|TL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_race.lst",
+    "sha256": "9c94e8eb45b4c2ddfc7405f106cd023c0824346134923cf79bab28e1aff88ebd",
+    "line": 8,
+    "record_key": "Suli ~ Elemental Assault"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

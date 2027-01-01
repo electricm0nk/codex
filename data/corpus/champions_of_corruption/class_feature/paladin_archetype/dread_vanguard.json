@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Paladin Archetype ~ Dread Vanguard",
+    "name": "Dread Vanguard",
+    "class": "Paladin Archetype",
+    "description": "Some antipaladins serve or ally themselves with villains who are bent on earthly conquest. They care nothing for the intricacies of divine spellcasting, but malevolent energy still surrounds them.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin Archetype ~ Dread Vanguard"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.AntipaladinArchetype.PaladinSpells.PaladinAuraOfSin"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Antipaladin=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Antipaladin Archetype ~ Dread Vanguard],[!PREABILITY:1,CATEGORY=Archetype,TYPE.AntipaladinSpells.AuraOfSin]"
+      },
+      {
+        "key": "DESC",
+        "value": "Some antipaladins serve or ally themselves with villains who are bent on earthly conquest. They care nothing for the intricacies of divine spellcasting, but malevolent energy still surrounds them."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Antipaladin Class Feature|AUTOMATIC|Dread Vanguard ~ Beacon of Evil|PRECLASS:1,Antipaladin=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Antipaladin Class Feature|AUTOMATIC|Dread Vanguard ~ Dark Emissary|PRECLASS:1,Antipaladin=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Antipaladin"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 12,
+    "record_key": "Paladin Archetype ~ Dread Vanguard"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

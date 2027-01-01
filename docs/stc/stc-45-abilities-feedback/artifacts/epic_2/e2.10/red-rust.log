@@ -1,0 +1,22 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/crates/codex-ingest)
+error[E0609]: no field `repeatable` on type `&abilities::AbilityOptionDto`
+   --> src/abilities.rs:560:117
+    |
+560 |         let repeatable = |id: &str| listed.options.iter().find(|o| o.id == id).unwrap_or_else(|| panic!("no {id}")).repeatable;
+    |                                                                                                                     ^^^^^^^^^^ unknown field
+    |
+    = note: available fields are: `id`, `label`, `pool`, `category`, `qualified` ... and 4 others
+
+error[E0560]: struct `abilities::AbilityOptionDto` has no field named `repeatable`
+   --> src/print/blocks/abilities.rs:119:13
+    |
+119 |             repeatable: false,
+    |             ^^^^^^^^^^ `abilities::AbilityOptionDto` does not have this field
+    |
+    = note: all struct fields are already assigned
+
+Some errors have detailed explanations: E0560, E0609.
+For more information about an error, try `rustc --explain E0560`.
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 2 previous errors

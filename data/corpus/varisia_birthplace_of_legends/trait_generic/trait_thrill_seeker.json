@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:38Z",
+  "data": {
+    "key": "Trait ~ Thrill Seeker",
+    "name": "Thrill Seeker",
+    "description": "You've grown up in or around Sandpoint and are the heir to your family's modest farm, shop, or fishing boat, but you've always dreamed of more. Searching for a taste of excitement, you've come into town to participate in this year's Swallowtail festival. The thrill of danger grants you an additional +5 feet of movement during the first round of any combat. Additionally, you begin play with three star candle fireworks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Thrill Seeker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Thrill Seeker],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You've grown up in or around Sandpoint and are the heir to your family's modest farm, shop, or fishing boat, but you've always dreamed of more. Searching for a taste of excitement, you've come into town to participate in this year's Swallowtail festival. The thrill of danger grants you an additional +5 feet of movement during the first round of any combat. Additionally, you begin play with three star candle fireworks."
+      },
+      {
+        "key": "KIT",
+        "value": "1|Thrill Seeker"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+%1ft movement during the first round of any combat|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities.lst",
+    "sha256": "807d0d7405744c9b5c61ccb6044ff158dd4b7f11ec6e5ae21bfca79cce3f1766",
+    "line": 10,
+    "record_key": "Trait ~ Thrill Seeker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "member_types": [
+      "Novitiate"
+    ],
+    "key": "Divine Heritage",
+    "name": "Divine Heritage",
+    "description": "You have divine spellcasting abilities in your background, such as a saint in your family tree, or you have had a divine experience, revelation, or epiphany which has left you with modest divine abilities",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have divine spellcasting abilities in your background, such as a saint in your family tree, or you have had a divine experience, revelation, or epiphany which has left you with modest divine abilities"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Heritage|3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats_mod.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "ShadowkindHuman.Novitiate"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have divine spellcasting abilities in your background, such as a saint in your family tree, or you have had a divine experience, revelation, or epiphany which has left you with modest divine abilities"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaOccupationsandFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Heritage|3"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShadowkindHuman.Novitiate"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_feats.lst",
+    "sha256": "e0219a55752497a559811f96e45a44a60eaf66089135dbbfec304b7523232490",
+    "line": 61,
+    "record_key": "Divine Heritage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

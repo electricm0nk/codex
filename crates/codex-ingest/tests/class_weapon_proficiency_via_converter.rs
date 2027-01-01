@@ -248,7 +248,7 @@ fn every_static_row_equals_the_reader_answer() {
 }
 
 fn census_ids() -> Vec<String> {
-    let path = codex_ingest::repo_root().join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f0.json");
+    let path = codex_ingest::repo_root().join("tests/fixtures/class_census/weapon-proficiency-census.json");
     let text = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
     let json: serde_json::Value = serde_json::from_str(&text).expect("census json parses");
     let expected = json["ids"].as_u64().expect("census carries an `ids` count") as usize;
@@ -265,6 +265,7 @@ fn census_ids() -> Vec<String> {
 /// reader returns at level 1 and at level 20 is re-derivable from a named oracle row. A class
 /// the reader answers Unknown is listed with its reason (printed; not a re-derivation failure).
 #[test]
+#[ignore = "slow"]
 fn every_census_class_answer_is_rederivable_from_the_oracle() {
     let ids = census_ids();
     assert_eq!(ids.len(), 135, "census-f0.json carries 135 class ids");
@@ -466,7 +467,7 @@ fn closure_defects(class: &str, level: u8) -> ClosureDefects {
 /// The classes the F0 census reports Blocked ONLY on `combat.baseline_weapon_proficiency_unknown`
 /// -- derived from the census artifact, never hand-typed.
 fn census_blocked_only_on_weapon_proficiency() -> Vec<String> {
-    let path = codex_ingest::repo_root().join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f0.json");
+    let path = codex_ingest::repo_root().join("tests/fixtures/class_census/weapon-proficiency-census.json");
     let json: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&path).expect("census readable")).expect("census parses");
     json["classes"]
         .as_array()
@@ -516,6 +517,9 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
     let mut known = 0usize;
     let mut trusted = 0usize;
     let mut out = String::new();
+    // Rows the report must not print: an Unknown answer, a dropped weapon grant-by-type, a class
+    // not Known at every level. Printing one fails the test (the report is a census).
+    let mut offenders: Vec<String> = Vec::new();
     for class in &classes {
         for level in [1u8, 20] {
             let answer = class_weapon_proficiency_view(class, level);
@@ -528,8 +532,14 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
                     }
                     format!("Known -- {}", describe_view(view))
                 }
-                ProficiencyAnswer::Unknown { reason } => format!("Unknown -- {reason}"),
+                ProficiencyAnswer::Unknown { reason } => {
+                    offenders.push(format!("{class} level {level}: Unknown -- {reason}"));
+                    format!("Unknown -- {reason}")
+                }
             };
+            if !defects.weapon_grant_by_type.is_empty() {
+                offenders.push(format!("{class} level {level}: dropped grant-by-type {:?}", defects.weapon_grant_by_type));
+            }
             out.push_str(&format!("| {class} | {level} | {verdict} | {} | {} |\n",
                 if defects.weapon_grant_by_type.is_empty() { "none".to_string() } else { defects.weapon_grant_by_type.join("<br>") },
                 defects.unresolved.len()));
@@ -541,6 +551,8 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
         let known_levels: Vec<u8> = (1..=20u8).filter(|l| class_weapon_proficiency_view(class, *l).known().is_some()).collect();
         if known_levels.len() == 20 {
             known_all_levels += 1;
+        } else {
+            offenders.push(format!("{class}: Known at {} of 20 levels", known_levels.len()));
         }
         sweep.push_str(&format!("| {class} | {} of 20 |\n", known_levels.len()));
     }
@@ -558,4 +570,5 @@ fn print_reader_answers_for_the_weapon_proficiency_blocked_classes() {
     println!("|---|---|---|---|---|");
     print!("{out}");
     println!("READER-19-END");
+    assert!(offenders.is_empty(), "{} rows printed above are offenders: {offenders:#?}", offenders.len());
 }

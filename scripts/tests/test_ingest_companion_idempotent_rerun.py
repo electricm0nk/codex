@@ -40,7 +40,7 @@ _spec.loader.exec_module(ic)
 
 class IdempotentRerunTest(unittest.TestCase):
     def setUp(self):
-        self.scratch = pathlib.Path(tempfile.gettempdir()) / "codex_sd32_ingest_companion_rerun_test"
+        self.scratch = pathlib.Path(tempfile.gettempdir()) / "codex_ingest_companion_rerun_test"
         shutil.rmtree(self.scratch, ignore_errors=True)
         self.scratch.mkdir(parents=True)
 

@@ -1,0 +1,3 @@
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_corpus_weapon ... ok
+test rules_core::pilot_compute_corpus::iterative_attack_row_tests::iterative_attacks_follow_the_base_attack_bonus_for_a_table_weapon ... ok
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 3263 filtered out; finished in 16.31s

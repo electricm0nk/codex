@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Soulless",
+    "name": "Soulless",
+    "description": "Through some unforeseen catastrophe, you no longer have a soul inhabiting your body.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must face a powerful (15 CR+) noncorporeal creature in combat, which reduces you below half your hit points. Alternately, some powerful creature must somehow earn more claim to your soul than you have."
+      },
+      {
+        "key": "DESC",
+        "value": "Through some unforeseen catastrophe, you no longer have a soul inhabiting your body."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.140"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 37,
+    "record_key": "Soulless"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

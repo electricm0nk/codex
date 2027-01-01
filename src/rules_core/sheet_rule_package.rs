@@ -39,6 +39,7 @@
 use std::path::Path;
 use std::sync::OnceLock;
 
+use crate::rules_core::game_system::GameSystem;
 use crate::rules_core::corpus_loader;
 use crate::rules_core::sheet_rule::SheetRulePackage;
 use crate::support::paths::repo_root;
@@ -79,6 +80,89 @@ pub fn load_package_from(root: &Path) -> Result<SheetRulePackage, String> {
 pub fn package() -> &'static Result<SheetRulePackage, String> {
     static PACKAGE: OnceLock<Result<SheetRulePackage, String>> = OnceLock::new();
     PACKAGE.get_or_init(|| load_package_from(&repo_root()))
+}
+
+/// This checkout's (or the packaged app's) renamed-id table of `system`'s package
+/// (`<sheet_rules>/_id_aliases.json`, [`crate::rules_core::sheet_rule::SheetRulePackage::renamed_slug`]),
+/// read alone and once: the character-record readers that hold no package use it. Empty when the
+/// file is absent or the system has no package.
+fn renamed_table(system: GameSystem) -> &'static std::collections::BTreeMap<u64, String> {
+    type Table = OnceLock<std::collections::BTreeMap<u64, String>>;
+    static RENAMED: [Table; GameSystem::ALL.len()] = [const { Table::new() }; GameSystem::ALL.len()];
+    RENAMED[system.index()].get_or_init(|| {
+        let Some(dir) = system.sheet_rules_relative() else { return Default::default() };
+        let path = repo_root().join(dir).join(crate::rules_core::sheet_rule::RENAMED_IDS_FILE);
+        let written = std::fs::read_to_string(path).ok().and_then(|text| serde_json::from_str(&text).ok()).unwrap_or_default();
+        crate::rules_core::sheet_rule::renamed_table_of(written)
+    })
+}
+
+/// The slug a `system` character record's `kind` slug names now: the neutral slug of a record
+/// renamed because its name is product identity, else `slug` itself. An old save loads through it.
+pub fn current_slug(system: GameSystem, kind: &str, slug: &str) -> String {
+    renamed_table(system).get(&crate::rules_core::sheet_rule::renamed_id_hash(kind, slug)).cloned().unwrap_or_else(|| slug.to_string())
+}
+
+/// A Pathfinder `"class:<slug>"` id as it names the class now ([`current_slug`]); any other string as it is.
+pub fn current_class_id(class_id: &str) -> String {
+    match class_id.strip_prefix("class:") {
+        Some(slug) => format!("class:{}", current_slug(GameSystem::Pathfinder1e, "class", slug)),
+        None => class_id.to_string(),
+    }
+}
+
+/// A saved character's ids as they name the records now: an old save's record renamed since (its
+/// name is product identity) by its new id, on every load path. Pathfinder: the class ids (the
+/// prestige class features compare the id itself; the other picks are read through [`current_rule_id`]).
+/// Starfinder: every `book:kind:slug` id the record holds, which its readers compare as they are.
+pub fn renamed_ids_to_current(system: GameSystem, input: &mut crate::rules_core::character_input::CharacterInput) {
+    let chosen = &mut input.chosen;
+    if system == GameSystem::Pathfinder1e {
+        let current = |class_id: &mut String| {
+            let old = crate::rules_core::sheet_rule::id_slug(class_id);
+            let new = current_slug(system, "class", &old);
+            if new != old {
+                *class_id = format!("class:{new}");
+            }
+        };
+        chosen.class_levels.iter_mut().for_each(|c| current(&mut c.class_id));
+        chosen.spells_selected.iter_mut().for_each(|s| current(&mut s.source_class_id));
+        return;
+    }
+    let current = |id: &mut String| *id = current_rule_id(system, id);
+    current(&mut chosen.race_id);
+    chosen.class_levels.iter_mut().for_each(|c| current(&mut c.class_id));
+    chosen.selected_feats.iter_mut().for_each(current);
+    chosen.selected_traits.iter_mut().for_each(current);
+    for selection in &mut chosen.equipment_selections {
+        current(&mut selection.item_id);
+        selection.applied_modifiers.iter_mut().for_each(current);
+    }
+    for choice in &mut chosen.selected_choices {
+        current(&mut choice.choice_set_id);
+        current(&mut choice.selection_id);
+    }
+    for spell in &mut chosen.spells_selected {
+        current(&mut spell.spell_id);
+        current(&mut spell.source_class_id);
+    }
+    chosen.ability_selections.iter_mut().for_each(|pick| current(&mut pick.record_key));
+}
+
+/// The rule id a `system` character record's `book:kind:slug[#suffix]` names now ([`current_slug`]).
+pub fn current_rule_id(system: GameSystem, id: &str) -> String {
+    let (book, kind, old) = crate::rules_core::sheet_rule::split_rule_id(id);
+    if kind.is_empty() || old.is_empty() {
+        return id.to_string();
+    }
+    let new = current_slug(system, kind, old);
+    if new == old {
+        return id.to_string();
+    }
+    match id.split_once('#') {
+        Some((_, suffix)) => format!("{book}:{kind}:{new}#{suffix}"),
+        None => format!("{book}:{kind}:{new}"),
+    }
 }
 
 /// SD-36 F3c4: the character's legacy Path-A picks (`choice:<pool> -> <ns>:<member>`) linked to

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Lashar",
+    "name": "Lashar",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Emotion,Evil,Law,War|PREALIGN:LN,LE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|A flaming orange orb or the profile of a bat."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Black Goddess, Burning Orb, Queen of Bats, Twofaced Goddess."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Despots, rapists, murderers, demon worshippers, cultists, and the nasty and brutish."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Flail|Flail (Heavy)"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ],
+    "description": "Lesser Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "31ccb183d8bed36ea4186e6295e447568396e1bcf6c8241e29f0aaff2eb97522",
+    "line": 57,
+    "record_key": "Lashar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

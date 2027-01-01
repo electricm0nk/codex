@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Inner Fire ~ Dragonfire",
+    "name": "Way of Inner Fire / Dragonfire",
+    "description": "(+6 CP, requires Shaping). Dragonfire enables a character to convert spell levels into flame attacks, shields of energy, and the channeling of raw magical power into other beings or items as a Standard Action. Attacks do 1d6 fire damage/spell level sacrificed to a 30' radius area or 2d6/spell level to a single target. Shields cancel a total of 4 points of damage per spell level sacrificed; a character may leave a shield up and do other things, but it lasts only 1 round per spell level. Shields may be used on other characters at ranges of up to 120 feet, provided that the user can see them. Channeling energy into creatures and objects is on a 1-to-1 basis. Characters converting spells for this purpose can only sacrifice one spell, regardless of how many levels it has, per round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Inner Fire ~ Dragonfire"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofInnerFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaping"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Shaping). Dragonfire enables a character to convert spell levels into flame attacks, shields of energy, and the channeling of raw magical power into other beings or items as a Standard Action. Attacks do 1d6 fire damage/spell level sacrificed to a 30' radius area or 2d6/spell level to a single target. Shields cancel a total of 4 points of damage per spell level sacrificed; a character may leave a shield up and do other things, but it lasts only 1 round per spell level. Shields may be used on other characters at ranges of up to 120 feet, provided that the user can see them. Channeling energy into creatures and objects is on a 1-to-1 basis. Characters converting spells for this purpose can only sacrifice one spell, regardless of how many levels it has, per round."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 445,
+    "record_key": "Way of Inner Fire ~ Dragonfire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

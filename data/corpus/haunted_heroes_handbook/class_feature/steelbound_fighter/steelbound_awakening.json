@@ -1,0 +1,77 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Steelbound Fighter ~ Steelbound Awakening",
+    "name": "Steelbound Awakening",
+    "class": "Fighter",
+    "description": "One non-intelligent weapon carried by the steelbound fighter becomes possessed by the latent spiritual energies that cling to his soul, transforming that weapon into an intelligent weapon. The weapon must be of the type the fighter chose at 1st level as his steelbound weapon. The steelbound weapon grants its wielder Alertness as a bonus feat as long as the weapon is wielded. A steelbound fighter gains a +%1 bonus on attack rolls and damage rolls with his steelbound weapon. A steelbound weapon gains Intelligence, Wisdom, and Charisma scores of 10 when it awakens, and has the same alignment as its wielder. It communicates via empathy, and has senses that extend 30 feet. It has 5 ranks in a skill of the steelbound fighter’s choice.|SteelboundBonus &nl; At 9th level, the steelbound weapon’s ability scores increase to 12 and it gains the ability to speak in its wielder’s native tongue. The weapon gains the ability to cast a 3rd-level spell once per day (the choice of the spell is made by the steelbound fighter, but is subject to approval, and once chosen, it can’t be changed), with a caster level equal to the steelbound fighter’s level. The spell’s save DC is based off of the item’s Charisma.|PRECLASS:1,Fighter=9 &nl; At 13th level, the steelbound weapon’s ability scores increase to 14 and its senses extend to 120 feet. The weapon gains a special purpose of the steelbound fighter’s choice (subject to GM approval).|PRECLASS:1,Fighter=13 &nl; At 17th level, the steelbound weapon’s ability scores increase to 16 and it gains telepathy as well as darkvision with a range of 60 feet. The weapon can now use its spell-like ability three times a day, and can select a second 3rd-level spell that it can use once per day.|PRECLASS:1,Fighter=17 &nl; A steelbound fighter transfers the effects of his steelbound awakening to a new weapon of the proper type automatically after carrying that weapon on his person for 24 hours, but can have only one weapon under the effects of steelbound awakening at any given time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Steelbound Fighter ~ Steelbound Awakening"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Feature.SteelboundFighterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SteelboundBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "One non-intelligent weapon carried by the steelbound fighter becomes possessed by the latent spiritual energies that cling to his soul, transforming that weapon into an intelligent weapon. The weapon must be of the type the fighter chose at 1st level as his steelbound weapon. The steelbound weapon grants its wielder Alertness as a bonus feat as long as the weapon is wielded. A steelbound fighter gains a +%1 bonus on attack rolls and damage rolls with his steelbound weapon. A steelbound weapon gains Intelligence, Wisdom, and Charisma scores of 10 when it awakens, and has the same alignment as its wielder. It communicates via empathy, and has senses that extend 30 feet. It has 5 ranks in a skill of the steelbound fighter’s choice.|SteelboundBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 9th level, the steelbound weapon’s ability scores increase to 12 and it gains the ability to speak in its wielder’s native tongue. The weapon gains the ability to cast a 3rd-level spell once per day (the choice of the spell is made by the steelbound fighter, but is subject to approval, and once chosen, it can’t be changed), with a caster level equal to the steelbound fighter’s level. The spell’s save DC is based off of the item’s Charisma.|PRECLASS:1,Fighter=9"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 13th level, the steelbound weapon’s ability scores increase to 14 and its senses extend to 120 feet. The weapon gains a special purpose of the steelbound fighter’s choice (subject to GM approval).|PRECLASS:1,Fighter=13"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; At 17th level, the steelbound weapon’s ability scores increase to 16 and it gains telepathy as well as darkvision with a range of 60 feet. The weapon can now use its spell-like ability three times a day, and can select a second 3rd-level spell that it can use once per day.|PRECLASS:1,Fighter=17"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; A steelbound fighter transfers the effects of his steelbound awakening to a new weapon of the proper type automatically after carrying that weapon on his person for 24 hours, but can have only one weapon under the effects of steelbound awakening at any given time."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Alertness"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SteelboundBonus|1+(FighterLVL>=9)+(FighterLVL>=13)+(FighterLVL>=17)+(FighterLVL>=20)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 49,
+    "record_key": "Steelbound Fighter ~ Steelbound Awakening"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

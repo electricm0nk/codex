@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Heroic Path (Fellhunter)",
+    "name": "Heroic Path (Fellhunter)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fellhunter Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "LEVEL",
+        "value": "20:SAB:Grave Severance (Su)"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DisruptingAttackTimes|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sense the Dead|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Touch of the Living|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Unseen to Undead|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Disrupting Attack|PREPCLEVEL:MIN=6"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_templates_heroic_paths.lst",
+    "sha256": "bcae331a5e6e7c1bce0e1b05fd64746a272658245047c589a3dcdba601c6110e",
+    "line": 42,
+    "record_key": "Heroic Path (Fellhunter)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

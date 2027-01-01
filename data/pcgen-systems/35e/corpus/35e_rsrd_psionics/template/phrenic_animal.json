@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Phrenic (Animal)",
+    "name": "Phrenic (Animal)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicMonsters"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Animal"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Augmented Animal"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_templates.lst",
+    "sha256": "4ede13ac5f0eddf83b89386fac26a4c916a1061abc98fe312e18095bee00cb44",
+    "line": 18,
+    "record_key": "Phrenic (Animal)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

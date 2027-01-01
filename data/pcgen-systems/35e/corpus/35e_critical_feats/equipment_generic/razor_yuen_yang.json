@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Razor (Yuen Yang)",
+    "name": "Razor (Yuen Yang)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Yuen Yang Razor"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Razor (Yuen Yang)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Exotic.Light.Piercing.Slashing.Rending"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|PREEQUIP:2,Razor (Yuen Yang),Razor (Yuen Yang)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_equipment_weapons.lst",
+    "sha256": "3e210540f5a4b34c3f0d8040c286b9bcea78869ea532c4836e46961c1dc688a0",
+    "line": 29,
+    "record_key": "Razor (Yuen Yang)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

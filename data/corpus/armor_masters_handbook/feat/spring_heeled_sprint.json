@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Spring-Heeled Sprint",
+    "category": "Combat",
+    "name": "Spring-Heeled Sprint",
+    "description": "You can move quickly without sacrificing your offense. While using Spring-Heeled Style, you can move up to twice your speed when using the Shot on the Run or Spring Attack feats",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Dodge,Mobility,Spring-Heeled Style",
+      "PREABILITY:1,CATEGORY=FEAT,Shot on the Run,Spring Attack",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Light)",
+      "PRETOTALAB:7",
+      "PREVARGTEQ:PreStatScore_DEX,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 31,
+    "record_key": "Spring-Heeled Sprint"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

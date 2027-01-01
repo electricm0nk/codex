@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The token-coverage ledger -- SD-35 `AT-35-E2-004`
-(`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
+(`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`), enforcing
 `decisions.md` §8 (every figure states its denominator) and `§9` L9 (sum the
 piles, always). From this cycle on the remainder is named by token type.
 
@@ -45,7 +45,7 @@ nothing here special-cases an empty refusal set.
 
 What it writes
 --------------
-    docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
+    docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-coverage.json
 
 re-derived whole, byte-identical for identical inputs (no timestamp, no HEAD
 sha). Per token type: `carrying` (all statuses) / `carrying_non_done`,
@@ -115,6 +115,7 @@ Modes
 
 import argparse
 import collections
+import glob
 import json
 import os
 import sys
@@ -124,10 +125,14 @@ sys.path.insert(0, os.path.join(REPO_ROOT, "scripts"))
 import completion_atlas as _atlas  # noqa: E402  (the partition is the atlas's, not a copy)
 
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.json")
+# The units of the books added through the book table: the converter's population is this file's units
+# beside the main inventory's.
+ADDED_INVENTORY_PATH = os.path.join(REPO_ROOT, "docs", "work-inventory.pathfinder-1e-added.json")
 PACKAGE_DIR = os.path.join(REPO_ROOT, "data", "sheet_rules")
-BUNDLE_DIR = os.path.join(REPO_ROOT, "docs", "release", "SD-35-corpus-sheet-completion")
-TABLE_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-mapping", "mapping-table.v1.json")
-OUT_PATH = os.path.join(BUNDLE_DIR, "artifacts", "epic-2-sheet-rule", "token-coverage.json")
+CORPUS_DIR = os.path.join(REPO_ROOT, "data", "corpus")
+TOKEN_MAPPING_DIR = os.path.join(REPO_ROOT, "data", "token_mapping")
+TABLE_PATH = os.path.join(TOKEN_MAPPING_DIR, "mapping-table.v1.json")
+OUT_PATH = os.path.join(TOKEN_MAPPING_DIR, "token-coverage.json")
 
 TOKEN_LESS = "token-less"
 SCHEMA = "token-coverage.v1"
@@ -411,8 +416,7 @@ def derive(inventory, census, refused, report, table, package_dir=None):
     return ledger, check
 
 
-SF_CENSUS_PATH = os.path.join(REPO_ROOT, "docs", "release", "SD-37-starfinder-1e", "artifacts", "epic_3",
-                              "formula-system", "sf-formula-census.json")
+SF_CENSUS_PATH = os.path.join(REPO_ROOT, "tests", "fixtures", "starfinder", "formula-census.json")
 SF_TOKEN_HEADS = ("MODIFY:", "MODIFYOTHER:")
 SF_OUTSIDE_REASON = ("not in a registered book: its file is outside every .pcc in "
                      "system_books::BOOK_PCCS (the licence exclusions, EXCLUDED_BOOK_PCCS)")
@@ -509,6 +513,50 @@ def _sf_verdict(check):
     return f"FAIL_{check.failures[0][0]}"
 
 
+def with_added_units(inventory, added):
+    """The inventory with the added books' units appended (the converter's population is both)."""
+    return dict(inventory, units=(inventory.get("units") or []) + (added.get("units") or []))
+
+
+def with_favored_class_bonus_units(inventory, corpus_dir):
+    """The inventory with the converter's race-alternate favored class bonus records appended. The work
+    inventory leaves those rows out; the converter (`favored_class_bonus_records`,
+    `crates/codex-ingest/src/pcgen_import/sheet_rule/mod.rs`) converts each corpus
+    `<book>/race_trait_generic/*.json` record with a `TYPE` segment `FavoredClassBonus` that no unit holds
+    as `<book>:race_trait:<file stem>`, so they are population too."""
+    held = {u["id"] for u in inventory.get("units") or []}
+    extra = []
+    for path in sorted(glob.glob(os.path.join(corpus_dir, "*", "race_trait_generic", "*.json"))):
+        book, stem = os.path.basename(os.path.dirname(os.path.dirname(path))), os.path.splitext(os.path.basename(path))[0]
+        uid = f"{book}:race_trait:{stem}"
+        if uid in held:
+            continue
+        rec = _load_json(path, "corpus record")
+        tokens = (rec.get("data") or {}).get("raw_tokens") or []
+        if any(t.get("key") == "TYPE" and "FavoredClassBonus" in str(t.get("value") or "").split(".") for t in tokens):
+            extra.append({"id": uid, "book": book, "kind": "race_trait", "name": (rec.get("data") or {}).get("name")})
+    return dict(inventory, units=(inventory.get("units") or []) + extra)
+
+
+def renamed_id_key(kind, slug):
+    """`renamed_id_key` of `src/rules_core/sheet_rule.rs`: FNV-1a 64 of `kind:slug`, 16 hex digits."""
+    h = 0xCBF29CE484222325
+    for b in f"{kind}:{slug}".encode("utf-8"):
+        h = ((h ^ b) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return f"{h:016x}"
+
+
+def with_renamed_ids(inventory, aliases):
+    """The inventory with each unit under the id its rule carries. The converter ships a unit whose name is
+    product identity under a neutral slug and writes `_id_aliases.json` (old key -> new slug); the inventory
+    keeps the old id (as `inventory_ids_by_kind` in `crates/codex-ingest/tests/sheet_rule_convert_gate.rs`)."""
+    def renamed(unit):
+        parts = unit["id"].split(":", 2)
+        new = aliases.get(renamed_id_key(parts[1], parts[2])) if len(parts) == 3 else None
+        return dict(unit, id=f"{parts[0]}:{parts[1]}:{new}") if new else unit
+    return dict(inventory, units=[renamed(u) for u in inventory.get("units") or []])
+
+
 def _render(ledger):
     return (json.dumps(ledger, indent=1, ensure_ascii=False, sort_keys=False) + "\n").encode("utf-8")
 
@@ -517,10 +565,12 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--check", action="store_true", help="also fail when the committed ledger is stale")
     parser.add_argument("--inventory", default=INVENTORY_PATH)
+    parser.add_argument("--added-inventory", default=None, help="units of the added books (default: the added inventory beside --inventory's default)")
     parser.add_argument("--package", default=PACKAGE_DIR)
+    parser.add_argument("--corpus", default=None, help="corpus root for the favored class bonus records (default: data/corpus beside --inventory's default)")
     parser.add_argument("--table", default=TABLE_PATH)
     parser.add_argument("--out", default=OUT_PATH)
-    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger (SD-37 E3.2)")
+    parser.add_argument("--sf-formula", action="store_true", help="the Starfinder formula-system ledger")
     parser.add_argument("--sf-census", default=SF_CENSUS_PATH)
     parser.add_argument("--sf-root", default=None, help="PCGen data/ root (default $PCGEN_CORPUS_ROOT, else $PCGEN_REPO_DIR/data)")
     args = parser.parse_args(argv)
@@ -530,6 +580,15 @@ def main(argv=None):
 
     try:
         inventory = _load_json(args.inventory, "inventory")
+        added_path = args.added_inventory or (ADDED_INVENTORY_PATH if args.inventory == INVENTORY_PATH else None)
+        if added_path and os.path.exists(added_path):
+            inventory = with_added_units(inventory, _load_json(added_path, "added inventory"))
+        corpus_dir = args.corpus or (CORPUS_DIR if args.inventory == INVENTORY_PATH else None)
+        if corpus_dir:
+            inventory = with_favored_class_bonus_units(inventory, corpus_dir)
+        aliases_path = os.path.join(args.package, "_id_aliases.json")
+        if os.path.exists(aliases_path):
+            inventory = with_renamed_ids(inventory, _load_json(aliases_path, "renamed ids"))
         census = _load_json(os.path.join(args.package, "_tokens.json"), "token census")
         refused = _load_json(os.path.join(args.package, "_refused.json"), "refusal report")
         report = _load_json(os.path.join(args.package, "_report.json"), "converter report")

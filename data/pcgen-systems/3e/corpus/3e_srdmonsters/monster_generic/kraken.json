@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:25Z",
+  "data": {
+    "key": "Kraken",
+    "name": "Kraken",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,20"
+      },
+      {
+        "key": "FACE",
+        "value": "20,40"
+      },
+      {
+        "key": "REACH",
+        "value": "100"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|24"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|10"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Concentration|Knowledge (Geology)|Knowledge (Nature)|Listen|Search|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Aquan"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Constrict|Improved Grab|Ink Cloud|Jet"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "HANDS",
+        "value": "9"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Piercing.Slashing,*2,2d8|Arms,Weapon.Natural.Melee.Bludgeoning,*6,1d6|Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,1,4d6"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Magical Beast:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Magical Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "32,60"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersijk"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=9|Control Weather,22|Control Winds,20|Dominate Animal,18|Resist Elements,17"
+      },
+      {
+        "key": "KIT",
+        "value": "1|NE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/monsters/srd_races_ikl.lst",
+    "sha256": "cc4c40d5defbb65b50e45eddb9b78f5c5b8fec74fe7a66a4e0fe3a6cd92295ba",
+    "line": 10,
+    "record_key": "Kraken"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shadow ~ Unchained Eidolon LVL16",
+    "delivery": null,
+    "description": "At 16th level, shadow eidolons' damage reduction increases to DR 10/magic and they gain the spell resistance evolution.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl16",
+    "name": "Eidolon Progession Lv.16",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "ShadowLVL16"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 22,
+    "record_key": "Shadow ~ Unchained Eidolon LVL16"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

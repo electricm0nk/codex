@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Empathic Bonding ~ Wing Jockey",
+    "name": "Empathic Bonding",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Empathic Bonding ~ Wing Jockey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EmpathicBonding|0"
+      },
+      {
+        "key": "DESC",
+        "value": " +%%|EmpathicBonding"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EmpathicBonding|CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_abilities_class.lst",
+    "sha256": "cdb39bf3545c4aafdf88a00deaa910bfdeb58f6c00d3cb086f9c4a631b8adbd4",
+    "line": 8,
+    "record_key": "Empathic Bonding ~ Wing Jockey"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

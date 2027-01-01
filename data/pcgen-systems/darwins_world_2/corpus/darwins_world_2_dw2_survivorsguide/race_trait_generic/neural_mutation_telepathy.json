@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Neural Mutation - Telepathy",
+    "name": "Neural Mutation - Telepathy",
+    "description": "You have %1 uses available for 'Telepathy' feats (range: %2'); +%3 to Bluff, Diplomacy, and other interaction skills",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "teepUses|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "teepRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "teepBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have %1 uses available for 'Telepathy' feats (range: %2'); +%3 to Bluff, Diplomacy, and other interaction skills|teepUses|teepRange|teepBonus"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Gather Information,Intimidate,Sense Motive|teepBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|teepUses|CHA+(2*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Telepathy\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|teepRange|100+((10*CHA)*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Telepathy\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|teepBonus|(2+count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Telepathy\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 416,
+    "record_key": "Neural Mutation - Telepathy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Miracle Worker",
+    "name": "Miracle Worker",
+    "description": "Your reputation for being a flawless doctor actually causes you to be a better doctor since your patients' faith in you enhances their bodies' ability to heal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Treat Injury=6"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Reputation 6+"
+      },
+      {
+        "key": "DESC",
+        "value": "Your reputation for being a flawless doctor actually causes you to be a better doctor since your patients' faith in you enhances their bodies' ability to heal."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 145,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.181"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Treat Injury=6"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Reputation 6+"
+      },
+      {
+        "key": "DESC",
+        "value": "Your reputation for being a flawless doctor actually causes you to be a better doctor since your patients' faith in you enhances their bodies' ability to heal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 179,
+    "record_key": "Miracle Worker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

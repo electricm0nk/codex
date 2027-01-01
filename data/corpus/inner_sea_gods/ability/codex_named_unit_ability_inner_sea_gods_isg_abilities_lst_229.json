@@ -9,7 +9,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (ability_inner_sea_gods_isg_abilities_lst_229)"
       },
       {
         "key": "NAMEISPI",
@@ -17,15 +17,15 @@
       },
       {
         "key": "CATEGORY",
-        "value": "[redacted PI]"
+        "value": "Special Ability"
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "Trait.ReligionTrait"
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (ability_inner_sea_gods_isg_abilities_lst_229)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
       },
       {
         "key": "DESC",

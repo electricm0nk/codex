@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Unlock Midnight Spell Prerequisites",
+    "name": "Unlock Midnight Spell Prerequisites",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UnlimitedSpells|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellLevelMx|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UnlimitedSpells|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellLevelMx|9"
+      },
+      {
+        "key": "REGION",
+        "value": "Eredane"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "9756aae6261895b11b90229dd6cc9ac554c3ed315c8ed0be5eb0e5e2e8fbc76a",
+    "line": 7,
+    "record_key": "Unlock Midnight Spell Prerequisites"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

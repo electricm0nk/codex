@@ -1,3 +1,4 @@
+import type { SpellFacets } from './spellDialogModel';
 /**
  * Pure model behind the two-column "Manage" dialogs: options on the left, selected on the right,
  * `<` `>` to move an item across, a Qualified filter on the options, and (for spells and the like)
@@ -16,6 +17,8 @@ export interface TransferItem {
   group?: string;
   /** Granted by the build (a racial spell-like ability, say): shown in its own column, never moved. */
   innate?: boolean;
+  /** Values the dialog's filters read (a spell's `Level`, `School` and `Domain`); see `spellFilterColumns`. */
+  facets?: SpellFacets;
 }
 
 /**

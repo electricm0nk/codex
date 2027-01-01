@@ -1,0 +1,238 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:38Z",
+  "data": {
+    "key": "Noble",
+    "name": "Noble",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Nbl"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 37,
+        "head": "CLASS:Noble",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|Bribe|Diplomacy|Forgery|Gather Information|Innuendo|Intimidate|TYPE=Knowledge|Read Lips|Ride|Sense Motive|Speak Language|Spot"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Firearms Proficiency|Noble Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Resources % (Ex)|BFResources"
+          },
+          {
+            "key": "SAB",
+            "value": "Social Standing % (Ex)|BFSocialStanding"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFSocialStanding|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BFResources|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Literacy"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Influence (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Paramours (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Favors (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFSocialStanding|1"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BFResources|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/black_flags/blackflags_classes.lst",
+    "sha256": "df1c418a9331da1e63c266d62adbff42e1fbe15112b97ac934b7e4ee7c4367dc",
+    "line": 35,
+    "record_key": "Noble"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

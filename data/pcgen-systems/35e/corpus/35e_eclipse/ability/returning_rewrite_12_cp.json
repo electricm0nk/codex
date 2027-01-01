@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Returning ~ Rewrite ~ 12",
+    "name": "Returning / Rewrite / 12 CP",
+    "description": "entitles a character to a major (1/2 CP), rewrite of his or her abilities at a cost of +12 CP. The character does not need to have Returning among the new character abilities. Of course, this only activates when the character revives.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Returning ~ Rewrite ~ 12"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Returning_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Returning / Rewrite, 12 CP"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Returning"
+      },
+      {
+        "key": "DESC",
+        "value": "entitles a character to a major (1/2 CP), rewrite of his or her abilities at a cost of +12 CP. The character does not need to have Returning among the new character abilities. Of course, this only activates when the character revives."
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 664,
+    "record_key": "Returning ~ Rewrite ~ 12"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

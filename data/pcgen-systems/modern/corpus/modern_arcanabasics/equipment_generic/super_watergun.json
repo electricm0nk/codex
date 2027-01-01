@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Super Watergun",
+    "name": "Super Watergun",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Super Watergun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Simple.Standard.Special.Goods.Toys"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "-"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "0"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "Toy Gun, shoots water, holds 5 shots"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_weap_ranged.lst",
+    "sha256": "c0a348f088e7edc2ff7e0aa5322a9957768f65d77299ef7adeed2d0a6cdb80b5",
+    "line": 20,
+    "record_key": "Super Watergun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,19 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+logs:  /tmp/codex-verify-QCLaPe
+---------------------------------------------------------------
+==> pcgen-residue-gate — python3 scripts/pcgen_residue_gate.py --check --closure
+    PASS  pcgen-residue-gate  (live_files=0 live_hits=0 verdict=PASS)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    PASS  frontend-test  (230/230 files)
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 368 listed tests, every one marked)
+---------------------------------------------------------------
+SUMMARY
+  passed:  3  pcgen-residue-gate frontend-test slow-list-check
+
+RESULT: PASS
+logs in /tmp/codex-verify-QCLaPe
+done

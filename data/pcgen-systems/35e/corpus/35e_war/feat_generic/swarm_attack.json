@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Swarm Attack",
+    "name": "Swarm Attack",
+    "description": "You may occupy the same square as an ally who is the same size or smaller.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESIZELT",
+        "value": "M"
+      },
+      {
+        "key": "DESC",
+        "value": " You may occupy the same square as an ally who is the same size or smaller."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warfeats.lst",
+    "sha256": "880a4e210ff1bdd6bfa027f09a41614dcbaf9174046bf01eadf4fa13f39eadb5",
+    "line": 21,
+    "record_key": "Swarm Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "AstralC Armor",
+    "name": "AstralC Armor",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.AstralConstructMenuA.Extraordinary"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Deflection"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsioniccreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_abilities_monster_psionic.lst",
+    "sha256": "028b19c2589757b1e743863db4ad5200c9e4260fce21781d37f03e33bb32a6ba",
+    "line": 8,
+    "record_key": "AstralC Armor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Techslinger"
+    ],
+    "key": "Technologist",
+    "category": "General",
+    "name": "Technologist",
+    "description": "You are familiar with the basic mechanics of technology. You are considered to be trained in any skill used against a technology-based subject. If the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to gain the benefit of Technologist. Normal: You treat all skill checks made against technology as if they were untrained skill checks. This may mean that you cannot attempt certain skill checks, even if you possess ranks in the skill in question.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities_feat.lst",
+    "sha256": "77fa69673a822c50509a59d6eaa5742af92380afd8c5d82d6db751eff45ef038",
+    "line": 4,
+    "record_key": "Technologist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

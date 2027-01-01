@@ -1,0 +1,9 @@
+> tsc --noEmit
+
+typecheck exit 0
+resultsSkeleton.test.mjs OK
+PASS scripts/ui-smoke/lib/resultsSkeleton.test.mjs
+rowSelection.test.mjs: all assertions passed
+PASS scripts/ui-smoke/lib/rowSelection.test.mjs
+
+230/230 test files passed.

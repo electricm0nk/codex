@@ -7,7 +7,13 @@
     "description": "[redacted PI]",
     "key": "Codex-Named Unit (equipment_book_of_the_damned_volume_2_botd2_equip_lst_15)",
     "name": "Codex-Named Unit (equipment_book_of_the_damned_volume_2_botd2_equip_lst_15)",
-    "weight_lbs": 0.0
+    "weight_lbs": 0.0,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "[redacted PI]|TIMES=1|CASTERLEVEL=5|Confusion (Lesser),11|Summon Monster III,14|Touch of Idiocy,13"
+      }
+    ]
   },
   "ingested_at": "2026-08-23T18:26:33Z",
   "license": "PI-REDACTED",

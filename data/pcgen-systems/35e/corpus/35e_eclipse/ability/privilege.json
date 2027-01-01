@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Privilege",
+    "name": "Privilege",
+    "description": "(3 CP). Privilege grants the character special legal and social advantages. The character must define exactly what the privilege is (and preferably how he or she obtained it). The ability to sell restricted goods legally, carry weapons openly about a city, or come and go from the palace make good minor privileges. Characters may also simply come from wealthy families, in which case they're entitled to a few servants and some extra starting cash at lower levels.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Privilege"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Privilege grants the character special legal and social advantages. The character must define exactly what the privilege is (and preferably how he or she obtained it). The ability to sell restricted goods legally, carry weapons openly about a city, or come and go from the palace make good minor privileges. Characters may also simply come from wealthy families, in which case they're entitled to a few servants and some extra starting cash at lower levels."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Privilege"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 645,
+    "record_key": "Privilege"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

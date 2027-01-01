@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Desecrating Aura",
+    "name": "Desecrating Aura",
+    "description": "You give off a 20-foot radius emanation of utter desecration, imbuing your surroundings with negative energy.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.Aura"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You give off a 20-foot radius emanation of utter desecration, imbuing your surroundings with negative energy."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT,DAMAGE.Melee|2|TYPE=Profane"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|HD*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|2|TYPE=Profane"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersM-N"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Apply this penalty if the nightshade's desecrating aura ability is dispelled by a dispel evil spell or similar effect, or if it enters a consecrated or hallowed area."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SAVE|ALL|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT,DAMAGE.Melee|-2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|HP|CURRENTMAX|-(HD*2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 3180,
+    "record_key": "Desecrating Aura"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

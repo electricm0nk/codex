@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Wilder Base",
+    "name": "Wilder",
+    "description": "Wilder Level %1, Casterlevel is %2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wilder Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpellCasterOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WilderMagicLvls|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyWilderLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PointBuyWilderCasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Wilder Level %1, Casterlevel is %2|WilderMagicLvls|PointBuyWilderCasterLvl+CasterLevelAll"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 93,
+    "record_key": "Wilder Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

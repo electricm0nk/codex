@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:29Z",
+  "data": {
+    "key": "Thought",
+    "name": "Thought",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus to saves against mind-affecting magic. You automatically receive a saving throw with no bonus versus mindaffecting spells that normally do not allow such."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Thought=1|Secret Confidence|Thought=2|Zone of Truth|Thought=3|Dominate Animal|Thought=4|Discern Lies|Thought=5|Dominate Person|Thought=6|Psychic Backlash|Thought=7|Insanity|Thought=8|Mind Blank|Thought=9|Dominate Monster"
+      }
+    ],
+    "description": "You gain a +2 bonus to saves against mind-affecting magic. You automatically receive a saving throw with no bonus versus mindaffecting spells that normally do not allow such."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 15,
+    "record_key": "Thought"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

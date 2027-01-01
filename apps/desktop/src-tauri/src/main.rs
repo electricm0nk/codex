@@ -1,5 +1,9 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+// The generated per-book spell row chains (spell_resolver.rs, spell_catalog.rs) nest one `Chain` per book;
+// the default limit (128) stops a release build at about 100 books.
+#![recursion_limit = "512"]
 
+mod abilities;
 mod browser_handoff;
 mod campaign_folder;
 mod character_custom;
@@ -36,15 +40,24 @@ mod authoring_workbench;
 mod corpus_bundle_parity_test;
 #[cfg(test)]
 mod pf_catalog_dump_hash;
+/// The engine time of each sheet tab's commands (an ignored measure, run in the release profile).
+#[cfg(test)]
+mod tab_command_timing;
+/// The local samples check, app half: every `.pcg` under `$CODEX_SAMPLE_DIR` imported and saved.
+#[cfg(test)]
+#[path = "pcg_sample_dir_import.rs"]
+mod pcg_sample_dir_import;
 mod companion_catalog;
 mod companion_pool_catalog;
 mod intelligent_item_catalog;
 mod monster_catalog;
 mod pf1_adapter;
+mod packs;
 mod print;
 mod race_catalog;
 mod race_trait_picker;
 mod reference_library_catalog;
+mod report_api;
 mod rule_system_adapter;
 mod sf_adapter;
 mod sf_catalog;
@@ -54,6 +67,7 @@ mod sf_drone_print;
 mod sf_level_up;
 mod sf_oracle_parity;
 mod sf_sheet_print;
+mod sheet_compute_cache;
 mod spell_catalog;
 mod stub_adapter;
 mod trait_picker;
@@ -63,9 +77,9 @@ mod update;
 use serde::Serialize;
 
 use campaign_folder::{
-    add_known_campaign_folder, add_map, create_campaign_folder, create_party_resources_starter, forget_known_campaign_folder, list_adventure_log, list_campaign_tree,
-    list_known_campaigns, list_maps, migrate_campaign, new_adventure_log_entry, open_campaign_folder, read_campaign_file, save_attachment, save_campaign_json,
-    set_map_pins, stat_campaign_file, write_campaign_file,
+    add_known_campaign_folder, add_map, create_campaign_folder, create_party_resources_starter, delete_adventure_log_entry, forget_known_campaign_folder, list_adventure_log, list_campaign_tree,
+    list_known_campaigns, list_maps, migrate_campaign, new_adventure_log_entry, open_campaign_folder, read_campaign_file, relocate_campaign_folder, save_attachment, save_campaign_json,
+    set_map_pins, stat_campaign_file, write_campaign_file, custom_items_folder,
     add_wiki_folder, delete_wiki_folder, list_wiki_folders, list_wiki_pages, new_wiki_page, rename_wiki_folder, resolve_wiki_link, search_campaign, wiki_backlinks,
     diff_campaign_character, get_device_identity, set_device_name, import_campaign_character, list_campaign_characters, load_campaign_character,
     load_character_campaigns,
@@ -81,7 +95,7 @@ use character_hub::{
     list_class_creation_roster, draft_level_up_preview, draft_sheet_preview, draft_spell_options, list_feats_for_draft, list_feat_levels, starting_wealth_for_class, list_level_up_class_options, list_race_creation_roster, load_saved_character, preview_level_up, purchase_equipment,
     list_held_equipment, list_progression_ledger, record_and_prepare_spell_selection, remove_equipment_selection, remove_feat_selection,
     add_trait_selection, remove_trait_selection, set_equipment_active_state,
-    move_equipment_copy, discard_equipment_copy, rename_equipment_copy, describe_held_equipment, purchase_custom_equipment, quote_custom_equipment, list_custom_equipment_options, create_equipment_set, rename_equipment_set, delete_equipment_set, activate_equipment_set,
+    move_equipment_copy, discard_equipment_copy, rename_equipment_copy, describe_held_equipment, describe_market_entry, purchase_custom_equipment, quote_custom_equipment, list_custom_equipment_options, create_equipment_set, rename_equipment_set, delete_equipment_set, activate_equipment_set,
     remove_spell_selection,
     save_character_portrait, set_skill_allocations, update_character_bio,
 };
@@ -98,7 +112,7 @@ use encounter_rating::rate_encounter;
 use class_spell_levels::list_class_spell_levels;
 use corpus_ingest_diagnostic::corpus_ingest_diagnostic;
 use equipment_catalog::{list_equipment, list_equipment_catalog, list_market};
-use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets};
+use feat_catalog::{list_feat_catalog, list_feats, list_weapon_targets, list_weapon_targets_for_feat};
 use companion_catalog::list_companion_catalog;
 use reference_library_catalog::list_reference_library_catalog;
 use intelligent_item_catalog::list_intelligent_item_catalog;
@@ -248,6 +262,11 @@ fn main() {
             // every level) once per process. Start that sweep now, off the UI thread, so the
             // Create picker's `list_class_creation_roster` normally reads a warm cache. A failed
             // sweep is not swallowed: the command returns the same `Err` when it is called.
+            // D-11: every GitHub pack source is checked again at each start, off the UI thread.
+            if let Ok(dir) = app.path().app_data_dir() {
+                std::thread::spawn(move || packs::github::check_sources(&dir, packs::github::GITHUB_API));
+            }
+
             std::thread::spawn(|| {
                 if let Err(err) = codex::rules_core::class_census::class_creation_roster() {
                     eprintln!("Class creation roster unavailable: {err}");
@@ -259,7 +278,29 @@ fn main() {
             load_pilot_shell_snapshot,
             load_authoring_workbench_snapshot,
             load_backend_health,
+            packs::store::list_packs,
+            packs::store::upload_pack,
+            packs::store::remove_pack,
+            packs::key::save_pack_key,
+            packs::key::forget_pack_key,
+            packs::github::add_github_pack,
+            packs::character::pack_build_steps,
+            packs::character::pack_new_character,
+            packs::character::pack_apply_step,
+            packs::character::pack_compute,
+            packs::character::pack_save_character,
+            packs::character::pack_load_character,
+            packs::character::pack_list_characters,
+            packs::character::pack_delete_character,
+            packs::character::pack_clone_character,
+            packs::character::pack_export_character,
+            packs::character::pack_import_character,
+            packs::character::pack_sheet_inputs,
+            packs::character::pack_print,
             browser_handoff::handoff_defect_report_to_browser,
+            report_api::report_api_availability,
+            report_api::send_report,
+            report_api::import_report_preview,
             is_install_eligible,
             perform_install,
             perform_restore_previous,
@@ -299,12 +340,16 @@ fn main() {
             add_feat_selection,
             remove_feat_selection,
             add_trait_selection,
+            abilities::list_ability_options,
+            abilities::add_ability_selection,
+            abilities::remove_ability_selection,
             remove_trait_selection,
             set_equipment_active_state,
             move_equipment_copy,
             discard_equipment_copy,
             rename_equipment_copy,
             describe_held_equipment,
+            describe_market_entry,
             purchase_custom_equipment,
             quote_custom_equipment,
             list_custom_equipment_options,
@@ -336,6 +381,7 @@ fn main() {
             export_character_json,
             print::save_sheet_pdf,
             print::print_sheet_pdf,
+            print::blocks::rest::load_rest_text,
             export_character,
             import_character,
             import_pcg,
@@ -346,6 +392,8 @@ fn main() {
             forget_known_campaign_folder,
             create_campaign_folder,
             open_campaign_folder,
+            relocate_campaign_folder,
+            custom_items_folder,
             save_campaign_json,
             migrate_campaign,
             read_campaign_file,
@@ -355,6 +403,7 @@ fn main() {
             list_campaign_tree,
             list_adventure_log,
             new_adventure_log_entry,
+            delete_adventure_log_entry,
             list_maps,
             set_map_pins,
             add_map,
@@ -430,7 +479,10 @@ fn main() {
             character_custom::save_character_custom,
             character_hub::set_character_campaigns,
             character_custom::create_custom_item,
+            character_custom::export_custom_items,
+            character_custom::import_custom_items,
             list_weapon_targets,
+            list_weapon_targets_for_feat,
             list_class_catalog,
             list_class_spell_levels,
             list_race_catalog,

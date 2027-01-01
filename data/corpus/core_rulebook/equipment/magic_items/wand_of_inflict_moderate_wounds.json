@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "When laying your hand upon a creature, you channel negative energy that deals 2d8+level [max 10] points of damage.",
     "key": "Wand of Inflict Moderate Wounds",
-    "name": "Wand",
+    "name": "Wand of Inflict Moderate Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

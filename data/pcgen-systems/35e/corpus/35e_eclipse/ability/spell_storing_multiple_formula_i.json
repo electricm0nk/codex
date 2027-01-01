@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Spell Storing ~ Multiple Formula ~ Level I",
+    "name": "Spell Storing / Multiple Formula I",
+    "description": "(+3 CP). Allows an item to be imbued with up to four related spells (e.g., Fire spells, teleportation spells, summoning spells).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Storing ~ Multiple Formula ~ Level I"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Spell Storing_1l"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.SpellStoring.MultipleMedia"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Spell Storing ~ Eclipse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP). Allows an item to be imbued with up to four related spells (e.g., Fire spells, teleportation spells, summoning spells)."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 531,
+    "record_key": "Spell Storing ~ Multiple Formula ~ Level I"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

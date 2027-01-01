@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Whirling Dervish ~ Whirlwind Dance",
+    "name": "Whirlwind Dance",
+    "class": "Whirling Dervish",
+    "description": "A whirling dervish can sweep through her opponents' lines like a cyclone. As a full-round action, she can spend 1 panache point to move up to her speed. She can make attacks against creatures with her reach during this movement, up to the number of attacks she's entitled to with a full attack. Each attack is made at her highest attack bonus, and must target a different creature. This movement provokes attacks of opportunity as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whirling Dervish ~ Whirlwind Dance"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Swashbuckler_Deed_LVL07"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SwashbucklerDeedsLVL7.DeedHasCost.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A whirling dervish can sweep through her opponents' lines like a cyclone. As a full-round action, she can spend 1 panache point to move up to her speed. She can make attacks against creatures with her reach during this movement, up to the number of attacks she's entitled to with a full attack. Each attack is made at her highest attack bonus, and must target a different creature. This movement provokes attacks of opportunity as normal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Deeds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 393,
+    "record_key": "Whirling Dervish ~ Whirlwind Dance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Chem Treatment (Endure)",
+    "name": "Chem Treatment (Endure)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.173"
+      },
+      {
+        "key": "SAB",
+        "value": "Chem Booster required weekly, immune to critical hits, regains 2 vitality points at the end of every round, wound points heal at the rate of 1 per hour, agent does not have to make a saving throw in order to survive massive damage"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|2"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Every treatment the agent misses causes 2 points of permanent Constitution damage and the agent permanently loses the ability to spend action dice for any purpose"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|CON|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=-18|MAX=-2|TITLE=Penalty for missed treatments"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_template.lst",
+    "sha256": "873170855ab4b0e9e77f2dbe51ef25119728e2806181964aa71f3c250042af00",
+    "line": 45,
+    "record_key": "Chem Treatment (Endure)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

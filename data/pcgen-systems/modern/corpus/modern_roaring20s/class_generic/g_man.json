@@ -1,0 +1,186 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:59Z",
+  "data": {
+    "key": "G Man",
+    "name": "G Man",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Advanced.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:G Man",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Investigate=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:G Man",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Diplomacy|Drive|Gather Information|Intimidate|Investigate|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Tactics)|Listen|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Weapon Focus(Thompson Submachine Gun)"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Witness Protect"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "3:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=GMan"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|StillBuster|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Still Buster"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dead or Alive"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Untouchable"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|StillBuster|1"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|StillBuster|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/timeline/roaring20s_class.lst",
+    "sha256": "0587948d326840c255794d0f584f8a1cdb92726e952e85f762e224266b5c66c8",
+    "line": 5,
+    "record_key": "G Man"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

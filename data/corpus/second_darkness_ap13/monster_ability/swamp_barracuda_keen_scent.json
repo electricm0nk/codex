@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Swamp Barracuda Keen Scent",
+    "delivery": "Extraordinary",
+    "description": "A swamp barracuda can notice creatures by scent in a 180-foot radius",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "second_darkness_ap13:monster_ability:swamp_barracuda_keen_scent",
+    "name": "Swamp Barracuda Keen Scent",
+    "owners": [
+      "second_darkness_ap13:monster:swamp_barracuda"
+    ],
+    "rename": null,
+    "source_page": "p.86",
+    "traits": [
+      "Sense"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 34,
+    "record_key": "Swamp Barracuda Keen Scent"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

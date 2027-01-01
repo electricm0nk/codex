@@ -1,0 +1,75 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Druid: Add a +1 bonus on wild empathy checks to influence animals and magical beasts with the aquatic subtype.",
+    "key": "Favored Class Bonus ~ Druid ~ Undine",
+    "name": "Bonus Druid Aquatic Wild Empathy",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Class Bonus ~ Druid ~ Undine"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassDruid"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Druid=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsUndine=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Druid: Add a +1 bonus on wild empathy checks to influence animals and magical beasts with the aquatic subtype."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Undine_Druid_Aquatic_Wild_Empathy|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.176"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1 on Wild Empathy checks with animals and magical beasts with aquatic subtype|Undine_Druid_Aquatic_Wild_Empathy"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 1737,
+    "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide/arg_abilities_race.lst",
+    "record_key": "Favored Class Bonus ~ Druid ~ Undine",
+    "sha256": "ea475d7c207e2c4b182019997689ca48a090019620250e43bc4e85b0ff77c3a3"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

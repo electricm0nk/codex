@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Living Monolith ~ Communion with Stone",
+    "name": "Communion with Stone",
+    "class": "Living Monolith",
+    "description": "A living monolith achieves a unique communion with the earth, gaining tremorsense to a range of 30 feet. Once per day, the living monolith can communicate with rock and stone as if using stone tell. He gains Terran as a bonus language.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Living Monolith ~ Communion with Stone"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Living Monolith Class Feature.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A living monolith achieves a unique communion with the earth, gaining tremorsense to a range of 30 feet. Once per day, the living monolith can communicate with rock and stone as if using stone tell. He gains Terran as a bonus language."
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Terran"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tremorsense"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TremorsenseRange|30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities_class.lst",
+    "sha256": "4835b407a7c086c110c3e73b3b49050b3c18168afc70ff8bb32c902f4c5b431e",
+    "line": 42,
+    "record_key": "Living Monolith ~ Communion with Stone"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

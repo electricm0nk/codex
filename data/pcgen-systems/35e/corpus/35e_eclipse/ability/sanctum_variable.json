@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Sanctum ~ Variable",
+    "name": "Sanctum / Variable",
+    "description": "(+3 CP) allows the character to change his or her Sanctum abilities whenever he or she gains a level. Many characters experiment with feats or magic, buying them first in a Sanctum and then permanently.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sanctum ~ Variable"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Sanctum_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sanctum / Variable"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sanctum"
+      },
+      {
+        "key": "DESC",
+        "value": "(+3 CP) allows the character to change his or her Sanctum abilities whenever he or she gains a level. Many characters experiment with feats or magic, buying them first in a Sanctum and then permanently."
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 689,
+    "record_key": "Sanctum ~ Variable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

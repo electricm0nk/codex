@@ -272,7 +272,7 @@ mod tests {
     fn campaign_with_a_backup(label: &str) -> (PathBuf, PathBuf) {
         let campaign = tempdir(&format!("{label}-campaign"));
         fs::write(campaign.join("campaign.json"), r#"{"schemaVersion":2,"name":"Rise of the Runelords","ruleSetId":"pf1","ruleSetLabel":"Pathfinder","createdAt":"t","updatedAt":"t"}"#).unwrap();
-        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+        let fixture = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let mut envelope = SavedCharacterStore::load(&fixture).expect("fixture loads");
         envelope.character_id = "char-1".to_owned();
         envelope.display_label = "Aldric".to_owned();

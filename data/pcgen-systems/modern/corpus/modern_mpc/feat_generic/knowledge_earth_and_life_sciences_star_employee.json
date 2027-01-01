@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Knowledge (Earth and Life Sciences - Star employee)",
+    "name": "Knowledge (Earth and Life Sciences - Star employee)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "StarSkill"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Occupation (Academic),Second Occupation (Academic),Occupation (Doctor),Second Occupation (Doctor),Occupation (Emergency Services),Second Occupation (Emergency Services),Occupation (Investigative),Second Occupation (Investigative),Occupation (Law Enforcement),Second Occupation (Law Enforcement),Occupation (Student),Second Occupation (Student),Occupation (Technician),Second Occupation (Technician),Occupation (White Collar),Second Occupation (White Collar),Occupation (Astronaut Trainee),Second Occupation (Astronaut Trainee),Occupation (Colonist),Second Occupation (Colonist),Occupation (Apothecary),Second Occupation (Apothecary),Occupation (Hedge Wizard),Second Occupation (Hedge Wizard),Occupation (Shadow Scholar),Second Occupation (Shadow Scholar),Occupation (Educator),Second Occupation (Educator)"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Starting Occupation,Knowledge (Earth and Life Sciences - class skill)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Starting Occupation|AUTOMATIC|Knowledge (Earth and Life Sciences - class skill)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats_hidden.lst",
+    "sha256": "d4feb183d90caa26d60de509e3c75426d7e7904083b65c6f55630fec7a7d585d",
+    "line": 326,
+    "record_key": "Knowledge (Earth and Life Sciences - Star employee)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

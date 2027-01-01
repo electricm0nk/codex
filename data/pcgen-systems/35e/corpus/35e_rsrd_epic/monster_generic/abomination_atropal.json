@@ -1,0 +1,224 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Abomination (Atropal)",
+    "name": "Abomination (Atropal)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,5,Fly,240"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|40|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|500|TYPE=Base|"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase,TurnDamagePlusBase|HD+6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RegenerationRate|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EnergyDrainLevels|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowExtraTurning|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AllowImprovedTurning|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Hide|Intimidate|Jump|Knowledge (Arcana)|Knowledge (History)|Knowledge (Religion)|Knowledge (The Planes)|Listen|Search|Sense Motive|Spellcraft|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Constitution Drain|Energy Drain|Flight Maneuverability|Immunities|Negative Energy Aura|Rebuke Undead|Regeneration|Resistance To Cold|Resistance To Fire|Summon Creature|Summon Nightcrawler|Telepathy"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Touch,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,2d6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowExtraTurning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AllowImprovedTurning|0"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "SR",
+        "value": "42"
+      },
+      {
+        "key": "DR",
+        "value": "15/Good and Epic and Silver"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:66"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Evil|Extraplanar|Lawful"
+      },
+      {
+        "key": "TYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Lawful"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Evil"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Innate Divine Rank|Divine Rank (0)|Quasideity"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "80,100"
+      },
+      {
+        "key": "CR",
+        "value": "30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=30|Animate Dead,14+CHA|Blasphemy,17+CHA|Cone of Cold,15+CHA|Create Greater Undead,18+CHA|Create Undead,16+CHA|Desecrate,12+CHA|Dispel Magic (Greater),16+CHA|Finger of Death,18+CHA|Invisibility (Greater),14+CHA|Plane Shift,17+CHA|Slay Living,15+CHA|Speak with Dead,13+CHA|Spectral Hand,12+CHA|Teleport (Greater),17+CHA|Unholy Aura,18+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=5|CASTERLEVEL=30|Haste,13+CHA|Project Image,17+CHA|Weird,19+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 10,
+    "record_key": "Abomination (Atropal)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

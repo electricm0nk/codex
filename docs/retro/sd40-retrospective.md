@@ -19,11 +19,11 @@ python3 scripts/retro.py summary --since 2026-11-07 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-40-pf-sheet-design/artifacts/epic_5/E5.3/retro-summary.json` (generated
+`docs/stc/stc-40-pf-sheet-design/artifacts/epic_5/E5.3/retro-summary.json` (generated
 `2026-11-15T00:39:20Z`; the log keeps growing, so a later re-run reads higher).
 
 **State at writing.** 58 of 61 `kanban.md` rows `complete`; the three that are not are E5.3 (this card) to E5.5,
-the closure chain (`cd docs/release/SD-40-pf-sheet-design && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
+the closure chain (`cd docs/stc/stc-40-pf-sheet-design && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
 -> 58 before this card's row moves; total `awk -F'|' '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` -> 61).
 The bundle ran 2026-11-07 to 2026-11-14 on `tranche-20`: 167 commits past the cut at `d4489b3557`
 (`git log --oneline d4489b3557..origin/tranche-20 | awk 'END{print NR}'` -> 167, 163 without merges; the

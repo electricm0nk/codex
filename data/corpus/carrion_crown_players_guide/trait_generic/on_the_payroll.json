@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:20Z",
+  "data": {
+    "key": "On the Payroll",
+    "name": "On the Payroll",
+    "description": "Whether he needed a bodyguard in a rough neighborhood, a guide to an isolated archeological dig, or information on a specialized topic, Professor Lorrimor was never shy about hiring professionals to help him attain his goals. Over the course of his long career, thousands of people throughout the world served his needs and benefited from his generous wages (usually covered by his academic benefactor at the time). He had contacts in most areas of expertise in every corner of the known world, a knack for recognizing talent, and a desire to be surrounded by the best and brightest at all times. Whatever job the professor originally hired you for, your performance captured his attention, and he hired you many times throughout your career, sometimes even for jobs away from your home, always paying your expenses and compensating you well for your time. In your area of expertise, you are among the best.Your years of hard work have paid off, granting you an additional 150 gp in starting wealth.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,On the Payroll],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Whether he needed a bodyguard in a rough neighborhood, a guide to an isolated archeological dig, or information on a specialized topic, Professor Lorrimor was never shy about hiring professionals to help him attain his goals. Over the course of his long career, thousands of people throughout the world served his needs and benefited from his generous wages (usually covered by his academic benefactor at the time). He had contacts in most areas of expertise in every corner of the known world, a knack for recognizing talent, and a desire to be surrounded by the best and brightest at all times. Whatever job the professor originally hired you for, your performance captured his attention, and he hired you many times throughout your career, sometimes even for jobs away from your home, always paying your expenses and compensating you well for your time. In your area of expertise, you are among the best.Your years of hard work have paid off, granting you an additional 150 gp in starting wealth."
+      },
+      {
+        "key": "KIT",
+        "value": "1|On the Payroll"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/carrion_crown/players_guide/ccpg_abilities.lst",
+    "sha256": "0e2cdc51fef6b7ee40255a36fc3b12a4a3f08d1269acb1c7549cd74cbcdbe335",
+    "line": 12,
+    "record_key": "On the Payroll"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 4000.0,
+    "description": "This magical full-body suit completely protects the wearer from temperature extremes (as if by endure elements) and pressure dangers of hard vacuum and all worlds in the system (save the sun), though it only carries enough air for 3 days before it must be recharged in breathable atmosphere (such as that inside a ship).",
+    "key": "Pressure Suit",
+    "name": "Pressure Suit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Slot_body.Uses_helm_Slot"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|faint abjuration; CL 5th"
+      },
+      {
+        "key": "SPROP",
+        "value": "This magical full-body suit completely protects the wearer from temperature extremes (as if by endure elements) and pressure dangers of hard vacuum and all worlds in the system (save the sun), though it only carries enough air for 3 days before it must be recharged in breathable atmosphere (such as that inside a ship)."
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|Pressure Suit (Helm)"
+      }
+    ],
+    "weight_lbs": 30.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 5,
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_equip.lst",
+    "record_key": "Pressure Suit",
+    "sha256": "6af8e839b1062e6becf1269ba6537ff7396906cb943c804d69feac5dea7fe42d"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

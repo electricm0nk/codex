@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Busker ~ Busker Stunts",
+    "name": "Busker Stunts",
+    "class": "Bard",
+    "description": "A busker knows how to magically enhance the effectiveness of his physical stunts. He can use this ability for %1 rounds per day. Maintaining a stunt is a free action, but it ends immediately if the busker is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. This ability is treated as bardic performance for the purposes of feats, abilities, and other effects that affect bardic performance. Like a bardic performance, a busker stunt cannot be maintained at the same time as other performance abilities.|BardicPerformanceDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Busker ~ Busker Stunts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "BardClassFeatures.BuskerClassFeatures.SpecialQuality.BardicPerformance.Bardic Performance.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardicPerformanceDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardicPerformanceLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A busker knows how to magically enhance the effectiveness of his physical stunts. He can use this ability for %1 rounds per day. Maintaining a stunt is a free action, but it ends immediately if the busker is killed, paralyzed, stunned, knocked unconscious, or otherwise prevented from taking a free action to maintain it each round. This ability is treated as bardic performance for the purposes of feats, abilities, and other effects that affect bardic performance. Like a bardic performance, a busker stunt cannot be maintained at the same time as other performance abilities.|BardicPerformanceDuration"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Quick Hands|PREVARGTEQ:BardicPerformanceLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Patter|PREVARGTEQ:BardicPerformanceLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Living Statue|PREVARGTEQ:BardicPerformanceLVL,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Fascinate|PREVARGTEQ:BardicPerformanceLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Suggestion|PREVARGTEQ:BardicPerformanceLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Inventive Juggler|PREVARGTEQ:BardicPerformanceLVL,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Busker Stunt ~ Impossible Sleight of Hand|PREVARGTEQ:BardicPerformanceLVL,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicPerformanceDuration|4+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardicPerformanceLVL|BardLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|BardicPerformanceDuration"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "MasterAbility|Busker Stunts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 13,
+    "record_key": "Busker ~ Busker Stunts"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

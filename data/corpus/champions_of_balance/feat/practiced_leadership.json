@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Practiced Leadership",
+    "category": "General",
+    "name": "Practiced Leadership",
+    "description": "By relying on the authority of your shared organization as well as your own leadership skills, your cohort demonstrates improved devotion and tactical acumen. As long as you and your cohort maintain membership in good standing within the same organization, your cohort gains a +4 morale bonus on Will saves against enchantment spells and effects. Additionally, your cohort is treated as though she possessed the same teamwork feats you do for the purpose of determining whether you receive a bonus from your teamwork feats. Your cohort doesn't receive any bonuses from these feats unless she actually possesses the feats.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Leadership",
+      "PRETEXT:Leadership, membership in the same organization as your cohort."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_feats.lst",
+    "sha256": "0ba88e206d721185b8d99a304e1b57a25741a1009a694d2d2692c9c914ddb8ed",
+    "line": 19,
+    "record_key": "Practiced Leadership"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Ancestor Mystery ~ Storm of Souls",
+    "name": "Storm of Souls",
+    "class": "Inquisitor",
+    "description": "You can summon the spirits of your ancestors to attack in a ghostly barrage - their fury creates physical wounds on creatures in the area. The storm has a range of 100 feet and is a 20-foot-radius burst. Objects and creatures in the area take %1d8 hit points of damage. Undead creatures in the area take %2d8 points of damage. A successful Fortitude save (DC %3) reduces the damage to half. You can use this ability %4/day.|RavenerHunterStormOfSoulsDice|RavenerHunterStormOfSoulsUndeadDice|RavenerHunterStormOfSoulsDC|RavenerHunterStormOfSoulsTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Ancestor Mystery ~ Storm of Souls"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterAncestorRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterStormOfSoulsDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterStormOfSoulsUndeadDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterStormOfSoulsDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterStormOfSoulsTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can summon the spirits of your ancestors to attack in a ghostly barrage - their fury creates physical wounds on creatures in the area. The storm has a range of 100 feet and is a 20-foot-radius burst. Objects and creatures in the area take %1d8 hit points of damage. Undead creatures in the area take %2d8 points of damage. A successful Fortitude save (DC %3) reduces the damage to half. You can use this ability %4/day.|RavenerHunterStormOfSoulsDice|RavenerHunterStormOfSoulsUndeadDice|RavenerHunterStormOfSoulsDC|RavenerHunterStormOfSoulsTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritWalkDuration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterSpiritWalkTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterStormOfSoulsDice|InquisitorLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterStormOfSoulsUndeadDice|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterStormOfSoulsDC|10+(InquisitorLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterStormOfSoulsTimes|(InquisitorLVL-3)/4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 399,
+    "record_key": "Ravener Hunter ~ Ancestor Mystery ~ Storm of Souls"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

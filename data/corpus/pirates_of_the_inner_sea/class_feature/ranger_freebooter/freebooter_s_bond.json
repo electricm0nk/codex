@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Ranger Freebooter ~ Freebooters Bond",
+    "name": "Freebooter's Bond",
+    "class": "Ranger",
+    "description": "You've formed a bond with your crewmates. This bond allows you to spend a move action to grant your allies extra combat prowess when they work as a team. All allies within 30 feet who can see or hear you gain an additional +2 bonus on attack rolls when flanking with you or with another ally affected by this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger Freebooter ~ Freebooters Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary.RangerHuntersBond"
+      },
+      {
+        "key": "DESC",
+        "value": "You've formed a bond with your crewmates. This bond allows you to spend a move action to grant your allies extra combat prowess when they work as a team. All allies within 30 feet who can see or hear you gain an additional +2 bonus on attack rolls when flanking with you or with another ally affected by this ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 64,
+    "record_key": "Ranger Freebooter ~ Freebooters Bond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

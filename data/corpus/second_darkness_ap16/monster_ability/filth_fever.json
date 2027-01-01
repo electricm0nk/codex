@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Filth Fever",
+    "delivery": null,
+    "description": "When hit by the Ghonhatine's Regurgitate attack the victim is exposed to this disease. Fortitude DC %1, incubation period 1d3 days, damage 1d3 Dex and 1d3 Con.",
+    "description_variables": [
+      "FilthFeverDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:filth_fever",
+    "name": "Filth Fever",
+    "owners": [
+      "second_darkness_ap16:monster:ghonhatine"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 24,
+    "record_key": "Filth Fever"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

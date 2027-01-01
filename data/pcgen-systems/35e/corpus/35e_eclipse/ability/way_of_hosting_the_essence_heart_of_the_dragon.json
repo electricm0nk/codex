@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Hosting the Essence ~ Heart of the Dragon",
+    "name": "Way of Hosting the Essence / Heart of the Dragon",
+    "description": "(+6 CP, requires Pulse of the Dragon). With Heart of the Dragon, the character may use the Shaping feat for higher-level spells. The basic feat allows the character to use all level 0 spells as desired, although those with cumulative effects, such as Cure Minor Wounds, lose potency after 2d6 applications to any one creature in a day. Using cantrips in this manner requires no external magical energy. For +12 CP, the character can cast level 1 spells, but this suffers from the same usage restrictions and requires that character have a level 1 spell available to substitute, or another method of gathering the energy (Pulse of the Dragon combined with Eye of the Dragon works nicely). The cost doubles for every spell level thereafter: for a further +24 CP, the character can use level 2 spells, then he or she would pay another +48 CP for level 3, +96 for level four, and so on.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Hosting the Essence ~ Heart of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1r"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofHostingtheEssence"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Hosting the Essence ~ Pulse of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Pulse of the Dragon). With Heart of the Dragon, the character may use the Shaping feat for higher-level spells. The basic feat allows the character to use all level 0 spells as desired, although those with cumulative effects, such as Cure Minor Wounds, lose potency after 2d6 applications to any one creature in a day. Using cantrips in this manner requires no external magical energy. For +12 CP, the character can cast level 1 spells, but this suffers from the same usage restrictions and requires that character have a level 1 spell available to substitute, or another method of gathering the energy (Pulse of the Dragon combined with Eye of the Dragon works nicely). The cost doubles for every spell level thereafter: for a further +24 CP, the character can use level 2 spells, then he or she would pay another +48 CP for level 3, +96 for level four, and so on."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 465,
+    "record_key": "Way of Hosting the Essence ~ Heart of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

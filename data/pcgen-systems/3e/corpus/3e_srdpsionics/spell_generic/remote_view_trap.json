@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Remote View Trap",
+    "name": "Remote View Trap",
+    "description": "Enemy remote viewers take 4d4",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(24+CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Enemy remote viewers take 4d4|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 555,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "When others use power, spells, or other means of observing the manifester from afar, this prepared trap gives them a nasty surprise. Prior to an attempt to view the manifester from afar, he or she and the remote viewer immediately make opposed Remote View checks, but the manifester gains a +10 insight bonus on his or her check. (A Remote View check is the same as an Intelligence check for a creature without the Remote View skill. If opposing a magical scrying, the Remote View check is opposed by the opponent's Scry check.) If the manifester meets or beats the remote viewer's result, the manifester is undetected. Moreover, the would-be observer takes 4d4 points of electricity damage. The manifester is aware of the attempt to view him or her, but not of the perpetrator or the perpetrator's location.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(24+CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Enemy remote viewers take 4d4|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "When others use power, spells, or other means of observing the manifester from afar, this prepared trap gives them a nasty surprise. Prior to an attempt to view the manifester from afar, he or she and the remote viewer immediately make opposed Remote View checks, but the manifester gains a +10 insight bonus on his or her check. (A Remote View check is the same as an Intelligence check for a creature without the Remote View skill. If opposing a magical scrying, the Remote View check is opposed by the opponent's Scry check.) If the manifester meets or beats the remote viewer's result, the manifester is undetected. Moreover, the would-be observer takes 4d4 points of electricity damage. The manifester is aware of the attempt to view him or her, but not of the perpetrator or the perpetrator's location.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 249,
+    "record_key": "Remote View Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

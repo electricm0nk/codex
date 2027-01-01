@@ -1,0 +1,247 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:53Z",
+  "data": {
+    "key": "Chaos Mage",
+    "name": "Chaos Mage",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|cmc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Chaos"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_35e/chaosmagic_classes_35e.lst",
+        "line": 6,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR.Alchemy"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Craft (Alchemy)"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|cmc"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Chaos"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Craft (Alchemy)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Chaos Mage",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Chaos Mage",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Bluff|Concentration|TYPE=Craft|Knowledge (arcana)|TYPE=Profession|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Chaos Mage",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Chaos Mage|CL"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ChaosCasting|CL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ChaosCasting|CHA"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ChaosCasting|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Chaos Magic Casting ~ Chaos Mage"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Chaos Familiar ~ Chaos Mage"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MultipleEffects|CL/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MultipleEffects|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Multiple Effects ~ Chaos Mage"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Countermagic ~ Chaos Mage"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Purge Chaos ~ Chaos Mage"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_classes.lst",
+    "sha256": "88e5523ac5e35f2d9737ef0facbb00a38479468ef12075dd817460e4affa13d3",
+    "line": 5,
+    "record_key": "Chaos Mage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

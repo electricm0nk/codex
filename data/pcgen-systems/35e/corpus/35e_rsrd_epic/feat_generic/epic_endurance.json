@@ -1,0 +1,240 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicBarbarian",
+      "EpicFighter",
+      "EpicRanger",
+      "EpicDwarvenDefender",
+      "EpicHorizonWalker",
+      "AgentRetriever"
+    ],
+    "key": "Epic Endurance",
+    "name": "Epic Endurance",
+    "description": "You get a +10 bonus on checks to perform a physical action that extends over a period of time.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Endurance"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=25"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +10 bonus on checks to perform a physical action that extends over a period of time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 232,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 358,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 443,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 670,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 730,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 822,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicBarbarian"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 140,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicFighter"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 225,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 452,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicDwarvenDefender"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 512,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicHorizonWalker"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 604,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AgentRetriever"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Endurance"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=25"
+      },
+      {
+        "key": "DESC",
+        "value": "You get a +10 bonus on checks to perform a physical action that extends over a period of time."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicBarbarian"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicFighter"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicDwarvenDefender"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicHorizonWalker"
+      },
+      {
+        "key": "TYPE",
+        "value": "AgentRetriever"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 39,
+    "record_key": "Epic Endurance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Supernaturalist ~ Seance Boon",
+    "name": "Seance Boon",
+    "class": "Druid",
+    "description": "Your natural armor bonus to AC increases by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Supernaturalist ~ Seance Boon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Features.SupernaturalistClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "Your natural armor bonus to AC increases by 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AC_Natural_Armor|1|TYPE=Base.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/support/oo_abilities_class_arg.lst",
+    "sha256": "4cf218107910af0d62e008cab66361445eab5485755b2330e0b2b08fee59bdfc",
+    "line": 14,
+    "record_key": "Supernaturalist ~ Seance Boon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

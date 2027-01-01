@@ -1,0 +1,1 @@
+{"var":"v94c71a682a691880","label":"Beast Bonded Feat Transfer","declared_by":["ultimate_magic:class_feature:beast_bonded_transfer_feats"],"contributions":[{"rule_id":"ultimate_magic:pool_option:feat_transfer_feat_to_familiar","expr":{"Const":1},"when":"Always"}],"provenance":{}}

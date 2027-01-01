@@ -465,7 +465,7 @@ pub(super) const MONK_IMPROVED_GRAPPLE_BONUS: i16 = 2;
 /// count first rises. A face size with no count beside it is ambiguous on the
 /// sheet — `10` alone does not distinguish 1d10 from 2d10 — so this path emits
 /// both from level 1. The Core Rulebook path is deliberately left exactly as
-/// it is; `tests/sd27_unchained_monk_unarmed_strike_reaches_the_sheet.rs`'s
+/// it is; `tests/class_levels/unchained_monk_unarmed_strike_damage.rs`'s
 /// `the_core_rulebook_monk_is_byte_identical` is the guard on that.
 pub(super) fn ground_unchained_monk_unarmed_strike_damage(
     level: u8,
@@ -531,6 +531,24 @@ pub(super) fn ground_unchained_monk_unarmed_strike_damage(
 /// Grounds the Unchained Monk's named features
 /// (`rules_catalog::pathfinder_unchained::monk_features`).
 ///
+/// The Unchained Monk's Flurry of Blows count line: the count steps at the character's TOTAL base
+/// attack bonus (6, 11, 16), so a mix passes the sum of every class's own base attack bonus.
+pub(super) fn unchained_monk_flurry_line(level: u8, total_base_attack_bonus: i16) -> ComputationExplanation {
+    let flurry = monk_features::flurry_attack_count(total_base_attack_bonus);
+    ComputationExplanation {
+        id: UNCHAINED_MONK_FLURRY_ATTACK_COUNT.to_owned(),
+        value: flurry,
+        detail: format!(
+            "Unchained Monk level {level} Flurry of Blows: {flurry} attacks at a total base \
+             attack bonus of {total_base_attack_bonus} \
+             (2 + (bab>=6) + 2 x (bab>=11) + (bab>=16)). The Unchained Monk reaches 6 where the \
+             Core Rulebook Monk stops at 4"
+        ),
+    }
+}
+
+pub(super) const UNCHAINED_MONK_FLURRY_ATTACK_COUNT: &str = "class_feature.pu.unchained_monk.flurry_attack_count";
+
 /// `total_base_attack_bonus` is the chassis row's own value, passed in
 /// rather than recomputed, because Flurry of Blows keys off base attack
 /// bonus and not off level — the one Unchained Monk magnitude that would be
@@ -582,17 +600,7 @@ pub(super) fn ground_unchained_monk_class_features(
             ),
         });
     }
-    let flurry = monk_features::flurry_attack_count(total_base_attack_bonus);
-    explanations.push(ComputationExplanation {
-        id: "class_feature.pu.unchained_monk.flurry_attack_count".to_owned(),
-        value: flurry,
-        detail: format!(
-            "Unchained Monk level {level} Flurry of Blows: {flurry} attacks at a total base \
-             attack bonus of {total_base_attack_bonus} \
-             (2 + (bab>=6) + 2 x (bab>=11) + (bab>=16)). The Unchained Monk reaches 6 where the \
-             Core Rulebook Monk stops at 4"
-        ),
-    });
+    explanations.push(unchained_monk_flurry_line(level, total_base_attack_bonus));
     if let Some(feet) = monk_features::fast_movement_bonus_feet(level) {
         explanations.push(ComputationExplanation {
             id: "class_feature.pu.unchained_monk.fast_movement_bonus_feet".to_owned(),

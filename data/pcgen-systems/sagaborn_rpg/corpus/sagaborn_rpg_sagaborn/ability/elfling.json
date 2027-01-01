@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Race Features ~ Elfling",
+    "name": "Elfling",
+    "description": "+2 CHA, -1 WIS, iron causes discomfort, low light vision 60', fearless (immune to fear effects)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Race Features ~ Elfling"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Race Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 CHA, -1 WIS, iron causes discomfort, low light vision 60', fearless (immune to fear effects)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|iron causes discomfort|fearless (immune to fear effects)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 131,
+    "record_key": "Race Features ~ Elfling"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

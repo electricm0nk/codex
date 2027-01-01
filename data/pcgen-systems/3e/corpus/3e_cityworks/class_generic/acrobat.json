@@ -1,0 +1,320 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:57Z",
+  "data": {
+    "key": "Acrobat",
+    "name": "Acrobat",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|classlevel(\"APPLIEDAS=NONEPIC\")+2/3|TYPE=Dodge"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Acr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 8,
+        "head": "CLASS:Acrobat",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|TYPE=Craft|Escape Artist|Hide|Jump|Move Silently|Perform|TYPE=Profession|Swim|Tumble|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Speed (% ft.)|AcrobatSpeed"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AcrobatSpeed|(floor((CL+9)/3))*10|PRESIZEGTEQ:M"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AcrobatSpeed|(floor((CL+12)/3)*5)+(floor((CL+3)/9)*5)|PRESIZELTEQ:S"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AcrobatSpeed|0"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Whirling Strike +%|WhirlingStrikeLVL"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WhirlingStrikeLVL|(CL+5)/4"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WhirlingStrikeLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Quarterstaff Affinity"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Balance,Jump,Tumble|2|TYPE=Circumstance|PREEQUIP:1,TYPE=Quarterstaff"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Ambidexterity|Two-Weapon Fighting|PREEQUIPTWOWEAPON:1,TYPE=Quarterstaff"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Agile Charge"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ImprovedUncannyDodge|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Uncanny Dodge"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rapid Climb"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Acrobat Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Superior Charge"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Power Leap"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Tumbling Strike"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UncannyDodge|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ImprovedUncannyDodge|-1"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Acrobat Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Agile Landing"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Acrobat Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Uncanny Dodge (trap evasion)"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Death From Above"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Acrobat Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Supreme Agility"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/cityworks/cityworks_classes.lst",
+    "sha256": "4978d20287e6e7491ca19f558ee4d0c53962d5cdb3eeace675a7b94d86174f92",
+    "line": 6,
+    "record_key": "Acrobat"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

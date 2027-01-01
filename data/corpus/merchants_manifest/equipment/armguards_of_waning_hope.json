@@ -1,0 +1,79 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 25000.0,
+    "description": "Runes spiral and skitter across these leather bracers, which are adorned with small spikes. Twice per day, as a swift action after making a successful attack against a creature, the wearer can say the command word to steal all morale bonuses from which the creature is benefiting (this includes morale bonuses on attack rolls, on checks, to AC, or to any other statistics). These bonuses affect the wearer instead of the creature for 9 rounds. After this duration, if the morale bonuses' durations haven't elapsed, the bonuses cease affecting the wearer and resume affecting the original creature as normal. If the wearer attempts to activate this effect against a creature not benefiting from any morale bonuses, a daily use of the item is wasted.",
+    "key": "Armguards of Waning Hope",
+    "name": "Armguards of Waning Hope",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Hands.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "25000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Uses per Day / 2|CHARGES[2]"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|moderate enchantment"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|9th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|hands"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|12,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, siphon magic"
+      },
+      {
+        "key": "DESC",
+        "value": "Runes spiral and skitter across these leather bracers, which are adorned with small spikes. Twice per day, as a swift action after making a successful attack against a creature, the wearer can say the command word to steal all morale bonuses from which the creature is benefiting (this includes morale bonuses on attack rolls, on checks, to AC, or to any other statistics). These bonuses affect the wearer instead of the creature for 9 rounds. After this duration, if the morale bonuses' durations haven't elapsed, the bonuses cease affecting the wearer and resume affecting the original creature as normal. If the wearer attempts to activate this effect against a creature not benefiting from any morale bonuses, a daily use of the item is wasted."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 42,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "record_key": "Armguards of Waning Hope",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

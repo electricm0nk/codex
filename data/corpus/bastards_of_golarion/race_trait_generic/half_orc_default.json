@@ -1,0 +1,42 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Half-Orc ~ Default",
+    "name": "Half-Orc",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Half-Orc ~ Default"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "0"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Half-Orc Heritage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 51,
+    "record_key": "Half-Orc ~ Default"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

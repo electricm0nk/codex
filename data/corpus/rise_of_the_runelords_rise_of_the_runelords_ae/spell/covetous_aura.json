@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Covetous Aura",
+    "school": "Abjuration",
+    "level": 5,
+    "description": "Anytime a harmless (so noted by a spell's saving throw description) spell of 3rd level or lower is cast within a covetous aura's area of effect, you may choose to immediately gain the benefit of that spell as it had also targeted you. The intended target still gains the effect of the spell. You gain the benefits of this duplicated spell only it the caster is in range of the covetous aura. Each time a covetous aura duplicates a spell effect, the remaining duration of the covetous aura is reduced by a number of rounds equal to the spell level of the spell effect that is duplicated."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_spells.lst",
+    "sha256": "ebc702c795f9db2fec930c94ee20566942f20b65e5f35ff754ac43265995aa6c",
+    "line": 6,
+    "record_key": "Covetous Aura"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (monster_bestiary_4_b4_races_lst_219)"
       },
       {
         "key": "NAMEISPI",
@@ -84,7 +84,7 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "WEAPONPROF=Bite|CRITMULTADD|1"
       },
       {
         "key": "MONCSKILL",
@@ -96,7 +96,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Internal|AUTOMATIC|Bite|Tentacle|Racial Traits ~ Codex-Named Unit (monster_bestiary_4_b4_races_lst_219)"
       },
       {
         "key": "LEGS",

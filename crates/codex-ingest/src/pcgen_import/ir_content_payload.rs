@@ -179,12 +179,12 @@ impl<'a> IrContentPayload<'a> {
     /// [`codex::rules_core::source_content::SourceContentKind::source_slice`].
     pub fn source_slice(&self) -> &'static str {
         match self {
-            IrContentPayload::Class(_) => "SD17-B-1",
-            IrContentPayload::SpellcastingClass(_) => "SD17-B-2",
-            IrContentPayload::Race(_) | IrContentPayload::Ability(_) => "SD17-B-3",
-            IrContentPayload::Spell(_) => "SD17-B-4",
-            IrContentPayload::Equipment(..) => "SD17-B-5",
-            IrContentPayload::Metadata(_) => "SD17-B-6",
+            IrContentPayload::Class(_) => "lst-class",
+            IrContentPayload::SpellcastingClass(_) => "lst-spellcasting-class",
+            IrContentPayload::Race(_) | IrContentPayload::Ability(_) => "lst-race-ability",
+            IrContentPayload::Spell(_) => "lst-spell",
+            IrContentPayload::Equipment(..) => "lst-equipment",
+            IrContentPayload::Metadata(_) => "lst-metadata",
         }
     }
 }

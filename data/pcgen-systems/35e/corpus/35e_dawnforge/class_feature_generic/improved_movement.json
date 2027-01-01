@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Improved Movement",
+    "name": "Improved Movement",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritAdeptPowers"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 1 - (+5 to Climb, Jump or Swim checks)"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 2 - (+15 to Climb and double speed, +15 to Jump and no max distance, +15 to Swim and double speed)|PRECLASS:1,Spirit Adept=6"
+      },
+      {
+        "key": "SAB",
+        "value": "Level 3 - (Dimension door, horizontal jump any distance, levitate)|PRECLASS:1,Spirit Adept=11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class.lst",
+    "sha256": "7c71c9efc90ac47e42bab4533675947efbe7f8114caa0d8e58efb8f94c142dcf",
+    "line": 89,
+    "record_key": "Improved Movement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

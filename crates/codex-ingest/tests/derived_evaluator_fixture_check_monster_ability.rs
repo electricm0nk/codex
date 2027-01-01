@@ -1,6 +1,6 @@
 //! The `kind=monster_ability` half of the `derived` wiring class's
 //! evaluator-vs-fixture check (SD31-W15) — the sibling of
-//! `tests/derived_evaluator_fixture_check_monster.rs`'s guarantees, over
+//! `tests/corpus_catalogs/derived_evaluator_fixture_check_monster.rs`'s guarantees, over
 //! `derived-evaluator-fixtures.json`'s `monster_ability_entries` array.
 //!
 //! # The bar

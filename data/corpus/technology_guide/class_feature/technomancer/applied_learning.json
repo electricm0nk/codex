@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Applied Learning",
+    "name": "Applied Learning",
+    "class": "Technomancer",
+    "description": "At 8th level, when a technomancer succeeds at a saving throw against a technological effect that has reduced effects on a successful save, he instead avoids the effect entirely. A helpless or flat-footed technomancer does not benefit from this ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Applied Learning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, when a technomancer succeeds at a saving throw against a technological effect that has reduced effects on a successful save, he instead avoids the effect entirely. A helpless or flat-footed technomancer does not benefit from this ability."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 77,
+    "record_key": "Technomancer ~ Applied Learning"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

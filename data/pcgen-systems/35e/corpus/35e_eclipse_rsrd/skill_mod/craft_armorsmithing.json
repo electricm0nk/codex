@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft (Armorsmithing)",
+    "name": "Craft (Armorsmithing)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Craft (Armorsmithing)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Craft (Armorsmithing)|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Craft (Armorsmithing)),Full Skill Buy (Craft (Armorsmithing))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_mods.lst",
+    "sha256": "858b8e47df370c50ead8b58b6cde30ce1ddc3b98a272bc995fb63deafb5b1ca4",
+    "line": 16,
+    "record_key": "Craft (Armorsmithing).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

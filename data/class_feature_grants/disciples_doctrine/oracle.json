@@ -1,0 +1,62 @@
+[
+  {
+    "key": "Divine Numerologist ~ Bonus Spells",
+    "class": "Oracle",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 49
+    }
+  },
+  {
+    "key": "Divine Numerologist ~ Calculate the Odds",
+    "class": "Oracle",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 49
+    }
+  },
+  {
+    "key": "Divine Numerologist ~ Final Revelation",
+    "class": "Oracle",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 49
+    }
+  },
+  {
+    "key": "Divine Numerologist ~ Program the Divine Algorithm",
+    "class": "Oracle",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+      "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+      "line": 49
+    }
+  }
+]

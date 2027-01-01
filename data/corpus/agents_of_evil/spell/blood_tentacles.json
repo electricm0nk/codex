@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Blood Tentacles",
+    "school": "Necromancy",
+    "level": 4,
+    "description": "You smear a handful of your own blood across your chest, causing (CASTERLEVEL) writhing tentacles to burst forth. You can direct these tentacles to attack a single creature within 15 feet as a standard action, or one creature per 5 caster levels as a full-round action. Each tentacle has an attack bonus equal to your base attack bonus plus either your Constitution or Charisma bonus (whichever is higher). Each tentacle deals 2d6 points of damage, and a tentacle collapses into dried blood on a successful hit, granting you a number of temporary hit points equal to the damage dealt. You can’t gain more temporary hit points than your maximum number of hit points. These temporary hit points disappear after 1 hour. [Material Components] a fresh handful of the caster’s blood"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+    "sha256": "455685e4a4b03ad7b85a3f3e8e58744822d2d2df585ed3d560943d7391a9e383",
+    "line": 3,
+    "record_key": "Blood Tentacles"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

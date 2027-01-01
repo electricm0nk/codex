@@ -1,0 +1,44 @@
+test_ci_sets_the_three_profile_values (scripts.tests.test_local_test_profile.LocalTestProfile.test_ci_sets_the_three_profile_values) ... ok
+test_no_nearer_config_overrides_the_desktop_workspace (scripts.tests.test_local_test_profile.LocalTestProfile.test_no_nearer_config_overrides_the_desktop_workspace) ... ok
+test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) ... 
+  test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='test', key='opt-level') ... FAIL
+  test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='test', key='debug') ... FAIL
+  test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='dev', key='debug') ... FAIL
+
+======================================================================
+FAIL: test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='test', key='opt-level')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_local_test_profile.py", line 34, in test_root_cargo_config_matches_ci
+    self.assertEqual(str(profile.get(name, {}).get(key)), value)
+AssertionError: 'None' != '1'
+- None
++ 1
+
+
+======================================================================
+FAIL: test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='test', key='debug')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_local_test_profile.py", line 34, in test_root_cargo_config_matches_ci
+    self.assertEqual(str(profile.get(name, {}).get(key)), value)
+AssertionError: 'None' != '0'
+- None
++ 0
+
+
+======================================================================
+FAIL: test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) (profile='dev', key='debug')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_local_test_profile.py", line 34, in test_root_cargo_config_matches_ci
+    self.assertEqual(str(profile.get(name, {}).get(key)), value)
+AssertionError: 'None' != '0'
+- None
++ 0
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.003s
+
+FAILED (failures=3)

@@ -37,7 +37,7 @@ deferrals                                              34 recorded, 5 resolved, 
 
 Board figures: `python3 scripts/completion_atlas.py --check | grep '  DONE:'` at the cut
 (`4c6c57eb9f`) prints `DONE: 26123`; SD-34's opening figure is the first row of
-`docs/release/SD-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-001_cycle_receipt.md`
+`docs/stc/stc-34-book-completion/artifacts/epic-1-atlas/AT-34-E1-001_cycle_receipt.md`
 (`DONE 12,265 of 49,438`).
 
 ---
@@ -100,7 +100,7 @@ stage.
 
 ### 5. Batch size decayed to two units per build, then recovered by ruling
 
-From `docs/release/SD-34-book-completion/progress.md` (`grep -n '^### Cycle — Wave'`): waves 42–48
+From `docs/stc/stc-34-book-completion/progress.md` (`grep -n '^### Cycle — Wave'`): waves 42–48
 closed 2, 12, 4, 32, 20, 43 and 16 units per build (wave 44's four were classifier collisions
 beside a census-script fix); waves 49, 50 and 51 closed 129, 343 and 217 with one build each. The recovery was an operator ruling (`SD-35 decisions.md §2`), not a lane
 noticing. The memory note `batch-big-not-small-per-dispatch` existed before wave 43 and did not
@@ -202,7 +202,7 @@ Each row names the mechanism, not the intention. Rows already carried by
 
 ## What was left, by mechanism — the 29 open deferrals
 
-`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/sd34-deferral-dispositions.json`
+`docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-1-tax-cut/sd34-deferral-dispositions.json`
 carries every id. In summary: **8 resolved** with a resolving SHA (the shape-engine-boundary
 test drift, the inventory regen that would not finish, the dashboard refresh, the 40/40 gate,
 the root-full recount, the atlas regeneration, the 5-unit proficiency rung, the Stunning Fist

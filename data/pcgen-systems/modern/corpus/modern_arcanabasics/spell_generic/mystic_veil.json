@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Mystic Veil",
+    "name": "Mystic Veil",
+    "description": "Combines several elements to create a powerful protection from scrying and direct observation",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Incantation"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "70 minutes (minimum)"
+      },
+      {
+        "key": "RANGE",
+        "value": "55 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Visible and audible figment that covers 12 10-foot cubes (S)"
+      },
+      {
+        "key": "DURATION",
+        "value": "12 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None or Will disbelief (if interacted with)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaIncantations"
+      },
+      {
+        "key": "DESC",
+        "value": "Combines several elements to create a powerful protection from scrying and direct observation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells_incantations.lst",
+    "sha256": "906bb46579430926b416fc299a9c42fb8e2f420578951d91caa98af2c921882f",
+    "line": 16,
+    "record_key": "Mystic Veil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

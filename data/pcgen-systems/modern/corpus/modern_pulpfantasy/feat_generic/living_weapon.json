@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Living Weapon",
+    "name": "Living Weapon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "MysticAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Living Weapon 1d%|LivingWeaponDice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LivingWeaponDice|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=3|NOCHOICE"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Living Weapon Dice"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats_hidden.lst",
+    "sha256": "877a842c7ce8e56255ef3c6a6a23c5924130057557180919535345c85aceeae8",
+    "line": 292,
+    "record_key": "Living Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

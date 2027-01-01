@@ -2474,7 +2474,7 @@ pub(super) fn unmet_paladin_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 4] = [0; 4];
     for spell_id in &prepared {
-        let Some(spell_level) = paladin_spell_list::paladin_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:paladin", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 paladin spell list"
             ));
@@ -3177,7 +3177,7 @@ pub(super) fn explain_ranger_level1_chassis_and_class_feature_separation(
                          options at the 14th-level tier (verified independently against three \
                          sources dedicated to the combat-style feat lists themselves; later \
                          sourcebooks such as the Advanced Player's Guide are the ones that add \
-                         named 14th-level options, outside SD-18's Core-Rulebook-only scope). \
+                         named 14th-level options, outside the Core-Rulebook-only scope). \
                          This is therefore an OPEN-ENDED recognition record of the choice slot \
                          only (mirroring the Favored Terrain/Quarry idiom, not the \
                          closed-restricted-list idiom used for feats 1-3): no restricted-list \
@@ -3219,7 +3219,7 @@ pub(super) fn explain_ranger_level1_chassis_and_class_feature_separation(
                          at the 18th-level tier (verified independently against three sources \
                          dedicated to the combat-style feat lists themselves; later sourcebooks \
                          such as the Advanced Player's Guide are the ones that add named \
-                         18th-level options, outside SD-18's Core-Rulebook-only scope). This is \
+                         18th-level options, outside the Core-Rulebook-only scope). This is \
                          therefore an OPEN-ENDED recognition record of the choice slot only \
                          (mirroring the Favored Terrain/Quarry idiom, not the \
                          closed-restricted-list idiom used for feats 1-3): no restricted-list \
@@ -5180,7 +5180,7 @@ pub(super) fn unmet_ranger_prepared_spell_conditions(
 
     let mut consumed_per_level: [i16; 4] = [0; 4];
     for spell_id in &prepared {
-        let Some(spell_level) = ranger_spell_list::ranger_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:ranger", spell_id) else {
             unmet.push(format!(
                 "prepared spell '{spell_id}' is not on the real PF1 ranger spell list"
             ));

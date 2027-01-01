@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Charming Demeanor ~ Agent of the Crown",
+    "name": "Charming Demeanor",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charming Demeanor ~ Agent of the Crown"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharmingDemeanor|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1/day|CharmingDemeanor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities_class.lst",
+    "sha256": "37af39efa6ad139a54d593ecbd157a9b41fe92eef17d1e0717a686cf96d42144",
+    "line": 11,
+    "record_key": "Charming Demeanor ~ Agent of the Crown"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,6 +5,7 @@
     "cost_gp": 2000.0,
     "description": "A white leather glove that creates luminous handprints, glowing in any chosen color and lasting a day, on surfaces it touches.",
     "key": "Glowing Glove",
+    "weight_lbs": 0.0,
     "name": "Glowing Glove",
     "raw_bonus_chains": [],
     "raw_tokens": [

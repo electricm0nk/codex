@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Mastercrafter",
+    "name": "Mastercrafter",
+    "description": "You are adept at creating mastercraft electronic and mechanical devices (including tools, vehicles, weapons, robot manipulators, and armor)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Engineer.Technosavant"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Craft (Electronic)=8,Craft (Mechanical)=8"
+      },
+      {
+        "key": "DESC",
+        "value": "You are adept at creating mastercraft electronic and mechanical devices (including tools, vehicles, weapons, robot manipulators, and armor)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_feats.lst",
+    "sha256": "6dbc4beca326b409a09bc982d5ad421de599eebd6bcf61d044bf8f8851bae6bc",
+    "line": 16,
+    "record_key": "Mastercrafter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

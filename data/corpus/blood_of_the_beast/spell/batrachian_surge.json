@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:22Z",
+  "data": {
+    "key": "Batrachian Surge",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "You tap into your latent amphibian strengths, unlocking a short-lived physical talent. Armor or gear you are wearing adjusts to your new shape for the duration of the spell. When you cast batrachian surge, choose one of the following features to gain its associated benefits. You can have only one batrachian surge spell active on you at a time. Gills- Your throat expands, and gill slits appear along your neck. You can breathe underwater; Leaping- Your legs elongate and become especially muscular. You are always treated as having a running start when attempting Acrobatics checks to jump, and you gain a +(CASTERLEVEL) competence bonus on Acrobatics checks to jump; Swimming- You grow a large tadpole tail, and your other limbs shrink slightly. You gain a swim speed equal to your base land speed; Tongue- Your tongue extends to the length of your body. Increase your reach by 5 feet when delivering touch spells. This increased reach doesn't stack with any other spells or abilities that affect your reach;"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_spells.lst",
+    "sha256": "c03b35b49ad09a7358129f52cd99fe2d059b27f07a890c3ed0cefcb11ea22854",
+    "line": 12,
+    "record_key": "Batrachian Surge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

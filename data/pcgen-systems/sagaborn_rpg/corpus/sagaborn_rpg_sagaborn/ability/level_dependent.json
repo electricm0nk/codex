@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Level Dependent",
+    "name": "Level Dependent",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 75,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 1|PREPCLEVEL:MIN=1"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 2|PREPCLEVEL:MIN=2"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 77,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 3|PREPCLEVEL:MIN=3"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 78,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 4|PREPCLEVEL:MIN=4"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 5|PREPCLEVEL:MIN=5"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 80,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 6|PREPCLEVEL:MIN=6"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 7|PREPCLEVEL:MIN=7"
+          }
+        ]
+      },
+      {
+        "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Level Dependent ~ 8|PREPCLEVEL:MIN=8"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 1|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 2|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 3|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 4|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 5|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 6|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 7|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Level Dependent ~ 8|PREPCLEVEL:MIN=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 74,
+    "record_key": "Level Dependent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

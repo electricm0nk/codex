@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Major Hex ~ Regenerative Sinew",
+    "name": "Major Hex - Regenerative Sinew",
+    "class": "Witch Major Hex",
+    "description": "The witch can cause the debilitating wounds of a creature she touches to quickly close, helping it heal rapidly. The target either gains fast healing 5 for %1 rounds, or it heals up to 4 points of ability score damage from any two ability scores (witch's choice). At 15th level, in addition to the chosen effect, the target's severed body members, broken bones, and ruined organs grow back, as per regenerate. Once a creature has benefited from this hex, it cannot benefit from it again for 24 hours.|WitchRegenerativeSinewDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Major Hex ~ Regenerative Sinew"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.SpecialQuality.Supernatural.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchRegenerativeSinewDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The witch can cause the debilitating wounds of a creature she touches to quickly close, helping it heal rapidly. The target either gains fast healing 5 for %1 rounds, or it heals up to 4 points of ability score damage from any two ability scores (witch's choice). At 15th level, in addition to the chosen effect, the target's severed body members, broken bones, and ruined organs grow back, as per regenerate. Once a creature has benefited from this hex, it cannot benefit from it again for 24 hours.|WitchRegenerativeSinewDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchRegenerativeSinewDuration|max(1,floor(classlevel(\"Witch\")/2))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 88,
+    "record_key": "Witch Major Hex ~ Regenerative Sinew"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Talent +1 on Spot",
+    "name": "Talent +1 on Spot",
+    "description": null,
+    "mod_of": {
+      "kind": "race_trait",
+      "key": "Talent +1 on Spot",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "GhostElfTalentSkill"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_abilities_racial.lst",
+    "sha256": "7c322833f6a2fa525d82ca571ec9de511e5fbce5f5ba54ffb7582d2ec50e2d1a",
+    "line": 15,
+    "record_key": "CATEGORY=Special Ability|Talent +1 on Spot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

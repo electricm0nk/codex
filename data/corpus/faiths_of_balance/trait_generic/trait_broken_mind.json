@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:43Z",
+  "data": {
+    "key": "Trait ~ Broken Mind",
+    "name": "Broken Mind",
+    "description": "You are used to living with your own madness, and gain a +2 trait bonus on saves against madness and confusion effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Broken Mind"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait.SaveBonus"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Groetus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Broken Mind],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are used to living with your own madness, and gain a +2 trait bonus on saves against madness and confusion effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+1 trait bonus vs. madness and confusion effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_balance/fob_abilities.lst",
+    "sha256": "3a4a922760130f4ab871cfc6b5a1943c0d3913262cbe67e2f518e1133f941ec0",
+    "line": 40,
+    "record_key": "Trait ~ Broken Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

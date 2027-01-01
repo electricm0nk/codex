@@ -1,0 +1,32 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests
+logs:  /tmp/codex-verify-qJBxyV
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests, mounted at /): 31% used, 1006G available
+    scratch-log filesystem (/tmp/codex-verify-qJBxyV, mounted at /): 31% used, 1006G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+==> preflight-oracle — scripts/fetch-pcgen-oracle.sh --check
+    PASS  preflight-oracle  (oracle at pin 7f818006e371188e5717fd18d74d18a420747fc6)
+---------------------------------------------------------------
+==> package-name-guard-selftest — python3 -m unittest scripts/tests/test_package_name_guard.py
+    PASS  package-name-guard-selftest  (29 cases passed)
+---------------------------------------------------------------
+==> package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+    PASS  package-name-guard  (no class rose above the baseline)
+---------------------------------------------------------------
+==> doc-links-selftest — python3 -m unittest scripts/tests/test_check_doc_links.py
+    PASS  doc-links-selftest  (7 cases passed)
+---------------------------------------------------------------
+==> doc-links — python3 scripts/check_doc_links.py
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+---------------------------------------------------------------
+==> test-inventory — scripts/test_inventory.py selftest, then check
+    PASS  test-inventory  (8 selftest cases; ok: 1353 units = 1353 inventory rows)
+---------------------------------------------------------------
+SUMMARY
+  passed:  7  preflight-disk preflight-oracle package-name-guard-selftest package-name-guard doc-links-selftest doc-links test-inventory
+
+RESULT: PASS
+logs in /tmp/codex-verify-qJBxyV

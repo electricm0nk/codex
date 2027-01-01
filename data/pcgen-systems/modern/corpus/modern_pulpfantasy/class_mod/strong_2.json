@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Strong",
+    "name": "Strong",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Strong",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "STARTSKILLPTS",
+        "value": "SkillPointsStr"
+      }
+    ],
+    "class_lines": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_classes_base.lst",
+    "sha256": "fe2d4348e8600318e32b023db60a5889500bb1edc3775f54078bf72fe6018195",
+    "line": 10,
+    "record_key": "CLASS:Strong.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

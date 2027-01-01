@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Outslug Style",
+    "category": "Combat",
+    "name": "Outslug Style",
+    "description": "You dart in and out of combat. Choose one weapon from the close fighter weapon group. While using this style, when you take a 5-foot step, you gain a +1 dodge bonus to AC and a +1 bonus on weapon damage rolls with the chosen weapon until the beginning of your next turn. Special: In addition to the chosen weapon, a character with the weapon training (close) or the brawler's close weapon masteryACG class feature can use Outslug Style with any close weapon.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Combat Expertise],[PREABILITY:1,CATEGORY=Special Ability,Brawler ~ Brawler's Cunning]",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Prerequisites: Int 13; Combat Expertise or brawler's cunningACG class feature; Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 47,
+    "record_key": "Outslug Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

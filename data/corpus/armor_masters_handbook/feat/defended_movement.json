@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "ShieldMastery"
+    ],
+    "key": "Defended Movement",
+    "category": "Combat",
+    "name": "Defended Movement",
+    "description": "You deftly block attacks with your shield while moving through battle. You gain a +2 bonus to your AC against attacks of opportunity. [Special] Defended Movement counts as both Dodge and Mobility for the purposes of feats that have Dodge and Mobility as prerequisites.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Shield Focus],[PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training]",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4],[PREVARGTEQ:ImprovedShieldFocusBonus,6]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 43,
+    "record_key": "Defended Movement"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

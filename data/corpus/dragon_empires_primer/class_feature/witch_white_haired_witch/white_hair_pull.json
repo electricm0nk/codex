@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch White-Haired Witch ~ White Hair Pull",
+    "name": "White Hair Pull",
+    "class": "Witch",
+    "description": "If you successfully strike a foe with your hair, you can attempt a combat maneuver check to pull the creature 5 feet closer to you as a free action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch White-Haired Witch ~ White Hair Pull"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "If you successfully strike a foe with your hair, you can attempt a combat maneuver check to pull the creature 5 feet closer to you as a free action."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 36,
+    "record_key": "Witch White-Haired Witch ~ White Hair Pull"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

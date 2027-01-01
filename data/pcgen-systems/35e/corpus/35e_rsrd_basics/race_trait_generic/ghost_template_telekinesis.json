@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghost Template ~ Telekinesis",
+    "name": "Telekinesis",
+    "description": "A ghost can use telekinesis as a standard action (caster level 12th or equal to the ghost's HD, whichever is higher). When a ghost uses this power, it must wait 1d4 rounds before using it again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost Template ~ Telekinesis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost TemplateRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A ghost can use telekinesis as a standard action (caster level 12th or equal to the ghost's HD, whichever is higher). When a ghost uses this power, it must wait 1d4 rounds before using it again."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1775,
+    "record_key": "Ghost Template ~ Telekinesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

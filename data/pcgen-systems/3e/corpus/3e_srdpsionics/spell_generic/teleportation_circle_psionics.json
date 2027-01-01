@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Teleportation Circle (Psionics)",
+    "name": "Teleportation Circle",
+    "description": "Circle teleports any creature inside to designated spot",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleportation Circle (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A circle up to 5 ft. in radius that teleports those who activate it"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Circle teleports any creature inside to designated spot|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 585,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power creates a circle on the floor or other horizontal surface that teleports (with no chance for error) any creature who stands on it to a designated spot. Once the manifester designates the destination for the circle, it can't be changed. The power fails if the manifester attempts to set the circle to teleport creatures into a solid object, to a place with which the manifester is not familiar and have no clear description, or to another plane. The circle itself is subtle and nearly impossible to notice. If the manifester intends to keep creatures from activating it accidentally, he or she needs to mark the circle in some way. The DC for a rogue (only) to use the Search skill to find the circle and thwart it with Disable Device is 34.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Teleportation Circle (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Me"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A circle up to 5 ft. in radius that teleports those who activate it"
+      },
+      {
+        "key": "DURATION",
+        "value": "(10*CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "Circle teleports any creature inside to designated spot|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power creates a circle on the floor or other horizontal surface that teleports (with no chance for error) any creature who stands on it to a designated spot. Once the manifester designates the destination for the circle, it can't be changed. The power fails if the manifester attempts to set the circle to teleport creatures into a solid object, to a place with which the manifester is not familiar and have no clear description, or to another plane. The circle itself is subtle and nearly impossible to notice. If the manifester intends to keep creatures from activating it accidentally, he or she needs to mark the circle in some way. The DC for a rogue (only) to use the Search skill to find the circle and thwart it with Disable Device is 34.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 286,
+    "record_key": "Teleportation Circle (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

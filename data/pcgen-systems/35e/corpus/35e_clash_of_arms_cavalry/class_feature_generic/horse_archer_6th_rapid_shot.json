@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:51Z",
+  "data": {
+    "key": "Horse Archer 6th Rapid Shot",
+    "name": "Horse Archer 6th Rapid Shot",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MountedSpeciality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Horse Archer 5th Mounted Archer +2"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Rapid Shot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Rapid Shot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/vigilance_press/clash_of_arms_cavalry/clash_of_arms_cavalry_ability_class.lst",
+    "sha256": "8469f1c9216a3ea05158449a861c29b7091d3412a73f1cfbd56e950371c4f4a5",
+    "line": 48,
+    "record_key": "Horse Archer 6th Rapid Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:03Z",
+  "data": {
+    "key": "Rod (Flailing)",
+    "name": "Rod (Flailing)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rod of [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Flail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Exotic.Melee.Bludgeoning.Double.Flail"
+      },
+      {
+        "key": "COST",
+        "value": "40000"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsrods"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Ambidexterity|Two-Weapon Fighting"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/advanced/srd_equip_rodsstaffswands.lst",
+    "sha256": "6474a516e654be15f15dc28a44f33fa2e961c77880d8e73e489adbada6b9edc0",
+    "line": 12,
+    "record_key": "Rod (Flailing)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

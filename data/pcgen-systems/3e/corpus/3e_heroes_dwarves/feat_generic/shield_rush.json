@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Shield Rush",
+    "name": "Shield Rush",
+    "description": "Holding your shield before you, you rush into your opponent, pushing him back.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Power Attack"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Shield Proficiency"
+      },
+      {
+        "key": "DESC",
+        "value": "Holding your shield before you, you rush into your opponent, pushing him back."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 21,
+    "record_key": "Shield Rush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

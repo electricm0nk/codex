@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Domain Power ~ Wilting Glare",
+    "name": "Wilting Glare",
+    "class": "Domain Power",
+    "classes": [
+      "Cleric",
+      "Inquisitor",
+      "Paladin"
+    ],
+    "description": "As a standard action, you can leach moisture and vitality from a living, corporeal creature you can see within 30 feet. The target takes 1d6+%2 nonlethal damage and becomes fatigued until the beginning of your next turn (Fortitude DC %2 negates). Plant creatures and those with the aquatic or water subtype take lethal damage from this ability, and they are fatigued for %3 rounds. You can use this ability %4 times per day.|DomainSunLVL/2|DomainSunDC|WIS|DomainSunTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Domain Power ~ Wilting Glare"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural.DomainPower"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can leach moisture and vitality from a living, corporeal creature you can see within 30 feet. The target takes 1d6+%2 nonlethal damage and becomes fatigued until the beginning of your next turn (Fortitude DC %2 negates). Plant creatures and those with the aquatic or water subtype take lethal damage from this ability, and they are fatigued for %3 rounds. You can use this ability %4 times per day.|DomainSunLVL/2|DomainSunDC|WIS|DomainSunTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_abilities_class.lst",
+    "sha256": "36f4c7dd53c5704a832b2aaf3356908e42c6928febc7370ca5deab5b877696d2",
+    "line": 66,
+    "record_key": "Domain Power ~ Wilting Glare"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

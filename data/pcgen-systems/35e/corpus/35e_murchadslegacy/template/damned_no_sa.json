@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Damned (No SA)",
+    "name": "Damned (No SA)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "PRESRLT",
+        "value": "1"
+      },
+      {
+        "key": "SR",
+        "value": "TL+10"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_templates.lst",
+    "sha256": "223071c9a093287dd31e0cbcb8a0691a6a78ab36b31d2a2753acdcbcf6aae2e7",
+    "line": 7,
+    "record_key": "Damned (No SA)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

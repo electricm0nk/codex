@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Rifleman",
+    "name": "Rifleman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.185"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Rif"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 195,
+        "head": "CLASS:Rifleman",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Far Shot,Gunplay,Personal Firearms Proficiency"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Sleight of Hand=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 197,
+        "head": "CLASS:Rifleman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|Hide|Intimidate|Jump|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Tactics)|Listen|Profession|Read/Write Language|Ride|Sleight of Hand|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 198,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Powder Burns"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rifleman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Steel Grip"
+          }
+        ]
+      },
+      {
+        "line": 202,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Clear Line"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rifleman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rifle Spin"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Dead Eye"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Rifleman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Steel Grip"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_advanced.lst",
+    "sha256": "fc6f0bddb4d0e82e55059ce96addec37abbc71e64c8fd557d43e363c7c0a197b",
+    "line": 193,
+    "record_key": "Rifleman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,13 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 3m 19s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_ingest-9d665337e0fafc37)
+
+running 3 tests
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_the_value_its_special_property_opens_with ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_capacity_is_the_most_of_one_load ... ok
+test pcgen_import::sheet_rule::convert::firearm_line_tests::firearm_misfire_reads_fumblerange_where_no_special_property_states_one ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 749 filtered out; finished in 0.00s
+

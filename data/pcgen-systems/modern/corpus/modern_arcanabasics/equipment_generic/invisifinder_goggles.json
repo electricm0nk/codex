@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Invisifinder Goggles",
+    "name": "Invisifinder Goggles",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Wondrous.Eyegear"
+      },
+      {
+        "key": "COST",
+        "value": "31"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Spot,Search|-4"
+      },
+      {
+        "key": "SPROP",
+        "value": "see Invisibility (as the spell)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 87,
+    "record_key": "Invisifinder Goggles"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

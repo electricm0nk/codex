@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Gepard M2A1 (12.7mm Autoloader)",
+    "name": "Gepard M2A1 (12.7mm Autoloader)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Gepard M2A1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.AntiMaterial.Container.Ballistic.Personal.Military.Semiauto.Projectile.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=10"
+      },
+      {
+        "key": "COST",
+        "value": "21"
+      },
+      {
+        "key": "WT",
+        "value": "33"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d12"
+      },
+      {
+        "key": "RANGE",
+        "value": "120"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.111"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 10,Special Sight,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_antimaterial.lst",
+    "sha256": "627bdc740c9ab08563e5a8b710f08679f3b687b0840445729ccdc5260554a86e",
+    "line": 47,
+    "record_key": "Gepard M2A1 (12.7mm Autoloader)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

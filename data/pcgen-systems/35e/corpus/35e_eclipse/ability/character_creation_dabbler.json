@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Dabbler (-2)",
+    "name": "Character Creation Dabbler",
+    "description": "(-2) A character with Dabbler either has no class description or insists on taking abilities outside of that theme. This penalty applies to each level until said character takes out time (several months) to retrain. GMO as to whether this or the 10%% XP penalty applies. &nl;You only dabble. -2 CP per level. [+%1 total CP].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dabbler (-2)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dabbler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General"
+      },
+      {
+        "key": "DESC",
+        "value": "(-2) A character with Dabbler either has no class description or insists on taking abilities outside of that theme. This penalty applies to each level until said character takes out time (several months) to retrain. GMO as to whether this or the 10%% XP penalty applies."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;You only dabble. -2 CP per level. [+%1 total CP].|-EclipseClassLvl*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|-2*var(\"EclipseClassLvl\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 52,
+    "record_key": "Dabbler (-2)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

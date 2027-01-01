@@ -71,6 +71,8 @@ alias) is honoured on the WRITE side too, via the identical
 30-unit near-miss that table's own comment documents.
 
 Run: `python3 scripts/ingest_race_trait_generic.py [--dry-run] [--out <report.json>]`
+`--favored-class-bonus` instead transcribes the race-alternate favored class bonus rows of every
+onboarded book (no ledger: the inventory leaves those rows out), the same way.
 `PCGEN_CORPUS_ROOT` must point at a pinned PCGen `data/` checkout.
 """
 from __future__ import annotations
@@ -84,7 +86,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     PI_BLACKLIST_TERMS,
     extract_free_text,
     normalized_term_hit,
@@ -92,6 +94,9 @@ from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
 from pi_scrub import (  # noqa: E402
     blacklist_term_hit_including_concatenated,
 )
+
+# The name and description screen: the scan `declared_pi_shipping_audit` runs (a term inside a word, `Varisian`).
+pi_term_hit = blacklist_term_hit_including_concatenated
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs/work-inventory.json")
@@ -152,7 +157,7 @@ def row_tokens(line: str) -> list[dict[str, str]]:
     """Skip the identity column, split each remaining field on its first `:`.
     Mirrors `ingest_ability.py::row_tokens` / `cache_gen::class_feature::
     row_tokens` exactly."""
-    fields = [f.strip() for f in line.split("\t") if f.strip()]
+    fields = [f.lstrip() for f in line.rstrip("\r\n").split("\t") if f.strip()]  # a value keeps its trailing spaces (byte-exact)
     fields = fields[1:]
     tokens = []
     for field in fields:
@@ -344,7 +349,7 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
 
         name = rec["data"]["name"]
         key = rec["data"]["key"]
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         if name_declared or name_hit:
             report["name_pi_newly_detected"].append(
                 f"{book}:{os.path.basename(src_rel)}:{src_line}"
@@ -353,10 +358,10 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":
@@ -367,6 +372,11 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
         wiring_signals = (
             ["static:has_magnitude_token"] if has_formula_token else ["display:no_magnitude_token"]
         )
+        # This mode remediates PI leaks only. The corpus-trap audit restamps wiring class to a
+        # richer class (computed/derived) than this heuristic knows, so a shipped stamp is kept.
+        if rec.get("wiring_class") and rec.get("wiring_class_signals"):
+            wiring_class = rec["wiring_class"]
+            wiring_signals = rec["wiring_class_signals"]
 
         # `decisions.md §17` gap-close, mirroring `ingest_generic_kind.py`'s
         # own `--remediate` widening: a record whose bare name/description
@@ -410,6 +420,17 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
             "pi_marker": PI_MARKER_REDACTED if fields_redacted else None,
         }
 
+        # Fields later passes added to the shipped record (member_types, ...) are not this
+        # mode's to drop: it owns only the PI-scrubbed fields written above.
+        new_record = {**rec, **new_record, "data": {**rec["data"], **new_record["data"]}}
+        # A redaction already on disk (a later PI sweep) is never undone by a re-derivation that
+        # the current blacklist does not flag; the shipped redacted fields stand.
+        if rec.get("license") == "PI-REDACTED" and new_record["license"] != "PI-REDACTED":
+            for k in ("license", "pi_field", "pi_marker", "completeness"):
+                new_record[k] = rec[k]
+            new_record["data"] = {**new_record["data"], "description": rec["data"]["description"],
+                                  "raw_tokens": rec["data"]["raw_tokens"]}
+
         old_compare = {k: v for k, v in rec.items() if k != "ingested_at"}
         new_compare = {k: v for k, v in new_record.items() if k != "ingested_at"}
         if old_compare == new_compare:
@@ -430,6 +451,64 @@ def remediate(root: str, book_filter: str | None, dry_run: bool, out_path: str |
         with open(out_path, "w", encoding="utf-8") as fh:
             fh.write(text)
     return 0
+
+
+def held_source_rows(book_dir: str) -> set[tuple[str, int]]:
+    """`(oracle path, line)` of every record `data/corpus/<book>/` already holds, any kind."""
+    held: set[tuple[str, int]] = set()
+    for dirpath, _dirnames, filenames in os.walk(book_dir):
+        for filename in filenames:
+            if not filename.endswith(".json"):
+                continue
+            try:
+                with open(os.path.join(dirpath, filename), encoding="utf-8") as fh:
+                    doc = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            for record in doc if isinstance(doc, list) else [doc]:
+                source = record.get("source") if isinstance(record, dict) else None
+                if isinstance(source, dict) and isinstance(source.get("line"), int):
+                    held.add((source.get("path", ""), source["line"]))
+    return held
+
+
+def is_favored_class_bonus_row(line: str) -> bool:
+    """A live row whose `TYPE:` names `FavoredClassBonus` as one of its dot-separated types."""
+    if not line.strip() or line.lstrip().startswith("#"):
+        return False
+    return any(t["key"] == "TYPE" and "FavoredClassBonus" in t["value"].split(".") for t in row_tokens(line))
+
+
+def favored_class_bonus_units(root: str) -> list[dict]:
+    """The race-alternate favored class bonus rows (`TYPE:...FavoredClassBonus...` in a book's
+    `*_abilities_race*.lst`) of every book `data/corpus/` already onboards, with no record yet.
+    The work inventory leaves these rows out (`book_inventory_producer.py`'s
+    `race_favored_class_bonus_row`), so they are read from the pinned oracle files directly."""
+    units: list[dict] = []
+    for dirpath, _dirnames, filenames in sorted(os.walk(root)):
+        for filename in sorted(filenames):
+            if "_abilities_race" not in filename or not filename.endswith(".lst"):
+                continue
+            book_dir = dirpath[:-len("/support")] if dirpath.endswith("/support") else dirpath
+            book = os.path.basename(book_dir)
+            corpus_book = os.path.join(REPO_ROOT, "data/corpus", CORPUS_WRITE_DIR_ALIASES.get(book, book))
+            if not os.path.isdir(corpus_book):
+                continue
+            path = os.path.join(dirpath, filename)
+            with open(path, encoding="utf-8", errors="replace") as fh:
+                lines = fh.read().split("\n")
+            rows = [(n, line) for n, line in enumerate(lines, start=1) if is_favored_class_bonus_row(line)]
+            if not rows:
+                continue
+            held = held_source_rows(corpus_book)
+            rel_path = os.path.relpath(path, root)
+            for n, line in rows:
+                if (rel_path, n) in held:
+                    continue
+                name = line.split("\t", 1)[0].strip()
+                key = next((t["value"] for t in row_tokens(line) if t["key"] == "KEY"), name)
+                units.append({"book": book, "source_file": filename, "source_line": n, "name": name, "key": key})
+    return units
 
 
 def main() -> int:
@@ -453,18 +532,20 @@ def main() -> int:
             book_filter = sys.argv[sys.argv.index("--book") + 1]
         return remediate(root, book_filter, dry_run, out_path)
 
+    favored = "--favored-class-bonus" in sys.argv
     ledger_path = os.path.join(REPO_ROOT, "docs/work-inventory.json")
-    if "--ledger" in sys.argv:
+    if favored:
+        pass
+    elif "--ledger" in sys.argv:
         ledger_path = sys.argv[sys.argv.index("--ledger") + 1]
     else:
         ledger_path = None
 
-    if ledger_path is None:
+    if ledger_path is None and not favored:
         print("--ledger <shape_ledger_output.json> is required", file=sys.stderr)
         return 1
 
-    no_record_ids = load_no_record_ids(ledger_path)
-    units = load_units(no_record_ids)
+    units = favored_class_bonus_units(root) if favored else load_units(load_no_record_ids(ledger_path))
     dir_index = build_dir_index(root)
 
     report = {
@@ -478,6 +559,12 @@ def main() -> int:
 
     file_cache: dict[tuple[str, str], list[str]] = {}
     used_by_book: dict[str, set[str]] = defaultdict(set)
+    if favored:
+        # A slug already on disk is taken: a favored class bonus record never overwrites another record.
+        for unit in units:
+            book_dir = os.path.join(REPO_ROOT, "data/corpus", CORPUS_WRITE_DIR_ALIASES.get(unit["book"], unit["book"]), "race_trait_generic")
+            if os.path.isdir(book_dir):
+                used_by_book[unit["book"]].update(f[:-5] for f in os.listdir(book_dir) if f.endswith(".json"))
     ingested_at = ingested_at_now()
 
     for unit in units:
@@ -501,7 +588,7 @@ def main() -> int:
         raw_line = read_row(path, line)
         tokens = row_tokens(raw_line)
         name_declared, desc_declared = declared_pi(tokens)
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         if name_declared or name_hit:
             report["name_pi_skipped"] += 1
             report["pi_skipped_records"].append(
@@ -512,10 +599,10 @@ def main() -> int:
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
         stored_description = description
-        if pi_redacted and description is not None:
+        if pi_redacted:  # the marker also when the row has no DESC token (the shipping audit wants it)
             stored_description = REDACTED_PI_MARKER
             for t in tokens:
                 if t["key"] == "DESC":

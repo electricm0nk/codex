@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Battle Dancer ~ Dancing Dodge",
+    "name": "Dancing Dodge",
+    "class": "Brawler",
+    "description": "When an opponent attempts a melee attack against a battle dancer, the battle dancer can expend one use of an attack of opportunity as an immediate action to move 5 feet, granting the battle dancer a +%1 dodge bonus to AC against the triggering attack. The attack is still resolved normally, even if the battle dancer's movement takes her out of the triggering attack's reach. This movement is not a 5-foot step and provokes attacks of opportunity from creatures other than the one that triggered this ability, though the battle dancer can attempt an Acrobatics check to avoid provoking the attacks. A battle dancer can use this ability %2 times per day. She can use this ability only while wearing light armor or no armor, and while carrying no heavier than a light load.|DancingDodgeAC|DancingDodgeTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Battle Dancer ~ Dancing Dodge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Brawler Class Features.BattleDancerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DancingDodgeAC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DancingDodgeTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When an opponent attempts a melee attack against a battle dancer, the battle dancer can expend one use of an attack of opportunity as an immediate action to move 5 feet, granting the battle dancer a +%1 dodge bonus to AC against the triggering attack. The attack is still resolved normally, even if the battle dancer's movement takes her out of the triggering attack's reach. This movement is not a 5-foot step and provokes attacks of opportunity from creatures other than the one that triggered this ability, though the battle dancer can attempt an Acrobatics check to avoid provoking the attacks. A battle dancer can use this ability %2 times per day. She can use this ability only while wearing light armor or no armor, and while carrying no heavier than a light load.|DancingDodgeAC|DancingDodgeTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DancingDodgeTimes|(classlevel(\"Brawler\"))/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DancingDodgeAC|max(0,CHA)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 16,
+    "record_key": "Battle Dancer ~ Dancing Dodge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

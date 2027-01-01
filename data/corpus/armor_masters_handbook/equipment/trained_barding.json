@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": null,
+    "description": "Grants the wearing animal two additional tricks or one general purpose, determined at the time the armor is created.",
+    "key": "Trained Barding",
+    "name": "Trained Barding",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Barding (Medium)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Barding.Mount"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Quality ~ Nonhumanoid ~ Armor"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +2 ~ Armor.Special Ability ~ Enhancement Cost|4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants the wearing animal two additional tricks or one general purpose, determined at the time the armor is created."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_equip_arms_armor.lst",
+    "record_key": "Trained Barding",
+    "sha256": "a4941ffa8b769fd874f8f6794852784ea684e867126e5b62496632a220a710f4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

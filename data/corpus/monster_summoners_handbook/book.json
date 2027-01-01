@@ -1,0 +1,339 @@
+{
+  "campaign": "Monster Summoner's Handbook",
+  "generated_by": "scripts/book_lane.py",
+  "id": "monster_summoners_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "msh_abilities.lst"
+      ],
+      "held": 7,
+      "pcgen": 7
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "msh_abilities_class.lst"
+      ],
+      "held": 43,
+      "pcgen": 43
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "msh_equip_arms_armor.lst",
+        "msh_equip_magic_items.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "monster_summoners_handbook:equipment_modifier:special_ability_summon_bane_weapon"
+        ]
+      },
+      "files": [
+        "msh_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "msh_feats.lst"
+      ],
+      "held": 17,
+      "pcgen": 17
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "msh_abilities_race.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "msh_spells.lst"
+      ],
+      "held": 17,
+      "pcgen": 17
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "msh_templates.lst"
+      ],
+      "held": 27,
+      "pcgen": 27
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "msh_abilities.lst",
+        "support/msh_abilities_iswg.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    }
+  },
+  "license": {
+    "copyright_lines": 12,
+    "isogl": true,
+    "records_processed": 142,
+    "records_redacted": 13,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/monster_summoners_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 130,
+        "date": "2015-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 86,
+        "module": "monster_summoners_handbook"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 68,
+        "file": "msh_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 94,
+        "code": "MSH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 104,
+        "code": "MSH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 104
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 100
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 82,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 82
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 82
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 82
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 41
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 41
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 22
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 22
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 44,
+        "monster_name": "Monster Summoner's Handbook"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 44,
+        "code": "MSH",
+        "label": "Monster Summoner's Handbook",
+        "shape": 1
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 44,
+        "code": "MSH"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 99,
+        "variant": "MonsterSummonersHandbook"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 77,
+        "code": "MSH"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 71,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Monster Summoner's Handbook",
+        "lst_rel": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_spells.lst",
+        "spell_id": "monster_summoners_handbook",
+        "table_id": "monster_summoners_handbook/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 41,
+        "spell_id": "monster_summoners_handbook"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 41,
+        "spell_file": "msh_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 41
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 41
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 41,
+        "code": "MSH"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id monster_summoners_handbook --pcgen-path pathfinder/paizo/player_companion/monster_summoners_handbook (after the join's generators), then check",
+      "what": "equipment_modifier: 1 unit(s) not made in the lane",
+      "where": "data/corpus/monster_summoners_handbook/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/monster_summoners_handbook\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10, 11] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/monster_summoners_handbook/*.pcc"
+    }
+  ]
+}

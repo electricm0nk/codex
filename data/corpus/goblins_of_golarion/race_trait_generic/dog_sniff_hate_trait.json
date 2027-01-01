@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Dog-Sniff-Hate ~ Trait",
+    "name": "Dog-Sniff-Hate",
+    "description": "You gain the scent special quality (Bestiary 304) but only against canine creatures, like dogs or wolves, including monstrous hounds such as hell hounds, yeth hounds, and even werewolves. You gain a +2 trait bonus on attack rolls against dogs you can smell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dog-Sniff-Hate ~ Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Goblin Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Dog-Sniff-Hate ~ Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsGoblin=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Goblin]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the scent special quality (Bestiary 304) but only against canine creatures, like dogs or wolves, including monstrous hounds such as hell hounds, yeth hounds, and even werewolves. You gain a +2 trait bonus on attack rolls against dogs you can smell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities_race.lst",
+    "sha256": "07d126deec4585d4a29fa3e12347b7fe58508d13754e420c1ea6371a02563834",
+    "line": 36,
+    "record_key": "Dog-Sniff-Hate ~ Trait"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

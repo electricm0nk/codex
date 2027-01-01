@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "40mm Fragmentation Grenade (6)",
+    "name": "40mm Fragmentation Grenade (6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "40mm Fragmentation Grenade, box of 6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Explosive.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "16"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "-"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "0"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "3d6"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Burst Radius 10', Mil(+3), 3d6 Slashing Damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap.lst",
+    "sha256": "c3f98e5dfc1105f30cf9875ca95e83e0f3c77478c3ab7bb84ddb5de125d959a4",
+    "line": 6,
+    "record_key": "40mm Fragmentation Grenade (6)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

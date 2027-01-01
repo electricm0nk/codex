@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Missing Child (Missing Son or Daughter)",
+    "name": "Missing Child (Missing Son or Daughter)",
+    "description": "You suspect that your own son or daughter, a niece or nephew, or the son or daughter of your superior or employer and one you had been charged with protecting has been abducted by Gaedren. You've heard rumors about Gaedren's \"Little Lamms,\" and of how the old man uses children as pickpockets and agents for his crimes. You've even heard rumors that your sibling has been spotted in the marketplaces in the company of other known to be cutpurses and pickpockets. Although the Korvosan Guard has been understanding of your plight, yet it has its hands full with \"more important\" matters these days, it seems, and has not yet been able to learn anything more about Gaedren. No one else is interested in bringing Gaedren down and rescuing his victims - that task falls to you. Yet where could the old scoundrel be hiding? The child was abducted during a trip to the market or some other daily event. Long hours spent searching for rumors and your stubborn will to continue grant you a +1 trait bonus on Will saves.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Missing Child (Missing Son or Daughter)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You suspect that your own son or daughter, a niece or nephew, or the son or daughter of your superior or employer and one you had been charged with protecting has been abducted by Gaedren. You've heard rumors about Gaedren's \"Little Lamms,\" and of how the old man uses children as pickpockets and agents for his crimes. You've even heard rumors that your sibling has been spotted in the marketplaces in the company of other known to be cutpurses and pickpockets. Although the Korvosan Guard has been understanding of your plight, yet it has its hands full with \"more important\" matters these days, it seems, and has not yet been able to learn anything more about Gaedren. No one else is interested in bringing Gaedren down and rescuing his victims - that task falls to you. Yet where could the old scoundrel be hiding? The child was abducted during a trip to the market or some other daily event. Long hours spent searching for rumors and your stubborn will to continue grant you a +1 trait bonus on Will saves."
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 15,
+    "record_key": "Missing Child (Missing Son or Daughter)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

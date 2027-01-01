@@ -22,7 +22,7 @@ S1, S2 and S2b Rust share one commit: all three change `seed_one_starter` / the 
 - `apps/desktop/src/boundary/restoreStarterCharacters.ts` (new) — `restoreStarterCharacters()`, `listStarterSeedErrors()`.
 - `apps/desktop/src/characterHub/starterCharactersModel.ts` (new) + `.test.ts` (new) — pure message text.
 - `apps/desktop/src/characterHub/LoadCharacterScreen.tsx` — seed-error notice under the heading; "Restore starter characters" button in the action bar (calls the command, sets the status line, calls `props.onRefresh()` to reload the list).
-- `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json` — regenerated (operator-approved, brief open question 3).
+- `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json` — regenerated (operator-approved, brief open question 3).
 - `apps/desktop/src/characterHub/buildCharacterHubListSurface.test.ts` — the Load-list test that reads that pin now expects three seeds (it went red from the regenerated pin; fixed here, not left for S3).
 - `apps/desktop/src/testSupport/starterSeedListWire.ts` — doc comment only ("both" → "all three").
 

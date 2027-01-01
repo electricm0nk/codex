@@ -1,0 +1,79 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Add a +1/4 bonus on caster level checks to remove afflictions (curses, diseases, poisons, etc.).",
+    "key": "FCB ~ Half-Elf ~ Cleric ~ HA",
+    "name": "Caster Level Bonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FCB ~ Half-Elf ~ Cleric ~ HA"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassCleric"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Cleric=1"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsHalfElf=true"
+      },
+      {
+        "key": "DESC",
+        "value": "Add a +1/4 bonus on caster level checks to remove afflictions (curses, diseases, poisons, etc.)."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfElfClericFCBCountHA|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|Add %1 bonus on caster level checks to remove afflictions (curses, diseases, poisons, etc.).|HalfElfClericFCBBonusHA|PREVARGTEQ:HalfElfClericFCBCountHA,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Horror Adventures Favored Class Tracker"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 132,
+    "path": "pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst",
+    "record_key": "FCB ~ Half-Elf ~ Cleric ~ HA",
+    "sha256": "63d4d7024f3fea15adb5b626c17f3f1dc4c40e4fc4bef4616a1d36be77a9fe00"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

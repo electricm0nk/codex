@@ -1,0 +1,250 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Mystic Knight",
+    "name": "Mystic Knight",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "EXCLASS",
+        "value": "Ex-Mystic Knight"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 136,
+        "head": "CLASS:Mystic Knight",
+        "raw_tokens": [
+          {
+            "key": "!PREALIGN",
+            "value": "CG,CN,CE,LE,NE"
+          }
+        ]
+      },
+      {
+        "line": 138,
+        "head": "CLASS:Mystic Knight",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Concentration|TYPE=Craft|Diplomacy|Heal|Hide|Intimidate|Jump|Knowledge (the Planes)|Knowledge (arcana)|Listen|Move Silently|Search|Sense Motive|Spot|Survival|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 140,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple"
+          }
+        ]
+      },
+      {
+        "line": 142,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MysticKnightBladedDefenderBonus|CL/4"
+          }
+        ]
+      },
+      {
+        "line": 143,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NavitusFlemenCount|CL+1/3"
+          }
+        ]
+      },
+      {
+        "line": 144,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MysticKnightSkillFocusCount|CL/5"
+          }
+        ]
+      },
+      {
+        "line": 146,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 147,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Mystic Knight Martial Weapon Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 149,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Essence Finger ~ Mystic Knight|Intuitive Defense ~ Mystic Knight|Weapon Focus ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 150,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonded Weapon ~ Mystic Knight|Navitus Flemen ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 151,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bladed Defender ~ Mystic Knight|power bond I ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 152,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Skill Focus ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 153,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Essence hand ~ Mystic Knight|power bond II ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Energy bond I ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 155,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Essence manipulation ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Energy bond II ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Essence mastery ~ Mystic Knight"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Navitus Flemen mastery ~ Mystic Knight"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_classes_base.lst",
+    "sha256": "b5aec5f1fa5f8b431160c28fdb343b81092af779f84c51eb56f8e9e9de14ef19",
+    "line": 134,
+    "record_key": "Mystic Knight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

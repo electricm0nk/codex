@@ -1,0 +1,693 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PATHFINDER_SOCIETY_FIELD_GUIDE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PFSFG",
+      "key": "Chirurgeon's Bag",
+      "name": "Chirurgeon's Bag",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.5,
+      "description": "This sturdy leather case straps to the waist or thigh, or can be slung over a shoulder. Designed to contain: leather pouch, healer's kit, bottle of strong brandy, potion of cure light wounds, vial of smelling salts*, 2 doses each of alchemist's kindness*, antiplague*, antitoxin, bloodblock*, soothe syrup*. ([*] are detailed in the Advanced Player's Guide.)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Chronicler's Supplies",
+      "name": "Chronicler's Supplies",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 4.5,
+      "description": "Contains: map case, 2 vials of ink, 2 inkpens, 10 sheets of paper, 2 blank journals, a pound of fine powder for drying ink, 20-foot measuring cord.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Dragonslayer's Kit (Fire)",
+      "name": "Dragonslayer's Kit (Fire)",
+      "category": "General",
+      "cost_gp": 485.0,
+      "weight_lbs": 64.0,
+      "description": "Contains: potion of cure moderate wounds, oil of bless weapon, longspear, backpack, 3 large sacks, sunrod, tower shield, 5 vials of alchemist's fire.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Dragonslayer's Kit (Acid)",
+      "name": "Dragonslayer's Kit (Acid)",
+      "category": "General",
+      "cost_gp": 485.0,
+      "weight_lbs": 64.0,
+      "description": "Contains: potion of cure moderate wounds, oil of bless weapon, longspear, backpack, 3 large sacks, sunrod, tower shield, 5 vials of acid.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Dungeoneering Kit",
+      "name": "Dungeoneering Kit",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 25.0,
+      "description": "Contains: 2 candles, chalk, hammer, 4 pitons, 50 feet of hemp rope, hooded lantern, 5 flasks of oil, 2 sacks, 2 torches, 4 tindertwigs.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Dungeoneering Kit (Deluxe)",
+      "name": "Dungeoneering Kit (Deluxe)",
+      "category": "General",
+      "cost_gp": 130.0,
+      "weight_lbs": 15.0,
+      "description": "Contains: 2 candles, chalk, hammer, 4 pitons, 50 feet of silk rope, 2 sacks, 3 sunrods, 4 tindertwigs, everburning torch.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Pathfinder's Kit",
+      "name": "Pathfinder's Kit",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 22.0,
+      "description": "Contains: backpack, bedroll, belt pouch, clay mug, dagger, 2 fishhooks, flint and steel, sewing needle, signal whistle, 50 feet of string, 50 feet of thread, a waterskin, 7 days trail rations, whetstone.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Pathfinder's Kit (Small)",
+      "name": "Pathfinder's Kit (Small)",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 7.5,
+      "description": "Contains: backpack, bedroll, belt pouch, clay mug, dagger, 2 fishhooks, flint and steel, sewing needle, signal whistle, 50 feet of string, 50 feet of thread, a waterskin, 7 days trail rations, whetstone.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Riding Tack",
+      "name": "Riding Tack",
+      "category": "General",
+      "cost_gp": 16.0,
+      "weight_lbs": 54.0,
+      "description": "Contains: bit and bridle, saddle, saddlebags, 2 days' feed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Riding Tack (Exotic Mount)",
+      "name": "Riding Tack (Exotic Mount)",
+      "category": "General",
+      "cost_gp": 36.0,
+      "weight_lbs": 59.0,
+      "description": "Contains: bit and bridle, saddle, saddlebags, 2 days' feed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Spelunking Kit",
+      "name": "Spelunking Kit",
+      "category": "General",
+      "cost_gp": 174.0,
+      "weight_lbs": 32.0,
+      "description": "Contains: miner's lantern,4 flasks of oil, hammer, 8 pitons, 100 feet of silk rope, grappling hook, climber's kit.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Bottle (Stong Brandy)",
+      "name": "Bottle (Stong Brandy)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Journal",
+      "name": "Journal",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Lantern (Miner's)",
+      "name": "Lantern (Miner's)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Measuring Cord (10 ft.)",
+      "name": "Measuring Cord (10 ft.)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Powder",
+      "name": "Powder",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "String (50 ft.)",
+      "name": "String (50 ft.)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Twine (50 ft.)",
+      "name": "Twine (50 ft.)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Thread (50 ft.)",
+      "name": "Thread (50 ft.)",
+      "category": "General",
+      "cost_gp": 0.01,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Air Crystals",
+      "name": "Air Crystals",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Clockwork Prowler",
+      "name": "Clockwork Prowler",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Clockwork Prowler (Advanced)",
+      "name": "Clockwork Prowler (Advanced)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Weapon Blanch (Ghost salt)",
+      "name": "Weapon Blanch (Ghost salt)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Bracelet of Second Chances",
+      "name": "Bracelet of Second Chances",
+      "category": "General",
+      "cost_gp": 15750.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Circlet of Mindsight",
+      "name": "Circlet of Mindsight",
+      "category": "General",
+      "cost_gp": 22000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Decemvirate Helm",
+      "name": "Decemvirate Helm",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Dweomer's Essence",
+      "name": "Dweomer's Essence",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Eyes of the Owl",
+      "name": "Eyes of the Owl",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Field Scrivener's Desk",
+      "name": "Field Scrivener's Desk",
+      "category": "General",
+      "cost_gp": 5400.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Fortifying Stone",
+      "name": "Fortifying Stone",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Fortunate Charm",
+      "name": "Fortunate Charm",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Pathfinder's Coin",
+      "name": "Pathfinder's Coin",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Pipes of Shifting Tempo",
+      "name": "Pipes of Shifting Tempo",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Ring of the Beast",
+      "name": "Ring of the Beast",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (1st Level)",
+      "name": "Runestone of Power (1st Level)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (2nd Level)",
+      "name": "Runestone of Power (2nd Level)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (3rd Level)",
+      "name": "Runestone of Power (3rd Level)",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (4th Level)",
+      "name": "Runestone of Power (4th Level)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (5th Level)",
+      "name": "Runestone of Power (5th Level)",
+      "category": "General",
+      "cost_gp": 50000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (6th Level)",
+      "name": "Runestone of Power (6th Level)",
+      "category": "General",
+      "cost_gp": 72000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (7th Level)",
+      "name": "Runestone of Power (7th Level)",
+      "category": "General",
+      "cost_gp": 98000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (8th Level)",
+      "name": "Runestone of Power (8th Level)",
+      "category": "General",
+      "cost_gp": 128000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Runestone of Power (9th Level)",
+      "name": "Runestone of Power (9th Level)",
+      "category": "General",
+      "cost_gp": 162000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Sandals of the Lightest Step",
+      "name": "Sandals of the Lightest Step",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Courage",
+      "name": "Staff of Courage",
+      "category": "General",
+      "cost_gp": 10400.0,
+      "weight_lbs": 5.0,
+      "description": "Bless (1 charge), Remove fear (1 charge), Remove paralysis (2 charges), Prayer (2 charges)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Radiance",
+      "name": "Staff of Radiance",
+      "category": "General",
+      "cost_gp": 11600.0,
+      "weight_lbs": 5.0,
+      "description": "Glitterdust (1 charge), Daylight (2 charges), Searing light (2 charges)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Staff of Understanding",
+      "name": "Staff of Understanding",
+      "category": "General",
+      "cost_gp": 8800.0,
+      "weight_lbs": 5.0,
+      "description": "Comprehend languages (1 charge), Detect thoughts (2 charges), Tongues (2 charges)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Trapspringer's Gloves",
+      "name": "Trapspringer's Gloves",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 1.0,
+      "description": "+5 competance bonus to Disable Device. +1 luck bonus to all saving throws versus traps.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Tyrant's Friend",
+      "name": "Tyrant's Friend",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 0.01,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Shining Wayfinder",
+      "name": "Shining Wayfinder",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 1.0,
+      "description": "light and detect evil at will, protection from evil 1/day, +2 competence to Survival (avoid becoming lost), can contain an ioun stone",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Tireless Wayfinder",
+      "name": "Tireless Wayfinder",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 1.0,
+      "description": "light at will, +2 competence to Survival (avoid becoming lost), can contain an ioun stone, halves strength and dexterity penalties for fatigue or exhaustion, +2 resistance bonus to saving throws for fatigue and exhaustion",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Vanishing Wayfinder",
+      "name": "Vanishing Wayfinder",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": "light at will, +2 competence to Survival (avoid becoming lost), invisibility up to 5 minutes per day, each activation counts as 1 minute minimum",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Wayfinder of Revelation",
+      "name": "Wayfinder of Revelation",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": "light at will with double the normal effect, +2 competence to Survival (avoid becoming lost), 1/day 40 foot radius light for 6 rounds with invisibility purge effect and +10 bonus to perception to notice secret door and hidden compartments",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Wayfinder of Spellbreaking",
+      "name": "Wayfinder of Spellbreaking",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 1.0,
+      "description": "light at will, +2 competence to Survival (avoid becoming lost), 1/day dispel magic, requires the wayfinder to touch the creature or object",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Bitter ~ Armor",
+      "name": "Bitter",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "if wearer grappled by bite, creature must make DC 14 Fortitude save or end the grapple, if victim swallowed and still alive, attacker must make DC 14 Fortitude save or be nauseated for 1 round and may vomit up the victim as a standard action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Comfort ~ Armor",
+      "name": "Comfort",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "always clean, can sleep in as if light armor, no penalty to resist extreme heat, counts as cold-weather clothes, armor check penalty reduced by 1",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Trapwarding ~ Armor",
+      "name": "Trapwarding",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "luck bonus on all saves against traps equal to the armor's enhancement bonus",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Agile ~ Melee",
+      "name": "Agile",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "dex bonus to damage using Weapon Finesse and Finessable weapon",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Dueling / Luck Bonus ~ Melee",
+      "name": "Dueling",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "luck bonus equal to twice its enhancement bonus to CMB and to CMD versus disarm, trip, reposition and dirty tricks using this weapon",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Guardian ~ Melee",
+      "name": "Guardian",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "swift action to transfer some or all of the weapons enhancement bonus to saving throws that stacks with all others",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Special Ability ~ Agile ~ Amulet of Mighty Fists",
+      "name": "Agile",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "dex bonus to damage using Weapon Finesse and Finessable weapon",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "BITTER",
+      "name": "BITTER",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "if wearer grappled by bite, creature must make DC 14 Fortitude save or end the grapple, if victim swallowed and still alive, attacker must make DC 14 Fortitude save or be nauseated for 1 round and may vomit up the victim as a standard action",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "COMFORT",
+      "name": "COMFORT",
+      "category": "Equipmods",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": "always clean, can sleep in as if light armor, no penalty to resist extreme heat, counts as cold-weather clothes, armor check penalty reduced by 1",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "TRAPWARDING",
+      "name": "TRAPWARDING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "luck bonus on all saves against traps equal to the armor's enhancement bonus",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "AGILE",
+      "name": "AGILE",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "dex bonus to damage using Weapon Finesse and Finessable weapon",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "DUELING",
+      "name": "DUELING",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "luck bonus equal to twice its enhancement bonus to CMB and to CMD versus disarm, trip, reposition and dirty tricks using this weapon",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "GUARDIAN",
+      "name": "GUARDIAN",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "swift action to transfer some or all of the weapons enhancement bonus to saving throws that stacks with all others",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSFG",
+      "key": "Agile_AMF",
+      "name": "Agile_AMF",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "dex bonus to damage using Weapon Finesse and Finessable weapon",
+      "name_pi_citation": null
+    }
+  ]
+}

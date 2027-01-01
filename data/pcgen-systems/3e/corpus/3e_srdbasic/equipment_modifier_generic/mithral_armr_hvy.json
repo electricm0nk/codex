@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "MITHRAL_ARMR_HVY",
+    "name": "Mithral",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MITHRAL_ARMR_HVY"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterworkQuality.Armor"
+      },
+      {
+        "key": "COST",
+        "value": "9000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Mithral.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "MWORKA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD SpecialMaterials"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Heavy"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQM|WEIGHTDIV|2|TYPE=Enhancement.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|3|TYPE=Enhancement.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|MAXDEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|SPELLFAILURE|-10|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "30hp/inch and 15 hardness"
+      },
+      {
+        "key": "ARMORTYPE",
+        "value": "Heavy|Medium"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 32,
+    "record_key": "MITHRAL_ARMR_HVY"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

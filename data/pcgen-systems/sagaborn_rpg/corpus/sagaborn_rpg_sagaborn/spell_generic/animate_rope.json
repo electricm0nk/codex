@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Animate Rope",
+    "name": "Animate Rope",
+    "description": "You can animate a nonliving ropelike object. The possible commands are \"coil\" (form a neat, coiled stack), \"coil and knot\", \"loop\", \"loop and knot\", \"tie and knot\" and the opposites of all of the above (\"uncoil\" and so forth). You can give one command each round as a move action, as if directing an active spell. The rope itself and any knots tied in it are not magical. The spell cannot animate objects carried or worn by a creature.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=1"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100')"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One ropelike object"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You can animate a nonliving ropelike object. The possible commands are \"coil\" (form a neat, coiled stack), \"coil and knot\", \"loop\", \"loop and knot\", \"tie and knot\" and the opposites of all of the above (\"uncoil\" and so forth). You can give one command each round as a move action, as if directing an active spell. The rope itself and any knots tied in it are not magical. The spell cannot animate objects carried or worn by a creature."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 9,
+    "record_key": "Animate Rope"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

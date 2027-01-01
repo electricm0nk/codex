@@ -1247,7 +1247,8 @@ pub(super) fn push_bloodrager_spellcasting_deferred_diagnostic(
         diagnostics.push(ComputationDiagnostic {
             id: "class_feature.acg.bloodrager.spellcasting_deferred.unsupported".to_owned(),
             message,
-            claim_blocking: !bloodline_recognized,
+            // A blank Bloodline slot grants no bonus spells and refuses nothing.
+            claim_blocking: !bloodline_recognized && choice_selection(input, BLOODRAGER_BLOODLINE_CHOICE_ID).is_some(),
         });
     } else {
         diagnostics.push(ComputationDiagnostic {
@@ -1346,7 +1347,8 @@ pub(super) fn push_bloodrager_other_features_deferred_diagnostic(
     diagnostics.push(ComputationDiagnostic {
         id: "class_feature.acg.bloodrager.other_features_deferred.unsupported".to_owned(),
         message,
-        claim_blocking: !bloodline_recognized,
+        // A blank Bloodline slot is no refusal; a bloodline recorded that this engine does not model is.
+        claim_blocking: !bloodline_recognized && choice_selection(input, BLOODRAGER_BLOODLINE_CHOICE_ID).is_some(),
     });
 }
 
@@ -1620,7 +1622,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
     let mut known_per_level = [0i16; 4];
 
     for spell_id in &known {
-        let Some(spell_level) = acg::bloodrager_spell_list::bloodrager_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:bloodrager", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 Bloodrager spell list \
                  (`SPELLLIST:1|Bloodrager`, its own list rather than a borrowed one)"
@@ -1648,7 +1650,7 @@ pub(super) fn unmet_bloodrager_known_spell_conditions(input: &CharacterInput, le
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index];
+        let cap = known_table[index] + granted_spells_known(input, BLOODRAGER_CLASS_ID, index + 1);
         if *count > cap {
             unmet.push(format!(
                 "spell level {} over-known: {count} distinct spells known but only {cap} slots \
@@ -1747,7 +1749,7 @@ pub(super) fn ground_bloodrager_spell_tables(
             continue;
         }
         explanations.push(ComputationExplanation {
-            id: format!("class_spell.acg.bloodrager.spells_per_day.spell_level_{spell_level}"),
+            id: format!("class_spell.acg.bloodrager.base_spells_per_day.spell_level_{spell_level}"),
             value: *slots,
             detail: format!(
                 "Bloodrager level {level} spells per day at spell level {spell_level}: {slots}, \
@@ -3666,7 +3668,7 @@ mod raging_climber_and_swimmer_tests {
         let (climb, swim) = climb_and_swim(&input);
         // Fighter's own golden Climb/Swim total (rank 1 + Strength +4 +
         // class-skill bonus +3 + Chain Shirt ACP -2 = 6, matching
-        // ge06_pilot_selected_skill_modifiers.rs's own golden value) must be
+        // pilot_selected_skill_modifiers.rs's own golden value) must be
         // unaffected by a stray Barbarian/Skald rage activation.
         assert_eq!(climb, 6, "a Fighter's Climb total must never be inflated by a spoofed rage activation");
         assert_eq!(swim, 6, "a Fighter's Swim total must never be inflated by a spoofed rage activation");
@@ -4076,6 +4078,17 @@ mod bloodrager_dispatch_widening_safety_tests {
         input
     }
 
+    /// A Bloodrager whose save records a bloodline this engine does not model (Abyssal): the
+    /// blocked posture. A blank Bloodline slot is no refusal.
+    fn unmodelled_bloodline_bloodrager(level: u8) -> CharacterInput {
+        let mut input = human_bloodrager_input(level);
+        input.chosen.selected_choices.push(crate::rules_core::character_input::SelectedChoice {
+            choice_set_id: crate::rules_core::pilot_compute::BLOODRAGER_BLOODLINE_CHOICE_ID.to_owned(),
+            selection_id: "bloodline:abyssal".to_owned(),
+        });
+        input
+    }
+
     /// A single-class Human Bloodrager who is not bloodraging (no
     /// `class_ability_activations` entry at all) is a genuinely valid PF1
     /// posture -- reaches only as far as this slice allows, i.e. `Blocked`
@@ -4084,7 +4097,7 @@ mod bloodrager_dispatch_widening_safety_tests {
     /// record grounded.
     #[test]
     fn single_class_bloodrager_not_raging_stays_blocked_on_deferred_spellcasting_only() {
-        let input = human_bloodrager_input(1);
+        let input = unmodelled_bloodline_bloodrager(1);
         let receipt = build_pilot_headless_receipt(&input);
 
         assert_eq!(
@@ -4137,7 +4150,7 @@ mod bloodrager_dispatch_widening_safety_tests {
     /// 2 + 2 + 2*1 = 6, so up to 6 rounds consumed today stays in budget.
     #[test]
     fn single_class_bloodrager_actively_raging_in_budget_applies_real_bonuses_but_stays_blocked() {
-        let mut input = human_bloodrager_input(1);
+        let mut input = unmodelled_bloodline_bloodrager(1);
         input.chosen.class_ability_activations.push(ClassAbilityActivation {
             ability_id: BLOODRAGER_BLOODRAGE_ABILITY_ID.to_owned(),
             active_state: ActiveState::EquippedActive,
@@ -4302,7 +4315,7 @@ mod bloodrager_dispatch_widening_safety_tests {
     #[test]
     fn a_bloodrager_at_level_four_or_above_is_still_blocked_on_real_spellcasting() {
         for level in [4u8, 5, 20] {
-            let receipt = build_pilot_headless_receipt(&human_bloodrager_input(level));
+            let receipt = build_pilot_headless_receipt(&unmodelled_bloodline_bloodrager(level));
             assert!(
                 receipt.computation.diagnostics.iter().any(|d| {
                     d.id == "class_feature.acg.bloodrager.spellcasting_deferred.unsupported"
@@ -4322,7 +4335,7 @@ mod bloodrager_dispatch_widening_safety_tests {
     #[test]
     fn bloodrager_stays_blocked_at_every_level_on_other_features() {
         for level in [1u8, 3, 4, 20] {
-            let receipt = build_pilot_headless_receipt(&human_bloodrager_input(level));
+            let receipt = build_pilot_headless_receipt(&unmodelled_bloodline_bloodrager(level));
             assert_eq!(
                 receipt.status,
                 HeadlessReceiptStatus::Blocked,

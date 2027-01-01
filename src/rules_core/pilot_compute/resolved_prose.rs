@@ -41,7 +41,7 @@
 //!
 //! # The proof this is the same text
 //!
-//! `tests/sd27_pu_class_feature_descriptions_carry_the_characters_numbers.rs` renders every
+//! `tests/unchained_class_feature_descriptions_carry_numbers.rs` renders every
 //! Pathfinder Unchained record that carries a `%N` **both ways** — the converted prose through
 //! this module, and the record's own `DESC:` tokens read off `data/corpus/` through the tool-side
 //! PCGen renderer — over a matrix of levels and ability modifiers, and asserts the two are
@@ -397,7 +397,7 @@ fn unresolved_labels(expr: &Expr, values: &DisplayValues, package: &SheetRulePac
 /// paragraph and a silent loss is worse than either.
 ///
 /// That is the contract `render_pcgen_desc_with_values` enforced over ingest tokens, restated
-/// over our own schema. `tests/sd35_race_trait_prose_comes_from_the_converted_package.rs`
+/// over our own schema. `tests/racial_trait_prose_from_converted_package.rs`
 /// renders every racial-trait record in the corpus **both ways** and asserts byte-identical
 /// text; the PCGen renderer stayed where `decisions.md §11` says an oracle belongs, in `tests/`.
 ///

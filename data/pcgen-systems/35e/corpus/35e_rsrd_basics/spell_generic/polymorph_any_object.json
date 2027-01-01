@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Polymorph Any Object",
+    "name": "Polymorph Any Object",
+    "description": "Changes any subject into anything else.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Trickery=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature, or one nonmagical object of up to (CASTERLEVEL*100) cu. ft"
+      },
+      {
+        "key": "DURATION",
+        "value": "See text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (object); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes any subject into anything else.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants Disguise bonus"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 747,
+        "raw_tokens": [
+          {
+            "key": "TEMPBONUS",
+            "value": "ANYPC|SKILL|Disguise|10|TYPE=Temporary"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1149,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell functions like polymorph, except that it changes one object or creature into another. The duration of the spell depends on how radical a change is made from the original state to its enchanted state. The duration is determined by using the following guidelines. &nl;Changed Subject Is: &pipe;Increase to Duration Factor1 &nl;Same kingdom [animal, vegetable, mineral] &pipe;+5 &nl;Same class [mammals, fungi, metals, etc.] &pipe;+2 &nl;Same size &pipe;+2 &nl;Related [twig is to tree, wolf fur is to wolf, etc.] &pipe;+2 &nl;Same or lower Intelligence &pipe;+2 &nl;1 Add all that apply. Look up the total on the next table. &nl;Duration Factor &pipe;Duration &pipe;Example &nl;0 &pipe;20 minutes &pipe;Pebble to human &nl;2 &pipe;1 hour &pipe;Marionette to human &nl;4 &pipe;3 hours &pipe;Human to marionette &nl;5 &pipe;12 hours &pipe;Lizard to manticore &nl;6 &pipe;2 days &pipe;Sheep to wool coat &nl;7 &pipe;1 week &pipe;Shrew to manticore &nl;9+ &pipe;Permanent &pipe;Manticore to shrew &nl;Unlike polymorph, polymorph any object does grant the creature the Intelligence score of its new form. If the original form didn't have a Wisdom or Charisma score, it gains those scores as appropriate for the new form. Damage taken by the new form can result in the injury or death of the polymorphed creature. In general, damage occurs when the new form is changed through physical force. A nonmagical object cannot be made into a magic item with this spell. Magic items aren't affected by this spell. This spell cannot create material of great intrinsic value, such as copper, silver, gems, silk, gold, platinum, mithral, or adamantine. It also cannot reproduce the special properties of cold iron in order to overcome the damage reduction of certain creatures. This spell can also be used to duplicate the effects of baleful polymorph, polymorph, flesh to stone, stone to flesh, transmute mud to rock, transmute metal to wood, or transmute rock to mud. Arcane Material Component: Mercury, gum arabic, and smoke.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=8"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Trickery=8"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature, or one nonmagical object of up to (CASTERLEVEL*100) cu. ft"
+      },
+      {
+        "key": "DURATION",
+        "value": "See text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude negates (object); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes any subject into anything else.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants Disguise bonus"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|Disguise|10|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like polymorph, except that it changes one object or creature into another. The duration of the spell depends on how radical a change is made from the original state to its enchanted state. The duration is determined by using the following guidelines. &nl;Changed Subject Is: &pipe;Increase to Duration Factor1 &nl;Same kingdom [animal, vegetable, mineral] &pipe;+5 &nl;Same class [mammals, fungi, metals, etc.] &pipe;+2 &nl;Same size &pipe;+2 &nl;Related [twig is to tree, wolf fur is to wolf, etc.] &pipe;+2 &nl;Same or lower Intelligence &pipe;+2 &nl;1 Add all that apply. Look up the total on the next table. &nl;Duration Factor &pipe;Duration &pipe;Example &nl;0 &pipe;20 minutes &pipe;Pebble to human &nl;2 &pipe;1 hour &pipe;Marionette to human &nl;4 &pipe;3 hours &pipe;Human to marionette &nl;5 &pipe;12 hours &pipe;Lizard to manticore &nl;6 &pipe;2 days &pipe;Sheep to wool coat &nl;7 &pipe;1 week &pipe;Shrew to manticore &nl;9+ &pipe;Permanent &pipe;Manticore to shrew &nl;Unlike polymorph, polymorph any object does grant the creature the Intelligence score of its new form. If the original form didn't have a Wisdom or Charisma score, it gains those scores as appropriate for the new form. Damage taken by the new form can result in the injury or death of the polymorphed creature. In general, damage occurs when the new form is changed through physical force. A nonmagical object cannot be made into a magic item with this spell. Magic items aren't affected by this spell. This spell cannot create material of great intrinsic value, such as copper, silver, gems, silk, gold, platinum, mithral, or adamantine. It also cannot reproduce the special properties of cold iron in order to overcome the damage reduction of certain creatures. This spell can also be used to duplicate the effects of baleful polymorph, polymorph, flesh to stone, stone to flesh, transmute mud to rock, transmute metal to wood, or transmute rock to mud. Arcane Material Component: Mercury, gum arabic, and smoke.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 404,
+    "record_key": "Polymorph Any Object"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

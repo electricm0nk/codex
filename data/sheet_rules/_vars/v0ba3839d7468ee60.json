@@ -1,0 +1,1 @@
+{"var":"v0ba3839d7468ee60","label":"Ranger Combat Style Feat Scorching Weapons","declared_by":[],"contributions":[{"rule_id":"disciples_doctrine:class_feature:ranger_combat_style_elemental","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Endure Elements",
+    "name": "Endure Elements",
+    "description": "%1' radius %2/day",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EndureElementsRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EndureElementsTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1' radius %2/day|EndureElementsRange|EndureElementsTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EndureElementsRange|DragonAge*10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EndureElementsTimes|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_monster.lst",
+    "sha256": "6b29dcc4bc73c2ca60ddd70a454b2c22140770c30819bfb9fd57e307421f601e",
+    "line": 98,
+    "record_key": "Endure Elements"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

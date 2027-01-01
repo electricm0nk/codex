@@ -1,0 +1,8 @@
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/ubuntu/workspace/repos/codex/.worktrees/stc46-character/apps/desktop/src/packs/PackSheetTab' imported from /home/ubuntu/workspace/repos/codex/.worktrees/stc46-character/apps/desktop/src/packs/PackSheetTab.test.ts
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/ubuntu/workspace/repos/codex/.worktrees/stc46-character/apps/desktop/src/packs/PackSheetTab'
+}

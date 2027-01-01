@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:09Z",
+  "data": {
+    "key": "Hurl",
+    "name": "Hurl",
+    "description": "Maximum range for thrown weapons is %1 range increments",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.StrongTalent.Hurling"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Hurl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Maximum range for thrown weapons is %1 range increments|Hurl"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Hurl|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Hurl|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/bloodstone_press/22_talent_trees/22talenttrees_abilities_talents.lst",
+    "sha256": "f82c6ecdb7a2dd516c1c0c20bb29314f114daa7f282ce563df5aca4e050d45a4",
+    "line": 23,
+    "record_key": "Hurl"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

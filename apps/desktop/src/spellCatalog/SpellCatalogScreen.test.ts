@@ -1,5 +1,6 @@
-import { BOOK_LABELS, BOOK_ORDER, formatBookList } from './SpellCatalogScreen';
+import { BOOK_LABELS, BOOK_ORDER, booksInFilterOrder, formatBookList } from './SpellCatalogScreen';
 import { assert, assertEqual } from '../testSupport/asserts';
+import { SPELL_BOOK_LABELS } from '../bookLabels';
 
 /**
  * The catalog screen's book surface must cover every book the Rust adapter
@@ -48,11 +49,21 @@ function testEveryOrderedBookHasARealDisplayLabel() {
   }
 }
 
-function testLabelsDefineNoBookTheCatalogDoesNotServe() {
+function testEveryServedCodeHasATitleThatDiffersFromTheCode() {
+  const codes = Object.keys(BOOK_LABELS);
+  assert(codes.length >= 100, `the corpus serves many spell books (${codes.length})`);
+  for (const code of codes) {
+    assert(BOOK_LABELS[code].length > 0 && BOOK_LABELS[code] !== code, `book ${code} has a title, not its code`);
+  }
+  assertEqual(BOOK_LABELS, SPELL_BOOK_LABELS, 'the screen reads the generated labels');
+}
+
+function testFilterButtonsFollowTheServedBooksNotAFixedList() {
+  const served = ['ACO', 'CRB', 'ISG', 'ZZZ_UNKNOWN', 'ANAR'];
   assertEqual(
-    Object.keys(BOOK_LABELS).sort().join(','),
-    [...CHAINED_BOOK_CODES].sort().join(','),
-    'BOOK_LABELS defines exactly the served books'
+    booksInFilterOrder(served).join(','),
+    'CRB,ISG,ACO,ANAR,ZZZ_UNKNOWN',
+    'the chained books first in chain order, then every other served book, none dropped'
   );
 }
 
@@ -87,13 +98,14 @@ function testFormatBookListReadsAsProseOverTheRealLabels() {
 }
 
 function testFormatBookListNeverInventsALabelForAnUnknownCode() {
-  assertEqual(formatBookList(['B1']), 'B1', 'an unlabelled code falls back to the wire code');
+  assertEqual(formatBookList(['ZZ_NONE']), 'ZZ_NONE', 'an unlabelled code falls back to the wire code');
 }
 
 function main() {
   testBookOrderCoversEveryServedBookInChainOrder();
   testEveryOrderedBookHasARealDisplayLabel();
-  testLabelsDefineNoBookTheCatalogDoesNotServe();
+  testEveryServedCodeHasATitleThatDiffersFromTheCode();
+  testFilterButtonsFollowTheServedBooksNotAFixedList();
   testArgIsLabelledWithItsRealBookName();
   testUmIsLabelledWithItsRealBookName();
   testOaIsLabelledWithItsRealBookName();

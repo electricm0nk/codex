@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Sense Favored Enemy",
+    "name": "Sense Favored Enemy",
+    "description": "You can sense the presence of her favored enemy within 60 feet of yourself.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Enemy Sense"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.Supernatural.Sense"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You can sense the presence of her favored enemy within 60 feet of yourself."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 116,
+    "record_key": "Sense Favored Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

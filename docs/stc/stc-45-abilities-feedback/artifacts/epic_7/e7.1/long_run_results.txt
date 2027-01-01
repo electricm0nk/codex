@@ -1,0 +1,7 @@
+status	ran
+command	bash scripts/verify.sh --release -j 6 --show-actuals
+sha	aac8273fdf
+host	local: the release check stays on this box (verify.sh keeps --release off the test door)
+result	RESULT: PASS, 51 of 51 stages, 0 stale notes, 0 test result: FAILED lines
+seconds	13102 (the run's own retro event, duration_seconds; cold build folder, box shared with the smoke runs)
+log	verify_release.log

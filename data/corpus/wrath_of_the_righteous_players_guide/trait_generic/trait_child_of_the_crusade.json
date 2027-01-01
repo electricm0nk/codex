@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Trait ~ Child of the Crusade",
+    "name": "Child of the Crusade",
+    "description": "Once per day when you fail a saving throw against an effect created by a demon that would possess or incapacitate you mentally, you may immediately reroll that saving throw as a free action. You must take the second result, even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Child of the Crusade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Child of the Crusade],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when you fail a saving throw against an effect created by a demon that would possess or incapacitate you mentally, you may immediately reroll that saving throw as a free action. You must take the second result, even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Associated Mythic Path|Marshal."
+      },
+      {
+        "key": "ASPECT",
+        "value": "Multiple Characters|If other characters take this trait, you should all be related--you can be siblings, cousins, or even more distant relations, but you should all be aware of this shared lineage."
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|When you fail a saving throw against an effect created by a demon that would possess or incapacitate you mentally, you may immediately reroll that saving throw as a free action, 1/day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/wotr_abilities.lst",
+    "sha256": "bfef2ed0562d395057fb82a16497b81096d42d48e631fc23cd909bcf1bac76c0",
+    "line": 7,
+    "record_key": "Trait ~ Child of the Crusade"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_formula_segment"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

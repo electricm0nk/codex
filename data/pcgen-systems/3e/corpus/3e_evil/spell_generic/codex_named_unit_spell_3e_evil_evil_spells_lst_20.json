@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:00Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_3e_evil_evil_spells_lst_20)",
+    "name": "Codex-Named Unit (spell_3e_evil_evil_spells_lst_20)",
+    "description": "The subject becomes stronger, taking on the powerful strength of a possessed spirit.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V S M SP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "2 Days"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 living creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 Hour + Special"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject becomes stronger, taking on the powerful strength of a possessed spirit."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_spells.lst",
+    "sha256": "7631b556f51ea22cd1bf7c4c2a3ca3cc40fb85a76ed403e90d9e421ee1a35c25",
+    "line": 20,
+    "record_key": "Codex-Named Unit (spell_3e_evil_evil_spells_lst_20)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_evil:evil_spells.lst:20"
+  }
+}

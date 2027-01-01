@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Patron Familiar ~ Supernatural Speed",
+    "name": "Supernatural Speed",
+    "class": "Patron Familiar",
+    "description": "The familiar is incredibly fast for its type. It gains an enhancement bonus of +%1 feet to each of its movement speeds.|PatronFamiliarSpeed",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Patron Familiar ~ Supernatural Speed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PatronFamiliarSpeed|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar is incredibly fast for its type. It gains an enhancement bonus of +%1 feet to each of its movement speeds.|PatronFamiliarSpeed"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarSpeed|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarSpeed|10|PRECLASS:1,Witch=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PatronFamiliarSpeed|10|PRECLASS:1,Witch=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 121,
+    "record_key": "Patron Familiar ~ Supernatural Speed"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

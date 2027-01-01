@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Damnation Domain ~ Collector of Souls",
+    "name": "Collector of Souls",
+    "class": "Cleric",
+    "description": "Once per day as a standard action, you call forth an illusory fiend and order it to temporarily drag a living and sentient creature into an afterlife of pain and misery. This otherwise acts identically to Phantasmal Killer, except targets that fail their Fortitude saving throws become paralyzed for 1d4+%1 rounds instead of dying.|DomainDamnationLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Damnation Domain ~ Collector of Souls"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a standard action, you call forth an illusory fiend and order it to temporarily drag a living and sentient creature into an afterlife of pain and misery. This otherwise acts identically to Phantasmal Killer, except targets that fail their Fortitude saving throws become paralyzed for 1d4+%1 rounds instead of dying.|DomainDamnationLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_abilities_class.lst",
+    "sha256": "94984de2f3c368542b812a91e69c55b738a1c41f7856dfebd02c8a95abd09c26",
+    "line": 29,
+    "record_key": "Damnation Domain ~ Collector of Souls"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

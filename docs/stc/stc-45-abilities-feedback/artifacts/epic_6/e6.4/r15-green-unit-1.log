@@ -1,0 +1,28 @@
+run_tests.sh: running on guest test-02 at 11f8a1c7976730332e02592d85d97b0a2027383b plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-systems)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-systems/crates/codex-ingest)
+    Finished `test` profile [optimized] target(s) in 17.77s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 2 tests
+test sf_creation::tests::the_battleflower_training_offers_its_seven_feats_on_the_abilities_tab ... FAILED
+test sf_creation::tests::the_cache_capacitor_opens_one_slot_at_6th_12th_and_18th_level_and_each_is_typed ... ok
+
+failures:
+
+---- sf_creation::tests::the_battleflower_training_offers_its_seven_feats_on_the_abilities_tab stdout ----
+
+thread 'sf_creation::tests::the_battleflower_training_offers_its_seven_feats_on_the_abilities_tab' (136810) panicked at src/sf_creation.rs:1384:9:
+assertion `left == right` failed: the training grants one pick
+  left: None
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sf_creation::tests::the_battleflower_training_offers_its_seven_feats_on_the_abilities_tab
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1562 filtered out; finished in 0.19s
+
+error: test failed, to rerun pass `--bin codex-desktop`

@@ -57,6 +57,8 @@ export interface RaceCreationChassisDto {
   abilityAdjustments: Partial<Record<AbilityKey, number>>;
   /** Freely distributed "+2 to one ability score" points; `0` for a race with no such pool. */
   floatingBonusPoints: number;
+  /** A monster race (a creature that holds its racial hit dice as class levels), listed after the races. */
+  monster: boolean;
 }
 
 export interface RaceCreationRosterResponse {
@@ -128,7 +130,26 @@ export function raceOptionsFromChassis(races: RaceCreationChassisDto[]): RaceOpt
     vision: race.vision,
     baseSpeedFt: race.baseSpeedFt,
     body: RACE_BODY_PROFILES[race.raceId] ?? null,
+    monster: race.monster,
   }));
+}
+
+/**
+ * The race picker's two groups -- the races, then the monster races (about a thousand, one
+ * generic pass of the backend) -- each narrowed to the options whose label holds `filter`
+ * (any case). The `selectedId` option always stays, so the picker never shows a value it does
+ * not list. Pure: reorders nothing, invents nothing.
+ */
+export function raceOptionGroups(
+  options: RaceOption[],
+  filter: string,
+  selectedId: string,
+): { races: RaceOption[]; monsters: RaceOption[] } {
+  const needle = filter.trim().toLowerCase();
+  const shown = options.filter(
+    (option) => option.id === selectedId || needle === '' || option.label.toLowerCase().includes(needle),
+  );
+  return { races: shown.filter((option) => !option.monster === true), monsters: shown.filter((option) => option.monster === true) };
 }
 
 /**

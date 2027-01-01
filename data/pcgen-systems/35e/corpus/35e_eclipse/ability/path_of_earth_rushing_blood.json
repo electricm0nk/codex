@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ Rushing Blood",
+    "name": "Path of Earth / Rushing Blood",
+    "description": "This special variant of Body Fuel allow the Witch to expend both attribute points and hit points to gain extra Power points. All damage taken in this manner must be healed naturally, as the mystic fuel is not easily restored. Each attribute point or 3 hit points so burned becomes 2 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ Rushing Blood"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5p"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "This special variant of Body Fuel allow the Witch to expend both attribute points and hit points to gain extra Power points. All damage taken in this manner must be healed naturally, as the mystic fuel is not easily restored. Each attribute point or 3 hit points so burned becomes 2 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 698,
+    "record_key": "The Path of Earth ~ Rushing Blood"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

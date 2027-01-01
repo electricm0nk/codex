@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Frightening Ambush",
+    "category": "Combat",
+    "name": "Frightening Ambush",
+    "description": "You are able to leap from hiding and strike great fear in your opponents. As a free action, you can attempt an Intimidate check to demoralize a flat-footed opponent you attack.",
+    "prerequisites": [
+      "PRESKILL:1,Intimidate=1",
+      "PRETEXT:Intimidate 1 rank."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 30,
+    "record_key": "Frightening Ambush"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

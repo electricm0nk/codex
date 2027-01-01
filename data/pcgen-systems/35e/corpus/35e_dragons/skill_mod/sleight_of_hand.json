@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Sleight of Hand",
+    "name": "Sleight of Hand",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Sleight of Hand",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Pick Pocket"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsskills_35e.lst",
+    "sha256": "ad8c5dd9a7532ffcf17a2ddbf31a839bc80cbe28dd0b93f9c3024a02c92f2df5",
+    "line": 24,
+    "record_key": "Sleight of Hand.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

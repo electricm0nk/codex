@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:15:37Z",
+  "data": {
+    "key": "Trait ~ Malign Instrument",
+    "name": "Malign Instrument",
+    "description": "Select a good-aligned deity. Add 1 to the DCs of your spells’ saves when targeting a good-aligned outsider or divine spellcaster who serves that deity.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Malign Instrument"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Tiefling Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Malign Instrument]"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,TEMPLATES,IsTiefling=true"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "Select a good-aligned deity. Add 1 to the DCs of your spells’ saves when targeting a good-aligned outsider or divine spellcaster who serves that deity."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities.lst",
+    "sha256": "b0045d3c5990c5b626b9eb15f008d9481bd4cb770c4f525c8cf9eb570118255b",
+    "line": 21,
+    "record_key": "Trait ~ Malign Instrument"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

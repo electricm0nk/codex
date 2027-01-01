@@ -1,4 +1,4 @@
-//! SD-37 E5.4: a Starfinder `COMPANIONMOD:` row, converted as a rule its follower's race holds.
+//! SD-37 E5.4: a `COMPANIONMOD:` row, converted as a rule its follower's race holds.
 //!
 //! # The oracle
 //!
@@ -17,7 +17,7 @@
 //!
 //! # The rule
 //!
-//! Each `FOLLOWER:` row of a converted Starfinder book whose role some ability row offers
+//! Each `FOLLOWER:` row of a converted book whose role some ability row offers
 //! (`COMPANIONLIST:<role>|...`) converts, through the SAME `convert_record` every record goes
 //! through, as ONE rule `<book>:companion_mod:<role slug>` -- a sheet rule, never an inventory
 //! unit (the inventory's 8,582 units do not move). Every line it writes carries the row's own
@@ -33,7 +33,11 @@
 //!   not a class name (a class-level or several-name head is not read), or that states no `TYPE:`;
 //! - a role no converted record offers a race for (`companion-mod-race-unresolved`).
 //!
-//! Pathfinder is unchanged: the scan runs for Starfinder only.
+//! Pathfinder's rows convert by the same rule (`iswg_companionmods.lst:7`:
+//! `FOLLOWER:AndorenFalconry=1 TYPE:Animal Companion ABILITY:Special Ability|AUTOMATIC|Companion
+//! Andoren Falconry`, the master's feat raising `AndorenFalconry`); a Pathfinder role states a row
+//! per master's level, so its rule id is `<book>:companion_mod:<role slug>_<variable slug>_<n>`
+//! (`_2`, `_3` for the later rows of one head in one book).
 
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -116,13 +120,10 @@ fn offered_roles(tree: &PinnedTree) -> BTreeSet<String> {
     out
 }
 
-/// Every converted Starfinder book's `FOLLOWER:` rows (module doc), with the defects named.
+/// Every converted book's `FOLLOWER:` rows (module doc), with the defects named.
 pub fn scan(tree: &PinnedTree) -> (Vec<CompanionModDecl>, BTreeMap<String, Vec<String>>) {
     let mut out = Vec::new();
     let mut defects: BTreeMap<String, Vec<String>> = BTreeMap::new();
-    if tree.system != GameSystem::Starfinder1e {
-        return (out, defects);
-    }
     let roles = offered_roles(tree);
     let mut seen: BTreeMap<RuleId, String> = BTreeMap::new();
     for (fi, file) in tree.files.iter().enumerate() {
@@ -152,7 +153,16 @@ pub fn scan(tree: &PinnedTree) -> (Vec<CompanionModDecl>, BTreeMap<String, Vec<S
                 defects.entry("companion-mod-role-unoffered".into()).or_default().push(format!("{cite}: role {role}"));
                 continue;
             }
-            let id = format!("{}:{COMPANION_MOD_KIND}:{}", file.book, slug(&role));
+            // A Pathfinder role has a row per master's level (`FOLLOWER:ImpCompanionLVL=1` .. `=20`), and a book may
+            // state several rows of one head (`apg_companionmods.lst:305-307`): its id names the variable and level, and
+            // the second and later rows of one head their place (`_2`, `_3`). A Starfinder role has one row.
+            let id = match tree.system {
+                GameSystem::Starfinder1e => format!("{}:{COMPANION_MOD_KIND}:{}", file.book, slug(&role)),
+                _ => {
+                    let head_id = format!("{}:{COMPANION_MOD_KIND}:{}_{}_{min}", file.book, slug(&role), slug(&master_var));
+                    (1..).map(|n| if n == 1 { head_id.clone() } else { format!("{head_id}_{n}") }).find(|id| !seen.contains_key(id)).unwrap_or(head_id)
+                }
+            };
             if let Some(first) = seen.get(&id) {
                 defects.entry("companion-mod-id-collision".into()).or_default().push(format!("{id}: {cite} (first {first})"));
                 continue;

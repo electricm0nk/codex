@@ -1,0 +1,135 @@
+run_tests.sh: running on guest test-01 at d12f4da26ffce8ed9a69f7b298c9193459940ec4 plus the uncommitted tree
+codex verify — mode: quick, jobs: 2
+repo:  /home/ubuntu/trees/stc46-main
+logs:  /tmp/codex-verify-pHTtJu
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/trees/stc46-main, mounted at /): 34% used, 50G available
+    scratch-log filesystem (/tmp/codex-verify-pHTtJu, mounted at /): 34% used, 50G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+==> preflight-oracle — scripts/fetch-pcgen-oracle.sh --check
+    PASS  preflight-oracle  (oracle at pin 7f818006e371188e5717fd18d74d18a420747fc6)
+---------------------------------------------------------------
+==> oracle-pin-selftest — scripts/tests/test_fetch_pcgen_oracle.sh
+    PASS  oracle-pin-selftest  (16 passed, 0 failed)
+---------------------------------------------------------------
+==> producer-selftest — python3 -m unittest scripts/tests/test_pf1e_dashboard_producer.py
+    PASS  producer-selftest  (30 cases passed)
+---------------------------------------------------------------
+==> doneness-selftest — python3 -m unittest scripts/tests/test_doneness.py
+    PASS  doneness-selftest  (5 cases passed)
+---------------------------------------------------------------
+==> package-name-guard-selftest — python3 -m unittest scripts/tests/test_package_name_guard.py
+    PASS  package-name-guard-selftest  (29 cases passed)
+---------------------------------------------------------------
+==> package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+    PASS  package-name-guard  (no class rose above the baseline)
+---------------------------------------------------------------
+==> name-terms — python3 scripts/name_term_guard.py
+    PASS  name-terms  (name-terms: 1 of 5 folders present, 3 files scanned, 0 hits)
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 376 listed tests, every one marked)
+---------------------------------------------------------------
+==> doc-links-selftest — python3 -m unittest scripts/tests/test_check_doc_links.py
+    PASS  doc-links-selftest  (7 cases passed)
+---------------------------------------------------------------
+==> doc-links — python3 scripts/check_doc_links.py
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+---------------------------------------------------------------
+==> test-inventory — scripts/test_inventory.py selftest, then check
+    PASS  test-inventory  (10 selftest cases; ok: 1372 units = 1372 inventory rows)
+---------------------------------------------------------------
+==> pi-redaction-selftest — python3 -m unittest scripts/tests/test_pi_redaction.py
+    PASS  pi-redaction-selftest  (49 cases passed)
+---------------------------------------------------------------
+==> provenance-selftest — python3 -m unittest scripts/tests/test_provenance.py
+    PASS  provenance-selftest  (32 cases passed)
+---------------------------------------------------------------
+==> reachability-audit-selftest — python3 -m unittest scripts/tests/test_reachability_audit.py
+    PASS  reachability-audit-selftest  (11 cases passed)
+---------------------------------------------------------------
+==> reachability-audit — python3 scripts/reachability_audit.py
+    PASS  reachability-audit  (reachable ceiling 100.00%)
+---------------------------------------------------------------
+==> groundtruth-guard-selftest — python3 -m unittest scripts/tests/test_ground_truth_evidence_guard.py scripts/tests/test_sample_ground_truth_units.py
+    PASS  groundtruth-guard-selftest  (17 cases passed)
+---------------------------------------------------------------
+==> supersession-gate-selftest — python3 -m unittest scripts/tests/test_supersession_register_gate.py
+    PASS  supersession-gate-selftest  (16 cases passed)
+---------------------------------------------------------------
+==> shape-coverage-standing-gate-selftest — python3 -m unittest scripts/tests/test_shape_coverage_standing_gate.py
+    PASS  shape-coverage-standing-gate-selftest  (20 cases passed)
+---------------------------------------------------------------
+==> shape-coverage-standing-gate — python3 scripts/shape_coverage_standing_gate.py
+    PASS  shape-coverage-standing-gate  (population=2485 unclassified=0 no_record=0 corpus_sha=7f818006e371188e5717fd18d74d18a420747fc6)
+---------------------------------------------------------------
+==> cycle-scope-gate-selftest — python3 -m unittest scripts/tests/test_cycle_scope_gate.py
+    PASS  cycle-scope-gate-selftest  (51 cases passed)
+---------------------------------------------------------------
+==> missing-engine-tables — python3 scripts/missing_engine_tables.py --check
+    PASS  missing-engine-tables  (population=0 kinds=0)
+---------------------------------------------------------------
+==> corpus-bundle — node scripts/gen-corpus-bundle.mjs, then 0 residue hits
+    PASS  corpus-bundle  (files_copied=14029 pattern_sync=ok scoped_residue_hits=0 full_gate=live_files=0 live_hits=0 verdict=PASS)
+---------------------------------------------------------------
+==> tauri-resources-tracked — every bundle.resources path, the sidecar source and the compiled-in print assets are git-tracked
+    PASS  tauri-resources-tracked  (resources_checked=16 verdict=PASS)
+---------------------------------------------------------------
+==> pcgen-residue-gate — python3 scripts/pcgen_residue_gate.py --check --closure
+    PASS  pcgen-residue-gate  (live_files=0 live_hits=0 verdict=PASS)
+---------------------------------------------------------------
+==> crate-wall — codex-ingest reaches codex-desktop only via [dev-dependencies]
+    PASS  crate-wall  (0 codex-ingest in normal+build graph, dep direction codex-ingest->codex confirmed, manifest + residue gate clean)
+---------------------------------------------------------------
+==> token-coverage-selftest — python3 -m unittest scripts/tests/test_token_coverage.py
+    PASS  token-coverage-selftest  (26 cases passed)
+---------------------------------------------------------------
+==> token-coverage — python3 scripts/token_coverage.py --check
+    PASS  token-coverage  (non_done=0 tokened=0 token_less=0 refused=0 refused_non_done=0 token_types=232 shapes=0 verdict=PASS)
+---------------------------------------------------------------
+==> pi-sweep — Product-Identity blacklist over src/rules_core/rules_catalog + data/rules_tables
+    PASS  pi-sweep  (17 hits over src/rules_core/rules_catalog (1) + data/rules_tables (16), 16 baseline rows, 0 package stamps disagree)
+---------------------------------------------------------------
+==> declared-pi-audit — corpus NAMEISPI:/DESCISPI: declarations vs. what shipped
+    PASS  declared-pi-audit  (clean)
+---------------------------------------------------------------
+==> audit-selftest — scripts/tests/test_identifier_discipline_audit.sh
+    PASS  audit-selftest  (28 passed, 0 failed)
+---------------------------------------------------------------
+==> reclaim-selftest — scripts/tests/test_reclaim_orphan_targets.sh
+    PASS  reclaim-selftest  (13 passed, 0 failed)
+---------------------------------------------------------------
+==> driver-selftest — scripts/tests/test_run_desktop_driver.sh
+    PASS  driver-selftest  (9 passed, 0 failed)
+---------------------------------------------------------------
+==> corpus-sweep-selftest — scripts/tests/test_corpus_literal_sweep.sh
+    PASS  corpus-sweep-selftest  (15 passed, 0 failed)
+---------------------------------------------------------------
+==> corpus-trap-audit-selftest — scripts/tests/test_corpus_trap_audit_baseline.sh
+    PASS  corpus-trap-audit-selftest  (14 passed, 0 failed)
+---------------------------------------------------------------
+==> root-lib — cargo test --locked --lib -j 2  (repo root)
+    PASS  root-lib  (3284 passed)
+---------------------------------------------------------------
+==> frontend-install — npm ci if node_modules is absent  (apps/desktop)
+    PASS  frontend-install  (node_modules present)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    PASS  frontend-test  (231/231 files)
+---------------------------------------------------------------
+==> frontend-typecheck — npm run typecheck  (apps/desktop)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+---------------------------------------------------------------
+==> class-dump — cargo run --locked --bin v06_class_state_dump  (repo root)
+    PASS  class-dump  (31/31 computing)
+---------------------------------------------------------------
+==> class-census — cargo run --locked --bin class_census -- --json  (repo root)
+    PASS  class-census  (ids=137 computed=63 prestige_alone_blocked=74 mix_panel_computed=185 prestige_mix_computed=68; OK class-coverage table matches the census (ids=137 computed=63 prestige_swept=74 mix_panel_computed=185 of 185))
+---------------------------------------------------------------
+SUMMARY
+  passed:  41  preflight-disk preflight-oracle oracle-pin-selftest producer-selftest doneness-selftest package-name-guard-selftest package-name-guard name-terms slow-list-check doc-links-selftest doc-links test-inventory pi-redaction-selftest provenance-selftest reachability-audit-selftest reachability-audit groundtruth-guard-selftest supersession-gate-selftest shape-coverage-standing-gate-selftest shape-coverage-standing-gate cycle-scope-gate-selftest missing-engine-tables corpus-bundle tauri-resources-tracked pcgen-residue-gate crate-wall token-coverage-selftest token-coverage pi-sweep declared-pi-audit audit-selftest reclaim-selftest driver-selftest corpus-sweep-selftest corpus-trap-audit-selftest root-lib frontend-install frontend-test frontend-typecheck class-dump class-census
+
+RESULT: PASS (--quick subset only; run without --quick before merging)
+logs in /tmp/codex-verify-pHTtJu

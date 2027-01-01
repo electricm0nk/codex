@@ -1,0 +1,328 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Wylder",
+    "name": "Wylder",
+    "description": "Self-taught and undisciplined, the wylders are the wild mages of Atheles.",
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "DEFINE",
+        "value": "WylderLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Caster_Level_Wylder|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE|PREVAREQ:UseAlternateBABProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:UseAlternateSaveProgression,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WylderLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CasterLVL|classlevel()"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABModerate|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Fortitude|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSavePoor_Reflex|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassSaveGood_Will|classlevel()|PREVAREQ:UseFractionalSave,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Caster_Level_Wylder|WylderLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CasterLevelBL_Wylder|charbonusto(\"PCLEVEL\",\"Wylder\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Caster_Level_Highest__Arcane|Caster_Level_Wylder|TYPE=Base"
+      },
+      {
+        "key": "DESC",
+        "value": "Self-taught and undisciplined, the wylders are the wild mages of Atheles."
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Wyl"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Mage"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 59,
+        "head": "CLASS:Wylder",
+        "raw_tokens": [
+          {
+            "key": "PREPCLEVEL",
+            "value": "MAX=8"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "CLASS:Wylder",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "CSKILL",
+            "value": "TYPE=Class"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "CLASS:Wylder",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wylder|Caster_Level_Wylder"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Mana"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wylder Class Feature|AUTOMATIC|Wylder"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wylder Class Feature|AUTOMATIC|Wylder ~ Spell Memory|Wylder ~ Spell Sight|Wylder ~ Wild Magic"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wylder Class Feature|AUTOMATIC|Wylder ~ Chaos Wave"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wylder Class Feature|AUTOMATIC|Wylder ~ Discordian Shield"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Wylder Class Feature|AUTOMATIC|Wylder ~ Focused Wild Magic"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Pool_Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,0,1,0,1,0,1"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,6"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,7"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,8"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,9"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,12"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,14"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,17"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "0,0,0,0,0,0,0,19"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_classes.lst",
+    "sha256": "b7962d51cdf8a45317650dd8f8cba55b847a35cbc87a489373f01ea6627413a0",
+    "line": 57,
+    "record_key": "Wylder"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

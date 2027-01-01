@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Bladed Bow",
+    "name": "Bladed Bow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Bladed Bow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Martial.Ranged.Piercing.Wooden.Container"
+      },
+      {
+        "key": "ALTTYPE",
+        "value": "Weapon.Martial.Melee.Slashing.Metal"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "95"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "ALTCRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "RANGE",
+        "value": "60"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighterequipweapranged.lst",
+    "sha256": "2a28f820d01bab094ef9b1e6ee438956dcbdc304f9f307acfcb5708b16d9d2d3",
+    "line": 13,
+    "record_key": "Bladed Bow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Focused Overseer",
+    "category": "General",
+    "name": "Focused Overseer",
+    "description": "Your attention to detail provides you with insights into how to more effectively and economically gain certain commodities. You can spend a day of downtime to purchase one type of capital for half its normal cost (see Purchasing Capital on page 77 of Ultimate Campaign). This capital must be the same as the focus capital you chose for the Focused Worker feat. However, the cost of the neglected capital, chosen as part of the same Focused Worker feat, increases by half again its normal amount. These changes in price apply to both the purchased cost and the earned cost of the affected forms of capital. Special: You may take this feat twice, but only if you have also chosen the Focused Worker feat twice. This feat only affects one feat's focus capital. The second time you take this feat, choose the other focus capital from your Focused Worker feats.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Focused Worker",
+      "PRETEXT:Prerequisite: Focused Worker."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_feats.lst",
+    "sha256": "c8056a0d1424d297fc9c8d0732928498a165c569a3c47a1998fbcad6a2c76728",
+    "line": 23,
+    "record_key": "Focused Overseer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Mobile Fortress",
+    "category": "Combat",
+    "name": "Mobile Fortress",
+    "description": "You use your tower shield to defend yourself or an ally at a moment's notice. While using a tower shield, you add half of the shield's bonus to AC (including its enhancement bonus) to your touch AC and take only a -1 penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you would use a tower shield to gain total cover, you also grant any adjacent ally total cover against attacks passing through the selected edge of your space.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Mobile Bulwark Style,Shield Focus",
+      "PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency",
+      "PRETOTALAB:4",
+      "PREVARGTEQ:PreStatScore_STR,15"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 22,
+    "record_key": "Mobile Fortress"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

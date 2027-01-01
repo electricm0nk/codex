@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Dungeonsight",
+    "school": "Divination",
+    "level": 4,
+    "description": "You receive a clear and memorable view of the layout of chambers, barriers, and connecting passages within the area of effect. This spell does not reveal the contents or inhabitants of any of these locations, only the basic architecture of the space. This spell does identify the locations of secret doors and hidden passages but gives no clue as to the means of opening or accessing them."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_spells.lst",
+    "sha256": "e70c3547c809ab10706ff1a90668ebcfed848a273916cfa6d1b3224bdfaf79a6",
+    "line": 15,
+    "record_key": "Dungeonsight"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

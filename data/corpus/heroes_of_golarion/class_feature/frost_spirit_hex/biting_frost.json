@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit Hex ~ Biting Frost",
+    "name": "Biting Frost",
+    "class": "Witch",
+    "description": "The shaman turns the air frigid around a target within 30 feet for %1 rounds. The target must attempt a Fortitude saving throw (DC %2) at the beginning of each turn or be damaged by exposure to the extreme cold. On a failed save, the target takes 1d6 points of nonlethal damage. On a successful save, the effect ends immediately. Whether or not the initial save is successful, the creature cannot be the target of this hex again for 24 hours.|ShamanBitingFrostDuration|ShamanBitingFrostDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit Hex ~ Biting Frost"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanFrostHex.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Biting Frost"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanFrostSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanBitingFrostDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanBitingFrostDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman turns the air frigid around a target within 30 feet for %1 rounds. The target must attempt a Fortitude saving throw (DC %2) at the beginning of each turn or be damaged by exposure to the extreme cold. On a failed save, the target takes 1d6 points of nonlethal damage. On a successful save, the effect ends immediately. Whether or not the initial save is successful, the creature cannot be the target of this hex again for 24 hours.|ShamanBitingFrostDuration|ShamanBitingFrostDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanBitingFrostDuration|max(1,CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanBitingFrostDC|ShamanHexDC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 278,
+    "record_key": "Frost Spirit Hex ~ Biting Frost"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

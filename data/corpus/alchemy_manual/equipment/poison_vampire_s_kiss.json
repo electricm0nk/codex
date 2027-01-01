@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 75.0,
+    "description": "Injury; Fort DC 15; Freq 1 rnd (2); Effect 1d2 Con dmg/Bleed dmg increases; Cure 1 save",
+    "key": "Poison (Vampire's Kiss)",
+    "name": "Poison (Vampire's Kiss)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 15; Freq 1 rnd (2); Effect 1d2 Con dmg/Bleed dmg increases; Cure 1 save"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 198,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Poison (Vampire's Kiss)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

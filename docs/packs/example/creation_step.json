@@ -1,0 +1,56 @@
+[
+  {
+    "kind": "creation_step",
+    "name": "Who You Are",
+    "order": 1,
+    "source_page": "Lantern Road, p. 3",
+    "text": "Name your wayfarer and pick a calling.",
+    "pieces": [
+      {
+        "piece": "text_box",
+        "name": "Name"
+      },
+      {
+        "piece": "pick_list",
+        "name": "Calling",
+        "from": {
+          "kind": "calling"
+        }
+      }
+    ]
+  },
+  {
+    "kind": "creation_step",
+    "name": "Abilities and Gear",
+    "order": 2,
+    "source_page": "Lantern Road, p. 5",
+    "text": "Spend 8 points on your abilities, then pick what you carry.",
+    "pieces": [
+      {
+        "piece": "point_buy",
+        "name": "Spend Points",
+        "points": 8,
+        "targets": {
+          "kind": "ability"
+        },
+        "range": {
+          "min": 1,
+          "max": 6
+        },
+        "cost": {
+          "kind": "rules_table",
+          "name": "Ability Costs"
+        }
+      },
+      {
+        "piece": "pick_list",
+        "name": "Gear",
+        "count": 2,
+        "from": {
+          "kind": "item"
+        },
+        "where": "fits in your pack frame"
+      }
+    ]
+  }
+]

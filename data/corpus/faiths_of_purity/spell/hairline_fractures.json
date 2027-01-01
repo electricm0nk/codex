@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Hairline Fractures",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "You create momentary hairline fractures in a piece of stone or a creature with the earth subtype."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_spells.lst",
+    "sha256": "29e8b4bdbfaa9c695ccc00a710cc5917e1863a1d77b9efc5d789628a3f50dfb3",
+    "line": 10,
+    "record_key": "Hairline Fractures"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

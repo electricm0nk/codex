@@ -1,0 +1,128 @@
+{
+  "campaign": "Wrath of the Righteous, Part 1: The Worldwound Incursion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "wrath_of_the_righteous_ap73",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap73_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "wrath_of_the_righteous_ap73:equipment:terendelev_s_scale"
+        ]
+      },
+      "files": [
+        "ap73_equip.lst"
+      ],
+      "held": 9,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 12,
+    "isogl": true,
+    "records_processed": 13,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Ultimate Equipment",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_equipment",
+      "status": "held:ultimate_equipment"
+    },
+    {
+      "campaign": "Mythic Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/mythic_adventures",
+      "status": "held:mythic_adventures"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 99,
+        "date": "2013-09"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 69,
+        "code": "AP73"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 79,
+        "code": "AP73"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 79
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 75
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id wrath_of_the_righteous_ap73 --pcgen-path pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73 (after the join's generators), then check",
+      "what": "equipment: 1 unit(s) not made in the lane",
+      "where": "data/corpus/wrath_of_the_righteous_ap73/equipment/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6, 7, 8, 9, 10] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/ap73/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_elves_of_pi_eog_equip_lst_29)",
+    "category": "General",
+    "name": "Codex-Named Unit (equipment_elves_of_pi_eog_equip_lst_29)",
+    "cost_gp": null,
+    "weight_lbs": 3.0,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst",
+    "sha256": "6c38ab16c1ec9188f3d0e71aefb58264d0fc4a7f5153a962855ee6f65a67ba08",
+    "line": 29,
+    "record_key": "Codex-Named Unit (equipment_elves_of_pi_eog_equip_lst_29)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "elves_of_golarion:eog_equip.lst:29"
+  }
+}

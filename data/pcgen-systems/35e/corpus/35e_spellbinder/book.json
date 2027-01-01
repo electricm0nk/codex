@@ -1,0 +1,83 @@
+{
+  "campaign": "Bloodstone Press - Spellbinder's Sourcebook",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "spellbinder_kits.lst"
+    ],
+    "not_ingested": {
+      "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_kits.lst": {
+        "rows": 14,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_kits.lst",
+      "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_races.lst",
+      "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_spells.lst",
+      "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_spellbinder",
+  "kinds": {
+    "monster": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 52,
+      "pcgen": 52
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 54,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/bloodstone_press/spellbinders_sourcebook/spellbinder.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 54
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/bloodstone_press/spellbinders_sourcebook/spellbinder.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/bloodstone_press/spellbinders_sourcebook/spellbinder.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/bloodstone_press/spellbinders_sourcebook/spellbinder_kits.lst\"",
+      "what": "14 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/bloodstone_press/spellbinders_sourcebook/spellbinder_kits.lst"
+    }
+  ]
+}

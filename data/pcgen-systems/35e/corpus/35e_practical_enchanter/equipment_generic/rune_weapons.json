@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Rune Weapons",
+    "name": "Rune Weapons",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Talisman"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.202"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalismanCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inscribed with mystic runes these +1 weapons may have any one of the following properties: Keen, Throwing, Eager (Jumps into your hand when it's needed from up to 10 Ft away as a free action), Rally (Bless spell when brandished up to [Charisma Mod] Times/Day), Warning (vibrates/hums when within 30 of a particular type of foe), Good/Evil (counts as a blessed/accursed weapon against foes with such vulnerabilities) and Travel (the user always knows which way is north). Other runes may exist. Due to this variety, this \"formula\" counts as two."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 216,
+    "record_key": "Rune Weapons"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

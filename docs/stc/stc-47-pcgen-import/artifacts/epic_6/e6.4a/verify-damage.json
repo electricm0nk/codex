@@ -1,0 +1,30 @@
+{
+  "lens": "refute-damage",
+  "stage": "after the fix stage, run B3",
+  "read_at": {"origin/tranche-47": "7d9fcf84f50e8dd92f5a7449d81238b3606bc7f8", "origin/stc47/e6.4a": "ef630d691a5c5413ae8554fd0cbe6904a8bfce8a"},
+  "refuted": false,
+  "summary": "No damage was shown. The sheet_rule.rs change is inert outside the candidate pre-check: var() skips a contribution only when evaluating_self names the rule, the rule is not held itself, and the var's declared_by does not name it. render_sheet and every held-line evaluation have evaluating_self None, so sheet totals cannot move. offer_option_includes changes only for an option already held, and its only callers are the held_set choice loop (which skips held options), Starfinder discover (sf_creation.rs:606) and the census. Checked: the Pathfinder probe sets (probe-after.tsv / probe-before.tsv) re-compared: 10 rows gained (4 '#count' rows and the 6 named maneuver-training rows), 0 lost. The gained rows are correct: each selection is gated PREVARLT on its own per-maneuver var (pinned oracle, acg_abilities_class.lst rows of the three selections), so holding two of them is right. Census rows, B2 log against the fix-census-merge log: 1 of 286 changed, the greater-resistance row. The 12 'needs the pick it replaced' save lines all name feats with a prerequisite pick. git merge-tree of e6.4a against e5.1 shows no conflict. Name gate on the net diffs against tranche-47 and develop: 0 hits. No test assertion was removed. The fix RED and GREEN logs match the receipt. Root fix sweep: 17 result lines, 6971 passed, 0 failed. Three points remain: two are not measured and one is a latent design gap.",
+  "points": [
+    {
+      "id": 1,
+      "severity": "unmeasured movement in another system (the receipt discloses it as 'Does not cover (3)')",
+      "claim": "Nothing else moved in Pathfinder. The held-set probe shows 0 lost.",
+      "evidence": "The probe seeds only classes and archetypes with no picks. The held_set choice loop (sheet_rule.rs, the FS-21 block that calls offer_option_includes for a picked option not yet held) now tests a saved Pathfinder pick without its own contribution to a var another record declares. A static scan of the converted Pathfinder package at the card head finds 164 records whose own applies reads a var they contribute to but do not declare. 32 of them are repeatable. By operator on that var: Gte(lhs) 54, Lt(lhs) 75, Gte(rhs) 41, Eq 14, Lte 1 compare nodes. The Gte(lhs) and Eq gates can now go from included to excluded. Example: adventurers_guide:class_feature:aspis_agency_secret_vigilante_agent is gated 'Vigilante Talent LVL >= 1', adds its own amount to that var, and is declared by 4 other records. A character whose only other source is a declarer with no contribution loses the pick from its held set when it loads, with no error. PCGen checks prerequisites before the pick, so the new reading is probably right, but no suite and no probe exercises a choice-path pick of this shape.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex archive --format=tar origin/stc47/e6.4a data/sheet_rules | tar -x -C <dir>; python3 $HAND/shape-scan.py <dir>/data/sheet_rules"
+    },
+    {
+      "id": 2,
+      "severity": "latent design gap (not in the receipt's 'Does not cover')",
+      "claim": "offer_option_includes tests a held option 'as the candidate it was before its pick'.",
+      "evidence": "The fix removes the option's whole entry from the held clone, with every copy (h.rules.remove). Under D-36 its contributions to vars it does not declare then count 0 whatever its copy count. A repeatable option gated 'taken < N' on another record's var, held N times, still reads 0 < N. discover keeps offering it, so the save's 'not one of its options' check accepts one copy too many. The real reading is 'before the next pick': N-1 copies for the re-check of a held pick, N for another pick. All 4 Starfinder records of this shape are repeatable (drone_mod_greater_resistance, drone_mod_flight_system, drone_mod_extra_ammo, drone_mod_armor_slot). Today the drone mods slot is not repeatable (not every member is a repeatable chooser), and pick_problems refuses 'the same option chosen twice', so no live Starfinder path fails. The gap opens if a slot of all-repeatable members gets such a gate. No test pins the at-cap case.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex show origin/stc47/e6.4a:src/rules_core/sheet_rule.rs | sed -n 2729,2746p; python3 $HAND/shape-scan.py <dir>/data/starfinder-1e/sheet_rules all"
+    },
+    {
+      "id": 3,
+      "severity": "unverified at the merge head (disclosed; the fold re-verifies)",
+      "claim": "The comparison's difference rows equal the committed list, and the sweeps are green.",
+      "evidence": "The root, crates and desktop sweeps and the comparison ran at 7f4ff5f0be / b7dae62adb, before merge d9df080380 brought in origin/tranche-47 7d9fcf84f5. That merge includes the E4.1 fold (182b546811), which rewrote the committed difference list (count 10392 -> 10298). 'Dump rows equal differences-sheet.tsv' was checked against the list before the merge. Only the Starfinder census ran at the merge head. This could not be checked here: this stage runs no cargo.",
+      "command": "git -C /home/ubuntu/workspace/repos/codex log --oneline 8814ddf8bb..origin/stc47/e6.4a; cat $HAND/results-fix.tsv"
+    }
+  ]
+}

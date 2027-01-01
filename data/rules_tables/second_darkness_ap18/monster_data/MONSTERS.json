@@ -1,0 +1,447 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap18/monster_data/MONSTERS",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap18",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Charda",
+      "name": "Charda",
+      "size": "S",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Swim",
+          "feet": 60
+        }
+      ],
+      "race_type": "Monstrous Humanoid",
+      "race_subtype": "Aquatic",
+      "challenge_rating": "7",
+      "monster_class": "Monstrous Humanoid:9",
+      "source_page": "p.84",
+      "natural_attacks": [
+        {
+          "name": "Claw",
+          "damage_dice": "1d4"
+        },
+        {
+          "name": "Bite",
+          "damage_dice": "1d4"
+        },
+        {
+          "name": "Black Bile",
+          "damage_dice": "1d4"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 12
+        },
+        {
+          "ability": "CHA",
+          "amount": -2
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [],
+      "ability_keys": [
+        "Bile Blast",
+        "Bile Spray",
+        "Black Bile",
+        "Blood Bite",
+        "Blood Born",
+        "Body Slam",
+        "Immunity To Black Blood"
+      ],
+      "external_ability_refs": [
+        "Amphibious",
+        "Immunity To Poison"
+      ],
+      "source_file": "ap18_races",
+      "source_line": 6
+    },
+    {
+      "key": "Shaitan",
+      "name": "Shaitan",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 20
+        },
+        {
+          "mode": "Burrow",
+          "feet": 60
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Earth|Extraplanar",
+      "challenge_rating": "7",
+      "monster_class": "Outsider (Fort/Ref):9",
+      "source_page": "p.86",
+      "natural_attacks": [
+        {
+          "name": "Slam",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 16
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": 4
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": 4
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Meld Into Stone",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Soften Earth and Stone",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Stone Shape",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Veil",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Glitterdust",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Stoneskin",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Wall Of Stone",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Stone Tell",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Transmute Mud to Rock",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "1",
+          "time_unit": null,
+          "caster_level_token": "12",
+          "spell": "Transmute Rock to Mud",
+          "save_dc_token": "15+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Metalmorph",
+        "Stone Curse",
+        "Stone Glide"
+      ],
+      "external_ability_refs": [
+        "Immunity To Electricity"
+      ],
+      "source_file": "ap18_races",
+      "source_line": 7
+    },
+    {
+      "key": "Xacarba",
+      "name": "Xacarba",
+      "size": "G",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 40
+        },
+        {
+          "mode": "Climb",
+          "feet": 20
+        }
+      ],
+      "race_type": "Outsider",
+      "race_subtype": "Chaotic|Demon|Evil|Extraplanar",
+      "challenge_rating": "15",
+      "monster_class": "Outsider (Fort/Ref):17",
+      "source_page": "p.88",
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": "2d8"
+        },
+        {
+          "name": "Tail Lash",
+          "damage_dice": "2d6"
+        }
+      ],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 18
+        },
+        {
+          "ability": "DEX",
+          "amount": 10
+        },
+        {
+          "ability": "CON",
+          "amount": 14
+        },
+        {
+          "ability": "CHA",
+          "amount": 14
+        },
+        {
+          "ability": "INT",
+          "amount": 16
+        },
+        {
+          "ability": "WIS",
+          "amount": 12
+        }
+      ],
+      "has_spell_like_abilities": false,
+      "sla_cl_token": null,
+      "spell_like_abilities": [
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Arcane Sight",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Charm Monster",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Detect Good",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Detect Thoughts",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Disguise Self",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Enthrall",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Hypnotism",
+          "save_dc_token": "11+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Invisibility",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Mirror Image",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Suggestion",
+          "save_dc_token": "13+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Teleport (Greater)",
+          "save_dc_token": "17+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "ATWILL",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "True Seeing",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Scrying",
+          "save_dc_token": "14+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Suggestion (Mass)",
+          "save_dc_token": "16+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Symbol of Pain",
+          "save_dc_token": "15+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Touch of Idiocy",
+          "save_dc_token": "12+CHA"
+        },
+        {
+          "label": "Innate",
+          "times": "3",
+          "time_unit": null,
+          "caster_level_token": "18",
+          "spell": "Vision",
+          "save_dc_token": "17+CHA"
+        }
+      ],
+      "ability_keys": [
+        "Aura of Voices",
+        "Serpentine Mask",
+        "Tri-Venom",
+        "Xacarba Summon Demon"
+      ],
+      "external_ability_refs": [
+        "Constrict",
+        "Grab",
+        "Scent",
+        "Telepathy"
+      ],
+      "source_file": "ap18_races",
+      "source_line": 8
+    }
+  ]
+}

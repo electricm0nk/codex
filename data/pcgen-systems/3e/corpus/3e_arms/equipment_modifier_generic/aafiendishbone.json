@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAFIENDISHBONE",
+    "name": "Bone (Fiendish)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAFIENDISHBONE"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterWorkQuality.Armor.Shield"
+      },
+      {
+        "key": "PLUS",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Bone.Masterwork"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AACELESTIALBONE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield]"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LG,NG,CG,TN"
+      },
+      {
+        "key": "SPROP",
+        "value": "Clerics and Blackguards possesing this weapon gain a bonus equal to the item's enhancement bonus to their rebuke or command undead checks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Celestial Bone Armor|TIMES=1|CASTERLEVEL=12|Bane|Entropic Shield"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 9,
+    "record_key": "AAFIENDISHBONE"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

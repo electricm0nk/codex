@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Sidhe",
+    "name": "Sidhe",
+    "raw_tokens": [
+      {
+        "key": "DR",
+        "value": "5/+1|PREVARLT:TL,9"
+      },
+      {
+        "key": "DR",
+        "value": "10/+1|PREMULT:2,[PREVARGTEQ:TL,9],[PREVARLT:TL,17]"
+      },
+      {
+        "key": "DR",
+        "value": "15/+2|PREVARGTEQ:TL,17"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fey"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Outsider Proficiency|1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Sylvan"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-Light Vision"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=10|Change Self,11+INT"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_templates.lst",
+    "sha256": "47e88286dfb5349310a12879e025af26490fb13874f62effa29a5c0c7c228f31",
+    "line": 8,
+    "record_key": "Sidhe"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

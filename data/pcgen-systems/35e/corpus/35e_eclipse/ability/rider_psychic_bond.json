@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider ~ Psychic Bond",
+    "name": "Rider / Psychic Bond",
+    "description": "(+6 CP) creates a subtle psychic bond between rider and mount. This grants a +5 bonus to Ride and allows the character to communicate with his or her mount mentally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rider ~ Psychic Bond"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider / Psychic Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rider"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) creates a subtle psychic bond between rider and mount. This grants a +5 bonus to Ride and allows the character to communicate with his or her mount mentally."
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) the character may call his or her mount and have it simply show up, regardless of how impractical this is.|PREABILITY:1,CATEGORY=Special Ability,Rider ~ Psychic Bond ~ Advanced"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|5|TYPE=RiderPyschicBond"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 672,
+    "record_key": "Rider ~ Psychic Bond"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

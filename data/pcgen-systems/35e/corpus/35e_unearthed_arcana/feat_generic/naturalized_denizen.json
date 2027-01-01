@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Naturalized Denizen",
+    "name": "Naturalized Denizen",
+    "description": "[Not Implemented] You are unusually anchored to your location.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to dimensional anchor spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You are unusually anchored to your location."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You are never treated as an extraplanar creature (and you lose the extraplanar subtype). Thus, you can't be affected by a banishment or dismissal spell or similar effects that send extraplanar creatures back to their home planes."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 32,
+    "record_key": "Naturalized Denizen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

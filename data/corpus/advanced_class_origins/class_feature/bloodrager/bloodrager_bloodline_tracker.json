@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Bloodrager ~ Bloodline Tracker",
+    "name": "Bloodrager ~ Bloodline Tracker",
+    "class": "Bloodrager",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Alertness|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Alertness|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_BlindFight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_ImprovedDirtyTrick|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_GreatFortitude|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_IronWill|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Toughness|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_CombatReflexes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Diehard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_Endurance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BloodlineFeat_ImprovedInitiative|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_ChillTouch|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L2_UnshakableChill|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L3_ElementalAuraCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L4_BlackTentacles|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L1_PersuasiveGoad|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L2_PainStrike|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L3_DeeperDarkness|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Bloodrager_BonusSpell_L4_Fear|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 55,
+    "record_key": "Bloodrager ~ Bloodline Tracker"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

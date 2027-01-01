@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Race Features ~ Dwarf",
+    "name": "Dwarf",
+    "description": "+2 CON, -1 CHA, low light vision 60', +2 to knowledge checks on one of the following: stonework, woodwork, or metalwork",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Race Features ~ Dwarf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Race Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 CON, -1 CHA, low light vision 60', +2 to knowledge checks on one of the following: stonework, woodwork, or metalwork"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dwarf Knowledge Bonus|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 128,
+    "record_key": "Race Features ~ Dwarf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

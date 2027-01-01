@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Divine Numerologist ~ Calculate the Odds",
+    "name": "Calculate the Odds",
+    "class": "Oracle",
+    "description": "As a swift action that does not provoke attacks of opportunity, the divine numerologist can quickly tabulate the variables affecting the current situation. This grants the divine numerologist a +%1 circumstance bonus to her next d20 roll within 1 round. If the divine numerologist does not use this bonus within 1 round, the use of this ability is wasted. The divine numerologist can use this ability %2 time(s) per day.|CalculateOddsBonus|CalculateOddsTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Numerologist ~ Calculate the Odds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.DivineNumerologistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalculateOddsBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CalculateOddsTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action that does not provoke attacks of opportunity, the divine numerologist can quickly tabulate the variables affecting the current situation. This grants the divine numerologist a +%1 circumstance bonus to her next d20 roll within 1 round. If the divine numerologist does not use this bonus within 1 round, the use of this ability is wasted. The divine numerologist can use this ability %2 time(s) per day.|CalculateOddsBonus|CalculateOddsTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalculateOddsBonus|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalculateOddsTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalculateOddsTimes|1|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CalculateOddsTimes|1|PRECLASS:1,Oracle=15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 53,
+    "record_key": "Divine Numerologist ~ Calculate the Odds"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

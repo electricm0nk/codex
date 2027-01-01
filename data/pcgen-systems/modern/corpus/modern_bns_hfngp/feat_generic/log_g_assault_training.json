@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Log G Assault Training",
+    "name": "Log G Assault Training",
+    "description": "You have received advanced training in combat in low-G environments.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Low-G Assault Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedTraining"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Zero G Training"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received advanced training in combat in low-G environments."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+    "sha256": "ffbaf4867ddfecf2c283f4b6e4a6b48c1584a05365372528849804faf690619c",
+    "line": 8,
+    "record_key": "Log G Assault Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

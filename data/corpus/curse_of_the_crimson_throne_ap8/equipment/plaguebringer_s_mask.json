@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 2000.0,
+    "description": "+2 resistance bonus on saving throws against nauseating scents and immunity to one specific disease",
+    "key": "Plaguebringer's Mask",
+    "name": "Plaguebringer's Mask",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Headgear"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 resistance bonus on saving throws against nauseating scents and immunity to one specific disease"
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_equip_general.lst",
+    "record_key": "Plaguebringer's Mask",
+    "sha256": "362a5c196e148768d34d585272293dd04cb93e29d2e2dd1e52f7b38b23f1c23f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Demon",
+    "name": "Demon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6|Bite,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,1d3"
+      },
+      {
+        "key": "SAB",
+        "value": "Poison(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fire Immunity(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Weaknesses(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:11"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "12,33"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesd.lst",
+    "sha256": "e6ef4f945769283a50592d6cca4dbdc4746f19df14de87c133efa8b6302866d5",
+    "line": 5,
+    "record_key": "Demon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

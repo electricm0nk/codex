@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Cloaker ~ Shadow Shift",
+    "name": "Shadow Shift",
+    "description": "A cloaker can manipulate shadows. This ability is effective only in shadowy areas and has three possible effects. &nl; Obscure Vision: The cloaker gains concealment (20%% miss chance) for 1d4 rounds. &nl; Dancing Images: This effect duplicates a mirror image spell (caster level 6th). &nl; Silent Image: This effect duplicates a silent image spell (DC 15, caster level 6th). The save DC is Charisma-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloaker ~ Shadow Shift"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CloakerRaceTrait.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A cloaker can manipulate shadows. This ability is effective only in shadowy areas and has three possible effects."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Obscure Vision: The cloaker gains concealment (20%% miss chance) for 1d4 rounds."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Dancing Images: This effect duplicates a mirror image spell (caster level 6th)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Silent Image: This effect duplicates a silent image spell (DC 15, caster level 6th). The save DC is Charisma-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1296,
+    "record_key": "Cloaker ~ Shadow Shift"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

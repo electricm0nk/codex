@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "PLUS4S",
+    "name": "+4 (Enhancement to Shield)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS4S"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Plus4"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1S,PLUS2S,PLUS3S,PLUS5S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Masterwork,Shield"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=Shield"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+    "sha256": "a46a62da580014720dcd38320cc7c13f353485fe8be0dcd581046d7342a18ac1",
+    "line": 39,
+    "record_key": "PLUS4S"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

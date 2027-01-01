@@ -5,6 +5,7 @@
     "cost_gp": 5000.0,
     "description": "A red leather sheath with gold filigree that automatically stanches bleed effects below a set severity affecting the sheathed weapon's wielder.",
     "key": "Scabbard of Stanching",
+    "weight_lbs": 1.0,
     "name": "Scabbard of Stanching",
     "raw_bonus_chains": [],
     "raw_tokens": [

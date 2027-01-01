@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Bloodline Power ~ Bronze Dragon Affinity +2",
+    "name": "Bronze Dragon Affinity +2",
+    "description": "+%1 on Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks made to interact with races of your affinity",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bloodline Power ~ Bronze Dragon Affinity +2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 on Bluff, Diplomacy, Gather Information, Intimidate, and Perform checks made to interact with races of your affinity|BloodlineAffinity"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BloodlineAffinity|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 389,
+    "record_key": "Bloodline Power ~ Bronze Dragon Affinity +2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

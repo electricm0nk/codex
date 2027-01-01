@@ -1,0 +1,77 @@
+[
+  {
+    "key": "Herald Caller ~ Call Heralds",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 26
+    }
+  },
+  {
+    "key": "Herald Caller ~ Dedicated Summoner",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 26
+    }
+  },
+  {
+    "key": "Herald Caller ~ Divine Heralds",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 26
+    }
+  },
+  {
+    "key": "Herald Caller ~ Mighty Heralds",
+    "class": "Cleric",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 26
+    }
+  },
+  {
+    "key": "Herald Caller ~ Skill Ranks",
+    "class": "Cleric",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_class.lst",
+      "sha256": "959629307456ac22e77fc56193849fd2fd89e480c6b67a2c0bf6d09489d47b7c",
+      "line": 26
+    }
+  }
+]

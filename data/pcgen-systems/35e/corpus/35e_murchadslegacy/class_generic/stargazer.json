@@ -1,0 +1,444 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Stargazer",
+    "name": "Stargazer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Star"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 105,
+        "head": "CLASS:Stargazer",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%,Half-Elf,Halfling%,Human"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Concentration=7,Knowledge (Astronomy)=7,Spellcraft=7,Survival=4"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          }
+        ]
+      },
+      {
+        "line": 107,
+        "head": "CLASS:Stargazer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "3"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Concentration|Craft (Alchemy)|Decipher Script|Gather Information|Heal|Knowledge (Astronomy)|TYPE=Perform|TYPE=Profession|Speak Language|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "SUBCLASS:Stargazer (Bonfire)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSBonfireLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - Polaris"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (Bonfire)"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "SUBCLASS:Stargazer (Rainbow Dragon)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 111,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSRainbowDragonLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - Forgotten Child"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (Rainbow Dragon)"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "SUBCLASS:Stargazer (The Faceless)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSFacelessLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - The Guide"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (The Faceless)"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "SUBCLASS:Stargazer (The Guide)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSGuideLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - The Faceless"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (The Guide)"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "SUBCLASS:Stargazer (The Blacksmith)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSBlacksmithLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - Imaginos the Grand"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (The Blacksmith)"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "SUBCLASS:Stargazer (Forgotten Child)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSForgottenLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - Rainbow Dragon"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (Forgotten Child)"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "SUBCLASS:Stargazer (Polaris)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSPolarisLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - Bonfire"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (Polaris)"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "SUBCLASS:Stargazer (Imaginos the Grand)",
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "0"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SSImaginosLvl|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Opposing Sign - The Blacksmith"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Star Sign (Imaginos the Grand)"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Navigation ~ Stargazer"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fortune Telling ~ Stargazer"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Star Sign Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 134,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 135,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      },
+      {
+        "line": 136,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Star Sign Choice|1"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|ANY"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_classes.lst",
+    "sha256": "21d3bb859cd490f4590fca6420c51d071beae5f95b7517f3dd0713e70b9adedb",
+    "line": 103,
+    "record_key": "Stargazer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

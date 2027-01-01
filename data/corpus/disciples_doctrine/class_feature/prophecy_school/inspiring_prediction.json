@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Prophecy School ~ Inspiring Prediction",
+    "name": "Inspiring Prediction",
+    "class": "Prophecy School",
+    "description": "%1 times per day, you can predict an ally's success, bolstering others' resolve. As a swift action, you can shout an inspiring prediction, granting each ally within 50 feet who can hear you a +4 luck bonus on her next attack roll, saving throw, or skill check.|InspiringPredictionTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prophecy School ~ Inspiring Prediction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InspiringPredictionTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 times per day, you can predict an ally's success, bolstering others' resolve. As a swift action, you can shout an inspiring prediction, granting each ally within 50 feet who can hear you a +4 luck bonus on her next attack roll, saving throw, or skill check.|InspiringPredictionTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspiringPredictionTimes|ArcaneSchoolPowerTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|InspiringPredictionTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst",
+    "sha256": "e78d5da087d6d6c954c72a2f70acdfe74aa9a94d9d04a4e40a1495feb6f29ab1",
+    "line": 142,
+    "record_key": "Prophecy School ~ Inspiring Prediction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

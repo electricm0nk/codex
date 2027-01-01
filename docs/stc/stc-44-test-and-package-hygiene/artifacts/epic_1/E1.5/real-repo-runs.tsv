@@ -1,0 +1,6 @@
+run	what	exit	secs	passed	suites	shards_run	shards_replayed	pgrep_cargo_before
+run1	sharded, killed in shard 61 of 175	killed	-	-	-	60 finished + 1 killed	0	0
+run2	sharded resume	0	-	1828	174	115	60	0
+run3	sharded, same commit again	0	3	1828	174	0	175	0
+plain	cargo test --locked --no-fail-fast -p codex-ingest -j 2, warm	0	488	1828	174	-	-	0
+run4	sharded, fresh state, warm	0	513	1828	174	175	0	0

@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Constable ~ Badge",
+    "name": "Badge",
+    "class": "Cavalier",
+    "description": "A constable's badge becomes a powerful symbol of rules and authority. As long as he wears his badge, allies within 30 feet who can see him gain a +%1 morale bonus on saving throws against charm, compulsion, and fear effects and a +%2 morale bonus on attack rolls against targets the constable has challenged.|(CavalierLVL/5)+1|CavalierLVL/5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Constable ~ Badge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cavalier Class Features.ConstableClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A constable's badge becomes a powerful symbol of rules and authority. As long as he wears his badge, allies within 30 feet who can see him gain a +%1 morale bonus on saving throws against charm, compulsion, and fear effects and a +%2 morale bonus on attack rolls against targets the constable has challenged.|(CavalierLVL/5)+1|CavalierLVL/5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 60,
+    "record_key": "Constable ~ Badge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Deafens all within cone and deals 5d6 sonic damage.",
     "key": "Scroll of Shout",
-    "name": "Scroll",
+    "name": "Scroll of Shout",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

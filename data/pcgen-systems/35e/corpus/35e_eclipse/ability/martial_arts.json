@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts",
+    "name": "Martial Arts",
+    "description": "Unarmed Damage %1d%2+%3, lethal or non-lethal as desired without penalty (3 CP). A character is considered armed when using unarmed combat so long as he or she places at least 3 CP in this ability. He or she gains a base damage of 1d4 with unarmed attacks. Each +3 CP invested after that increases the damage by one die type (d6/d8/d10/d12), up to a maximum of 1d12 at 15 CP. &nl; [Damage %1d%2]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREVARLTEQ",
+        "value": "MartialArtsTaken,5"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UseMartialArts|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MartialArtsTaken|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Unarmed Damage %1d%2+%3, lethal or non-lethal as desired without penalty|MartialArtsDie|MartialArtsDieSize|MartialArtsBonusDamage"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). A character is considered armed when using unarmed combat so long as he or she places at least 3 CP in this ability. He or she gains a base damage of 1d4 with unarmed attacks. Each +3 CP invested after that increases the damage by one die type (d6/d8/d10/d12), up to a maximum of 1d12 at 15 CP."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Damage %1d%2]|MartialArtsDie|MartialArtsDieSize"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Martial Arts Counter"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseMartialArts|1|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsTaken|1"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 207,
+    "record_key": "Martial Arts"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

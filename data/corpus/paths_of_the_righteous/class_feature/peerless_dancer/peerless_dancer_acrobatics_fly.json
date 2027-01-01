@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Peerless Dancer ~ Acrobatics/Fly",
+    "name": "Peerless Dancer (Acrobatics/Fly)",
+    "class": "Peerless Dancer",
+    "description": "You can use your bonus in the Perform (Dance) skill in place of your bonus in the Acrobatics or Fly skills. When substituting in this way, you use your total Perform (Dance) skill bonus, including class skill bonus, in place of your Acrobatics or Fly skill bonus, whether or not you have ranks in that skill or if it is a class skill.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Peerless Dancer ~ Acrobatics/Fly"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your bonus in the Perform (Dance) skill in place of your bonus in the Acrobatics or Fly skills. When substituting in this way, you use your total Perform (Dance) skill bonus, including class skill bonus, in place of your Acrobatics or Fly skill bonus, whether or not you have ranks in that skill or if it is a class skill."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Acrobatics (Perform (Dance))|var(\"SKILL.Perform (Dance).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Fly (Perform (Dance))|var(\"SKILL.Perform (Dance).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Acrobatics (Perform (Dance))|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Peerless Dancer ~ Acrobatics/Fly"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Fly (Perform (Dance))|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Peerless Dancer ~ Acrobatics/Fly"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 18,
+    "record_key": "Peerless Dancer ~ Acrobatics/Fly"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

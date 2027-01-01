@@ -1,0 +1,17 @@
+run_tests.sh: running on guest test-01 at 4568fd029b2ed9d723f5cf651b7e85c8ed16b9be plus the uncommitted tree
+test-01
+65 stage logs
+===FAILED_LINES
+===NOT_OK
+===TALLY
+test result: ok. 49 passed; 0 failed; 0 ignored; 0 measured; 3290 filtered out; finished in 1056.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 109.17s
+slow tier root: 99 of 99 listed tests passed; cargo exit 0
+test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1557.93s
+slow tier desktop: 277 of 277 listed tests passed; cargo exit 0
+===NAMED_SLOW
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_two_weapons_in_hand_are_read_as_each_hands_attack ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ok

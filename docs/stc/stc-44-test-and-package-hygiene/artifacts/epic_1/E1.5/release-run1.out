@@ -1,0 +1,5 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e15-release
+logs:  /tmp/claude-1000/69a1e532-f1e2-44ee-b4f9-67c61a869527/scratchpad/run1
+---------------------------------------------------------------
+==> ingest-full — cargo test --locked --no-fail-fast -p codex-ingest -j 2  (repo root)

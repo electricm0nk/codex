@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Order of the Hammer ~ Crushing Grapple",
+    "name": "Crushing Grapple",
+    "class": "Order of the Hammer",
+    "description": "The cavalier gains Chokehold as a bonus feat, even if she does not meet the prerequisites. She does not take the -5 penalty on grapple checks to put an opponent in a chokehold.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Hammer ~ Crushing Grapple"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "The cavalier gains Chokehold as a bonus feat, even if she does not meet the prerequisites. She does not take the -5 penalty on grapple checks to put an opponent in a chokehold."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Chokehold"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 61,
+    "record_key": "Order of the Hammer ~ Crushing Grapple"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

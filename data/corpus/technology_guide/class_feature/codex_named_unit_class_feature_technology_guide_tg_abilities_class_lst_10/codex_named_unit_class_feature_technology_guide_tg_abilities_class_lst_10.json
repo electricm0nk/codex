@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)",
+    "name": "Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)",
+    "class": null,
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.RogueArchetype.RogueTrapfinding.RogueUncannyDodge.RogueImprovedUncannyDodge"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger],[!PREABILITY:1,CATEGORY=Archetype,TYPE.RogueTrapfinding,TYPE.RogueUncannyDodge,TYPE.RogueImprovedUncannyDodge]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Rogue Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger ~ Technic Training|PRECLASS:1,Rogue=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Rogue Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger ~ Lucky Glitch|PRECLASS:1,Rogue=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Rogue Class Feature|AUTOMATIC|codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger ~ Robot Slayer|PRECLASS:1,Rogue=8"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Rogue"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10) ~ codex_named_unit_term_pi_blacklist_pi_screening_rs_30n Scavenger],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)_Trapfinding=True,Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)_UncannyDodge=True,Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)_ImprovedUncannyDodge=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_Archetype_ImprovedUncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_Trapfinding|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_UncannyDodge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Rogue_CF_ImprovedUncannyDodge|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 10,
+    "record_key": "Codex-Named Unit (class_feature_technology_guide_tg_abilities_class_lst_10)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "technology_guide:tg_abilities_class.lst:10"
+  }
+}

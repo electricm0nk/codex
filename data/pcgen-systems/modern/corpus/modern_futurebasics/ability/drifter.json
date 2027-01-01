@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Drifter",
+    "name": "Drifter",
+    "description": "Drifters are aimless wanderers and worldwise jacks-of-all-trades who move between cities or star systems, working odd jobs until boredom or fate leads them elsewhere. Along the way, they learn strange customs and pick up interesting and diverse skills.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Drifters are aimless wanderers and worldwise jacks-of-all-trades who move between cities or star systems, working odd jobs until boredom or fate leads them elsewhere. Along the way, they learn strange customs and pick up interesting and diverse skills."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Drifter Occupation Skills|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_occupations.lst",
+    "sha256": "4684caa945c961badd62ea9a47c13575cab9f1d4845ae5aaa15acca956c90b85",
+    "line": 9,
+    "record_key": "Drifter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

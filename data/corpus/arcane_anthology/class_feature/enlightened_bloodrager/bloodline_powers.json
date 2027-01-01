@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Enlightened Bloodrager ~ Bloodline Powers",
+    "name": "Bloodline Powers",
+    "class": "Bloodrager",
+    "description": "At 8th level, an enlightened bloodrager gains the bloodline power normally granted at 1st level. At 12th level and every 4 levels thereafter, he gains the bloodline power normally granted 8 levels earlier, to a maximum of gaining at 20th level the bloodline power normally gained at 12th level. This ability modifies bloodline power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enlightened Bloodrager ~ Bloodline Powers"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Bloodrager Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 8th level, an enlightened bloodrager gains the bloodline power normally granted at 1st level. At 12th level and every 4 levels thereafter, he gains the bloodline power normally granted 8 levels earlier, to a maximum of gaining at 20th level the bloodline power normally gained at 12th level. This ability modifies bloodline power."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 74,
+    "record_key": "Enlightened Bloodrager ~ Bloodline Powers"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

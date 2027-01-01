@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Wild Talent ~ Bolt",
+    "name": "Bolt",
+    "class": "Wild Talent",
+    "description": "Element air; Type form infusion; Level 3; Burn 2; Associated Blasts electric blast, thunderstorm blast; Saving Throw Reflex half; You unleash a bolt of lightning above an enemy within 30 feet and send it spiraling down with tremendous force. Each bolt is a 5-foot-wide, 30-foot-long, vertical bolt, dealing your full blast damage to creatures within the line. If all squares in the boltâ€™s area are outdoors and in a storm, the blast deals an additional 1 point of damage per die. The saving throw is Dexterity-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Bolt"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Air"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Air,3"
+      },
+      {
+        "key": "DESC",
+        "value": "Element air; Type form infusion; Level 3; Burn 2; Associated Blasts electric blast, thunderstorm blast; Saving Throw Reflex half;"
+      },
+      {
+        "key": "DESC",
+        "value": "You unleash a bolt of lightning above an enemy within 30 feet and send it spiraling down with tremendous force. Each bolt is a 5-foot-wide, 30-foot-long, vertical bolt, dealing your full blast damage to creatures within the line. If all squares in the boltâ€™s area are outdoors and in a storm, the blast deals an additional 1 point of damage per die. The saving throw is Dexterity-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 193,
+    "record_key": "Wild Talent ~ Bolt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

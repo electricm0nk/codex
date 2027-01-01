@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Armor ~ Powered Armor",
+    "name": "Armor ~ Powered Armor",
+    "description": "(+6 CP) allows the proper use of armor that has built-in strength amplification, movement modes, weapons, and other systems if you have proficiency with that armor's basic type. Do not include the cost for Powered Armor when purchasing Smooth.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Proficiencies.Corruptable.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": " (+6 CP) allows the proper use of armor that has built-in strength amplification, movement modes, weapons, and other systems if you have proficiency with that armor's basic type. Do not include the cost for Powered Armor when purchasing Smooth."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+    "sha256": "752f1aa4f3e9fb2066dffc8a99adef121c8b2b75dc9a2fb48593348741572b19",
+    "line": 22,
+    "record_key": "Armor ~ Powered Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

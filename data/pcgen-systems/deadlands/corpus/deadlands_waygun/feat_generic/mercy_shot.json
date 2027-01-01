@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:52Z",
+  "data": {
+    "key": "Mercy Shot",
+    "name": "Mercy Shot",
+    "description": "+2 bonus to hit and damage a weapon with a called shot.  This feat can be taken multiple times, and its effects stack.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "6"
+      },
+      {
+        "key": "SAB",
+        "value": "Mercy Shot (+% on a Called Shot)|MercyShot"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MercyShot|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 bonus to hit and damage a weapon with a called shot.  This feat can be taken multiple times, and its effects stack."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MercyShot|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/the_way_of_the_gun/waygunfeats.lst",
+    "sha256": "eb499431cbf53aa9bc8620d43cb0287462d4a411564bf87adecb6297c70425ba",
+    "line": 10,
+    "record_key": "Mercy Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Turn Scalykind",
+    "name": "Turn Scalykind",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialAttack.Turning.TurnScalykind"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesScalykind|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelScalykind|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceScalykind|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeScalykind|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusScalykind|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckScalykind|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesScalykind|TurnLevelScalykind|TurnDiceScalykind|TurnDieSizeScalykind|TurnDamagePlusScalykind"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesScalykind|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelScalykind|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceScalykind|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeScalykind|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusScalykind|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckScalykind|TurnCheckBase"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Turn"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Scalykind"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesScalykind"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelScalykind"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceScalykind|TurnDieSizeScalykind|TurnDamagePlusScalykind"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckScalykind"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You destroy Scalykind creatures with total hit dice up to %1.|TurnLevelScalykind/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 183,
+    "record_key": "Turn Scalykind"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

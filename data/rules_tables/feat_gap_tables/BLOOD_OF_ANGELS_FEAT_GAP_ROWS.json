@@ -1,0 +1,91 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/BLOOD_OF_ANGELS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Archon Diversion",
+      "category": "Combat",
+      "name": "Archon Diversion",
+      "description": "You are able to throw yourself in front of danger to protect your friends. You are able to throw yourself in front of danger to protect your friends. The penalty to AC for using Archon Style to grant nearby allies a bonus to AC against a single opponent decreases to -1, and you can spend a move action instead of a standard action to use this ability.  Once per round while using Archon Style, when you have at least one hand free, you can divert one melee weapon attack that would have struck an adjacent ally and take the blow in your ally's stead, using your own AC to determine whether the attack hits you. Whether or not a diverted attack actually hits you, the ally you protected can make an attack of opportunity against the diverted opponent. You expend no action to divert the attack, but you must be aware of it and must not be flat-footed.  You must declare that you are using this feat after your opponent has declared the target of its melee attack but before it makes its attack roll."
+    },
+    {
+      "key": "Archon Justice",
+      "category": "Combat",
+      "name": "Archon Justice",
+      "description": "Your righteous indignation knows no bounds, and foes that attack your companions soon learn the error of their foolish ways. Your righteous indignation knows no bounds, and foes that attack your companions soon learn the error of their foolish ways. You no longer take a penalty to AC for using Archon Style to grant nearby allies a bonus to AC against a single opponent, and you can spend a swift action instead of a move action to use this ability.  Whenever you take damage from using Archon Diversion to divert an opponent's attack toward yourself, any allies threatening your opponent can make an attack of opportunity against the diverted opponent."
+    },
+    {
+      "key": "Archon Style",
+      "category": "Combat",
+      "name": "Archon Style",
+      "description": "You have trained thoroughly to protect your allies from harm, even if it means temporarily sacrificing your own safety in the process. You have trained thoroughly to protect your allies from harm, even if it means temporarily sacrificing your own safety in the process. While using this style, as a standard action, you can actively protect adjacent allies from a single opponent that you are currently adjacent to. This grants any adjacent allies a +2 dodge bonus to AC against that opponent's next melee attack (as long as that attack comes before the beginning of your next turn), but causes you to take a -2 penalty to AC against that opponent until your next turn. The dodge bonus persists even if your allies move away from you, but still only applies against attacks made by the opponent that you designated upon first using this ability."
+    },
+    {
+      "key": "Banishing Critical",
+      "category": "Combat",
+      "name": "Banishing Critical",
+      "description": "With your combination of combat and spellcasting prowess, you send otherworldly monsters back to their place of origin. With your combination of combat and spellcasting prowess, you send otherworldly monsters back to their place of origin. When you confirm a critical hit with a slashing or bludgeoning weapon, you may cast dismissal or banishment on that target as an immediate action, and the target takes a -4 penalty on its Will save to resist the spell's effect.  You must have dismissal or banishment prepared or otherwise available to cast, and using this ability casts the corresponding spell."
+    },
+    {
+      "key": "Blinding Light",
+      "category": "General",
+      "name": "Blinding Light",
+      "description": "You use your impenetrable luminescence to disorient harbingers of darkness. You use your impenetrable luminescence to disorient harbingers of darkness. Whenever an enemy unsuccessfully attempts to counter or dispel your daylight spell-like ability, it must succeed at a Fortitude saving throw (DC 10 + 1/2 your character level + your Charisma modifier) or become blinded for 1 round as its mind is overwhelmed with celestial light. This is a supernatural mind-affecting effect."
+    },
+    {
+      "key": "Consecrate Spell",
+      "category": "Metamagic",
+      "name": "Consecrate Spell",
+      "description": "You infuse spells with heavenly power, drastically increasing their effectiveness against would-be heralds of evil. You infuse spells with heavenly power, drastically increasing their effectiveness against would-be heralds of evil. A consecrated spell is treated as a maximized spell against evil creatures and creatures with the evil subtype. Against all other creatures, this feat does not modify the spell in any way (for example, a consecrated fireball acts as a normal fireball against neutral or good creatures). This feat does not stack with Maximize Spell.  A consecrated spell uses up a spell slot two levels higher than the spell's actual level."
+    },
+    {
+      "key": "Inner Light",
+      "category": "General",
+      "name": "Inner Light",
+      "description": "Even when your innate powers over light fail you, you and your allies prove vigilant against dark forces, fighting until the end. Even when your innate powers over light fail you, you and your allies prove vigilant against dark forces, fighting until the end. Whenever you cast your daylight spell-like ability, you do so as if your caster level were one higher. Whenever an enemy successfully counters or dispels your daylight spell-like ability, you and any allies within a 20-foot radius gain darkvision 60 feet for rounds. This is a supernatural effect."
+    },
+    {
+      "key": "Revered Guidance",
+      "category": "General",
+      "name": "Revered Guidance",
+      "description": "You were selected by your celestial ancestor to be a guide for a chosen people, and serve as a beacon of hope in times of despair. You were selected by your celestial ancestor to be a guide for a chosen people, and serve as a beacon of hope in times of despair. Select one of the following creature subtypes: dwarf, elf, gnome, halfling, human, or orc. You gain a +4 racial bonus on Diplomacy checks made to influence creatures of the selected subtype."
+    },
+    {
+      "key": "Sunlit Strike",
+      "category": "General",
+      "name": "Sunlit Strike",
+      "description": "Your melee blows deal extra damage to creatures sensitive to light, making you adept at hunting foul monsters of the night. Your melee blows deal extra damage to creatures sensitive to light, making you adept at hunting foul monsters of the night. Whenever you successfully hit an enemy that is vulnerable to light (such as by the light blindness, light sensitivity, or sunlight powerlessness universal monster rules) with a melee weapon you've imbued with your Arcane Strike feat, you deal an additional 1d6 points of damage to the target of your attack. The struck creature must also succeed at a Fortitude saving throw (DC ) or become staggered for 1 round."
+    },
+    {
+      "key": "Supernal Feast",
+      "category": "General",
+      "name": "Supernal Feast",
+      "description": "You sup on the blood of your ancestors to fuel your fury. You sup on the blood of your ancestors to fuel your fury. Whenever you are adjacent to a good outsider that takes bleed or blood drain damage, you gain 1 temporary hit point as you bathe in the celestial being's gore. Furthermore, as a full-round action, you can feast on the fallen body of a good outsider that has been dead no longer than 24 hours.  When you do, you regain 1 temporary hit point per Hit Die the outsider possessed at a rate of 1 hit point per minute. Temporary hit points gained from this feat last 1d4 hours."
+    },
+    {
+      "key": "Masterpiece (Pallavi of Nirvana's Blossoming)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Pallavi of Nirvana's Blossoming)",
+      "description": "You learn the masterpiece Pallavi of Nirvana's Blossoming."
+    },
+    {
+      "key": "Masterpiece (Rondeau of Heavenly Order)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Rondeau of Heavenly Order)",
+      "description": "You learn the masterpiece Rondeau of Heavenly Order."
+    },
+    {
+      "key": "Masterpiece (Symphony of the Elysian Heart)",
+      "category": "Masterpiece",
+      "name": "Masterpiece (Symphony of the Elysian Heart)",
+      "description": "You learn the masterpiece Symphony of the Elysian Heart."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "layout.schema.json",
+  "fails_because": {
+    "keyword": "enum",
+    "at": "/pages/0/pieces/1/piece",
+    "reason": "a layout names one of the seven sheet pieces; any other is refused at the piece it names"
+  },
+  "instance": {
+    "pages": [
+      {
+        "pieces": [
+          {
+            "piece": "text",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "text": "Notes"
+          },
+          {
+            "piece": "dial",
+            "place": {
+              "x": 0,
+              "span": 12
+            },
+            "heading": "Temper"
+          }
+        ]
+      }
+    ]
+  }
+}

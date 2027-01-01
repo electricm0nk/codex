@@ -1,0 +1,147 @@
+{
+  "campaign": "Second Darkness, Chapter 1 - Shadow in the Sky (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "second_darkness_ap13",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap13_equip_arms_armor.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap13_races.lst"
+      ],
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "ap13_abilities_race.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "second_darkness_ap13:template:angvar_thestlecrit",
+          "second_darkness_ap13:template:cockroach_variant_keleshite_venomroach",
+          "second_darkness_ap13:template:cockroach_variant_mwangi_hissing"
+        ]
+      },
+      "files": [
+        "ap13_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 20,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/second_darkness/ap13",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 82,
+        "date": "2008-08"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 54,
+        "code": "AP13"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 64,
+        "code": "AP13"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 64
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 60
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 11
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 11
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 33,
+        "monster_name": "Second Darkness, Chapter 1 - Shadow in the Sky"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 33,
+        "code": "AP13",
+        "label": "Second Darkness, Chapter 1 - Shadow in the Sky"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 33,
+        "code": "AP13"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id second_darkness_ap13 --pcgen-path pathfinder/paizo/adventure_path/second_darkness/ap13 (after the join's generators), then check",
+      "what": "template: 3 unit(s) not made in the lane",
+      "where": "data/corpus/second_darkness_ap13/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/second_darkness/ap13\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/second_darkness/ap13/*.pcc"
+    }
+  ]
+}

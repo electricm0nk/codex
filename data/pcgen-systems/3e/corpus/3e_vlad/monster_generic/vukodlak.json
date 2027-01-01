@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Vukodlak",
+    "name": "Vukodlak",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,40,Walk,15"
+      },
+      {
+        "key": "FACE",
+        "value": "5,5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intuit Direction|Search|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Flyby Attack"
+      },
+      {
+        "key": "HANDS",
+        "value": "1"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast Healing 5"
+      },
+      {
+        "key": "SAB",
+        "value": "Vukodlak Weaknesses"
+      },
+      {
+        "key": "SAB",
+        "value": "Repelling Vukodlak"
+      },
+      {
+        "key": "SAB",
+        "value": "Killing Vukodlak"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "DR",
+        "value": "5/+1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:2"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Moroi"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "6"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.39"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_races.lst",
+    "sha256": "2c9bb5865248b67d8de0c6dcff533ad46e174f87496a3487390d072123aabaff",
+    "line": 9,
+    "record_key": "Vukodlak"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

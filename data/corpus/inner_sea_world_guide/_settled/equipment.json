@@ -121,6 +121,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Heal",
+            "times": 1,
+            "uses": "1/min"
+          }
+        ],
         "name": "Blackaxe",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -506,6 +514,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "20",
+            "spell": "Fire Shield (warm)",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Codex-Named Unit (equipment_inner_sea_world_guide_iswg_equip_arms_armor_lst_8)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2157,6 +2173,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Light",
+            "times": 0,
+            "uses": "at will"
+          }
+        ],
         "name": "Wayfinder",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2196,6 +2220,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Amphibian)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2240,6 +2272,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Bird)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2284,6 +2324,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Fish)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2328,6 +2376,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Mammal)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -2372,6 +2428,14 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Dominate Animal",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Zoic Fetish (Reptile)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

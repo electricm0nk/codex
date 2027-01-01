@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Decorative_0",
+    "name": "Decorative / 0",
+    "description": "They're just naturally elegant, gifted with good looks, or are simply very pleasant to have around. They get invited to all the best places, obtain favors and make social contacts easily, and attract admiration wherever they go.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Decorative_0"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "They're just naturally elegant, gifted with good looks, or are simply very pleasant to have around. They get invited to all the best places, obtain favors and make social contacts easily, and attract admiration wherever they go."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 120,
+    "record_key": "Dist_Decorative_0"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

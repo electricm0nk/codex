@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "False Pretenses",
+    "name": "False Pretenses",
+    "description": "[Not Implemented] Those who try to charm you get an unpleasant surprise.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to charm or dominate spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] Those who try to charm you get an unpleasant surprise."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "When you succeed on a save against a charm or compulsion effect, the character trying to charm or compel you believes that you failed your save. You can play along voluntarily if you wish to. If the charm or compulsion involves telepathic commands, you continue to receive them, although you aren't obligated to follow them."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 27,
+    "record_key": "False Pretenses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

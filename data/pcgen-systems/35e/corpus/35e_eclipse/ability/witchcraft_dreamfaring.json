@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ Dreamfaring",
+    "name": "Witchcraft / Dreamfaring",
+    "description": "Dreamfaring allows users to enter a trance and project their spirits into the Ethereal and near Astral planes. They may detect and communicate with beings in nearby dimensions without paying power. For 2 Power they may enter the dreams of others to torment or communicate with them wherever they may be, possibly causing them to lose sleep or worse. Traveling about costs 3 Power plus 1 for every three hours and allows for covert meetings with other Witches or for clairvoyance-like effects via astral or ethereal spying.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ Dreamfaring"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "Dreamfaring allows users to enter a trance and project their spirits into the Ethereal and near Astral planes. They may detect and communicate with beings in nearby dimensions without paying power. For 2 Power they may enter the dreams of others to torment or communicate with them wherever they may be, possibly causing them to lose sleep or worse. Traveling about costs 3 Power plus 1 for every three hours and allows for covert meetings with other Witches or for clairvoyance-like effects via astral or ethereal spying."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 584,
+    "record_key": "Witchcraft ~ Dreamfaring"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

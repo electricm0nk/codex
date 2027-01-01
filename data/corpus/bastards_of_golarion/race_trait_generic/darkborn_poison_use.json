@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Darkborn ~ Poison Use",
+    "name": "Poison Use",
+    "description": "Darkborn never risk accidentally poisoning themselves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Darkborn ~ Poison Use"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality.Special Ability.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Darkborn never risk accidentally poisoning themselves."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 23,
+    "record_key": "Darkborn ~ Poison Use"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

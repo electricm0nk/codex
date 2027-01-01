@@ -1,0 +1,24 @@
+## red
+FAIL  landing-lists-pack-added-in-settings  -- marker not found on screen: 'Rule packs'
+Real store after:  15379 entries, sha256 <same before and after> -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+## red2
+FAIL  landing-lists-pack-added-in-settings  -- marker not found on screen: 'Rule packs'
+Real store after:  15379 entries, sha256 <same before and after> -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+## green2
+PASS  landing-lists-pack-added-in-settings
+Real store after:  15379 entries, sha256 <same before and after> -- UNTOUCHED (count and sha256 equal)
+1/1 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+## green
+PASS  landing-render
+PASS  landing-ruleset-chips
+PASS  settings-tab-packs-add-example-pack-from-file
+PASS  landing-lists-pack-added-in-settings
+PASS  landing-drops-pack-removed-in-settings
+Real store after:  15379 entries, sha256 <same before and after> -- UNTOUCHED (count and sha256 equal)
+5/5 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 5 rows)
+## green3
+PASS  landing-drops-pack-removed-in-settings
+Real store after:  15379 entries, sha256 <same before and after> -- UNTOUCHED (count and sha256 equal)
+1/1 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)

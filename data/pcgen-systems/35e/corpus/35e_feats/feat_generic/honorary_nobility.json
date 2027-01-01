@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Honorary Nobility",
+    "name": "Honorary Nobility",
+    "description": "In recognition of your services, a noble has granted you a title.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Repeated and exemplary service to a noble (or, more rarely, against one whom wishes to ingratiate you to him or otherwise manipulate you)."
+      },
+      {
+        "key": "DESC",
+        "value": "In recognition of your services, a noble has granted you a title."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 24,
+    "record_key": "Honorary Nobility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

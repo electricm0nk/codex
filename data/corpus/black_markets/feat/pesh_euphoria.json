@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Pesh Euphoria",
+    "category": "General",
+    "name": "Pesh Euphoria",
+    "description": "The calming effects of pesh make you difficult to disturb. When you take a dose of pesh, in addition to its normal initial effect, you gain a +2 bonus on saves against emotion and fear effects. Once per day, if you fail a saving throw against an emotion or fear effect while you are under the initial effect of pesh, you can attempt another saving throw 1 round later at the same DC.",
+    "prerequisites": [
+      "PREMULT:1,[PRETEMPLATE:1,Pesh Addict],[PREABILITY:1,CATEGORY=FEAT,Sahir-Afiyun]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_feats.lst",
+    "sha256": "f23977e3470a42fdd507ebbf267b336174acae250117290531ba48050207cdbb",
+    "line": 7,
+    "record_key": "Pesh Euphoria"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

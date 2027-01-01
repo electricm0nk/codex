@@ -62,6 +62,50 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "25",
+            "spell": "Blasphemy",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Desecrate",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Insanity",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Planar Binding (Greater)",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Rift of Ruin",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Summon Monster VII",
+            "times": 3,
+            "uses": "3/day"
+          },
+          {
+            "caster_level": "25",
+            "spell": "Unholy Blight",
+            "times": 3,
+            "uses": "3/day"
+          }
+        ],
         "name": "Book of the Damned (Demonic)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -106,6 +150,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Confusion (Lesser)",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Summon Monster III",
+            "times": 1,
+            "uses": "1/day"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Touch of Idiocy",
+            "times": 1,
+            "uses": "1/day"
+          }
+        ],
         "name": "Codex-Named Unit (equipment_book_of_the_damned_volume_2_botd2_equip_lst_15)",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

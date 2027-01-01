@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Battle Mystery ~ Battlefield Clarity",
+    "name": "Battlefield Clarity",
+    "class": "Inquisitor",
+    "description": "%1 time(s) per day, as an immediate action, whenever you fail a saving throw that causes you to become blind, deaf, frightened, panicked, paralyzed, shaken, or stunned, you may attempt that saving throw again, with a +4 insight bonus on the roll. You must take the second result, even if it is worse.|RavenerHunterBattlefieldClarityTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Battle Mystery ~ Battlefield Clarity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterBattleRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBattlefieldClarityTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 time(s) per day, as an immediate action, whenever you fail a saving throw that causes you to become blind, deaf, frightened, panicked, paralyzed, shaken, or stunned, you may attempt that saving throw again, with a +4 insight bonus on the roll. You must take the second result, even if it is worse.|RavenerHunterBattlefieldClarityTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlefieldClarityTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlefieldClarityTimes|1|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattlefieldClarityTimes|1|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 408,
+    "record_key": "Ravener Hunter ~ Battle Mystery ~ Battlefield Clarity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

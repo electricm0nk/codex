@@ -107,7 +107,7 @@
 //! `class_chassis.spell_baseline.bard` recognition record. This audit cycle
 //! adds `RANGER_RECOGNITION_ID` to close that gap, mirroring `wizard.rs`'s/
 //! `sorcerer.rs`'s/`bard.rs`'s own `*_RECOGNITION_ID` whitelist entries; see
-//! `tests/sd25_ranger_level_up_explanation_coverage.rs`. Every other
+//! `tests/class_levels/ranger_level_up_grants_every_new_explanation.rs`. Every other
 //! Ranger-specific id this module reads (including every
 //! `class_chassis.ranger.partial_caster.*` spellcasting-burden record) was
 //! independently confirmed to already carry the `class_chassis.ranger.`

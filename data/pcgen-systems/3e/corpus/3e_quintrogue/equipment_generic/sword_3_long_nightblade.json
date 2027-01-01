@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:33Z",
+  "data": {
+    "key": "Sword +3 (Long/Nightblade)",
+    "name": "Sword +3 (Long/Nightblade)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longsword"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Martial.Melee.Slashing.Sword.Specific"
+      },
+      {
+        "key": "COST",
+        "value": "132000"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "+10 Hide bonus 3/day, 5d4 fire blast 1/day, ethereal jaunt (Wiz13) 1/day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequipweapmeleespecific.lst",
+    "sha256": "9939447563e984391aa41c11e42521a84574d691aaee48faa6e2b440a14af73b",
+    "line": 5,
+    "record_key": "Sword +3 (Long/Nightblade)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

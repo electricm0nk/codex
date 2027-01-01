@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Ooze (Terrestrial Effluvium)",
+    "name": "Ooze (Terrestrial Effluvium)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|C"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10"
+      },
+      {
+        "key": "FACE",
+        "value": "30,30"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|34"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acidic Enzymes|Concussion Damage|Immunity To Ballistic|Immunity To Piercing|Sunlight Damage"
+      },
+      {
+        "key": "LEGS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Bludgeoning,1,2d8"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|INT"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Ooze:32"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ooze"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ooze"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "56"
+      },
+      {
+        "key": "CR",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_races.lst",
+    "sha256": "ca1828536c413d6bdf7f42ef3caf39a73731411e9ff16d1814312987463d3bf7",
+    "line": 38,
+    "record_key": "Ooze (Terrestrial Effluvium)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

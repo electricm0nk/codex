@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Drow Male",
+    "name": "Drow Male",
+    "description": null,
+    "mod_of": {
+      "kind": "template",
+      "key": "Drow Male",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Sorcerer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_templates.lst",
+    "sha256": "dd60cc7c67aab1ac840ba87a825bc8daee9c4c88c086e0b7250bab7d1bbbde0b",
+    "line": 34,
+    "record_key": "Drow Male.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

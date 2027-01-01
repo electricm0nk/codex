@@ -1,0 +1,143 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CHAMPIONS_OF_PURITY_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "COP",
+      "key": "Devil's Key",
+      "name": "Devil's Key",
+      "category": "General",
+      "cost_gp": 66750.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Field Medic's Breastplate",
+      "name": "Field Medic's Breastplate",
+      "category": "General",
+      "cost_gp": 52900.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Phoenix Armor",
+      "name": "Phoenix Armor",
+      "category": "General",
+      "cost_gp": 36730.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Rythius (The Kyton Scourge)",
+      "name": "Rythius, The Kyton Scourge",
+      "category": "General",
+      "cost_gp": 53000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Seraphic Pistol",
+      "name": "Seraphic Pistol",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Equalizer Shield",
+      "name": "Equalizer Shield",
+      "category": "General",
+      "cost_gp": 120830.0,
+      "weight_lbs": 23.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Bondbreaker's Boots",
+      "name": "Bondbreaker's Boots",
+      "category": "General",
+      "cost_gp": 1600.0,
+      "weight_lbs": 1.0,
+      "description": "3/day [swift action], instantly slice through any nonmagical bond currently restraining the wearer, except manacles or chains.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Mantle of the Protector",
+      "name": "Mantle of the Protector",
+      "category": "General",
+      "cost_gp": 12200.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Staff of the Freed Man",
+      "name": "Staff of the Freed Man",
+      "category": "General",
+      "cost_gp": 51688.0,
+      "weight_lbs": 5.0,
+      "description": "Detect secret doors (2 charges); Knock (2 charges); Passwall (3 charges); Freedom (5 charges)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Compassionate ~ Weapon",
+      "name": "Compassionate",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "A compassionate weapon has the power to save a foe from the brink of death. When a successful hit from a compassionate weapon would bring a creature to -1 or fewer hit points, that creature is automatically stabilized. This ability can be suppressed at will as a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Special Ability ~ Redeemed ~ Weapon",
+      "name": "Redeemed",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "A redeemed weapon was once a corrupt unholy weapon. The taint of evil has been purged from it, however, and the weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities. When there deemed weapon special ability is added to an unholy weapon,the weapon loses the unholy property and gains the redeemed property, and the crafter must pay the price of adding a +1 enhancement bonus to the weapon.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Compassionate",
+      "name": "Compassionate",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "A compassionate weapon has the power to save a foe from the brink of death. When a successful hit from a compassionate weapon would bring a creature to -1 or fewer hit points, that creature is automatically stabilized. This ability can be suppressed at will as a free action.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "COP",
+      "key": "Redeemed",
+      "name": "Redeemed",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "A redeemed weapon was once a corrupt unholy weapon. The taint of evil has been purged from it, however, and the weapon is now in all ways a holy weapon, dealing an additional 2d6 points of damage against all creatures of evil alignment. In addition, the wielder gains a sacred bonus on saving throws equal to the weapon's enhancement bonus against the spells and abilities of evil outsiders and a +5 competence bonus on Knowledge (planes) checks to identify evil outsiders and their special powers or vulnerabilities. When there deemed weapon special ability is added to an unholy weapon,the weapon loses the unholy property and gains the redeemed property, and the crafter must pay the price of adding a +1 enhancement bonus to the weapon.",
+      "name_pi_citation": null
+    }
+  ]
+}

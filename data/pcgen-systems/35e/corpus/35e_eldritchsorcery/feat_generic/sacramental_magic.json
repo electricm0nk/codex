@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Sacramental Magic",
+    "name": "Sacramental Magic",
+    "description": "You imbue your damaging spells with divine essence.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Divine=1"
+      },
+      {
+        "key": "DESC",
+        "value": "You imbue your damaging spells with divine essence."
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_feats.lst",
+    "sha256": "604fd3169f4d07084b246656a629ea4f6757a1a2c2996246d362e6acf53751a4",
+    "line": 44,
+    "record_key": "Sacramental Magic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,16 @@
+## lead RED at fd051c5122
+$ test "$(awk '/no weapon row/' .../damage-ability-census.tsv | awk 'END{print NR}')" = 0
+count=24 exit=1
+
+## cargo test --locked --lib granted_attack_tests (pre-change)
+error[E0425]: cannot find value `ALCHEMIST_BOMB_ITEM_ID` in this scope
+error[E0425]: cannot find function `granted_attack_combat_rows` in module `crate::rules_core::pilot_compute_corpus`
+error[E0609]: no field `granted` on type `damage_total::WeaponDamageBreakdown`
+error[E0425]: cannot find function `granted_attack_selections` in this scope
+error: could not compile `codex` (lib test) due to 4 previous errors
+## weaponsTabModel.test.ts (pre-change model)
+Error: nothing to drop on a granted attack: expected null, got [object Object]
+## python3 scripts/tests/test_damage_ability_census.py (pre-change script)
+AttributeError: module 'damage_ability_census' has no attribute 'NO_INPUT_MONSTER_RULES'
+AssertionError: False is not true : Bomb
+FAILED (failures=1, errors=1)

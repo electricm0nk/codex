@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react';
 import { SETTINGS_DIALOG_SIZE } from '../layout/screenLayout';
 import { DeviceNameField } from './DeviceNameField';
 import { PrintPanel } from './PrintPanel';
+import { PacksPanel } from '../packs/PacksPanel';
 
 /**
  * Centered, Obsidian-style settings dialog: a left options rail plus a
@@ -9,11 +10,12 @@ import { PrintPanel } from './PrintPanel';
  * added by extending `SETTINGS_TABS` and the `panels` map the caller passes.
  */
 
-export type SettingsTab = 'appearance' | 'print' | 'friends' | 'update' | 'bug' | 'enhancement' | 'developer';
+export type SettingsTab = 'appearance' | 'print' | 'packs' | 'friends' | 'update' | 'bug' | 'enhancement' | 'developer';
 
 export const SETTINGS_TABS: ReadonlyArray<{ id: SettingsTab; label: string }> = [
   { id: 'appearance', label: 'Appearance' },
   { id: 'print', label: 'Print' },
+  { id: 'packs', label: 'Packs' },
   { id: 'friends', label: 'Friends' },
   { id: 'update', label: 'Update' },
   { id: 'bug', label: 'Bug Report' },
@@ -26,8 +28,8 @@ export function SettingsModal(props: {
   activeTab: SettingsTab;
   onTabChange: (tab: SettingsTab) => void;
   onClose: () => void;
-  /** The caller's panels; the modal draws the Print tab's panel itself. */
-  panels: Record<Exclude<SettingsTab, 'print'>, ReactNode>;
+  /** The caller's panels; the modal draws the Print and Packs tabs' panels itself. */
+  panels: Record<Exclude<SettingsTab, 'print' | 'packs'>, ReactNode>;
 }) {
   const { open, onClose } = props;
 
@@ -164,7 +166,7 @@ export function SettingsModal(props: {
               ×
             </button>
           </header>
-          <div style={{ flex: 1, fontSize: '1.05rem', overflowY: 'auto', padding: '1.75rem' }}>{props.activeTab === 'print' ? <PrintPanel /> : props.panels[props.activeTab]}
+          <div style={{ flex: 1, fontSize: '1.05rem', overflowY: 'auto', padding: '1.75rem' }}>{props.activeTab === 'print' ? <PrintPanel /> : props.activeTab === 'packs' ? <PacksPanel /> : props.panels[props.activeTab]}
             {props.activeTab === 'friends' ? <DeviceNameField /> : null}
           </div>
         </section>

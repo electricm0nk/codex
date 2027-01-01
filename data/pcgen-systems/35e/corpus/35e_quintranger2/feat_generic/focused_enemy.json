@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "Focused Enemy",
+    "name": "Focused Enemy",
+    "description": "You have trained yourself to have even greater knowledge of a specific favoured enemy than is normal for a ranger of your experience.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "2,CHECKMULT,CATEGORY=FEAT,Focused Enemy"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=15"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Favoured enemy bonus +2."
+      },
+      {
+        "key": "DESC",
+        "value": "You have trained yourself to have even greater knowledge of a specific favoured enemy than is normal for a ranger of your experience."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|USERINPUT|TITLE=Favored Enemy Choice"
+      },
+      {
+        "key": "SELECT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_feats.lst",
+    "sha256": "7bba6316ae4a4510b2f5bd9219bf0fae397d340a017e418858bc32fbba302d69",
+    "line": 24,
+    "record_key": "Focused Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

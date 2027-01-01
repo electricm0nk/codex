@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Rapid Shot",
+    "name": "Martial Arts Master / Rapid Shot",
+    "description": "As Rapid Shot feat - You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round takes a -2 penalty. You must use the full attack action to use this feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Rapid Shot"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_3k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.MasterMartialTech.AdvAndMastMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.AdvAndMastMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsBasicTaken,3"
+      },
+      {
+        "key": "DESC",
+        "value": "As Rapid Shot feat - You can get one extra attack per round with a ranged weapon. The attack is at your highest base attack bonus, but each attack you make in that round takes a -2 penalty. You must use the full attack action to use this feat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 307,
+    "record_key": "Martial Arts Skill ~ Rapid Shot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

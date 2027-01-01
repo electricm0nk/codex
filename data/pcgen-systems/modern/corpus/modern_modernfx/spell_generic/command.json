@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Command",
+    "name": "Command",
+    "description": "One subject obeys one-word command for 1 round.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "One subject obeys one-word command for 1 round."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "One subject obeys one-word command for 1 round.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 281,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster gives the subject a single command, which he or she obeys to the best of his or her ability at his or her earliest opportunity. The caster may select from the following options. Approach: On the subject's turn, the subject moves toward the caster as quickly and directly as possible for 1 round. The subject may do nothing but move during his or her turn, and he or she incurs attacks of opportunity for this movement as normal. Drop: On the subject's turn, he or she drops whatever he or she is holding. The subject can't pick up any dropped item until his or her next turn. Fall: The subject immediately falls to the ground and remains prone for 1 round. He or she may act normally while prone, but takes any appropriate penalties. Flee: On the subject's turn, he or she moves away from the caster as quickly as possible for 1 round. The subject may do nothing but move during his or her turn. Halt: The subject stands in place for 1 round. The subject may not take any actions, but may defend him or herself normally. If the subject can't carry out the caster's command on his or her next turn, the spell automatically fails.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Language-Dependent|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "One subject obeys one-word command for 1 round."
+      },
+      {
+        "key": "DESC",
+        "value": "One subject obeys one-word command for 1 round.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster gives the subject a single command, which he or she obeys to the best of his or her ability at his or her earliest opportunity. The caster may select from the following options. Approach: On the subject's turn, the subject moves toward the caster as quickly and directly as possible for 1 round. The subject may do nothing but move during his or her turn, and he or she incurs attacks of opportunity for this movement as normal. Drop: On the subject's turn, he or she drops whatever he or she is holding. The subject can't pick up any dropped item until his or her next turn. Fall: The subject immediately falls to the ground and remains prone for 1 round. He or she may act normally while prone, but takes any appropriate penalties. Flee: On the subject's turn, he or she moves away from the caster as quickly as possible for 1 round. The subject may do nothing but move during his or her turn. Halt: The subject stands in place for 1 round. The subject may not take any actions, but may defend him or herself normally. If the subject can't carry out the caster's command on his or her next turn, the spell automatically fails.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 29,
+    "record_key": "Command"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

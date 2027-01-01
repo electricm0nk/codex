@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ghul ~ Bleed",
+    "delivery": "Extraordinary",
+    "description": "Any living creature damaged by a ghul's claws continues to bleed, losing 1 hit point per round thereafter. Multiple wounds do not result in cumulative bleeding loss. A critical hit does not multiply this bleed damage. Creatures immune to critical hits are immune to the bleed damage. The bleeding can be stopped by a DC 10 Heal check.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:ghul_bleed",
+    "name": "Bleed",
+    "owners": [
+      "dark_markets:monster:ghul"
+    ],
+    "rename": null,
+    "source_page": "p.62",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 29,
+    "record_key": "Ghul ~ Bleed"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

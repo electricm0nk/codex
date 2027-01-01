@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Retriever ~ Eye Rays",
+    "name": "Eye Rays",
+    "description": "A retriever's eyes can produce four different magical rays with a range of 100 feet. Each round, it can fire one ray as a free action. A particular ray is usable only once every 4 rounds. A retriever can fire an eye ray in the same round that it makes physical attacks. The save DC for all rays is 18. The save DC is Dexterity-based. The four eye effects are: &nl; Fire: Deals 12d6 points of fire damage to the target (Reflex half). &nl; Cold: Deals 12d6 points of cold damage to the target (Reflex half). &nl; Electricity: Deals 12d6 points of electricity damage to the target (Reflex half). &nl; Petrification: The target must succeed on a Fortitude save or turn to stone permanently.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Retriever ~ Eye Rays"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RetrieverRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A retriever's eyes can produce four different magical rays with a range of 100 feet. Each round, it can fire one ray as a free action. A particular ray is usable only once every 4 rounds. A retriever can fire an eye ray in the same round that it makes physical attacks. The save DC for all rays is 18. The save DC is Dexterity-based. The four eye effects are:"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Fire: Deals 12d6 points of fire damage to the target (Reflex half)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Cold: Deals 12d6 points of cold damage to the target (Reflex half)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Electricity: Deals 12d6 points of electricity damage to the target (Reflex half)."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Petrification: The target must succeed on a Fortitude save or turn to stone permanently."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1398,
+    "record_key": "Retriever ~ Eye Rays"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

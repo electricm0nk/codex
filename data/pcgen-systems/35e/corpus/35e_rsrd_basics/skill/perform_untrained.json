@@ -1,0 +1,270 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Perform (Untrained)",
+    "name": "Perform (Untrained)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.Perform.Standard.Base.Perform (Untrained)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 182,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Act|var(\"SKILL.Perform (Act).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Act|skillinfo(\"TOTALRANK\", \"Perform (Act)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 183,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Comedy|var(\"SKILL.Perform (Comedy).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Comedy|skillinfo(\"TOTALRANK\", \"Perform (Comedy)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 184,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Dance|var(\"SKILL.Perform (Dance).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Dance|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 185,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Keyboard Instruments|var(\"SKILL.Perform (Keyboard Instruments).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Keyboard Instruments|skillinfo(\"TOTALRANK\", \"Perform (Keyboard Instruments)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 186,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Oratory|var(\"SKILL.Perform (Oratory).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Oratory|skillinfo(\"TOTALRANK\", \"Perform (Oratory)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 187,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Percussion Instruments|var(\"SKILL.Perform (Percussion Instruments).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Percussion Instruments|skillinfo(\"TOTALRANK\", \"Perform (Percussion Instruments)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 188,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ String Instruments|var(\"SKILL.Perform (String Instruments).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ String Instruments|skillinfo(\"TOTALRANK\", \"Perform (String Instruments)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 189,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Wind Instruments|var(\"SKILL.Perform (Wind Instruments).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Wind Instruments|skillinfo(\"TOTALRANK\", \"Perform (Wind Instruments)\")"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+        "line": 190,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILL|Perform ~ Sing|var(\"SKILL.Perform (Sing).MISC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILLRANK|Perform ~ Sing|skillinfo(\"TOTALRANK\", \"Perform (Sing)\")"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.Perform.Standard.Base.Perform (Untrained)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SkillsII"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Act|var(\"SKILL.Perform (Act).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Act|skillinfo(\"TOTALRANK\", \"Perform (Act)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Comedy|var(\"SKILL.Perform (Comedy).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Comedy|skillinfo(\"TOTALRANK\", \"Perform (Comedy)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Dance|var(\"SKILL.Perform (Dance).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Dance|skillinfo(\"TOTALRANK\", \"Perform (Dance)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Keyboard Instruments|var(\"SKILL.Perform (Keyboard Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Keyboard Instruments|skillinfo(\"TOTALRANK\", \"Perform (Keyboard Instruments)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Oratory|var(\"SKILL.Perform (Oratory).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Oratory|skillinfo(\"TOTALRANK\", \"Perform (Oratory)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Percussion Instruments|var(\"SKILL.Perform (Percussion Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Percussion Instruments|skillinfo(\"TOTALRANK\", \"Perform (Percussion Instruments)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ String Instruments|var(\"SKILL.Perform (String Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ String Instruments|skillinfo(\"TOTALRANK\", \"Perform (String Instruments)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Wind Instruments|var(\"SKILL.Perform (Wind Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Wind Instruments|skillinfo(\"TOTALRANK\", \"Perform (Wind Instruments)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform ~ Sing|var(\"SKILL.Perform (Sing).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Perform ~ Sing|skillinfo(\"TOTALRANK\", \"Perform (Sing)\")"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_skills.lst",
+    "sha256": "f3240ee4aaa13d9fb040303c8306db2e3d58513f4ad1a00356383db11355e316",
+    "line": 55,
+    "record_key": "Perform (Untrained)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:43:58Z",
+  "data": {
+    "key": "Duels Subdomain",
+    "name": "Duels Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Duels Subdomain],[PREVARLT:WarDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Divine Challenge|!PREABILITY:1,CATEGORY=Internal,DisableDomainLVL1 (War)|PREVARGTEQ:DomainWarAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Weapon Master|PREVARGTEQ:DomainWarAbilityTriggerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Domain Base ~ War"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Duels Subdomain=1|Magic Weapon|Duels Subdomain=2|Warding Weapon|Duels Subdomain=3|Magic Vestment|Duels Subdomain=4|Divine Power|Duels Subdomain=5|Dance of a Hundred Cuts|Duels Subdomain=6|Blade Barrier|Duels Subdomain=7|Power Word Blind|Duels Subdomain=8|Dance of a Thousand Cuts|Duels Subdomain=9|Power Word Kill"
+      },
+      {
+        "key": "FACT",
+        "value": "Domain|War"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_domains.lst",
+    "sha256": "b85fd0b04a8048bb0b2f119edc5f3f345cdd6a1cb3ec46e3c09f417d84847ec1",
+    "line": 12,
+    "record_key": "Duels Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

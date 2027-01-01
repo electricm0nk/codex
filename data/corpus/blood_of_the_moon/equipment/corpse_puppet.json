@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 250.0,
+    "description": "If bearer dies while in an alternate form (such as from change shape, polymorph effect, etc.), the creature automatically retains the shape it had upon dying instead of reverting to its natural form.  Creatures with reason to suspect deception can attempt a DC 12 Will save to recognize the unnatural state of the corpse.",
+    "key": "Corpse Puppet",
+    "name": "Corpse Puppet",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.LeastMinor.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "If bearer dies while in an alternate form (such as from change shape, polymorph effect, etc.), the creature automatically retains the shape it had upon dying instead of reverting to its natural form.  Creatures with reason to suspect deception can attempt a DC 12 Will save to recognize the unnatural state of the corpse."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Corpse Puppet",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

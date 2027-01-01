@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Dwarf (Dire)",
+    "name": "Dwarf (Dire)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Expert"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,10"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "Urgrosh (Dwarven)=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Search=Notice unusual stonework|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Armorsmithing),Craft (Blacksmithing),Craft (Metalworking),Craft (Stonemasonry),Craft (Stoneworking),Craft (Weaponsmithing)|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-3"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Appraise|Craft (Blacksmithing)|Craft (Stonemasonry)|Listen|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Dwarven"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Dire Dwarf Boulder Throwing|Dire Dwarf Decrepit Health|Dire Dwarf Hypersensitivity|Dire Dwarf Obesity|Dwarf ~ Stonecunning"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "HANDS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Boulder,Weapon.Natural.Ranged.Thrown.Bludgeoning,*1,1d6"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Humanoid:4"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Dwarf"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_races.lst",
+    "sha256": "0a154f83fc07b188fe67629fe63baa4ecfd7bb25e546e2558bc630f54c897aef",
+    "line": 7,
+    "record_key": "Dwarf (Dire)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

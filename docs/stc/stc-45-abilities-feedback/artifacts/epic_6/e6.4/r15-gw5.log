@@ -1,0 +1,31 @@
+run_tests.sh: running on guest test-02 at 11f8a1c7976730332e02592d85d97b0a2027383b plus the uncommitted tree
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling serde v1.0.228
+   Compiling serde_json v1.0.150
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.228
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-systems)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/trees/stc45-systems/crates/codex-ingest)
+    Finished `dev` profile [unoptimized] target(s) in 29.64s
+     Running `/home/ubuntu/cargo-target/stc45-systems/debug/declared_pi_shipping_audit`
+declared-pi-audit: CLEAN — no shipped record contradicts its own corpus row's PI declaration
+AUDIT_EXIT=0
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-systems
+logs:  /tmp/codex-verify-cLIqXm
+---------------------------------------------------------------
+==> pi-sweep — Product-Identity blacklist over src/rules_core/rules_catalog + data/rules_tables
+    PASS  pi-sweep  (17 hits over src/rules_core/rules_catalog (1) + data/rules_tables (16), 16 baseline rows, 0 package stamps disagree)
+---------------------------------------------------------------
+==> declared-pi-audit — corpus NAMEISPI:/DESCISPI: declarations vs. what shipped
+    PASS  declared-pi-audit  (clean)
+---------------------------------------------------------------
+SUMMARY
+  passed:  2  pi-sweep declared-pi-audit
+
+RESULT: PASS
+logs in /tmp/codex-verify-cLIqXm
+VERIFY_EXIT=0

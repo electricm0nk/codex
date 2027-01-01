@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Whip-Slinger",
+    "category": "Combat",
+    "name": "Whip-Slinger",
+    "description": "You can use your sling as a sap to make attacks of opportunity. When wielding a sling, double sling, or halfling sling staff, you threaten areas around you as normal and can make attacks of opportunity with the sling into these threatened areas. The sling deals 1d4 nonlethal bludgeoning damage (1d6 for a Medium wielder), threatens a critical hit on a 20, and deals x2 damage on a critical hit. If the sling isn't loaded with ammunition when you make an attack of opportunity, you take a -4 penalty on the attack roll.",
+    "prerequisites": [
+      "PREWEAPONPROF:1,Sling,Sling Staff (Halfling),Sling (Double)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst",
+    "sha256": "1f1552e500a5e71d376f47447c30065abfc9101473aefd6ae0f5d11f5e6d624f",
+    "line": 14,
+    "record_key": "Whip-Slinger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

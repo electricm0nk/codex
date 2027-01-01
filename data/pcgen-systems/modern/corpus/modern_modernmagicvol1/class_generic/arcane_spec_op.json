@@ -1,0 +1,184 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Arcane Spec Op",
+    "name": "Arcane Spec Op",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/4"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ASOp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 55,
+        "head": "CLASS:Arcane Spec Op",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "6,CATEGORY=FEAT,Advanced Firearms Proficiency,Athletic,Endurance,Personal Firearms Proficiency,Stealthy,Weapon Focus"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESKILL:1,Treat Injury=5,Knowledge (Tactics)=10],[PREABILITY:1,CATEGORY=FEAT,Burst Fire]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Tactics)=6,Knowledge (Arcane Lore)=6"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,ANY=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "CLASS:Arcane Spec Op",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Craft (Chemical)|Diplomacy|Demolitions|Hide|Jump|Knowledge (Arcane Lore)|Knowledge (Current Events)|Knowledge (History)|Knowledge (Popular Culture)|Knowledge (Tactics)|Jump|Listen|Move Silently|Navigate|READ/WRITE LANGUAGE|SPEAK LANGUAGE|Spellcraft|Spot|Survival|Swim|Treat Injury|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Mage"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Arcane Spec Op Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "2:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=ArcaneSpecOp"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Behind Enemy Lines"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Night Raid"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Swift Strike"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Light It Up"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_class.lst",
+    "sha256": "4361dd754c798e3a71c09cda3869612a855a81c889e32a08eada446cf8d5a385",
+    "line": 53,
+    "record_key": "Arcane Spec Op"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

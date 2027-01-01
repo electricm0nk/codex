@@ -5,7 +5,7 @@
 //!
 //! This is a different engine from the one [`super::formula`] reads (`BONUS:`/`DEFINE:`, the JEP
 //! grammar): Pathfinder carries 35 `MODIFY*` tokens, Starfinder 1,954
-//! (`docs/release/SD-37-starfinder-1e/content-unit-inventory.md` F-9).
+//! (`docs/stc/stc-37-starfinder-1e/content-unit-inventory.md` F-9).
 //!
 //! **What "read" means here.** Each token is split the way `plugin/lsttokens/ModifyLst.java`
 //! and `ModifyOtherLst.java` split it (`|`, with `(...)`/`[...]` grouping), then checked the way

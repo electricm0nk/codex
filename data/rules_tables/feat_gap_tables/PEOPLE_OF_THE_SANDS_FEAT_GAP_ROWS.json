@@ -1,0 +1,37 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/PEOPLE_OF_THE_SANDS_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Horn of the Criosphinx",
+      "category": "Combat",
+      "name": "Horn of the Criosphinx",
+      "description": "You end your charge in a devastating two-handed attack. Whenever you make a successful charge attack while wielding a two-handed weapon in both hands, add two times your Strength bonus to the damage roll. Special: A monk can use this feat as long as he is wielding a two-handed weapon or both his hands are empty."
+    },
+    {
+      "key": "Out of the Sun",
+      "category": "Teamwork",
+      "name": "Out of the Sun",
+      "description": "Your allies use the sun's glare to their advantage. When you hit with a melee attack, you can attempt a Bluff check as a move action to feint. You do not gain the benefits of this feint; instead, if your Bluff check is successful, an ally with this feat who is adjacent to you or your opponent gains the benefits, so that her next melee attack against that opponent does not allow him to use his Dexterity bonus to AC (if any). This attack must be made on or before your ally's next turn. You gain a +2 circumstance bonus on your Bluff check in bright light. This bonus increases to +4 in natural sunlight. You cannot use this feat in dim light or darkness. Special: If you have the Improved Feint feat, you can feint with Out of the Sun as a swift action after you hit with a melee attack."
+    },
+    {
+      "key": "Undermine",
+      "category": "Teamwork",
+      "name": "Undermine",
+      "description": "You and your allies take advantage of shifting terrain to unbalance enemies. When you use a combat maneuver to move a creature into or through a square adjacent to an ally with this feat, your opponent treats all squares adjacent to that ally as difficult terrain during his next turn. In addition, the DC of any of your opponent's Acrobatics checks in the affected squares increases by 2 for each of your allies with this feat who are adjacent to him."
+    },
+    {
+      "key": "Wings of the Androsphinx",
+      "category": "Combat",
+      "name": "Wings of the Androsphinx",
+      "description": "You can reshape the kinetic energy of foes' charges. You gain a +2 bonus to AC against charge attacks. If a creature charges you and fails its attack roll, as an immediate action you can attempt a reposition combat maneuver to reposition that foe. If you use a readied action to attack a creature charging you, you can roll to attack and then attempt to reposition that creature as a free action before it resolves its charge attack."
+    }
+  ]
+}

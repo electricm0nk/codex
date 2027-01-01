@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Endowment",
+    "name": "Path of the Pharaoh / Endowment",
+    "description": "(+6 CP, requires Godfire). You grant 1 CP worth of abilities to all your priests and devoted followers, everywhere. The ability applies to any priest of an order or temple devoted to you, as well as laymen devoted to your service and exemplifying your principles. You may take this feat as many times as you please. Go ahead. Your followers will love and worship you for it. Endowments based on adherence to principles and traits are discussed further on page 153.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Endowment"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4l"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Godfire"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Godfire). You grant 1 CP worth of abilities to all your priests and devoted followers, everywhere. The ability applies to any priest of an order or temple devoted to you, as well as laymen devoted to your service and exemplifying your principles. You may take this feat as many times as you please. Go ahead. Your followers will love and worship you for it. Endowments based on adherence to principles and traits are discussed further on page 153."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 242,
+    "record_key": "Path of the Pharaoh ~ Endowment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

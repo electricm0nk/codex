@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wind Song",
+    "category": "General",
+    "name": "Wind Song",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE=BardicPerformance,TYPE=SkaldRagingSong",
+      "PRESKILL:1,Perform (Wind Instruments)=5",
+      "PRETEXT:Perform (wind instruments) 5 ranks; bardic performance or raging song class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst",
+    "sha256": "b2e21788dc11732d036d7312add2daaa33c816424a844f1a25c1b1d84fff691e",
+    "line": 21,
+    "record_key": "Wind Song"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

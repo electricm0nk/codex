@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Charger ~ Barding Training",
+    "name": "Barding Training",
+    "class": "Charger",
+    "description": "At 3rd level, a charger's armor check penalty for wearing barding or for carrying a medium load is reduced by 1 and the maximum Dexterity bonus for its armor and load increases by 1. Reduce the armor check and medium load penalties by an additional 1 for every 6 levels after 3rd; increase the maximum Dexterity bonus for the charger's armor by an additional 1 for every 6 levels after 3rd. In addition, the charger's speed does not decrease when wearing medium armor or carrying a medium load. At 9th level, a charger can move at normal speed in heavy armor or while carrying a heavy load. This ability replaces evasion and Multiattack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Charger ~ Barding Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a charger's armor check penalty for wearing barding or for carrying a medium load is reduced by 1 and the maximum Dexterity bonus for its armor and load increases by 1. Reduce the armor check and medium load penalties by an additional 1 for every 6 levels after 3rd; increase the maximum Dexterity bonus for the charger's armor by an additional 1 for every 6 levels after 3rd. In addition, the charger's speed does not decrease when wearing medium armor or carrying a medium load. At 9th level, a charger can move at normal speed in heavy armor or while carrying a heavy load. This ability replaces evasion and Multiattack."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Charger ~ Barding Training (Heavy Load)|PRECLASS:1,Companion=1|PREVARGTEQ:MasterLevel,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|MAXDEX|BardingTrainingBonus|PREVARLT:ENCUMBERANCE,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|ACCHECK|BardingTrainingBonus|PREVARLT:ENCUMBERANCE,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardingTrainingBonus|1+((CompanionClassLevel-2)/6)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Companion"
+      },
+      {
+        "key": "UNENCUMBEREDMOVE",
+        "value": "MediumLoad|MediumArmor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 132,
+    "record_key": "Charger ~ Barding Training"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

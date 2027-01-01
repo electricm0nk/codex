@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Fanatical Aid ~ Grandmaster",
+    "name": "Fanatical Aid",
+    "description": "(Defense)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fanatical Aid ~ Grandmaster"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FanaticalAidGrandmasterLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(Defense)"
+      },
+      {
+        "key": "DESC",
+        "value": " (Attack)|PREVARGTEQ:FanaticalAidGrandmasterLvl,3"
+      },
+      {
+        "key": "DESC",
+        "value": "(Loyalists)|PREVARGTEQ:FanaticalAidGrandmasterLvl,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_abilities.lst",
+    "sha256": "ce9d08a2c45667a70fbc4ad7768edb3fc56d0fcf8971fca294234ea44a96e36e",
+    "line": 91,
+    "record_key": "Fanatical Aid ~ Grandmaster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

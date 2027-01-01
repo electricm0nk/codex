@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AABALM",
+    "name": "Balm",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AABALM"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Enhancement"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants Fast Healing 2 and a +2 Luck bonus to Fortitude saves vs. Disease to the wielder."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 157,
+    "record_key": "AABALM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

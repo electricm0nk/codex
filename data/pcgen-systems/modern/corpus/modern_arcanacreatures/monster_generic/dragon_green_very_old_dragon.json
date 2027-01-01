@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Dragon (Green Very Old Dragon)",
+    "name": "Dragon (Green Very Old Dragon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|H"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,150"
+      },
+      {
+        "key": "FACE",
+        "value": "15"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (270')|Darkvision (900')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Juvenile|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young Adult|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Adult|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Mature|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Old|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Very Old|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|30|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,INT,WIS,CHA|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|22"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponRange|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDC|31"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRange|270"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDice|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushBonusDamage|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrushDC|31"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Hide|Jump|Knowledge (Arcane Lore)|Knowledge (Current Events)|Knowledge (History)|Listen|Read/Write Language|Search|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Cone of Acid|Crush|Fear Aura|Immunity To Acid"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,2d8|Claw,Weapon.Natural.Melee.Slashing,*2,2d6|Wing,Weapon.Natural.Melee.Bludgeoning,*2,1d8|Tail Slap,Weapon.Natural.Melee.Bludgeoning,*1,2d6"
+      },
+      {
+        "key": "SR",
+        "value": "27"
+      },
+      {
+        "key": "DR",
+        "value": "15/+2"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon (True):31"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "CR",
+        "value": "21"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_dragons.lst",
+    "sha256": "1388d61ce15ccc1cf7d48ac64964c9e5d002452faf511c44a625466fec7d3901",
+    "line": 112,
+    "record_key": "Dragon (Green Very Old Dragon)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

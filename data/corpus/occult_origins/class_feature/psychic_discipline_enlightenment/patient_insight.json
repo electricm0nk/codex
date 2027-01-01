@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Psychic Discipline Enlightenment ~ Patient Insight",
+    "name": "Patient Insight",
+    "class": "Psychic Discipline Enlightenment",
+    "description": "When you attempt a Heal, Knowledge, Sense Motive, or Survival check, you can spend 1 point from your phrenic pool to roll the check twice and take the higher result.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Enlightenment ~ Patient Insight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "When you attempt a Heal, Knowledge, Sense Motive, or Survival check, you can spend 1 point from your phrenic pool to roll the check twice and take the higher result."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 189,
+    "record_key": "Psychic Discipline Enlightenment ~ Patient Insight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

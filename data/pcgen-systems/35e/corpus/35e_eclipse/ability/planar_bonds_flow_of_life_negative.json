@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Planar Bonds ~ Flow of Life ~ Negative",
+    "name": "Planar Bonds / Flow of Life / Negative",
+    "description": "(6 CP). You may expend a Channeling attempt to provide 3d6 hit points and one Positive Level (page 86) to all of your allies within 60 feet (Positive Energy). Negative energy drains 3d6 hit points from all of your enemies in a similar radius while granting you up to 12d6 temporary hit points at two dice per enemy affected. In either case, there is no effect on characters whose level exceeds the effects' Intensity and no more than (Magnitude) characters can be affected in total.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Planar Bonds ~ Flow of Life ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_5d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.PlanarBonds"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Planar Bonds ~ Inner Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to provide 3d6 hit points and one Positive Level (page 86) to all of your allies within 60 feet (Positive Energy). Negative energy drains 3d6 hit points from all of your enemies in a similar radius while granting you up to 12d6 temporary hit points at two dice per enemy affected. In either case, there is no effect on characters whose level exceeds the effects' Intensity and no more than (Magnitude) characters can be affected in total."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 129,
+    "record_key": "Planar Bonds ~ Flow of Life ~ Negative"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

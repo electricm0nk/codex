@@ -1,0 +1,44 @@
+# sweep, after, 2026-12-06T10:44:38Z
+## worktrees
+/home/ubuntu/workspace/repos/codex                           dbf1b52b66 [develop]
+/home/ubuntu/workspace/repos/codex/.worktrees/release-check  aac8273fdf (detached HEAD)
+/home/ubuntu/workspace/repos/codex/.worktrees/stc-46-intake  fa74d9da6b [stc-46-intake]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main     aac8273fdf [stc45/main]
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45     aa66d211a4 [tranche-45]
+## local branches
+develop dbf1b52b66
+stc-46-intake fa74d9da6b
+stc45/main aac8273fdf
+tranche-45 aa66d211a4
+## remote branches
+origin dbf1b52b66
+origin/develop dbf1b52b66
+origin/main fc689c0103
+origin/test 7ec9f650d3
+origin/tranche-45 d809576980
+origin/update-index 22e211068c
+## build folders and files named stc45-*
+/home/ubuntu/cargo-target/stc45-e7.1-release.log
+/home/ubuntu/cargo-target/stc45-e7.1-release.pid
+/home/ubuntu/cargo-target/stc45-e7.1-smoke
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final-rerun
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final-rerun.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-keep
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-longwait
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun2
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun3
+/home/ubuntu/cargo-target/stc45-e7.1-smoke.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke.pid
+/home/ubuntu/cargo-target/stc45-e7.1-smoke2.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke3.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke4.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke5.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke6.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke7.log
+/home/ubuntu/cargo-target/stc45-locks
+/home/ubuntu/cargo-target/stc45-main

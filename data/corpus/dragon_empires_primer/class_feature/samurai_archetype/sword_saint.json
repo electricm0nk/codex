@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Samurai Archetype ~ Sword Saint",
+    "name": "Sword Saint",
+    "class": "Samurai Archetype",
+    "description": "Sword saints hail from lands where samurai are prevalent, and are often ronin who wander the world seeking new challenges to perfect their intricate style of swordplay called iaijutsu. The following benefits apply only when a sword saint is using a sword and carrying nothing in his other hand.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samurai Archetype ~ Sword Saint"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SamuraiArchetype.SamuraiMount.SamuraiMountedArcher.SamuraiBanner.SamuraiGreaterBanner"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Samurai=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Sword Saint],[!PREABILITY:1,CATEGORY=Archetype,TYPE.SamuraiMount.SamuraiMountedArcher.SamuraiBanner.SamuraiGreaterBanner]"
+      },
+      {
+        "key": "DESC",
+        "value": "Sword saints hail from lands where samurai are prevalent, and are often ronin who wander the world seeking new challenges to perfect their intricate style of swordplay called iaijutsu. The following benefits apply only when a sword saint is using a sword and carrying nothing in his other hand."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Samurai Sword Saint ~ Iaijutsu Strike|PRECLASS:1,Samurai=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Samurai Sword Saint ~ Brutal Slash|PRECLASS:1,Samurai=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Samurai Sword Saint ~ Terrifying Iaijutsu|PRECLASS:1,Samurai=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Samurai Sword Saint ~ Roaring Iaijutsu|PRECLASS:1,Samurai=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Samurai"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Samurai Archetype ~ Sword Saint],[!PREFACT:1,ABILITIES,Samurai_Archetype_Mount=True,Samurai_Archetype_MountedArcher=True,Samurai_Archetype_Banner=True,Samurai_Archetype_GreaterBanner=True]"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_Banner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_CF_GreaterBanner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Mount|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_MountedArcher|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_Banner|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Samurai_Archetype_GreaterBanner|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 9,
+    "record_key": "Samurai Archetype ~ Sword Saint"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,83 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_57)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_57)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Glove.Enhancement.Magic.Specific.Gauntlet.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "PRESIZEGTEQ",
+        "value": "L"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "311"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor.REPLACE|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Enhancement|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Acts as Protection from Arrows and prevents up to 50 points of damage per day|PREPCLEVEL:MIN=10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 57,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_57)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:57"
+  }
+}

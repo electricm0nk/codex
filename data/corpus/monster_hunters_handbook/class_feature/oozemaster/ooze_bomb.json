@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Oozemaster ~ Ooze Bomb",
+    "name": "Ooze Bomb",
+    "class": "Alchemist",
+    "description": "An oozemaster's bombs deal acid damage instead of fire damage, and they deal damage only on a direct hit; they do not splash. A creature damaged by an ooze bomb takes additional acid damage equal to the oozemaster's Intelligence modifier at the start of the oozemaster's next turn. A creature can take this delayed damage only once per round; additional hits extend the duration of the ongoing damage by 1 round each. &nl; An oozemaster cannot select discoveries that change the type of damage dealt by his bombs, nor those that affect the bomb's splash radius. This ability otherwise functions as and replaces the bomb class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oozemaster ~ Ooze Bomb"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Feature.OozemasterClassFeatures.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "DESC",
+        "value": "An oozemaster's bombs deal acid damage instead of fire damage, and they deal damage only on a direct hit; they do not splash. A creature damaged by an ooze bomb takes additional acid damage equal to the oozemaster's Intelligence modifier at the start of the oozemaster's next turn. A creature can take this delayed damage only once per round; additional hits extend the duration of the ongoing damage by 1 round each. &nl; An oozemaster cannot select discoveries that change the type of damage dealt by his bombs, nor those that affect the bomb's splash radius. This ability otherwise functions as and replaces the bomb class feature."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 10,
+    "record_key": "Oozemaster ~ Ooze Bomb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

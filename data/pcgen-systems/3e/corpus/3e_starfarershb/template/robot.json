@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Robot",
+    "name": "Robot",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Does not eat, drink, breathe, or sleep"
+      },
+      {
+        "key": "SAB",
+        "value": "Does not heal damage on their own or through divine magic, though can be repaired like any object or with arcane magic"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to any effect that requires a Fortitude save unless it effects objects also"
+      },
+      {
+        "key": "SAB",
+        "value": "Cannot be raised or resurrected, but is effectively immortal since it does not age"
+      },
+      {
+        "key": "SAB",
+        "value": "Cannot increase physical ability scores but can increase mental"
+      },
+      {
+        "key": "SAB",
+        "value": "Not subject to subdual damage, or death from massive damage"
+      },
+      {
+        "key": "SAB",
+        "value": "Immune to poison, sleep, paralysis, stunning, and disease"
+      },
+      {
+        "key": "VISION",
+        "value": "Low-light"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_templates.lst",
+    "sha256": "dd60cc7c67aab1ac840ba87a825bc8daee9c4c88c086e0b7250bab7d1bbbde0b",
+    "line": 45,
+    "record_key": "Robot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

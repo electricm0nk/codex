@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Smart",
+    "name": "Smart",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Smart",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 19,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "Starting Sanity"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_blades/bloodandblades_classes_mods.lst",
+    "sha256": "9131a4e6ff7f0789696e6968d35b7cf14155b7fd2e9590ae3ec42f33b6886c7d",
+    "line": 18,
+    "record_key": "CLASS:Smart.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "TRAP_POISON_MSV",
+    "name": "Trap Poison - Medium Spider Venom",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TRAP_POISON_MSV"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trap"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "TrapAddOn.Poison"
+      },
+      {
+        "key": "REPLACES",
+        "value": "TRAP_POISON_BLE,TRAP_POISON_BLR,TRAP_POISON_BOL,TRAP_POISON_BWH,TRAP_POISON_CCB,TRAP_POISON_DBL,TRAP_POISON_DRB,TRAP_POISON_GBL,TRAP_POISON_GWP,TRAP_POISON_IM,TRAP_POISON_LSV,TRAP_POISON_MRP,TRAP_POISON_BAV,TRAP_POISON_NIT,TRAP_POISON_PWP,TRAP_POISON_SCP,TRAP_POISON_SHE,TRAP_POISON_SLR,TRAP_POISON_TRR,TRAP_POISON_UD,TRAP_POISON_WP"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD Traps"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,Mechanical],[!PRETYPE:1,Automatic]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapCR|2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Trap Poison - Medium Spider Venom"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TrapCR|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_equipmods.lst",
+    "sha256": "edf47287537460ced8cee63e0d2794266fb0644109ed7f56b61d2bc398890474",
+    "line": 219,
+    "record_key": "TRAP_POISON_MSV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

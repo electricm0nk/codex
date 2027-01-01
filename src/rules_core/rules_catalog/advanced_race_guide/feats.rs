@@ -33,7 +33,7 @@ impl FeatCategory {
 /// flat pipe-delimited qualifier list. Mirrors
 /// `rules_catalog::crb::feats::FeatEffectBonus` exactly.
 ///
-/// SD-35 `AT-35-E6-003-SWEEP` cycle 7 split the ingest tail off the qualifier
+/// the ingest-vocabulary sweep (cycle 7) split the ingest tail off the qualifier
 /// list here too; the condition types are shared with the CRB catalog rather
 /// than re-declared, so one round-trip oracle covers all four catalogs.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -50,8 +50,7 @@ pub struct FeatEffectBonus {
     #[serde(deserialize_with = "crate::rules_core::rules_data_package::leak_slice")]
     pub conditions: &'static [EffectCondition],
     /// What the character's own choice supplies to this bonus. Mirrors
-    /// `rules_catalog::crb::feats::FeatEffectBonus.selection`; SD-35
-    /// `AT-35-E6-003-SWEEP` cycle 12.
+    /// `rules_catalog::crb::feats::FeatEffectBonus.selection`; the ingest-vocabulary sweep (cycle 12).
     pub selection: Option<EffectSelection>,
 }
 #[derive(Debug, Clone, Copy, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

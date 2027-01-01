@@ -14,6 +14,13 @@ on:
       - develop
       - test
       - main
+  # Manual "Run workflow": on develop, tick include_windows to add the Windows build to an alpha release.
+  workflow_dispatch:
+    inputs:
+      include_windows:
+        description: 'Also build Windows (develop only; test and main always build it)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -115,14 +122,18 @@ jobs:
       # tranche/18: 0.17 -> 0.18 for the SD-38 bundle cut; the repo version
       # files moved to 0.22.0 at the cut.
       #
-      # Only the tranche prefix is written here. The build number is always
+      # SD-43 (operator, 2026-11-22): the minor version is now the SD number, and the
+      # branch is tranche-43. 0.22 -> 0.43; the repo version files moved to 0.43.0 in
+      # the same commit, keeping this stamp in lockstep.
+      #
+      # Only the minor prefix is written here. The build number is always
       # ${GITHUB_RUN_NUMBER} — never hardcode one.
       - name: Stamp build version
         id: stamp_version
         working-directory: apps/desktop
         run: |
           set -euo pipefail
-          VERSION="0.22.${GITHUB_RUN_NUMBER}"
+          VERSION="0.51.${GITHUB_RUN_NUMBER}"
           node - "$VERSION" <<'EOF'
           const fs = require('fs');
           const version = process.argv[2];
@@ -182,7 +193,8 @@ jobs:
             libwebkit2gtk-4.1-dev \
             libappindicator3-dev \
             librsvg2-dev \
-            patchelf
+            patchelf \
+            mold
 
       - uses: dtolnay/rust-toolchain@stable
 
@@ -250,6 +262,9 @@ jobs:
     env:
       # Tauri's linuxdeploy is itself an AppImage; a container has no FUSE.
       APPIMAGE_EXTRACT_AND_RUN: 1
+      # Empty RUSTFLAGS makes cargo skip .cargo/config.toml's mold flag: this image's gcc 11 has no
+      # -fuse-ld=mold, so release builds keep the system linker.
+      RUSTFLAGS: ""
     # A container job defaults run steps to `sh` (dash), which lacks `set -o pipefail`.
     defaults:
       run:
@@ -335,7 +350,7 @@ jobs:
         working-directory: apps/desktop
         run: npm ci
 
-      # The notes path comes from docs/release/current-release.json (checked against the app's
+      # The notes path comes from docs/stc/current-release.json (checked against the app's
       # tranche and for closure placeholders), never from a literal in this workflow.
       - name: Resolve and validate tranche release notes
         id: notes
@@ -359,7 +374,20 @@ jobs:
 
       - name: Build Linux artifact set
         working-directory: apps/desktop
+        # decisions.md §23: the report key is stamped into the binary (option_env! in report_api.rs);
+        # build env only, never echoed. Absent secret -> the build reports anonymous Send as unavailable.
+        env:
+          CODEX_REPORT_KEY: ${{ secrets.CODEX_REPORT_KEY }}
         run: npx tauri build --config src-tauri/tauri.sidecar.json --bundles deb,appimage --ci
+
+      # The bundled Wayland client library shadows a newer host copy, and the host's EGL driver then fails
+      # to load (blank window, web process aborts). tools/release/drop_host_libraries.py says why.
+      - name: Drop host libraries from the AppImage
+        working-directory: apps/desktop
+        run: |
+          APPIMAGE=$(find src-tauri/target/release/bundle/appimage -maxdepth 1 -name '*.AppImage' | head -1)
+          python3 ../../tools/release/drop_host_libraries.py "$APPIMAGE"
+          python3 ../../tools/release/drop_host_libraries.py --check "$APPIMAGE"
 
       - name: Stage release artifacts
         id: stage
@@ -605,6 +633,10 @@ jobs:
 
       - name: Build macOS artifact set
         working-directory: apps/desktop
+        # decisions.md §23: the report key is stamped into the binary (option_env! in report_api.rs);
+        # build env only, never echoed. Absent secret -> the build reports anonymous Send as unavailable.
+        env:
+          CODEX_REPORT_KEY: ${{ secrets.CODEX_REPORT_KEY }}
         run: npx tauri build --config src-tauri/tauri.sidecar.json --target aarch64-apple-darwin --bundles app,dmg --ci
 
       - name: Stage macOS release artifacts
@@ -645,6 +677,8 @@ jobs:
     name: Publish tester release (${{ github.ref_name }}, windows)
     runs-on: windows-latest
     needs: [test, stamp]
+    # Alpha (develop) skips Windows unless a manual run ticks include_windows; beta and stable always build it.
+    if: github.ref_name == 'test' || github.ref_name == 'main' || (github.event_name == 'workflow_dispatch' && inputs.include_windows)
 
     steps:
       - uses: actions/checkout@v7
@@ -692,6 +726,10 @@ jobs:
 
       - name: Build Windows artifact set
         working-directory: apps/desktop
+        # decisions.md §23: the report key is stamped into the binary (option_env! in report_api.rs);
+        # build env only, never echoed. Absent secret -> the build reports anonymous Send as unavailable.
+        env:
+          CODEX_REPORT_KEY: ${{ secrets.CODEX_REPORT_KEY }}
         run: npx tauri build --config src-tauri/tauri.sidecar.json --target x86_64-pc-windows-msvc --bundles nsis --ci
 
       - name: Stage Windows release artifacts
@@ -746,9 +784,10 @@ jobs:
   # push. Depends on all three platform publish jobs (`publish-tester-release`,
   # `publish-tester-release-macos`, `publish-tester-release-windows`) so
   # it sees the union of artifacts regardless of which subset of platforms
-  # produced them on a given run. If one platform job fails, finalize still
-  # runs with the survivors — the schema already admits windows_msi and
-  # macos_dmg as OPTIONAL, so a linux-only run remains conformant.
+  # produced them on a given run. If any platform job fails, finalize does
+  # not run. The Windows job may be SKIPPED (a develop run without
+  # include_windows); finalize then ships without a Windows block, which the
+  # schema admits (windows_nsis, windows_msi and macos_dmg are OPTIONAL).
   #
   # Discipline: `finalize` is the ONLY writer of:
   #   - the GitHub release tag
@@ -760,6 +799,8 @@ jobs:
     name: Finalize release (${{ github.ref_name }})
     runs-on: ubuntu-latest
     needs: [test, stamp, publish-tester-release, publish-tester-release-macos, publish-tester-release-windows]
+    # Every platform job must succeed, except Windows may be skipped (a develop run without include_windows).
+    if: ${{ !cancelled() && needs.test.result == 'success' && needs.stamp.result == 'success' && needs.publish-tester-release.result == 'success' && needs.publish-tester-release-macos.result == 'success' && (needs.publish-tester-release-windows.result == 'success' || needs.publish-tester-release-windows.result == 'skipped') }}
 
     steps:
       - uses: actions/checkout@v7
@@ -893,6 +934,8 @@ jobs:
             EXTRA_ARGS+=(--windows-nsis-name "${NSIS}")
             EXTRA_ARGS+=(--windows-nsis-path "release-staging/${NSIS}")
             EXTRA_ARGS+=(--windows-nsis-url "${BASE}/${NSIS}")
+          elif [ "${GITHUB_REF_NAME}" = "develop" ]; then
+            echo "::notice::no Windows NSIS installer staged: expected on develop unless include_windows is ticked; Windows alpha installs get no update from this release"
           else
             echo "::warning::no Windows NSIS installer staged: Windows installs cannot self-update from this release"
           fi
@@ -903,7 +946,7 @@ jobs:
             EXTRA_ARGS+=(--macos-dmg-url "${BASE}/${DMG}")
           fi
 
-          # Same notes the linux job resolved: the repo file named by docs/release/current-release.json.
+          # Same notes the linux job resolved: the repo file named by docs/stc/current-release.json.
           # The writer hashes that file; the app fetches it back from the commit-pinned raw URL and
           # compares, so the URL must serve exactly those bytes (not the release HTML page).
           NOTES_PATH="$(python3 tools/release/resolve_release_notes.py --repo-root .)"
@@ -1003,11 +1046,15 @@ jobs:
 
       # === Channel-index preparation + push (moved from linux publish job) ===
 
-      - name: Assert channel-index gate preconditions
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') == ''
+      # The tranche manifest comes from the release pointer (its channel_manifest), never from a path in
+      # this workflow. A pointer without one, or a missing file, fails here loudly instead of silently
+      # skipping the channel-index steps (the update-index branch would never move).
+      - name: Resolve the channel manifest from the release pointer
+        id: channel_manifest
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main')
         run: |
-          echo "::error::channel-index: no tranche manifest matched docs/release/SD-16/tranche-*/manifest.yaml — the channel-index steps would be silently skipped and the update-index branch would never move. Failing loudly instead."
-          exit 1
+          set -euo pipefail
+          echo "path=$(python3 tools/release/resolve_release_notes.py --repo-root . --channel-manifest)" >> "$GITHUB_OUTPUT"
 
       - name: Emit alpha channel index
         env:
@@ -1027,7 +1074,7 @@ jobs:
             --published-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 
       - name: Prepare channel index payload
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') != ''
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         id: channel_index_prep
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -1035,6 +1082,7 @@ jobs:
           TAG: ${{ steps.resolve.outputs.release_tag }}
           MANIFEST_TAG: ${{ steps.resolve.outputs.manifest_tag }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          CHANNEL_MANIFEST: ${{ steps.channel_manifest.outputs.path }}
         run: |
           set -euo pipefail
 
@@ -1044,14 +1092,9 @@ jobs:
           fi
 
           TRANCHE_ID=""
-          FOUND="$(find docs/release/SD-16/tranche-* -maxdepth 2 -name 'manifest.yaml' 2>/dev/null | while read -r f; do
-            PB="$(awk -F': *' '/^promotion_branch:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "$f")"
-            if [ "${PB}" = "${GITHUB_REF_NAME}" ]; then
-              echo "$f"
-              exit 0
-            fi
-          done | head -1 || true)"
-          if [ -n "${FOUND:-}" ] && [ -f "${FOUND}" ]; then
+          FOUND="${CHANNEL_MANIFEST:-}"
+          if [ -n "${FOUND}" ] && [ -f "${FOUND}" ] \
+            && [ "$(awk -F': *' '/^promotion_branch:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "${FOUND}")" = "${GITHUB_REF_NAME}" ]; then
             TRANCHE_ID="$(awk -F': *' '/^tranche_id:/{gsub(/["'"'"' ]/,"",$2); print $2; exit}' "${FOUND}")"
           fi
           if [ -z "${TRANCHE_ID}" ]; then
@@ -1120,7 +1163,7 @@ jobs:
           echo "channel-index: prepared channels/${CHANNEL}.json (channel=${CHANNEL}, tag=${TAG}, tranche=${TRANCHE_ID}, published_at=${PUBLISHED_AT}, mirror_url=${MIRROR_URL})"
 
       - name: Update channel index on update-index branch
-        if: success() && github.event_name == 'push' && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && hashFiles('docs/release/SD-16/tranche-*/manifest.yaml') != ''
+        if: success() && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && (github.ref_name == 'develop' || github.ref_name == 'test' || github.ref_name == 'main') && steps.channel_manifest.outputs.path != ''
         run: |
           set -euo pipefail
 

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Daze",
+    "name": "Daze",
+    "description": "This enchantment clouds the mind of a creature with 4 or fewer Hit Dice so that it loses its next action. Creatures of 5 or more HD are not affected. A dazed subject is not stunned, so attackers get no special advantage against it.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=0"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "25'"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature of 4 HD or less"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 round"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "DESC",
+        "value": "This enchantment clouds the mind of a creature with 4 or fewer Hit Dice so that it loses its next action. Creatures of 5 or more HD are not affected. A dazed subject is not stunned, so attackers get no special advantage against it."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 38,
+    "record_key": "Daze"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

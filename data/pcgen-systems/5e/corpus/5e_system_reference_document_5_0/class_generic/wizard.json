@@ -1,0 +1,406 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Wizard",
+    "name": "Wizard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WizardLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WizardLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterTotalLVL|WizardLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterClassCount|1"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 534,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRETEMPLATE:1,First Level],[PREABILITY:1,CATEGORY=Internal,Multiclass Allowed ~ Wizard],[PRECLASS:1,Wizard=1]"
+          }
+        ]
+      },
+      {
+        "line": 536,
+        "head": "CLASS:Wizard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Wizard|CL"
+          }
+        ]
+      },
+      {
+        "line": 538,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 540,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 542,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 543,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Cantrips"
+          }
+        ]
+      },
+      {
+        "line": 544,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Spellbook"
+          }
+        ]
+      },
+      {
+        "line": 545,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Preparing and Casting Spells"
+          }
+        ]
+      },
+      {
+        "line": 547,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Ritual Casting"
+          }
+        ]
+      },
+      {
+        "line": 550,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Arcane Recovery"
+          }
+        ]
+      },
+      {
+        "line": 551,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Arcane Tradition"
+          }
+        ]
+      },
+      {
+        "line": 552,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Ability Score Improvement"
+          }
+        ]
+      },
+      {
+        "line": 553,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Spell Mastery"
+          }
+        ]
+      },
+      {
+        "line": 554,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wizard ~ Signature Spells"
+          }
+        ]
+      },
+      {
+        "line": 556,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1"
+          }
+        ]
+      },
+      {
+        "line": 557,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1"
+          }
+        ]
+      },
+      {
+        "line": 558,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2"
+          }
+        ]
+      },
+      {
+        "line": 559,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2"
+          }
+        ]
+      },
+      {
+        "line": 560,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3"
+          }
+        ]
+      },
+      {
+        "line": 561,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3"
+          }
+        ]
+      },
+      {
+        "line": 562,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4"
+          }
+        ]
+      },
+      {
+        "line": 563,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4"
+          }
+        ]
+      },
+      {
+        "line": 564,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5"
+          }
+        ]
+      },
+      {
+        "line": 565,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5"
+          }
+        ]
+      },
+      {
+        "line": 566,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6"
+          }
+        ]
+      },
+      {
+        "line": 567,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6"
+          }
+        ]
+      },
+      {
+        "line": 568,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7"
+          }
+        ]
+      },
+      {
+        "line": 569,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7"
+          }
+        ]
+      },
+      {
+        "line": 570,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8"
+          }
+        ]
+      },
+      {
+        "line": 571,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8"
+          }
+        ]
+      },
+      {
+        "line": 572,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8,WizardCast9"
+          }
+        ]
+      },
+      {
+        "line": 573,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8,WizardCast9"
+          }
+        ]
+      },
+      {
+        "line": 574,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8,WizardCast9"
+          }
+        ]
+      },
+      {
+        "line": 575,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "99,WizardCast1,WizardCast2,WizardCast3,WizardCast4,WizardCast5,WizardCast6,WizardCast7,WizardCast8,WizardCast9"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_classes.lst",
+    "sha256": "b77e4d31afd6a5707174e80b8ff8059a02aa84ea39deee5b75dbccac265904e6",
+    "line": 532,
+    "record_key": "Wizard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

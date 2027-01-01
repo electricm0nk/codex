@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sheet-weapons-rifle-attacks-and-range-bands",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-gear/ui-smoke-e37/sheet-weapons-rifle-attacks-and-range-bands.png",
+    "rendered_excerpt": "☰ Menu\n✕\nRifle Smoke Kilo — Fighter 11\nCHARACTER DETAILS\n«\n\nLevel\n11\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 11\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-gear-c8ycJo/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "8ba85d02-b589-4c8d-8fb8-fed6af021136"
+      ],
+      "deleted": [
+        "8ba85d02-b589-4c8d-8fb8-fed6af021136"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

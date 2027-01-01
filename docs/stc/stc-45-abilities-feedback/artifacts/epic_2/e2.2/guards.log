@@ -1,0 +1,19 @@
+declared-pi-audit: CLEAN — no shipped record contradicts its own corpus row's PI declaration
+exit 0
+---------------------------------------------------------------
+==> sheet-rules-check — cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check  (repo root)
+    PASS  sheet-rules-check  (records=49450 converted=49450 refused=0 rules=73380 var_tables=6213 verdict=PASS (386.7s))
+---------------------------------------------------------------
+==> package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+    PASS  package-name-guard  (no class rose above the baseline)
+---------------------------------------------------------------
+==> test-inventory — scripts/test_inventory.py selftest, then check
+    PASS  test-inventory  (8 selftest cases; ok: 1355 units = 1355 inventory rows)
+---------------------------------------------------------------
+SUMMARY
+  passed:  7  pi-sweep declared-pi-audit token-coverage corpus-bundle sheet-rules-check package-name-guard test-inventory
+
+RESULT: PASS
+logs in /tmp/codex-verify-S7QhVa
+
+[exited with code 0]

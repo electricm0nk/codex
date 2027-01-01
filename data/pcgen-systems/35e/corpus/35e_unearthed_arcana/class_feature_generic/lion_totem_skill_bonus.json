@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Lion Totem ~ Skill Bonus",
+    "name": "Skill Bonus",
+    "description": "A 2nd-level lion-totem barbarian gains a +2 bonus on Hide checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lion Totem ~ Skill Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A 2nd-level lion-totem barbarian gains a +2 bonus on Hide checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 42,
+    "record_key": "Lion Totem ~ Skill Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

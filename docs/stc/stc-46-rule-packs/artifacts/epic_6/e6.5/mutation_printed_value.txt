@@ -1,0 +1,4 @@
+test packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers ... FAILED
+thread 'packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers' (4056755) panicked at src/packs/character.rs:941:17:
+a printed value that is no engine row's value
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1595 filtered out; finished in 5.39s

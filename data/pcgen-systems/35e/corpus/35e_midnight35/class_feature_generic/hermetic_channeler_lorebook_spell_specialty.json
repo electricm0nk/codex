@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Hermetic Channeler ~ Lorebook ~ Spell Specialty",
+    "name": "Lorebook ~ Spell Specialty",
+    "description": "The hermetic channeler can gain insight into the nature of magic by reading about the world around him.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hermetic Channeler ~ Lorebook ~ Spell Specialty"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.LoreBook.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Hermetic Channeler ~ Lorebook"
+      },
+      {
+        "key": "DESC",
+        "value": "The hermetic channeler can gain insight into the nature of magic by reading about the world around him."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SPELLS|ALL[KNOWN=YES]"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|SPELL.%LIST|1|TYPE=Lorebook"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 77,
+    "record_key": "Hermetic Channeler ~ Lorebook ~ Spell Specialty"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Information Network",
+    "name": "Information Network",
+    "description": "Your extensive network of informants on the ground can alert you of trouble",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,INT=13,CHA=13"
+      },
+      {
+        "key": "SAB",
+        "value": "Information Network Upkeep Cost - Purchase DC %|InfoNetUpkeep"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InfoNetUpkeep|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your extensive network of informants on the ground can alert you of trouble"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InfoNetUpkeep|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InfoNetUpkeep|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats.lst",
+    "sha256": "1b32cb0f9c50653c3ad96e273c8e1589198ea4b0ddbdaadbe2c16a38c75c5485",
+    "line": 63,
+    "record_key": "Information Network"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

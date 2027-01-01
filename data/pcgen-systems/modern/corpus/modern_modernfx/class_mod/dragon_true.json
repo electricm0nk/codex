@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dragon (True)",
+    "name": "Dragon (True)",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Dragon (True)",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 134,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Mage"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_classes.lst",
+    "sha256": "d5aa371e6b99b7e16f20874c2488e7431793165a5972f713e50fa95bbe452c8c",
+    "line": 133,
+    "record_key": "CLASS:Dragon (True).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

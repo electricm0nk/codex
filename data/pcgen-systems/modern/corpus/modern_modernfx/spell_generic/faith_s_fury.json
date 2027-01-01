@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Faith's Fury",
+    "name": "Faith's Fury",
+    "description": "Damages and blinds creatures with a specific allegiance.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial [see text]"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Damages and blinds creatures with a specific allegiance."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 181,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Damages and blinds creatures with a specific allegiance.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 301,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster draws upon holy (or unholy) power to smite enemies with one of the following allegiances, as chosen by the caster: chaos, evil, good, or law. The spell deals 1d8 points of damage per two caster levels (maximum 5d8) to creatures with the designated allegiance and blinds them for 1 round. A successful Fortitude saving throw reduces damage to half and negates the blinding effect. The spell does not affect creatures that do not have the chosen allegiance. An outsider with the designated allegiance instead suffers 1d6 points of damage per caster level (maximum 10d6). In addition to the obvious effects, a blinded creature suffers a 50%% miss chance in combat (all opponents have total concealment), loses any Dexterity bonus to Defense, grants a +2 bonus on opponents' attack rolls (they are effectively invisible), moves at half speed, and takes a -4 penalty on Search checks and most Strength- and Dexterity-based skill checks.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20-ft.-radius burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude partial [see text]"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Damages and blinds creatures with a specific allegiance."
+      },
+      {
+        "key": "DESC",
+        "value": "Damages and blinds creatures with a specific allegiance.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster draws upon holy (or unholy) power to smite enemies with one of the following allegiances, as chosen by the caster: chaos, evil, good, or law. The spell deals 1d8 points of damage per two caster levels (maximum 5d8) to creatures with the designated allegiance and blinds them for 1 round. A successful Fortitude saving throw reduces damage to half and negates the blinding effect. The spell does not affect creatures that do not have the chosen allegiance. An outsider with the designated allegiance instead suffers 1d6 points of damage per caster level (maximum 10d6). In addition to the obvious effects, a blinded creature suffers a 50%% miss chance in combat (all opponents have total concealment), loses any Dexterity bonus to Defense, grants a +2 bonus on opponents' attack rolls (they are effectively invisible), moves at half speed, and takes a -4 penalty on Search checks and most Strength- and Dexterity-based skill checks.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 49,
+    "record_key": "Faith's Fury"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "First Mother's Fang ~ Social Talent ~ Celebrity Discount",
+    "name": "Celebrity Discount",
+    "class": "First Mother's Fang",
+    "description": "The first mother's fang is popular enough to receive discounts in his area of renown. Whenever he buys an item in his area of renown, he can buy it at 90%% of the market price, rather than the full price, if it costs 500 gp or less.|!PREABILITY:1,CATEGORY=Special Ability,First Mother's Fang ~ Social Talent ~ Great Renown if it costs 2,000 gp or less.|PREABILITY:1,CATEGORY=Special Ability,First Mother's Fang ~ Social Talent ~ Great Renown|!PREABILITY:1,CATEGORY=Special Ability,Social Talent ~ Incredible Renown if it costs 8,000 gp or less.|PREABILITY:1,CATEGORY=Special Ability,Social Talent ~ Incredible Renown",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "First Mother's Fang ~ Social Talent ~ Celebrity Discount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FirstMothersFangSocialTalent.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREABILITY:1,CATEGORY=Special Ability,Social Talent ~ Renown],[PREVARGTEQ:classlevel(\"Cavalier\"),3]"
+      },
+      {
+        "key": "DESC",
+        "value": "The first mother's fang is popular enough to receive discounts in his area of renown. Whenever he buys an item in his area of renown, he can buy it at 90%% of the market price, rather than the full price,"
+      },
+      {
+        "key": "DESC",
+        "value": " if it costs 500 gp or less.|!PREABILITY:1,CATEGORY=Special Ability,First Mother's Fang ~ Social Talent ~ Great Renown"
+      },
+      {
+        "key": "DESC",
+        "value": " if it costs 2,000 gp or less.|PREABILITY:1,CATEGORY=Special Ability,First Mother's Fang ~ Social Talent ~ Great Renown|!PREABILITY:1,CATEGORY=Special Ability,Social Talent ~ Incredible Renown"
+      },
+      {
+        "key": "DESC",
+        "value": " if it costs 8,000 gp or less.|PREABILITY:1,CATEGORY=Special Ability,Social Talent ~ Incredible Renown"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 304,
+    "record_key": "First Mother's Fang ~ Social Talent ~ Celebrity Discount"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

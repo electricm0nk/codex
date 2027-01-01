@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Racial Trait ~ Water",
+    "name": "General Water Racial Trait",
+    "description": "Water races are creatures of sensation, but their response to it is more careful and critical than that of the fire races. They take action only after prudent consideration, but remain flexible and adaptable. Politically they are traditionalists, more comfortable with proven systems than radical new ideas. Members of water races often vary in appearance from their typical cousins. Common water racial features include lightly scaled skin, clammy flesh, blue-green skin or hair, and large black eyes. All members of water races share the following traits. &nl; +1 racial bonus on attack rolls against creatures of the fire subtype, including extraplanar creatures from the Elemental Plane of Fire. &nl; -2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the fire subtype or used by creatures of the fire subtype, including extraplanar creatures from the Elemental Plane of Fire. &nl; Natural Swimmers: Members of water races have a swim speed equal to their base land speed. (If the creature already has a swim speed, it improves by 10 feet.) A water creature can move through water at its swim speed without making Swim checks. It has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. A water creature can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Trait ~ Water"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Water races are creatures of sensation, but their response to it is more careful and critical than that of the fire races. They take action only after prudent consideration, but remain flexible and adaptable. Politically they are traditionalists, more comfortable with proven systems than radical new ideas. Members of water races often vary in appearance from their typical cousins. Common water racial features include lightly scaled skin, clammy flesh, blue-green skin or hair, and large black eyes. All members of water races share the following traits."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on attack rolls against creatures of the fire subtype, including extraplanar creatures from the Elemental Plane of Fire."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; -2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the fire subtype or used by creatures of the fire subtype, including extraplanar creatures from the Elemental Plane of Fire."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Natural Swimmers: Members of water races have a swim speed equal to their base land speed. (If the creature already has a swim speed, it improves by 10 feet.) A water creature can move through water at its swim speed without making Swim checks. It has a +8 racial bonus on any Swim check to perform some special action or avoid a hazard. A water creature can always choose to take 10 on a Swim check, even if distracted or endangered. It can use the run action while swimming, provided it swims in a straight line."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 17,
+    "record_key": "Racial Trait ~ Water"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

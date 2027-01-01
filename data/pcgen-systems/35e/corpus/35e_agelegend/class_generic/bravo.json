@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:38:50Z",
+  "data": {
+    "key": "Bravo",
+    "name": "Bravo",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.99"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Bra"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 328,
+        "head": "CLASS:Bravo",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Quick Draw"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Weapon Focus"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "NG,TN,NE,CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Intimidation=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "7"
+          }
+        ]
+      },
+      {
+        "line": 330,
+        "head": "CLASS:Bravo",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Escape Artist|Handle Animal|Intimidate|Jump|TYPE=Profession|Spot|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 332,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Martial.Melee"
+          }
+        ]
+      },
+      {
+        "line": 333,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 335,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Savvy Defense"
+          }
+        ]
+      },
+      {
+        "line": 336,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Delayed Strike"
+          }
+        ]
+      },
+      {
+        "line": 337,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Bravo Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 338,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Deadly Throw"
+          }
+        ]
+      },
+      {
+        "line": 339,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Undermine"
+          }
+        ]
+      },
+      {
+        "line": 340,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Bravo Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 341,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Delayed Strike"
+          }
+        ]
+      },
+      {
+        "line": 342,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Deadly Throw"
+          }
+        ]
+      },
+      {
+        "line": 343,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Bravo Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 344,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Street Lord"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Leadership"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/age_of_legend/agelegend_classes_prestige.lst",
+    "sha256": "ef65c2a4db5acabf83dc2a81ad18366d5d21ef98c3baed834eb1eac4300f63d4",
+    "line": 326,
+    "record_key": "Bravo"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

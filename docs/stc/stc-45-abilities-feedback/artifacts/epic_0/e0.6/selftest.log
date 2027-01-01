@@ -1,0 +1,15 @@
+test_a_borrowing_class_gets_the_lenders_rows (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_borrowing_class_gets_the_lenders_rows) ... ok
+test_a_class_with_no_spell_type_is_not_in_the_census (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_class_with_no_spell_type_is_not_in_the_census) ... ok
+test_a_pre_gated_grant_is_not_base_and_an_unheld_book_maps_to_none (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_pre_gated_grant_is_not_base_and_an_unheld_book_maps_to_none) ... ok
+test_a_rule_reached_through_a_parse_helper_resolves_to_class_spell_level (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_rule_reached_through_a_parse_helper_resolves_to_class_spell_level) ... ok
+test_a_spell_only_we_accept_is_a_row_with_pcgen_absent (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_spell_only_we_accept_is_a_row_with_pcgen_absent) ... ok
+test_a_spell_pcgen_gives_and_we_lack_is_an_absent_row_in_a_held_book (scripts.tests.test_class_spell_census.ClassSpellCensus.test_a_spell_pcgen_gives_and_we_lack_is_an_absent_row_in_a_held_book) ... ok
+test_an_arg_supplement_spell_has_an_engine_level_but_the_bare_table_rule_refuses_it (scripts.tests.test_class_spell_census.ClassSpellCensus.test_an_arg_supplement_spell_has_an_engine_level_but_the_bare_table_rule_refuses_it) ... ok
+test_check_passes_on_a_fresh_file_and_fails_on_a_stale_one (scripts.tests.test_class_spell_census.ClassSpellCensus.test_check_passes_on_a_fresh_file_and_fails_on_a_stale_one) ... ok
+test_each_count_lines_awk_command_reproduces_the_count (scripts.tests.test_class_spell_census.ClassSpellCensus.test_each_count_lines_awk_command_reproduces_the_count) ... ok
+test_pfs_overlays_are_not_read (scripts.tests.test_class_spell_census.ClassSpellCensus.test_pfs_overlays_are_not_read) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 2.224s
+
+OK

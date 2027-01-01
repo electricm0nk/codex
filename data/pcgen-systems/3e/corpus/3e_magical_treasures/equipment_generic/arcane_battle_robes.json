@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:38Z",
+  "data": {
+    "key": "Arcane Battle Robes",
+    "name": "Arcane Battle Robes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Robe"
+      },
+      {
+        "key": "COST",
+        "value": "108500"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38-39"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "See text"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/netbook/magical_treasures/magical_treasures_equip_wondrousitems.lst",
+    "sha256": "85435fdb839a3ce81fbc8fbc85728cbff004a788d2c8709252e4e95c313dd6b4",
+    "line": 36,
+    "record_key": "Arcane Battle Robes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

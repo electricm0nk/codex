@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Trait ~ Betrayed",
+    "name": "Betrayed",
+    "description": "You were hardly a model citizen as a child or young adult. Your reasons for turning to a life of crime may be varied, but what matters is that you eventually fell in with a certain well-connected and notorious crime lord named Gaedren Lamm. His reputation as a snake and a treacherous scoundrel was known to you, but for reasons of your own, you chose not to turn him down when he offered you a chance to work for him. You may have assumed you were an exception, or that you'd be able to handle him, or perhaps even planned to betray him. As it worked out, though, Gaedren got the upper hand and took you down you first. You may have served time in jail, may have been beaten by his thugs and left for dead, or could simply have had your profits stolen out from under you. Whatever the cause, Gaedren wronged you, and you are eager for the chance to get revenge.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Betrayed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Drug Addict (Addicted Friend)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You were hardly a model citizen as a child or young adult. Your reasons for turning to a life of crime may be varied, but what matters is that you eventually fell in with a certain well-connected and notorious crime lord named Gaedren Lamm. His reputation as a snake and a treacherous scoundrel was known to you, but for reasons of your own, you chose not to turn him down when he offered you a chance to work for him. You may have assumed you were an exception, or that you'd be able to handle him, or perhaps even planned to betray him. As it worked out, though, Gaedren got the upper hand and took you down you first. You may have served time in jail, may have been beaten by his thugs and left for dead, or could simply have had your profits stolen out from under you. Whatever the cause, Gaedren wronged you, and you are eager for the chance to get revenge."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Hungry for Revenge: You've never forgiven Gaedren for his betrayal, and have vowed to make him pay for what he did. Whether that's seeing him rot in jail or a shallow grave, you hope to taste vengeance someday. Whenever you deal damage with a melee weapon on a creature that is flat-footed, you gain a +1 trait bonus on the damage roll.|PREABILITY:1,CATEGORY=Special Ability,Trait ~ Betrayed (Hungry for Revenge)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Reformed Criminal: You've given up the life of crime, and managed to talk your way out of any repercussions such as jail time or fines. You've told yourself that you would rather leave your past behind, yet the concept of seeing Gaedren Lamm pay for his crimes still appeals to you. You gain a +1 trait bonus on Diplomacy checks, and Diplomacy is a class skill for you.|PREABILITY:1,CATEGORY=Special Ability,Trait ~ Betrayed (Reformed Criminal)"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Hungry for Revenge|Reformed Criminal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Betrayed ~ Reformed Criminal|PREABILITY:1,CATEGORY=Special Ability,Trait ~ Betrayed (Reformed Criminal)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 7,
+    "record_key": "Trait ~ Betrayed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

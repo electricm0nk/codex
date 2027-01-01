@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 600.0,
+    "description": "Inhaled; Fort DC 17; Freq 1 min (6); Effect 1d2 Wis dmg, becomes frightened if would normally be shaken; Cure 2 saves",
+    "key": "Poison (Smell of Fear)",
+    "name": "Poison (Smell of Fear)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Inhaled; Fort DC 17; Freq 1 min (6); Effect 1d2 Wis dmg, becomes frightened if would normally be shaken; Cure 2 saves"
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 197,
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_equip.lst",
+    "record_key": "Poison (Smell of Fear)",
+    "sha256": "7f8135a78c69f0607e3754d2abecaf5272fc1be92b1aaae0582474e0a8973025"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

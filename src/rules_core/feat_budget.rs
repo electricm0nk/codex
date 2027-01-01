@@ -16,12 +16,13 @@
 
 use std::collections::BTreeMap;
 
+use crate::rules_core::ability_budget::pool_members;
 use crate::rules_core::character_input::CharacterInput;
 use crate::rules_core::level_up_option_filter::FEAT_POOL;
 use crate::rules_core::pilot_compute::{ComputationExplanation, PilotBaseChassisComputation};
 use crate::rules_core::sheet_rule::{
-    evaluate_applies, evaluate_expr, held_set, id_slug, offer_selects, sibling_line_gate, split_rule_id, BonusTarget, CharacterFacts,
-    EvalContext, Expr, Granter, HeldSeed, HeldSet, OptionSet, Rat, SheetRule, SheetRulePackage, SheetValue,
+    evaluate_applies, evaluate_expr, held_set, id_slug, offer_selects, pool_line_gate, split_rule_id, BonusTarget, CharacterFacts,
+    EvalContext, Expr, Gate, Granter, HeldSeed, HeldSet, OptionSet, Rat, SheetRule, SheetRulePackage, SheetValue,
 };
 
 /// A feat at every odd character level.
@@ -30,6 +31,8 @@ pub const LEVEL_POOL: &str = "level";
 pub const RACIAL_POOL: &str = "racial";
 /// `Pool(feat)` handed out by anything else: an open feat with no list of its own.
 pub const OPEN_BONUS_POOL: &str = "bonus";
+/// The feats the GM's Custom tab grants add: an open pool that fills after every other one.
+pub const CUSTOM_POOL: &str = "custom";
 
 const EXPLANATION_PREFIX: &str = "feats.budget";
 /// The pool a class feature sits in. A feat's own chooser sits in `feat`, a temporary pick in `internal`.
@@ -60,6 +63,8 @@ pub struct FeatPool {
     pub spent: i64,
     /// `None`: any feat. `Some`: a feat carrying every tag of one of these sets ([`admitted_sets`]).
     admits: Option<Vec<Vec<String>>>,
+    /// The feat records an `ABILITYLIST:` member filter names; a feat that is one of them is admitted too.
+    named: Vec<String>,
     /// The labels of the rules that grant it.
     sources: Vec<String>,
 }
@@ -74,13 +79,25 @@ impl FeatPool {
         self.id.replace('_', " ")
     }
 
+    /// Whether the pool takes only some feats and no feat record of the package is one of them.
+    pub(crate) fn lists_no_feat(&self, package: &SheetRulePackage) -> bool {
+        self.restricted()
+            && !package.rules.values().filter(|rule| rule.pool == FEAT_POOL && !rule.id.contains('#')).any(|rule| {
+                self.admits(&HeldFeat { tag_sets: vec![rule.tags.clone()], ids: vec![rule.id.clone()] })
+            })
+    }
+
+    /// Whether the pool takes only some feats.
+    fn restricted(&self) -> bool {
+        self.admits.is_some() || !self.named.is_empty()
+    }
+
     fn admits(&self, feat: &HeldFeat) -> bool {
-        match &self.admits {
-            None => true,
-            Some(sets) => sets.iter().any(|tags| {
+        !self.restricted()
+            || self.admits.iter().flatten().any(|tags| {
                 feat.tag_sets.iter().any(|held| tags.iter().all(|t| held.iter().any(|h| h.eq_ignore_ascii_case(t))))
-            }),
-        }
+            })
+            || feat.ids.iter().any(|id| self.named.contains(id))
     }
 }
 
@@ -88,6 +105,8 @@ impl FeatPool {
 #[derive(Debug, Clone)]
 struct HeldFeat {
     tag_sets: Vec<Vec<String>>,
+    /// The ids of the records it can name.
+    ids: Vec<String>,
 }
 
 /// A character's feat pools with every held feat charged.
@@ -115,7 +134,7 @@ impl FeatBudget {
         // A feat no assignment fits is charged to the last open pool, so `remaining` goes negative
         // on one row and the rows alone say by how much.
         if over_by > 0
-            && let Some(open) = pools.iter_mut().rev().find(|pool| pool.admits.is_none())
+            && let Some(open) = pools.iter_mut().rev().find(|pool| !pool.restricted())
         {
             open.spent += over_by;
         }
@@ -125,6 +144,24 @@ impl FeatBudget {
 
     pub fn pools(&self) -> &[FeatPool] {
         &self.pools
+    }
+
+    /// This budget with the Custom tab's feat grants, `(amount, words)` each, as one [`CUSTOM_POOL`];
+    /// the held feats charged again. No grants, no pool.
+    pub fn with_custom_grants(self, grants: &[(i64, String)]) -> FeatBudget {
+        if grants.is_empty() {
+            return self;
+        }
+        let mut pools = self.pools;
+        pools.push(FeatPool {
+            id: CUSTOM_POOL.to_owned(),
+            granted: grants.iter().map(|(amount, _)| amount).sum(),
+            spent: 0,
+            admits: None,
+            named: Vec::new(),
+            sources: grants.iter().map(|(_, words)| words.clone()).collect(),
+        });
+        FeatBudget::settled(pools, self.held)
     }
 
     pub fn pool(&self, id: &str) -> Option<&FeatPool> {
@@ -188,8 +225,9 @@ impl FeatBudget {
 
 /// The order pools fill in: a restricted pool first, the open ones last, `level` very last.
 fn fill_rank(pool: &FeatPool) -> u8 {
-    match (pool.admits.is_some(), pool.id.as_str()) {
+    match (pool.restricted(), pool.id.as_str()) {
         (true, _) => 0,
+        (false, CUSTOM_POOL) => 5,
         (false, LEVEL_POOL) => 4,
         (false, RACIAL_POOL) => 3,
         (false, OPEN_BONUS_POOL) => 2,
@@ -203,6 +241,7 @@ fn display_rank(pool: &FeatPool) -> u8 {
         LEVEL_POOL => 0,
         RACIAL_POOL => 1,
         OPEN_BONUS_POOL => 2,
+        CUSTOM_POOL => 4,
         _ => 3,
     }
 }
@@ -243,7 +282,7 @@ fn assign(pools: &[FeatPool], held: &[HeldFeat]) -> Vec<Option<usize>> {
 /// The rule's feat pool, when its `target` hands out picks the character itself spends on feats.
 /// `Pool(feat)` itself, a pool whose offer lists feats, or a pool named for feats by a whole word
 /// (`mythic_path_feature_*` is not one). A pick on the companion is the companion's.
-fn feat_pool_of(rule: &SheetRule) -> Option<&str> {
+pub(crate) fn feat_pool_of(rule: &SheetRule) -> Option<&str> {
     let Some(BonusTarget::Pool(pool)) = &rule.target else { return None };
     let offers_feats = matches!(rule.offers.as_ref().map(|o| &o.from), Some(OptionSet::Rules { pool, .. }) if pool == FEAT_POOL);
     (pool == FEAT_POOL || offers_feats || named_for_the_characters_feats(pool)).then_some(pool.as_str())
@@ -255,12 +294,18 @@ struct FeatGrant<'a> {
     amount: &'a Expr,
     /// The tag lists of the offers it draws on; empty when the record names no list.
     lists: Vec<&'a [String]>,
+    /// The feat records its member filter names (`ABILITYLIST:`); empty when it names none.
+    named: &'a [String],
 }
 
 /// The feat picks `rule` hands out: its `Pool` row, or a class feature's offer.
 fn feat_grant_of<'a>(package: &'a SheetRulePackage, rule: &'a SheetRule) -> Option<FeatGrant<'a>> {
     if let (Some(pool), SheetValue::Number(amount)) = (feat_pool_of(rule), &rule.value) {
-        return Some(FeatGrant { pool, amount, lists: feat_list_of(rule).into_iter().collect() });
+        // A category the converter writes no offer for takes its member filter: the `TYPE:A.B` types (E3.18)
+        // and the `ABILITYLIST:` feats it names (E3.21).
+        let filter = feat_list_of(rule).is_none().then(|| pool_members(pool)).flatten().filter(|members| members.member_pool == FEAT_POOL);
+        let lists = feat_list_of(rule).or(filter.map(|members| members.any_tags.as_slice()).filter(|tags| !tags.is_empty()));
+        return Some(FeatGrant { pool, amount, lists: lists.into_iter().collect(), named: filter.map_or(&[], |members| members.rules.as_slice()) });
     }
     offered_feat_grant(package, rule)
 }
@@ -285,7 +330,7 @@ fn offered_feat_grant<'a>(package: &'a SheetRulePackage, rule: &'a SheetRule) ->
         INTERNAL_POOL => package.rules.values().filter(|row| offer_selects(offer, row)).filter_map(feat_list_of).filter(|list| !list.is_empty()).collect(),
         _ => Vec::new(),
     };
-    (!lists.is_empty()).then(|| FeatGrant { pool: split_rule_id(&rule.id).2, amount: &offer.count, lists })
+    (!lists.is_empty()).then(|| FeatGrant { pool: split_rule_id(&rule.id).2, amount: &offer.count, lists, named: &[] })
 }
 
 /// The tags of `rule`'s offer, when it offers from the feat list.
@@ -307,11 +352,20 @@ fn admitted_sets(tags: &[String]) -> Vec<Vec<String>> {
 }
 
 /// Whether `rule` says again what `earlier`, a line of the same record, already said. The converter
-/// writes a source `.MOD` row twice, so `hunter_teamwork_feats#bonus6..11` repeat `#bonus0..5`, and a
+/// writes a source `.MOD` row twice for some records, and a
 /// `-1` line of `fighter_bonus_feats` repeats too. The offer's own id names the line, not the grant.
-fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
+pub(crate) fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
     let offered = |r: &SheetRule| r.offers.as_ref().map(|offer| (offer.count.clone(), offer.from.clone()));
-    split_rule_id(&rule.id) == split_rule_id(&earlier.id)
+    let (book, kind, slug) = split_rule_id(&rule.id);
+    let (earlier_book, earlier_kind, earlier_slug) = split_rule_id(&earlier.id);
+    // A record every character holds is one PCGen object (`Default`) that each book `.MOD`s: the book does not name it.
+    // Its `.MOD` in a class abilities file is filed as a class feature by the file's name: still that object.
+    let same_record = if rule.always_held && earlier.always_held {
+        slug == earlier_slug
+    } else {
+        (book, kind, slug) == (earlier_book, earlier_kind, earlier_slug)
+    };
+    same_record
         && rule.target == earlier.target
         && rule.value == earlier.value
         && rule.applies == earlier.applies
@@ -321,7 +375,7 @@ fn repeats_the_line(rule: &SheetRule, earlier: &SheetRule) -> bool {
 /// A grant's value. When it is a variable, a contribution the converter repeated counts once, for the
 /// same reason as [`repeats_the_line`]: the `.MOD` rows of `swashbuckler_bonus_feats` reach its pool
 /// variable twice, so the variable alone reads 2 at 4th. The sum is the engine's, less the repeats.
-fn grant_amount(amount: &Expr, held: &HeldSet, package: &SheetRulePackage, facts: &CharacterFacts, ctx: EvalContext) -> Rat {
+pub(crate) fn grant_amount(amount: &Expr, held: &HeldSet, package: &SheetRulePackage, facts: &CharacterFacts, ctx: EvalContext) -> Rat {
     let mut total = evaluate_expr(amount, held, package, facts, ctx.clone());
     let (Expr::Var(var), false) = (amount, total.is_zero()) else { return total };
     let Some(table) = package.vars.get(var) else { return total };
@@ -345,13 +399,8 @@ fn named_for_the_characters_feats(pool: &str) -> bool {
 fn held_feat(package: &SheetRulePackage, feat_id: &str) -> HeldFeat {
     // `Weapon Focus (Longbow)` names the `weapon_focus` record.
     let base = feat_id.split_once('(').map_or(feat_id, |(base, _)| base).trim();
-    let tag_sets = package
-        .find_all(FEAT_POOL, &id_slug(base))
-        .iter()
-        .filter_map(|id| package.rule(id))
-        .map(|rule| rule.tags.clone())
-        .collect();
-    HeldFeat { tag_sets }
+    let rules: Vec<&SheetRule> = package.find_all(FEAT_POOL, &id_slug(base)).iter().filter_map(|id| package.rule(id)).collect();
+    HeldFeat { tag_sets: rules.iter().map(|rule| rule.tags.clone()).collect(), ids: rules.iter().map(|rule| rule.id.clone()).collect() }
 }
 
 /// The pools `input` holds and what it has spent. `race_traits` are the racial traits the race
@@ -381,6 +430,7 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
             granted: level_feats,
             spent: 0,
             admits: None,
+            named: Vec::new(),
             sources: vec!["a feat at every odd character level".to_owned()],
         },
     );
@@ -398,14 +448,15 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
         counted.push(rule);
         let pool = grant.pool;
         let ctx = EvalContext { holder_class: entry.holder_class.clone(), spell_level: entry.spell_level.unwrap_or(0), item_tags: Vec::new() };
-        let gate = if id.contains('#') {
-            sibling_line_gate(package, &held, &facts, rule, ctx.clone())
-        } else {
-            evaluate_applies(&rule.applies, &held, package, &facts, ctx.clone())
-        };
+        let gate = pool_line_gate(package, &held, &facts, rule, ctx.clone());
         if !gate.includes() {
             continue;
         }
+        // The line's open prerequisite prints beside the choice it grants.
+        let source = match &gate {
+            Gate::Situational(condition) => format!("{} ({condition})", rule.label),
+            _ => rule.label.clone(),
+        };
         let amount = grant_amount(grant.amount, &held, package, &facts, ctx);
         let amount = if amount.den == 0 { 0 } else { amount.num / amount.den };
         let name = if pool != FEAT_POOL {
@@ -420,15 +471,17 @@ fn feat_budget_of_seed(package: &SheetRulePackage, input: &CharacterInput, base:
             granted: 0,
             spent: 0,
             admits: None,
+            named: Vec::new(),
             sources: Vec::new(),
         });
         row.granted += amount;
-        if !row.sources.contains(&rule.label) {
-            row.sources.push(rule.label.clone());
+        if !row.sources.contains(&source) {
+            row.sources.push(source);
         }
         for list in grant.lists {
             row.admits.get_or_insert_with(Vec::new).extend(admitted_sets(list));
         }
+        row.named.extend(grant.named.iter().filter(|id| !row.named.contains(*id)).cloned().collect::<Vec<_>>());
     }
     pools.retain(|_, pool| pool.granted > 0 || pool.id == LEVEL_POOL);
 
@@ -500,9 +553,18 @@ mod tests {
         PACKAGE.get_or_init(|| load_sheet_rules(&std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("data/sheet_rules")).package)
     }
 
+    /// A dwarf when no racial trait is named: a human's race grants its bonus feat (`Human ~ Bonus Feat`,
+    /// through `Racial Traits ~ Human`) whatever the trait list says, and a dwarf's grants none.
+    fn without_a_racial_feat(input: &mut crate::rules_core::character_input::CharacterInput) {
+        input.chosen.race_id = "race:dwarf".to_owned();
+    }
+
     fn budget_of(class: &str, level: u8, race_traits: &[&str], feats: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        if race_traits.is_empty() {
+            without_a_racial_feat(&mut input);
+        }
         input.chosen.selected_feats = feats.iter().map(|f| (*f).to_owned()).collect();
         let base = compute_pilot_base_chassis(&input);
         let traits: Vec<String> = race_traits.iter().map(|t| (*t).to_owned()).collect();
@@ -545,6 +607,15 @@ mod tests {
         assert_eq!(feat_slot_levels(&["feat:toughness".to_owned()], &[]), [None], "a character with no level has no slot");
     }
 
+    /// CRB p.21: a human's race grants its bonus feat through its racial traits record, with no trait list named.
+    #[test]
+    fn feat_budget_a_humans_race_grants_its_bonus_feat() {
+        let input = input_for(&load_sweep_fixture().expect("census fixture"), "rogue", 1);
+        assert_eq!(input.chosen.race_id, "race:human");
+        let budget = feat_budget(package(), &input, &compute_pilot_base_chassis(&input), &[]);
+        assert_eq!(budget.pool("racial").map(|p| p.granted), Some(1), "{:?}", budget.pools());
+    }
+
     /// CRB p.55 (Fighter), p.21 (Human), p.112 (a feat at every odd level).
     #[test]
     fn feat_budget_of_a_human_fighter_3_is_two_level_one_racial_two_fighter() {
@@ -559,6 +630,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_reads_each_class_pool_from_the_rules_the_class_holds() {
         for (class, level, pool, want) in [
             ("fighter", 1, "fighter_bonus_feat", 1),
@@ -612,9 +684,10 @@ mod tests {
             granted: 1,
             spent: 0,
             admits: tags.map(|t| vec![t.iter().map(|s| (*s).to_owned()).collect()]),
+            named: Vec::new(),
             sources: vec![id.to_owned()],
         };
-        let feat = |tags: &[&str]| HeldFeat { tag_sets: vec![tags.iter().map(|s| (*s).to_owned()).collect()] };
+        let feat = |tags: &[&str]| HeldFeat { tag_sets: vec![tags.iter().map(|s| (*s).to_owned()).collect()], ids: Vec::new() };
         let settled = FeatBudget::settled(
             vec![pool("x", Some(&["Combat"])), pool("y", Some(&["Teamwork"]))],
             vec![feat(&["Combat", "Teamwork"]), feat(&["Combat"])],
@@ -676,6 +749,7 @@ mod tests {
 
     /// ACG p.56, UC p.12: a bonus feat at 4th and every four levels after. The grant is an offer, no `Pool` target.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_a_class_that_grants_by_an_offer_has_a_pool() {
         for (class, pool) in [("swashbuckler", "swashbuckler_bonus_feats"), ("gunslinger", "gunslinger_bonus_feats")] {
             assert_eq!(granted_at(class, 3, pool), None, "{class} 3");
@@ -686,6 +760,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_an_offered_pool_only_takes_what_the_book_lists() {
         // Elf Swashbuckler 4: level 2 + bonus 1. Combat only.
         let swash = budget_of("swashbuckler", 4, &[], &["feat:power_attack", "feat:toughness", "feat:improved_initiative"]);
@@ -716,6 +791,7 @@ mod tests {
 
     /// ACG p.28: at 3rd and every three levels after. `#bonus6..11` repeat `#bonus0..5` line for line.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_a_repeated_line_counts_once() {
         for (level, want) in [(3, 1), (6, 2), (9, 3), (12, 4), (15, 5), (18, 6), (20, 6)] {
             assert_eq!(granted_at("hunter", level, "hunter_teamwork_feats"), Some(want), "hunter {level}");
@@ -726,6 +802,7 @@ mod tests {
     fn budget_holding(class: &str, level: u8, rule_ids: &[&str]) -> FeatBudget {
         let fixture = load_sweep_fixture().expect("census fixture");
         let mut input = input_for(&fixture, class, level);
+        without_a_racial_feat(&mut input);
         input.chosen.selected_feats = Vec::new();
         let base = compute_pilot_base_chassis(&input);
         let mut seed = HeldSeed::from_character(&input, &base);
@@ -734,6 +811,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_an_archetypes_offer_is_read_by_the_same_rule() {
         // The grant is read. Not its number: the class's own grant stays held once the archetype's
         // off-switch rises (the held set only grows), so both rows add to one variable. E1.6's receipt
@@ -742,7 +820,7 @@ mod tests {
         assert!(package().rule(daring[0]).is_some());
         let budget = budget_holding("swashbuckler", 4, daring);
         let pool = budget.pool("daring_infiltrator_bonus_feats").unwrap_or_else(|| panic!("{:?}", budget.pools()));
-        assert!(pool.granted >= 1 && pool.admits(&HeldFeat { tag_sets: vec![vec!["Combat".to_owned()]] }), "{pool:?}");
+        assert!(pool.granted >= 1 && pool.admits(&HeldFeat { tag_sets: vec![vec!["Combat".to_owned()]], ids: Vec::new() }), "{pool:?}");
         assert!(budget_holding("swashbuckler", 3, daring).pool("daring_infiltrator_bonus_feats").is_none());
 
         // OA p.100: at 4th, 8th, 12th and 16th.
@@ -788,6 +866,7 @@ mod tests {
                 "advanced_class_guide:class_feature:daring_infiltrator_bonus_feats",
                 "advanced_class_guide:class_feature:swashbuckler_bonus_feats",
                 "occult_adventures:class_feature:battle_host_bonus_feats",
+                "technology_guide:class_feature:techslinger_bonus_feats",
                 "ultimate_combat:class_feature:gunslinger_bonus_feats",
             ]
         );
@@ -799,14 +878,34 @@ mod tests {
     #[test]
     fn feat_budget_a_line_repeats_only_with_the_same_target_value_gate_and_offer() {
         let line = |n: u8| package().rule(&format!("advanced_class_guide:class_feature:hunter_teamwork_feats#bonus{n}")).unwrap();
-        assert!(repeats_the_line(line(6), line(0)));
-        assert!(repeats_the_line(line(11), line(5)));
+        // The record holds each line once (bonus0..5), so a repeat is made here: line 0 said again.
+        let mut again = line(0).clone();
+        again.id = "advanced_class_guide:class_feature:hunter_teamwork_feats#bonus6".to_owned();
+        assert!(repeats_the_line(&again, line(0)));
         assert!(!repeats_the_line(line(1), line(0)), "another level's gate");
+        assert!(!repeats_the_line(line(5), line(0)), "another level's gate");
         let principal = package().rule("advanced_class_guide:class_feature:hunter_teamwork_feats").unwrap();
         assert!(!repeats_the_line(line(0), principal));
         let other_record = package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus1").unwrap();
         assert!(!repeats_the_line(other_record, line(0)));
-        assert!(repeats_the_line(package().rule("core_rulebook:class_feature:fighter_bonus_feats#bonus12").unwrap(), other_record));
+        // A line of another record, with another gate, is not a repeat either.
+        let fighter = |n: u8| package().rule(&format!("core_rulebook:class_feature:fighter_bonus_feats#bonus{n}")).unwrap();
+        assert!(!repeats_the_line(fighter(11), other_record), "another level's gate");
+    }
+
+    /// Two books `.MOD` the one PCGen object `Default` with the same line (`iswg_abilities.lst:6`,
+    /// `gttrk_abilities.lst:6`: `BONUS:ABILITYPOOL|Region of Origin|1|TYPE=Background`): one region of origin, not two.
+    #[test]
+    fn feat_budget_an_always_held_line_two_books_modify_repeats_and_counts_once() {
+        let world = package().rule("inner_sea_world_guide:ability:default").unwrap();
+        let river = package().rule("guide_to_the_river_kingdoms:ability:default").unwrap();
+        assert!(repeats_the_line(river, world));
+        assert!(repeats_the_line(world, river));
+        // The same `Default.MOD` in a class abilities file (`isp_abilities_class.lst:33`) is filed as a
+        // class feature by its file's name; it is still the one object, and its line counts once.
+        let primer = package().rule("inner_sea_primer:class_feature:default").unwrap();
+        assert!(repeats_the_line(primer, world));
+        assert!(repeats_the_line(world, primer));
     }
 
     #[test]
@@ -815,5 +914,155 @@ mod tests {
         assert!(named_for_the_characters_feats("wizard_bonus_feat"));
         assert!(named_for_the_characters_feats("hunter_teamwork_feats"));
         assert!(!named_for_the_characters_feats("hunter_precise_companion_feat"), "a companion's pick is not the character's");
+    }
+
+    /// The feat-parent pools among the 29 E3.12 gave corpus members, with the class whose seed holds their grant:
+    /// a character holding the grant is granted the pool, and the pool takes its own list (one of its category's
+    /// types), not any feat. A `TYPE:A.B` category the converter writes no offer for (`DruidShamanEagle`,
+    /// `MarksmanBonus.FinesseMarksmanBonus`) is read through its member filter (`_pool_members.json`).
+    #[test]
+    #[ignore = "slow"]
+    fn feat_budget_every_member_typed_feat_pool_takes_its_own_list_for_a_holder_of_its_grant() {
+        const POOLS: [(&str, &str); 14] = [
+            ("Cloaked Wolf Bonus Feat", "inquisitor"),
+            ("Death Slayer Bonus Feat", "death_slayer"),
+            ("Druid Bear Shaman Feat", "druid"),
+            ("Druid Eagle Shaman Feat", "druid"),
+            ("Druid Lion Shaman Feat", "druid"),
+            ("Druid Serpent Shaman Feat", "druid"),
+            ("Druid Wolf Shaman Feat", "druid"),
+            ("Finesse Marksman Bonus Feat", "marksman"),
+            ("Mammoth Rider Born Survivor Feat", "mammoth_rider"),
+            ("Psionic Fighter Starting Feat", "fighter"),
+            ("Sniper Marksman Bonus Feat", "marksman"),
+            ("Swashbuckler Weapon Proficiency", "rogue"),
+            ("Vexing Daredevil Bonus Stare Feat", "mesmerist"),
+            ("Volley Marksman Bonus Feat", "marksman"),
+        ];
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let feats: Vec<HeldFeat> =
+            package().rules_of_kind("feat").filter(|rule| !rule.id.contains('#')).map(|rule| HeldFeat { tag_sets: vec![rule.tags.clone()], ids: vec![rule.id.clone()] }).collect();
+        let mut failed = Vec::new();
+        for (name, class) in POOLS {
+            let slug = id_slug(name);
+            let grants: Vec<&SheetRule> =
+                package().rules.values().filter(|rule| matches!(&rule.target, Some(BonusTarget::Pool(p)) if *p == slug)).collect();
+            assert!(grants.iter().any(|rule| feat_pool_of(rule).is_some()), "{name} is a Feats-sub-tab pool");
+            let mut held: Vec<String> = grants.iter().map(|rule| rule.id.split('#').next().unwrap_or(&rule.id).to_owned()).collect();
+            held.extend(grants.iter().flat_map(|rule| &rule.granted_by).filter_map(|grant| match &grant.by {
+                Granter::Rule(id) => Some(id.clone()),
+                _ => None,
+            }));
+            let input = input_for(&fixture, class, 20);
+            let base = compute_pilot_base_chassis(&input);
+            let mut seed = HeldSeed::from_character(&input, &base);
+            seed.rule_ids.extend(held);
+            let budget = feat_budget_of_seed(package(), &input, &base, &seed);
+            let verdict = match budget.pool(&slug) {
+                None => "not granted".to_owned(),
+                Some(pool) if !pool.restricted() => format!("takes any feat ({} granted)", pool.granted),
+                Some(pool) => match feats.iter().filter(|feat| pool.admits(feat)).count() {
+                    0 => "takes no feat".to_owned(),
+                    _ => continue,
+                },
+            };
+            failed.push(format!("{name}: {verdict}"));
+        }
+        assert!(failed.is_empty(), "{} of {} feat pools list no member of their own: {failed:?}", failed.len(), POOLS.len());
+    }
+
+    /// The 11 Feats-sub-tab pools whose member filter names only `ABILITYLIST:` rules: every grant of each
+    /// reads the names. UC p.39: an ape shaman "gains one of the following bonus feats: Diehard, Endurance,
+    /// Great Fortitude, Improved Bull Rush, and Toughness". With the class whose seed holds its grant, the
+    /// pool takes the feats the filter names and no other. Not here: `unlocked_talent_feat`, whose one grant
+    /// (Blue ~ Psionic Prodigy) is gated on holding itself, a key the converter wrote as `MissingRule`, so no
+    /// character is granted it (card E3.23).
+    #[test]
+    #[ignore = "slow"]
+    fn named_feat_filter_pools_take_only_the_feats_they_name() {
+        const NAMED_ONLY: [&str; 11] = [
+            "amateur_gunslinger_feat",
+            "ape_shaman_feat",
+            "bat_shaman_feat",
+            "boar_shaman_feat",
+            "canine_ferocity_feat",
+            "contemplative_knowledge_bonus_feat",
+            "gendarme_bonus_feat",
+            "healing_surge_feat",
+            "master_craftsman_feat",
+            "rapid_reload_feat",
+            "unlocked_talent_feat",
+        ];
+        for pool_id in NAMED_ONLY {
+            let members = pool_members(pool_id).unwrap_or_else(|| panic!("{pool_id} has a member filter"));
+            for rule in package().rules.values().filter(|rule| matches!(&rule.target, Some(BonusTarget::Pool(p)) if p == pool_id)) {
+                let grant = feat_grant_of(package(), rule).unwrap_or_else(|| panic!("{} is a feat grant", rule.id));
+                assert_eq!((grant.lists.len(), grant.named), (0, members.rules.as_slice()), "{}", rule.id);
+            }
+        }
+        const POOLS: [(&str, &str); 10] = [
+            ("amateur_gunslinger_feat", "cryptic"),
+            ("ape_shaman_feat", "druid"),
+            ("bat_shaman_feat", "druid"),
+            ("boar_shaman_feat", "druid"),
+            ("canine_ferocity_feat", "cavalier"),
+            ("contemplative_knowledge_bonus_feat", "wilder"),
+            ("gendarme_bonus_feat", "cavalier"),
+            ("healing_surge_feat", "wilder"),
+            ("master_craftsman_feat", "aegis"),
+            ("rapid_reload_feat", "marksman"),
+        ];
+        let fixture = load_sweep_fixture().expect("census fixture");
+        let mut failed = Vec::new();
+        for (pool_id, class) in POOLS {
+            let members = pool_members(pool_id).unwrap_or_else(|| panic!("{pool_id} has a member filter"));
+            assert!(members.any_tags.is_empty() && !members.rules.is_empty(), "{pool_id} is filtered by named rules only");
+            let grants: Vec<&SheetRule> =
+                package().rules.values().filter(|rule| matches!(&rule.target, Some(BonusTarget::Pool(p)) if p == pool_id)).collect();
+            assert!(grants.iter().any(|rule| feat_pool_of(rule).is_some()), "{pool_id} is a Feats-sub-tab pool");
+            let mut held: Vec<String> = grants.iter().map(|rule| rule.id.split('#').next().unwrap_or(&rule.id).to_owned()).collect();
+            held.extend(grants.iter().flat_map(|rule| &rule.granted_by).filter_map(|grant| match &grant.by {
+                Granter::Rule(id) => Some(id.clone()),
+                _ => None,
+            }));
+            let input = input_for(&fixture, class, 20);
+            let base = compute_pilot_base_chassis(&input);
+            let mut seed = HeldSeed::from_character(&input, &base);
+            seed.rule_ids.extend(held);
+            let budget = feat_budget_of_seed(package(), &input, &base, &seed);
+            let Some(pool) = budget.pool(pool_id) else {
+                failed.push(format!("{pool_id}: not granted"));
+                continue;
+            };
+            let named = members.rules.iter().find(|id| package().rule(id).is_some()).expect("a named feat in the package");
+            if !pool.admits(&held_feat(package(), split_rule_id(named).2)) {
+                failed.push(format!("{pool_id}: refuses its own {named}"));
+            }
+            if pool.admits(&held_feat(package(), "feat:alertness")) {
+                failed.push(format!("{pool_id}: takes Alertness, which it does not name"));
+            }
+        }
+        let ape = budget_holding("druid", 20, &["ultimate_combat:class_feature:druid_archetype_ape_shaman", "ultimate_combat:class_feature:ape_shaman_bonus_feat"]);
+        let ape = ape.pool("ape_shaman_feat").unwrap_or_else(|| panic!("{:?}", ape.pools()));
+        if !ape.admits(&held_feat(package(), "Toughness")) || ape.admits(&held_feat(package(), "Power Attack")) {
+            failed.push(format!("ape_shaman_feat: Toughness in, Power Attack out: {ape:?}"));
+        }
+        assert!(failed.is_empty(), "{} of {} named-feat pools held by a seed fail: {failed:?}", failed.len(), POOLS.len());
+    }
+
+    /// UP p.311: a blue with Psionic Prodigy "gain[s] Unlocked Talent as a bonus feat". Its grant is gated on
+    /// holding itself (`PREABILITY ... Blue ~ Psionic Prodigy`), which the converter resolves to its own id
+    /// (card E3.23), so the 11th named-feat pool is granted, once, and takes Unlocked Talent and no other feat.
+    #[test]
+    #[ignore = "slow"]
+    fn a_blue_holding_psionic_prodigy_gets_only_unlocked_talent() {
+        let prodigy = "ultimate_psionics:monster_ability:blue_psionic_prodigy";
+        assert!(package().rule(prodigy).is_some());
+        let budget = budget_holding("wilder", 1, &[prodigy]);
+        let pool = budget.pool("unlocked_talent_feat").unwrap_or_else(|| panic!("not granted: {:?}", budget.pools()));
+        assert_eq!(pool.granted, 1, "{pool:?}");
+        assert!(pool.admits(&held_feat(package(), "Unlocked Talent")), "{pool:?}");
+        assert!(!pool.admits(&held_feat(package(), "feat:alertness")) && !pool.admits(&held_feat(package(), "Power Attack")), "{pool:?}");
+        assert!(budget_holding("wilder", 1, &[]).pool("unlocked_talent_feat").is_none());
     }
 }

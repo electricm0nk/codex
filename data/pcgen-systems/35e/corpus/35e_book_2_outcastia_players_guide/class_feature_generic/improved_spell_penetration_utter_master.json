@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Improved Spell Penetration ~ Utter Master",
+    "name": "Improved Spell Penetration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Spell Penetration ~ Utter Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class.lst",
+    "sha256": "c5f0fa089ff99595654c13b5d4314168d7da5dfe4e0467f2e4062335ff041d2f",
+    "line": 118,
+    "record_key": "Improved Spell Penetration ~ Utter Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

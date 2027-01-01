@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Freeze Light",
+    "name": "Freeze Light",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard,Druid,Outcast,Ranger,Sorcerer,Witch,Wizard=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Atomicancy"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Energy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Light"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "25 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "25 ft. radius emanation from center of spell"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "None"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+        "line": 319,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Witch=2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Bard,Druid,Outcast,Ranger,Sorcerer,Witch,Wizard=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Atomicancy"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Energy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Light"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "25 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "25 ft. radius emanation from center of spell"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "None"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Witch=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_spells.lst",
+    "sha256": "c8e31134d3ab060ea75eb15d2155ad29068c8368daeec28ac48059740812ae41",
+    "line": 52,
+    "record_key": "Freeze Light"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

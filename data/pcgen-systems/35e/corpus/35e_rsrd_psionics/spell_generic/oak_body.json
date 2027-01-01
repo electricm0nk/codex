@@ -1,0 +1,182 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Oak Body",
+    "name": "Oak Body",
+    "description": "Your body becomes as hard as oak.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psychic Warrior=5|Psion,Wilder=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) min. [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes as hard as oak.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants changes of becoming living oak"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|ACCHECK|-4|TYPE=.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|SPELLFAILURE|25|TYPE=.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Climb,TYPE.Burrow,TYPE.Swim|.5|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|4|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|-1*(min(2,DEXSCORE-1))|TYPE=Temporary"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+        "line": 532,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power transforms your body into living oak, which grants you several advantages. You gain damage reduction 10/ slashing and a +5 bonus to natural armor that overlaps (does not stack with) any natural armor bonus you may already have. You are immune to ability damage, blindness, deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect your physiology or respiration, because you have no physiology or respiration while this power is in effect. You take only half damage from cold effects of all kinds. However, you become susceptible to all special attacks that affect wood, and you gain vulnerability to fire. You gain a +4 enhancement bonus to Strength, but you take a -2 penalty to Dexterity (to a minimum Dexterity score of 1), and your speed is reduced to half normal. You can speak but cannot drink (and thus can't use potions) or play wind instruments. You have an armor check penalty of -4 and an arcane spell failure chance of 25%%. Your unarmed attacks deal damage equal to a club sized for you (1d4 for Small characters, 1d6 for Medium characters), and you are considered armed when making unarmed attacks. When you make a full attack against an object or structure using your unarmed strike, you deal double damage. Augment: For every additional power point you spend, this power's duration increases by 1 minute.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psychic Warrior=5|Psion,Wilder=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) min. [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicPowersG-P"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body becomes as hard as oak.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants changes of becoming living oak"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|ACCHECK|-4|TYPE=.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MISC|SPELLFAILURE|25|TYPE=.REPLACE"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|MOVEMULT|TYPE.Walk,TYPE.Fly,TYPE.Climb,TYPE.Burrow,TYPE.Swim|.5|TYPE=Temporary"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|STR|4|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|STAT|DEX|-1*(min(2,DEXSCORE-1))|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "This power transforms your body into living oak, which grants you several advantages. You gain damage reduction 10/ slashing and a +5 bonus to natural armor that overlaps (does not stack with) any natural armor bonus you may already have. You are immune to ability damage, blindness, deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect your physiology or respiration, because you have no physiology or respiration while this power is in effect. You take only half damage from cold effects of all kinds. However, you become susceptible to all special attacks that affect wood, and you gain vulnerability to fire. You gain a +4 enhancement bonus to Strength, but you take a -2 penalty to Dexterity (to a minimum Dexterity score of 1), and your speed is reduced to half normal. You can speak but cannot drink (and thus can't use potions) or play wind instruments. You have an armor check penalty of -4 and an arcane spell failure chance of 25%%. Your unarmed attacks deal damage equal to a club sized for you (1d4 for Small characters, 1d6 for Medium characters), and you are considered armed when making unarmed attacks. When you make a full attack against an object or structure using your unarmed strike, you deal double damage. Augment: For every additional power point you spend, this power's duration increases by 1 minute.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_spells.lst",
+    "sha256": "4adc47befb3a134768f74fac4dc093badb8dd11c1c9bfea8eada7d68db53131e",
+    "line": 221,
+    "record_key": "Oak Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

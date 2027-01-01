@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "01 Current Wealth Level ~ Destitute",
+    "name": "01 Current Wealth Level / Destitute",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "01 Current Wealth Level ~ Destitute"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WealthTemplate.CurrentWealthTemplate"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=WTDestitute"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Temp Negative Wealth Template Stat Selection|1|TYPE=Wealth"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|-2|TYPE=Armor|PREEQUIP:1,ARMOR"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|-2|PREEQUIP:1,WEAPON"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise,Knowledge (Local)|2|TYPE=Circumstance"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|%LIST|-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.184"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 54,
+    "record_key": "01 Current Wealth Level ~ Destitute"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

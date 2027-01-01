@@ -1,0 +1,130 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (5)
+  apps/desktop/src-tauri/tests/every_character_root_writer_mirrors.rs
+  apps/desktop/src-tauri/tests/packaged_resources.rs
+  scripts/tests/test_derive_derived_evaluator_fixtures.py
+  scripts/tests/test_reclaim.py
+  tests/source_audits/no_baked_manifest_dir_in_production.rs
+callers (8)
+  apps/desktop/scripts/ui-smoke/lib/appDataIsolation.mjs
+  apps/desktop/src-tauri/src/campaign_folder.rs
+  apps/desktop/src-tauri/src/update/self_install.rs
+  scripts/reclaim.sh
+  scripts/slow-tier.tsv
+  scripts/test_inventory.py
+  scripts/verify-baselines.env
+  src/campaign/folder.rs
+docs (537)
+  docs/architecture/desktop-app.md
+  docs/architecture/glossary.md
+  docs/architecture/release-pipeline.md
+  docs/architecture/testing.md
+  docs/release/template/template.md
+  docs/release/tranche-17-ui/receipts/brief-2_cycle_receipt.md
+  docs/release/tranche-17-ui/receipts/brief-3-lane-1_cycle_receipt.md
+  docs/retro/events/sd31-transcribe.jsonl
+  docs/retro/events/sd37-e7-9a.jsonl
+  docs/retro/events/sd39-e9.1.jsonl
+  docs/retro/events/sd40-e1.1.jsonl
+  docs/retro/events/sd40-e2.20.jsonl
+  docs/retro/events/sd40-e2.22.jsonl
+  docs/retro/events/sd41-e2.6.jsonl
+  docs/retro/events/sd41-e4.4.jsonl
+  docs/stc/stc-31-corpus-closure-grind/progress.md
+  docs/stc/stc-32-compute-library-and-cause-closure/kanban.md
+  docs/stc/stc-32-compute-library-and-cause-closure/progress.md
+  docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff_bonus_var_split_record_deltas.json
+  docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f4-f5/f5-retro-summary-since-2026-09-15.txt
+  docs/stc/stc-36-consolidation/artifacts/epic-f/stage5/merge-readiness-blockers-receipt.md
+  docs/stc/stc-36-consolidation/receipts.md
+  docs/stc/stc-37-starfinder-1e/artifacts/epic_6/E6.6_cycle_receipt.md
+  docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.9a_cycle_receipt.md
+  docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.9a_logs/desktop_full.log
+  docs/stc/stc-37-starfinder-1e/artifacts/epic_7/E7.9a_logs/green_packaged_resources.log
+  <existing path redacted: holds a guarded word; sha256 35e8dcf71593>
+  <existing path redacted: holds a guarded word; sha256 15a7f093873b>
+  <existing path redacted: holds a guarded word; sha256 02f51202d5b8>
+  <existing path redacted: holds a guarded word; sha256 802e618aad55>
+  <existing path redacted: holds a guarded word; sha256 b1c54198cdb0>
+  <existing path redacted: holds a guarded word; sha256 271fa73c2fab>
+  <existing path redacted: holds a guarded word; sha256 c483292be839>
+  <existing path redacted: holds a guarded word; sha256 fe964022259e>
+  <existing path redacted: holds a guarded word; sha256 9b71a0527fb8>
+  <existing path redacted: holds a guarded word; sha256 a4d4a263ca7c>
+  <existing path redacted: holds a guarded word; sha256 853c97a4fccc>
+  <existing path redacted: holds a guarded word; sha256 bbbaefbf8d86>
+  <existing path redacted: holds a guarded word; sha256 5897559a4984>
+  <existing path redacted: holds a guarded word; sha256 b744b661f7ff>
+  <existing path redacted: holds a guarded word; sha256 7e11d1abfaef>
+  <existing path redacted: holds a guarded word; sha256 532863b43438>
+  <existing path redacted: holds a guarded word; sha256 7b69c1cf3484>
+  <existing path redacted: holds a guarded word; sha256 5b20503f0668>
+  <existing path redacted: holds a guarded word; sha256 b007b7b46fac>
+  <existing path redacted: holds a guarded word; sha256 a012eac45be2>
+  <existing path redacted: holds a guarded word; sha256 b098ec5cbe3c>
+  <existing path redacted: holds a guarded word; sha256 368d9a4c0b61>
+  <existing path redacted: holds a guarded word; sha256 f04524e4f50c>
+  <existing path redacted: holds a guarded word; sha256 7ae508ec258f>
+  <existing path redacted: holds a guarded word; sha256 6674338b34de>
+  <existing path redacted: holds a guarded word; sha256 e9be5fa812d7>
+  <existing path redacted: holds a guarded word; sha256 e0f83dea1f0d>
+  <existing path redacted: holds a guarded word; sha256 608cdf589c35>
+  <existing path redacted: holds a guarded word; sha256 12eab1dc26e8>
+  <existing path redacted: holds a guarded word; sha256 d6af3ea5dbc5>
+  <existing path redacted: holds a guarded word; sha256 b869e9726608>
+  <existing path redacted: holds a guarded word; sha256 c72910728330>
+  <existing path redacted: holds a guarded word; sha256 5652825c7876>
+  <existing path redacted: holds a guarded word; sha256 6d4c9cb32435>
+  <existing path redacted: holds a guarded word; sha256 e560fa5b2640>
+  <existing path redacted: holds a guarded word; sha256 a006ec0a112a>
+  <existing path redacted: holds a guarded word; sha256 9d98bf2610ee>
+  <existing path redacted: holds a guarded word; sha256 d2bab8f5f189>
+  <existing path redacted: holds a guarded word; sha256 42cec2ebc006>
+  <existing path redacted: holds a guarded word; sha256 71e8556e1b05>
+  <existing path redacted: holds a guarded word; sha256 2241566d27f3>
+  <existing path redacted: holds a guarded word; sha256 825d1afbd760>
+  <existing path redacted: holds a guarded word; sha256 86954a388385>
+  <existing path redacted: holds a guarded word; sha256 7f801093bdc5>
+  <existing path redacted: holds a guarded word; sha256 f3fd4342933b>
+  <existing path redacted: holds a guarded word; sha256 7f9e47baa5e3>
+  <existing path redacted: holds a guarded word; sha256 82aed75c0fbe>
+  <existing path redacted: holds a guarded word; sha256 44217cdf86b4>
+  <existing path redacted: holds a guarded word; sha256 30a81b04793b>
+  <existing path redacted: holds a guarded word; sha256 675ed378a827>
+  <existing path redacted: holds a guarded word; sha256 de9b0c4ef1bd>
+  <existing path redacted: holds a guarded word; sha256 0131de35590c>
+  <existing path redacted: holds a guarded word; sha256 9235252fc8f7>
+  <existing path redacted: holds a guarded word; sha256 20d0c32b13a9>
+  <existing path redacted: holds a guarded word; sha256 dcc1e7e8245a>
+  <existing path redacted: holds a guarded word; sha256 fc8052c1ec3c>
+  <existing path redacted: holds a guarded word; sha256 e2f2ef737748>
+  <existing path redacted: holds a guarded word; sha256 0de11b053b2b>
+  docs/stc/stc-39-ui-print-corrections/acceptance-and-verification.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_1/E1.2_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_3/E3.6/green.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_3/E3.6/red-filter-zero.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_3/E3.6_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.1/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.1_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.2/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.2_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.3/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.3_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.4/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.4_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.5/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.5_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.6/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.6_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.7/desktop-sweep-attribution.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_4/E4.7_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_5/E5.1_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_5/E5.2_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_5/E5.3_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_5/E5.MC/stage.py.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_7/E7.2/desktop-sweep.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_7/E7.2_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_8/E8.1/desktop-sweep.txt

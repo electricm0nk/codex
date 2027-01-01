@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Homeblood Immunity ~ Homefront Guardian",
+    "name": "Homeblood Immunity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Homeblood Immunity ~ Homefront Guardian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 18,
+    "record_key": "Homeblood Immunity ~ Homefront Guardian"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Dire Wereboar",
+    "name": "Dire Wereboar",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=1|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=2|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=3|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=4|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=5|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=6|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal (Will);LEVEL=7|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalSize|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalHD|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalMove|40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalAC|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalStr|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCon|6"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Listen|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ferocity|Wolf Empathy"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Alertness"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lycanthrope"
+      },
+      {
+        "key": "ADDLEVEL",
+        "value": "Animal (Will)|7"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 732,
+    "record_key": "Dire Wereboar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

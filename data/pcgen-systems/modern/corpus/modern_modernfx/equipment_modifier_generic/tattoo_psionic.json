@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "TATTOO_PSIONIC",
+    "name": "|Power Effect (Psionic Tattoo)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TATTOO_PSIONIC"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tattoo"
+      },
+      {
+        "key": "COST",
+        "value": "ceil((15+%SPELLLEVEL+%CASTERLEVEL)/2)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Psionic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "EQBUILDER.SPELL|Psionic|0|9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equipmods.lst",
+    "sha256": "a46a62da580014720dcd38320cc7c13f353485fe8be0dcd581046d7342a18ac1",
+    "line": 50,
+    "record_key": "TATTOO_PSIONIC"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Improved Darkvision ~ AEG",
+    "name": "Improved Darkvision",
+    "description": "You have highly sensitive eyes that only allow you to pick out details with greater clarity when using your darkvision. Even when you are standing in the sun, your darkvision combines with your normal sight to allow you to pick out details others miss.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Darkvision ~ AEG"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Alertness"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "PREVISION",
+        "value": "1,Darkvision=ANY"
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Improved Darkvision"
+      },
+      {
+        "key": "DESC",
+        "value": "You have highly sensitive eyes that only allow you to pick out details with greater clarity when using your darkvision. Even when you are standing in the sun, your darkvision combines with your normal sight to allow you to pick out details others miss."
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Darkvision|*1/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_general.lst",
+    "sha256": "d804502252904f947ccbf310fcf44545576765e4dc3144da1d9149f6f972ac19",
+    "line": 273,
+    "record_key": "Improved Darkvision ~ AEG"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sacred Sentinel ~ Renewed Bonds",
+    "name": "Renewed Bonds",
+    "class": "Sacred Sentinel",
+    "description": "[NOT IMPLEMENTED]A sacred sentinel is able to maintain strong bonds from her life before becoming a divine guardian. If the sacred sentinel has levels in a class with an animal companion, familiar, or a class feature with “bond” in the name (such as arcane bond, divine bond, or sacred bond), she selects one such class upon gaining her 1st level of sacred sentinel. Sacred sentinel levels stack with levels in the selected class when determining the effectiveness of her familiar, animal companion, or bond class feature. Whenever the sacred sentinel uses strategic protection, her familiar, animal companion, or bonded companion is automatically included in its protection if in range, without counting toward the maximum number of creatures the sacred sentinel can affect. A sacred sentinel without an appropriate class feature from another class instead increases the number of creatures she can protect with her bastion of protection by 1 upon gaining this class feature, and by another 1 at 6th level. If the sacred sentinel has cavalier, paladin, or warpriest class levels, she selects one of those classes and adds half her sacred sentinel level to those class levels to determine her effective class level for a specific class feature. For cavaliers, this determines the effectiveness of her challenge class feature. For paladins, this determines the effectiveness of her smite evil class feature. For warpriests, this determines how many times per day she can use her blessings.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Sentinel ~ Renewed Bonds"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sacred Sentinel Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "[NOT IMPLEMENTED]A sacred sentinel is able to maintain strong bonds from her life before becoming a divine guardian. If the sacred sentinel has levels in a class with an animal companion, familiar, or a class feature with “bond” in the name (such as arcane bond, divine bond, or sacred bond), she selects one such class upon gaining her 1st level of sacred sentinel. Sacred sentinel levels stack with levels in the selected class when determining the effectiveness of her familiar, animal companion, or bond class feature. Whenever the sacred sentinel uses strategic protection, her familiar, animal companion, or bonded companion is automatically included in its protection if in range, without counting toward the maximum number of creatures the sacred sentinel can affect. A sacred sentinel without an appropriate class feature from another class instead increases the number of creatures she can protect with her bastion of protection by 1 upon gaining this class feature, and by another 1 at 6th level. If the sacred sentinel has cavalier, paladin, or warpriest class levels, she selects one of those classes and adds half her sacred sentinel level to those class levels to determine her effective class level for a specific class feature. For cavaliers, this determines the effectiveness of her challenge class feature. For paladins, this determines the effectiveness of her smite evil class feature. For warpriests, this determines how many times per day she can use her blessings."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 171,
+    "record_key": "Sacred Sentinel ~ Renewed Bonds"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,1 @@
+{"var":"vd78ed76ec847cc4e","label":"Mythic Impervious Body Animal Companion","declared_by":["mythic_adventures:ability:impervious_companion_animal_companion"],"contributions":[{"rule_id":"mythic_adventures:ability:impervious_companion_animal_companion","expr":{"Const":1},"when":"Always"}],"provenance":{}}

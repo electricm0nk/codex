@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "CyborgRestrictions",
+    "name": "CyborgRestrictions",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Electricity Vulnerability|PREVAREQ:ElectricalVulnerability,0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ElectricalVulnerability|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImplantLimit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImplantTotal|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImplantLimit|max(1+CON,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|max(0,(ImplantTotal-ImplantLimit))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureCybernetics"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_abilities.lst",
+    "sha256": "0f6aebf8224c8534aaffc63d7dd6c65346a3ccab9aeb62091e65cc2f481092a6",
+    "line": 5,
+    "record_key": "CyborgRestrictions"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

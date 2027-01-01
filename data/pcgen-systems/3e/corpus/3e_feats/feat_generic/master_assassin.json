@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Master Assassin",
+    "name": "Master Assassin",
+    "description": "Your lethal cunning is without equal.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Assassin,Expertise,Improved Initiative"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,DEX=19,INT=17"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "15"
+      },
+      {
+        "key": "DESC",
+        "value": "Your lethal cunning is without equal."
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Simple|CRITMULTADD|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Martial|CRITMULTADD|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 365,
+    "record_key": "Master Assassin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

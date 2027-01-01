@@ -1,0 +1,113 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Martyred Bloodline ~ Gift of Blood",
+    "name": "Gift of Blood",
+    "description": "As a standard action, you can choose to sacrifice some of your hit points to grant an ally double that number in temporary hit points. You can sacrifice up to %1 hit points when using this ability. These temporary hit points last up to %2 minutes. You cannot heal your sacrificed hit points until your target has lost its temporary hit points.|Sorcerer_MartyredGiftOfBlood_HP|Sorcerer_MartyredGiftOfBlood_Duration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martyred Bloodline ~ Gift of Blood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Martyred Bloodline ~ Power LVL 09.Sorcerer Bloodline Power.SpecialQuality.Special Quality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Martyred"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Martyred_BloodlineProgressionLVL,9"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Martyred_BloodlinePower9LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredGiftOfBlood_HP|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredGiftOfBlood_Duration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_MartyredGiftOfBlood_Times|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can choose to sacrifice some of your hit points to grant an ally double that number in temporary hit points. You can sacrifice up to %1 hit points when using this ability. These temporary hit points last up to %2 minutes. You cannot heal your sacrificed hit points until your target has lost its temporary hit points.|Sorcerer_MartyredGiftOfBlood_HP|Sorcerer_MartyredGiftOfBlood_Duration"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability once per day.|PREVAREQ:Sorcerer_MartyredGiftOfBlood_Times,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability twice per day.|PREVAREQ:Sorcerer_MartyredGiftOfBlood_Times,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability %1 times per day.|PREVARGTEQ:Sorcerer_MartyredGiftOfBlood_Times,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredGiftOfBlood_HP|Sorcerer_Martyred_BloodlinePower9LVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredGiftOfBlood_Duration|Sorcerer_Martyred_BloodlinePower9LVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_MartyredGiftOfBlood_Times|floor((Sorcerer_Martyred_BloodlinePower9LVL-1)/8)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 hp, %2 minutes, %3/day)|Sorcerer_MartyredGiftOfBlood_HP|Sorcerer_MartyredGiftOfBlood_Duration|Sorcerer_MartyredGiftOfBlood_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|Sorcerer_MartyredGiftOfBlood_Times"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MartyredBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 111,
+    "record_key": "Martyred Bloodline ~ Gift of Blood"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

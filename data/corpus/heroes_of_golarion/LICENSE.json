@@ -1,0 +1,25 @@
+{
+  "book": "heroes_of_golarion",
+  "classified_at": "2026-12-15T20:52:12Z",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's own _heroes_of_golarion.pcc carries no ISOGL: line but a live COPYRIGHT block and a real OGL.txt; kept by the operator's ruling of 2026-12-09 without a check of the book's OGL page",
+    "product_identity_note": "Named deities, NPCs and unique places are Product Identity; item, feat and class-feature rules text is Open Game Content.",
+    "product_identity_source": "the book's OGL Section 15 Product Identity section (_heroes_of_golarion.pcc COPYRIGHT block)"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 275,
+  "records_redacted": 6,
+  "redaction_policy": {
+    "blacklist_source": "docs/governance/ogl-pi-blacklist.md",
+    "blacklist_version_reviewed": "2026-07-27",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 265 = find data/corpus/heroes_of_golarion -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l (per kind: class_feature: 236, equipment: 8, feat: 21); records_redacted 6 = the records among them whose pi_marker or pi_field is set or whose license is not OGL (4 class features and 2 feats, descriptions redacted by the term screen; no name renamed: gen_cache_class_feature: 0 renamed). Every record was written by a generator that screens each field against docs/governance/ogl-pi-blacklist.md's term list and the row's own NAMEISPI:/DESCISPI: declaration (gen_cache_equipment_gap, gen_cache_feat_gap, gen_cache_class_feature). This is NOT an exhaustive human legal review; it is a bounded term scan plus the corpus's own declared-PI tokens. The book's .pcc COPYRIGHT block carries two third-party lines (another publisher's monster-book entries for the death worm and the grippli). Three units of the book are the death worm (Companion (Death Worm), Beast Speaker Mastery ~ Death Worm, Beast Speaker Companion ~ Death Worm) and are left out of the added inventory (scripts/book_inventory_producer.py THIRD_PARTY_LEFT_OUT), so nothing of them is converted or held; none is a corpus kind. No record of the book is or names the grippli. RESTATED 2026-12-17: records_processed 265 -> 275 = find data/corpus/heroes_of_golarion -mindepth 2 -name '*.json' ! -name LICENSE.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; the 10 added records are race_trait_generic, this book's race alternate favored class bonus rows (TYPE FavoredClassBonus), written by python3 scripts/ingest_race_trait_generic.py --favored-class-bonus, all OGL, none redacted."
+}

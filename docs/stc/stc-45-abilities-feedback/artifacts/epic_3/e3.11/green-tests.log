@@ -1,0 +1,21 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+    Finished `test` profile [optimized] target(s) in 1m 23s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 13 tests
+test rules_core::damage_total::attack_ability_rule_tests::dervish_dance_puts_dexterity_on_a_scimitars_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::classically_trained_puts_dexterity_on_a_longswords_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::sabre_fighting_puts_dexterity_on_a_sawtooth_sabres_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::a_swashbucklers_slashing_grace_masterwork_longsword_reads_plus_twenty ... ok
+test rules_core::damage_total::attack_ability_rule_tests::swashbuckler_weapon_training_adds_to_the_attack_of_the_weapons_it_reaches ... ok
+test rules_core::damage_total::attack_ability_rule_tests::inspired_finesse_puts_dexterity_on_a_rapiers_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::two_weapon_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::musketeer_instruction_puts_dexterity_on_a_rapiers_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::champions_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::replace_all_with_wisdom_puts_wisdom_on_a_monk_weapons_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack ... ok
+test rules_core::damage_total::attack_ability_rule_tests::swashbuckler_finesse_puts_dexterity_on_a_piercing_melee_weapons_attack ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 3296 filtered out; finished in 6.77s
+

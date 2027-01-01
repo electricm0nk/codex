@@ -1,0 +1,24 @@
+{
+  "card": "E4.9",
+  "lens": "criterion",
+  "read_sha": {"origin/tranche-47": "cadb95e2e152277945eacd6349cf35546397ee97", "origin/stc47/e4.9": "dfc2d42b373eb89f26bcbd6a9ed3fcd67a797539", "code_sha": "de628ae417388f664a528c93256f841aef605bc5"},
+  "refuted": false,
+  "points": [],
+  "checked": [
+    {"claim": "RED reproduces at base", "evidence": "lead awk over wire.rs exits 1 at origin/tranche-47; red.log shows E0609 no field `bonuses` on CustomRecord at defdf5742b", "command": "git show origin/tranche-47:crates/codex-ingest/src/pcg_import/wire.rs | awk '/pub struct CustomRecord/{f=1} f&&/bonuses/{b=1} f&&/^}/{exit} END{exit !b}'"},
+    {"claim": "GREEN awk", "evidence": "same awk exits 0 at origin/stc47/e4.9", "command": "same, origin/stc47/e4.9"},
+    {"claim": "converter test reads [{ac, Armor, 3}] from pcg_own_item.pcg", "evidence": "ingest.log line 2150 `own_armor_keeps_its_bonus_as_a_custom_bonus ... ok`; log header sha de628ae417; 177 result lines, 0 FAILED, 1860 passed", "command": "awk '/^test result:/{n++; if(/FAILED/)f++; for(i=1;i<=NF;i++) if($(i+1)==\"passed;\") p+=$i} END{print n,f+0,p}' $HAND/logs/ingest.log"},
+    {"claim": "desktop test reads per-item row Some(3), AC explanation row, print block Armor and Shields", "evidence": "desktop.log line 1178 `import_own_armor_bonus_reaches_the_sheet ... ok`; lib 1337 passed; 6 result lines, 0 FAILED, 1580 passed; test body asserts all three", "command": "same awk on $HAND/logs/desktop.log; git diff origin/tranche-47...origin/stc47/e4.9 -- apps"},
+    {"claim": "AC by source shows the row", "evidence": "CharacterSheet.tsx:1505 AcBySourcePanel -> buildAcBySourceRows(perItem) keeps every perItem with armorClassBonus; apply_to_sheet pushes a custom: per_item row with armor_class_bonus", "command": "git show origin/stc47/e4.9:apps/desktop/src/characterHub/encumbranceTabModel.ts | sed -n 117,145p"},
+    {"claim": "bonus counts only when worn; Shield type passes validate_custom", "evidence": "character_custom.rs:470 filter(record.worn); BONUS_TYPES holds Shield", "command": "git show origin/stc47/e4.9:apps/desktop/src-tauri/src/character_custom.rs | grep -n 'record.worn\\|\"Shield\"'"},
+    {"claim": "comparison lists do not move: 0 committed lines reach the code", "evidence": "55 committed .pcg, 892 EQUIPNAME lines, 0 with PLUS[1-5][AS]; census.log list (b) 0 not matched of 892, files read 55 refused 0", "command": "git ls-tree -r --name-only origin/stc47/e4.9 -- tests/fixtures/pcg_characters | awk '/\\.pcg$/' | while read f; do git show origin/stc47/e4.9:$f; done | awk '/^EQUIPNAME:/{e++} /^EQUIPNAME:/ && /EQMOD=[^|\\]]*PLUS[1-5][AS]/{n++} END{print e, n+0}'"},
+    {"claim": "Import Errors placement", "evidence": "section is E4.4's and absent at base (card text says so); line carries the card's words under Notes; D-14 default logged in receipt. Not acceptance-false per lead note.", "command": "git grep -n 'Import Errors' origin/tranche-47 -- crates/codex-ingest/src | awk 'END{print NR}'"},
+    {"claim": "name scan", "evidence": "0 hits on card diff (735 lines) and on develop...card net diff (32790 lines)", "command": "git diff origin/tranche-47...origin/stc47/e4.9 | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes"},
+    {"claim": "inventory rows exist for both touched test files", "evidence": "test-inventory.tsv rows 40 and 468", "command": "git show origin/stc47/e4.9:docs/testing/test-inventory.tsv | awk -F'\\t' '/pcg_import_unmapped|import_writes_equipment_sets/{print NR}'"}
+  ],
+  "notes_not_refuting": [
+    "map.rs: own_item_bonus was inserted between enhancement_key's doc comment and enhancement_key, so own_item_bonus carries both doc paragraphs and enhancement_key has none. Cosmetic; does not make the acceptance false (lead note: refute only on that or damage).",
+    "Logs say 'plus the uncommitted tree'; the receipt commit dfc2d42b touches only docs/ (git diff --stat de628ae417 dfc2d42b), so code under test equals de628ae417 unless the uncommitted tree held code; not checkable read-only.",
+    "Own shield path (PLUS<n>S) has no test; the receipt names this in Does not cover."
+  ]
+}

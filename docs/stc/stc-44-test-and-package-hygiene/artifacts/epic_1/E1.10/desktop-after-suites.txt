@@ -1,0 +1,13 @@
+2026-12-01T21:59:50.709616Z      Running unittests src/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/codex_desktop-833116e53f8b9625)
+2026-12-01T22:15:39.333394Z test result: ok. 1505 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 948.61s
+2026-12-01T22:15:40.104351Z      Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/build_script_git_head-cbb35e2e0ff9c5c4)
+2026-12-01T22:15:40.122900Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2026-12-01T22:15:40.123422Z      Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/every_character_root_writer_mirrors-b79e5c0e0b95dfe5)
+2026-12-01T22:15:40.156369Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+2026-12-01T22:15:40.157181Z      Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_counts-abaa9d03dde77619)
+2026-12-01T22:17:04.246442Z test result: ok. 138 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 84.08s
+2026-12-01T22:17:04.370756Z      Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_price_census-18bbcc7e8e02a849)
+2026-12-01T22:18:26.139944Z test result: ok. 140 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 81.76s
+2026-12-01T22:18:26.276370Z      Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/old_save_loads_unchanged-3cc10c5b310f5c01)
+2026-12-01T22:18:42.080333Z      Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/packaged_resources-93be557340245035)
+2026-12-01T22:19:21.830660Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.74s

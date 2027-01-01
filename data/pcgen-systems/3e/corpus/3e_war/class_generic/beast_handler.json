@@ -1,0 +1,304 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:00Z",
+  "data": {
+    "key": "Beast Handler",
+    "name": "Beast Handler",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PRECLASS:1,Beast Handler=3"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Beast Handler=1|Animal Friendship,Calm Animals,Enlarge,Invisibility to Animals,Magic Fang,Reduce|Beast Handler=2|Animal Trance,Charm Person or Animal,Detect Animals or Plants,Hold Animal,Speak with Animals,Summon Nature's Ally I|Beast Handler=3|Animal Messenger,Dominate Animal,Greater Magic Fang,Summon Nature's Ally II,Summon Swarm|Beast Handler=4|Charm Monster,Giant Vermin,Remove Disease,Repel Vermin,Summon Nature's Ally III"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BHd"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "CLASS:Beast Handler",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Exotic Weapon Proficiency (Whip),Skill Focus (Handle Animal)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Handle Animal=8"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "CLASS:Beast Handler",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Climb|TYPE=Craft|Handle Animal|Intimidate|Knowledge (Nature)|Jump|Ride|Swim"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "CLASS:Beast Handler",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Beast Handler|CL"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ward Animal ~ Beast Handler"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AnimalTraining|CL-1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AnimalTraining|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Animal Training ~ Beast Handler"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "3,2"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Rally Beast ~ Beast Handler"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,3"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,4,2"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,1"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,4,3"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,3,2,0"
+          },
+          {
+            "key": "KNOWN",
+            "value": "4,4,3,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Special Mount"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/war/warclasses.lst",
+    "sha256": "ab782a5b4a2b65fbcc1db8d1c22beb6349ca7548c48182d528267afccc28435b",
+    "line": 5,
+    "record_key": "Beast Handler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

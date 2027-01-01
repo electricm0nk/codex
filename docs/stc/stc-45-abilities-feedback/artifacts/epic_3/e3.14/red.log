@@ -1,0 +1,40 @@
+run_tests.sh: running on guest test-02 at 63594941183195bf31ecb9869f80a8ee7e45897e plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-gear)
+    Finished `test` profile [optimized] target(s) in 54.93s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-b63d3f1d10a568ed)
+
+running 4 tests
+test rules_core::pilot_compute_corpus::range_band_row_tests::hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet ... FAILED
+test rules_core::pilot_compute_corpus::range_band_row_tests::a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range ... FAILED
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon ... FAILED
+test rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first ... ok
+
+failures:
+
+---- rules_core::pilot_compute_corpus::range_band_row_tests::hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet stdout ----
+
+thread 'rules_core::pilot_compute_corpus::range_band_row_tests::hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet' (55430) panicked at src/rules_core/pilot_compute_corpus.rs:1412:64:
+no row combat.weapon_attack_bonus.maceheavyhandoftheacolyte
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- rules_core::pilot_compute_corpus::range_band_row_tests::a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range stdout ----
+
+thread 'rules_core::pilot_compute_corpus::range_band_row_tests::a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range' (55429) panicked at src/rules_core/pilot_compute_corpus.rs:1412:64:
+no row combat.weapon_attack_bonus.daggerthrown
+
+---- rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon stdout ----
+
+thread 'rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon' (55431) panicked at src/rules_core/pilot_compute_corpus.rs:1446:9:
+assertion `left == right` failed: a thrown weapon reaches five range increments
+  left: 0
+ right: 5
+
+
+failures:
+    rules_core::pilot_compute_corpus::range_band_row_tests::a_thrown_weapon_has_a_thrown_line_with_dexterity_its_full_attack_threat_and_range
+    rules_core::pilot_compute_corpus::range_band_row_tests::hand_of_the_acolyte_gives_a_held_melee_weapon_a_line_with_wisdom_at_30_feet
+    rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon
+
+test result: FAILED. 1 passed; 3 failed; 0 ignored; 0 measured; 3327 filtered out; finished in 2.71s
+
+error: test failed, to rerun pass `--lib`

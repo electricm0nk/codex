@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:48:51Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_sargava_the_lost_colony_stlc_abilities_lst_47)",
+    "name": "Codex-Named Unit (ability_sargava_the_lost_colony_stlc_abilities_lst_47)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Regional Affinity (M'neri Plains)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_abilities.lst",
+    "sha256": "bd5e2e27981c7ab0acad61d0e5a7f28bd11616a02e2f79e7a91295b0c7c1b3d2",
+    "line": 47,
+    "record_key": "Codex-Named Unit (ability_sargava_the_lost_colony_stlc_abilities_lst_47)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "sargava_the_lost_colony:stlc_abilities.lst:47"
+  }
+}

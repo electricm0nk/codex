@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Snapshot",
+    "name": "Snapshot",
+    "description": "Snapshot attaches the sensations of a few moments to a small item with a shiny surface - a bit of crystal, a bead, or some such. Anyone who touches the item will gain a weak impression of the information imprinted on it, and anyone who focuses their attention on that impression will experience the entire thing - whether that's the glory of a sunset, the awe of a mighty dragon passing over a town, or the burning sincerity of an oath of vengeance. For the most part, such trinkets are simply keepsakes, although they can also serve to preserve valuable information, or - at the option of the game master - to provide effects equivalent to a first-level morale-affecting spell of choice if they record a moment of great personal significance that is related to the current situation. If someone wants to review the evil overlords dozen terrible offenses against their friends and family before launching their attack, they'll probably qualify for the equivalent of a Wrath spell.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Item touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Snapshot attaches the sensations of a few moments to a small item with a shiny surface - a bit of crystal, a bead, or some such. Anyone who touches the item will gain a weak impression of the information imprinted on it, and anyone who focuses their attention on that impression will experience the entire thing - whether that's the glory of a sunset, the awe of a mighty dragon passing over a town, or the burning sincerity of an oath of vengeance. For the most part, such trinkets are simply keepsakes, although they can also serve to preserve valuable information, or - at the option of the game master - to provide effects equivalent to a first-level morale-affecting spell of choice if they record a moment of great personal significance that is related to the current situation. If someone wants to review the evil overlords dozen terrible offenses against their friends and family before launching their attack, they'll probably qualify for the equivalent of a Wrath spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 653,
+    "record_key": "Snapshot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

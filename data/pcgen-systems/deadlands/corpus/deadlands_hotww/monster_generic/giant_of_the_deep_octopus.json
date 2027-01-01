@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Giant of the Deep (Octopus)",
+    "name": "Giant of the Deep (Octopus)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Swim,40"
+      },
+      {
+        "key": "REACH",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Tentacle,Weapon.Natural.Melee.Bludgeoning,*8,1d3|Central Beak,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*1,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Fear(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Ink jet(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Water jet(Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Beast:26"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Beast"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "27,78"
+      },
+      {
+        "key": "CR",
+        "value": "25"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+    "sha256": "e30de8470074a939c7387e9f2bf7182b018dbe478a8c41eca987240df1feb864",
+    "line": 17,
+    "record_key": "Giant of the Deep (Octopus)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

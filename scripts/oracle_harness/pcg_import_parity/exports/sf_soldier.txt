@@ -48,7 +48,7 @@ pcg.classes=1
 pcg.class.Soldier=10
 pcg.gold=1,000
 pcg.gear=4
-pcg.gear.0=Cryospike, residential|long=Cryospike, residential|qty=1|location=Equipped
-pcg.gear.1=Aegis Series, Squad|long=Aegis Series, Squad|qty=1|location=Equipped
-pcg.gear.2=Freeze ray, glacial|long=Freeze ray, glacial|qty=1|location=Carried
-pcg.gear.3=Core hammer, fusion|long=Core hammer, fusion|qty=1|location=Carried
+pcg.gear.0=Cryospike, residential|long=Cryospike, residential|qty=1|location=Equipped|wt=0.1
+pcg.gear.1=Aegis Series, Squad|long=Aegis Series, Squad|qty=1|location=Equipped|wt=3
+pcg.gear.2=Freeze ray, glacial|long=Freeze ray, glacial|qty=1|location=Carried|wt=2
+pcg.gear.3=Core hammer, fusion|long=Core hammer, fusion|qty=1|location=Carried|wt=2

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Light ~ Divination",
+    "name": "Path of Light / Divination",
+    "description": "The Witch may draw on the powers of light to detect and analyze creatures, forces, and objects in the immediate vicinity. Detect effects, as well as spells such as Locate Object and True Seeing, fall into this category. Simpler scans cost only 1 Power, while detailed analyses or searches cost 2. Piercing countering spells or Eldritch-based magic costs 3. Constant effects are charged every 10 minutes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Light ~ Divination"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6t"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Witch may draw on the powers of light to detect and analyze creatures, forces, and objects in the immediate vicinity. Detect effects, as well as spells such as Locate Object and True Seeing, fall into this category. Simpler scans cost only 1 Power, while detailed analyses or searches cost 2. Piercing countering spells or Eldritch-based magic costs 3. Constant effects are charged every 10 minutes."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 728,
+    "record_key": "The Path of Light ~ Divination"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

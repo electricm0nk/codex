@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:52:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Shadow ~ Unchained Eidolon LVL01",
+    "delivery": null,
+    "description": "At 1st level, shadow eidolons gain the resistance (cold) and resistance (electricity) evolutions. They also gain the ability to cast darkness as a spell-like ability three times per day. The caster level for this spell-like ability is equal to the eidolon's Hit Dice.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "blood_of_shadows:monster_ability:shadow_unchained_eidolon_lvl01",
+    "name": "Eidolon Progession Lv.1",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "ShadowLVL1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/support/bos_abilities_race_pu.lst",
+    "sha256": "877ef35262b2dc0ea9e1f686fda7cb633ddf4f2660ea798abac75cab0ba3ae10",
+    "line": 18,
+    "record_key": "Shadow ~ Unchained Eidolon LVL01"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ]
+}

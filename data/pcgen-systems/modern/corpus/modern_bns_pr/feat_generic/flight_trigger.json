@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Flight Trigger",
+    "name": "Flight Trigger",
+    "description": "You have learned how to stimulate one of the most basic emotional triggers inside the mind of your target: the flight response.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.PsionicPowerFeat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Telepathy"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Concentration=3"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned how to stimulate one of the most basic emotional triggers inside the mind of your target: the flight response."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 31,
+    "record_key": "Flight Trigger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,95 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "member_types": [
+      "AberrationProficiency",
+      "FeyProficiency",
+      "GiantProficiency",
+      "HumanoidProficiency",
+      "MonstrousHumanoidProficiency",
+      "OutsiderProficiency",
+      "UndeadProficiency"
+    ],
+    "key": "Archaic Weapons Proficiency",
+    "name": "Archaic Weapons Proficiency",
+    "description": "The character takes no penalty on attack rolls when using any kind of archaic weapon",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adventurer.Acolyte.Mage.Battlemind.General.Occultist.Athlete.Soldier.Dedicated.Strong.MartialArtist.FieldScientist"
+      },
+      {
+        "key": "DESC",
+        "value": "The character takes no penalty on attack rolls when using any kind of archaic weapon"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Archaic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+        "line": 156,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AberrationProficiency.FeyProficiency.GiantProficiency.HumanoidProficiency.MonstrousHumanoidProficiency.OutsiderProficiency.UndeadProficiency"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Adventurer.Acolyte.Mage.Battlemind.General.Occultist.Athlete.Soldier.Dedicated.Strong.MartialArtist.FieldScientist"
+      },
+      {
+        "key": "DESC",
+        "value": "The character takes no penalty on attack rolls when using any kind of archaic weapon"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Archaic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "AberrationProficiency.FeyProficiency.GiantProficiency.HumanoidProficiency.MonstrousHumanoidProficiency.OutsiderProficiency.UndeadProficiency"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 49,
+    "record_key": "Archaic Weapons Proficiency"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

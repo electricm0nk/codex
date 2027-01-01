@@ -5,7 +5,7 @@
     "cost_gp": 15.0,
     "description": "A +3 hide armor that lets the wearer transform, once per day, into a hill giant's form for up to 15 minutes.",
     "key": "Giant Hide (Hill)",
-    "name": "[NAME] Giant-hide",
+    "name": "Giant Hide (Hill)",
     "raw_bonus_chains": [
       {
         "qualifiers": [

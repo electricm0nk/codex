@@ -1,0 +1,6 @@
+unittests	ok. 1310 passed 0 failed
+tests/build_script_git_head.rs	ok. 2 passed 0 failed
+tests/every_character_root_writer_mirrors.rs	ok. 1 passed 0 failed
+tests/market_counts.rs	ok. 115 passed 0 failed
+tests/market_price_census.rs	ok. 117 passed 0 failed
+tests/packaged_resources.rs	ok. 2 passed 0 failed

@@ -1,1 +1,1 @@
-{"var":"v5075897a3cb20ea7","label":"Occultist Mental Focus FCB","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/occult_adventures/oa_abilities_race.lst:136"]}}
+{"var":"v5075897a3cb20ea7","label":"Occultist Mental Focus FCB","declared_by":["occult_adventures:race_trait:favored_class_bonus_elf_occultist"],"contributions":[{"rule_id":"occult_adventures:race_trait:favored_class_bonus_elf_occultist","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Reveals creatures, spells, or objects of selected alignment.",
     "key": "Scroll of Detect Good",
-    "name": "Scroll",
+    "name": "Scroll of Detect Good",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

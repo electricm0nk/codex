@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Basic Upgrade ~ Conversion_Theme",
+    "name": "Basic Upgrade / Conversion Four Spells",
+    "description": "For an additional +3 CP you may select a group of four spells related to a particular theme.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Basic Upgrade ~ Conversion_Theme"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_3b2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.ChannelingBasicUpgrade"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "DESC",
+        "value": "For an additional +3 CP you may select a group of four spells related to a particular theme."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Conversion Spell Selection|3"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.68"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 59,
+    "record_key": "Basic Upgrade ~ Conversion_Theme"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

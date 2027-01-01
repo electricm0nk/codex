@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:31Z",
+  "data": {
+    "key": "M16/203",
+    "name": "M16/203",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|M16/203"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Projectile.Military.Ballistic.Longarm"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "13"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mil +3, 30 box magazine"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S, A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_guts_2/on_the_ground/on_the_ground_equipment_weapons.lst",
+    "sha256": "f377ac1e2cfd4c8c5b5c2cec0eafb383f04fbb4a628b551806284aa3de4dc390",
+    "line": 36,
+    "record_key": "M16/203"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

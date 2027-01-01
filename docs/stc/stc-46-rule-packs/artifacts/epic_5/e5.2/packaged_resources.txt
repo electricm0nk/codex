@@ -1,0 +1,6 @@
+run_tests.sh: running on guest test-02 at 3a396562142b17bdc5e786d92e3d913acb7e72f0 plus the uncommitted tree
+test the_packaged_bundle_carries_everything_the_rules_engine_reads ... ignored, slow
+test the_rest_and_recovery_table_is_bundled_at_the_path_the_engine_reads ... ok
+test the_sidecar_and_the_print_assets_reach_every_installer ... ok
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+cargo_exit=0

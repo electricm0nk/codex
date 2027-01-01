@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dhabba ~ Poison",
+    "delivery": "Extraordinary",
+    "description": "Bite--injury; save Fort DC %1; initial damage nauseated for 1 round; secondary damage 1d4 Dex; cure 1 save.",
+    "description_variables": [
+      "DhabbaPoisonDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:dhabba_poison",
+    "name": "Poison",
+    "owners": [
+      "dark_markets:monster:dhabba"
+    ],
+    "rename": null,
+    "source_page": "p.60",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 13,
+    "record_key": "Dhabba ~ Poison"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ]
+}

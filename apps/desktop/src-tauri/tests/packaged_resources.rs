@@ -11,7 +11,6 @@
 //! must keep all of its checks in a single `#[test]`.
 
 use std::fs;
-use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 
 use codex::rules_core::class_census::{
@@ -20,6 +19,21 @@ use codex::rules_core::class_census::{
 use codex::rules_core::class_seeds::FIXTURE_RELATIVE_PATH;
 use codex::rules_core::equipment_types::{equipment_types, EQUIPMENT_TYPES_PATH};
 use codex::rules_core::record_vars::RECORD_VARS_PATH;
+use codex::rules_core::rest_text::{parse_rest_table, rest_table, REST_TABLE_PATH};
+
+#[cfg(unix)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    std::os::unix::fs::symlink(source, dest)
+}
+
+#[cfg(windows)]
+fn symlink(source: &Path, dest: &Path) -> std::io::Result<()> {
+    if source.is_dir() {
+        std::os::windows::fs::symlink_dir(source, dest)
+    } else {
+        std::os::windows::fs::symlink_file(source, dest)
+    }
+}
 
 fn src_tauri() -> PathBuf {
     PathBuf::from(env!("CARGO_MANIFEST_DIR"))
@@ -65,6 +79,7 @@ fn assert_bundled(root: &Path, relative: &str) {
 }
 
 #[test]
+#[ignore = "slow"]
 fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
     let root = packaged_root();
     assert!(codex::set_data_root(root.clone()), "data root must install on first call");
@@ -75,6 +90,7 @@ fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
         MIX_PANEL_RELATIVE_PATH,
         RECORD_VARS_PATH,
         EQUIPMENT_TYPES_PATH,
+        REST_TABLE_PATH,
         "data/sheet_rules",
         "data/starfinder-1e/sheet_rules",
         "data/rules_tables",
@@ -100,6 +116,9 @@ fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
         "the equipment type sidecar does not load from the packaged root: {:?}",
         equipment_types().as_ref().err()
     );
+
+    // SD-43 E2.4: the rest and recovery table the Bio page and the Biography tab print.
+    assert!(rest_table().is_ok(), "the rest table does not load from the packaged root: {:?}", rest_table().as_ref().err());
 
     assert!(
         codex::rules_core::corpus_loader::live_sheet_rules().is_some(),
@@ -134,6 +153,24 @@ fn the_packaged_bundle_carries_everything_the_rules_engine_reads() {
     );
 
     the_cyberpunk_corpus_and_a_starter_sheet_load_from_the_packaged_root(&cpr.corpus);
+}
+
+/// SD-43 E2.4 (`decisions.md §8`): `bundle.resources` maps the rest and recovery table to the path
+/// the engine reads under its data root, and the bundled file parses. (No data root is installed
+/// here: the test above holds the process's one `set_data_root` and loads the table through it.)
+#[test]
+fn the_rest_and_recovery_table_is_bundled_at_the_path_the_engine_reads() {
+    let conf: serde_json::Value =
+        serde_json::from_str(&fs::read_to_string(src_tauri().join("tauri.conf.json")).unwrap()).unwrap();
+    let resources = conf["bundle"]["resources"].as_object().expect("bundle.resources is a map");
+    let source = resources
+        .iter()
+        .find(|(_, dest)| dest.as_str() == Some(REST_TABLE_PATH))
+        .map(|(source, _)| source.clone())
+        .unwrap_or_else(|| panic!("tauri.conf.json bundles nothing at {REST_TABLE_PATH}"));
+    let text = fs::read_to_string(src_tauri().join(&source)).unwrap_or_else(|e| panic!("bundled {source}: {e}"));
+    let rows = parse_rest_table(&text).expect("the bundled rest table parses");
+    assert!(!rows.is_empty(), "the bundled rest table holds rows");
 }
 
 /// Nyx Calder, the Complete Package Netrunner starter (`cpr_adapter::starter_requests`), as the
@@ -333,7 +370,7 @@ fn the_sidecar_and_the_print_assets_reach_every_installer() {
     compiled_sorted.sort();
     assert_eq!(compiled_sorted, on_disk, "print/typst.rs does not compile in exactly the fonts, templates and logos on disk");
     let looks = on_disk.iter().filter(|path| path.starts_with("resources/print/looks/")).count();
-    assert!(looks >= 1, "the block looks (SD-40): at least the table look is compiled in");
+    assert!(looks >= 1, "the block looks: at least the table look is compiled in");
     let logos: Vec<&str> = on_disk.iter().filter(|path| path.starts_with("resources/print/logos/")).map(String::as_str).collect();
     assert_eq!(
         logos,

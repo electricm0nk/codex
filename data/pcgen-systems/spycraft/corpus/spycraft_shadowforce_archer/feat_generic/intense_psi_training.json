@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Intense Psi-Training",
+    "name": "Intense Psi-Training",
+    "description": "You have undergone the Archer Foundation's intensive course to unlock your psionic potential",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalPsion"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mentalist=1"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,[redacted PI]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You have undergone the Archer Foundation's intensive course to unlock your psionic potential"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Psionic|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.182"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 28,
+    "record_key": "Intense Psi-Training"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Tattoo Conversion",
+    "category": "General",
+    "name": "Tattoo Conversion",
+    "description": "Your have turned your deep knowledge of creating tattoos from summoned creatures into an offensive weapon. Once per day as a standard action that provokes attacks of opportunity, you can make a melee touch attack against a summoned creature to transform it into a magical tattoo on your body as per Tattoo Attunement. When you later transform the creature from tattoo to creature form, you can attempt an opposed Spellcraft check against the creature's original summoner; if that summoner is unconscious or dead, you automatically succeed at the check. If you succeed, the creature must succeed at a Will save (DC = 10 + your caster level) or treat you as the caster of the spell that originally summoned it for the remaining duration of the spell. This is a supernatural ability.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Tattoo Attunement",
+      "PRESKILL:1,Spellcraft=15",
+      "PRESPELL:1,Control Summoned Creature",
+      "PRETEXT:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 18,
+    "record_key": "Tattoo Conversion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

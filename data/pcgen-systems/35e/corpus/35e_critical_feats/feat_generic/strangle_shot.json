@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Strangle Shot",
+    "name": "Strangle Shot",
+    "description": "Fort Save DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical.CriticalDC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Exotic Weapon Proficiency (Bola),Point Blank Shot,Precise Shot"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseCriticalDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StrangleShotDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Fort Save DC %1|StrangleShotDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StrangleShotDC|BaseCriticalDC+10+TL/2+DEX"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 45,
+    "record_key": "Strangle Shot"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

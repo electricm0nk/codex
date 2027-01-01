@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Call Weaponry",
+    "name": "Call Weaponry",
+    "description": "Call a weapon to your hand",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 unattended weapon (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours-see text [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Call a weapon to your hand|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 369,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester calls a weapon \"from thin air\" into his or her waiting hand (actually, it is a real weapon hailing from some other random location in the multiverse). The manifester doesn't have to see or know of a weapon to call it-in fact, he or she can't ever call a specific weapon. The character just specifies the type. If the specified weapon type is one the manifester can call at his or her level, it appears. If the character calls a projectile weapon, it comes complete with 3d6 bolts, arrows, or sling bullets, as appropriate (the ammunition does not have an enhancement bonus, even at 10th level and above). If the character relinquishes his or her grip on the weapon for 2 or more rounds, it automatically returns to wherever it originally came from. As the manifester's level increases, he or she can summon better and better weapons, although the power point cost is also greater. Weapons with enhancement bonuses are assumed to be psionic, unless the manifester specifies otherwise. Weapons gained by call weaponry are distinctive due to the low hum they emit.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "1 unattended weapon (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours-see text [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Call a weapon to your hand|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester calls a weapon \"from thin air\" into his or her waiting hand (actually, it is a real weapon hailing from some other random location in the multiverse). The manifester doesn't have to see or know of a weapon to call it-in fact, he or she can't ever call a specific weapon. The character just specifies the type. If the specified weapon type is one the manifester can call at his or her level, it appears. If the character calls a projectile weapon, it comes complete with 3d6 bolts, arrows, or sling bullets, as appropriate (the ammunition does not have an enhancement bonus, even at 10th level and above). If the character relinquishes his or her grip on the weapon for 2 or more rounds, it automatically returns to wherever it originally came from. As the manifester's level increases, he or she can summon better and better weapons, although the power point cost is also greater. Weapons with enhancement bonuses are assumed to be psionic, unless the manifester specifies otherwise. Weapons gained by call weaponry are distinctive due to the low hum they emit.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 51,
+    "record_key": "Call Weaponry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

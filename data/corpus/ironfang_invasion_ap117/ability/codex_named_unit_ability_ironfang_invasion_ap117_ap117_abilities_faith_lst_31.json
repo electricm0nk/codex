@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_31)",
+    "name": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_31)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=3|CASTERLEVEL=TL|Thunderstomp|PREVARGTEQ:SentinelLVL,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=2|CASTERLEVEL=TL|Bull's Strength|PREVARGTEQ:SentinelLVL,3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Divine Boon Choice|TIMES=1|CASTERLEVEL=TL|Rage|PREVARGTEQ:SentinelLVL,3"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 bonus on Intimidate checks to demoralize foes."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 31,
+    "record_key": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_31)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:spells"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "ironfang_invasion_ap117:ap117_abilities_faith.lst:31"
+  }
+}

@@ -1,0 +1,7 @@
+== root clippy
+    Checking block-buffer v0.10.4
+    Checking digest v0.10.7
+    Checking sha2 v0.10.9
+    Checking codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard)
+    Finished `dev` profile [unoptimized] target(s) in 1m 55s
+rc=0

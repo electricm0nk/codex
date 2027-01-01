@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Linnorm Wrath",
+    "category": "Combat",
+    "name": "Linnorm Wrath",
+    "description": "With practiced ease, you answer a blow with a blow. Even when you are overwhelmed, your body deflects the force of the strike back to the attacker as a stunning wave of energy. When you use the Linnorm Vengeance feat to allow an enemy to hit you, you can make a retaliatory unarmed strike attack against that opponent as an immediate action. This acts as an attack of opportunity, and counts against the number of attacks of opportunity you can make each round. Additionally, once per day when a melee attack deals enough damage to knock you unconscious or kill you, the attacker must succeed at a Fortitude saving throw (DC ) or be stunned for 1 round. This save occurs after you make the retaliatory unarmed strike granted by the Linnorm Vengeance feat.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Improved Unarmed Strike,Linnorm Style,Linnorm Vengeance",
+      "PREMULT:1,[PRETOTALAB:9],[PRECLASS:1,Monk=9]",
+      "PRETEXT:Wis 13, Improved Unarmed Strike, Linnorm Style, Linnorm Vengeance, base attack bonus +9 or monk level 9th.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 17,
+    "record_key": "Linnorm Wrath"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

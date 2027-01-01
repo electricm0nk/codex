@@ -1,0 +1,41 @@
+# rows per mechanism after run 3 (stc47/batch1 at ba0a533aed: the run-3 table; its lists were re-pinned to 675 by the goldielocks size change, the table was not) and after run 4 (this commit); made by:
+# awk -F'\t' 'FNR==1{f++;next} f==1{b[$5]++;m[$5]} f==2{a[$5]++;m[$5]} END{for(k in m)print k"\t"b[k]+0"\t"a[k]+0}' <(git show ba0a533aed:docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv) docs/stc/stc-47-pcgen-import/artifacts/epic_0/difference-table.tsv | sort -t$'\t' -k2,2nr -k1,1
+# totals: awk -F'\t' '!/^#/&&!/^mechanism/{b+=$2;a+=$3} END{print b,a}' after-run-4-mechanism-counts.tsv -> 686 504 (26 rows became ruled ledger rows this run: item-spell-numbers 22, casting-total-unattributed 4; 1 stale two-weapon ledger row removed by ruled_rows.py --stale)
+mechanism	rows_run_3	rows_run_4
+creature-race-not-on-the-sheet	111	100
+drone-values-not-on-the-import	59	59
+gear-weight-not-read	56	57
+special-ability-no-engine-row	53	53
+weapon-attack-total	43	21
+per-spell-numbers-no-engine-row	41	7
+item-spell-numbers	35	0
+load-and-carried-weight-no-engine-row	32	32
+weapon-with-no-codex-row	31	10
+skill-parts-no-engine-row	26	49
+baseline-attack-figure	22	0
+total-parts-no-engine-row	22	0
+thrown-weapon-line	17	2
+weapon-row-names-the-base-weapon	16	0
+armour-check-penalty	14	21
+casting-total-unattributed	13	6
+class-speed-bonus	13	3
+second-copy-of-a-weapon	13	0
+natural-attack-as-a-gear-line	9	8
+armour-class-dexterity-part	6	4
+spell-only-codex-holds	6	6
+armour-and-shield-lines-no-engine-row	5	6
+feat-only-codex-holds	5	5
+starfinder-ability-names	5	5
+weapon-damage-ability	5	6
+feat-target-not-resolved	4	4
+armour-or-shield-bonus-of-an-item	3	3
+class-granted-bonus-feats	3	3
+feat-target-only-codex-holds	3	3
+natural-armour-bonus	3	3
+worn-item-skill-bonus	3	19
+casting-no-engine-row	2	2
+class-spell-not-imported	2	2
+starfinder-bulk-and-credits	2	2
+armour-or-load-slows-speed	1	1
+item-granted-skill-ranks	1	1
+psionic-manifesting-numbers	1	1

@@ -1,0 +1,1 @@
+{"var":"v37b3c93730e68b1c","label":"Blood Control Bonus","declared_by":["second_darkness_ap15:class_feature:blood_control"],"contributions":[{"rule_id":"second_darkness_ap15:class:pain_taster","expr":{"ClassLevel":"pain_taster"},"when":{"Compare":{"lhs":{"ClassLevel":"pain_taster"},"op":"Gte","rhs":{"Const":3}}}}],"provenance":{}}

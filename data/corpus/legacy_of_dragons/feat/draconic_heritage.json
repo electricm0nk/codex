@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Draconic Heritage",
+    "category": "General",
+    "name": "Draconic Heritage",
+    "description": "The power of dragons flows through your veins and you have awakened its potential. Choose one type of dragon. You gain the draconic heritage ability from your chosen dragon type. [Special] You can take this feat only once. If you ever gain a bloodrager or sorcerer bloodline, you must take draconic as your chosen bloodline (or a bloodline tied to some other creature of the dragon type, as approved by your GM).",
+    "prerequisites": [
+      "PRETEXT:Cha 13.",
+      "PREVARGTEQ:PreStatScore_CHA,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 14,
+    "record_key": "Draconic Heritage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

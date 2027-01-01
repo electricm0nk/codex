@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Demilich",
+    "name": "Demilich",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "6"
+      },
+      {
+        "key": "DR",
+        "value": "15/Epic and Bludgeoning"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "6"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Lich"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Tenacious Magic Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|TL|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|TL|TYPE=Insight"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEMULT|TYPE.Walk,TYPE.Climb,TYPE.Burrow,TYPE.Swim,TYPE.Fly|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "POSTMOVEADD|TYPE.Fly|180"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Move Silently,Sense Motive,Spot|20|TYPE=Racial.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,WIS,CHA|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TrapTheSoulDC|(10+TL+CHA)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRadius|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ParalyzingTouchDC|10+TL+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnResistBonus,AcidResistanceBonus,FireResistanceBonus,SonicResistanceBonus|20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fear Aura|Immunity To Cold|Immunity To Electricity|Immunity To Magic|Immunity To Mind-Affecting|Immunity To Polymorph|Paralyzing Touch|Perfect Automatic Still Spell|Phylactery Transference|Resistance To Acid|Resistance To Fire|Resistance To Sonic|Trap the Soul|Turn Resistance"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Automatic Quicken Spell|Blinding Speed"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=TL|Alter Self,10+TL+CHA|Astral Projection,10+TL+CHA|Create Greater Undead,10+TL+CHA|Create Undead,10+TL+CHA|Death Knell,10+TL+CHA|Dispel Magic (Greater),10+TL+CHA|Enervation,10+TL+CHA|Harm,10+TL+CHA|Telekinesis,10+TL+CHA|Weird,10+TL+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=2|CASTERLEVEL=TL|Planar Ally (Greater),10+TL+CHA"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Touch,Weapon.Natural.Melee.Finesseable.Bludgeoning,*1,10d6"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_templates_epic.lst",
+    "sha256": "1eb48feeba42c8c500972d474f775f4f2e85cbdfc0adf2b46e67b39ce0d4f59d",
+    "line": 6,
+    "record_key": "Demilich"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

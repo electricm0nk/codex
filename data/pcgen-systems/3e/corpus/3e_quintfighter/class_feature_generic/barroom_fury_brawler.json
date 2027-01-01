@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:28Z",
+  "data": {
+    "key": "Barroom Fury ~ Brawler",
+    "name": "Barroom Fury",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barroom Fury ~ Brawler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BarroomFury|0"
+      },
+      {
+        "key": "DESC",
+        "value": " %1/day|BarroomFury"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilities_class.lst",
+    "sha256": "dd7719b0fa3cb6a3c5cad53355387475256440e87557501d1f76acaf943223b2",
+    "line": 15,
+    "record_key": "Barroom Fury ~ Brawler"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

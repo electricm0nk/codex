@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Life Leech",
+    "name": "Life Leech",
+    "description": "[Not Implemented] You automatically try to steal the last bit of life energy from anyone nearby.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spelltouched"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: Exposure to death touch domain granted power or death knell spell."
+      },
+      {
+        "key": "DESC",
+        "value": "[Not Implemented] You automatically try to steal the last bit of life energy from anyone nearby."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "Each dying or stable creature within 30 feet of you (that is, any creature with -1 to -9 hit points) loses an additional 1 hit point at the beginning of your turn. You gain the same amount as temporary hit points that last for 10 minutes. You can't suppress this effect, which functions on both friend and foe."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_feats.lst",
+    "sha256": "a603b20ecd9b1ce419b2face7d8632614347c904d30818fefb2acb25cbc37aba",
+    "line": 29,
+    "record_key": "Life Leech"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,460 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Paladin",
+    "name": "Paladin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Base"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PaladinLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PaladinLVL|CL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterTotalLVL|PaladinLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpellCasterClassCount|1"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 244,
+        "head": "CLASS:Paladin",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRETEMPLATE:1,First Level],[PREABILITY:1,CATEGORY=Internal,Multiclass Allowed ~ Paladin],[PRECLASS:1,Paladin=1]"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "CLASS:Paladin",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "YES"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Paladin|CL"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Class|AUTOMATIC|Paladin"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Sense"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Lay on Hands"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Fighting Style"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Spellcasting Focus"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Smite"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Divine Health"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Sacred Oath"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Oath Spells"
+          }
+        ]
+      },
+      {
+        "line": 261,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Channel Divinity"
+          }
+        ]
+      },
+      {
+        "line": 262,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Ability Score Improvement"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Extra Attack"
+          }
+        ]
+      },
+      {
+        "line": 264,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Aura of Protection"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Aura of Courage"
+          }
+        ]
+      },
+      {
+        "line": 266,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Improved Divine Smite"
+          }
+        ]
+      },
+      {
+        "line": 267,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Paladin Class Feature|AUTOMATIC|Paladin ~ Cleansing Touch"
+          }
+        ]
+      },
+      {
+        "line": 269,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,2"
+          }
+        ]
+      },
+      {
+        "line": 270,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 271,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,3"
+          }
+        ]
+      },
+      {
+        "line": 272,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,2"
+          }
+        ]
+      },
+      {
+        "line": 273,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,2"
+          }
+        ]
+      },
+      {
+        "line": 274,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3"
+          }
+        ]
+      },
+      {
+        "line": 275,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3"
+          }
+        ]
+      },
+      {
+        "line": 276,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 277,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,2"
+          }
+        ]
+      },
+      {
+        "line": 278,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 279,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 280,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 281,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 282,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 283,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 284,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 285,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,1"
+          }
+        ]
+      },
+      {
+        "line": 286,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 287,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0,4,3,3,3,2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_classes.lst",
+    "sha256": "b77e4d31afd6a5707174e80b8ff8059a02aa84ea39deee5b75dbccac265904e6",
+    "line": 242,
+    "record_key": "Paladin"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

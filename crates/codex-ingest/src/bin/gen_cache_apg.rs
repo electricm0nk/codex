@@ -2,7 +2,7 @@
 //! Criterion 3.2). Run via `cargo run --bin gen_cache_apg` with
 //! `PCGEN_CORPUS_ROOT` pointing at a local PCGen `data/` checkout
 //! (defaults to `$HOME/workspace/repos/pcgen/data`, the same
-//! default `tests/sd17_b5_equipment.rs` and siblings already use).
+//! default `tests/lst_equipment_parser.rs` and siblings already use).
 //! Writes `data/corpus/advanced_players_guide/{class,spell,equipment}/*.json`.
 //!
 //! This binary is the generator itself, not a standing production

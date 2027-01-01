@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Dire Dwarf Decrepit Health",
+    "name": "Dire Dwarf Decrepit Health",
+    "description": "Hauling their great bulk around ravages the health of Dire Dwarves and forces them to remain inactive as much as possible.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Decrepit Health"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Weakness"
+      },
+      {
+        "key": "DESC",
+        "value": "Hauling their great bulk around ravages the health of Dire Dwarves and forces them to remain inactive as much as possible."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_abilities.lst",
+    "sha256": "bc199ee7a18fd66efa7fe44b1239f56479737b37ec576773d43fc1c07f802b93",
+    "line": 9,
+    "record_key": "Dire Dwarf Decrepit Health"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

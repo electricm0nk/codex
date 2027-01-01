@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Robot ~ Difficult to Create",
+    "delivery": null,
+    "description": "Increase the time and gp cost required to create a robot by 50%% over normal for a construct, unless the creator has access to a significant amount of technological resources.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "dungeons_of_pi:monster_ability:robot_difficult_to_create",
+    "name": "Difficult to Create",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.49",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 30,
+    "record_key": "Robot ~ Difficult to Create"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

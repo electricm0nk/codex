@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Celerity ~ Additional",
+    "name": "Celerity / Additional",
+    "description": "(+12 CP) allows you to use Celerity to add a new movement mode, such as Flight or Burrowing. A creature with a movement mode enjoys a +8 bonus on checks for using that movement mode and has a base movement rate of 20' (Flight or Ground), 10' (Swim), or 0' (Burrow). Once again, the Game Master is likely to keep a careful eye on this. &nl;Gain Additional movement modes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celerity ~ Additional"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Celerity_1d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Celerity / Additional"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Celerity"
+      },
+      {
+        "key": "DESC",
+        "value": "(+12 CP) allows you to use Celerity to add a new movement mode, such as Flight or Burrowing. A creature with a movement mode enjoys a +8 bonus on checks for using that movement mode and has a base movement rate of 20' (Flight or Ground), 10' (Swim), or 0' (Burrow). Once again, the Game Master is likely to keep a careful eye on this."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Gain Additional movement modes."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=5|NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Celerity Additional Movement Choice|1"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 143,
+    "record_key": "Celerity ~ Additional"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

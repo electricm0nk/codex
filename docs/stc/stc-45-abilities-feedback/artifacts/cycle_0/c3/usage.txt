@@ -1,0 +1,8 @@
+runs: 6, from 2026-12-05T00:29:14Z to 2026-12-05T00:39:00Z
+runs on a guest: 4 (test-01: 3, test-02: 1)
+runs local: 2
+local: guest free: 0
+local: guests held: 2
+local: guests down: 0
+local: held and down: 0
+local: no guest configured: 0

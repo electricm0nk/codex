@@ -34,6 +34,7 @@ pub mod convert;
 pub mod ctx;
 pub mod formula;
 pub mod formula_system;
+pub mod internal_flag;
 pub mod natural_attack;
 pub mod oracle_terms;
 pub mod pool_link;
@@ -53,7 +54,7 @@ use std::path::{Path, PathBuf};
 use serde::{Deserialize, Serialize};
 
 use crate::pcgen_import::{ingest_record, system_books};
-use codex::rules_core::game_system::{GameSystem, PerSystem};
+use codex::rules_core::game_system::{BookRegistry, GameSystem, PerSystem};
 use codex::rules_core::sheet_rule::*;
 use closure::{Closure, PinnedTree, RowRef};
 use ctx::{slug, CorpusIndex, OwnContribution, RecordRef};
@@ -92,6 +93,13 @@ pub const WORK_INVENTORY: PerSystem<Option<&str>> = PerSystem {
     cyberpunk_red: None,
 };
 
+/// The inventory of the books added after the frozen one, per system (repo-relative), made by
+/// `scripts/book_inventory_producer.py`. Its units are read after the frozen file's, so every
+/// frozen unit keeps its place. The file is required where one is named: a missing file is an
+/// error, so a bad merge cannot drop the added books silently. At most one file per system.
+pub const ADDED_WORK_INVENTORY: BookRegistry<&str> =
+    BookRegistry::pathfinder_only(&["docs/work-inventory.pathfinder-1e-added.json"]);
+
 /// Where `--write` puts the source-name -> `VarId` map (repo-relative directory). Pathfinder's
 /// is the oracle harness's; Starfinder's sits beside its package so a Starfinder run can never
 /// overwrite Pathfinder's map (E1.3 "Does not cover"). Cyberpunk RED converts nothing, so none.
@@ -106,6 +114,21 @@ fn read_inventory(repo: &Path, system: GameSystem) -> Result<InventoryFile, Stri
     let rel = WORK_INVENTORY.get(system).ok_or_else(|| system_books::no_pcgen_data(system))?;
     let text = std::fs::read_to_string(repo.join(rel)).map_err(|e| format!("{rel}: {e}"))?;
     let mut inv: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{rel}: {e}"))?;
+    if let Some(added_rel) = ADDED_WORK_INVENTORY.books(system).first() {
+        let text = std::fs::read_to_string(repo.join(added_rel)).map_err(|e| format!("{added_rel}: {e}"))?;
+        let added: InventoryFile = serde_json::from_str(&text).map_err(|e| format!("{added_rel}: {e}"))?;
+        let frozen_books: BTreeSet<&str> = inv.units.iter().map(|u| u.book.as_str()).collect();
+        let mut ids: BTreeSet<String> = inv.units.iter().map(|u| u.id.clone()).collect();
+        for u in &added.units {
+            if frozen_books.contains(u.book.as_str()) {
+                return Err(format!("{added_rel}: unit {} is of book {}, which {rel} already holds", u.id, u.book));
+            }
+            if !ids.insert(u.id.clone()) {
+                return Err(format!("{added_rel}: unit id {} is already present", u.id));
+            }
+        }
+        inv.units.extend(added.units);
+    }
     let converted = system_books::CONVERTED_BOOKS.books(system);
     if !converted.is_empty() {
         let book_of = |dir: &str| -> Option<&'static str> {
@@ -172,7 +195,7 @@ fn walk_corpus(repo: &Path, system: GameSystem) -> Vec<CorpusEntry> {
                         continue;
                     }
                     stack.push(p);
-                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json") {
+                } else if p.extension().is_some_and(|e| e == "json") && p.file_name().is_some_and(|n| n != "LICENSE.json" && n != "book.json") {
                     let rel = p.strip_prefix(&bd).unwrap();
                     let kind = rel.components().next().map(|c| c.as_os_str().to_string_lossy().to_string()).unwrap_or_default();
                     let slug = p.file_stem().unwrap().to_string_lossy().to_string();
@@ -239,6 +262,9 @@ fn record_from_json(tree: &PinnedTree, unit: &InventoryUnit, path: &Path) -> Opt
     // Re-joining each chain into the `BONUS:<sub>|<target>|<value>|<extras>` value the mapping
     // table already addresses hands them back. Traversal via the converter's own named reader,
     // never open-coded here (AT-35-E6-002 cycle 4's standing correction).
+    if let Some(tokens) = shipped_tokens.as_mut() {
+        tree.strip_overlay_mod_tokens(&key, tokens);
+    }
     let chains: Vec<(String, String)> = ingest_record::bonus_chain_qualifiers(data)
         .into_iter()
         .filter(|q| !q.is_empty())
@@ -462,6 +488,93 @@ pub fn load_population(repo: &Path, tree: &PinnedTree) -> Result<Vec<RecordRef>,
         }));
     }
     mark_class_selections(&entries, &joined_entries, &mut out);
+    out.extend(favored_class_bonus_records(tree, &entries, &joined_entries, &inv.units)?);
+    let class_abilities = class_ability_records(tree, &out)?;
+    out.extend(class_abilities);
+    Ok(out)
+}
+
+/// The `CATEGORY:Class` ability rows no record holds, each as an `ability` record of its book
+/// read from its own row (id `<book>:ability:<slug of its name>`). Such a row is a class's own
+/// ability: the class line grants it (`ABILITY:Class|AUTOMATIC|<Class>`) and its `.MOD` rows
+/// carry the class's grants, its class skills among them. A book that states the row with no
+/// token but its category (the Advanced Class Guide's `acg_abilities_globalvar.lst:5-14`) has no
+/// corpus record and no inventory unit for it, so the class's grant resolved to nothing and its
+/// class skills hung under the same-named favored-class record, which nothing grants. A clash
+/// with an existing id is an error.
+fn class_ability_records(tree: &PinnedTree, records: &[RecordRef]) -> Result<Vec<RecordRef>, String> {
+    let held: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
+    let ids: BTreeSet<&str> = records.iter().map(|r| r.id.as_str()).collect();
+    let mut out = Vec::new();
+    for file in tree.files.iter().filter(|f| f.family == closure::FileFamily::Ability && !f.is_pfs) {
+        for (i, raw) in file.lines.iter().enumerate() {
+            let line = i + 1;
+            let id = closure::row_identity(raw);
+            let (head, _) = closure::tokenize_row(raw);
+            if id.shape != closure::RowShape::Plain || id.category != "CLASS" || head.to_ascii_uppercase().starts_with("ABILITYCATEGORY:") || held.contains(&(file.rel_path.as_str(), line)) {
+                continue;
+            }
+            let rid = format!("{}:ability:{}", file.book, slug(&head));
+            if ids.contains(rid.as_str()) {
+                return Err(format!("{}:{line}: class ability record id {rid} is already a record", file.rel_path));
+            }
+            out.push(RecordRef {
+                id: rid,
+                book: file.book.clone(),
+                kind: "ability".to_string(),
+                name: head.clone(),
+                key: head,
+                category: "Class".to_string(),
+                type_facet: String::new(),
+                rel_path: file.rel_path.clone(),
+                line,
+                shipped_tokens: None,
+                prerequisites: Vec::new(),
+                copy_base_key: None,
+                license_pi: false,
+                pi_fields: Vec::new(),
+                description: None,
+                class_name: None,
+                class_selection_of: None,
+                joined: true,
+            });
+        }
+    }
+    Ok(out)
+}
+
+/// The race-alternate favored class bonus records (`TYPE:...FavoredClassBonus...`), which the work
+/// inventory leaves out of its units and `scripts/ingest_race_trait_generic.py --favored-class-bonus`
+/// writes under `race_trait_generic/`: each corpus entry no unit joined converts as a `race_trait`
+/// record of its book, id `<book>:race_trait:<file stem>`. A clash with a unit's id is an error.
+fn favored_class_bonus_records(tree: &PinnedTree, entries: &[CorpusEntry], joined: &BTreeSet<usize>, units: &[InventoryUnit]) -> Result<Vec<RecordRef>, String> {
+    let ids: BTreeSet<&str> = units.iter().map(|u| u.id.as_str()).collect();
+    let mut out = Vec::new();
+    for (i, e) in entries.iter().enumerate() {
+        if e.kind != "race_trait_generic" || joined.contains(&i) {
+            continue;
+        }
+        let Some(rec) = std::fs::read_to_string(&e.path).ok().and_then(|t| serde_json::from_str::<CorpusRecord>(&t).ok()) else { continue };
+        let tokens = rec.data.get("raw_tokens").and_then(|v| v.as_array()).cloned().unwrap_or_default();
+        let favored = tokens.iter().any(|t| t.get("key").and_then(|k| k.as_str()) == Some("TYPE") && t.get("value").and_then(|v| v.as_str()).is_some_and(|v| v.split('.').any(|ty| ty == "FavoredClassBonus")));
+        if !favored {
+            continue;
+        }
+        let unit = InventoryUnit {
+            id: format!("{}:race_trait:{}", e.book, e.slug),
+            book: e.book.clone(),
+            kind: "race_trait".to_string(),
+            name: rec.data.get("name").and_then(|v| v.as_str()).unwrap_or(&e.slug).to_string(),
+            corpus_key: rec.data.get("key").and_then(|v| v.as_str()).map(str::to_string),
+            source_file: Some(e.basename.clone()),
+            source_line: e.line,
+            type_facet: None,
+        };
+        if ids.contains(unit.id.as_str()) {
+            return Err(format!("{}: favored class bonus record id {} is already a work inventory unit", e.path.display(), unit.id));
+        }
+        out.extend(record_from_json(tree, &unit, &e.path));
+    }
     Ok(out)
 }
 
@@ -503,6 +616,12 @@ fn is_codex_placeholder_key(key: &str) -> bool {
     key.starts_with(CODEX_PLACEHOLDER_KEY_PREFIX)
 }
 
+/// A corpus key that is the record's own codex id. The book segment may differ: the `beastiary`
+/// corpus directory converts as book `bestiary` (`walk_corpus`).
+fn is_own_codex_id(key: &str, id: &str) -> bool {
+    key.split_once(':').is_some_and(|(_, rest)| Some(rest) == id.split_once(':').map(|(_, r)| r))
+}
+
 /// The KEY (upper-cased) the record's own base row declares in the pinned tree -- its `KEY:`
 /// token, else its name field ([`closure::row_identity`]) -- or `None` when the record has no
 /// row there or the row is not a record declaration (plain or `.COPY=`).
@@ -531,6 +650,78 @@ fn declared_row_name(tree: &PinnedTree, r: &RecordRef) -> Option<String> {
     (!name.is_empty()).then_some(name)
 }
 
+/// Every record whose name is product identity, by its source name joined into one identifier
+/// (upper, letters and digits only: `VARISIANPILGRIM`) -> its neutral identifier. A name two such
+/// records share names neither (never guessed).
+fn renamed_by_joined_name(index: &ctx::CorpusIndex) -> BTreeMap<String, String> {
+    let mut by_name: BTreeMap<String, Option<String>> = BTreeMap::new();
+    for (key, spellings) in &index.renamed_spellings {
+        let Some(name) = spellings.first() else { continue };
+        let joined: String = name.chars().filter(char::is_ascii_alphanumeric).collect();
+        let identifier = codex::rules_core::codex_neutral_name::identifier_of(key);
+        by_name.entry(joined).and_modify(|seen| *seen = seen.take().filter(|s| *s == identifier)).or_insert(Some(identifier));
+    }
+    by_name.into_iter().filter_map(|(name, identifier)| identifier.map(|identifier| (name, identifier))).collect()
+}
+
+/// Whether a record's name is product identity as the converter reads it for the label: the corpus
+/// redacted it (`pi_field`), or a row of the object says `NAMEISPI:YES`.
+fn name_is_declared_pi(record: &RecordRef, closure: &Closure) -> bool {
+    record.pi_fields.iter().any(|f| f == "name")
+        || closure.rows.iter().any(|row| row.tokens.iter().any(|(k, v)| k == "NAMEISPI" && v.trim().eq_ignore_ascii_case("YES")))
+}
+
+/// What [`rename_declared_pi_names`] renamed.
+#[derive(Debug, Default)]
+pub struct Renamed {
+    /// Old `kind:slug` key ([`renamed_id_key`]) -> the slug it carries now.
+    pub aliases: BTreeMap<String, String>,
+    /// New id -> old id.
+    pub from: BTreeMap<RuleId, RuleId>,
+}
+
+/// A record whose name is product identity converts under a neutral id and file name: its slug is
+/// the slug of its neutral name (`codex_named_unit_<kind>_<book>_<file>_<line>`, the corpus file's
+/// own name). Every printing of the same `kind:slug` takes one slug, as before, so a pick still
+/// names the object, not a printing: the slug of the printing [`SheetRulePackage::find`] reads
+/// (`core_rulebook`, else the first book id) among those whose name is declared. The old
+/// `kind:slug`, and each other printing's own neutral slug, map to it ([`Renamed::aliases`]).
+/// A new slug another record already holds is left unrenamed (never two records under one id).
+pub fn rename_declared_pi_names(records: &mut [RecordRef], closures: &[Closure]) -> Renamed {
+    let old_slug = |id: &str| id.splitn(3, ':').nth(2).unwrap_or("").to_string();
+    let mut groups: BTreeMap<(String, String), Vec<usize>> = BTreeMap::new();
+    for (i, r) in records.iter().enumerate() {
+        groups.entry((r.kind.clone(), old_slug(&r.id))).or_default().push(i);
+    }
+    let taken: BTreeSet<String> = records.iter().map(|r| r.id.clone()).collect();
+    let mut renamed = Renamed::default();
+    let mut new_slugs: BTreeSet<(String, String)> = BTreeSet::new();
+    for ((kind, old), members) in &groups {
+        let declared: Vec<usize> = members.iter().copied().filter(|&i| closures.get(i).is_some_and(|c| name_is_declared_pi(&records[i], c))).collect();
+        let Some(&rep) = declared.iter().find(|&&i| records[i].book == "core_rulebook").or_else(|| declared.iter().min_by(|&&a, &&b| records[a].id.cmp(&records[b].id))) else {
+            continue;
+        };
+        let new = slug(&convert::neutral_label(&records[rep]));
+        let clash = new.is_empty()
+            || new == *old
+            || !new_slugs.insert((kind.clone(), new.clone()))
+            || members.iter().any(|&i| taken.contains(&format!("{}:{kind}:{new}", records[i].book)));
+        if clash {
+            continue;
+        }
+        renamed.aliases.insert(renamed_id_key(kind, old), new.clone());
+        for &i in members {
+            let own = slug(&convert::neutral_label(&records[i]));
+            if declared.contains(&i) && own != new {
+                renamed.aliases.insert(renamed_id_key(kind, &own), new.clone());
+            }
+            let id = format!("{}:{kind}:{new}", records[i].book);
+            renamed.from.insert(id.clone(), std::mem::replace(&mut records[i].id, id));
+        }
+    }
+    renamed
+}
+
 /// Record both ids of a newly seen ambiguous pair (the first-indexed one once).
 fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(String, String), existing: &RuleId, id: &RuleId) {
     let list = map.entry(pair.clone()).or_default();
@@ -541,19 +732,83 @@ fn push_candidates(map: &mut BTreeMap<(String, String), Vec<RuleId>>, pair: &(St
     }
 }
 
+/// Per record: the plain row its closure starts from instead of its own row. A record converted
+/// from a `.MOD` row ([`PinnedTree::mod_target`]) whose plain row no record holds is that row as
+/// modified, as PCGen reads it: its closure reads the plain row first, then every `.MOD` row of
+/// the key. Only when it is the one such record of that plain row: two records each holding
+/// the whole object would count its bonuses twice (the global `Default` ability, which many
+/// books' `.MOD` rows extend).
+fn plain_targets_of_mod_records(tree: &PinnedTree, records: &[RecordRef]) -> Vec<Option<(String, usize)>> {
+    let record_rows: BTreeSet<(&str, usize)> = records.iter().map(|r| (r.rel_path.as_str(), r.line)).collect();
+    let targets: Vec<Option<(String, usize)>> = records
+        .iter()
+        .map(|r| tree.mod_target_cite(&r.rel_path, r.line, &r.key).filter(|(p, l)| !record_rows.contains(&(p.as_str(), *l))))
+        .collect();
+    let mut claims: BTreeMap<(String, usize), usize> = BTreeMap::new();
+    for t in targets.iter().flatten() {
+        *claims.entry(t.clone()).or_default() += 1;
+    }
+    targets.into_iter().map(|t| t.filter(|t| claims[t] == 1)).collect()
+}
+
 /// Build the corpus-wide index and every record's closure.
-pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
+/// A record's own row's `DEFINE`s and `BONUS:VAR` contributions, which a formula naming a variable of its
+/// own rows only folds in place (`RecordCtx::resolve_variable`).
+fn index_own_variables(index: &mut CorpusIndex, id: &RuleId, row: &closure::ClosureRow, owning_class: &Option<ClassId>) {
+    for (k, v) in &row.tokens {
+        match k.as_str() {
+            "DEFINE" => {
+                if let Some((n, _)) = v.split_once('|') {
+                    index.own_defines.entry(id.clone()).or_default().insert(n.trim().to_ascii_uppercase());
+                }
+            }
+            "BONUS" => {
+                if let Some(rest) = v.strip_prefix("VAR|") {
+                    let (fields, gates) = ctx::split_gates(rest);
+                    if fields.len() >= 2 {
+                        let bonus_type = fields.iter().skip(2).find_map(|f| ctx::parse_bonus_type(f));
+                        for n in fields[0].split(',') {
+                            index.own_var_contribs.entry(id.clone()).or_default().entry(n.trim().to_ascii_uppercase()).or_default().push(OwnContribution {
+                                formula: fields[1].clone(),
+                                bonus_type: bonus_type.clone(),
+                                gates: gates.clone(),
+                                level_gate: row.level_gate,
+                                owning_class: owning_class.clone(),
+                            });
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}
+
+pub fn build_index(tree: &PinnedTree, mut records: Vec<RecordRef>) -> (CorpusIndex, Vec<Closure>) {
     let mut index = CorpusIndex::default();
     let mut closures: Vec<Closure> = Vec::with_capacity(records.len());
     let mut placeholder_declared: Vec<((String, String), RuleId)> = Vec::new();
     let mut placeholder_declared_name: Vec<((String, String), RuleId)> = Vec::new();
     let mut row_declared_category: Vec<((String, String), RuleId, bool)> = Vec::new();
-    for r in &records {
-        let closure = if r.rel_path.is_empty() {
-            Closure::default()
-        } else {
-            tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
-        };
+    let mut codex_id_declared: Vec<((String, String), RuleId)> = Vec::new();
+    let plain_targets = plain_targets_of_mod_records(tree, &records);
+    let record_closures: Vec<Closure> = records
+        .iter()
+        .zip(plain_targets)
+        .map(|(r, plain_target)| {
+            if r.rel_path.is_empty() {
+                Closure::default()
+            } else if let Some((path, line)) = plain_target {
+                tree.closure(&path, line, None, "", &r.key, None)
+            } else {
+                tree.closure(&r.rel_path, r.line, r.shipped_tokens.as_deref(), &r.category, &r.key, r.copy_base_key.as_deref())
+            }
+        })
+        .collect();
+    let renamed = rename_declared_pi_names(&mut records, &record_closures);
+    index.id_aliases = renamed.aliases;
+    index.renamed_from = renamed.from;
+    for (r, closure) in records.iter().zip(record_closures) {
         let cat_u = r.category.to_ascii_uppercase();
         let key_u = r.key.to_ascii_uppercase();
         let name_u = r.name.to_ascii_uppercase();
@@ -595,6 +850,35 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             && declared != key_u
         {
             placeholder_declared.push(((cat_u.clone(), declared), r.id.clone()));
+        }
+        if is_codex_placeholder_key(&r.key) {
+            let name = declared_row_name(tree, r).map(|name| name.strip_prefix("CLASS:").unwrap_or(&name).to_string());
+            let key = declared_row_key(tree, r);
+            let segments = key.iter().flat_map(|key| key.split(" ~ ").map(|s| s.trim().to_string()).collect::<Vec<_>>());
+            let mut spellings: Vec<String> = Vec::new();
+            for spelling in name.into_iter().chain(key.clone()).chain(segments) {
+                if !spelling.is_empty() && !spellings.contains(&spelling) {
+                    spellings.push(spelling);
+                }
+            }
+            index.renamed_spellings.entry(key_u.clone()).or_insert(spellings);
+        }
+        // SD-43 E3.25: a record whose corpus key is its own codex id
+        // (`ultimate_psionics:monster_ability:xeph_burst`) is named by others by its row's own
+        // CATEGORY + KEY (`Special Ability|Xeph ~ Burst`, `up_abilities_race.lst:337`). Indexed
+        // last (below), only where nothing else answers the pair.
+        if is_own_codex_id(&r.key, index.renamed_from.get(&r.id).unwrap_or(&r.id))
+            && let Some(declared) = declared_row_key(tree, r)
+            && declared != key_u
+        {
+            let cat = if cat_u.is_empty() {
+                tree.file_index(&r.rel_path).map(|i| closure::row_identity(tree.row_text(RowRef { file: i, line: r.line })).category).unwrap_or_default()
+            } else {
+                cat_u.clone()
+            };
+            if !cat.is_empty() {
+                codex_id_declared.push(((cat, declared), r.id.clone()));
+            }
         }
         // SD-37 E3.5: the name twin of F3b2, Starfinder only. A record the PI screen renamed
         // (`Driftborn`, `KEY:Gnome ~ Driftborn`) is named by other records' prerequisites by its
@@ -658,30 +942,9 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
             if !own {
                 continue;
             }
+            index_own_variables(&mut index, &r.id, row, &owning_class);
             for (k, v) in &row.tokens {
                 match k.as_str() {
-                    "DEFINE" => {
-                        if let Some((n, _)) = v.split_once('|') {
-                            index.own_defines.entry(r.id.clone()).or_default().insert(n.trim().to_ascii_uppercase());
-                        }
-                    }
-                    "BONUS" => {
-                        if let Some(rest) = v.strip_prefix("VAR|") {
-                            let (fields, gates) = ctx::split_gates(rest);
-                            if fields.len() >= 2 {
-                                let bonus_type = fields.iter().skip(2).find_map(|f| ctx::parse_bonus_type(f));
-                                for n in fields[0].split(',') {
-                                    index.own_var_contribs.entry(r.id.clone()).or_default().entry(n.trim().to_ascii_uppercase()).or_default().push(OwnContribution {
-                                        formula: fields[1].clone(),
-                                        bonus_type: bonus_type.clone(),
-                                        gates: gates.clone(),
-                                        level_gate: row.level_gate,
-                                        owning_class: owning_class.clone(),
-                                    });
-                                }
-                            }
-                        }
-                    }
                     "FACT" => {
                         if let Some((n, val)) = v.split_once('|') {
                             index.fact_declarers.entry((n.trim().to_ascii_uppercase(), val.trim().to_ascii_uppercase())).or_default().push(r.id.clone());
@@ -737,22 +1000,48 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
     // applies every `.MOD` row to the object its key names, so a grant of the object holds each
     // fragment (`CorpusIndex::mod_fragments`). Any other shared pair is left out (never guessed)
     // and named.
-    let mut declared_claims: BTreeMap<(String, String), (BTreeSet<RuleId>, bool)> = BTreeMap::new();
+    // A pair one plain row declares and only `.MOD` rows claim besides is that row's object (PCGen
+    // applies each `.MOD` row to it: `botb_abilities_race_pu.lst:16`, patched by
+    // `_pfs/support/pfs_botb_abilities_race_pu.lst:17`): it resolves to the plain row's record.
+    let mut declared_claims: BTreeMap<(String, String), (BTreeSet<RuleId>, BTreeSet<RuleId>)> = BTreeMap::new();
     for (pair, id, is_mod) in row_declared_category {
-        let e = declared_claims.entry(pair).or_insert_with(|| (BTreeSet::new(), true));
+        let e = declared_claims.entry(pair).or_default();
+        if !is_mod {
+            e.1.insert(id.clone());
+        }
         e.0.insert(id);
-        e.1 &= is_mod;
     }
-    for (pair, (ids, all_mod)) in declared_claims {
+    for (pair, (ids, plain)) in declared_claims {
         if index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) {
             continue;
         }
-        if ids.len() == 1 {
-            index.by_cat_key.insert(pair, ids.into_iter().next().unwrap_or_default());
+        let all_mod = plain.is_empty();
+        if ids.len() == 1 || plain.len() == 1 {
+            index.by_cat_key.insert(pair, plain.into_iter().chain(ids).next().unwrap_or_default());
         } else if all_mod {
             index.mod_fragments.insert(pair, ids.into_iter().collect());
         } else {
             index.index_defects.entry("row-declared-category-shared".into()).or_default().push(format!("{}|{}: {}", pair.0, pair.1, ids.into_iter().collect::<Vec<_>>().join(", ")));
+        }
+    }
+    // SD-43 E3.25: the codex-id-keyed records' row CATEGORY + KEY, under the F3b2 rule, after
+    // every other claim so a pair that resolved before keeps its target.
+    let mut claimed_codex: BTreeSet<(String, String)> = BTreeSet::new();
+    for (pair, id) in codex_id_declared {
+        if index.mod_fragments.contains_key(&pair) {
+            continue;
+        }
+        match index.by_cat_key.get(&pair) {
+            None => {
+                claimed_codex.insert(pair.clone());
+                index.by_cat_key.insert(pair, id);
+            }
+            Some(existing) if *existing != id && claimed_codex.contains(&pair) => {
+                let existing = existing.clone();
+                push_candidates(&mut index.cat_key_candidates, &pair, &existing, &id);
+                index.ambiguous_cat_key.insert(pair);
+            }
+            Some(_) => {}
         }
     }
     // SD-36 F3b2b: the standing supersession ruling, applied to every ambiguous pair.
@@ -833,8 +1122,58 @@ pub fn build_index(tree: &PinnedTree, records: Vec<RecordRef>) -> (CorpusIndex, 
         index.index_defects.entry(k).or_default().extend(v);
     }
     index.natural_attack_helpers = helpers.helpers;
+    // A bare `CATEGORY:Internal` row an automatic grant names (`internal_flag.rs`): scanned after
+    // the options and helpers, so a pair either answers is never claimed twice.
+    let (flags, flag_defects) = {
+        let answered = |cat: &str, key: &str| {
+            let pair = (cat.to_string(), key.to_string());
+            index.by_cat_key.contains_key(&pair) || index.by_cat_name.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
+        };
+        let owned = |row: RowRef| index.row_owner.contains_key(&row);
+        let handed_out = always_held::uncovered_global_grant_targets(tree, &records, &always_held::global_grants(tree));
+        let answered_by_key = |cat: &str, key: &str| {
+            let pair = (cat.to_string(), key.to_string());
+            index.by_cat_key.contains_key(&pair) || index.natural_attack_helpers.contains_key(&pair)
+        };
+        internal_flag::scan(tree, &owned, &answered, &answered_by_key, &handed_out)
+    };
+    // Only a book the inventory converts gets a flag rule: a flag of another book no converted record names.
+    let books: BTreeSet<&str> = records.iter().map(|r| r.book.as_str()).collect();
+    // A row a creature's racial traits reach converts in its own file's book (`core_essentials`'s
+    // shared dragon rows, reached from a gold dragon in `bestiary`).
+    let flags: Vec<_> = flags.into_iter().filter(|d| d.racial || books.contains(d.book.as_str())).collect();
+    for (k, v) in flag_defects {
+        index.index_defects.entry(k).or_default().extend(v);
+    }
+    for d in &flags {
+        let category = d.category.to_ascii_uppercase();
+        for pair in [(category.clone(), d.key.clone()), (category, d.name.to_ascii_uppercase())] {
+            // A keyed racial row answers to its key alone (`internal_flag.rs`): its bare name stays another
+            // row's (`Special Ability|Crush` is `ce_abilities_race.lst:2344`, not the dragon's crush).
+            if pair.1 != d.key && (d.named_by_key_only() || index.by_cat_name.contains_key(&pair)) {
+                continue;
+            }
+            match index.by_cat_key.get(&pair) {
+                None => {
+                    index.by_cat_key.insert(pair, d.id.clone());
+                }
+                Some(first) if *first != d.id => {
+                    index.index_defects.entry("internal-flag-pair-shared".into()).or_default().push(format!("{}: {}|{} (resolves to {first})", d.id, pair.0, pair.1));
+                }
+                Some(_) => {}
+            }
+        }
+    }
+    index.internal_flags = flags;
     index.records = records;
     index.filled_pools = pool_pick::filled_pools(tree, &index);
+    // A flag row's own variables fold as a record's do (`Damage Reduction / Magic`'s `DragonDR`). Read after
+    // the filled pools: a flag fills no variable pool here (its rule keeps the pool offer it had).
+    for d in &index.internal_flags.clone() {
+        for row in d.closure.rows.iter().filter(|row| row.row.is_some_and(|rr| d.closure.own_rows.contains(&rr))) {
+            index_own_variables(&mut index, &d.id, row, &None);
+        }
+    }
     (index, closures)
 }
 
@@ -882,6 +1221,11 @@ pub struct Run {
     pub tokens: TokenCensus,
     pub defects: BTreeMap<String, Vec<String>>,
     pub report: Report,
+    /// SD-43 E3.14: pool -> member filter, for the granted pools whose grants carry no `offers`
+    /// (`pool_link::pool_member_filters`); written as `_pool_members.json` when not empty.
+    pub pool_members: BTreeMap<String, pool_link::PoolMembers>,
+    /// The renamed records' old ids ([`CorpusIndex::id_aliases`]), written as `_id_aliases.json` when not empty.
+    pub id_aliases: BTreeMap<String, String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -1354,6 +1698,8 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
                 defects.entry("companion-mod-race-unresolved".into()).or_default().push(format!("{}: role {} ({cite})", d.id, d.role));
                 continue;
             };
+            // The row's gate reads the master's variable by name (`gate()`): its table is written whoever declares it.
+            var_names.entry(ctx::var_id(&d.master_var)).or_insert_with(|| d.master_var.clone());
             let mut c = convert::convert_record(tree, index, &d.record(), &d.closure);
             if !c.refusals.is_empty() {
                 let r: Vec<String> = c.refusals.iter().cloned().collect();
@@ -1397,6 +1743,46 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
             files.insert(rule_file_rel(&d.book, companion_mod::COMPANION_MOD_KIND, &d.id), rules);
         }
     }
+    // A bare `CATEGORY:Internal` row an automatic grant names converts as one rule
+    // (`internal_flag.rs`). No inventory unit is added: the record count does not move.
+    for d in &index.internal_flags {
+        let cite = tree.cite(d.row);
+        let rel = rule_file_rel(&d.book, internal_flag::INTERNAL_FLAG_KIND, &d.id);
+        let c = convert::convert_record(tree, index, &d.record(), &d.closure);
+        if !c.refusals.is_empty() || c.rules.is_empty() || files.contains_key(&rel) {
+            defects.entry("internal-flag-unconverted".into()).or_default().push(format!("{}: refused {:?}, {} rule(s), path taken {} ({cite})", d.id, c.refusals, c.rules.len(), files.contains_key(&rel)));
+            continue;
+        }
+        for (k, v) in c.defects {
+            defects.entry(k).or_default().extend(v);
+        }
+        for (target, grant) in c.grants_out {
+            grants_out.entry(target).or_default().push(grant);
+        }
+        // A creature's racial-traits row (`internal_flag.rs`) declares and raises variables.
+        var_names.extend(c.var_names);
+        for (id, label) in c.var_labels {
+            var_labels.entry(id).or_insert(label);
+        }
+        for (id, name) in c.var_declares {
+            declares.entry(id).or_insert_with(|| (name, BTreeSet::new())).1.insert(d.id.clone());
+        }
+        // A variable the row raises holds for whoever holds the row, as PCGen totals a variable's
+        // bonuses with no `DEFINE` held (the gold dragon's `DragonAgeCategory`, whose `DEFINE`s sit
+        // on age templates a character of the race does not hold): the row declares it too.
+        for (id, name, contrib) in c.var_contribs {
+            declares.entry(id.clone()).or_insert_with(|| (name.clone(), BTreeSet::new())).1.insert(d.id.clone());
+            contribs.entry(id).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.automatic_grants {
+            automatic_grants.entry(target).or_default().push(grant);
+        }
+        option_rows.extend(d.closure.own_rows.iter().copied());
+        // `ABILITYCATEGORY:Internal VISIBLE:NO`: a flag is held silently, never printed; a racial
+        // special ability prints as its row says (`InternalFlagDecl::holds_silently`).
+        let silent = d.holds_silently();
+        files.insert(rel, c.rules.into_iter().map(|rule| SheetRule { print: rule.print && !silent, ..rule }).collect());
+    }
     // D3: every class-selection record gets the class principal it stands for.
     for r in &index.records {
         if r.class_selection_of.is_none() {
@@ -1422,6 +1808,32 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     // SD-36 F4pre (FS-21): every other pick into a child ability category, and every domain
     // count, as a converted choice over the members (`pool_link::link_pool_choices`).
     pool_link::link_pool_choices(&category_views, &mut files);
+    // The always-held global's rows in a book no record of it stands for: one always-held record
+    // per such book, with its declarations, contributions and grants (`always_held.rs`).
+    let global_grants = always_held::global_grants(tree);
+    for gb in always_held::convert_uncovered_global_rows(tree, index, &global_grants) {
+        let id = gb.rule.id.clone();
+        let rel = rule_file_rel(&gb.rule.provenance.book, "ability", &id);
+        if files.contains_key(&rel) {
+            defects.entry("unresolved-references".into()).or_default().push(format!("{id}: a converted global collides with {rel}"));
+            continue;
+        }
+        let c = gb.converted;
+        var_names.extend(c.var_names);
+        for (vid, label) in c.var_labels {
+            var_labels.entry(vid).or_insert(label);
+        }
+        for (vid, name) in c.var_declares {
+            declares.entry(vid).or_insert_with(|| (name, BTreeSet::new())).1.insert(id.clone());
+        }
+        for (vid, name, contrib) in c.var_contribs {
+            contribs.entry(vid).or_insert_with(|| (name, Vec::new())).1.push(contrib);
+        }
+        for (target, grant) in c.grants_out {
+            grants_out.entry(target).or_default().push(grant);
+        }
+        files.insert(rel, vec![gb.rule]);
+    }
     // Attach grant edges to the principal rule of each target.
     for rules in files.values_mut() {
         if let Some(first) = rules.first_mut()
@@ -1451,7 +1863,7 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     let defective = attest::defective_records(&defects, &grants_out);
     attest::attest_class_closures(&mut files, &defective);
     // D7: the global abilities every character holds unconditionally (`always_held.rs`).
-    let (_, unresolved_globals) = always_held::mark_always_held(tree, &mut files, index, &always_held::global_grants(tree));
+    let (_, unresolved_globals) = always_held::mark_always_held(tree, &mut files, index, &global_grants);
     // SD-37 E7.1: a Starfinder global no population record stands for (`Default`) converts as one
     // always-held record carrying its variable bookkeeping (`always_held::convert_unconverted_globals`).
     // No inventory unit is added: the record count does not move.
@@ -1533,7 +1945,17 @@ pub fn run(tree: &PinnedTree, index: &CorpusIndex, closures: &[Closure]) -> Run 
     report.rules_written = files.values().map(|v| v.len()).sum();
     report.var_tables = vars.len();
     report.refused_by_token_type = refused.by_token_type.clone();
-    Run { files, vars, var_names, refused, tokens: census, defects, report }
+    let mut decls = pool_link::category_declarations(tree);
+    let identifier = |key: &String| codex::rules_core::codex_neutral_name::identifier_of(key);
+    pool_link::alias_renamed_category_names(
+        &mut decls,
+        index.renamed_spellings.iter().flat_map(|(key, spellings)| spellings.iter().map(move |spelling| (identifier(key), ctx::slug(spelling)))),
+    );
+    pool_link::neutralize_category_tags(&mut decls, &renamed_by_joined_name(index));
+    let ability_rows = tree.files.iter().filter(|f| !f.is_pfs && f.family == closure::FileFamily::Ability).flat_map(|f| f.lines.iter().map(String::as_str));
+    pool_link::read_internal_choosers_through(ability_rows, &mut decls, &files);
+    let pool_members = pool_link::pool_member_filters(&decls, |parent, key| ctx::resolve_rule_in(tree, index, parent, key), &files);
+    Run { files, vars, var_names, refused, tokens: census, defects, report, pool_members, id_aliases: index.id_aliases.clone() }
 }
 
 // ---- output -----------------------------------------------------------------------------------
@@ -1607,6 +2029,12 @@ pub fn render(run: &Run) -> BTreeMap<String, Vec<u8>> {
         out.insert(format!("_defects/{kind}.json"), json_colon_escaped(lines));
     }
     out.insert("_report.json".into(), json_colon_escaped(&run.report));
+    if !run.pool_members.is_empty() {
+        out.insert("_pool_members.json".into(), json_colon_escaped(&run.pool_members));
+    }
+    if !run.id_aliases.is_empty() {
+        out.insert(RENAMED_IDS_FILE.into(), json_colon_escaped(&run.id_aliases));
+    }
     out
 }
 
@@ -1770,6 +2198,64 @@ fn waive_automatic_grant_prerequisites(applies: &Applies, grants: &[Grant]) -> A
 }
 
 #[cfg(test)]
+mod added_inventory_tests {
+    use super::*;
+
+    fn unit(id: &str, book: &str) -> serde_json::Value {
+        serde_json::json!({"id": id, "book": book, "kind": "skill", "name": id, "corpus_key": null,
+                           "source_file": null, "source_line": null, "type_facet": null})
+    }
+
+    /// A scratch repo holding the frozen file and (when `added` is `Some`) the added file.
+    fn repo(tag: &str, added: Option<Vec<serde_json::Value>>) -> PathBuf {
+        let dir = std::env::temp_dir().join(format!("added-inventory-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("docs")).unwrap();
+        let frozen = serde_json::json!({"units": [unit("held:skill:a", "held"), unit("held:skill:b", "held")]});
+        std::fs::write(dir.join(WORK_INVENTORY.pathfinder_1e.unwrap()), frozen.to_string()).unwrap();
+        if let Some(units) = added {
+            let file = serde_json::json!({"books": [], "units": units});
+            std::fs::write(dir.join(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), file.to_string()).unwrap();
+        }
+        dir
+    }
+
+    fn ids(inv: &InventoryFile) -> Vec<&str> {
+        inv.units.iter().map(|u| u.id.as_str()).collect()
+    }
+
+    #[test]
+    fn an_empty_added_inventory_leaves_the_frozen_units_as_they_are() {
+        let inv = read_inventory(&repo("empty", Some(vec![])), GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b"]);
+    }
+
+    #[test]
+    fn an_added_books_units_come_after_every_frozen_unit() {
+        let dir = repo("one", Some(vec![unit("new:skill:c", "new")]));
+        let inv = read_inventory(&dir, GameSystem::Pathfinder1e).unwrap();
+        assert_eq!(ids(&inv), ["held:skill:a", "held:skill:b", "new:skill:c"]);
+    }
+
+    #[test]
+    fn an_added_unit_of_a_frozen_book_or_a_present_id_is_refused() {
+        let err = read_inventory(&repo("frozen-book", Some(vec![unit("held:skill:z", "held")])), GameSystem::Pathfinder1e)
+            .err()
+            .unwrap();
+        assert!(err.contains("held:skill:z") && err.contains("already holds"), "{err}");
+        let twice = vec![unit("new:skill:c", "new"), unit("new:skill:c", "new")];
+        let err = read_inventory(&repo("twice", Some(twice)), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains("already present"), "{err}");
+    }
+
+    #[test]
+    fn a_missing_added_inventory_is_an_error_naming_it() {
+        let err = read_inventory(&repo("missing", None), GameSystem::Pathfinder1e).err().unwrap();
+        assert!(err.contains(ADDED_WORK_INVENTORY.books(GameSystem::Pathfinder1e)[0]), "{err}");
+    }
+}
+
+#[cfg(test)]
 mod check_tests {
     use super::*;
 
@@ -1791,6 +2277,8 @@ mod check_tests {
             tokens: TokenCensus::default(),
             defects: BTreeMap::new(),
             report: Report::default(),
+            pool_members: BTreeMap::new(),
+            id_aliases: BTreeMap::new(),
         };
         // Never created, never written to -- `read_output` treats a missing directory as empty,
         // exactly like a fresh checkout before the first `sheet_rule_convert` run.
@@ -1824,7 +2312,11 @@ pub fn convert_one_for(repo: &Path, system: GameSystem, unit_id: &str) -> Result
     let tree = PinnedTree::load_for(system, &closure::corpus_root())?;
     let records = load_population(repo, &tree)?;
     let (index, closures) = build_index(&tree, records);
-    let pos = index.records.iter().position(|r| r.id == unit_id).ok_or_else(|| format!("no unit {unit_id}"))?;
+    let pos = index
+        .records
+        .iter()
+        .position(|r| r.id == unit_id || index.renamed_from.get(&r.id).is_some_and(|old| old == unit_id))
+        .ok_or_else(|| format!("no unit {unit_id}"))?;
     let mut c = convert::convert_record(&tree, &index, &index.records[pos], &closures[pos]);
     // D3: a class-selection record also yields its class principal (printed with the rules).
     if let Some(selection) = c.rules.first().cloned()
@@ -1938,7 +2430,52 @@ mod term_level_refusal_gate {
             }
         }
         // Re-derive with: `python3 -c "import json; tokens=json.load(open('data/sheet_rules/_tokens.json')); refused={e['id'] for e in json.load(open('data/sheet_rules/_refused.json'))['entries']}; degraded=[e for e in tokens['entries'] if e.get('degradations') and e['id'] not in refused]; print(len(degraded))"` for record count, and the loop above (without `numbered.truncate`) for the line count.
-        assert_eq!(degraded.len(), 424, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
+        // 424 -> 422 (SD-43 E3.29): Blood God Disciple ~ Rage Power and Plant Master ~ Plant Focus read their repaired pool lines.
+        // 422 -> 375: 47 records whose only degraded token was an identifier redacted whole (a counter, a
+        // pool category name, a type tag, a record name) convert it now that it keeps a neutral name.
+        // 375 -> 350 (the load-gate and feat-count lowering): 25 records (16 class features, 6 feats, an ability, a companion,
+        // a race trait) whose only degraded token was a load gate (`PREVAR*:ENCUMBERANCE`) or a
+        // `COUNT[FEATTYPE=...]` term convert it now; no record became degraded.
+        // 350 -> 346: the four Ring of Wizardry records (I-IV) convert their spell-cast multiplier now.
+        // 346 -> 347: the Adventurer's Armory 2 Heavy Lifter template joins the package degraded.
+        // 347 -> 348: technology_guide's Laser Sight firearm special quality joins degraded: its `SPROP` formula is
+        // refused, the words print.
+        // 348 -> 349: monster_hunters_handbook's Psychodermist ~ Discern Death joins degraded: its `DESC`
+        // formula names `Occultist`, which no `DEFINE` states; the words print.
+        // 349 -> 350: animal_archive's Sure-Footed joins degraded: its `PRELEGSGTEQ` gate has no mapping; the
+        // words print.
+        // 350 -> 369: advanced_class_origins's 19 records join degraded, the words print: 13 traits whose
+        // `PREREGION` gate has no mapping; 3 records with a malformed formula (Bloodrager Bloodline Feat ~
+        // Iron Will, Shaman Spirit ~ Mammoth, the Greenskin Stalker trait); 2 bloodlines (Black Blood, Kyton)
+        // naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states; Skald
+        // Versatile Performance ~ Dance reading `SKILL.<name>.MISC`.
+        // 369 -> 370: occult_origins's Quell Energy spell joins degraded: its `DESC` formula is refused by the
+        // parser (malformed), the words print.
+        // 370 -> 372: haunted_heroes_handbook's two records join degraded, the words print: the Possessed Hand
+        // feat (its `BONUS:COMBAT` formula is refused by the parser, malformed) and Rivethun Spirit Channeler ~
+        // Wisdom (its `BONUS:STAT` targets `BASESPELLSTAT;Class` and `BASESPELLKNOWNSTAT;Class` have no mapping).
+        // 372 -> 380: heroes_of_golarion's eight records join degraded, the words print: the Medusa and Sphinx
+        // bloodlines (naming `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells`, which no `DEFINE` states), Shaman
+        // Spirit ~ Frost (a malformed formula), three movement records reading `MOVEBASE` (Horse and Lion major
+        // aspects, Monkey's Paws), and Recall Ammunition and Sword's Shadow (an unmapped `PREATT` gate).
+        // 380 -> 378: Recall Ammunition and Sword's Shadow leave: Pathfinder `PREATT` converts to a base-attack floor.
+        // 378 -> 456: blood_of_the_beast's 78 records join degraded, the words print (69 class features, 7 traits,
+        // a feat, a companion; by degradation: 56 Expanded Versatility rows reading `SKILL.<name>.MISC`, 10 malformed
+        // formulas, 7 traits gated by `PREREGION`, 2 unmapped `PRESIZEGT` gates, 4 identifiers no `DEFINE` states --
+        // `Bloodrager_CF_BloodlinePowers`/`_BloodlineSpells` (Naga bloodline), `DruidLevel`, `HP` -- and one `BONUS:LOADMULT`).
+        // 456 -> 433: the gate heads `PREREGION` (20 records), `PRESIZEGT` (2) and `PRELEGSGTEQ` (Sure-Footed) have
+        // mapping rows (CODEX-160); `jq .degraded_records data/sheet_rules/_report.json`.
+        // 433 -> 439 with the STC-50 batch 1 books (J1); 439 -> 537 with batch 2 (J2).
+        // 537 -> 476 with batch 3 (J3): 74 seekers_of_secrets `ioun_resonant_*` modifiers leave (the record name with a
+        // colon is no longer read as a token, J2's fix round, whose converter output was not regenerated) and 13
+        // records join (12 of the batch 3 books, core_rulebook Survival through a batch 3 `.MOD` reading `SKILL.<name>.MISC`).
+        // 476 -> 481 with batch 4 (J4): `degraded_by_token_type` of `_report.json` moves `FORMULA:malformed` 117 -> 121 and
+        // `SPELLS (PI-redacted token)` 78 -> 79 (this test's failing run).
+        // 481 -> 459 (land of batches 2 to 4): the 22 guide_to_the_river_kingdoms templates leave degraded, their
+        // `SUBREGION` now reads under the REGION metadata row (`unmapped:SUBREGION` 22 in `_report.json` before).
+        // 539 -> 535 (big join fix round 4, b587c43fb1): the four second_darkness monster lines leave degraded,
+        // `FAVCLASS` has a Metadata row; `jq .degraded_records data/sheet_rules/_report.json`.
+        assert_eq!(degraded.len(), 535, "degraded-record count moved -- re-derive and update this pin (command in the doc comment)");
         let numbered_count = numbered.len();
         still_refused.truncate(10);
         missing.truncate(10);
@@ -1950,7 +2487,31 @@ mod term_level_refusal_gate {
         // each, Hellknight Signifer, Red Mantis Assassin (both printings) and Cyphermage
         // (`inner_sea_magic`) +1 each. Their degradation (`BONUS:[redacted PI]`, a redacted
         // DEFINE) is unchanged.
-        assert_eq!(numbered_count, 636, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
+        // 636 -> 635 (SD-43 E3.29, operator ruling A): Plant Master ~ Plant Focus is no longer degraded (its glued
+        // `-1PRECLASS` is split), so its `plant_master_plant_focus` pool line leaves this count.
+        // 635 -> 558: the 47 records that left the degraded count above (their redacted identifier keeps a
+        // neutral name and converts) take their 77 numbered lines with them.
+        // 558 -> 575 (the Pathfinder spell-table lowering): degraded class records keep their newly lowered `CAST:` / `KNOWN:`
+        // spell-table rows (+18); the 25 records that left the degraded count take their 1 numbered line with them.
+        // 575 -> 489 (a `.MOD` row the shipped list already holds is read once): 86 lines that were a
+        // second copy of a line of the same record (78 in class features, 8 in spells) go; the set of
+        // distinct numbered lines of every degraded record is unchanged.
+        // 489 -> 495: advanced_class_origins's degraded records hold 6 numbered lines: Black Blood and Kyton
+        // Bloodline 1 each, Skald Versatile Performance ~ Dance 2 (#bonus0, #bonus1), the Cultist Lineage trait 1,
+        // the Scion of the Shory trait 1 (#spell0_message).
+        // 495 -> 497: haunted_heroes_handbook's two degraded records add 2 numbered lines (this test's own
+        // failing-run output), among them the Possessed Hand feat's #bonus1.
+        // 497 -> 501: heroes_of_golarion's degraded records add 4 numbered lines (this test's own failing-run
+        // output): the Medusa and Sphinx bloodlines 1 each, Shifter Aspect ~ Lion (Major) #bonus0, Monkey's Paws 1.
+        // 501 -> 573: blood_of_the_beast's 78 degraded records hold 72 numbered lines (class features 57, the
+        // companion 8, feats 4, traits 3; the loop above over `data/sheet_rules/blood_of_the_beast`).
+        // 573 -> 564: the 23 records that left the degraded count (CODEX-160's mapping rows) take their 9 numbered
+        // lines with them (this test's own failing-run output).
+        // 564 -> 569: the STC-50 batch 1 degraded records (J1, this test's own failing-run output); 569 -> 570 batch 2 (J2);
+        // 570 -> 576 batch 3 (J3, this test's own failing-run output).
+        // 672 -> 617 (big join fix round 4, b587c43fb1): the four second_darkness monster records that left the
+        // degraded count above (`FAVCLASS` has a row) take their 55 numbered lines with them (this test's own failing-run output).
+        assert_eq!(numbered_count, 617, "numbered-lines-inside-a-degraded-record count moved (CONV-05 baseline) -- re-derive and update this pin, or investigate if it jumped unexpectedly: sample {numbered:?}");
     }
 
     /// The report's own sums: a degraded record is a CONVERTED record, and the per-shape
@@ -2016,7 +2577,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }
@@ -2128,7 +2689,7 @@ mod term_level_refusal_gate {
                     continue;
                 }
                 if path.extension().is_none_or(|e| e != "json")
-                    || path.file_name().is_some_and(|n| n == "LICENSE.json")
+                    || path.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json")
                 {
                     continue;
                 }
@@ -2197,5 +2758,165 @@ mod term_level_refusal_gate {
              VISIBLE:NO still print (hidden copy rows in the corpus: {hidden_copies}; not held by \
              the package under their own id: {not_in_package}). First offenders: {printing:?}"
         );
+    }
+}
+
+#[cfg(test)]
+mod codex_id_row_key_tests {
+    use super::*;
+
+    /// UP p.23, `up_abilities_race.lst:341`: Xeph Explorer is gated `PREABILITY` on `Xeph ~ Burst`
+    /// (`KEY:Xeph ~ Burst`, `:337`), whose corpus `data.key` is its codex id. The gate resolves to
+    /// that record, never a `MissingRule` the engine reads as never met.
+    #[test]
+    #[ignore = "slow"]
+    fn a_row_key_names_the_codex_id_keyed_record() {
+        let (converted, _) = convert_one(&repo_root(), "ultimate_psionics:monster_ability:xeph_explorer").expect("Xeph Explorer converts");
+        let json = serde_json::to_string(&converted.rules).expect("rules serialize");
+        assert!(!json.contains("\"name\":\"Xeph ~ Burst\""), "Xeph ~ Burst is still a MissingRule: {json}");
+        assert!(json.contains("\"Rule\":\"ultimate_psionics:monster_ability:xeph_burst\""), "the gate names xeph_burst: {json}");
+    }
+}
+
+#[cfg(test)]
+mod plain_target_tests {
+    use super::*;
+
+    fn record_at(id: &str, key: &str, rel_path: &str, line: usize) -> RecordRef {
+        RecordRef {
+            id: id.into(),
+            book: "test".into(),
+            kind: "ability".into(),
+            name: key.into(),
+            key: key.into(),
+            category: String::new(),
+            type_facet: String::new(),
+            rel_path: rel_path.into(),
+            line,
+            shipped_tokens: None,
+            prerequisites: Vec::new(),
+            copy_base_key: None,
+            license_pi: false,
+            pi_fields: Vec::new(),
+            description: None,
+            class_name: None,
+            class_selection_of: None,
+            joined: true,
+        }
+    }
+
+    /// A record converted from a `.MOD` row starts from the plain row it modifies only when no
+    /// record holds that row and no other record is converted from a `.MOD` row of it.
+    #[test]
+    fn a_mod_record_starts_from_its_plain_row_only_as_its_one_claimant() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x_abilities_race.lst", vec!["Racial Traits ~ Human\tCATEGORY:Internal\tTEMPLATE:Race ~ Human", "Default\tCATEGORY:Internal", "Held\tCATEGORY:Internal"]),
+            (
+                "x_abilities_globalvar.lst",
+                vec![
+                    "CATEGORY=Internal|Racial Traits ~ Human.MOD\tDEFINE:A|0",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:B|0",
+                    "CATEGORY=Internal|Default.MOD\tDEFINE:C|0",
+                    "CATEGORY=Internal|Held.MOD\tDEFINE:D|0",
+                ],
+            ),
+        ]);
+        let records = vec![
+            record_at("t:ability:racial_traits_human", "Racial Traits ~ Human", "x_abilities_globalvar.lst", 1),
+            record_at("t:ability:default", "Default", "x_abilities_globalvar.lst", 2),
+            record_at("u:ability:default", "Default", "x_abilities_globalvar.lst", 3),
+            record_at("t:ability:held_mod", "Held", "x_abilities_globalvar.lst", 4),
+            record_at("t:ability:held", "Held", "x_abilities_race.lst", 3),
+        ];
+        let cites: Vec<Option<String>> = plain_targets_of_mod_records(&tree, &records).into_iter().map(|t| t.map(|(p, l)| format!("{p}:{l}"))).collect();
+        assert_eq!(cites, [Some("x_abilities_race.lst:1".to_string()), None, None, None, None]);
+    }
+}
+
+/// A record whose own row declares its name product identity (`NAMEISPI:YES`) converts under a
+/// neutral id and file name, the slug of its neutral name; another printing of the same object
+/// takes the same slug, and the old `kind:slug` maps to it. A record whose name is not declared
+/// keeps its id.
+#[cfg(test)]
+mod renamed_id_tests {
+    use super::*;
+
+    fn record(id: &str, book: &str, name: &str, rel_path: &str, line: usize) -> RecordRef {
+        RecordRef {
+            id: id.into(),
+            book: book.into(),
+            kind: "deity".into(),
+            name: name.into(),
+            key: name.into(),
+            category: String::new(),
+            type_facet: String::new(),
+            rel_path: rel_path.into(),
+            line,
+            shipped_tokens: None,
+            prerequisites: Vec::new(),
+            copy_base_key: None,
+            license_pi: false,
+            pi_fields: Vec::new(),
+            description: None,
+            class_name: None,
+            class_selection_of: None,
+            joined: true,
+        }
+    }
+
+    #[test]
+    fn a_rule_from_a_nameispi_row_has_a_neutral_id_and_file_name() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x_deities.lst", vec!["Source God\tNAMEISPI:YES\tALIGN:LE", "Plain God\tALIGN:NG"]),
+            ("y_deities.lst", vec!["Source God\tALIGN:LE"]),
+        ]);
+        let records = vec![
+            record("book_a:deity:source_god", "book_a", "Source God", "x_deities.lst", 1),
+            record("book_a:deity:plain_god", "book_a", "Plain God", "x_deities.lst", 2),
+            record("book_b:deity:source_god", "book_b", "Source God", "y_deities.lst", 1),
+        ];
+        let (index, _) = build_index(&tree, records);
+        let ids: Vec<&str> = index.records.iter().map(|r| r.id.as_str()).collect();
+        let new = "codex_named_unit_deity_book_a_x_deities_lst_1";
+        assert_eq!(ids, [format!("book_a:deity:{new}").as_str(), "book_a:deity:plain_god", format!("book_b:deity:{new}").as_str()]);
+        assert_eq!(rule_file_rel("book_a", "deity", ids[0]), format!("book_a/deity/{new}.json"));
+        assert_eq!(index.id_aliases.get(&renamed_id_key("deity", "source_god")).map(String::as_str), Some(new));
+        assert_eq!(index.renamed_from.get(ids[2]).map(String::as_str), Some("book_b:deity:source_god"));
+        assert!(index.id_aliases.values().all(|slug| !slug.contains("source")), "{:?}", index.id_aliases);
+    }
+}
+
+#[cfg(test)]
+mod internal_flag_variable_tests {
+    use super::*;
+    use codex::rules_core::sheet_rule::{Expr, ProseFamily, ProsePiece};
+
+    /// A flag row's own variable is read off its own rows, as a record's is (`ce_abilities_race.lst:1256`,
+    /// `Damage Reduction / Magic`: `DEFINE:DragonDR|0`, `BONUS:VAR|DragonDR|5*...`, `DR:DragonDR`): the DR
+    /// line's number is the row's bonus, not the `DEFINE`'s seed of 0.
+    #[test]
+    fn a_flag_rows_own_variable_is_its_own_bonus_not_its_seed() {
+        let tree = closure::tests::tree_from_lines(vec![
+            ("x/b1_races.lst", vec!["Dragon (Gold)\tABILITY:Internal|AUTOMATIC|True Dragon Defaults"]),
+            (
+                "x/ce_abilities_race.lst",
+                vec![
+                    "True Dragon Defaults\tCATEGORY:Internal\tABILITY:Internal|AUTOMATIC|Damage Reduction / Magic",
+                    "Damage Reduction / Magic\tCATEGORY:Internal\tDEFINE:DragonDR|0\tBONUS:VAR|DragonDR|20\tDR:DragonDR/Magic",
+                ],
+            ),
+        ]);
+        let (index, _) = build_index(&tree, Vec::new());
+        let flag = index.internal_flags.iter().find(|d| d.name == "Damage Reduction / Magic").unwrap_or_else(|| panic!("the flag row is scanned: {:?} {:?}", index.internal_flags.iter().map(|d| &d.name).collect::<Vec<_>>(), index.index_defects));
+        let converted = convert::convert_record(&tree, &index, &flag.record(), &flag.closure);
+        let slots: Vec<&Expr> = converted
+            .rules
+            .iter()
+            .flat_map(|rule| &rule.prose)
+            .filter(|segment| segment.family == ProseFamily::StatBlock("DR".into()))
+            .flat_map(|segment| &segment.pieces)
+            .filter_map(|piece| if let ProsePiece::Slot(expr) = piece { Some(expr) } else { None })
+            .collect();
+        assert_eq!(slots, [&Expr::Const(20)], "{:?}", converted.rules);
     }
 }

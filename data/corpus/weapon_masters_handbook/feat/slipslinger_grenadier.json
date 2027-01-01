@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Slipslinger Grenadier",
+    "category": "Combat",
+    "name": "Slipslinger Grenadier",
+    "description": "You can hurl splash weapons with your sling. While using Slipslinger Style, as a standard action you can use a sling to hurl an alchemical splash weapon, treating it as a sling bullet for the purpose of drawing and loading it into your sling. Your sling deals its normal weapon damage, plus the loaded splash weapon's effect or damage. This extra damage is not multiplied on a critical hit. Special: This feat cannot be used with alchemists' bombs.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Warslinger",
+      "PREABILITY:2,CATEGORY=FEAT,Slipslinger Style,Throw Anything",
+      "PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (sling)],[PREABILITY:1,CATEGORY=Special Ability,TYPE.WeaponTrainingThrown]",
+      "PRETEXT:Prerequisites: Slipslinger Style, Throw Anything, Weapon Focus (sling) or weapon training (thrown) class feature, warslinger racial traitARG."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 25,
+    "record_key": "Slipslinger Grenadier"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

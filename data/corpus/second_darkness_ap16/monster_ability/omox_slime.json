@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:54Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Omox Slime",
+    "delivery": "Supernatural",
+    "description": "Omoxes can throw compacted balls of ooze. These blasts of slime have a range increment of 20 feet and deal 1d6+6 points of damage.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap16:monster_ability:omox_slime",
+    "name": "Omox Slime",
+    "owners": [
+      "second_darkness_ap16:monster:demon_omox"
+    ],
+    "rename": null,
+    "source_page": "p.84",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_abilities_race.lst",
+    "sha256": "cbedb465a8709cf79dc233dc1dbee40188caf316bdfa9052e4be350c06518497",
+    "line": 18,
+    "record_key": "Omox Slime"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

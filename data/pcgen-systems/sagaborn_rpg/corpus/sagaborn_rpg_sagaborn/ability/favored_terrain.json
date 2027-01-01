@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Ranger ~ Favored Terrain",
+    "name": "Favored Terrain",
+    "description": "A ranger picks a type of terrain that he has become an expert in. When he is in the favored terrain, he leaves no tracks and gains +2 to initiative and survival skill checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger ~ Favored Terrain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Ranger Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Pool_FavoredTerrain|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A ranger picks a type of terrain that he has become an expert in. When he is in the favored terrain, he leaves no tracks and gains +2 to initiative and survival skill checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Pool_FavoredTerrain|1+(RangerLVL>=8)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 205,
+    "record_key": "Ranger ~ Favored Terrain"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

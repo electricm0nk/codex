@@ -14,7 +14,7 @@ sources:
 
 ## Purpose
 
-This source STC converts [GE-00 — Program Governance and Scope](../../plans/spec-domains/GE-00-program-governance-and-scope.md) into actionable technical requirements.
+This source STC converts GE-00 — Program Governance and Scope (`../../plans/spec-domains/GE-00-program-governance-and-scope.md`, not in this repo) into actionable technical requirements.
 
 GE-00 exists to prevent Codex from becoming any of the following:
 
@@ -78,13 +78,13 @@ This slice is narrow enough to finish but broad enough to test PCC loading, LST 
 
 This source STC has been built out into these program artifacts:
 
-- [Program Doctrine and Scope Charter](../../doctrine/program-doctrine-and-scope-charter.md)
-- [Documentation Control Plane](../../doctrine/documentation-control-plane.md)
-- [Quality Gate Policy](../../doctrine/quality-gate-policy.md)
-- [Decision Record Scaffold](../../doctrine/decisions/README.md)
-- [Decision Record Template](../../doctrine/decisions/ADR-0000-template.md)
-- [PF1 Core Rulebook Human Fighter Level 1 Pilot Slice Charter](../../plans/pilot-slices/pf1-crb-human-fighter-level1-charter.md)
-- [Source STC Template](../templates/GE-XX-source-stc-template.md)
+- Program Doctrine and Scope Charter (`../../doctrine/program-doctrine-and-scope-charter.md`, not in this repo)
+- Documentation Control Plane (`../../doctrine/documentation-control-plane.md`, not in this repo)
+- Quality Gate Policy (`../../doctrine/quality-gate-policy.md`, not in this repo)
+- Decision Record Scaffold (`../../doctrine/decisions/README.md`, not in this repo)
+- Decision Record Template (`../../doctrine/decisions/ADR-0000-template.md`, not in this repo)
+- PF1 Core Rulebook Human Fighter Level 1 Pilot Slice Charter (`../../plans/pilot-slices/pf1-crb-human-fighter-level1-charter.md`, not in this repo)
+- Source STC Template (`../templates/GE-XX-source-stc-template.md`, not in this repo)
 
 ## Exit statement
 

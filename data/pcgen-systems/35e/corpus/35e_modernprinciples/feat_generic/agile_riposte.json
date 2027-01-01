@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Agile Riposte",
+    "name": "Agile Riposte",
+    "description": "The character's speed with weapons is like a serpent's strike. A single mistake is all the character needs to drive the point home.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dodge"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The character's speed with weapons is like a serpent's strike. A single mistake is all the character needs to drive the point home."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_feats.lst",
+    "sha256": "b7cf0a1c5c7b657aa52732a76f59634491825849b87c62d050e626b0153b1f66",
+    "line": 7,
+    "record_key": "Agile Riposte"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sidereal Arcana ~ The Stranger",
+    "name": "The Stranger",
+    "class": "Sidereal Arcana",
+    "description": "The stargazer learns to blend seamlessly into others' cultures. He can use cultural adaptation as a spell-like ability three times per day with a caster level equal to his character level. While under the effects of this ability, details of his body's appearance change as well, making him physically appear as the appropriate race or ethnicity (although his statistics do not change).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sidereal Arcana ~ The Stranger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SiderealArcana.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "The stargazer learns to blend seamlessly into others' cultures. He can use cultural adaptation as a spell-like ability three times per day with a caster level equal to his character level. While under the effects of this ability, details of his body's appearance change as well, making him physically appear as the appropriate race or ethnicity (although his statistics do not change)."
+      },
+      {
+        "key": "SPELLS",
+        "value": "Sidereal Arcana|TIMES=3|CASTERLEVEL=TL|Cultural Adaptation"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ui.lst",
+    "sha256": "ed99190703d917f7a40ac1092c74c4f04c4f6421069d6990ec77852dd0ba58e2",
+    "line": 31,
+    "record_key": "Sidereal Arcana ~ The Stranger"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

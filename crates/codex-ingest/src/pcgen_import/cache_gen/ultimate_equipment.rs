@@ -417,7 +417,7 @@ fn generate_equipment(
     // way to make their `record_key`s differ) that trips
     // `corpus_traps::audit_ingested_cache`'s `(book, kind_dir, record_key)`
     // uniqueness check when both live in one flat directory
-    // (`tests/v06_corpus_trap_report.rs`'s
+    // (`tests/corpus_trap_report_matches_baseline.rs`'s
     // `no_two_ingested_records_share_a_record_key`, `Severity::Defect`).
     // That check does a two-level, non-recursive `read_dir` walk, so
     // CRB's nested equipmods are already structurally invisible to it --

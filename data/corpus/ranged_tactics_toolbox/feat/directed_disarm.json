@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "FirstMothersFangCombatFeat"
+    ],
+    "key": "Directed Disarm",
+    "category": "Combat",
+    "name": "Directed Disarm",
+    "description": "A weapon you pull from one enemy's grip flies toward another enemy. When you successfully disarm an opponent, the disarmed weapon lands up to 15 feet away from its wielder, in the direction you choose. You can make a ranged attack as an immediate action with the disarmed weapon against another opponent, if the disarmed weapon is light or one-handed. If not a thrown weapon, you take a -4 penalty on the attack roll. You take a -4 penalty on your attack roll if you do not have a free hand.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Combat Expertise,Improved Disarm,Greater Disarm",
+      "PREMULT:1,[PRESTAT:1,INT=13],[PREVARGTEQ:CombatFeatIntRequirement,13]",
+      "PRETEXT:Int 13, Combat Expertise, Greater Disarm, Improved Disarm, base attack bonus +11.",
+      "PRETOTALAB:11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 17,
+    "record_key": "Directed Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

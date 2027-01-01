@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Transference",
+    "name": "Metamagic / Transference",
+    "description": "You have learned how to transfer magic to others. (6 CP).  Some possible effects here include - Grant (+0 SL) allows you to lend someone else one of your prepared or spontaneous spells (chosen at the time you grant it) to use when they need it. You may not regain the slot until it's used. &nl; Giveaway (+1 SL) allows you to hand over control and concentration on a spell to another character aftercasting it. &nl; Sharing (+2 SL) allows you to use a spell with a range of self-only on another friendly character. &nl; True Grant (+3 SL) allows spells to originate from another character who is both within the caster's line of sight and the spell's basic range (120 feet minimum). &nl; Great Grant (+4 SL) allows spells to originate from anybody the caster is in mental contact with. &nl; Grand Blessing (+6 SL) allows you to grant a spell to someone else and still regain it normally. Unfortunately, no one recipient can carry more than (Con) levels of imbued spells, the limit includes the +6 spell levels, and the spells dissipate in a week. Most people can only carry one spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Transference"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Transference"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned how to transfer magic to others."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Some possible effects here include - Grant (+0 SL) allows you to lend someone else one of your prepared or spontaneous spells (chosen at the time you grant it) to use when they need it. You may not regain the slot until it's used. &nl; Giveaway (+1 SL) allows you to hand over control and concentration on a spell to another character aftercasting it. &nl; Sharing (+2 SL) allows you to use a spell with a range of self-only on another friendly character. &nl; True Grant (+3 SL) allows spells to originate from another character who is both within the caster's line of sight and the spell's basic range (120 feet minimum). &nl; Great Grant (+4 SL) allows spells to originate from anybody the caster is in mental contact with. &nl; Grand Blessing (+6 SL) allows you to grant a spell to someone else and still regain it normally. Unfortunately, no one recipient can carry more than (Con) levels of imbued spells, the limit includes the +6 spell levels, and the spells dissipate in a week. Most people can only carry one spell."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 18,
+    "record_key": "Metamagic ~ Transference"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37)"
       },
       {
         "key": "NAMEISPI",
@@ -38,27 +38,27 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Weapon and Armor Proficiency|PRECLASS:1,Fighter=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Duelist Stance|PRECLASS:1,Fighter=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Duelist Training|PRECLASS:1,Fighter=5"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Lepidstadt Thrust|PRECLASS:1,Fighter=9"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Science of the Blade|PRECLASS:1,Fighter=13"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Fighter Class Feature|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_combat_isc_abilities_class_lst_37) ~ Surgical Strike|PRECLASS:1,Fighter=17"
       },
       {
         "key": "COST",

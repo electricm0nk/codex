@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sheet-abilities-starfinder-class-features-pick-one",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.mc/smoke/sheet-abilities-starfinder-class-features-pick-one.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nClass Features\n2 racial stat bonus: 1 of 1 spent, 0 remainingGear boost: 0 of 1 spent, 1 remainingHuman variant ability: 1 of 1 spent, 0 remainingPrimary fighting style: 0 of 1 spent, 1 remainingSoldier archetype: 1 of 1 spent, 0 remaining\n\nAVAILABLE\n\n\n Qualified\n\nBlitz\nprimary_fighting_styl",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6mc-4g8Tff/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "b461a378-fb03-4a39-912c-07dea25beff0"
+      ],
+      "deleted": [
+        "b461a378-fb03-4a39-912c-07dea25beff0"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "choices-starfinder-soldier-change-fighting-style",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.mc/smoke/choices-starfinder-soldier-change-fighting-style.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nSaved feats, spells and gear: Energy Armor Class (EAC) 16 · Kinetic Armor Class (KAC) 19 · Credits remaining 2045 · Bulk carried 4\n\nFeats, spells and gear\n\nClass, race and theme choices\n+2 Racial Stat Bonus — adjusts ability scores\n\nHuman — adjusts ability scores\n\nSoldier\n\nGear Boost\n\nPrimar",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6mc-4g8Tff/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "710ede0a-4633-4c0c-9ecc-e9700f2f1292"
+      ],
+      "deleted": [
+        "710ede0a-4633-4c0c-9ecc-e9700f2f1292"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "choices-starfinder-technomancer-type-a-science-field",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.mc/smoke/choices-starfinder-technomancer-type-a-science-field.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Technomancer\nStarfinder · Android (Dex)\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nSaved feats, spells and gear: Energy Armor Class (EAC) 18 · Kinetic Armor Class (KAC) 19 · Credits remaining 5350 · Bulk carried 1\n\nFeats, spells and gear\n\nClass, race and theme choices\nAndroid — adjusts ability scores\n\nUPGRADE SLOT\n\nAnother Field Of Biological Science\n\nTHEME KN",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6mc-4g8Tff/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "9afb4575-1ae5-4ca5-9ced-b5d0c560afd0"
+      ],
+      "deleted": [
+        "9afb4575-1ae5-4ca5-9ced-b5d0c560afd0"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "open-starfinder-sheet",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.mc/smoke/open-starfinder-sheet.png",
+    "rendered_excerpt": "☰ Menu\nSF Smoke Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nCLASS\n\nSoldier\t1\nABILITY SCORES\n\nScore\tModifier\nStrength\t16\t+3\nDexterity\t14\t+2\nConstitution\t12\t+1\nIntelligence\t11\t+0\nWisdom\t10\t+0\nCharisma\t10\t+0\nSTAMINA, HIT POINTS AND RESOLVE\n\nStamina Points\t8\nHit Points\t11\nResolve Points\t4\nARMOR CLASS\n\nEnergy Armor Class (EAC)\t12\nKinetic Armor Class (KAC",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6mc-4g8Tff/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "d0fd269f-62bc-433d-9362-abf3f9f9239b"
+      ],
+      "deleted": [
+        "d0fd269f-62bc-433d-9362-abf3f9f9239b"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

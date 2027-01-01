@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "AASTARSHIP_LB",
+    "name": "Starship",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AASTARSHIP_LB"
+      },
+      {
+        "key": "SPROP",
+        "value": "Defense: %|sDefense"
+      },
+      {
+        "key": "SPROP",
+        "value": "Flat-footed Defense: %|sDefenseFlat"
+      },
+      {
+        "key": "SPROP",
+        "value": "Autopilot Defense: %|sDefenseAuto"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hardness: %|sHard"
+      },
+      {
+        "key": "SPROP",
+        "value": "Hit Dice: %d% (% hp)|sHDpre|sHDpost|sHDpre*sHDpost"
+      },
+      {
+        "key": "SPROP",
+        "value": "Initiative Modifier: +%|sInit"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pilot's Class Bonus:+%|sPilotCB"
+      },
+      {
+        "key": "SPROP",
+        "value": "Pilot's Dex Modifier: +%|sPilotDEX"
+      },
+      {
+        "key": "SPROP",
+        "value": "Gunner's Attack Bonus: +%|sGunnerAB|PREMULT:2,[PREVARGTEQ:sGunnerAB,1],[PREVARLTEQ:sGunnerAB,5]"
+      },
+      {
+        "key": "SPROP",
+        "value": "Gunner's Attack Bonus: -|sGunnerAB|PREVAREQ:sGunnerAB,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Gunner's Attack Bonus: +%/+%|sGunnerAB|sGunnerAB-5|PREVARGTEQ:sGunnerAB,6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size: Huge (-2 size)|PREVAREQ:sSize,6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size: Gargantuan (-4 size)|PREVAREQ:sSize,7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Size: Colossal (-8 size)|PREVAREQ:sSize,8"
+      },
+      {
+        "key": "SPROP",
+        "value": "Tactical Speed: % ft. (%sq)|sTacSpeed*500|sTacSpeed"
+      },
+      {
+        "key": "SPROP",
+        "value": "Length: % feet|sLength"
+      },
+      {
+        "key": "SPROP",
+        "value": "Weight: %,000 lb.|sWeight"
+      },
+      {
+        "key": "SPROP",
+        "value": "Targeting System Bonus: -|PREVAREQ:sTargetingSB,0"
+      },
+      {
+        "key": "SPROP",
+        "value": "Targeting System Bonus: +%|sTargetingSB|PREVARGTEQ:sTargetingSB,1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Crew:% (trained +4)|sCrewNUM|PREVAREQ:sCrewTrain,4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Crew:% (Ace +12)|sCrewNUM|PREVAREQ:sCrewTrain,12"
+      },
+      {
+        "key": "SPROP",
+        "value": "Passenger Capacity: %|sPass"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cargo Capacity: %,000 lb.|sCargo"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grapple Modifier: +%|sGrapple"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 17,
+    "record_key": "AASTARSHIP_LB"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:29Z",
+  "data": {
+    "key": "Animal Growth",
+    "name": "Animal Growth",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class.Hidden"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Growth (Sp)|PREVAREQ:AnimalGrowthTimes,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Animal Growth (Sp) (3/day)|PREVAREQ:AnimalGrowthTimes,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalGrowthTimes|0"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Class|TIMES=AnimalGrowthTimes|CASTERLEVEL=10+var(\"CL=Animal Champion\")|Animal Growth"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger/quintranger_abilities_class.lst",
+    "sha256": "9f73acfc63d11a7b05453028d98f444032111968fda59acb7bf11a0044251f90",
+    "line": 13,
+    "record_key": "Animal Growth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

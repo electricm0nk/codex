@@ -1,0 +1,2 @@
+not-run: verify.sh every stage but slow, attempt 2, at 09a51b70b5, started 1796406421
+done: RESULT PASS, 50 of 50 stages (every stage but slow), ended 1796412985, 6564 s (the run's own retro event, duration_seconds); log verify_attempt2.log; stage logs /tmp/codex-verify-IY8n3D

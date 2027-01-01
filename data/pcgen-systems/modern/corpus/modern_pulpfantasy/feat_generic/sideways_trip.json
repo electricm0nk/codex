@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Sideways Trip",
+    "name": "Sideways Trip",
+    "description": "You're adept at putting your foot in the way of someone who's in a hurry",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Improved Trip"
+      },
+      {
+        "key": "DESC",
+        "value": "You're adept at putting your foot in the way of someone who's in a hurry"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats.lst",
+    "sha256": "1b32cb0f9c50653c3ad96e273c8e1589198ea4b0ddbdaadbe2c16a38c75c5485",
+    "line": 94,
+    "record_key": "Sideways Trip"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Slaughter ~ Deadly Touch",
+    "name": "Deadly Touch",
+    "description": "%1 hp/day, Will DC %2 for half dmg",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Slaughter ~ Deadly Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeadlyTouchHP|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeadlyTouchLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeadlyTouchDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 hp/day, Will DC %2 for half dmg|DeadlyTouchHP|DeadlyTouchDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeadlyTouchHP|DeadlyTouchLVL*max(CHA,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeadlyTouchDC|10+(PaladinLVL/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 96,
+    "record_key": "Paladin of Slaughter ~ Deadly Touch"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,143 @@
+{
+  "campaign": "Serpent's Skull Player's Guide",
+  "generated_by": "scripts/book_lane.py",
+  "id": "serpents_skull_players_guide",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "sspg_abilities.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "sspg_equip_general.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "language": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "serpents_skull_players_guide:language:polyglot"
+        ]
+      },
+      "files": [
+        "sspg_languages.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "serpents_skull_players_guide:skill:knowledge_geography_mwangi_expanse",
+          "serpents_skull_players_guide:skill:knowledge_history_mwangi_expanse",
+          "serpents_skull_players_guide:skill:knowledge_local_sargava",
+          "serpents_skull_players_guide:skill:knowledge_nature_jungle",
+          "serpents_skull_players_guide:skill:survival_find_food"
+        ]
+      },
+      "files": [
+        "sspg_skills.lst"
+      ],
+      "held": 0,
+      "pcgen": 5
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "sspg_abilities.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 19,
+    "records_redacted": 10,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/serpents_skull/players_guide",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 89,
+        "date": "2010-08"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 61,
+        "code": "SSPG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 71,
+        "code": "SSPG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 71
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 67
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id serpents_skull_players_guide --pcgen-path pathfinder/paizo/adventure_path/serpents_skull/players_guide (after the join's generators), then check",
+      "what": "language: 1 unit(s) not made in the lane",
+      "where": "data/corpus/serpents_skull_players_guide/language/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id serpents_skull_players_guide --pcgen-path pathfinder/paizo/adventure_path/serpents_skull/players_guide (after the join's generators), then check",
+      "what": "skill: 5 unit(s) not made in the lane",
+      "where": "data/corpus/serpents_skull_players_guide/skill/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/serpents_skull/players_guide\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/serpents_skull/players_guide/*.pcc"
+    }
+  ]
+}

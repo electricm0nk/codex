@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Silver Champion ~ Drake Mount",
+    "name": "Drake Mount",
+    "class": "Paladin",
+    "description": "A silver champion gains a drake companion. If the drake companion is at least one size larger than the silver champion, it gains the mount drake power as a bonus power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silver Champion ~ Drake Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SilverChampionMountBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DrakeCompanionChargeLVL_Paladin|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A silver champion gains a drake companion. If the drake companion is at least one size larger than the silver champion, it gains the mount drake power as a bonus power."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Companion ~ Drake Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilTimes|-1|PREVARGTEQ:PaladinLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilTimes|-1|PREVARGTEQ:PaladinLVL,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilTimes|-1|PREVARGTEQ:PaladinLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SilverChampionMountBonus|1|PREMULT:1,[PREMULT:2,[PRESIZELTEQ:T],[PREVARGTEQ:PaladinLVL,5]],[PREMULT:2,[PRESIZEEQ:S],[PREVARGTEQ:PaladinLVL,9]],[PREMULT:2,[PRESIZEEQ:M],[PREVARGTEQ:PaladinLVL,13]],[PREMULT:2,[PRESIZEEQ:L],[PREVARGTEQ:PaladinLVL,17]]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL|DrakeCompanionChargeLVL_Paladin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DrakeCompanionChargeLVL_Paladin|PaladinLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Drake Companion|RACESUBTYPE=DrakeCompanionBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 319,
+    "record_key": "Silver Champion ~ Drake Mount"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

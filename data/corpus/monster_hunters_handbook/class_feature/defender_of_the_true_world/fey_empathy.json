@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Defender of the True World ~ Fey Empathy",
+    "name": "Fey Empathy",
+    "class": "Druid",
+    "description": "A defender of the true world gains a +%1 competence bonus on Bluff, Diplomacy, and Intimidate checks when interacting with fey creatures.|FeyEmpathyBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Defender of the True World ~ Fey Empathy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.DefenderOfTheTrueWorldClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FeyEmpathyBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "DESC",
+        "value": "A defender of the true world gains a +%1 competence bonus on Bluff, Diplomacy, and Intimidate checks when interacting with fey creatures.|FeyEmpathyBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FeyEmpathyBonus|min(7,2+DruidLVL/4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Bluff=Interacting with Fey,Diplomacy=Interacting with Fey,Intimidate=Interacting with Fey|FeyEmpathyBonus|TYPE=Competence"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 75,
+    "record_key": "Defender of the True World ~ Fey Empathy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

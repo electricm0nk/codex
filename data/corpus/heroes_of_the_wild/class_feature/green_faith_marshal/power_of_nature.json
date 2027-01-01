@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Green Faith Marshal ~ Power of Nature",
+    "name": "Power of Nature",
+    "class": "Inquisitor",
+    "description": "The Green Faith marshal gains one domain selected from the animal and terrain domains. The 1st- though 6th- level bonus spells from this domain are added to the Green Faith marshal's spell list [This last NOT IMPLEMENTED].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Green Faith Marshal ~ Power of Nature"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Inquisitor Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPowerTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainAbilityTriggerLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The Green Faith marshal gains one domain selected from the animal and terrain domains. The 1st- though 6th- level bonus spells from this domain are added to the Green Faith marshal's spell list [This last NOT IMPLEMENTED]."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Green Faith Marshal Domain|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPowerTimes|3+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainAbilityTriggerLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLVL|InquisitorLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.141"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_wild/hotw_abilities_class.lst",
+    "sha256": "303ab8e203e396f23ff43a38e8c341fc97df07e0518204570c6c5025aa13b165",
+    "line": 50,
+    "record_key": "Green Faith Marshal ~ Power of Nature"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Khlor",
+    "name": "Khlor",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Evil,Law,Terror,War|PREALIGN:LN,LE,NE"
+      },
+      {
+        "key": "DESC",
+        "value": "Lesser Deity"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|A jade eye or a steel gauntlet grasping a circlet of thorns."
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Ash Knight, Dread Tyrant, Exhalted Orator, Jade Eye, Lord of Iron Rings, Toothgrinder."
+      },
+      {
+        "key": "FACT",
+        "value": "Worshippers|Tyrants, demagogues, ruthless lords, warriors, merchants, bigots, agitators, inquisitors, and fanatics."
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Diadamon"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Longsword"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ],
+    "description": "Lesser Deity"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_deity.lst",
+    "sha256": "19b0d2a507d7d28c4248b8432920d39c304f90d8569efee5a8bfccc0716f05f5",
+    "line": 41,
+    "record_key": "Khlor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

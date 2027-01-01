@@ -10,8 +10,7 @@
 
 use crate::rules_core::rules_catalog::RuleSetId;
 /// The 8 canonical PF1 arcane/divine spell schools that appear in the
-/// real `apg_spells` corpus (widened from the SD-22 bootstrap's
-/// 3-school subset to the full set actually present — see
+/// real `apg_spells` corpus (widened from the bootstrap's 3-school subset to the full set actually present — see
 /// `rules_catalog::crb::spell_list::Pf1SchoolId` for CRB's own, separately
 /// maintained copy of this enum).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
@@ -89,6 +88,14 @@ pub struct SpellListEntry {
     /// 6.5); `false` when it is only the base record's short summary, or
     /// when `description` is `None`.
     pub full_text: bool,
+    /// The record's `DOMAINS:` entries (see `crb::spell_list::SpellDomainLevel`). Empty, and
+    /// absent from the package row, for a record with no `DOMAINS:` token.
+    #[serde(
+        default,
+        skip_serializing_if = "<[_]>::is_empty",
+        deserialize_with = "crate::rules_core::rules_data_package::leak_slice"
+    )]
+    pub domains: &'static [crate::rules_core::rules_catalog::crb::spell_list::SpellDomainLevel],
 }
 pub static SPELL_LIST: crate::rules_core::rules_catalog::Table<SpellListEntry> =
     crate::rules_core::rules_catalog::Table::new("apg/spell_list/SPELL_LIST");

@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Guardian",
+    "name": "Guardian",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "Cast abjuration spells at +1 caster level."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Guardian=1|Sacred Watch|Guardian=2|Shield Other|Guardian=3|Magic Circle against Chaos,Magic Circle against Evil,Magic Circle against Good,Magic Circle against Law|Guardian=4|Dimensional Anchor|Guardian=5|Hallow,Unhallow|Guardian=6|Primeval Seal|Guardian=7|Spell Turning|Guardian=8|Protection from Spells|Guardian=9|Immunity to Energy"
+      }
+    ],
+    "description": "Cast abjuration spells at +1 caster level."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 22,
+    "record_key": "Guardian"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

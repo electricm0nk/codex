@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Gaseous Form",
+    "name": "Gaseous Form",
+    "description": "Turns subject into translucent mist or wispy smoke and grants damage reduction 10/+1.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Willing corporeal creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 96,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Turns subject into translucent mist or wispy smoke and grants damage reduction 10/+1.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 158,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The subject and all her gear become insubstantial, misty (or smoky), and translucent. The subject gains damage reduction 10/+1. Her material armor (including natural armor) becomes worthless, though her size, Dexterity, deflection bonuses, and Defense bonuses from force armor (for example, from the mage armor spell) still apply. She becomes immune to poison and critical hits. She can't attack or cast spells with verbal, somatic, material, or focus components while in gaseous form. The subject loses supernatural abilities while in gaseous form. If she has a touch spell ready to use, it is discharged harmlessly when the spell takes effect. The gaseous subject can't run but she can fly (speed 10 feet, perfect maneuverability). She can pass through small holes or narrow openings, even mere cracks, with all she was wearing or holding in her hands, as long as the spell persists. She is subject to wind. She can't enter water or other liquid. Material Component: A bit of gauze or pinch of ash.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Willing corporeal creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Turns subject into translucent mist or wispy smoke and grants damage reduction 10/+1.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject and all her gear become insubstantial, misty (or smoky), and translucent. The subject gains damage reduction 10/+1. Her material armor (including natural armor) becomes worthless, though her size, Dexterity, deflection bonuses, and Defense bonuses from force armor (for example, from the mage armor spell) still apply. She becomes immune to poison and critical hits. She can't attack or cast spells with verbal, somatic, material, or focus components while in gaseous form. The subject loses supernatural abilities while in gaseous form. If she has a touch spell ready to use, it is discharged harmlessly when the spell takes effect. The gaseous subject can't run but she can fly (speed 10 feet, perfect maneuverability). She can pass through small holes or narrow openings, even mere cracks, with all she was wearing or holding in her hands, as long as the spell persists. She is subject to wind. She can't enter water or other liquid. Material Component: A bit of gauze or pinch of ash.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 19,
+    "record_key": "Gaseous Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

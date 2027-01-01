@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Bear's Endurance",
+    "name": "Bear's Endurance",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Bear's Endurance",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Witch=2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+    "sha256": "0ef2acffd3d78d081bf43a5fcf4067559f5289658a5cc2ad012710234933ba08",
+    "line": 1040,
+    "record_key": "Bear's Endurance.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

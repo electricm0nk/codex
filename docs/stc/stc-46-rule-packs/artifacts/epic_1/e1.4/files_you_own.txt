@@ -1,0 +1,27 @@
+ui-smoke (1)
+  apps/desktop/scripts/ui-smoke/spec.json
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (0)
+docs (18)
+  docs/retro/events/sd39-e2.mc.jsonl
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.4/full-suite-results.json
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.4/new-rows-runs.txt
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.4_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.MC/final-rows-results.json
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.MC/smoke52-results.json
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_2/E2.MC_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_5/E5.3_cycle_receipt.md
+  docs/stc/stc-39-ui-print-corrections/artifacts/epic_9/E9.6_logs/retro-summary.json
+  docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/C0_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+  docs/stc/stc-46-rule-packs/progress.md
+  docs/stc/stc-46-rule-packs/technical-design.md
+  docs/testing/ui-smoke-inventory.md
+total files: 19

@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Primordial Creature ~ Bonus Damage",
+    "delivery": "Extraordinary",
+    "description": "[NOT IMPLEMENTED] A primordial creature's damage dice for one primary natural weapon increases as if the creature were one size larger (if the creature has more than one primary attack, the increased damage is applied to the first attack type it has from this list: bite, claw, slam, gore, talon, sting).",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "monster_summoners_handbook:monster_ability:primordial_creature_bonus_damage",
+    "name": "Primordial Creature ~ Bonus Damage",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.19",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities_race.lst",
+    "sha256": "635d8a85af6b205653d55c67d57035d03ed1f6b955cdf572e4366aabe509bac1",
+    "line": 19,
+    "record_key": "Primordial Creature ~ Bonus Damage"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

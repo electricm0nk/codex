@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Vacuous Vessel",
+    "school": "Illusion",
+    "level": 0,
+    "description": "This spell makes a single bag, chest, sack, or other container look and feel empty. The container must be no larger than (CASTERLEVEL) cubic feet or the spell fails. Anyone peering into or reaching into the container must succeed at a Will save or perceive the container as being completely empty. All items within the container when the spell was cast are still present, but they can’t be noticed unless removed from the bagsuch as by someone who can perceive them, or who upends the container. Casting vacuous vessel on another container or placing a new item in the existing container immediately dismisses the currently active spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_spells.lst",
+    "sha256": "f64b6da4775990e66288b992be600e8483e295e872843661a9ca0e635a5af9df",
+    "line": 25,
+    "record_key": "Vacuous Vessel"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

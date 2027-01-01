@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Illusory Poison",
+    "school": "Illusion",
+    "level": 4,
+    "description": "You create a phantasm of an oily green phantasmal poison on the target weapon.[Phantasmal Poison - Type poison, injury; Save Fortitude DC as the spell; Frequency 1/round for 6 rounds; Effect 1d3 Str damage; Cure 1 save]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_spells.lst",
+    "sha256": "c20281a92fca4dab991482f0caf28b1e76d0981fcdc383d3a87ce3c74569bc0a",
+    "line": 8,
+    "record_key": "Illusory Poison"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

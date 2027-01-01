@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Kraken Caller ~ Bonus Languages",
+    "name": "Bonus Languages",
+    "class": "Druid",
+    "description": "[Partially Implemented] A kraken caller's bonus language options include Aquan instead of Sylvan. This ability alters the druid's bonus languages class feature.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kraken Caller ~ Bonus Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Druid Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "[Partially Implemented] A kraken caller's bonus language options include Aquan instead of Sylvan. This ability alters the druid's bonus languages class feature."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Kraken Caller Language"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities_class.lst",
+    "sha256": "68e6f2621d0c91d7971a2d9c793350776a3fbada32f2054758ae92a35c114b49",
+    "line": 63,
+    "record_key": "Kraken Caller ~ Bonus Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

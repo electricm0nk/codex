@@ -1,0 +1,1 @@
+{"var":"v4ec26f93fae08fe0","label":"Ranger Combat Style Elemental Allowed","declared_by":["disciples_doctrine:class_feature:default"],"contributions":[{"rule_id":"disciples_doctrine:class_feature:default","expr":{"Var":"v7ba0a5aa6292a7bf"},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities_class.lst:106"]}}

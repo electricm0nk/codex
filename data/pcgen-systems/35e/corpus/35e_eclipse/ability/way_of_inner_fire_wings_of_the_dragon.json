@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Inner Fire ~ Wings of the Dragon",
+    "name": "Way of Inner Fire / Wings of the Dragon",
+    "description": "(+6 CP, requires Ride the Dragon). The character adds a level 5 or 6 spell to his or her Ride the Dragon spell list. Wings of the Dragon may be taken repeatedly to gain additional spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Inner Fire ~ Wings of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1n"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofInnerFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Inner Fire ~ Ride the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Ride the Dragon). The character adds a level 5 or 6 spell to his or her Ride the Dragon spell list. Wings of the Dragon may be taken repeatedly to gain additional spells."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 459,
+    "record_key": "Way of Inner Fire ~ Wings of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

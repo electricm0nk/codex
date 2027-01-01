@@ -5,7 +5,7 @@ This v0.7 alpha release combines the work that landed across **two tranche cuts*
 - **tranche/6** — the v0.6 alpha cut that shipped the SD-22/23/24/25 bundles plus the early SD-27 ingestion work, all under the published tag `alpha-v0.6.<build>`. The release version stamped at publish time was `v0.6.120` because the tranche-base-7 advance was missed; this combined release-notes document reclassifies the substantive content as `v0.7` per the operator directive of 2026-08-01.
 - **tranche/7** — the SD-27 closure work, including the tranche/7-1 player-reachability extension that landed 2026-08-01.
 
-The version bump from 0.6 → 0.7 reflects the operator's tranche-promotion rule (`docs/release/SD-21/decisions.md §18`): the tranche digit advances by exactly 1 per tranche cut, so SD-27's closure on tranche/7 advances the digit from 6 to 7. The v0.6.120 publish at `5c432a1b` was a missed advance; this fix lands the 0.7.0 advance in the repo, retroactively matching the substantive content of the cut. SD-28/29/30 follow the same one-advance-per-tranche-cut rule (`v0.8.0` / `v0.9.0` / `v0.10.0`).
+The version bump from 0.6 → 0.7 reflects the operator's tranche-promotion rule (`docs/stc/stc-21/decisions.md §18`): the tranche digit advances by exactly 1 per tranche cut, so SD-27's closure on tranche/7 advances the digit from 6 to 7. The v0.6.120 publish at `5c432a1b` was a missed advance; this fix lands the 0.7.0 advance in the repo, retroactively matching the substantive content of the cut. SD-28/29/30 follow the same one-advance-per-tranche-cut rule (`v0.8.0` / `v0.9.0` / `v0.10.0`).
 
 The bundle landmass covers SD-22 (Content-Source Ingest for APG + ACG + Bestiary 1 + DM Toolkit), SD-23 (Character-Mutation + Wired-Integration), SD-24 (Beta-Readiness + Multiclass), SD-25 (UI-Evaluation Defect Closure + Hub-of-Hubs Refactor + PCGen Runner + Ingest Diagnostic Sketch), and SD-27 (Future-State Book Content Ingestion for Advanced Race Guide + Pathfinder Unchained + Shape B v1 schema extension retro-fitted to the four already-ingested books).
 
@@ -42,12 +42,12 @@ The bundle landmass covers SD-22 (Content-Source Ingest for APG + ACG + Bestiary
 
 The full defect-by-defect enumeration for this combined release lives in:
 
-- `docs/release/SD-22/artifacts/cycles/` (SD-22 closures)
-- `docs/release/SD-23-character-mutation-and-wired-integration/artifacts/cycles/` (SD-23 closures)
-- `docs/release/SD-24-beta-readiness-and-multiclass/artifacts/cycles/` (SD-24 closures)
-- `docs/release/SD-25-ui-evaluation-defect-closure/cycles/` (SD-25 closures)
-- `docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/artifacts/cycles/` (SD-26 closures)
-- `docs/release/SD-27-future-state-book-content-ingestion/artifacts/cycles/` (SD-27 closures)
+- `docs/stc/stc-22/artifacts/cycles/` (SD-22 closures)
+- `docs/stc/stc-23-character-mutation-and-wired-integration/artifacts/cycles/` (SD-23 closures)
+- `docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/cycles/` (SD-24 closures)
+- `docs/stc/stc-25-ui-evaluation-defect-closure/cycles/` (SD-25 closures)
+- `docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/artifacts/cycles/` (SD-26 closures)
+- `docs/stc/stc-27-future-state-book-content-ingestion/artifacts/cycles/` (SD-27 closures)
 
 Headline items:
 
@@ -57,26 +57,26 @@ Headline items:
 
 ## Operational Notes
 
-- **Branch policy.** Single shared `tranche/6` branch for the v0.6 alpha cut; single shared `tranche/7` branch for the SD-27 closure. Per-tranche cuts from `develop` per the standing doctrine. No per-slice branches for these cuts (the alpha-bar and SD-27 closure were treated as single-batch drops per `docs/release/v0.6/release-swarm.md` §2 and `docs/release/SD-27-future-state-book-content-ingestion/loop-instruction.md`).
+- **Branch policy.** Single shared `tranche/6` branch for the v0.6 alpha cut; single shared `tranche/7` branch for the SD-27 closure. Per-tranche cuts from `develop` per the standing doctrine. No per-slice branches for these cuts (the alpha-bar and SD-27 closure were treated as single-batch drops per `docs/release/v0.6/release-swarm.md` §2 and `docs/stc/stc-27-future-state-book-content-ingestion/loop-instruction.md`).
 - **Commit serialization** (tranche/6 only — not enforced on tranche/7): teammates announce "committing" to the lead, commit, announce "done"; the lead arbitrates. Long `cargo test` runs are likewise announced so the frontend build and backend test loop don't thrash the same target dir.
-- **Wired-integration four-check audit** is load-bearing in the swarm report at §1.5, §4.4, and §7.1 (tranche/6) and in `docs/release/SD-27-future-state-book-content-ingestion/artifacts/` (tranche/7). Only the per-cycle receipt ceremony was waived for the tranche/6 swarm, per the doctrine's own waiver mechanism.
-- **Tranche promotion rule** (per `docs/release/SD-21/decisions.md §18`): the tranche digit advances by exactly 1 per `tranche/N` cut. SD-22/23/24/25 → tranche/5.* (no advance), v0.6 alpha cut → tranche/6 (advance to digit 6), SD-27 closure → tranche/7 (advance to digit 7 — this release). SD-28 → v0.8, SD-29 → v0.9, SD-30 → v0.10.
-- **Build version scheme** is `<major>.<tranche-base>.<build>` (per `docs/release/SD-21/decisions.md §18`); the repo files `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`, `apps/desktop/src-tauri/Cargo.toml` and the workflow stamp `publish-tester-release.yml` are kept in lockstep by `src/sd21/buildVersionTriple.test.ts`.
+- **Wired-integration four-check audit** is load-bearing in the swarm report at §1.5, §4.4, and §7.1 (tranche/6) and in `docs/stc/stc-27-future-state-book-content-ingestion/artifacts/` (tranche/7). Only the per-cycle receipt ceremony was waived for the tranche/6 swarm, per the doctrine's own waiver mechanism.
+- **Tranche promotion rule** (per `docs/stc/stc-21/decisions.md §18`): the tranche digit advances by exactly 1 per `tranche/N` cut. SD-22/23/24/25 → tranche/5.* (no advance), v0.6 alpha cut → tranche/6 (advance to digit 6), SD-27 closure → tranche/7 (advance to digit 7 — this release). SD-28 → v0.8, SD-29 → v0.9, SD-30 → v0.10.
+- **Build version scheme** is `<major>.<tranche-base>.<build>` (per `docs/stc/stc-21/decisions.md §18`); the repo files `apps/desktop/package.json`, `apps/desktop/src-tauri/tauri.conf.json`, `apps/desktop/src-tauri/Cargo.toml` and the workflow stamp `publish-tester-release.yml` are kept in lockstep by `src/sd21/buildVersionTriple.test.ts`.
 
 ## Verification Evidence
 
 - **Alpha bar attestation:** `docs/release/v0.6/SWARM_REPORT.md` carries the QA engineer's per-acceptance-criterion attestation of all 6 alpha-bar criteria.
-- **SD-27 closure gate:** `docs/release/SD-27-future-state-book-content-ingestion/artifacts/epic_4/advanced_race_guide_parity-cycle_receipt.md` carries the per-book, per-content-kind reach verification.
-- **Tranche/7-1 reach gate:** `docs/release/SD-27-future-state-book-content-ingestion/artifacts/epic_5/` carries the player-reachability proof (`reach-gate`, `display-value`, `PCGen parity baseline`).
+- **SD-27 closure gate:** `docs/stc/stc-27-future-state-book-content-ingestion/artifacts/epic_4/advanced_race_guide_parity-cycle_receipt.md` carries the per-book, per-content-kind reach verification.
+- **Tranche/7-1 reach gate:** `docs/stc/stc-27-future-state-book-content-ingestion/artifacts/epic_5/` carries the player-reachability proof (`reach-gate`, `display-value`, `PCGen parity baseline`).
 - **`scripts/verify.sh --full`:** exit 0 at SD-27 closure (Phase 2) and at the v0.7 alpha cut. The verify script's run on the v0.7-cut commit produced 0 failures across core crate, desktop shell, frontend typecheck, frontend tests, wired-integration four-check audit, and the build-version triple consistency test.
 - **Build version triple consistency:** `apps/desktop/src/sd21/buildVersionTriple.test.ts` (and the SD-22 mirror at `apps/desktop/src/releaseChecks/buildVersionTriple.test.ts`) confirm `package.json` == `tauri.conf.json` == `Cargo.toml` == workflow-stamp prefix, all starting with `0.7.`.
 
 ## Known Issues
 
-- **PCGen parity rate is documented "match rate at the time of cycle close," not a required full match** (per `docs/release/SD-27-future-state-book-content-ingestion/decisions.md §10`). Inherited CG-03 (Human ability-modifier) is v0.6's lane, not this cycle's to fix.
+- **PCGen parity rate is documented "match rate at the time of cycle close," not a required full match** (per `docs/stc/stc-27-future-state-book-content-ingestion/decisions.md §10`). Inherited CG-03 (Human ability-modifier) is v0.6's lane, not this cycle's to fix.
 - **PCGen Gradle wrapper is not available on every host.** PR #356 + PR #357 added gradle-wrapper-runnability skip guards to the SD-26 pilot test, the SD-27 ARG/PU parity tests, and the v0.6 Wizard pilot test. The wrapper, runner script, and parser are still exercised end-to-end on any host where the PCGen checkout is available. A real failure of any of those components (script missing, normalizer non-zero exit, parseable-output contract violated) is still surfaced as a hard test failure.
 - **Tranche/6 (v0.6.120) reclassification:** the published GitHub release `alpha-v0.6.120-5c432a1b` carries the SD-21 release-notes body and the `v0.6.120` version stamp. Per the operator directive of 2026-08-01, the substantive content of that release should be reclassified as v0.7 (this document). GitHub Releases do not allow re-tagging; the durable record is the workflow's correct stamp going forward and the corrected body in `docs/release/v0.7/release-notes.md` (this file).
-- **Tranche/6 alpha bar is not a full readiness certification** — it's a tester-installable alpha. Tester-known issues are tracked in `docs/release/v0.6/risks-and-open-questions.md` and `docs/release/SD-27-future-state-book-content-ingestion/risks-and-open-questions.md`.
+- **Tranche/6 alpha bar is not a full readiness certification** — it's a tester-installable alpha. Tester-known issues are tracked in `docs/release/v0.6/risks-and-open-questions.md` and `docs/stc/stc-27-future-state-book-content-ingestion/risks-and-open-questions.md`.
 
 ## Update Eligibility
 
@@ -87,7 +87,7 @@ No changes to the update/install mechanism in this combined release — eligibil
 ## Appendix A — Detailed SD-27 release notes (tranche/7 content)
 
 The full SD-27 release notes follow verbatim from
-`docs/release/SD-27-future-state-book-content-ingestion/release-notes.md`.
+`docs/stc/stc-27-future-state-book-content-ingestion/release-notes.md`.
 Refer to that file for the most current version after any
 post-v0.7 amendments.
 

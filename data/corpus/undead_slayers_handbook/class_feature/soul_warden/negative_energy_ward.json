@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Soul Warden ~ Negative Energy Ward",
+    "name": "Negative Energy Ward",
+    "class": "Soul Warden",
+    "description": "Once per day a soul warden can ward a 15-foot-radius area centered on himself to protect it against undead incursions. Any undead creatures with fewer than %1 Hit Dice cannot enter the warded area. Undead with Hit Dice greater than or equal to %1 must attempt a Will save (DC %2) when entering the area. An undead that succeeds at its save is unharmed, and is immune to the soul warden's negative energy ward for 24 hours. Failure means the creature takes 3d6 points of positive energy damage when it enters the area and it becomes staggered for 1d4 rounds. Once placed, a negative energy ward cannot be moved. The ward lasts %1 minutes.|SoulWardenLVL|SoulWardenLVL+10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Negative Energy Ward"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day a soul warden can ward a 15-foot-radius area centered on himself to protect it against undead incursions. Any undead creatures with fewer than %1 Hit Dice cannot enter the warded area. Undead with Hit Dice greater than or equal to %1 must attempt a Will save (DC %2) when entering the area. An undead that succeeds at its save is unharmed, and is immune to the soul warden's negative energy ward for 24 hours. Failure means the creature takes 3d6 points of positive energy damage when it enters the area and it becomes staggered for 1d4 rounds. Once placed, a negative energy ward cannot be moved. The ward lasts %1 minutes.|SoulWardenLVL|SoulWardenLVL+10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 90,
+    "record_key": "Soul Warden ~ Negative Energy Ward"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

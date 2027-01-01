@@ -1,0 +1,39 @@
+#!/bin/bash
+# name-guard pre-push hook (installed by scripts/install_git_hooks.sh)
+# Guards only pushes to the ref globs in git config codex.guardedRefs (space separated, set by the installer);
+# any other ref, or no setting, passes at once.
+# Scans the commits the remote does not have yet (diff + messages) for a guarded word or a key shape.
+# Prints the commit prefix and the guard's line numbers (hash prefix only), never a hit's text.
+remote="$1"
+zero=0000000000000000000000000000000000000000
+guarded=$(git config --get codex.guardedRefs)
+top=$(git rev-parse --show-toplevel) || exit 1
+rc=0
+while read -r _ local_sha remote_ref remote_sha; do
+  hit=0; for g in $guarded; do case "$remote_ref" in $g) hit=1 ;; esac; done
+  [ $hit = 1 ] || continue
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" != "$zero" ] && git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    range=("$remote_sha..$local_sha")
+  else
+    range=("$local_sha" --not "--remotes=$remote")
+  fi
+  guard="$top/scripts/name_term_guard.py"
+  if [ ! -f "$guard" ]; then echo "pre-push: $guard missing; refusing the push to $remote_ref" >&2; exit 1; fi
+  for c in $(git rev-list "${range[@]}"); do
+    shown=$(git show --format=medium --first-parent -m "$c")
+    out=$(printf '%s\n' "$shown" | python3 "$guard" --scan-stdin --token-shapes \
+      ${NAME_TERM_HASHES:+--hashes "$NAME_TERM_HASHES"} 2>&1)
+    if [ $? -ne 0 ]; then
+      echo "pre-push REFUSED: commit ${c:0:10} holds a guarded word or key shape (amend it, do not push):" >&2
+      # name the file (nearest diff header above the line); never the line's text
+      echo "$out" | sed -n 's/^FAIL.* at stdin:\([0-9]*\)$/\1/p' | while read -r n; do
+        f=$(printf '%s\n' "$shown" | awk -v n="$n" 'NR>n{exit} /^\+\+\+ /{f=substr($0,7)} END{print f}')
+        echo "  ${f:-commit message}:diff-line $n" >&2
+      done
+      echo "$out" | grep '^FAIL' >&2
+      rc=1
+    fi
+  done
+done
+exit $rc

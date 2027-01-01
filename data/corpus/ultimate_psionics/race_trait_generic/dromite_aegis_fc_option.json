@@ -1,0 +1,87 @@
+{
+  "completeness": "full",
+  "data": {
+    "description": "Add +1/4 to the astral suit's armor bonus.",
+    "key": "Dromite Aegis FC Option",
+    "name": "Bonus Astral Suit AC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dromite Aegis FC Option"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.FavoredClassBonus.FavoredClassAegis"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Aegis"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Aegis=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dromite"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DromiteAegisFCCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1/4 to the astral suit's armor bonus."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dromite Aegis FC handler"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DromiteAegisFCCount|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.314"
+      }
+    ]
+  },
+  "ingested_at": "2026-12-17T14:40:10Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 392,
+    "path": "pathfinder/dreamscarred_press/ultimate_psionics/up_abilities_race.lst",
+    "record_key": "Dromite Aegis FC Option",
+    "sha256": "3368f2a5e87f65a202fb5dce31ecbe9bf6a0b8d0b715abc99d8233796131d9c7"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ]
+}

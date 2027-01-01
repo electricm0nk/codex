@@ -1,0 +1,72 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 40.0,
+    "description": null,
+    "key": "Madu (Steel)",
+    "name": "Madu (Steel)",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "1",
+          "TYPE=Armor"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Madu, steel"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "SHIELD|Madu"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shield.Light.Standard"
+      },
+      {
+        "key": "COST",
+        "value": "40"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      }
+    ],
+    "weight_lbs": 6.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/adventure_path/legacy_of_fire/players_guide/lofpg_equip_general.lst",
+    "record_key": "Madu (Steel)",
+    "sha256": "b8f6f5ca00250ce814908db96dc0bfd9914b903beb1682975ea875e22a40dabb"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

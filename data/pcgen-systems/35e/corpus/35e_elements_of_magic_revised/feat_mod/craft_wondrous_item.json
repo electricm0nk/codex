@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Craft Wondrous Item",
+    "name": "Craft Wondrous Item",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Craft Wondrous Item",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ItemCreation.Elements of Magic"
+      },
+      {
+        "key": "PRE",
+        "value": ".CLEAR"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRECLASS:1,SPELLCASTER.Arcane=3,SPELLCASTER.Divine=3],[PREMULT:2,[PREVARGTEQ:EOMCasterLevel,3],[PREABILITY:1,CATEGORY=FEAT,Craft Charged Item]]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_feats.lst",
+    "sha256": "52959a5109ae97998299524bb1acb733abf0001739f4db677b9b1805b00dc63b",
+    "line": 38,
+    "record_key": "CATEGORY=FEAT|Craft Wondrous Item.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

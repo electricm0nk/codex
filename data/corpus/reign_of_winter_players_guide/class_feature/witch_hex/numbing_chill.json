@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch Hex ~ Numbing Chill",
+    "name": "Numbing Chill",
+    "class": "Witch",
+    "description": "DC %1 |WitchHexDC_NumbingChill Whenever the winter witch casts a spell that deals cold damage, she can imbue the spell with a debilitating eldritch chill as a swift action. She chooses one of the spell's targets or a creature within the spell effect. If that creature takes cold damage from the spell, it must also succeed at a Fortitude save or take 1d4 points of Dexterity damage and be staggered for 1 round. The creature need only make this saving throw once per spell, even if the spell deals damage multiple times. If the target saves successfully, it is immune to this hex for 1 day. This is a cold effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch Hex ~ Numbing Chill"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.WitchHex.MajorHex.SpecialQuality"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WitchHexDC_NumbingChill|0"
+      },
+      {
+        "key": "DESC",
+        "value": "DC %1 |WitchHexDC_NumbingChill"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the winter witch casts a spell that deals cold damage, she can imbue the spell with a debilitating eldritch chill as a swift action. She chooses one of the spell's targets or a creature within the spell effect. If that creature takes cold damage from the spell, it must also succeed at a Fortitude save or take 1d4 points of Dexterity damage and be staggered for 1 round. The creature need only make this saving throw once per spell, even if the spell deals damage multiple times. If the target saves successfully, it is immune to this hex for 1 day. This is a cold effect."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Ability Focus|AUTOMATIC|Witch Hex ~ Numbing Chill"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_NumbingChill|WitchHexDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WitchHexDC_NumbingChill|2|PREABILITY:1,CATEGORY=FEAT,Ability Focus(Witch Hex ~ Numbing Chill)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/players_guide/rowpg_abilities_class.lst",
+    "sha256": "35de243179ae1e400fb7e541d1a04aaae611580cfbb587df79a0c3491afb5403",
+    "line": 70,
+    "record_key": "Witch Hex ~ Numbing Chill"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

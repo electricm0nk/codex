@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Tin Star",
+    "name": "Tin Star",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.196"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Tin"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 297,
+        "head": "CLASS:Tin Star",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Trustworthy"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Diplomacy=3,Investigate=3,Knowledge (Civics)=3"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 299,
+        "head": "CLASS:Tin Star",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|Diplomacy|Gather Information|Intimidate|Investigate|Knowledge (Behavioral Sciences)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Tactics)|Profession|Read/Write Language|Ride|Search|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot|Treat Injury"
+          }
+        ]
+      },
+      {
+        "line": 300,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Flash the Badge"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy|Reputation"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|Reputation"
+          }
+        ]
+      },
+      {
+        "line": 301,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Posse"
+          }
+        ]
+      },
+      {
+        "line": 302,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Tin Star Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 303,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Nonlethal Force"
+          }
+        ]
+      },
+      {
+        "line": 304,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Deputy"
+          }
+        ]
+      },
+      {
+        "line": 305,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Tin Star Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 306,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Discern Lie"
+          }
+        ]
+      },
+      {
+        "line": 307,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Watchful Eye"
+          }
+        ]
+      },
+      {
+        "line": 308,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Tin Star Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 309,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Inspire Posse"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_advanced.lst",
+    "sha256": "fc6f0bddb4d0e82e55059ce96addec37abbc71e64c8fd557d43e363c7c0a197b",
+    "line": 295,
+    "record_key": "Tin Star"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

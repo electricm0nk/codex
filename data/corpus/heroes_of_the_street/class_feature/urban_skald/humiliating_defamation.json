@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Urban Skald ~ Humiliating Defamation",
+    "name": "Humiliating Defamation",
+    "class": "Skald",
+    "description": "The urban skald can ostracize a foe. The song has one primary target, who the skald must see and name or describe. That target must attempt a Will save (DC %1). On a failed save, the primary target cannot benefit from any morale bonus or teamwork feats, cannot treat any creature as an ally, and must attempt to save against any spell cast on it (including harmless spells, even if it casts them on itself). These effects remain as long as the primary target can hear the skald and the skald maintains the performance. All other foes within 60 feet of the skald are secondary targets. Secondary targets must succeed at Will saves  (DC %1) or they cannot treat the primary target as an ally, and cannot target it with spells or abilities that are harmless. These effects remain as long as the secondary targets are within 60 feet of the skald and the skald maintains the performance. This is a sonic mind-affecting charm effect.|10+SkaldLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Urban Skald ~ Humiliating Defamation"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.UrbanSkaldClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "The urban skald can ostracize a foe. The song has one primary target, who the skald must see and name or describe. That target must attempt a Will save (DC %1). On a failed save, the primary target cannot benefit from any morale bonus or teamwork feats, cannot treat any creature as an ally, and must attempt to save against any spell cast on it (including harmless spells, even if it casts them on itself). These effects remain as long as the primary target can hear the skald and the skald maintains the performance. All other foes within 60 feet of the skald are secondary targets. Secondary targets must succeed at Will saves  (DC %1) or they cannot treat the primary target as an ally, and cannot target it with spells or abilities that are harmless. These effects remain as long as the secondary targets are within 60 feet of the skald and the skald maintains the performance. This is a sonic mind-affecting charm effect.|10+SkaldLVL/2+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 198,
+    "record_key": "Urban Skald ~ Humiliating Defamation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

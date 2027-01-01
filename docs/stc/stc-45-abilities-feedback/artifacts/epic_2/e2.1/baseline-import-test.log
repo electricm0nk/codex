@@ -1,0 +1,3 @@
+test character_hub::import_operator_file::import_operator_file_held_list ... FAILED
+thread 'character_hub::import_operator_file::import_operator_file_held_list' (2195273) panicked at src/import_operator_file.rs:36:5:
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1512 filtered out; finished in 53.76s

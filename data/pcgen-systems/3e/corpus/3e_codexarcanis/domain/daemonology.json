@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Daemonology",
+    "name": "Daemonology",
+    "raw_tokens": [
+      {
+        "key": "SAB",
+        "value": "Rebuke Demons and Devils %/day|RebukeDemon"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDemon|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDemon|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.179"
+      },
+      {
+        "key": "DESC",
+        "value": "Control or Rebuke demons and devils.  Domain spells only summon Fiendish creatures"
+      }
+    ],
+    "description": "Control or Rebuke demons and devils.  Domain spells only summon Fiendish creatures"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_domains.lst",
+    "sha256": "9a9b87f1ce1be01653137f25cbe4afa70d737e843dc75958313efbfe0ff4a4e4",
+    "line": 10,
+    "record_key": "Daemonology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

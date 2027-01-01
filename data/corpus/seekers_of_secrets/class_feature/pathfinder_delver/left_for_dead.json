@@ -1,0 +1,51 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Delver ~ Left for Dead",
+    "name": "Left for Dead",
+    "class": "Pathfinder Delver",
+    "description": "1/day, you can cheat death. If you would be killed by a melee attack, ranged attack, or an effect that requires a saving throw, you are instead reduced to -1 hit points and knocked unconscious, but are stable. You appear dead, but become conscious 1 minute later unless awakened sooner.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Delver ~ Left for Dead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day, you can cheat death. If you would be killed by a melee attack, ranged attack, or an effect that requires a saving throw, you are instead reduced to -1 hit points and knocked unconscious, but are stable. You appear dead, but become conscious 1 minute later unless awakened sooner."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 13,
+    "record_key": "Pathfinder Delver ~ Left for Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

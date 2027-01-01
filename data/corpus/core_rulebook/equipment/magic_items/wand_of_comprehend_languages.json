@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "You can understand the spoken words of creatures or read otherwise incomprehensible written messages.",
     "key": "Wand of Comprehend Languages",
-    "name": "Wand",
+    "name": "Wand of Comprehend Languages",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

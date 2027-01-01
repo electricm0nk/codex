@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sheet-abilities-starfinder-class-features-pick-one",
+    "status": "red",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.3/ui-smoke-red/sheet-abilities-starfinder-class-features-pick-one.FAILED.png",
+    "rendered_excerpt": "",
+    "reason": "target not found: 'Abilities (no element named 'Abilities')' at row step 5/11 (click \"Abilities\")",
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6_3-ANDNXj/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "0f68e6a6-d171-472d-ac24-e53d8b00b686"
+      ],
+      "deleted": [
+        "0f68e6a6-d171-472d-ac24-e53d8b00b686"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

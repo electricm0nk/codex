@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Field Agent Wayfinder Upgrade ~ Flask",
+    "name": "Flask",
+    "class": "Field Agent Wayfinder Upgrade",
+    "description": "A hidden compartment is carved into the wayfinder's casing, allowing a single potion, oil, or dose of poison to be hidden within. This substance can be retrieved with a swift action that doesn't provoke attacks of opportunity. Drinking the potion or applying the oil or poison still requires a standard action that provokes attacks of opportunity. The Pathfinder field agent gains a +2 bonus on Sleight of Hand checks made to oppose the Perception check of someone observing or frisking her to detect items in the hidden compartment.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Field Agent Wayfinder Upgrade ~ Flask"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Field Agent Wayfinder Upgrade.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A hidden compartment is carved into the wayfinder's casing, allowing a single potion, oil, or dose of poison to be hidden within. This substance can be retrieved with a swift action that doesn't provoke attacks of opportunity. Drinking the potion or applying the oil or poison still requires a standard action that provokes attacks of opportunity. The Pathfinder field agent gains a +2 bonus on Sleight of Hand checks made to oppose the Perception check of someone observing or frisking her to detect items in the hidden compartment."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_abilities_class.lst",
+    "sha256": "d3370606e8a9daa497193f55bcee0dad143c7dd46881e086a1c9bed99c155251",
+    "line": 35,
+    "record_key": "Field Agent Wayfinder Upgrade ~ Flask"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

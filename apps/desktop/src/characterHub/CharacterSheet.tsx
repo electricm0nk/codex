@@ -20,17 +20,12 @@ import {
 } from '../boundary/loadClassFeatureDescriptions';
 import { loadClassFeatureFeatBridgeDescriptions } from '../boundary/loadClassFeatureFeatBridgeDescriptions';
 import {
-  loadClassFeaturePoolOptions,
-  type ClassFeaturePoolOptionDto,
-} from '../boundary/loadClassFeaturePoolOptions';
-import {
   buildRacialTraitsSurface,
   type RacialTraitRow,
   type RacialTraitsSurface,
 } from './racialTraitsModel';
 import type { RaceSelectionResponse } from '../boundary/loadAlternateRacialTraits';
 import { buildWeaponsTabSurface, ABSENT as ABSENT_FACET, type WeaponRow } from './weaponsTabModel';
-import { buildSpellsPerDaySurface } from './spellsPerDayModel';
 import type {
   AbilityScoresDto,
   CorpusDerivedDto,
@@ -40,16 +35,20 @@ import type {
 import { buildAcBySourceRows, describeEncumbrance, effectiveMaxDexCap } from './encumbranceTabModel';
 import { levelUpCharacter } from '../boundary/levelUpCharacter';
 import { purchaseEquipment } from '../boundary/purchaseEquipment';
-import { PriceModeControl } from './PriceModeControl';
+import { MarketButton } from './MarketButton';
 import { PrintDialog } from './PrintDialog';
 import { PROGRESSION_DRAWER_CLOSED, ProgressionDrawer, ProgressionLedger, progressionDrawerReducer } from './ProgressionDrawer';
 import { CustomDialog } from './CustomDialog';
+import { MarkdownField } from '../editor/MarkdownField';
 import { CustomTab } from './CustomTab';
-import { EMPTY_CUSTOM, customIsEmpty, customOverrides, savedIntelligenceModifier, withCustomSkillPoints, sheetHitPoints, sheetLandSpeed, sheetSwimSpeed, sheetFlySpeed, withOverride, type CharacterCustom, type CustomOverrides } from './customModel';
+import { CustomItemsExchangeDialog } from './CustomItemsExchangeDialog';
+import { HouseRulesDialog } from './HouseRulesDialog';
+import { EMPTY_CUSTOM, customIsEmpty, customOverrides, savedIntelligenceModifier, withCustomSkillPoints, withFavoredSkillRanks, sheetHitPoints, sheetLandSpeed, sheetSwimSpeed, sheetFlySpeed, withOverride, type CharacterCustom, type CustomOverrides, type HpMethod } from './customModel';
 import { loadCharacterCustom, saveCharacterCustom } from '../boundary/characterCustom';
 import { DEFAULT_PRICE_MODE, type PriceMode } from './priceMode';
 import { attachEquipmentModifier } from '../boundary/attachEquipmentModifier';
-import { addSpellSelection } from '../boundary/addSpellSelection';
+import { addSpellSelection, type SpellWayInDto } from '../boundary/addSpellSelection';
+import { listProgressionLedger } from '../boundary/listProgressionLedger';
 import { recordAndPrepareSpellSelection } from '../boundary/recordAndPrepareSpellSelection';
 import { addFeatSelection } from '../boundary/addFeatSelection';
 import {
@@ -58,7 +57,7 @@ import {
   removeSpellSelection,
 } from '../boundary/removeSelection';
 import { addTraitSelection } from '../boundary/addTraitSelection';
-import { removeTraitSelection } from '../boundary/removeTraitSelection';
+import { addAbilitySelection, removeAbilitySelection, type AbilitySubTabId } from '../boundary/abilities';
 import { setEquipmentActiveState } from '../boundary/setEquipmentActiveState';
 import { listEquipment } from '../boundary/listEquipment';
 import { listSpells } from '../boundary/listSpells';
@@ -66,8 +65,15 @@ import { listFeats, listFeatsForCharacter } from '../boundary/listFeats';
 import { cloneCharacter } from '../boundary/cloneCharacter';
 import { recomputeCharacter, type RecomputedCharacterSnapshotDto } from '../boundary/recomputeCharacter';
 import { buildRecomputeCharacterRequest } from './characterHubRuntime';
-import type { RuleSetId } from './LandingScreen';
-import { blockedMessageFromDiagnostics, toCharacterMutationRefresh } from './characterSheetRefresh';
+import { ActionBanner, CAMPAIGN_MANAGER_ART, type RuleSetId } from './LandingScreen';
+import {
+  blockedMessageFromDiagnostics,
+  detailHoldsEngineRecordsFor,
+  publishOneRead,
+  toCharacterMutationRefresh,
+  toEngineRecords,
+  type EngineRecords,
+} from './characterSheetRefresh';
 import { resolveSpellRouting } from './spellRoutingModel';
 import { getHideUnmetFeats, setHideUnmetFeats } from '../settings/featPickerPreference';
 import {
@@ -83,11 +89,18 @@ import {
 } from './itemPickerFilter';
 import { describeFeatTarget, mergeChosenFeatTarget, resolveSelectedFeatEntries } from './featsTabModel';
 import {
+  itemSpellLines,
+  powerLines,
   buildSpellPickerOffering,
+  castableSpellLevels,
+  copiedSpellKeys,
   describeSpellAcquisition,
   describeSpellSchoolAndLevel,
   resolveSelectedSpellEntries,
+  spellLevelSections,
+  spellsTabOpening,
   spellSourceClassIds,
+  spellbookClass,
 } from './spellsTabModel';
 import { buildPetsTabView } from './petsTabModel';
 import { buildSaveRows } from './defenseSavesModel';
@@ -101,21 +114,26 @@ import type { BaseSavesDto, CreateCharacterOutcome, PilotSnapshotDto } from '../
 import type { SpellCatalogEntryDto } from '../boundary/loadSpellCatalog';
 import { loadClassSpellLevels, type ClassSpellLevelsDto } from '../boundary/loadClassSpellLevels';
 import { ItemPickerModal, type ItemPickerEntry } from './ItemPickerModal';
+import { describeMarketEntry } from '../boundary/describeMarketEntry';
 import { MarketDialog, type MarketDeal, type MarketHeldCopy, type MarketOutcome } from './MarketDialog';
 import { mapMarketTableRows } from './marketModel';
 import type { CreateItemFields } from './CreateItemDialog';
 import { purchaseCustomEquipment, type CustomEquipmentBuild } from '../boundary/purchaseCustomEquipment';
 import { createCustomItem } from '../boundary/createCustomItem';
-import { GearScreen } from './GearScreen';
+import { moveEquipmentCopy } from '../boundary/moveEquipmentCopy';
+import { GearScreen, loadGearCatalog } from './GearScreen';
+import { OneTimeMovePending, oneTimeMoveAtOpen } from './gearOneTimeMove';
 import type { CustomizeTarget } from './CustomizeCopyDialog';
 import { OverrideTag, classLevelsAdmitted, flagsOf } from './OverrideTag';
 import { describeHeldEquipment } from '../boundary/describeHeldEquipment';
-import { listHeldEquipment, sellableCopies, type HeldEquipmentCopyDto, type PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
+import { listHeldEquipment, sellableCopies, type CopyKeyDto, type HeldEquipmentCopyDto, type PlacedEquipmentCopyDto } from '../boundary/listHeldEquipment';
 import { listMarket, type MarketCategory } from '../boundary/listMarket';
-import { listWeaponTargets } from '../boundary/listWeaponTargets';
+import { listWeaponTargetsForFeat } from '../boundary/listWeaponTargets';
 import type { AdmittedRecordDto, ChosenFeatTargetsDto } from '../boundary/loadSavedCharacterDetail';
 import {
+  exoticWeaponPicks,
   featTargetPickerTitle,
+  powerTargetOptions,
   skillTargetOptions,
   spellSchoolTargetOptions,
   weaponTargetOptions,
@@ -128,13 +146,13 @@ import {
   parseHeldClasses,
   previewLevelUp,
   readFeatBudget,
-  withBudgetOverride,
   totalCharacterLevel,
   totalSkillPoints,
   type FeatBudgetView,
   type HeldClass,
   type LevelEntry,
 } from './characterProgression';
+import { readGrantedFeats, readSenses, visionCell, type GrantedFeatLine } from './grantedLinesModel';
 import {
   LOADING_CLASS_FACTS,
   classFactsNotice,
@@ -154,32 +172,41 @@ import { LevelUpDialog } from './LevelUpDialog';
 import { SkillAllocationDialog } from './SkillAllocationDialog';
 import {
   DEFAULT_PICK_MARKER,
-  SKILLS,
   allocationFromPersisted,
   classSkillLookup,
   featSkillBonusesWithoutARow,
   isClassSkill,
+  sheetSkillRanks,
   sheetSkillTotal,
   type ClassSkillLookup,
   persistedFromAllocation,
   skillPointsSpent,
+  skillRows,
   totalSkillPointsAvailable,
 } from './skillsModel';
 import { AbilitiesPanel } from './panels/AbilitiesPanel';
+import { furtherAttacks } from './attackPanelModel';
 import { ArmorClassPanel, AttackPanel, SavingThrowsPanel, SpeedPanel } from './panels/CombatPanels';
 import { ResistancesPanel } from './panels/ResistancesPanel';
 import { conditionalBonusLines } from './conditionalBonusesModel';
 import { StatBox, StatTile, fmt, fmtOrAbsent, panel } from './panels/StatBox';
 import { AppMenu } from '../layout/AppMenu';
 import { SquareBlock, initiativeRow } from './panels/SquareBlock';
+import { NAME_BOX_STYLE, StatBlockToggle, StatLine, isStatBlockOpen, rememberStatBlockOpen, type StatSources } from './statLine';
+import { GEAR_LAYOUT } from './gearLayout';
 import { SHEET_LAYOUT, SHEET_REGION_STYLES, boxesInColumn, type SheetBoxId, type SheetStack } from './sheetLayout';
+import { SheetFrame } from './SheetFrame';
 import { ensureClassRosterLoaded, useClassCatalog } from './classRoster';
 import { setSkillAllocations, type SkillAllocationEntryDto } from '../boundary/setSkillAllocations';
-import { loadCharacterBio, parseLanguages, updateCharacterBio } from '../boundary/characterBio';
+import { loadCharacterBio, updateCharacterBio } from '../boundary/characterBio';
 import { adjustCharacterMoney, copperToGp, gpToCopper, loadCharacterMoney, type CharacterMoneyDto } from '../boundary/characterMoney';
 import type { ActiveStateDto } from '../boundary/addEquipmentSelection';
 import type { CampaignMembershipDto } from '../boundary/setCharacterCampaigns';
 import { CampaignMembershipDialog } from './CampaignMembershipDialog';
+import { RestTextPanel } from './RestText';
+import { LanguagesField } from './LanguagesField';
+import { AbilitiesTab } from './AbilitiesTab';
+import { AbilityOverridesContext, AbilitySubTab, type AbilityOptionInfo } from './AbilitySubTab';
 import { activeCampaigns, campaignFieldText, standInCampaigns } from './campaignMembershipModel';
 
 /**
@@ -412,7 +439,7 @@ function LevelBenefitCard(props: { benefit: LevelEntry; skillPoints: number | nu
 
 function IdentityPanel(props: { name: string; campaign: string; onEditCampaigns: () => void }) {
   return (
-    <div style={{ ...panel, alignItems: 'center', display: 'flex', gap: '0.75rem', justifyContent: 'space-between', padding: '0.6rem 0.75rem' }}>
+    <div style={NAME_BOX_STYLE}>
       <div style={{ minWidth: 0 }}>
         <p style={{ color: 'var(--color-text-muted)', fontSize: '0.6rem', margin: 0 }}>Character Name</p>
         <p style={{ fontWeight: 700, margin: '0.1rem 0 0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{props.name}</p>
@@ -429,15 +456,6 @@ function IdentityPanel(props: { name: string; campaign: string; onEditCampaigns:
       </button>
     </div>
   );
-}
-
-/** The engine's known languages (`languages.known`), then a positive Int modifier's bonus language slots. */
-function spokenLanguages(known: readonly string[], intelligenceModifier: number): string[] {
-  const languages = [...known];
-  if (intelligenceModifier > 0) {
-    languages.push(`+${intelligenceModifier} bonus language slot${intelligenceModifier > 1 ? 's' : ''} (not yet selectable)`);
-  }
-  return languages;
 }
 
 function SkillsPanel(props: {
@@ -466,12 +484,9 @@ function SkillsPanel(props: {
   onOpenDialog: () => void;
   custom: CharacterCustom;
 }) {
-  const shownLanguages = props.knownLanguages.join(', ');
-  const [languagesDraft, setLanguagesDraft] = useState(shownLanguages);
-  useEffect(() => setLanguagesDraft(shownLanguages), [shownLanguages]);
   const spent = skillPointsSpent(props.allocation);
   const budgetIntelligence = savedIntelligenceModifier(props.abilities.intelligence, props.explanations);
-  const available = withCustomSkillPoints(totalSkillPointsAvailable(props.heldClasses, budgetIntelligence, props.isHuman), props.custom);
+  const available = withFavoredSkillRanks(withCustomSkillPoints(totalSkillPointsAvailable(props.heldClasses, budgetIntelligence, props.isHuman), props.custom), props.explanations);
   const remaining = available === null ? null : available - spent;
   // SD-36 F6a: a held class the engine's class-skill reader cannot answer is named with its
   // reason, not silently scored as all-cross-class.
@@ -518,15 +533,15 @@ function SkillsPanel(props: {
         </p>
       ) : null}
       <div className="skill-rows" style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
-        {SKILLS.map((skill) => {
+        {skillRows(props.allocation).map((skill) => {
           const classSkill = isClassSkill(props.classSkills, skill.name);
-          const ranks = props.allocation[skill.name] ?? 0;
+          const ranks = sheetSkillRanks(props.explanations, skill.name);
           const total = sheetSkillTotal(props.explanations, skill.name);
           return (
             <div key={skill.name} style={{ alignItems: 'center', display: 'flex', fontSize: '0.85rem', gap: '0.4rem' }}>
               <span style={{ color: 'var(--color-text-secondary)', width: 34 }}>{total === null ? '—' : fmt(total)}</span>
               <span style={{ color: classSkill ? 'var(--color-text)' : 'var(--color-text-secondary)' }}>{skill.name}</span>
-              {ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
+              {ranks !== null && ranks > 0 ? <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem' }}>({ranks})</span> : null}
               {classSkill && props.classSkills.isDefaultPick(skill.name) ? (
                 <span style={{ color: 'var(--color-text-muted)', fontSize: '0.66rem' }}>({DEFAULT_PICK_MARKER})</span>
               ) : null}
@@ -550,19 +565,9 @@ function SkillsPanel(props: {
         Languages
       </p>
       <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.8rem', margin: 0 }}>
-        {spokenLanguages(props.knownLanguages, budgetIntelligence).join(', ')}
+        {props.knownLanguages.join(', ')}
       </p>
-      <input
-        aria-label="Languages"
-        style={{ ...bioFieldInputStyle, marginTop: '0.3rem' }}
-        value={languagesDraft}
-        onChange={(event) => setLanguagesDraft(event.target.value)}
-        onBlur={() => {
-          if (languagesDraft !== shownLanguages) {
-            props.onLanguagesCommit(parseLanguages(languagesDraft));
-          }
-        }}
-      />
+      <LanguagesField known={props.knownLanguages} onCommit={props.onLanguagesCommit} />
     </StatBox>
   );
 }
@@ -576,7 +581,7 @@ function SkillsPanel(props: {
 // 'Overrides' was removed for the same reason (v0.8 F-5): it had no panel
 // behind it, and a visible affordance with no behavior is a stub. Every
 // tab listed here has a real panel in the switch below.
-export const SHEET_TABS = ['Weapons', 'Defense', 'Gear', 'Spells', 'Pets', 'Feats', 'Actions', 'Custom', 'Biography', 'Notes'] as const;
+export const SHEET_TABS = ['Weapons', 'Defense', 'Gear', 'Spells', 'Pets', 'Abilities', 'Actions', 'Custom', 'Biography', 'Notes'] as const;
 type Tab = (typeof SHEET_TABS)[number];
 
 export interface BioFields {
@@ -616,19 +621,12 @@ export const BLANK_BIO_FIELDS: BioFields = {
   notes: '',
 };
 
-/** SD-40 E3.6: the Biography and Notes tabs: one large text area each, saved with the bio on blur. */
+/** SD-40 E3.6: the Biography and Notes tabs: one Markdown field each (decisions §8 of the abilities package), saved with the bio on blur. */
 function FreeTextTab(props: { label: 'Biography' | 'Notes'; hint: string; value: string; onChange: (text: string) => void; onBlur: () => void }) {
   return (
     <div>
       <p style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', margin: '0 0 0.6rem' }}>{props.hint}</p>
-      <textarea
-        aria-label={props.label}
-        value={props.value}
-        onChange={(event) => props.onChange(event.target.value)}
-        onBlur={props.onBlur}
-        rows={16}
-        style={{ ...bioFieldInputStyle, fontWeight: 400, lineHeight: 1.5, resize: 'vertical' }}
-      />
+      <MarkdownField key={props.label} label={props.label} value={props.value} onChange={props.onChange} onBlur={props.onBlur} />
     </div>
   );
 }
@@ -767,9 +765,9 @@ function DetailsPanel(props: {
  * column; the player adds them at the table, where they know their own
  * grip.
  */
-const WEAPON_COLUMNS = ['Weapon', 'Base Dice', 'STR', 'Enh. Dmg', 'Enh. Atk', 'Critical', 'Wield'] as const;
+const WEAPON_COLUMNS = ['Weapon', 'Attack', 'Base Dice', 'STR', 'Enh. Dmg', 'Enh. Atk', 'Critical', 'Range', 'Wield'] as const;
 
-const WEAPON_GRID_COLUMNS = '2fr repeat(6, 1fr)';
+const WEAPON_GRID_COLUMNS = '2fr repeat(8, 1fr)';
 
 function WeaponsTab(props: {
   /** SD-36 F6a: the engine's weapon proficiency folded across held classes. */
@@ -779,11 +777,10 @@ function WeaponsTab(props: {
   /** `list_class_facts` has not answered yet: the tiers print `?` and a loading line shows. */
   factsLoading: boolean;
   weaponDamage: readonly WeaponDamageDto[];
+  /** The engine rows each weapon's to-hit, attacks, range bands and firearm lines are read from (E3.7). */
+  explanations: readonly ExplanationDto[];
   corpusDerived: CorpusDerivedDto | null;
   onOpenMarket: () => void;
-  onPrint: () => void;
-  priceMode: PriceMode;
-  onPriceModeChange: (mode: PriceMode) => void;
   /**
    * Drop: moves the row's own copy to Not Carried, kept with its equipmods and no money moved
    * (`decisions.md §27`); the caption below states it.
@@ -792,7 +789,7 @@ function WeaponsTab(props: {
 }) {
   const categories = props.proficiency.tiers;
   const mark = (verdict: 'yes' | 'no' | 'unknown') => (verdict === 'yes' ? '✓' : verdict === 'no' ? '✗' : '?');
-  const surface = buildWeaponsTabSurface(props.weaponDamage, props.corpusDerived);
+  const surface = buildWeaponsTabSurface(props.weaponDamage, props.corpusDerived, props.explanations);
   return (
     <div>
       {/* PF1 weapon proficiency categories */}
@@ -846,15 +843,7 @@ function WeaponsTab(props: {
         Proficiency granted by class (read from the engine); exotic weapons require the Exotic Weapon Proficiency feat.
       </p>
 
-      <PriceModeControl value={props.priceMode} onChange={props.onPriceModeChange} />
-      <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
-        <button type="button" onClick={props.onOpenMarket} style={addItemButtonStyle}>
-          Market
-        </button>
-        <button type="button" onClick={props.onPrint} style={addItemButtonStyle}>
-          Print
-        </button>
-      </div>
+      <MarketButton onClick={props.onOpenMarket} testId="pf-weapons-market" />
 
       {/* PF1 weapon table header */}
       <div
@@ -901,13 +890,31 @@ function WeaponsTab(props: {
                   <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}> {row.mark}</span>
                 ) : null}
               </span>
+              <span style={{ color: 'var(--color-text)' }}>{row.attackCell}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.baseDice}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.strDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementDamage}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.enhancementAttack}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.critical}</span>
+              <span style={{ color: 'var(--color-text)' }}>{row.range}</span>
               <span style={{ color: 'var(--color-text)' }}>{row.wield}</span>
             </div>
+            {row.bands.length > 0 ? (
+              <div aria-label={`${row.name} range bands`} style={{ color: 'var(--color-text-secondary)', display: 'flex', flexWrap: 'wrap', fontSize: '0.72rem', gap: '0.2rem 0.9rem', marginTop: '0.25rem' }}>
+                {row.bandAttacks === ABSENT_FACET ? null : <span>Full attack {row.bandAttacks}</span>}
+                {row.bands.map((band) => (
+                  <span key={band.band}>
+                    {band.distance} {band.value}
+                    {band.touch ? ' vs touch AC' : ''}
+                  </span>
+                ))}
+              </div>
+            ) : null}
+            {row.firearm ? (
+              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
+                Misfire {row.firearm.misfire} · Capacity {row.firearm.capacity}
+              </p>
+            ) : null}
             {row.featEffects.length > 0 ? (
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.72rem', margin: '0.25rem 0 0' }}>
                 Feat damage: {row.featEffects.join(', ')}
@@ -1014,11 +1021,12 @@ function UnresolvedNotice(props: { ids: string[]; kind: 'spell' | 'item' }) {
  * arbitration — each row answers for its own class. See `spellsTabModel.ts`.
  */
 function SpellsTab(props: {
+  characterId: string;
   spellsSelected: SpellSelectionDto[];
   /** What the character holds under an override; a spell saved under the override's source shows its flag. */
   admitted: AdmittedRecordDto[];
   corpusDerived: CorpusDerivedDto | undefined;
-  /** Drives the spells-per-day block — see `spellsPerDayModel.ts`. */
+  /** Drives each section's per-day, known and spellbook lines — see `spellLevelSections`. */
   explanations: readonly ExplanationDto[];
   /**
    * Carries `snapshot.spellbook` — the real spell save DCs and slot
@@ -1036,7 +1044,8 @@ function SpellsTab(props: {
   routedClass: { classId: string; classLabel: string } | null;
   /** The spell override is on: a class that does not cast can still be offered "Add Spell". */
   admitsAnySpell: boolean;
-  onAddSpell: () => void;
+  /** Opens the spell picker: `null` is "Add Spell"; a spellbook class has "add" and "copy". */
+  onAddSpell: (wayIn: SpellWayInDto | null) => void;
   /**
    * Forgets the spell for that row's own source class, in every
    * acquisition mode it was recorded in — a spell known and prepared is
@@ -1103,23 +1112,37 @@ function SpellsTab(props: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sourceClassKey]);
 
+  // Each spellbook spell's way in is in the level history; re-read whenever the held spells change.
+  const [copied, setCopied] = useState<ReadonlySet<string> | null>(null);
+  const spellsKey = props.spellsSelected.map((spell) => `${spell.sourceClassId}|${spell.spellId}|${spell.acquisitionMode}`).join(';');
+  useEffect(() => {
+    let cancelled = false;
+    // The old answer is stale once the spells change: claim nothing until the new one is read.
+    setCopied(null);
+    listProgressionLedger(props.characterId)
+      .then((ledger) => {
+        if (!cancelled) setCopied(copiedSpellKeys(ledger));
+      })
+      .catch(() => {
+        // No way in and no book room is claimed without the history that states them.
+        if (!cancelled) setCopied(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [props.characterId, spellsKey]);
+
   const rows = resolveSelectedSpellEntries(props.spellsSelected, catalog ?? [], classSpellLevels);
+  const sections = spellLevelSections(rows, props.explanations, copied);
+  const keepsSpellbook = routedClassId !== null && spellbookClass(props.explanations, routedClassId);
   const addSpell = resolveAddSpellAffordance(props.routedClass, classSpellLevels, props.admitsAnySpell);
   const schools = props.corpusDerived?.schoolCoverage ?? [];
   const spellbook = props.snapshot?.spellbook;
-  // Real `class_spell.*.<total|base>_<spells|extracts>_per_day.*` records,
-  // for whichever casters this build actually grounds — replacing a
-  // hardcoded Wizard-only, levels-1-to-9 table that used to live in
-  // `characterProgression.ts`.
-  const spellsPerDay = buildSpellsPerDaySurface(props.explanations);
 
   return (
     <div>
       <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0 0 0.4rem', textAlign: 'center' }}>
-        Spells this character knows, from the real spell catalog.
-        {spellbook === undefined
-          ? ' Save DCs and slot totals are not computed for this build yet.'
-          : ' Save DCs and slot totals below are real computed values.'}
+        {spellsTabOpening(sections, spellbook !== undefined)}
       </p>
 
       {spellbook === undefined ? null : (
@@ -1146,41 +1169,6 @@ function SpellsTab(props: {
         </div>
       )}
 
-      {spellsPerDay.isEmpty ? null : (
-        <div style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 1rem', paddingBottom: '0.75rem' }}>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', margin: '0 0 0.4rem', textTransform: 'uppercase' }}>
-            Spells per day
-          </p>
-          {spellsPerDay.rows.map((row) => (
-            <div key={`${row.classToken}-${row.spellLevel}`} style={{ padding: '0.3rem 0' }}>
-              <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginRight: '0.5rem', textTransform: 'capitalize' }}>
-                {row.classToken}
-              </span>
-              <span style={{ color: 'var(--color-text)', fontSize: '0.85rem' }}>
-                {row.spellLevel === 0 ? 'Cantrips' : `Level ${row.spellLevel}`}
-              </span>
-              <span style={{ color: 'var(--color-accent)', fontSize: '0.85rem', fontWeight: 800, marginLeft: '0.5rem' }}>
-                {row.count}
-              </span>
-              {/*
-                A base count is not a total: the engine grounded the class
-                table's own column but not the casting stat's bonus spells.
-                Saying so is cheaper than showing a number that quietly
-                means something else.
-              */}
-              {row.basis === 'base' ? (
-                <span style={{ color: 'var(--color-text-faint)', fontSize: '0.68rem', marginLeft: '0.4rem' }}>
-                  (class table only — bonus spells not included)
-                </span>
-              ) : null}
-              {/* The engine's own derivation, verbatim. */}
-              <p style={{ color: 'var(--color-text-secondary)', fontSize: '0.68rem', margin: '0.1rem 0 0' }}>
-                {row.detail}
-              </p>
-            </div>
-          ))}
-        </div>
-      )}
       {/* Each row's level now comes from the per-class spell list for that
           row's own `sourceClassId`, via `list_class_spell_levels` — so a
           Wizard reads Hideous Laughter (`CLASSES:Bard=1|Sorcerer,Wizard=2`)
@@ -1201,19 +1189,50 @@ function SpellsTab(props: {
         </p>
       ) : (
         <div style={{ alignItems: 'center', display: 'flex', flexDirection: 'column', gap: '0.4rem', marginBottom: '1.25rem' }}>
-          <button type="button" onClick={props.onAddSpell} style={addItemButtonStyle}>
-            Add Spell
-          </button>
+          {keepsSpellbook ? (
+            <div style={{ display: 'flex', gap: '0.5rem' }}>
+              <button type="button" onClick={() => props.onAddSpell('add')} style={addItemButtonStyle}>
+                Add to spellbook
+              </button>
+              <button type="button" onClick={() => props.onAddSpell('copy')} style={addItemButtonStyle}>
+                Copy from a spellbook
+              </button>
+            </div>
+          ) : (
+            <button type="button" onClick={() => props.onAddSpell(null)} style={addItemButtonStyle}>
+              Add Spell
+            </button>
+          )}
           {addSpell.kind === 'OfferedUningested' ? (
             <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: 0, textAlign: 'center' }}>{addSpell.note}</p>
           ) : null}
         </div>
       )}
-      {rows.length === 0 ? (
+      {powerLines(rows, props.explanations).length === 0 ? null : (
+        <section aria-label="Powers" style={{ marginBottom: '1rem' }}>
+          <h4 style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>Powers</span>
+          </h4>
+          {powerLines(rows, props.explanations).map((line) => (
+            <div key={line} style={{ fontSize: '0.78rem', padding: '0.2rem 0' }}>
+              {line}
+            </div>
+          ))}
+        </section>
+      )}
+      {sections.length === 0 ? (
         <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>No spells selected yet.</p>
       ) : (
-        rows.map((row, index) => (
-          <div key={`${row.raw}-${index}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
+        sections.map((section) => (
+          <section key={section.heading} aria-label={section.heading} style={{ marginBottom: '1rem' }}>
+            <h4 style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+              <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>{section.heading}</span>
+              {[...section.perDay, ...section.known, ...section.spellbook].map((line) => (
+                <span key={line} style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 400 }}>{line}</span>
+              ))}
+            </h4>
+            {section.rows.map((row, index) => (
+          <div key={`${row.raw}-${row.sourceClassId}-${index}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
             <div style={{ alignItems: 'center', display: 'flex', gap: '0.6rem', justifyContent: 'space-between' }}>
               <span>
                 <span style={{ fontWeight: 700 }}>{row.name}</span>
@@ -1225,6 +1244,9 @@ function SpellsTab(props: {
                 {row.sourceClassId.startsWith('override:')
                   ? flagsOf(props.admitted, 'spell', row.raw).map((flag) => <OverrideTag key={flag} flag={flag} />)
                   : null}
+                {row.notCastableYet ? (
+                  <span style={{ color: 'var(--color-warning, var(--color-accent))', fontSize: '0.7rem', fontWeight: 700, marginLeft: '0.5rem' }}>not castable yet</span>
+                ) : null}
               </span>
               <button
                 type="button"
@@ -1238,13 +1260,32 @@ function SpellsTab(props: {
             <p style={{ color: 'var(--color-text-faint)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
               {describeSpellAcquisition(row)}
             </p>
+            {row.components === null ? null : (
+              <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0.15rem 0 0' }}>
+                Components: {row.components}
+              </p>
+            )}
             {row.effectText === null ? null : (
               <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>
                 {row.effectText}
               </p>
             )}
           </div>
+            ))}
+          </section>
         ))
+      )}
+      {itemSpellLines(props.explanations).length === 0 ? null : (
+        <section aria-label="Items" style={{ marginBottom: '1rem' }}>
+          <h4 style={{ borderBottom: '1px solid var(--color-border)', margin: '0 0 0.25rem', paddingBottom: '0.2rem' }}>
+            <span style={{ fontSize: '0.85rem', fontWeight: 800 }}>Items</span>
+          </h4>
+          {itemSpellLines(props.explanations).map((line) => (
+            <div key={line} style={{ borderBottom: '1px solid var(--color-border)', fontSize: '0.78rem', padding: '0.4rem 0' }}>
+              {line}
+            </div>
+          ))}
+        </section>
       )}
       {schools.length === 0 ? null : (
         <div style={{ marginTop: '1.5rem' }}>
@@ -1392,11 +1433,7 @@ function DefenseTab(props: {
 }) {
   return (
     <div>
-      <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.25rem' }}>
-        <button type="button" onClick={props.onOpenMarket} style={addItemButtonStyle}>
-          Market
-        </button>
-      </div>
+      <MarketButton onClick={props.onOpenMarket} testId="pf-defense-market" />
       <EquipmentEffectsPanel effects={props.equipmentEffects} />
       <AcBySourcePanel effects={props.equipmentEffects} encumbrance={props.encumbrance} />
       <ResistancesPanel resistances={props.resistances} />
@@ -1587,8 +1624,6 @@ function EncumbrancePanel(props: { encumbrance: EncumbranceDto | undefined }) {
 function GearTab(props: {
   corpusDerived: CorpusDerivedDto | undefined;
   onOpenMarket: () => void;
-  priceMode: PriceMode;
-  onPriceModeChange: (mode: PriceMode) => void;
   /** Customize's Attach modifier: the Equipmods picker for this copy. */
   onPickModifier: (target: CustomizeTarget) => void;
   characterId: string;
@@ -1597,7 +1632,10 @@ function GearTab(props: {
   detail: LoadSavedCharacterResponse | null;
   /** The Armor Class the Defense block shows. */
   armorClass: number;
-  onGearChange: (write: (savedAt: string) => Promise<unknown>) => Promise<string | null>;
+  onGearChange: (write: (savedAt: string) => Promise<unknown>, reload?: boolean) => Promise<string | null>;
+  /** The one-time move's note from the open (`oneTimeMoveAtOpen`); Close hides it. */
+  moveNote: ReadonlyArray<string>;
+  onCloseMoveNote: () => void;
   onGearSell: (held: PlacedEquipmentCopyDto, quantity?: number, negotiatedGp?: number) => Promise<string | null>;
   money: CharacterMoneyDto;
   moneyBusy: boolean;
@@ -1609,15 +1647,13 @@ function GearTab(props: {
   const unresolved = props.corpusDerived?.unresolvedEquipmentItemIds ?? [];
   const encumbrance = props.corpusDerived?.encumbrance;
   return (
-    <div>
-      <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
-      <EncumbrancePanel encumbrance={encumbrance} />
-      <PriceModeControl value={props.priceMode} onChange={props.onPriceModeChange} />
-      <div style={{ display: 'flex', gap: '0.6rem', justifyContent: 'center', marginBottom: '1.25rem' }}>
-        <button type="button" onClick={props.onOpenMarket} style={addItemButtonStyle}>
-          Market
-        </button>
+    <div style={GEAR_LAYOUT.link}>
+      <div style={GEAR_LAYOUT.topRow}>
+        <MoneyPanel money={props.money} busy={props.moneyBusy} error={props.moneyError} onAdjust={props.onAdjustMoney} />
+        <EncumbrancePanel encumbrance={encumbrance} />
+        <MarketButton onClick={props.onOpenMarket} testId="pf-gear-market" />
       </div>
+      <div style={GEAR_LAYOUT.link}>
       <GearScreen
         characterId={props.characterId}
         load={props.loadHeldEquipment}
@@ -1632,10 +1668,13 @@ function GearTab(props: {
         carriedLbs={encumbrance?.totalCarriedWeightLbs ?? null}
         sets={props.detail?.equipmentSets}
         onChange={props.onGearChange}
+        moveNote={props.moveNote}
+        onCloseMoveNote={props.onCloseMoveNote}
         onSell={props.onGearSell}
         onPickModifier={props.onPickModifier}
         describe={(copy) => describeHeldEquipment({ characterId: props.characterId, copy })}
       />
+      </div>
       {unresolved.length > 0 ? <UnresolvedNotice ids={unresolved} kind="item" /> : null}
     </div>
   );
@@ -1672,6 +1711,8 @@ function GearTab(props: {
  * indented to the old column.
  */
 const CLASS_FEATURE_GUTTER = '9.5rem';
+/** How many Class Features reference rows are made at once (`ClassFeatureDescriptionReferenceSection`). */
+const REFERENCE_ROWS_PER_BATCH = 40;
 
 /**
  * The character's racial traits, in the engine's own words.
@@ -1788,111 +1829,6 @@ function RacialTraitsSection(props: { surface: RacialTraitsSurface; raceLabel: s
 }
 
 /**
- * One registered option pool's own class gate + heading copy for
- * {@link ClassFeaturePoolReferenceSection} — data-driven so widening
- * `class_feature_pool_catalog::REGISTERED_POOL_GROUPS` (rules_core) only
- * needs a new row here, not a new component. `classSlug` matches
- * `HeldClass.classId`'s trailing segment (`"class:core_rulebook:rogue"` ->
- * `"rogue"`), the same convention the pre-existing Rogue gate already used.
- */
-const POOL_REFERENCE_SECTIONS: ReadonlyArray<{
-  poolGroup: string;
-  classSlug: string;
-  heading: string;
-  note: string;
-}> = [
-  {
-    poolGroup: 'Rogue Talent',
-    classSlug: 'rogue',
-    heading: 'Available Rogue Talents (reference)',
-    note: 'Every Rogue Talent this catalog can render without a missing value, whether or not this build has selected one. A talent whose only magnitude depends on a value this catalog cannot compute (e.g. sneak attack dice) is not listed here.',
-  },
-  {
-    // SD31-W23-POOLMEMBER-002
-    poolGroup: 'Rage Power',
-    classSlug: 'barbarian',
-    heading: 'Available Rage Powers (reference)',
-    note: "Every Rage Power this catalog can render without a missing value, whether or not this build has selected one. A rage power whose only magnitude depends on a value this catalog cannot compute (e.g. an unresolved bonus token) is not listed here, nor is one whose magnitude scales on this character's own class level and applies to a value this sheet already tracks (e.g. damage reduction, energy resistance) -- wave-23 integration review finding, pending an operator ruling. A rage power whose scaled value is inflicted on an opponent (e.g. a save DC) is still shown.",
-  },
-];
-
-/**
- * Browsable option-pool reference — every real pool member a registered
- * pool's corpus rows declare, described, shown regardless of whether this
- * character has selected it (`SD31-W22-POOLMEMBER-001`, widened to a second
- * pool by `SD31-W23-POOLMEMBER-002`).
- *
- * Modelled on `RacialTraitsSection`'s own ARG-alternate-trait precedent:
- * `list_class_feature_pool_options` serves a menu, not a per-character
- * computation, so each section below renders whenever the character holds a
- * level in that pool's owning class, independent of `props.explanations` —
- * a pool member is never named by an `ExplanationDto.id` until it is
- * actually chosen, which is exactly the gap `class_feature_pool_picker.rs`'s
- * own doc comment names.
- */
-function ClassFeaturePoolReferenceSection(props: { heldClasses: HeldClass[] }) {
-  const [options, setOptions] = useState<ClassFeaturePoolOptionDto[]>([]);
-  useEffect(() => {
-    let cancelled = false;
-    loadClassFeaturePoolOptions()
-      .then((loaded) => {
-        if (!cancelled) {
-          setOptions(loaded);
-        }
-      })
-      .catch(() => {
-        // A reference list is a player-visible enhancement, not a
-        // load-bearing dependency of the sheet — swallowed rather than
-        // surfaced as an error banner, matching this file's sibling loaders.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const sections = POOL_REFERENCE_SECTIONS.map((section) => {
-    const holdsClass = props.heldClasses.some(
-      (held) => held.classId.split(':').pop() === section.classSlug
-    );
-    const members = options.filter((option) => option.poolGroup === section.poolGroup);
-    return { section, holdsClass, members };
-  }).filter(({ holdsClass, members }) => holdsClass && members.length > 0);
-
-  if (sections.length === 0) {
-    return null;
-  }
-
-  return (
-    <>
-      {sections.map(({ section, members }) => (
-        <div key={section.poolGroup} style={{ marginTop: '1.25rem' }}>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.04em', margin: '0 0 0.4rem', textTransform: 'uppercase' }}>
-            {section.heading}
-          </p>
-          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0 0 0.6rem' }}>
-            {section.note}
-          </p>
-          {members.map((option) => (
-            <div key={`${option.book}:${option.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
-              <span style={{ color: 'var(--color-text)', fontSize: '0.82rem', fontWeight: 700 }}>{option.name}</span>
-              <p
-                style={{
-                  color: 'var(--color-text-secondary)',
-                  fontSize: '0.72rem',
-                  margin: '0.15rem 0 0',
-                }}
-              >
-                {option.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      ))}
-    </>
-  );
-}
-
-/**
  * T4 closure (`epic-breakdown.md` Epic 2 "built-but-unreachable render
  * surface" / `classFeaturesModel.ts`'s `unmatchedClassFeatureDescriptions`).
  *
@@ -1905,7 +1841,7 @@ function ClassFeaturePoolReferenceSection(props: { heldClasses: HeldClass[] }) {
  * renders, no matter how many of them the catalog held — this is the fix
  * site the module's own doc comment (`class_feature_descriptions.rs`) names.
  *
- * Modelled directly on `ClassFeaturePoolReferenceSection`'s own browsable-
+ * Modelled directly on the former `ClassFeaturePoolReferenceSection`'s browsable-
  * reference shape (shown whenever the character holds the owning class,
  * independent of whether an engine explanation exists) — but data-driven off
  * `props.heldClasses` rather than a hand-maintained per-pool list, so it
@@ -1926,6 +1862,22 @@ function ClassFeatureDescriptionReferenceSection(props: {
     props.descriptions,
     props.selectedFeats
   );
+  // A held multiclass caster has over a thousand of these rows, and making them all costs a Class Features click
+  // more than a second: the rows are made as the list scrolls near them, a batch at a time.
+  const [shown, setShown] = useState(() => (typeof IntersectionObserver === 'undefined' ? Infinity : REFERENCE_ROWS_PER_BATCH));
+  const more = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const sentinel = more.current;
+    if (sentinel === null) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) setShown((count) => count + REFERENCE_ROWS_PER_BATCH);
+      },
+      { rootMargin: '800px' }
+    );
+    observer.observe(sentinel);
+    return () => observer.disconnect();
+  }, [shown, unmatched.length]);
   if (unmatched.length === 0) {
     return null;
   }
@@ -1939,7 +1891,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
         Real rulebook text for this build's classes that the rules engine has not computed a
         derivation for yet. Shown so this content is never lost, only unwired.
       </p>
-      {unmatched.map((description) => (
+      {unmatched.slice(0, shown).map((description) => (
         <div key={`${description.book}:${description.key}`} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.4rem 0' }}>
           <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem' }}>
             <span style={{ color: 'var(--color-text-muted)', flexShrink: 0, fontSize: '0.72rem', width: CLASS_FEATURE_GUTTER }}>
@@ -1958,6 +1910,7 @@ function ClassFeatureDescriptionReferenceSection(props: {
           </p>
         </div>
       ))}
+      {shown < unmatched.length ? <div ref={more} aria-hidden="true" style={{ height: 1 }} /> : null}
     </div>
   );
 }
@@ -2077,60 +2030,64 @@ export function RulesAndFeaturesSection(props: { lines: readonly SheetLineDto[];
   );
 }
 
-function ActionsTab(props: {
-  levelEntries: LevelEntry[];
+/**
+ * The Abilities tab's Class Features sub-tab: every class-feature pool the engine grants this character
+ * (SD-43 E3.4: `abilities.budget.class_features.<pool>.*` rows, sized by the rules the character holds, each
+ * pick charged to the level that granted it) on the generic sub-tab, then the class features no engine
+ * row claims (SD-43 E3.1, moved from the Actions tab). The favored class and its per-level bonuses are a
+ * section of it (SD-43 E3.8, `decisions.md §19`, §30 Q-22.7 default placement).
+ */
+function ClassFeatureReferencesPanel(props: {
+  characterId: string;
+  onAdd: (optionId: string) => Promise<void>;
+  onRemove: (optionId: string) => Promise<void>;
+  onAddFavored: (optionId: string) => Promise<void>;
+  onRemoveFavored: (optionId: string) => Promise<void>;
   explanations: readonly ExplanationDto[];
   heldClasses: HeldClass[];
-  racialTraits: RacialTraitsSurface;
-  raceLabel: string;
   /** T4-L9 (`decisions.md §13`): the feat-held reachability arm needs the
    * character's own selection list to check against — see
    * `unmatchedClassFeatureDescriptions`'s own doc comment. */
   selectedFeats: readonly string[];
+}) {
+  const classFeatureDescriptions = useClassFeatureDescriptions();
+  return (
+    <div>
+      <AbilitySubTab
+        characterId={props.characterId}
+        subtab="class_features"
+        title="Class Features"
+        info={() => null}
+        onAdd={(id) => props.onAdd(id)}
+        onRemove={props.onRemove}
+      />
+      <AbilitySubTab
+        characterId={props.characterId}
+        subtab="favored_class"
+        title="Favored Class Bonus"
+        info={() => null}
+        onAdd={(id) => props.onAddFavored(id)}
+        onRemove={props.onRemoveFavored}
+      />
+      <ClassFeatureDescriptionReferenceSection
+        explanations={props.explanations}
+        heldClasses={props.heldClasses}
+        descriptions={classFeatureDescriptions}
+        selectedFeats={props.selectedFeats}
+      />
+    </div>
+  );
+}
+
+function ActionsTab(props: {
+  levelEntries: LevelEntry[];
+  explanations: readonly ExplanationDto[];
+  heldClasses: HeldClass[];
   /** SD-35 AT-35-E2-002: the "Rules and features" lines the engine rendered. */
   sheetLines: readonly SheetLineDto[];
   sheetRulesUnavailableReason: string | null;
 }) {
-  // SD31-D7-PROSE-003: the real corpus description text, fetched once and joined
-  // in `buildClassFeatureSurface` -- a SECOND, additive data source
-  // alongside `props.explanations`, never a replacement for the engine's own
-  // computed `detail`. Self-contained (fetched here rather than threaded
-  // through more prop layers) so a caller with no Tauri runtime (the browser
-  // preview) simply renders with `corpusDescription: null` everywhere,
-  // exactly as `loadClassFeatureDescriptions`'s own empty-array fallback
-  // intends.
-  const [classFeatureDescriptions, setClassFeatureDescriptions] = useState<
-    ClassFeatureDescriptionDto[]
-  >([]);
-  useEffect(() => {
-    let cancelled = false;
-    // SD31-W29-CLASSFEATURE-FEATBRIDGE-001 (THE-BOX §2.1 F2): a SECOND,
-    // disjoint source of the same DTO shape -- records with no local
-    // description whose entire content is a grant of an already-modelled
-    // feat. Fetched alongside and concatenated, exactly the way
-    // `buildClassFeatureSurface`'s own `descriptions` param already
-    // expects a flat list; `findCorpusDescription` picks the first match
-    // by `(classSlug, featureSlug)`, and the two Rust-side populations
-    // never name the same record (see `class_feature_feat_bridge.rs`'s own
-    // doc comment), so concatenation order does not matter here.
-    Promise.all([loadClassFeatureDescriptions(), loadClassFeatureFeatBridgeDescriptions()])
-      .then(([descriptions, bridged]) => {
-        if (!cancelled) {
-          setClassFeatureDescriptions([...descriptions, ...bridged]);
-        }
-      })
-      .catch(() => {
-        // Real corpus prose is a player-visible enhancement, not a
-        // load-bearing dependency of the Class Features section: the
-        // engine's own `detail` still renders either way. Swallowed rather
-        // than surfaced as an error banner, matching `loadClassFeatureDescriptions`'s
-        // own no-Tauri-runtime fallback.
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+  const classFeatureDescriptions = useClassFeatureDescriptions();
   const surface = buildClassFeatureSurface(
     props.explanations,
     props.heldClasses,
@@ -2140,26 +2097,13 @@ function ActionsTab(props: {
   const generalBenefits = props.levelEntries.flatMap((entry) =>
     entry.features.map((feature) => ({ characterLevel: entry.characterLevel, feature }))
   );
-  const holdsRogue = props.heldClasses.some(
-    (held) => held.classId.split(':').pop() === 'rogue'
-  );
-  const unmatchedDescriptions = unmatchedClassFeatureDescriptions(
-    props.explanations,
-    props.heldClasses,
-    classFeatureDescriptions,
-    props.selectedFeats
-  );
 
   if (
     surface.features.length === 0 &&
     surface.notComputed.length === 0 &&
     generalBenefits.length === 0 &&
-    props.racialTraits.rows.length === 0 &&
-    props.racialTraits.unavailableReason === null &&
-    unmatchedDescriptions.length === 0 &&
     props.sheetLines.length === 0 &&
-    props.sheetRulesUnavailableReason === null &&
-    !holdsRogue
+    props.sheetRulesUnavailableReason === null
   ) {
     return (
       <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>
@@ -2170,7 +2114,6 @@ function ActionsTab(props: {
 
   return (
     <div>
-      <RacialTraitsSection surface={props.racialTraits} raceLabel={props.raceLabel} />
       {surface.features.length > 0 ? (
         <>
           <p style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', margin: '0 0 1rem', textAlign: 'center' }}>
@@ -2302,15 +2245,51 @@ function ActionsTab(props: {
         </div>
       ) : null}
 
-      <ClassFeatureDescriptionReferenceSection
-        explanations={props.explanations}
-        heldClasses={props.heldClasses}
-        descriptions={classFeatureDescriptions}
-        selectedFeats={props.selectedFeats}
-      />
-      <ClassFeaturePoolReferenceSection heldClasses={props.heldClasses} />
     </div>
   );
+}
+
+function useClassFeatureDescriptions(): ClassFeatureDescriptionDto[] {
+  // SD31-D7-PROSE-003: the real corpus description text, fetched once and joined
+  // in `buildClassFeatureSurface` -- a SECOND, additive data source
+  // alongside `props.explanations`, never a replacement for the engine's own
+  // computed `detail`. Self-contained (fetched here rather than threaded
+  // through more prop layers) so a caller with no Tauri runtime (the browser
+  // preview) simply renders with `corpusDescription: null` everywhere,
+  // exactly as `loadClassFeatureDescriptions`'s own empty-array fallback
+  // intends.
+  const [classFeatureDescriptions, setClassFeatureDescriptions] = useState<
+    ClassFeatureDescriptionDto[]
+  >([]);
+  useEffect(() => {
+    let cancelled = false;
+    // SD31-W29-CLASSFEATURE-FEATBRIDGE-001 (THE-BOX §2.1 F2): a SECOND,
+    // disjoint source of the same DTO shape -- records with no local
+    // description whose entire content is a grant of an already-modelled
+    // feat. Fetched alongside and concatenated, exactly the way
+    // `buildClassFeatureSurface`'s own `descriptions` param already
+    // expects a flat list; `findCorpusDescription` picks the first match
+    // by `(classSlug, featureSlug)`, and the two Rust-side populations
+    // never name the same record (see `class_feature_feat_bridge.rs`'s own
+    // doc comment), so concatenation order does not matter here.
+    Promise.all([loadClassFeatureDescriptions(), loadClassFeatureFeatBridgeDescriptions()])
+      .then(([descriptions, bridged]) => {
+        if (!cancelled) {
+          setClassFeatureDescriptions([...descriptions, ...bridged]);
+        }
+      })
+      .catch(() => {
+        // Real corpus prose is a player-visible enhancement, not a
+        // load-bearing dependency of the Class Features section: the
+        // engine's own `detail` still renders either way. Swallowed rather
+        // than surfaced as an error banner, matching `loadClassFeatureDescriptions`'s
+        // own no-Tauri-runtime fallback.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return classFeatureDescriptions;
 }
 
 /**
@@ -2340,13 +2319,13 @@ function ActionsTab(props: {
  * the response via `describeFeatCatalogCoverage` rather than asserting a book
  * list that goes stale the next time a book lands.
  */
-function FeatsTab(props: {
+export function FeatsTab(props: {
   selectedFeats: string[];
   chosenFeatTargets: ChosenFeatTargetsDto[];
-  /** Persisted `chosen.selected_traits` ids, rendered in the Traits section below the feats. */
-  selectedTraits: string[];
   /** The engine's `feats.budget.*` rows, read: the badge and the Add control follow them. */
   featBudget: FeatBudgetView;
+  /** The feats a held record grants (`feat.granted.*`): shown, each naming its source; never chosen feats. */
+  grantedFeats: GrantedFeatLine[];
   /** What the character holds under an override; a feat's row shows its flags. */
   admitted: AdmittedRecordDto[];
   onAddFeat: () => void;
@@ -2357,10 +2336,6 @@ function FeatsTab(props: {
    * character recorded is the one that unmatches.
    */
   onRemoveFeat: (featId: string, target: string | null) => void;
-  /** SD-36 Epic E desktop-P2-01: records a new trait/drawback selection. */
-  onAddTrait: (traitId: string, skillChoice: string | null) => void;
-  /** SD-36 Epic E desktop-P2-01: removes a held trait/drawback selection. */
-  onRemoveTrait: (traitId: string) => void;
 }) {
   const [catalog, setCatalog] = useState<ItemPickerEntry[] | null>(null);
   // Derived from the same response the picker rows come from, so the caption
@@ -2500,116 +2475,58 @@ function FeatsTab(props: {
           </div>
         ))
       )}
-      <TraitsSection selectedTraits={props.selectedTraits} onAddTrait={props.onAddTrait} onRemoveTrait={props.onRemoveTrait} />
+      {props.grantedFeats.map((granted) => (
+        <div key={granted.id} style={{ borderBottom: '1px solid var(--color-border)', padding: '0.5rem 0' }}>
+          <span style={{ fontWeight: 700 }}>{granted.name}</span>
+          <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>{granted.source}</p>
+        </div>
+      ))}
     </div>
   );
 }
 
 /**
- * The character's chosen traits (v0.8 F-3, wired to real add/remove in SD-36 Epic E
- * desktop-P2-01). Names, prose and bonus lines come from the same
- * `list_available_character_traits` roster the create form's picker uses; see
- * `traitsTabModel.ts`. Adding offers every catalog trait not already held; an open-choice trait
- * (one whose option carries `choiceSetId`) additionally offers its `skillOptions` before the
- * Add button commits.
+ * The Traits sub-tab (SD-43 E3.3) on the generic {@link AbilitySubTab}: the engine lists the
+ * options, their qualification and the `abilities.budget.traits.*` rows; the trait roster
+ * (`list_available_character_traits`, see `traitsTabModel.ts`) adds each computed trait's prose,
+ * its grants line and, for an open-choice trait, the skills Add asks for.
  */
-function TraitsSection(props: {
+export function TraitsSubTab(props: {
+  characterId: string;
   selectedTraits: string[];
-  onAddTrait: (traitId: string, skillChoice: string | null) => void;
-  onRemoveTrait: (traitId: string) => void;
+  onAdd: (traitId: string, skillChoice: string | null) => Promise<void>;
+  onRemove: (traitId: string) => Promise<void>;
 }) {
-  const [catalog, setCatalog] = useState<CharacterTraitOptionDto[] | null>(null);
-  const [pendingTraitId, setPendingTraitId] = useState<string>('');
-  const [pendingSkillChoice, setPendingSkillChoice] = useState<string>('');
+  const [catalog, setCatalog] = useState<CharacterTraitOptionDto[]>([]);
   useEffect(() => {
     let cancelled = false;
     loadCharacterTraits()
       .then((options) => {
-        if (!cancelled) {
-          setCatalog(options);
-        }
+        if (!cancelled) setCatalog(options);
       })
-      .catch(() => {
-        // Raw ids are still real data; render them rather than nothing.
-        if (!cancelled) {
-          setCatalog([]);
-        }
-      });
+      // Without the roster the engine's names and reasons still render; only prose is missing.
+      .catch(() => undefined);
     return () => {
       cancelled = true;
     };
   }, []);
-
-  const rows = resolveSelectedTraits(props.selectedTraits, catalog ?? []);
-  const available = (catalog ?? []).filter((option) => !props.selectedTraits.includes(option.id));
-  const pendingOption = available.find((option) => option.id === pendingTraitId) ?? null;
-
+  const info = (id: string): AbilityOptionInfo | null => {
+    const option = catalog.find((candidate) => candidate.id === id);
+    if (!option) return null;
+    const [row] = resolveSelectedTraits([id], catalog);
+    const choices = option.choiceSetId ? option.skillOptions.map((skill) => ({ id: skill.skillId, name: skill.name })) : [];
+    return { description: row.description, grants: row.grants, choices };
+  };
   return (
-    <div style={{ marginTop: '1.5rem' }}>
-      <p style={{ color: 'var(--color-text-muted)', fontSize: '0.66rem', letterSpacing: '0.06em', margin: '0 0 0.6rem', textTransform: 'uppercase' }}>
-        Traits
-      </p>
-      {rows.length === 0 ? (
-        <p style={{ color: 'var(--color-text-faint)', margin: 0, textAlign: 'center' }}>No traits selected.</p>
-      ) : (
-        rows.map((row) => (
-          <div key={row.id} style={{ alignItems: 'baseline', borderBottom: '1px solid var(--color-border)', display: 'flex', gap: '0.6rem', justifyContent: 'space-between', padding: '0.5rem 0' }}>
-            <div style={{ flex: 1 }}>
-              <div style={{ alignItems: 'baseline', display: 'flex', gap: '0.6rem', justifyContent: 'space-between' }}>
-                <span style={{ fontWeight: 700 }}>{row.name}</span>
-                {row.grants ? <span style={{ fontSize: '0.78rem', fontVariantNumeric: 'tabular-nums' }}>{row.grants}</span> : null}
-              </div>
-              {row.description ? (
-                <p style={{ color: 'var(--color-text-muted)', fontSize: '0.78rem', margin: '0.25rem 0 0' }}>{row.description}</p>
-              ) : null}
-            </div>
-            <button type="button" onClick={() => props.onRemoveTrait(row.id)} style={{ flexShrink: 0 }}>
-              Remove
-            </button>
-          </div>
-        ))
-      )}
-      {available.length > 0 ? (
-        <div style={{ alignItems: 'center', display: 'flex', gap: '0.5rem', marginTop: '0.75rem' }}>
-          <select
-            aria-label="Trait to add"
-            value={pendingTraitId}
-            onChange={(event) => {
-              setPendingTraitId(event.target.value);
-              setPendingSkillChoice('');
-            }}
-          >
-            <option value="">Add a trait…</option>
-            {available.map((option) => (
-              <option key={option.id} value={option.id}>
-                {option.name}
-              </option>
-            ))}
-          </select>
-          {pendingOption?.choiceSetId && pendingOption.skillOptions.length > 0 ? (
-            <select aria-label="Skill for chosen trait" value={pendingSkillChoice} onChange={(event) => setPendingSkillChoice(event.target.value)}>
-              <option value="">Choose a skill…</option>
-              {pendingOption.skillOptions.map((skill) => (
-                <option key={skill.skillId} value={skill.skillId}>
-                  {skill.name}
-                </option>
-              ))}
-            </select>
-          ) : null}
-          <button
-            type="button"
-            disabled={!pendingTraitId}
-            onClick={() => {
-              props.onAddTrait(pendingTraitId, pendingSkillChoice || null);
-              setPendingTraitId('');
-              setPendingSkillChoice('');
-            }}
-          >
-            Add
-          </button>
-        </div>
-      ) : null}
-    </div>
+    <AbilitySubTab
+      characterId={props.characterId}
+      subtab="traits"
+      title="Traits"
+      selectedIds={props.selectedTraits}
+      info={info}
+      onAdd={props.onAdd}
+      onRemove={props.onRemove}
+    />
   );
 }
 
@@ -2719,8 +2636,8 @@ export function CharacterSheet(props: {
   onOpen: () => void;
   /** Top-menu "Clone": called after a successful clone so the parent can refresh its saved-character list; the sheet stays open on the original (un-cloned) character. */
   onCloned: () => void;
-  /** SD-41 E3.5: an "Open <name>" button under Skills opens that campaign's sheet. */
-  onOpenCampaign: (campaignId: string) => void;
+  /** SD-41 E3.5: an "Open <name>" banner under Skills opens that campaign's sheet; the argument is the campaign folder. */
+  onOpenCampaign: (campaignDir: string) => void;
 }) {
   // SD-36 F4c: class labels, hit dice and skill ranks read the engine's served class roster;
   // re-render when it (or the announced fallback) is installed.
@@ -2751,6 +2668,11 @@ export function CharacterSheet(props: {
     };
   }, [props.row.classSummary]);
   const [leftCollapsed, setLeftCollapsed] = useState(false);
+  const [statBlockOpen, setStatBlockOpen] = useState(isStatBlockOpen);
+  function toggleStatBlock() {
+    rememberStatBlockOpen(!statBlockOpen);
+    setStatBlockOpen(!statBlockOpen);
+  }
   // Show Progression: the level history in a drawer, closed until asked for.
   const [progressionDrawer, dispatchProgressionDrawer] = useReducer(progressionDrawerReducer, PROGRESSION_DRAWER_CLOSED);
   const progressionButtonRef = useRef<HTMLButtonElement>(null);
@@ -2770,6 +2692,8 @@ export function CharacterSheet(props: {
   // add-equipment, add-spell) — one error slot, not three near-duplicates,
   // since only one mutation can be in flight from this sheet at a time.
   const [mutationError, setMutationError] = useState<string | null>(null);
+  // Which way the open spell picker puts a spell into a spellbook; `null` for a class with no book.
+  const [spellWayIn, setSpellWayIn] = useState<SpellWayInDto | null>(null);
   const [itemPickerOpen, setItemPickerOpen] = useState<
     'spell' | 'feat' | 'featTarget' | 'modifier' | null
   >(null);
@@ -2778,16 +2702,18 @@ export function CharacterSheet(props: {
   const [hideUnmetFeats, setHideUnmetFeatsState] = useState(() => getHideUnmetFeats());
   // Set between the two steps of adding a chooser feat: the feat has been
   // picked, and the picker has reopened for the thing it names.
+  // `levelUp` is set when the feat is a level-up's pick: the level-up waits for the target too.
   const [pendingFeatTarget, setPendingFeatTarget] = useState<{
     featKey: string;
     featName: string;
     targetKind: string;
+    levelUp?: { classId: string; newClassLevel: number; hitPointEntry?: number };
   } | null>(null);
   // Set only while a level-up that grants a feat is waiting on the user to
   // pick one via the reused feat `ItemPickerModal` (see `handleLevelUpAccept`/
   // `handleLevelUpFeatPick`) — null the rest of the time, including for a
   // plain Feats-tab "Add Feat" pick, which stays routed to `handleAddFeat`.
-  const [pendingFeatLevelUp, setPendingFeatLevelUp] = useState<{ classId: string; newClassLevel: number } | null>(null);
+  const [pendingFeatLevelUp, setPendingFeatLevelUp] = useState<{ classId: string; newClassLevel: number; hitPointEntry?: number } | null>(null);
   // Set only while the gear screen's Customize dialog waits on a pick from the reused Equipmods
   // `ItemPickerModal`: the held copy the pick attaches to (SD-42 `decisions.md §27.3`).
   const [pendingModifierAttachment, setPendingModifierAttachment] = useState<CustomizeTarget | null>(null);
@@ -2849,6 +2775,8 @@ export function CharacterSheet(props: {
   const [customLoading, setCustomLoading] = useState(true);
   const [customError, setCustomError] = useState<string | null>(null);
   const [customDialogOpen, setCustomDialogOpen] = useState(false);
+  const [exchangeOpen, setExchangeOpen] = useState(false);
+  const [houseRulesOpen, setHouseRulesOpen] = useState(false);
   // SD-41 E3.5: the character's campaigns (from the load response, then the dialog's save) and the
   // campaign copies the latest write could not make. A refresh without them keeps what the sheet has.
   const [campaignDialogOpen, setCampaignDialogOpen] = useState(false);
@@ -2926,79 +2854,19 @@ export function CharacterSheet(props: {
    * Seeded from `props.detail` so the browser preview (no Tauri runtime)
    * still renders its sample records.
    */
-  const [engineRecords, setEngineRecords] = useState<{
-    explanations: ExplanationDto[];
-    weaponDamage: WeaponDamageDto[];
-    resolvedRacialTraits: RaceSelectionResponse | null;
-    /** SD-35 AT-35-E2-002: the "Rules and features" lines, re-read with the rest. */
-    sheetLines: SheetLineDto[];
-    sheetRulesUnavailableReason: string | null;
-    /** SD-36 F6b: the engine's feat skill-bonus fold, re-read with the sheet lines. */
-    featSkillBonuses: FeatSkillBonusesDto;
-    /** SD-36 F7a: the engine's effective ability scores (the Abilities panel prints them). */
-    abilityScores: AbilityScoresDto | null;
-    /** SD-36 F7a: the persisted skill allocation; `null` until a read carries it. */
-    skillAllocations: SkillAllocationEntryDto[] | null;
-    /** What the character holds under an override; a mutation's response does not carry it. */
-    admittedUnderOverride: AdmittedRecordDto[];
-    /** SD-40 E2.8: the engine's known languages (`languages.known`); empty until a read carries them. */
-    knownLanguages: string[];
-    /** SD-40 E2.24: the engine's `flyManeuverability` words; `null` until a read carries them. */
-    flyManeuverability: string | null;
-    /** SD-40 E2.25: the engine's `conditionalNotes` (the Saving Throws box lists them); `undefined` until a read carries them. */
-    conditionalNotes: ConditionalNotesDto | undefined;
-    /** SD-40 E2.26: the engine's `resistances` (the Defense tab's Resistances panel); `undefined` until a read carries them. */
-    resistances: ResistancesDto | undefined;
-  }>({
-    explanations: props.detail?.explanations ?? [],
-    weaponDamage: props.detail?.weaponDamage ?? [],
-    resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-    sheetLines: props.detail?.sheetLines ?? [],
-    sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-  });
+  const [engineRecords, setEngineRecords] = useState<EngineRecords>(() => toEngineRecords(props.detail));
   useEffect(() => {
+    // The load screen already read this character with its engine records; reading it again doubles the open.
+    if (detailHoldsEngineRecordsFor(props.detail, props.row.characterId)) {
+      setEngineRecords(toEngineRecords(props.detail));
+      return;
+    }
     let cancelled = false;
-    setEngineRecords({
-      explanations: props.detail?.explanations ?? [],
-      weaponDamage: props.detail?.weaponDamage ?? [],
-      resolvedRacialTraits: props.detail?.resolvedRacialTraits ?? null,
-      sheetLines: props.detail?.sheetLines ?? [],
-      sheetRulesUnavailableReason: props.detail?.sheetRulesUnavailableReason ?? null,
-    featSkillBonuses: props.detail?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
-    abilityScores: props.detail?.abilityScores ?? null,
-    skillAllocations: props.detail?.skillAllocations ?? null,
-    admittedUnderOverride: props.detail?.admittedUnderOverride ?? [],
-    knownLanguages: props.detail?.languages?.known ?? [],
-    flyManeuverability: props.detail?.flyManeuverability ?? null,
-    conditionalNotes: props.detail?.conditionalNotes,
-    resistances: props.detail?.resistances,
-    });
+    setEngineRecords(toEngineRecords(props.detail));
     loadSavedCharacterDetail({ characterId: props.row.characterId })
       .then((loaded) => {
         if (!cancelled) {
-          setEngineRecords({
-            explanations: loaded.explanations,
-            weaponDamage: loaded.weaponDamage,
-            resolvedRacialTraits: loaded.resolvedRacialTraits,
-            sheetLines: loaded.sheetLines,
-            sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-          });
+          setEngineRecords(toEngineRecords(loaded));
         }
       })
       .catch(() => {
@@ -3009,6 +2877,57 @@ export function CharacterSheet(props: {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [props.row.characterId]);
+
+  // The one-time move (`decisions.md` D-10, D-11) runs at the open, inside the load: the sheet
+  // shows its loading note in place of the tabs until the move's writes and its reload end, so no tab click waits for
+  // them. A load whose move is saved reads the held list and plans, and writes nothing. A failed read leaves the move
+  // for the next open; the Gear tab shows its own read errors.
+  const [moveNote, setMoveNote] = useState<string[]>([]);
+  const [moveDoneFor, setMoveDoneFor] = useState<string | null>(null);
+  const moveStartedFor = useRef<string | null>(null);
+  // Set on close: the move stops before its next write; what it saved stays, and the next open goes on from the data.
+  const sheetClosed = useRef(false);
+  useEffect(() => {
+    sheetClosed.current = false;
+    return () => {
+      sheetClosed.current = true;
+    };
+  }, []);
+  useEffect(() => {
+    const characterId = props.row.characterId;
+    if (props.detail === null || customLoading || moveStartedFor.current === characterId) {
+      return;
+    }
+    moveStartedFor.current = characterId;
+    const encumbrance = props.detail.corpusDerived?.encumbrance;
+    const context = {
+      perItem: encumbrance?.perItem ?? [],
+      containerLoads: props.detail.containerLoads ?? [],
+      ignoreContainerCapacity: props.detail.ignoreContainerCapacity,
+      ignoreSlotLimits: customOverrides(custom).ignoreSlotLimits,
+    };
+    void oneTimeMoveAtOpen({ held: () => listHeldEquipment(characterId), catalog: loadGearCatalog }, context, {
+      move: (copy, location, quantity) => handleGearChange((savedAt) => moveEquipmentCopy({ characterId, copy, location, quantity, savedAt }), false),
+      reread: () => listHeldEquipment(characterId),
+      refresh: handleGearRefresh,
+      stopped: () => sheetClosed.current,
+    })
+      .then((result) => setMoveNote(result.lines))
+      .catch((cause: unknown) => setMoveNote([`Loose items may not have been moved: ${cause instanceof Error ? cause.message : String(cause)}. They move the next time the sheet opens.`]))
+      .finally(() => setMoveDoneFor(characterId));
+    // The detail, the custom record and the character are what can start the move; it starts once per character.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [props.detail, customLoading, props.row.characterId]);
+  const movePending = props.detail !== null && moveDoneFor !== props.row.characterId;
+
+  // The catalogs the Spells tab, the Class Features sub-tab and the Gear tab read, asked at the open: each loads once
+  // per app run (`catalogOnce`), so a tab's first click finds it loaded. A failure is the tab's to show when it asks.
+  useEffect(() => {
+    void listSpells({ nameContains: null, school: null }).catch(() => undefined);
+    void loadGearCatalog().catch(() => undefined);
+    void loadClassFeatureDescriptions().catch(() => undefined);
+    void loadClassFeatureFeatBridgeDescriptions().catch(() => undefined);
+  }, []);
 
   // SD-36 F7a: the persisted allocation, re-read with the engine records -- never a constant.
   const [skillAllocation, setSkillAllocation] = useState<Record<string, number>>(() =>
@@ -3055,7 +2974,7 @@ export function CharacterSheet(props: {
    * both the level-up and the real feat grant once the user picks one. A
    * level that grants no feat still goes straight through, unchanged.
    */
-  async function handleLevelUpAccept(classId: string) {
+  async function handleLevelUpAccept(classId: string, hitPointEntry?: number) {
     setMutationError(null);
     const preview = previewLevelUp(heldClasses, classId);
     // The feat gate now reads the engine's real grants for this exact
@@ -3073,7 +2992,7 @@ export function CharacterSheet(props: {
       engineGrantNames = [];
     }
     if (levelGrantsFeat(preview.features, engineGrantNames)) {
-      setPendingFeatLevelUp({ classId, newClassLevel: preview.classLevel });
+      setPendingFeatLevelUp({ classId, newClassLevel: preview.classLevel, hitPointEntry });
       setItemPickerOpen('feat');
       return;
     }
@@ -3084,6 +3003,7 @@ export function CharacterSheet(props: {
         additionalChoices: [
           { choiceSetId: `choice:level_${preview.classLevel}_hit_points`, selectionId: 'hp:average' },
         ],
+        hitPointEntry,
         savedAt: new Date().toISOString(),
       });
       const refresh = toCharacterMutationRefresh(
@@ -3126,12 +3046,28 @@ export function CharacterSheet(props: {
    * error rather than silently dropped or rolled back (there is nothing to
    * roll back; the level-up already happened).
    */
-  async function handleLevelUpFeatPick(entry: ItemPickerEntry) {
+  function handleLevelUpFeatPick(entry: ItemPickerEntry) {
     const pending = pendingFeatLevelUp;
     setPendingFeatLevelUp(null);
     if (!pending) {
       return;
     }
+    // A chooser feat names its target first (a weapon feat's save refuses it without one), and the
+    // level-up waits for that pick, so a cancelled target step levels nothing.
+    if (entry.chooserTargetKind) {
+      setPendingFeatTarget({ featKey: entry.key, featName: entry.name, targetKind: entry.chooserTargetKind, levelUp: pending });
+      setItemPickerOpen('featTarget');
+      return;
+    }
+    void completeLevelUpFeatPick(pending, entry.key, null);
+  }
+
+  /** The level-up, then its feat (with the target a chooser feat named). */
+  async function completeLevelUpFeatPick(
+    pending: { classId: string; newClassLevel: number; hitPointEntry?: number },
+    featId: string,
+    target: string | null
+  ) {
     setMutationError(null);
     try {
       const outcome = await levelUpCharacter({
@@ -3140,6 +3076,7 @@ export function CharacterSheet(props: {
         additionalChoices: [
           { choiceSetId: `choice:level_${pending.newClassLevel}_hit_points`, selectionId: 'hp:average' },
         ],
+        hitPointEntry: pending.hitPointEntry,
         savedAt: new Date().toISOString(),
       });
       const refresh = toCharacterMutationRefresh(
@@ -3155,12 +3092,13 @@ export function CharacterSheet(props: {
 
       const featOutcome = await addFeatSelection({
         characterId: props.row.characterId,
-        featId: entry.key,
+        featId,
+        target,
         savedAt: new Date().toISOString(),
       });
       const featRefresh = toCharacterMutationRefresh(
         featOutcome,
-        [...(props.detail?.selectedFeats ?? []), entry.key],
+        [...(props.detail?.selectedFeats ?? []), featId],
         refresh.detail.spellsSelected
       );
       if (featRefresh.kind === 'blocked') {
@@ -3295,7 +3233,9 @@ export function CharacterSheet(props: {
       return mapSpellCatalogEntries(catalog.entries);
     }
     const levels = await loadClassSpellLevels([routing.primaryClassId]);
-    return buildSpellPickerOffering(catalog.entries, levels.classes, routing.primaryClassId);
+    // "Add to spellbook" offers only the levels the class casts now; a copy, any level on its list.
+    const onlyLevels = spellWayIn === 'add' ? castableSpellLevels(engineRecords.explanations, routing.primaryClassId) : undefined;
+    return buildSpellPickerOffering(catalog.entries, levels.classes, routing.primaryClassId, onlyLevels);
   }
 
   async function handleAddSpell(entry: ItemPickerEntry) {
@@ -3333,6 +3273,7 @@ export function CharacterSheet(props: {
             characterId: props.row.characterId,
             spellId: entry.key,
             sourceClassId: primaryClassId,
+            wayIn: spellWayIn ?? 'add',
             savedAt: new Date().toISOString(),
           })
         : await addSpellSelection({
@@ -3343,6 +3284,7 @@ export function CharacterSheet(props: {
             // access to this spell" without picking a prepared-caster's
             // daily list — out of scope for a search-and-select picker.
             acquisitionMode: 'Known',
+            wayIn: spellWayIn ?? 'add',
             savedAt: new Date().toISOString(),
           });
       // Mirrors exactly what the mutation itself appended — never
@@ -3398,6 +3340,10 @@ export function CharacterSheet(props: {
       return;
     }
     setPendingFeatTarget(null);
+    if (pending.levelUp) {
+      void completeLevelUpFeatPick(pending.levelUp, pending.featKey, entry.key);
+      return;
+    }
     void commitFeatSelection(pending.featKey, entry.key, pending.targetKind);
   }
 
@@ -3488,26 +3434,11 @@ export function CharacterSheet(props: {
    * the property a removal has to survive.
    */
   async function republishFromDisk() {
-    const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
-    props.onDetailRefreshed(loaded);
-    setEngineRecords({
-      explanations: loaded.explanations,
-      weaponDamage: loaded.weaponDamage,
-      // Removing a feat can move a racial trait's stated magnitude just as
-      // surely as adding one — dropping `Fortunate One` takes halfling luck
-      // back from "4 times per day" to "Three".
-      resolvedRacialTraits: loaded.resolvedRacialTraits,
-      sheetLines: loaded.sheetLines,
-      sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-    });
+    await publishOneRead(
+      () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+      props.onDetailRefreshed,
+      (loaded) => setEngineRecords(toEngineRecords(loaded)),
+    );
   }
 
   /**
@@ -3536,7 +3467,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // G-3 inverse: a removal can make other held-able feats ineligible.
       announceEligibilityDelta(verdictsBefore, await featVerdictsForCharacter(), featId);
     } catch (cause: unknown) {
@@ -3563,19 +3493,42 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
   }
 
-  /** The inverse of {@link handleAddTrait} -- removes a held trait and its skill choice. */
-  async function handleRemoveTrait(traitId: string) {
+  /**
+   * SD-43 E3.3: an Abilities sub-tab's Add. A pick with a choice (a trait's skill) goes through
+   * {@link handleAddTrait}, which records the choice; any other goes through the engine's generic
+   * `add_ability_selection`, which refuses with the budget's or the prerequisites' reason.
+   */
+  async function handleAddAbility(optionId: string, choice: string | null, subtab: AbilitySubTabId = 'traits') {
+    if (choice !== null) {
+      await handleAddTrait(optionId, choice);
+      return;
+    }
     setMutationError(null);
     try {
-      const outcome = await removeTraitSelection({
+      const outcome = await addAbilitySelection({ characterId: props.row.characterId, subtab, optionId, savedAt: new Date().toISOString() });
+      if (outcome.kind === 'Blocked') {
+        setMutationError(blockedMessageFromDiagnostics(outcome.diagnostics));
+        return;
+      }
+      await republishFromDisk();
+    } catch (cause: unknown) {
+      setMutationError(cause instanceof Error ? cause.message : String(cause));
+    }
+  }
+
+  /** The inverse of {@link handleAddAbility} -- removes a held pick (a trait with its skill choice). */
+  async function handleRemoveAbility(optionId: string, subtab: AbilitySubTabId = 'traits') {
+    setMutationError(null);
+    try {
+      const outcome = await removeAbilitySelection({
         characterId: props.row.characterId,
-        traitId,
+        subtab,
+        optionId,
         savedAt: new Date().toISOString(),
       });
       if (outcome.kind === 'Blocked') {
@@ -3583,7 +3536,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3591,22 +3543,29 @@ export function CharacterSheet(props: {
 
   /**
    * The gear screen's writes (a move, Drop, Discard, a set change): runs one with its `savedAt`,
-   * re-reads the sheet, and resolves to the refusal, word for word, or null when it saved.
+   * re-reads the sheet (unless `reload` is false: the one-time move reloads once, after its last write),
+   * and resolves to the refusal, word for word, or null when it saved.
    */
-  async function handleGearChange(write: (savedAt: string) => Promise<unknown>): Promise<string | null> {
+  async function handleGearChange(write: (savedAt: string) => Promise<unknown>, reload = true): Promise<string | null> {
     try {
       const outcome = (await write(new Date().toISOString())) as CreateCharacterOutcome | { kind?: undefined };
       if (outcome.kind === 'Blocked') {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
-      await republishFromDisk();
-      await refreshEngineRecords();
-      // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
-      setCustom(await loadCharacterCustom(props.row.characterId));
+      if (reload) {
+        await handleGearRefresh();
+      }
       return null;
     } catch (cause: unknown) {
       return cause instanceof Error ? cause.message : String(cause);
     }
+  }
+
+  /** The sheet's reload after gear writes. */
+  async function handleGearRefresh(): Promise<void> {
+    await republishFromDisk();
+    // The Custom tab and dialog read a custom record's `worn`; a stale one would save it back.
+    setCustom(await loadCharacterCustom(props.row.characterId));
   }
 
   /** The gear screen's Sell: pieces of a stack at the pricing above, or the negotiated total (`decisions.md §26–§28`). */
@@ -3616,9 +3575,11 @@ export function CharacterSheet(props: {
         characterId: props.row.characterId,
         itemId: held.itemId,
         savedAt: new Date().toISOString(),
-        priceMode,
+        // Q-9.1: the window's own total pays even in a Cashless session (Cashless would ignore it).
+        priceMode: negotiatedGp === undefined ? priceMode : 'standard',
         bonus: held.bonus,
         fromState: held.activeState,
+        copy: held.copies[0],
         ...(quantity === undefined ? {} : { quantity }),
         ...(negotiatedGp === undefined ? {} : { negotiatedPriceCopper: gpToCopper(negotiatedGp) }),
       });
@@ -3626,7 +3587,6 @@ export function CharacterSheet(props: {
         return blockedMessageFromDiagnostics(outcome.diagnostics);
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       setMoney(await loadCharacterMoney(props.row.characterId));
       return null;
     } catch (cause: unknown) {
@@ -3649,7 +3609,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3661,7 +3620,7 @@ export function CharacterSheet(props: {
    * is reloaded afterwards because a sale can change it. `bonus` names the copy when there are
    * several. Resolves to the new balance, or null when nothing was sold and `mutationError` says why.
    */
-  async function handleRemoveEquipment(itemId: string, bonus?: number, fromState?: ActiveStateDto, deal?: MarketDeal): Promise<CharacterMoneyDto | null> {
+  async function handleRemoveEquipment(itemId: string, bonus?: number, fromState?: ActiveStateDto, deal?: MarketDeal, copy?: CopyKeyDto): Promise<CharacterMoneyDto | null> {
     setMutationError(null);
     try {
       const outcome = await removeEquipmentSelection({
@@ -3671,6 +3630,7 @@ export function CharacterSheet(props: {
         priceMode,
         ...(bonus === undefined ? {} : { bonus }),
         ...(fromState === undefined ? {} : { fromState }),
+        ...(copy === undefined ? {} : { copy }),
         ...(deal === undefined ? {} : { quantity: deal.quantity }),
         ...(deal?.negotiatedGp === undefined ? {} : { negotiatedPriceCopper: gpToCopper(deal.negotiatedGp) }),
       });
@@ -3679,7 +3639,6 @@ export function CharacterSheet(props: {
         return null;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
       // Selling an item back can return money (50% or 100% by price mode), so show the new balance.
       const balance = await loadCharacterMoney(props.row.characterId);
       setMoney(balance);
@@ -3700,7 +3659,6 @@ export function CharacterSheet(props: {
         return;
       }
       await republishFromDisk();
-      await refreshEngineRecords();
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : String(cause));
     }
@@ -3723,7 +3681,7 @@ export function CharacterSheet(props: {
   /** A Market sale, and what to tell the player about it. */
   async function handleMarketSell(copy: MarketHeldCopy, deal?: MarketDeal): Promise<string | null> {
     const before = money.totalCopper;
-    const after = await handleRemoveEquipment(copy.itemId, copy.bonus, copy.activeState, deal);
+    const after = await handleRemoveEquipment(copy.itemId, copy.bonus, copy.activeState, deal, copy.copies?.[0]);
     if (!after) {
       return null;
     }
@@ -3858,7 +3816,11 @@ export function CharacterSheet(props: {
       // The one bio field the rules read: a Cleric's deity decides a favored weapon's attack row.
       if (bio.deity !== sheetDeity.current) {
         sheetDeity.current = bio.deity;
-        props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+        await publishOneRead(
+          () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+          props.onDetailRefreshed,
+          (loaded) => void refreshEngineRecords(loaded),
+        );
       }
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the bio fields.');
@@ -3871,7 +3833,11 @@ export function CharacterSheet(props: {
     setBio(next);
     try {
       await updateCharacterBio(props.row.characterId, next);
-      props.onDetailRefreshed(await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+      await publishOneRead(
+        () => loadSavedCharacterDetail({ characterId: props.row.characterId }),
+        props.onDetailRefreshed,
+        (loaded) => void refreshEngineRecords(loaded),
+      );
     } catch (cause: unknown) {
       setMutationError(cause instanceof Error ? cause.message : 'Could not save the languages.');
     }
@@ -3913,24 +3879,10 @@ export function CharacterSheet(props: {
    * the section — the browser preview (no Tauri runtime) takes this path
    * on mount and keeps its seeded sample records.
    */
-  async function refreshEngineRecords() {
+  async function refreshEngineRecords(read?: LoadSavedCharacterResponse) {
     try {
-      const loaded = await loadSavedCharacterDetail({ characterId: props.row.characterId });
-      setEngineRecords({
-        explanations: loaded.explanations,
-        weaponDamage: loaded.weaponDamage,
-        resolvedRacialTraits: loaded.resolvedRacialTraits,
-        sheetLines: loaded.sheetLines,
-        sheetRulesUnavailableReason: loaded.sheetRulesUnavailableReason,
-      featSkillBonuses: loaded.featSkillBonuses,
-      abilityScores: loaded.abilityScores ?? null,
-      skillAllocations: loaded.skillAllocations ?? null,
-      admittedUnderOverride: loaded.admittedUnderOverride ?? [],
-      knownLanguages: loaded.languages?.known ?? [],
-      flyManeuverability: loaded.flyManeuverability ?? null,
-      conditionalNotes: loaded.conditionalNotes,
-      resistances: loaded.resistances,
-      });
+      const loaded = read ?? (await loadSavedCharacterDetail({ characterId: props.row.characterId }));
+      setEngineRecords(toEngineRecords(loaded));
     } catch {
       // Intentionally keeps the current records.
     }
@@ -3978,6 +3930,15 @@ export function CharacterSheet(props: {
       await republishFromDisk();
     } catch (cause: unknown) {
       setCustomError(`The override was not saved: ${cause instanceof Error ? cause.message : String(cause)}`);
+    }
+  }
+
+  async function handleHpMethodChange(hpMethod: HpMethod | undefined) {
+    setCustomError(null);
+    try {
+      setCustom(await saveCharacterCustom(props.row.characterId, { ...custom, hpMethod }, new Date().toISOString()));
+    } catch (cause: unknown) {
+      setCustomError(`The hit point method was not saved: ${cause instanceof Error ? cause.message : String(cause)}`);
     }
   }
 
@@ -4066,7 +4027,8 @@ export function CharacterSheet(props: {
     engineRecords.explanations,
     'race.dwarf.alternate_trait.minesight.senses'
   );
-  const vision = alternateVisionFt === null ? standardVision : `Darkvision ${alternateVisionFt} ft.`;
+  // The engine's senses rows (every sense held, from the race, a worn item or a class) come next.
+  const vision = visionCell(alternateVisionFt, readSenses(engineRecords.explanations), standardVision);
   const baseAttackBonus = recomputed?.baseAttackBonus ?? snapshot?.baseAttackBonus ?? 0;
   const meleeAttackBonus = recomputed?.baselineMeleeAttackBonus ?? snapshot?.baselineMeleeAttackBonus ?? 0;
   // v0.8 F-10: the same routing `handleAddSpell` / `loadSpellPickerEntries`
@@ -4080,6 +4042,8 @@ export function CharacterSheet(props: {
   // E8.6: the engine's `hit_points.max` and `speed.land` rows, computed in Rust from the saved rolls,
   // the GM's grants and worn items; the printed sheet carries the same two values.
   const hp = sheetHitPoints(engineRecords.explanations);
+  // The open stat block and its collapsed line read these, and only these.
+  const stats: StatSources = { hp, initiative: initiativeRow(engineRecords.explanations), ac, encumbrance: props.detail?.corpusDerived?.encumbrance };
   // SD-27 `decisions.md §28` defect 1: CMB/CMD are engine values now
   // (`pilot_compute::combat_maneuver_bonus` / `combat_maneuver_defense`, called
   // by both compute paths). They were `baseAttackBonus + abilities.strength`
@@ -4089,6 +4053,8 @@ export function CharacterSheet(props: {
   const cmd = engineValue(engineRecords.explanations, 'defense.combat_maneuver_defense');
   // SD-42 E4.20: the engine's ranged attack row (E4.17 (d)), beside Melee.
   const rangedAttackBonus = engineValue(engineRecords.explanations, 'combat.baseline_ranged_attack_bonus');
+  const meleeFurther = furtherAttacks(engineRecords.explanations, 'melee');
+  const rangedFurther = furtherAttacks(engineRecords.explanations, 'ranged');
 
   /**
    * This character's racial traits, resolved by `RaceCorpus::resolve` and
@@ -4150,6 +4116,7 @@ export function CharacterSheet(props: {
     { label: cloning ? 'Cloning…' : 'Clone', onSelect: () => void handleClone() },
     { label: exporting ? 'Exporting…' : 'Export', onSelect: () => void handleExport() },
     { label: 'Custom…', onSelect: () => setCustomDialogOpen(true) },
+    { label: 'House Rules…', onSelect: () => setHouseRulesOpen(true) },
     { label: 'Print', onSelect: handlePrint },
   ];
 
@@ -4176,14 +4143,18 @@ export function CharacterSheet(props: {
       ),
     loadFeatTargets: () => {
       const kind = pendingFeatTarget?.targetKind ?? null;
-      if (kind === 'Weapon') {
-        return listWeaponTargets().then(weaponTargetOptions);
+      if (kind === 'Weapon' && pendingFeatTarget) {
+        // The feat's own list: Slashing Grace's reads the character's Exotic Weapon Proficiency picks.
+        return listWeaponTargetsForFeat(pendingFeatTarget.featKey, exoticWeaponPicks(props.detail?.chosenFeatTargets ?? [])).then(weaponTargetOptions);
       }
       if (kind === 'Skill') {
         return Promise.resolve(skillTargetOptions());
       }
       if (kind === 'SpellSchool') {
         return Promise.resolve(spellSchoolTargetOptions());
+      }
+      if (kind === 'Power') {
+        return listSpells({ nameContains: null, school: null }).then((response) => powerTargetOptions(response.entries));
       }
       return Promise.resolve([]);
     },
@@ -4198,7 +4169,9 @@ export function CharacterSheet(props: {
     ? `Pick a feat — level ${pendingFeatLevelUp.newClassLevel}`
     : pendingModifierAttachment
       ? `Attach modifier — ${pendingModifierAttachment.title}`
-      : itemPickerConfig?.title ?? '';
+      : itemPickerOpen === 'spell' && spellWayIn !== null
+        ? spellWayIn === 'add' ? 'Add to spellbook' : 'Copy from a spellbook'
+        : itemPickerConfig?.title ?? '';
 
   /** The content of one sheet tab; used by the on-screen tab panel and by every printed tab section. */
   /** One registered sheet box (`SHEET_LAYOUT`). Moving a box is an edit to its entry there. */
@@ -4295,6 +4268,7 @@ export function CharacterSheet(props: {
               heldClasses={heldClasses}
               intelligenceModifier={budgetIntelligence}
               isHuman={isHuman}
+              hpMethod={custom.hpMethod}
               onAccept={handleLevelUpAccept}
             />
           </div>
@@ -4389,9 +4363,9 @@ export function CharacterSheet(props: {
         return (
           <div style={boxStyle}>
             <SquareBlock
-              hp={hp}
-              initiative={initiativeRow(engineRecords.explanations)}
-              encumbrance={props.detail?.corpusDerived?.encumbrance}
+              hp={stats.hp}
+              initiative={stats.initiative}
+              encumbrance={stats.encumbrance}
               conditions={custom.conditions}
             />
           </div>
@@ -4415,29 +4389,15 @@ export function CharacterSheet(props: {
               onOpenDialog={() => setSkillDialogOpen(true)}
               custom={custom}
             />
-            {activeCampaigns(campaignMemberships).length > 0 ? (
-              <div className="no-print" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.5rem' }}>
-                {activeCampaigns(campaignMemberships).map((membership) => (
-                  <button
-                    key={membership.campaignId}
-                    type="button"
-                    data-testid={`sheet-campaign-open-${membership.campaignId}`}
-                    onClick={() => props.onOpenCampaign(membership.campaignId)}
-                    style={{ background: 'var(--color-surface-2)', border: '1px solid var(--color-border)', borderRadius: 6, color: 'var(--color-text)', cursor: 'pointer', fontSize: '0.8rem', fontWeight: 600, padding: '0.3rem 0.7rem' }}
-                  >
-                    Open {membership.campaignName}
-                  </button>
-                ))}
-              </div>
-            ) : null}
+            {SheetCampaignBanners({ memberships: campaignMemberships, onOpen: props.onOpenCampaign })}
           </div>
         );
       case 'abilities':
         return <AbilitiesPanel scores={engineRecords.abilityScores} abilities={abilities} boxStyle={boxStyle} />;
       case 'armorClass':
-        return <ArmorClassPanel ac={ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
+        return <ArmorClassPanel ac={stats.ac} touch={touch} flatFooted={flatFooted} boxStyle={boxStyle} />;
       case 'attack':
-        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
+        return <AttackPanel baseAttackBonus={baseAttackBonus} melee={meleeAttackBonus} ranged={rangedAttackBonus} meleeFurther={meleeFurther} rangedFurther={rangedFurther} cmb={cmb} cmd={cmd} boxStyle={boxStyle} />;
       case 'speed':
         return (
           <SpeedPanel
@@ -4465,11 +4425,9 @@ export function CharacterSheet(props: {
                     factsNotice={classFactsNotice(classFacts)}
                     factsLoading={classFacts.kind === 'loading'}
                     weaponDamage={engineRecords.weaponDamage}
+                    explanations={engineRecords.explanations}
                     corpusDerived={props.detail?.corpusDerived ?? null}
                     onOpenMarket={() => setMarketCategory('weapon')}
-                    onPrint={handlePrint}
-                    priceMode={priceMode}
-                    onPriceModeChange={setPriceMode}
                     onDropWeapon={(drop) => void handleDropWeapon(drop)}
                   />
                 ) : name === 'Defense' ? (
@@ -4483,6 +4441,7 @@ export function CharacterSheet(props: {
                   />
                 ) : name === 'Spells' ? (
                   <SpellsTab
+                    characterId={props.row.characterId}
                     spellsSelected={props.detail?.spellsSelected ?? []}
                     admitted={engineRecords.admittedUnderOverride}
                     admitsAnySpell={customOverrides(custom).spellsOutsideClassList}
@@ -4490,7 +4449,10 @@ export function CharacterSheet(props: {
                     snapshot={props.detail?.snapshot}
                     explanations={engineRecords.explanations}
                     routedClass={spellRoutedClass}
-                    onAddSpell={() => setItemPickerOpen('spell')}
+                    onAddSpell={(wayIn) => {
+                      setSpellWayIn(wayIn);
+                      setItemPickerOpen('spell');
+                    }}
                     onRemoveSpell={(spellId, sourceClassId) =>
                       void handleRemoveSpell(spellId, sourceClassId)
                     }
@@ -4499,14 +4461,14 @@ export function CharacterSheet(props: {
                   <GearTab
                     corpusDerived={props.detail?.corpusDerived}
                     onOpenMarket={() => setMarketCategory('gear')}
-                    priceMode={priceMode}
-                    onPriceModeChange={setPriceMode}
                     onPickModifier={handlePickModifier}
                     characterId={props.row.characterId}
                     loadHeldEquipment={() => listHeldEquipment(props.row.characterId)}
                     detail={props.detail}
                     armorClass={ac}
                     onGearChange={handleGearChange}
+                    moveNote={moveNote}
+                    onCloseMoveNote={() => setMoveNote([])}
                     onGearSell={handleGearSell}
                     money={money}
                     moneyBusy={moneyBusy}
@@ -4514,34 +4476,112 @@ export function CharacterSheet(props: {
                     onAdjustMoney={(gpAmount) => void handleAdjustMoney(gpAmount)}
                     ignoreSlotLimits={customOverrides(custom).ignoreSlotLimits}
                   />
-                ) : name === 'Feats' ? (
-                  <FeatsTab
-              selectedFeats={props.detail?.selectedFeats ?? []}
-              selectedTraits={props.detail?.selectedTraits ?? []}
-              chosenFeatTargets={props.detail?.chosenFeatTargets ?? []}
-              featBudget={withBudgetOverride(readFeatBudget(engineRecords.explanations), customOverrides(custom).ignoreFeatBudget)}
-              admitted={engineRecords.admittedUnderOverride}
-              onAddFeat={() => setItemPickerOpen('feat')}
-              onRemoveFeat={(featId, target) => void handleRemoveFeat(featId, target)}
-              onAddTrait={(traitId, skillChoice) => void handleAddTrait(traitId, skillChoice)}
-              onRemoveTrait={(traitId) => void handleRemoveTrait(traitId)}
-            />
+                ) : name === 'Abilities' ? (
+                  <AbilityOverridesContext.Provider
+                    value={{
+                      abilitiesWithoutPrerequisites: customOverrides(custom).abilitiesWithoutPrerequisites,
+                      admitted: engineRecords.admittedUnderOverride,
+                    }}
+                  >
+                  <AbilitiesTab
+                    panels={{
+                      Feats: (
+                        <FeatsTab
+                          selectedFeats={props.detail?.selectedFeats ?? []}
+                          chosenFeatTargets={props.detail?.chosenFeatTargets ?? []}
+                          featBudget={readFeatBudget(engineRecords.explanations)}
+                          grantedFeats={readGrantedFeats(engineRecords.explanations)}
+                          admitted={engineRecords.admittedUnderOverride}
+                          onAddFeat={() => setItemPickerOpen('feat')}
+                          onRemoveFeat={(featId, target) => void handleRemoveFeat(featId, target)}
+                        />
+                      ),
+                      'Racial Abilities': (
+                        <div>
+                          <AbilitySubTab
+                            characterId={props.row.characterId}
+                            subtab="racial_abilities"
+                            title="Alternate Racial Traits"
+                            info={() => null}
+                            onAdd={(id) => handleAddAbility(id, null, 'racial_abilities')}
+                            onRemove={(id) => handleRemoveAbility(id, 'racial_abilities')}
+                          />
+                          <RacialTraitsSection surface={racialTraits} raceLabel={props.row.raceLabel} />
+                        </div>
+                      ),
+                      Traits: (
+                        <TraitsSubTab
+                          characterId={props.row.characterId}
+                          selectedTraits={props.detail?.selectedTraits ?? []}
+                          onAdd={handleAddAbility}
+                          onRemove={(traitId) => handleRemoveAbility(traitId)}
+                        />
+                      ),
+                      Archetype: (
+                        <AbilitySubTab
+                          characterId={props.row.characterId}
+                          subtab="archetype"
+                          title="Archetypes"
+                          info={() => null}
+                          onAdd={(id) => handleAddAbility(id, null, 'archetype')}
+                          onRemove={(id) => handleRemoveAbility(id, 'archetype')}
+                        />
+                      ),
+                      Background: (
+                        <AbilitySubTab
+                          characterId={props.row.characterId}
+                          subtab="background"
+                          title="Background"
+                          info={() => null}
+                          onAdd={(id) => handleAddAbility(id, null, 'background')}
+                          onRemove={(id) => handleRemoveAbility(id, 'background')}
+                        />
+                      ),
+                      'Class Features': (
+                        <ClassFeatureReferencesPanel
+                          characterId={props.row.characterId}
+                          onAdd={(optionId) => handleAddAbility(optionId, null, 'class_features')}
+                          onRemove={(optionId) => handleRemoveAbility(optionId, 'class_features')}
+                          onAddFavored={(optionId) => handleAddAbility(optionId, null, 'favored_class')}
+                          onRemoveFavored={(optionId) => handleRemoveAbility(optionId, 'favored_class')}
+                          explanations={engineRecords.explanations}
+                          heldClasses={heldClasses}
+                          selectedFeats={props.detail?.selectedFeats ?? []}
+                        />
+                      ),
+                      Misc: (
+                        <AbilitySubTab
+                          characterId={props.row.characterId}
+                          subtab="misc"
+                          title="Misc"
+                          info={() => null}
+                          onAdd={(id) => handleAddAbility(id, null, 'misc')}
+                          onRemove={(id) => handleRemoveAbility(id, 'misc')}
+                        />
+                      ),
+                    }}
+                  />
+                  </AbilityOverridesContext.Provider>
                 ) : name === 'Pets' ? (
                   <PetsTab snapshot={snapshot} />
                 ) : name === 'Biography' ? (
-                  <FreeTextTab label="Biography" hint="Your character's story: who they are and the events of their life." value={bio.biography} onChange={(biography) => updateBio({ biography })} onBlur={() => void handleBioBlur()} />
+                  <>
+                    <FreeTextTab label="Biography" hint="Your character's story: who they are and the events of their life." value={bio.biography} onChange={(biography) => updateBio({ biography })} onBlur={() => void handleBioBlur()} />
+                    <div style={{ marginTop: '0.75rem' }}>
+                      <p style={bioFieldLabelStyle}>Languages</p>
+                      <LanguagesField known={engineRecords.knownLanguages} onCommit={(languages) => void handleLanguagesCommit(languages)} />
+                    </div>
+                    <RestTextPanel characterId={props.row.characterId} overrideText={custom.restText} />
+                  </>
                 ) : name === 'Notes' ? (
                   <FreeTextTab label="Notes" hint="Notes to yourself: plans, reminders, rulings from the table." value={bio.notes} onChange={(notes) => updateBio({ notes })} onBlur={() => void handleBioBlur()} />
                 ) : name === 'Custom' ? (
-                  <CustomTab custom={custom} loading={customLoading} error={customError} onEdit={() => setCustomDialogOpen(true)} onOverrideChange={(key, on) => void handleOverrideChange(key, on)} admittedLevels={classLevelsAdmitted(engineRecords.admittedUnderOverride, heldClasses)} />
+                  <CustomTab custom={custom} loading={customLoading} error={customError} onEdit={() => setCustomDialogOpen(true)} onExchange={() => setExchangeOpen(true)} onOverrideChange={(key, on) => void handleOverrideChange(key, on)} admittedLevels={classLevelsAdmitted(engineRecords.admittedUnderOverride, heldClasses)} />
                 ) : (
                   <ActionsTab
                     levelEntries={currentBenefits}
                     explanations={engineRecords.explanations}
                     heldClasses={heldClasses}
-                    racialTraits={racialTraits}
-                    raceLabel={props.row.raceLabel}
-                    selectedFeats={props.detail?.selectedFeats ?? []}
                     sheetLines={engineRecords.sheetLines}
                     sheetRulesUnavailableReason={engineRecords.sheetRulesUnavailableReason}
                   />
@@ -4549,18 +4589,14 @@ export function CharacterSheet(props: {
     );
   }
 
+  if (movePending) {
+    return <OneTimeMovePending onClose={props.onClose} />;
+  }
+
   return (
-    <div style={{ marginLeft: 'calc(50% - 50vw)', marginTop: '-3rem', width: '100vw' }}>
-      {/* Top menu bar */}
-      <div
-        style={{
-          alignItems: 'center',
-          borderBottom: '2px solid var(--color-accent)',
-          display: 'flex',
-          gap: '1.5rem',
-          padding: '0.95rem 4rem 0.95rem 1.5rem',
-        }}
-      >
+    <SheetFrame
+      bar={
+        <>
         {/* Menu dropdown: the shared ☰ menu, Options last (decisions.md §24.10). */}
         <AppMenu items={menuItems} />
         <button
@@ -4574,20 +4610,12 @@ export function CharacterSheet(props: {
         <span style={{ fontWeight: 600 }}>
           {props.row.displayLabel} — {classLabel}
         </span>
-      </div>
-
-
-      {/* Body: collapsible left rail | identity + combat + tabs | abilities + skills */}
-      <div className="sheet-cols" style={{ display: 'flex', gap: '0.75rem', padding: '1rem 1.5rem' }}>
-        {/* LEFT: collapsible rail, separated by a vertical line */}
-        <div
-          className="sheet-left"
-          style={{
-            borderRight: '1px solid var(--color-border)',
-            flex: railCollapsed ? '0 0 34px' : '0 0 240px',
-            paddingRight: '0.75rem',
-          }}
-        >
+        </>
+      }
+      // Body: collapsible left rail | identity + combat + tabs | abilities + skills. Only these scroll (E2.1).
+      leftWidth={railCollapsed ? '34px' : '240px'}
+      left={
+        <>
           <div style={{ alignItems: 'center', display: 'flex', justifyContent: railCollapsed ? 'center' : 'space-between', marginBottom: '0.6rem' }}>
             {!railCollapsed ? (
               <span style={{ color: 'var(--color-text-muted)', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase' }}>
@@ -4605,10 +4633,11 @@ export function CharacterSheet(props: {
           </div>
 
           {!railCollapsed ? <div style={SHEET_REGION_STYLES.leftRail}>{renderSheetRegion('leftRail')}</div> : null}
-        </div>
-
-        {/* MIDDLE: stat panels on top, weapons/defense/gear at the bottom */}
-        <div className="sheet-mid" style={{ display: 'flex', flex: 1, flexDirection: 'column', gap: '0.6rem', minWidth: 0 }}>
+        </>
+      }
+      // MIDDLE: stat panels on top, weapons/defense/gear at the bottom
+      centre={
+        <>
           <IdentityPanel name={props.row.displayLabel} campaign={campaignFieldText(campaignMemberships)} onEditCampaigns={() => setCampaignDialogOpen(true)} />
           {standInCampaigns(campaignMemberships).length > 0 ? (
             <div role="status" data-testid="sheet-stand-in-banner" className="no-print" style={{ ...panel, backgroundColor: 'var(--color-surface-2)', fontSize: '0.8rem', padding: '0.5rem 0.75rem' }}>
@@ -4628,10 +4657,21 @@ export function CharacterSheet(props: {
             </div>
           ) : null}
           {/* Under the name, one row: the 2x2 beside the 1x4, which wraps under it when narrow. Placed by SHEET_LAYOUT. */}
-          <div style={SHEET_REGION_STYLES.combatRow}>{renderSheetRegion('combatRow')}</div>
+          {/* The triangle collapses the block to one line the size of the name box. */}
+          {/* On the Gear tab the line stands in for the block, so the figure has the column (D-3, CODEX-116). */}
+          {statBlockOpen && tab !== 'Gear' ? (
+            <>
+              <div style={{ display: 'flex' }}>
+                <StatBlockToggle open onToggle={toggleStatBlock} />
+              </div>
+              <div style={SHEET_REGION_STYLES.combatRow}>{renderSheetRegion('combatRow')}</div>
+            </>
+          ) : (
+            <StatLine stats={stats} open={false} onToggle={tab === 'Gear' ? undefined : toggleStatBlock} />
+          )}
 
-          {/* Weapons / Defense / Gear — bottom, spanning the middle. */}
-          <div style={{ marginTop: '0.4rem' }}>
+          {/* Weapons / Defense / Gear — bottom, spanning the middle. The Gear tab takes the rest of the column (D-3). */}
+          <div style={tab === 'Gear' ? GEAR_LAYOUT.area : { marginTop: '0.4rem' }}>
             <div style={{ borderBottom: '1px solid var(--color-border)', display: 'flex', flexWrap: 'wrap', gap: '1.25rem', marginBottom: '1rem' }}>
               {SHEET_TABS.map((name) => {
                 const active = name === tab;
@@ -4657,18 +4697,16 @@ export function CharacterSheet(props: {
               })}
             </div>
 
-            <div style={{ ...panel, minHeight: 200, padding: '1.25rem' }}>
+            <div style={tab === 'Gear' ? { ...panel, ...GEAR_LAYOUT.tabBox } : { ...panel, minHeight: 200, padding: '1.25rem' }}>
               {renderTabContent(tab)}
             </div>
           </div>
-        </div>
-
-        {/* RIGHT: Abilities, then Skills */}
-        <div className="sheet-right" style={SHEET_REGION_STYLES.rightColumn}>
-          {renderSheetRegion('rightColumn')}
-        </div>
-      </div>
-
+        </>
+      }
+      // RIGHT: Abilities, then Skills
+      rightWidth="300px"
+      right={renderSheetRegion('rightColumn')}
+    >
       {campaignDialogOpen ? (
         <CampaignMembershipDialog
           characterId={props.row.characterId}
@@ -4685,6 +4723,30 @@ export function CharacterSheet(props: {
         <PrintDialog characterId={props.row.characterId} displayLabel={props.row.displayLabel} onClose={() => setPrintOpen(false)} />
       ) : null}
 
+      {houseRulesOpen ? (
+        <HouseRulesDialog
+          gameSystem={props.detail?.summary.gameSystem ?? 'pathfinder-1e'}
+          custom={custom}
+          error={customError}
+          onChange={(key, on) => void handleOverrideChange(key, on)}
+          onHpMethodChange={(method) => void handleHpMethodChange(method)}
+          onClose={() => setHouseRulesOpen(false)}
+        />
+      ) : null}
+      {exchangeOpen ? (
+        <CustomItemsExchangeDialog
+          characterId={props.row.characterId}
+          displayLabel={props.row.displayLabel}
+          items={custom.equipment}
+          memberships={campaignMemberships}
+          onImported={(next) => {
+            setCustom(next);
+            // An edited item may be worn: every number follows the engine, as a dialog save does.
+            republishFromDisk().catch((cause: unknown) => setMutationError(`The items were imported, but the sheet could not be refreshed: ${cause instanceof Error ? cause.message : String(cause)}`));
+          }}
+          onClose={() => setExchangeOpen(false)}
+        />
+      ) : null}
       <CustomDialog
         open={customDialogOpen}
         value={custom}
@@ -4702,7 +4764,7 @@ export function CharacterSheet(props: {
         heldClasses={heldClasses}
         classSkills={classSkills}
         characterLevel={level}
-        totalPoints={withCustomSkillPoints(totalSkillPointsAvailable(heldClasses, budgetIntelligence, isHuman), custom)}
+        totalPoints={withFavoredSkillRanks(withCustomSkillPoints(totalSkillPointsAvailable(heldClasses, budgetIntelligence, isHuman), custom), engineRecords.explanations)}
         allocation={skillAllocation}
         explanations={engineRecords.explanations}
         onAccept={(draft) => void handleSkillAllocationAccept(draft)}
@@ -4727,6 +4789,7 @@ export function CharacterSheet(props: {
           takesDeals
           onBuyCustom={handleMarketBuyCustom}
           onCreate={handleMarketCreate}
+          describeEntry={(row, bonus) => describeMarketEntry({ characterId: props.row.characterId, itemId: row.key, bonus })}
           priceMode={priceMode}
           onPriceModeChange={setPriceMode}
           error={mutationError}
@@ -4734,6 +4797,8 @@ export function CharacterSheet(props: {
         />
       ) : null}
       <ItemPickerModal
+        // A new kind (a feat's weapon step) mounts a fresh picker, which loads that kind's rows.
+        key={itemPickerOpen ?? 'closed'}
         open={itemPickerConfig !== null}
         title={itemPickerTitle}
         searchPlaceholder={itemPickerConfig?.searchPlaceholder ?? ''}
@@ -4751,12 +4816,37 @@ export function CharacterSheet(props: {
             : undefined
         }
         onClose={() => {
-          setItemPickerOpen(null);
+          // The picker closes after every pick; a pick that opened the next step (a feat's target)
+          // has already moved `itemPickerOpen` on, so only the picker that is closing is cleared.
+          const closing = itemPickerOpen;
+          setItemPickerOpen((open) => (open === closing ? null : open));
+          if (closing === 'featTarget') {
+            setPendingFeatTarget(null);
+          }
           setPendingFeatLevelUp(null);
           setPendingModifierAttachment(null);
         }}
         onSelect={(entry) => itemPickerConfig?.onSelect(entry)}
       />
+    </SheetFrame>
+  );
+}
+
+/** One full-width "Open <name>" banner per active campaign, stacked under Skills; each opens that campaign's folder. */
+export function SheetCampaignBanners(props: { memberships: readonly CampaignMembershipDto[]; onOpen: (campaignDir: string) => void }) {
+  const active = activeCampaigns(props.memberships);
+  if (active.length === 0) return null;
+  return (
+    <div className="no-print" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginTop: '0.5rem' }}>
+      {active.map((membership) => (
+        <ActionBanner
+          key={membership.campaignDir}
+          title={`Open ${membership.campaignName}`}
+          art={CAMPAIGN_MANAGER_ART}
+          minHeight={100}
+          onClick={() => props.onOpen(membership.campaignDir)}
+        />
+      ))}
     </div>
   );
 }

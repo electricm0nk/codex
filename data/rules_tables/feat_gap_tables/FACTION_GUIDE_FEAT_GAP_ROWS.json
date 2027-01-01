@@ -1,0 +1,178 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/FACTION_GUIDE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "PI-REDACTED",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": [
+      {
+        "row": 0,
+        "field": "description"
+      },
+      {
+        "row": 1,
+        "field": "description"
+      },
+      {
+        "row": 2,
+        "field": "description"
+      },
+      {
+        "row": 3,
+        "field": "description"
+      },
+      {
+        "row": 4,
+        "field": "description"
+      },
+      {
+        "row": 7,
+        "field": "description"
+      },
+      {
+        "row": 8,
+        "field": "description"
+      },
+      {
+        "row": 9,
+        "field": "description"
+      },
+      {
+        "row": 11,
+        "field": "description"
+      },
+      {
+        "row": 13,
+        "field": "description"
+      },
+      {
+        "row": 14,
+        "field": "description"
+      },
+      {
+        "row": 15,
+        "field": "description"
+      },
+      {
+        "row": 16,
+        "field": "description"
+      },
+      {
+        "row": 17,
+        "field": "description"
+      }
+    ]
+  },
+  "rows": [
+    {
+      "key": "Advanced Defensive Combat Training",
+      "category": "Combat",
+      "name": "Advanced Defensive Combat Training",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Bloodstone Manhunter",
+      "category": "General",
+      "name": "Bloodstone Manhunter",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Calm Disposition",
+      "category": "General",
+      "name": "Calm Disposition",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Death's Suitor",
+      "category": "General",
+      "name": "Death's Suitor",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Disassemble Magic Item",
+      "category": "General",
+      "name": "Disassemble Magic Item",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Divine Deception",
+      "category": "General",
+      "name": "Divine Deception",
+      "description": "You are skilled at manipulating divine magical items. You gain a +5 bonus on Use Magic Device checks to use divine spell-trigger or spell completion items or to emulate a divine class feature."
+    },
+    {
+      "key": "Fast Crawl",
+      "category": "General",
+      "name": "Fast Crawl",
+      "description": "You are skilled at moving while prone. While prone, you can move at half speed. This movement provokes attacks of opportunity as normal. You can take a 5-foot step while crawling. This benefit does not stack with the rogue crawl talent."
+    },
+    {
+      "key": "Fearsome Barricade",
+      "category": "Combat",
+      "name": "Fearsome Barricade",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Grand Master Performer",
+      "category": "General",
+      "name": "Grand Master Performer",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Ki Diversity",
+      "category": "Combat",
+      "name": "Ki Diversity",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Let Them Come",
+      "category": "Combat",
+      "name": "Let Them Come",
+      "description": "You have trained to fight onrushing enemy hordes. With a carefully timed strike you ensure that their reckless charge will be their undoing. You treat all one- or two-handed melee weapons as if they had the brace special feature."
+    },
+    {
+      "key": "Nameless Servitor",
+      "category": "General",
+      "name": "Nameless Servitor",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Old Cults Awakener",
+      "category": "General",
+      "name": "Old Cults Awakener",
+      "description": "You hear the voices of the Old Ones, and believe it is your destiny to awaken others to their ancient cause using bizarre and torturous rituals. Whether your work leaves these individuals mad or truly touched by alien sentience remains unproven. You can attempt a DC 25 Heal check upon an unconscious but stable intelligent creature. The ritual takes 1 hour to complete. If it's successful, the victim must make a DC 25 Will save or he gains a false memory of a vision that he has personally been chosen by the Great Old Ones to serve them (treat as an implanted memory from modify memory, except this is a nonmagical effect). If the ritual is unsuccessful, the victim takes 1d2 points of Intelligence and Wisdom drain; you may attempt the ritual again."
+    },
+    {
+      "key": "Ominous Mien",
+      "category": "General",
+      "name": "Ominous Mien",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Silent Performer",
+      "category": "General",
+      "name": "Silent Performer",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Touched by Sacred Fire",
+      "category": "General",
+      "name": "Touched by Sacred Fire",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Verbose Performer",
+      "category": "General",
+      "name": "Verbose Performer",
+      "description": "[redacted PI]"
+    },
+    {
+      "key": "Whispered Knowledge",
+      "category": "General",
+      "name": "Whispered Knowledge",
+      "description": "[redacted PI]"
+    }
+  ]
+}

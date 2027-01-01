@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Elemental",
+    "name": "Elemental",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Cannot be Raised|Immunity To Critical Hits|Immunity To Flanking|Immunity To Massive Damage|Immunity To Paralysis|Immunity To Poison|Immunity To Sleep|Immunity To Stunning"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Elemental"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_templates.lst",
+    "sha256": "bcda9cc922e37526eed793eb1645a23631826324e96a0f3b1d075911df8c3ad8",
+    "line": 22,
+    "record_key": "Elemental"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,96 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Human (Lowlander)",
+    "name": "Human (Lowlander)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Human"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "HIGHESTLEVELCLASS"
+      },
+      {
+        "key": "XTRASKILLPTSPERLVL",
+        "value": "1"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lowlander Talent|min(5,(TL+1)/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lowlander Transformation|min(5,TL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lowlander Stat Penalty Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Lowlander Stat Bonus Choice|1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Anderlar"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on all Bluff and Diplomacy checks made to influence a transaction or trade"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_races.lst",
+    "sha256": "5a9346200c53304c2c9e63bbdc931ce9d464d6ce9aa13703fec1e2c010be4074",
+    "line": 14,
+    "record_key": "Human (Lowlander)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

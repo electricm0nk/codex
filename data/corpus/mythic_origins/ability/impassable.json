@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Impassable",
+    "name": "Impassable",
+    "description": "You are a beacon of stalwart bravery, and none may pass before you without first being judged. When you use the Cage Enemy path ability and you successfully deal damage to a creature moving out of one of your threatened squares, you may attempt a Trip, Dirty Trick, or Sunder combat maneuver against that creature as a free action with a +2 circumstance bonus. This doesn't provoke attacks of opportunity. Regardless of whether your maneuver is successful, the creature remains in its current space and its movement ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Impassable"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Guardian"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path Ability ~ Cage Enemy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,6"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a beacon of stalwart bravery, and none may pass before you without first being judged. When you use the Cage Enemy path ability and you successfully deal damage to a creature moving out of one of your threatened squares, you may attempt a Trip, Dirty Trick, or Sunder combat maneuver against that creature as a free action with a +2 circumstance bonus. This doesn't provoke attacks of opportunity. Regardless of whether your maneuver is successful, the creature remains in its current space and its movement ends."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 59,
+    "record_key": "Mythic Path Ability ~ Impassable"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Hurricane Punch",
+    "category": "Combat",
+    "name": "Hurricane Punch",
+    "description": "Your fast strikes hit with the force of a hurricane, pushing your foes away. When you hit the same creature with unarmed strikes at least twice in the same round, you can attempt a bull rush combat maneuver against that creature as a swift action. You can also move with the target even if you have no movement remaining, but the distance you move can't exceed half your speed.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=Feat,Improved Bull Rush,Improved Unarmed Strike,Power Attack",
+      "PRETEXT:Str 13, Improved Bull Rush, Improved Unarmed Strike, Power Attack.",
+      "PREVARGTEQ:PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_feats.lst",
+    "sha256": "b2e21788dc11732d036d7312add2daaa33c816424a844f1a25c1b1d84fff691e",
+    "line": 12,
+    "record_key": "Hurricane Punch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

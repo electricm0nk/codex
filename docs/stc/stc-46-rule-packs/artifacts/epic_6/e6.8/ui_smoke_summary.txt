@@ -1,0 +1,22 @@
+E6.8 evidence summary (raw logs are not committed; they lived under $HOME/cargo-target/stc46-e68/)
+
+UI smoke, local (the guests have no X server), tree 0837bf9f6f:
+  RUN_TESTS_GUESTS= scripts/run_tests.sh -- bash -c 'cd apps/desktop && RUN_DESKTOP_AGENT=stc46-e68 node scripts/ui-smoke/run.mjs --only pack-reopen-example-character-from-the-list,pack-print-example-character-save-pdf'
+  PASS  pack-reopen-example-character-from-the-list
+  PASS  pack-print-example-character-save-pdf
+  2/2 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows)
+  Real store: count and sha256 equal before and after (UNTOUCHED)
+  The reopened screen's rendered excerpt, quoted:
+    Stamina / 4 / (Grit + Wits) / 2, round up: 4
+    Saved /tmp/codex-ui-smoke-reopen-pack-wren.pdf (39259 bytes) and opened it.
+  The PDF saved from the reopened screen: 39259 bytes, `file -b` -> PDF document, version 1.7, 2 page(s)
+
+Desktop workspace (apps/desktop/src-tauri), guest test-02, at 8f13df40a8 plus the uncommitted tree (= the tree of 0837bf9f6f):
+  scripts/run_tests.sh -- cargo test --locked --manifest-path apps/desktop/src-tauri/Cargo.toml
+  1609 passed, 0 failed over 6 `test result:` lines (awk sum and a Python regex sum agree); 0 `test result: FAILED`
+
+Frontend, local, tree 0837bf9f6f:
+  cd apps/desktop && npm run typecheck && npm test
+  typecheck exit 0; 238/238 test files passed.
+
+App processes left: ps -eo cmd | awk '/cargo-target\/stc46-character\/debug\// && !/awk/{n++} END{print n+0}' -> 0

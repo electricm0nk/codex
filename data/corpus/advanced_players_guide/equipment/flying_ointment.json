@@ -5,6 +5,7 @@
     "cost_gp": 2250.0,
     "description": "An herbal preparation that, applied to the skin, grants overland flight for up to 9 hours.",
     "key": "Flying Ointment",
+    "weight_lbs": 0.0,
     "name": "Flying Ointment",
     "raw_bonus_chains": [],
     "raw_tokens": [

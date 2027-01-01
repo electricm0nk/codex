@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "SCP_STD",
+    "name": "SCP_STD",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "SCP_STD",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Scope"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equipmods.lst",
+    "sha256": "920767d7fe35073e5281c79e1cd3c1e9f054f2025dfe25960818b51960ea6dc4",
+    "line": 10,
+    "record_key": "SCP_STD.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

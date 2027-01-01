@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Discovery ~ Hungry Pit",
+    "name": "Hungry Pit",
+    "class": "Alchemist",
+    "description": "You learn the Hungry Pit extract.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Discovery ~ Hungry Pit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AlchemistClassFeatures.SpecialQuality.AlchemistDiscovery"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Alchemist=6"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Alchemist Archetype ~ Dimensional Excavator"
+      },
+      {
+        "key": "DESC",
+        "value": "You learn the Hungry Pit extract."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Alchemist=5|Hungry Pit"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 21,
+    "record_key": "Discovery ~ Hungry Pit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

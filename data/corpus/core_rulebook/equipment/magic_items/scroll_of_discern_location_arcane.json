@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Reveals exact location of creature or object.",
     "key": "Scroll of Discern Location (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Discern Location (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

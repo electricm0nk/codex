@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Construction Background",
+    "name": "Construction Background",
+    "description": "The character comes from a building background and knows the skills necessary to compete in such areas of expertise.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Craft (Carpentry)=3,Craft (Stonemasonry)=3"
+      },
+      {
+        "key": "DESC",
+        "value": "The character comes from a building background and knows the skills necessary to compete in such areas of expertise."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Carpentry),Craft (Stonemasonry),Knowledge (Architecture and Engineering)|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 49,
+    "record_key": "Construction Background"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

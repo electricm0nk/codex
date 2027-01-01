@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Eldritch Invocation ~ Otherworldly Leap",
+    "name": "Otherworldly Leap",
+    "description": "You can cast jump on yourself at will, without expending a spell slot or material components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Eldritch Invocation ~ Otherworldly Leap"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Eldritch Invocation.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRECLASS:1,Warlock=9]"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Prerequisite: 9th level"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Warlock|TIMES=ATWILL|Jump"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast jump on yourself at will, without expending a spell slot or material components."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 941,
+    "record_key": "Eldritch Invocation ~ Otherworldly Leap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

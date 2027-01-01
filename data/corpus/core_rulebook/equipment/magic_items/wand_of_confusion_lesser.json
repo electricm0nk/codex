@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell causes a single creature to become confused for 1 round.",
     "key": "Wand of Confusion (Lesser)",
-    "name": "Wand",
+    "name": "Wand of Lesser Confusion",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

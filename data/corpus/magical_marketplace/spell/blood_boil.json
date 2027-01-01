@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Blood Boil",
+    "school": "Necromancy",
+    "level": 5,
+    "description": "The temperature of the target's blood begins to rise over the next 3 rounds. Each round starting with the first, the target attempts a new saving throw at the start of the caster's turn. A successful save does not end the spell effect, but does prevent that round's effect. On the round that this spell is cast, the target becomes fatigued. On the next round, the target takes 1d6 points of Constitution damage. On the third and final round, the spell deals (min(15,CASTERLEVEL))d6 points of damage, and the target becomes exhausted rather than fatigued."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+    "sha256": "72fd4f31c0cc1f5bd05dc6a6c067d100f3bd00b66ad38fae34b2a3cd42a7f466",
+    "line": 14,
+    "record_key": "Blood Boil"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

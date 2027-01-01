@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Feyblooded ~ Fey Vision ~ Improved",
+    "name": "Fey Vision ~ Improved",
+    "description": "The feyblooded gains the ability to see the world as the true fey would view it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feyblooded ~ Fey Vision ~ Improved"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Feyblooded"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Fey Vision"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.FeybloodedPathAbilities.FeyVision"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HasLowLightVision,1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=TL|Detect Magic|PREPCLEVEL:MIN=19"
+      },
+      {
+        "key": "DESC",
+        "value": "The feyblooded gains the ability to see the world as the true fey would view it."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LowLightDistance|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Detect Magic (Enchantment)|60|PREPCLEVEL:MIN=7,MAX=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|Detect Magic (Illusion)|60|PREPCLEVEL:MIN=13,MAX=18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 113,
+    "record_key": "Feyblooded ~ Fey Vision ~ Improved"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

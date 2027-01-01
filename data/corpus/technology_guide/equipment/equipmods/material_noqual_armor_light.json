@@ -1,0 +1,119 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 4000.0,
+    "description": "30 hp/inch, hardness 15",
+    "key": "Material ~ Noqual ~ Armor / Light",
+    "name": "Noqual",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "VAR",
+          "ArmorCheckPenalty",
+          "-3",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTDIV",
+          "2",
+          "TYPE=Enhancement.REPLACE"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "ACCHECK",
+          "3",
+          "TYPE=Enhancement.REPLACE"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "MAXDEX",
+          "2"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "SPELLFAILURE",
+          "-20",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Armor",
+          "5000",
+          "PRETYPE:1,Magic"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Material ~ Noqual ~ Armor / Light"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Armor"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Noqual"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.154"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Metal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Light"
+      },
+      {
+        "key": "SPROP",
+        "value": "30 hp/inch, hardness 15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Noqual Armor Save Bonus"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-14T11:41:02Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_equipmods.lst",
+    "record_key": "Material ~ Noqual ~ Armor / Light",
+    "sha256": "d5a2ec9e9d5db1b2d2bb2d16b7230298b0960976b2b81df59171b6d94d870508"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

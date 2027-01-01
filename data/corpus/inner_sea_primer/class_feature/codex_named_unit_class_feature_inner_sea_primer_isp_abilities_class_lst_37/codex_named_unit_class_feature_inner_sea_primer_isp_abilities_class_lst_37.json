@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37)",
+    "name": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37)",
+    "class": null,
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WizardArchetype.WizardConjuration.WizardAcidDart.WizardDimensionalSteps"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Arcane Bond ~ Familiar"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,TN,LE,NE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37)],[!PREABILITY:1,CATEGORY=Archetype,TYPE.WizardConjuration]"
+      },
+      {
+        "key": "PRESUBCLASS",
+        "value": "1,Conjurer"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wizard Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37) ~ Assume Control|Wizard Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37) ~ Planar Knowledge"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wizard Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37) ~ Imp Familiar|PREVARGTEQ:ConjurationSchoolLVL,7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Wizard"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+    "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+    "line": 37,
+    "record_key": "Codex-Named Unit (class_feature_inner_sea_primer_isp_abilities_class_lst_37)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "inner_sea_primer:isp_abilities_class.lst:37"
+  }
+}

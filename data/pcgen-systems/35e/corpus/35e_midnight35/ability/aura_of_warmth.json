@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Northblooded ~ Aura of Warmth",
+    "name": "Aura of Warmth",
+    "description": "The northblooded can extend his natural resistance to cold-based dangers to his friends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Northblooded ~ Aura of Warmth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Northblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.NorthbloodedAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The northblooded can extend his natural resistance to cold-based dangers to his friends."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "64"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SAVE|Fortitude|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 482,
+    "record_key": "Northblooded ~ Aura of Warmth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

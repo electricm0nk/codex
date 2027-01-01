@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "F(Unseelie)",
+    "name": "F(Unseelie)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      },
+      {
+        "key": "SAB",
+        "value": "Dark Faerie Fire"
+      },
+      {
+        "key": "SAB",
+        "value": "Faerie Fire when use spell like ability"
+      },
+      {
+        "key": "SAB",
+        "value": "Spell like abilities 2/day (bane/detect good/dispel magic/darkness/dancing lights/sleep/obscuring mist/chill touch)"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LN,LE,TN,NE,CN,CE"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Fairy"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Unseelie"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracestemplates.lst",
+    "sha256": "b185886a2d06e802cebec77ed0e56b036e31fba7eb7d479ded1bcae6127a14b0",
+    "line": 38,
+    "record_key": "F(Unseelie)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Dancing Lights",
+    "name": "Dancing Lights",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Dancing Lights",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SUBSCHOOL",
+        "value": "Fascination"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/school_of_illusion/schoolillusion_spells.lst",
+    "sha256": "9a38baa32b98960e33990c0ad91724784f33f99cf3a81848806fbaddf532b14c",
+    "line": 79,
+    "record_key": "Dancing Lights.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

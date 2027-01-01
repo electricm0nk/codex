@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_32)",
+    "name": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_32)",
+    "class": null,
+    "description": "Choose an ability score upon taking this arcana. Whenever the kapenia dancer scores a critical hit with a bladed scarf, he may expend 1 point from his arcane pool to deal 1d4 points of damage to that ability score of the creature struck. This arcana can be selected multiple times, but a different ability score must be chosen each time. The kapenia dancer must be at least 9th level before selecting this arcana.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_32)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.MagusArcana.SpecialQuality"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ArcanaQualifyLVL,9"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose an ability score upon taking this arcana. Whenever the kapenia dancer scores a critical hit with a bladed scarf, he may expend 1 point from his arcane pool to deal 1d4 points of damage to that ability score of the creature struck. This arcana can be selected multiple times, but a different ability score must be chosen each time. The kapenia dancer must be at least 9th level before selecting this arcana."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/varisia_birthplace_of_legends/vbol_abilities_class.lst",
+    "sha256": "297886494de334763fd7e7cbbcc8a335a7ae40023e29929c86fed0d355563dd5",
+    "line": 32,
+    "record_key": "Codex-Named Unit (class_feature_pi_birthplace_of_legends_vbol_abilities_class_lst_32)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "varisia_birthplace_of_legends:vbol_abilities_class.lst:32"
+  }
+}

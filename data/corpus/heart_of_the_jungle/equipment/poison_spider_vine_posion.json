@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": null,
+    "description": "Injury; Fort DC 15; Freq. 1 round (6); Initial Effect paralysis; Secondary Effect 1d2 Con damage; Cure 2 consecutive saves",
+    "key": "Poison (Spider Vine Posion)",
+    "name": "Poison (Spider Vine Posion)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Poison.Consumable"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Injury; Fort DC 15; Freq. 1 round (6); Initial Effect paralysis; Secondary Effect 1d2 Con damage; Cure 2 consecutive saves"
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_equip_general.lst",
+    "record_key": "Poison (Spider Vine Posion)",
+    "sha256": "d1e05e87b054b54fc97f21d9e5405b9fe4bd985d20b514f6e5a49724746521e6"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

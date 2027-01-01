@@ -1,0 +1,5 @@
+Error: version "0.45.0" must keep major=0, minor=44 (the release number) on this branch
+FAIL src/release/buildVersionTriple.test.ts
+Error: src/testerWorkbench/loadTesterWorkbenchSurface.test.ts must carry the current tranche's build-label fixture "Codex 0.45.0-test"
+FAIL src/releaseChecks/buildLabelFixtureFreshness.test.ts
+229/231 test files passed.

@@ -166,7 +166,7 @@
       "name": "Talonstrike Sword",
       "category": "ArmsArmor",
       "cost_gp": 33035.0,
-      "weight_lbs": null,
+      "weight_lbs": 3.0,
       "description": null,
       "name_pi_citation": null
     },
@@ -176,7 +176,7 @@
       "name": "Codex-Named Unit (equipment_adventurers_guide_ag_equip_arms_armor_lst_19)",
       "category": "ArmsArmor",
       "cost_gp": 29015.0,
-      "weight_lbs": null,
+      "weight_lbs": 2.0,
       "description": null,
       "name_pi_citation": [
         "ag_equip_arms_armor",
@@ -295,7 +295,7 @@
       "name": "Elven Vengeance",
       "category": "ArmsArmor",
       "cost_gp": 16150.0,
-      "weight_lbs": null,
+      "weight_lbs": 20.0,
       "description": null,
       "name_pi_citation": null
     },

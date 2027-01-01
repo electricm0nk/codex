@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Duelist ~ Precise Strike",
+    "name": "Precise Strike",
+    "description": "+%1d%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Duelist ~ Precise Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.DuelistClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PreciseStrikeDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PreciseStrikeDieSize|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1d%2|PreciseStrikeDice|PreciseStrikeDieSize"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PreciseStrikeDieSize|6|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PreciseStrikeDice|DuelistLVL/5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1d%2|PreciseStrikeDice|PreciseStrikeDieSize"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "At 5th level, a duelist gains the ability to strike precisely with a light or one-handed piercing weapon, gaining an extra 1d6 damage added to her normal damage roll. When making a precise strike, a duelist cannot attack with a weapon in her other hand or use a shield. A duelist's precise strike only works against living creatures with discernible anatomies. Any creature that is immune to critical hits is not vulnerable to a precise strike, and any item or ability that protects a creature from critical hits also protects a creature from a precise strike. At 10th level, the extra damage on a precise strike increases to +2d6."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 726,
+    "record_key": "Duelist ~ Precise Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Intrusive Sense Link",
+    "name": "Intrusive Sense Link",
+    "description": "Subject senses what you sense",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject senses what you sense|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 488,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The subject creatuse senses what the manifester senses.  Only one sense is linked, and the manifester may not switch between senses with the same manifestation.  Once sense link is manifested, the link persists even if the subject creature moves out of the original manifestation range (but the link does not work across planes). The manifester does not control the creature, nor can the manifester communicate with it via this power. The manifester must concentrate to access the sense link. If he or she does not concentrate, that sense returns to the manifester's own immediate surroundings. The powers of the manifester's senses could be enhanced by other powers or items, if desired, allowing the subject creature the same enhanced sense. A successful negate psionics manifested on the manifester or the linked creature ends the power. With respect to the subject creature's own blindness, deafness, and so on, the manifester is an independent sensory organ. When linked to the manifester, the subject may make his or her own perception checks, such as Spot and Listen, regardless of the manifester's Spot and Listen results, if any. This power can be used to damage the subject.  For example, if the manifester links taste and then eats something particularly foul (DM's discretion), the subject creature must make another Will save against the original DC or be stunned for 1 round. If the manifester eats something that causes damage, the subject creature takes no damage but must make a saving throw against the original DC or be stunned for 1d2 rounds. Likewise, if the manifester links sight and is subject to a gaze attack, so is the subject.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Subject senses what you sense|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The subject creatuse senses what the manifester senses.  Only one sense is linked, and the manifester may not switch between senses with the same manifestation.  Once sense link is manifested, the link persists even if the subject creature moves out of the original manifestation range (but the link does not work across planes). The manifester does not control the creature, nor can the manifester communicate with it via this power. The manifester must concentrate to access the sense link. If he or she does not concentrate, that sense returns to the manifester's own immediate surroundings. The powers of the manifester's senses could be enhanced by other powers or items, if desired, allowing the subject creature the same enhanced sense. A successful negate psionics manifested on the manifester or the linked creature ends the power. With respect to the subject creature's own blindness, deafness, and so on, the manifester is an independent sensory organ. When linked to the manifester, the subject may make his or her own perception checks, such as Spot and Listen, regardless of the manifester's Spot and Listen results, if any. This power can be used to damage the subject.  For example, if the manifester links taste and then eats something particularly foul (DM's discretion), the subject creature must make another Will save against the original DC or be stunned for 1 round. If the manifester eats something that causes damage, the subject creature takes no damage but must make a saving throw against the original DC or be stunned for 1d2 rounds. Likewise, if the manifester links sight and is subject to a gaze attack, so is the subject.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 175,
+    "record_key": "Intrusive Sense Link"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

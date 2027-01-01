@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Biological Lattice",
+    "category": "General",
+    "name": "Biological Lattice",
+    "description": "You have practiced storing items in and retrieving them from the tangled vines on your back. As a move action, you can store an item you are carrying in your vines. While you are holding an item in your vines, you lose your fly speed. You can retrieve the stored item as a swift action or drop it as a free action, immediately regaining your fly speed in either case.",
+    "prerequisites": [
+      "PREFACT:1,TEMPLATES,IsGathlain=true",
+      "PREMOVE:1,Fly=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 4,
+    "record_key": "Biological Lattice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

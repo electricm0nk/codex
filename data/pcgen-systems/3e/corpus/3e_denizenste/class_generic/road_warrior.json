@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Road Warrior",
+    "name": "Road Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RWa"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 159,
+        "head": "CLASS:Road Warrior",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Road Warrior"
+          },
+          {
+            "key": "PREITEM",
+            "value": "1,TYPE=Vehicle"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Craft (Mechanics)=4,Knowledge (Vehicle Operations)=4"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "CLASS:Road Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Craft (Mechanics)|Disable Device|Escape Artist|Intuit Direction|Jump|Knowledge (Vehicle Operations)|Spot"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Boarding Party"
+          },
+          {
+            "key": "SAB",
+            "value": "Offensive Driving"
+          }
+        ]
+      },
+      {
+        "line": 165,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Defensive Driving"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Vehicular Dodge"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master Mechanic"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Craft (Mechanics)|2|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Defensive Driving"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 157,
+    "record_key": "Road Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

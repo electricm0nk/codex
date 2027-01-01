@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Dilettante",
+    "name": "Dilettante",
+    "description": "Dilettantes usually get their wealth from family holdings and trust funds. The typical dilettante has no job, few responsibilities, and at least one driving passion that occupies his or her day. That passion might be a charity or philanthropic foundation, an ideal or cause worth fighting for, or a lust for living a fun and carefree existence.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Age 18+"
+      },
+      {
+        "key": "DESC",
+        "value": "Dilettantes usually get their wealth from family holdings and trust funds. The typical dilettante has no job, few responsibilities, and at least one driving passion that occupies his or her day. That passion might be a charity or philanthropic foundation, an ideal or cause worth fighting for, or a lust for living a fun and carefree existence."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dilettante Occupation Skills|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_occupations.lst",
+    "sha256": "02fe57c6d44b0274183981beecfe76488cc0cb5bb5a331683e740f1609ceba70",
+    "line": 32,
+    "record_key": "Dilettante"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 52900.0,
+    "description": null,
+    "key": "Field Medic's Breastplate",
+    "name": "Field Medic's Breastplate",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "52900"
+      },
+      {
+        "key": "WT",
+        "value": "30"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ],
+    "weight_lbs": 30.0
+  },
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+    "record_key": "Field Medic's Breastplate",
+    "sha256": "bc30432d4df42413eeeb9a1b28c71af2cc9c4d98ffda96def735dd5786ffa4ef"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

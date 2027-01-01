@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Cures normal or magical blindness or deafness.",
     "key": "Wand of Remove Blindness/Deafness",
-    "name": "Wand",
+    "name": "Wand of Remove Blindness/Deafness",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,131 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "member_types": [
+      "EpicRanger"
+    ],
+    "key": "Improved Favored Enemy",
+    "name": "Improved Favored Enemy",
+    "description": "Add +1 to the bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and damage rolls against all your favored enemies",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "FavoredEnemyCount,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1 to the bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and damage rolls against all your favored enemies"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animal|Construct|Dragons|Elemental|Fey|Giant|Humanoid (Human)|Humanoid (aquatic)|Humanoid (dwarf)|Humanoid (elf)|Humanoid (gnoll)|Humanoid (gnome)|Humanoid (goblinoid)|Humanoid (halfling)|Humanoid (kobold)|Humanoid (orc)|Magical Beast|Monstrous humanoid|Oozes|Outsider (Air)|Outsider (Chaotic)|Outsider (Erath)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Native)|Outsider (Water)|Plants|Undead|Vermin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+        "line": 450,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic_mods.lst",
+        "line": 232,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "EpicRanger"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=21"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "FavoredEnemyCount,5"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +1 to the bonus on Bluff, Listen, Sense Motive, Spot, and Survival checks and damage rolls against all your favored enemies"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animal|Construct|Dragons|Elemental|Fey|Giant|Humanoid (Human)|Humanoid (aquatic)|Humanoid (dwarf)|Humanoid (elf)|Humanoid (gnoll)|Humanoid (gnome)|Humanoid (goblinoid)|Humanoid (halfling)|Humanoid (kobold)|Humanoid (orc)|Magical Beast|Monstrous humanoid|Oozes|Outsider (Air)|Outsider (Chaotic)|Outsider (Erath)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Native)|Outsider (Water)|Plants|Undead|Vermin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicFeats"
+      },
+      {
+        "key": "TYPE",
+        "value": "EpicRanger"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_epic.lst",
+    "sha256": "5febdae919faab2195fc419745764a599f15655c1a89c5d702450e6adb28fab7",
+    "line": 82,
+    "record_key": "Improved Favored Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:48:51Z",
+  "data": {
+    "key": "Kaava Musk Trick ~ Musk Poison",
+    "name": "Musk Poison",
+    "description": "You can apply Kaava musk to a melee or thrown weapon as if it were a poison. This makes your weapon reek in the normal manner. However, the first creature struck by your weapon also gains the musk-stink as if it were splashed by a full container of musk 2 days ago. The struck target can wash off the musk on the next round in the normal manner, but otherwise it continues to stink for 2 more days. Kaava musk applied to small items like ammunition has no effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kaava Musk Trick ~ Musk Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can apply Kaava musk to a melee or thrown weapon as if it were a poison. This makes your weapon reek in the normal manner. However, the first creature struck by your weapon also gains the musk-stink as if it were splashed by a full container of musk 2 days ago. The struck target can wash off the musk on the next round in the normal manner, but otherwise it continues to stink for 2 more days. Kaava musk applied to small items like ammunition has no effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_abilities.lst",
+    "sha256": "bd5e2e27981c7ab0acad61d0e5a7f28bd11616a02e2f79e7a91295b0c7c1b3d2",
+    "line": 19,
+    "record_key": "Kaava Musk Trick ~ Musk Poison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

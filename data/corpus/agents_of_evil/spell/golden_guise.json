@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Golden Guise",
+    "school": "Transmutation",
+    "level": 2,
+    "description": "You cause an object to briefly transform into gold. Affected items gain the properties of gold (Pathfinder RPG Ultimate Equipment 53) until the spell expires. Weapons reduce their hardness by half and gain the fragile quality, while piercing and slashing weapons take a –2 penalty on damage rolls (minimum 1 damage). This spell increases the affected item’s armor check penalty by 2 and decreases its armor or shield bonus by 2. Gold armor has hardness 5. [Material Components] 10 gold pieces"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_spells.lst",
+    "sha256": "455685e4a4b03ad7b85a3f3e8e58744822d2d2df585ed3d560943d7391a9e383",
+    "line": 11,
+    "record_key": "Golden Guise"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

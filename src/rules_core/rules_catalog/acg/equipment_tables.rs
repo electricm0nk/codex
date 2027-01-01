@@ -76,15 +76,14 @@ pub struct EquipmentTableEntry {
     /// enhancement-bonus slot cost, not a flat gp number) rather than a
     /// fixed `COST:`.
     pub cost_gp: Option<f64>,
-    /// Weight in pounds from the corpus `WT:` token (SD-24 criterion 6.3,
-    /// ACG scope). `None` when the corpus genuinely carries no `WT:`
+    /// Weight in pounds from the corpus `WT:` token (field completion, ACG scope). `None` when the corpus genuinely carries no `WT:`
     /// token for this record — true for every `acg_equipmods` record
     /// (equipment *modifiers* have no independent physical weight of
     /// their own, matching the same finding CRB's own `Equipmods`
     /// category already established) and for a smaller number of
     /// General/Magic Items rows. Never a fabricated value.
     pub weight_lbs: Option<f64>,
-    /// Descriptive text for this record (SD-24 criterion 6.4, ACG scope).
+    /// Descriptive text for this record (field completion, ACG scope).
     /// Sourced from the corpus `SPROP:` ("Special Property") token —
     /// `acg_equip`/`acg_equipmods` carry no `DESC:` token
     /// anywhere, unlike CRB's equipment files, so `SPROP:` is the closest

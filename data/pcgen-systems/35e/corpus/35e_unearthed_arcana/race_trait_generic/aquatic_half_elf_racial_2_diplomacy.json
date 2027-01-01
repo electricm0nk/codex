@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Aquatic Half-Elf ~ Racial +2 Diplomacy",
+    "name": "+2 racial bonus on Diplomacy",
+    "description": "+2 racial bonus on Diplomacy: Half-elves get along naturally with all people.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Aquatic Half-Elf ~ Racial +2 Diplomacy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalfElfRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 racial bonus on Diplomacy: Half-elves get along naturally with all people."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 136,
+    "record_key": "Aquatic Half-Elf ~ Racial +2 Diplomacy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

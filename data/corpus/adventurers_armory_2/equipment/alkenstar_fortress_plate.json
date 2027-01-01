@@ -1,0 +1,81 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 2100.0,
+    "description": "If targeted by a ranged weapon (not energy or magical attacks) that ignores armor bonus to AC, add half the fortress plate's bonus (including enhancement bonuses) to the AC against that attack. The dwarven weapon familiarity racial trait increases this projectile-only bonus by 1. Fortress plate's armor category can't be reduced by any effect (including by special materials, such as mithral).",
+    "key": "Alkenstar Fortress Plate",
+    "name": "Alkenstar Fortress Plate",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "8",
+          "TYPE=Armor",
+          "PREVAREQ:DisableArmorBonus,0"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Alkenstar Fortress Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.ArmorProfHeavy.Suit.Standard"
+      },
+      {
+        "key": "COST",
+        "value": "2100"
+      },
+      {
+        "key": "WT",
+        "value": "75"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-7"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "40"
+      },
+      {
+        "key": "SPROP",
+        "value": "If targeted by a ranged weapon (not energy or magical attacks) that ignores armor bonus to AC, add half the fortress plate's bonus (including enhancement bonuses) to the AC against that attack. The dwarven weapon familiarity racial trait increases this projectile-only bonus by 1. Fortress plate's armor category can't be reduced by any effect (including by special materials, such as mithral)."
+      }
+    ],
+    "weight_lbs": 75.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "Alkenstar Fortress Plate",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

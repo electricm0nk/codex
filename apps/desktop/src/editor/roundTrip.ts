@@ -33,3 +33,11 @@ export function encode(text: string, meta: DecodedFile): Uint8Array {
   const body = (meta.trailingNewline ? `${text}\n` : text).replace(/\n/g, meta.eol);
   return new TextEncoder().encode(meta.bom ? BOM + body : body);
 }
+
+/** A file this large opens read-only (decisions.md §18). */
+export const MAX_EDITABLE_BYTES = 2 * 1024 * 1024;
+
+/** Why a file of `byteLength` bytes opens read-only, or undefined when it is editable. */
+export function readOnlyReason(byteLength: number): string | undefined {
+  return byteLength > MAX_EDITABLE_BYTES ? 'This file is larger than 2 MB. Edit it in another editor.' : undefined;
+}

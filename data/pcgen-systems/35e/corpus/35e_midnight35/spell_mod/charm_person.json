@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Charm Person",
+    "name": "Charm Person",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Charm Person",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Channeler=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Spellcasting (Enchantment)],[PREVARGT:UnlimitedSpells,0],[PREABILITY:1,CATEGORY=FEAT,Magecraft (Hermetic)],[PREABILITY:1,CATEGORY=FEAT,Magecraft (Charismatic)]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SpellLevelMx,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_spells.lst",
+    "sha256": "bc4cb14f4f4a815c6d936a723eae39e89016c88d1fc07c6b482304690b6da1ac",
+    "line": 281,
+    "record_key": "Charm Person.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Night Hag ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "At will-detect chaos, detect evil, detect good, detect law, detect magic, magic missile, polymorph (self only), ray of enfeeblement (DC 12), sleep (DC 12). Caster level 8th. A night hag can use etherealness at will (caster level 16th) so long as it possesses its heartstone (see below). The save DCs are Charisma-based.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Night Hag ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Night HagRaceTrait.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "At will-detect chaos, detect evil, detect good, detect law, detect magic, magic missile, polymorph (self only), ray of enfeeblement (DC 12), sleep (DC 12). Caster level 8th. A night hag can use etherealness at will (caster level 16th) so long as it possesses its heartstone (see below). The save DCs are Charisma-based."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2157,
+    "record_key": "Night Hag ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

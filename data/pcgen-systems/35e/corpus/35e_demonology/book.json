@@ -1,0 +1,119 @@
+{
+  "campaign": "Mongoose - Encyclopaedia Arcane - Demonology - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_abilities_class.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_classes.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_artifacts.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_rings.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_rodsstaffswands.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_weap_melee_specific.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_equip_wondrousitems.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_feats.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_skills.lst",
+      "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_35e/demonology_classes_35e.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_demonology",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 9,
+      "pcgen": 9
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "feat": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 26,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_35e/demonology_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 3,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "demonology_classes.lst:10",
+        "demonology_classes.lst:11",
+        "demonology_classes.lst:12",
+        "demonology_classes.lst:13",
+        "demonology_classes.lst:14",
+        "demonology_classes.lst:15",
+        "demonology_classes.lst:16",
+        "demonology_classes.lst:17",
+        "demonology_classes.lst:18",
+        "demonology_classes.lst:19",
+        "demonology_classes.lst:27",
+        "demonology_classes.lst:28",
+        "demonology_classes.lst:29",
+        "demonology_classes.lst:30",
+        "demonology_classes.lst:31",
+        "demonology_classes.lst:32",
+        "demonology_classes.lst:33",
+        "demonology_classes.lst:34",
+        "demonology_classes.lst:35",
+        "demonology_classes.lst:36",
+        "demonology_classes.lst:44"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "demonology_classes.lst:24",
+        "demonology_classes.lst:26",
+        "demonology_classes.lst:41",
+        "demonology_classes.lst:43",
+        "demonology_classes.lst:7",
+        "demonology_classes.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 56
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_35e/demonology_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_35e/demonology_35e.pcc"
+    }
+  ]
+}

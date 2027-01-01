@@ -1,0 +1,8 @@
+status: ran
+command: scripts/run_tests.sh --clean -- bash scripts/verify.sh --local -j 6 --show-actuals
+sha: 4568fd029b2ed9d723f5cf651b7e85c8ed16b9be (plus the uncommitted evidence file e6.mc/files_you_own.txt and the not-run form of this file)
+host: guest test-02 (clean)
+door result: 20261206T044313Z-1413627
+exit: 0
+seconds: 7038
+result: passed 51, FAILED 0

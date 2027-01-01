@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Flameborn Sorcery",
+    "name": "Flameborn Sorcery",
+    "description": "The birth of your sorcery can be traced back to the plane of elemental fire. Prohibited School ~ Transmutation",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodgift"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1,Sorcerer=1"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf%"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The birth of your sorcery can be traced back to the plane of elemental fire. Prohibited School ~ Transmutation"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;CLASS=Sorcerer|MAX((DEXSCORE-10)-(CHASCORE-10))"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT;CLASS=Bard|MAX((DEXSCORE-10)-(CHASCORE-10))"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Bard|MAX((DEXSCORE-10)-(CHASCORE-10))"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLKNOWNSTAT;CLASS=Sorcerer|MAX((DEXSCORE-10)-(CHASCORE-10))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_background.lst",
+    "sha256": "41ef274bdf85d5c06cd748a1c395091cfd0c83131d8eebd663b292836e532edc",
+    "line": 76,
+    "record_key": "Flameborn Sorcery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

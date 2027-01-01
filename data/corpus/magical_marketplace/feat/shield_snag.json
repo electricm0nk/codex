@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Shield Snag",
+    "category": "Combat",
+    "name": "Shield Snag",
+    "description": "You know how to navigate your shield around weapons and can use it to keep your balance. Any opponents hit by your shield bash are also targeted by a free disarm attempt that does not provoke an attack of opportunity. You cannot use this ability during the same round as a any other abilities that affect how your shield bash works. When using a shield, you gain a +4 on Strength checks to avoid being blown away by a strong wind and on Climb checks to catch yourself when falling.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Shield Bash,Two-Weapon Fighting",
+      "PREMULT:1,[PREPROFWITHSHIELD:3,TYPE.Buckler,TYPE.Light,TYPE.Heavy],[PREABILITY:1,CATEGORY=FEAT,Shield Proficiency]",
+      "PRETEXT:Improved Shield Bash, Shield Proficiency, Two-Weapon Fighting, base attack bonus +6.",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 24,
+    "record_key": "Shield Snag"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

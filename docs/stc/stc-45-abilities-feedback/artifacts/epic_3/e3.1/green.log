@@ -1,0 +1,13 @@
+test character_hub::tests::sell_names_the_copy ... ok
+test character_hub::tests::market_backend_discard_refunds_nothing ... ok
+test character_hub::tests::sell_container_nested_keeps_its_own ... ok
+test character_hub::tests::drop_container_keeps_its_contents_inside ... ok
+test character_hub::tests::discard_filled_container_empty_first_yes_keeps_the_contents ... ok
+test character_hub::tests::discard_filled_container_without_an_answer_changes_nothing ... ok
+test character_hub::tests::discard_filled_container_empty_first_no_discards_the_contents ... ok
+test character_hub::tests::sell_container_empty ... ok
+test character_hub::tests::sell_container_loose_contents_become_carried ... ok
+test character_hub::tests::sell_container_worn_belt_pouch_and_encumbrance ... ok
+test character_hub::tests::sell_container_not_carried_contents_stay_not_carried ... ok
+test character_hub::tests::sell_container_in_a_bag_of_holding ... ok
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 1499 filtered out; finished in 10.62s

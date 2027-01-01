@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Illusion Mastery",
+    "category": "Item Mastery",
+    "name": "Illusion Mastery",
+    "description": "You can weave figments with illusion magic items. You can cause an item that has an illusion spell of 1st level or higher in its construction requirements to cast minor image. You can use this feat once per day, plus an additional time per day at base Fortitude save bonus +6, +8, +10, and +12.",
+    "prerequisites": [
+      "PRECHECKBASE:1,Fortitude=4",
+      "PRESKILL:1,Use Magic Device=2",
+      "PRETEXT:Prerequisites: Use Magic Device 2 ranks, base Fortitude save bonus +4."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 95,
+    "record_key": "Illusion Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

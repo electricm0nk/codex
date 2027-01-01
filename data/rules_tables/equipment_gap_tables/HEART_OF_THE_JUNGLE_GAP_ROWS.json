@@ -1,0 +1,33 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/HEART_OF_THE_JUNGLE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "HOTJ",
+      "key": "Rock (Large)",
+      "name": "Rock (Large)",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 200.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "HOTJ",
+      "key": "Poison (Spider Vine Posion)",
+      "name": "Poison (Spider Vine Posion)",
+      "category": "General",
+      "cost_gp": null,
+      "weight_lbs": 0.0,
+      "description": "Injury; Fort DC 15; Freq. 1 round (6); Initial Effect paralysis; Secondary Effect 1d2 Con damage; Cure 2 consecutive saves",
+      "name_pi_citation": null
+    }
+  ]
+}

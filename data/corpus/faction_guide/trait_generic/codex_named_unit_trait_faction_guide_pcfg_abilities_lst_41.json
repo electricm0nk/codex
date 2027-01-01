@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:52Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_41)",
+    "name": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_41)",
+    "description": "You gain a +5 trait bonus on all Survival skill checks made to get along in the wild, travel in severe weather, keep from getting lost, or predict the weather.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +5 trait bonus on all Survival skill checks made to get along in the wild, travel in severe weather, keep from getting lost, or predict the weather."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=Get along in the wild|5|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_abilities.lst",
+    "sha256": "d3458cce32b7a5f6de7df4b4d4fcd3a06cf44d29ce9402e0813b3a1a443c2224",
+    "line": 41,
+    "record_key": "Codex-Named Unit (trait_faction_guide_pcfg_abilities_lst_41)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faction_guide:pcfg_abilities.lst:41"
+  }
+}

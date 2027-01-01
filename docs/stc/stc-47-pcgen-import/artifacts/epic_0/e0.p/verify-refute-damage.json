@@ -1,0 +1,17 @@
+{
+  "card": "E0.P",
+  "lens": "refute-damage",
+  "read_sha": {"origin/tranche-47": "3a216e24f594b8cff09bb3ae44bff231732ea41b", "origin/stc47/e0.p": "361460cedb8999bf9be4c9b1bdc6f162197202ef"},
+  "refuted": false,
+  "points": [],
+  "checks": [
+    {"claim": "nothing outside the card's folder moved", "cmd": "git diff --name-status 3a216e24f5 origin/stc47/e0.p", "result": "11 files, all A except docs/retro/events/tranche-47.jsonl (M: one appended verify.sh derived event, append-only, line 1 unchanged); 0 files under src crates apps scripts tests tools data schemas; no deletions"},
+    {"claim": "acceptance reproduces", "cmd": "card acceptance in .worktrees/tranche-47 (HEAD 361460cedb, clean) with projection written to $HAND/projection-refute.txt", "result": "self-test ok; 4 Run lines; diff empty; projection identical to committed projection.txt"},
+    {"claim": "run table does not widen or alter the lane plan", "cmd": "join of kanban.md (status, lane, cargo, tokens, run) with run-plan.md run table (status, lane, cargo, tokens, ### Run section)", "result": "58 joined, 0 mismatches"},
+    {"claim": "no guarded word", "cmd": "git log -p 3a216e24f5..origin/stc47/e0.p | python3 -I scripts/name_term_guard.py --scan-stdin --token-shapes", "result": "840 lines, 0 hits, exit 0"},
+    {"claim": "package-name guard", "cmd": "python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json", "result": "PASS, exit 0"},
+    {"claim": "test inventory intact", "cmd": "python3 scripts/test_inventory.py check", "result": "ok: 1374 units = 1374 inventory rows, exit 0"},
+    {"claim": "no sample/operator content in committed logs", "cmd": "grep -i -E 'sample|CODEX_OPERATOR|/home/|pcgen' on the two committed verify logs", "result": "only stage names and repo paths; no sample file names"}
+  ],
+  "not_covered": "No cargo run (read-only stage); verify.sh --quick result taken from the committed log, not re-run; merge of tranche-47.jsonl against other cards' appends not simulated (tranche-47 tip has 1 line today, so the fold merge is clean at this base)."
+}

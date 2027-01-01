@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Multiweapon Fighting (MR)",
+    "name": "Multiweapon Fighting (MR)",
+    "description": "A creature with this feat can fight with a weapon in each hand.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREHANDSGT",
+        "value": "2"
+      },
+      {
+        "key": "DESC",
+        "value": "A creature with this feat can fight with a weapon in each hand."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY,TOHIT-SECONDARY|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MM p.11 (WotC)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesfeats.lst",
+    "sha256": "2314467c8b618fa075b7ba6bb250bcdd9d154af8c675a6ce300023871345d8a0",
+    "line": 12,
+    "record_key": "Multiweapon Fighting (MR)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

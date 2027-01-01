@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Frost Spirit Hex ~ Tundra Dweller",
+    "name": "Tundra Dweller",
+    "class": "Witch",
+    "description": "The shaman touches a willing creature and grants it cold resistance 10 for %1 rounds. This resistance does not stack with any other cold resistance, such as from special abilities or magical items. At 8th and 16th levels, the duration of this hex is extended by 1 round. A creature targeted by this hex cannot be affected by it again for 24 hours.|ShamanTundraDwellerDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Frost Spirit Hex ~ Tundra Dweller"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanFrostHex.Supernatural.SpecialQuality"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Tundra Dweller"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanFrostSpirit,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShamanTundraDwellerDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman touches a willing creature and grants it cold resistance 10 for %1 rounds. This resistance does not stack with any other cold resistance, such as from special abilities or magical items. At 8th and 16th levels, the duration of this hex is extended by 1 round. A creature targeted by this hex cannot be affected by it again for 24 hours.|ShamanTundraDwellerDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShamanTundraDwellerDuration|max(1,CHA)+if((ShamanSpiritLVL>=8)&&(ShamanSpiritLVL<16),1,if(ShamanSpiritLVL>=16,2,0))"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|VAR|ColdResistanceBonus|10|TYPE=Resistance"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 281,
+    "record_key": "Frost Spirit Hex ~ Tundra Dweller"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

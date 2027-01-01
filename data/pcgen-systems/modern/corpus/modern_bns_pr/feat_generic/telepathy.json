@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:53Z",
+  "data": {
+    "key": "Telepathy",
+    "name": "Telepathy",
+    "description": "The character can read the thoughts and emotions of those around him.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.BasePsionic"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PRECLASS:1,Sensitive=1],[PREPCLEVEL:MAX=1]"
+      },
+      {
+        "key": "DESC",
+        "value": "The character can read the thoughts and emotions of those around him."
+      },
+      {
+        "key": "ADD",
+        "value": "ABILITY|FEAT|NORMAL|Psyche"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Psyche|CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/prometheus_rising/bns_pr_feats.lst",
+    "sha256": "c466fe7e3e5b3a1ac8f4b0472e008b1ccec450f0ede0f4828e7ddf5478f68b53",
+    "line": 20,
+    "record_key": "Telepathy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

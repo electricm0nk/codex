@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Shadow Body",
+    "name": "Shadow Body",
+    "description": "You become a living shadow (not the creature)",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You become a living shadow (not the creature)|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 567,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's body and all equipment are subsumed by his or her shadow, which grants the character several powerful resis?tances and abilities. As a living shadow, the character blends perfectly into any other shadow and vanish in darkness. The character appears as an unattached shadow in areas of full light. He or she can move at his or her normal speed, but can move on any surface, including walls and ceilings, as well as across the surfaces of liquids-even up the face of a waterfall. While in shadow form, the character can be detected by powers that detect thoughts, life, or presences (including true seeing), or by suspicious movements in lighted areas. The character cannot harm anyone physically or manipulate any object, but can use psionic powers normally. Using psionic powers may attract notice, but if the character remains in a shadowed area, he or she adds +15 to Hide checks. The character is nearly undetectable in darkness (although certain power displays could briefly pinpoint the exact location). The character gains damage reduction 50/+5. He or she is immune to blindness, critical hits, damage to ability scores (except if that damage comes as a result of psionic combat), deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect his or her physiology or respiration, because you have no physiology or respiration while this power is in effect. The manifester only suffers half damage from acid and fire of all kinds. However, he or she also becomes vulnerable to all special attacks that affect iron golems.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=8"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You become a living shadow (not the creature)|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's body and all equipment are subsumed by his or her shadow, which grants the character several powerful resis?tances and abilities. As a living shadow, the character blends perfectly into any other shadow and vanish in darkness. The character appears as an unattached shadow in areas of full light. He or she can move at his or her normal speed, but can move on any surface, including walls and ceilings, as well as across the surfaces of liquids-even up the face of a waterfall. While in shadow form, the character can be detected by powers that detect thoughts, life, or presences (including true seeing), or by suspicious movements in lighted areas. The character cannot harm anyone physically or manipulate any object, but can use psionic powers normally. Using psionic powers may attract notice, but if the character remains in a shadowed area, he or she adds +15 to Hide checks. The character is nearly undetectable in darkness (although certain power displays could briefly pinpoint the exact location). The character gains damage reduction 50/+5. He or she is immune to blindness, critical hits, damage to ability scores (except if that damage comes as a result of psionic combat), deafness, disease, drowning, poison, stunning, and all powers, spells, or attacks that affect his or her physiology or respiration, because you have no physiology or respiration while this power is in effect. The manifester only suffers half damage from acid and fire of all kinds. However, he or she also becomes vulnerable to all special attacks that affect iron golems.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 264,
+    "record_key": "Shadow Body"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

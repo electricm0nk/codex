@@ -1,0 +1,60 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 4000.0,
+    "description": "+2 on saving throws to disbelieve illusion effects",
+    "key": "Pendant of the Souk",
+    "name": "Pendant of the Souk",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Appraise",
+          "5",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "4000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Pendant of the Souk|TIMES=1|CASTERLEVEL=3|Identify"
+      },
+      {
+        "key": "SPROP",
+        "value": "+2 on saving throws to disbelieve illusion effects"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/adventure_path/shattered_star/ap61/ap61_equip.lst",
+    "record_key": "Pendant of the Souk",
+    "sha256": "92ba02f6311a7f255fa964192008909a41d8be83e5fbbd25b1498973f14bd3a0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

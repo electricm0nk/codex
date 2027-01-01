@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Sacred Arcana",
+    "name": "Sacred Arcana",
+    "description": "The theurge has the blessing of his deity which empowers his spells with divine power, dealing holy damage to the spell's target",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Theurgic.Metamagic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Theurgy"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Turn Undead"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Empower Spell"
+      },
+      {
+        "key": "DESC",
+        "value": "The theurge has the blessing of his deity which empowers his spells with divine power, dealing holy damage to the spell's target"
+      },
+      {
+        "key": "ADDSPELLLEVEL",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_feats.lst",
+    "sha256": "e3066cc7a26e4db1e1a68571f6b60cf73d84812937b6d037b5d11842e3aab4b5",
+    "line": 10,
+    "record_key": "Sacred Arcana"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

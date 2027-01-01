@@ -1,0 +1,512 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combination 8",
+    "name": "Combination 8",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Aikuchi, Ashiko, Hankyu, Kiseru, Kusari, Kusarigama, Manriki-Gusari, Hamidash, Nekode, Ninja-to, Quarterstaff, Shikomi-Zue, Shuriken, Spear, Tabiumi, Tanto"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 224,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Aikuchi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Aikuchi"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 225,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Ashiko|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Ashiko"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 226,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hankyu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hankyu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 227,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kiseru|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kiseru"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 228,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kusari|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kusari"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 229,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kusarigama|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kusarigama"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 230,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Manriki-Gusari|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Manriki-Gusari"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 231,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hamidash|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hamidash"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 232,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nekode|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nekode"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 233,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Ninja-to|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Ninja-to"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 234,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Quarterstaff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Quarterstaff"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 235,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shikomi-Zue|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shikomi-Zue"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 236,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shuriken|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shuriken"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 237,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Spear|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Spear"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 238,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tabiumi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tabiumi"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 239,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tanto|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tanto"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 240,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Aikuchi|DAMAGE|2|PREWEAPONPROF:1,Aikuchi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 241,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Ashiko|DAMAGE|2|PREWEAPONPROF:1,Ashiko|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 242,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hankyu|DAMAGE|2|PREWEAPONPROF:1,Hankyu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 243,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kiseru|DAMAGE|2|PREWEAPONPROF:1,Kiseru|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 244,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kusari|DAMAGE|2|PREWEAPONPROF:1,Kusari|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 245,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kusarigama|DAMAGE|2|PREWEAPONPROF:1,Kusarigama|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 246,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Manriki-Gusari|DAMAGE|2|PREWEAPONPROF:1,Manriki-Gusari|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 247,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Hamidash|DAMAGE|2|PREWEAPONPROF:1,Hamidash|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 248,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Nekode|DAMAGE|2|PREWEAPONPROF:1,Nekode|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 249,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Ninja-to|DAMAGE|2|PREWEAPONPROF:1,Ninja-to|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 250,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Quarterstaff|DAMAGE|2|PREWEAPONPROF:1,Quarterstaff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 251,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shikomi-Zue|DAMAGE|2|PREWEAPONPROF:1,Shikomi-Zue|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 252,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Shuriken|DAMAGE|2|PREWEAPONPROF:1,Shuriken|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 253,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Spear|DAMAGE|2|PREWEAPONPROF:1,Spear|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 254,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tabiumi|DAMAGE|2|PREWEAPONPROF:1,Tabiumi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 255,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tanto|DAMAGE|2|PREWEAPONPROF:1,Tanto|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Aikuchi, Ashiko, Hankyu, Kiseru, Kusari, Kusarigama, Manriki-Gusari, Hamidash, Nekode, Ninja-to, Quarterstaff, Shikomi-Zue, Shuriken, Spear, Tabiumi, Tanto"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Aikuchi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Aikuchi"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Ashiko|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Ashiko"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hankyu|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hankyu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kiseru|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kiseru"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kusari|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kusari"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kusarigama|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kusarigama"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Manriki-Gusari|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Manriki-Gusari"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hamidash|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Hamidash"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nekode|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Nekode"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Ninja-to|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Ninja-to"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Quarterstaff|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Quarterstaff"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shikomi-Zue|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shikomi-Zue"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shuriken|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Shuriken"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Spear|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Spear"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tabiumi|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tabiumi"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tanto|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tanto"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Aikuchi|DAMAGE|2|PREWEAPONPROF:1,Aikuchi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Ashiko|DAMAGE|2|PREWEAPONPROF:1,Ashiko|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hankyu|DAMAGE|2|PREWEAPONPROF:1,Hankyu|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kiseru|DAMAGE|2|PREWEAPONPROF:1,Kiseru|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kusari|DAMAGE|2|PREWEAPONPROF:1,Kusari|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kusarigama|DAMAGE|2|PREWEAPONPROF:1,Kusarigama|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Manriki-Gusari|DAMAGE|2|PREWEAPONPROF:1,Manriki-Gusari|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hamidash|DAMAGE|2|PREWEAPONPROF:1,Hamidash|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Nekode|DAMAGE|2|PREWEAPONPROF:1,Nekode|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Ninja-to|DAMAGE|2|PREWEAPONPROF:1,Ninja-to|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Quarterstaff|DAMAGE|2|PREWEAPONPROF:1,Quarterstaff|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shikomi-Zue|DAMAGE|2|PREWEAPONPROF:1,Shikomi-Zue|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Shuriken|DAMAGE|2|PREWEAPONPROF:1,Shuriken|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Spear|DAMAGE|2|PREWEAPONPROF:1,Spear|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tabiumi|DAMAGE|2|PREWEAPONPROF:1,Tabiumi|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tanto|DAMAGE|2|PREWEAPONPROF:1,Tanto|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+    "sha256": "ef0274d7403637a125b7e770865062b225b0b166e366505e161dce24acc850ad",
+    "line": 223,
+    "record_key": "Combination 8"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Negotiator ~ Hard Bargainer",
+    "name": "Hard Bargainer",
+    "class": "Bard",
+    "description": "A negotiator adds +%1 on Bluff, Diplomacy, Intimidate, Knowledge (local), and Sense Motive checks.|max(1,floor(BardLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Negotiator ~ Hard Bargainer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.Extraordinary.BardBardicKnowledge"
+      },
+      {
+        "key": "DESC",
+        "value": "A negotiator adds +%1 on Bluff, Diplomacy, Intimidate, Knowledge (local), and Sense Motive checks.|max(1,floor(BardLVL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Intimidate,Knowledge (Local),Sense Motive|max(1,floor(BardLVL/2))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 22,
+    "record_key": "Negotiator ~ Hard Bargainer"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

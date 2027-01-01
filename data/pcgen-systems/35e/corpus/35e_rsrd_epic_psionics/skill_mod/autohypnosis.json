@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Autohypnosis",
+    "name": "Autohypnosis",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Autohypnosis",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "SKILL|Autohypnosis|max(0,floor((var(\"SKILLRANK=Concentration\")-5)/20))*SynergyBonus|TYPE=Synergy.STACK"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_skills_psionic_epic.lst",
+    "sha256": "8fc4ba76425a62ce5bc37581eb9612fafd59ea0ed8c9ec1bd4b82d9668e6487c",
+    "line": 10,
+    "record_key": "Autohypnosis.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

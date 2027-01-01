@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:19Z",
+  "data": {
+    "key": "Awareness ~ Imperial Legionnaire",
+    "name": "Awareness",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Awareness ~ Imperial Legionnaire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/parents_basement_games/murchads_legacy/murchadslegacy_abilities_class.lst",
+    "sha256": "5b8ad6bb6af32f8910a63003266f1344c12dd8e3833bde08dc2144209afa1918",
+    "line": 25,
+    "record_key": "Awareness ~ Imperial Legionnaire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

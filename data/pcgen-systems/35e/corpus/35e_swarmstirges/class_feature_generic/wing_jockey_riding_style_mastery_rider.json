@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:32Z",
+  "data": {
+    "key": "Wing Jockey (Riding Style Mastery/Rider)",
+    "name": "Wing Jockey (Riding Style Mastery/Rider)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RideByAttackQualify|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Ride-By Attack|PREVARGTEQ:RideByAttackQualify,1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "At 5th level Wing Jockey is treated as having the Ride-By Attack feat, even if it does not have the normal prerequisites for that feat."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|RideByAttackQualify|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/a_swarm_of_stirges/swarmstirges_abilities_class.lst",
+    "sha256": "cdb39bf3545c4aafdf88a00deaa910bfdeb58f6c00d3cb086f9c4a631b8adbd4",
+    "line": 23,
+    "record_key": "Wing Jockey (Riding Style Mastery/Rider)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

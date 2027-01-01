@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Spring Attack",
+    "name": "Spring Attack",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Spring Attack",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "StarshipMarine"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_mod.lst",
+    "sha256": "0d12d72222c3115caf79c732a39f721f76929b71771a6d753893fe246244f9e5",
+    "line": 26,
+    "record_key": "CATEGORY=FEAT|Spring Attack.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,41 @@
+test print::print_smoke::print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path has been running for over 60 seconds
+test print::print_smoke::print_smoke_aldric_is_a_real_pdf_on_a4_and_letter ... ok
+test print::print_smoke::print_smoke_hit_points_and_speed_carry_a_gm_grant_and_a_worn_speed_item ... ok
+test print::print_smoke::print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path ... ok
+
+failures:
+
+---- character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate stdout ----
+
+thread 'character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate' (17366) panicked at src/character_hub.rs:18564:9:
+assertion `left == right` failed: the picker's real offered-row count
+  left: 2105
+ right: 2086
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- equipment_catalog::tests::converted_equipment_prose_population stdout ----
+equipment rows served=9775 with a description=6219
+described by book: {"AA": 131, "AA2": 193, "ACG": 311, "ACO": 6, "AG": 20, "APG": 374, "ARG": 205, "AandL": 98, "AquA": 21, "B1": 5, "B2": 1, "B3": 5, "B4": 3, "BB": 15, "BOTB": 1, "BOTD2": 4, "CRB": 2650, "CTR": 7, "CoG": 1, "CoS": 5, "DM": 13, "DW": 3, "HA": 65, "HEOG": 3, "HHH": 7, "ISC": 7, "ISG": 139, "ISI": 12, "ISM": 54, "ISR": 14, "ISTEM": 33, "ISWG": 21, "MAH": 13, "MC": 20, "MHH": 90, "MTT": 63, "MYTHIC": 116, "OA": 79, "OO": 1, "PFSFG": 46, "PU": 42, "TG": 88, "UC": 104, "UE": 598, "UI": 48, "UM": 24, "UPSI": 404, "UW": 56}
+
+thread 'equipment_catalog::tests::converted_equipment_prose_population' (17938) panicked at src/equipment_catalog.rs:1163:9:
+assertion `left == right` failed: the equipment catalog's served-row count moved; re-derive the floor below before changing it
+  left: 9775
+ right: 9414
+
+---- equipment_catalog::tests::description_coverage_is_pinned_per_book stdout ----
+
+thread 'equipment_catalog::tests::description_coverage_is_pinned_per_book' (17941) panicked at src/equipment_catalog.rs:1655:9:
+per-book description pins are stale:
+  UE: pinned 595, catalog says 598
+
+---- equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned stdout ----
+
+thread 'equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned' (17955) panicked at src/equipment_catalog.rs:2275:9:
+assertion `left == right` failed
+  left: 412
+ right: 384
+
+
+failures:
+    character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate
+    equipment_catalog::tests::converted_equipment_prose_population

@@ -1,0 +1,13 @@
+run_tests.sh: running on guest test-02 at f0b438d0d2c9846b4bc5461a6351ea181a8c3163 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc46-checker
+logs:  /tmp/codex-verify-UJXi3e
+---------------------------------------------------------------
+==> packs-full — cargo test --locked --no-fail-fast -p <crate> -j 2 for every crate under crates/ but codex-ingest  (repo root)
+    PASS  packs-full  (codex-pack: 46 passed across 4 suites)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  packs-full
+
+RESULT: PASS
+logs in /tmp/codex-verify-UJXi3e

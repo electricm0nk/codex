@@ -1,0 +1,5 @@
+# Named characters taken from a printing (not drawn): builds.tsv's columns plus scores, align and custom.
+# Read by scripts/oracle_harness/make_build_characters.py; each folder's conversion-notes.md has one line per choice.
+# custom = things Pathfinder has no record of; they stay out of the .pcg and are added through the Custom tab.
+slug	classes	level	race	feats	Armor	Shield	Belt	Body	Chest	Eyes	Feet	Hands	Head	Headband	Neck	Ring	Shoulders	Wrist	WieldMain	WieldOff	containers	link	scores	align	custom
+drizzt_dourden	fighter:10/barbarian:1/ranger:5	16	Drow	Blind-Fight;Combat Reflexes;Dodge;Improved Initiative;Improved Two-Weapon Fighting;Mobility;Quick Draw;Two-Weapon Fighting;Weapon Focus (Scimitar);Weapon Specialization (Scimitar)	+4 mithral chainmail														+3 frost scimitar	+2 defending scimitar		https://realmshelps.net/npc/drizzt.shtml	STR=13;DEX=18;CON=17;INT=17;WIS=17;CHA=12	CG	Twin Sword Style;Figurine of wondrous power (onyx panther)

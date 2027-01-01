@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Spellcut",
+    "category": "Weapon Mastery",
+    "name": "Spellcut",
+    "description": "You can weaken waves of harmful magic energy with weapon blows. Once per round, you can use your base attack bonus in place of your total saving throw bonus for a spell, spell-like ability, or supernatural ability that either allows a Ref lex save or is not a melee attack and targets only you.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Power Attack,Cut from the Air],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRESKILL:1,Spellcraft=1",
+      "PRESTAT:1,STR=13",
+      "PRETEXT:Prerequisites: Str 13, Cut from the Air, Power Attack, base attack bonus +9, Spellcraft 1 rank, weapon training class feature with a melee weapon.",
+      "PRETOTALAB:9"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 83,
+    "record_key": "Spellcut"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

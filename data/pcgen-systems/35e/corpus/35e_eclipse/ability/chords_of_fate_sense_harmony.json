@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chords of Fate ~ Sense Harmony",
+    "name": "Chords of Fate / Sense Harmony",
+    "description": "(+6 CP, Requires The Great Summons). With Sense Harmony, the character notices awesome occult disturbances of the cosmos (i.e., changes in trans-planar wars or the birth of a new deity), in both this and higher realms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chords of Fate ~ Sense Harmony"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_7e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ChordsOfFate"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Chords of Fate ~ The Great Summons"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires The Great Summons). With Sense Harmony, the character notices awesome occult disturbances of the cosmos (i.e., changes in trans-planar wars or the birth of a new deity), in both this and higher realms."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 404,
+    "record_key": "Chords of Fate ~ Sense Harmony"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

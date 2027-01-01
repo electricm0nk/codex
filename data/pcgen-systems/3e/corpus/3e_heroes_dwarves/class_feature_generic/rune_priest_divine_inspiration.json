@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Rune-Priest Divine Inspiration",
+    "name": "Divine Inspiration",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rune-Priest Divine Inspiration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DivineInspirationBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|DivineInspirationBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|+%1|DivineInspirationBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "fda3b63679622054e0e9ceb2cf5e4aa4dc1346d3637b0711eb7419e038f766bc",
+    "line": 22,
+    "record_key": "Rune-Priest Divine Inspiration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

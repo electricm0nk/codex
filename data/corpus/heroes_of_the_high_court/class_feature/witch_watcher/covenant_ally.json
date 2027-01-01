@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch-Watcher ~ Covenant Ally",
+    "name": "Covenant Ally",
+    "class": "Witch",
+    "description": "Once per day when preparing her spells, a witch-watcher makes a covenant with her patron to provide protection to a single creature, known as her covenant ally. As a standard action when her covenant ally is within 30 feet, a witch-watcher can grant it one of the abilities listed below. Unless otherwise noted, each ability lasts for %1 minutes. She can grant %2 abilities per day. &nl; [Health] The covenant ally gains %3 temporary hit points. The temporary hit points from this ability do not stack with themselves, but additional uses cause the total number of temporary hit points and the duration to reset. &nl; [Safeguard:] The covenant ally gains a +%2 deflection bonus to AC or a resistance bonus on saving throws. When given, this bonus can be divided between the AC and saving throws as the witch-watcher wishes, up to a maximum of +5 for either. &nl; [Solace] The witch-watcher temporarily disrupts a spell affecting her covenant ally by succeeding at a dispel check against the spell, as per dispel magic. The ability suppresses a spell effect for %4 rounds. If the spell affects multiple creatures, this ability suppresses the spell effect only for the covenant ally. At the end of this duration, the spell resumes and the suppressed rounds do not count against its total duration. This ability has no effect on spells that are instantaneous or have a duration of permanent. &nl; [Spell Resistance] The covenant ally gains spell resistance %5 for %1 rounds. The spell resistance cannot be suppressed, but it doesn’t affect spells cast by the witch-watcher.|INT|max(1,WitchLVL/2)|WitchLVL+max(1,INT)|max(1,INT)|6+WitchLVL+(5(WitchLVL>=10)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch-Watcher ~ Covenant Ally"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.WitchWatcherClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when preparing her spells, a witch-watcher makes a covenant with her patron to provide protection to a single creature, known as her covenant ally. As a standard action when her covenant ally is within 30 feet, a witch-watcher can grant it one of the abilities listed below. Unless otherwise noted, each ability lasts for %1 minutes. She can grant %2 abilities per day. &nl; [Health] The covenant ally gains %3 temporary hit points. The temporary hit points from this ability do not stack with themselves, but additional uses cause the total number of temporary hit points and the duration to reset. &nl; [Safeguard:] The covenant ally gains a +%2 deflection bonus to AC or a resistance bonus on saving throws. When given, this bonus can be divided between the AC and saving throws as the witch-watcher wishes, up to a maximum of +5 for either. &nl; [Solace] The witch-watcher temporarily disrupts a spell affecting her covenant ally by succeeding at a dispel check against the spell, as per dispel magic. The ability suppresses a spell effect for %4 rounds. If the spell affects multiple creatures, this ability suppresses the spell effect only for the covenant ally. At the end of this duration, the spell resumes and the suppressed rounds do not count against its total duration. This ability has no effect on spells that are instantaneous or have a duration of permanent. &nl; [Spell Resistance] The covenant ally gains spell resistance %5 for %1 rounds. The spell resistance cannot be suppressed, but it doesn’t affect spells cast by the witch-watcher.|INT|max(1,WitchLVL/2)|WitchLVL+max(1,INT)|max(1,INT)|6+WitchLVL+(5(WitchLVL>=10)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 202,
+    "record_key": "Witch-Watcher ~ Covenant Ally"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

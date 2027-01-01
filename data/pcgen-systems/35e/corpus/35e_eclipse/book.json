@@ -1,0 +1,491 @@
+{
+  "campaign": "Eclipse - The Codex Persona (Base)",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "_universal/races.lst"
+    ],
+    "not_enumerated": [
+      "eclipse__datacontrols.lst",
+      "eclipse_ability_categories.lst",
+      "eclipse_companionmods.lst",
+      "eclipse_kits.lst",
+      "eclipse_profs_armor.lst",
+      "eclipse_profs_shields.lst",
+      "eclipse_profs_weapons.lst"
+    ],
+    "not_ingested": {
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse__datacontrols.lst": {
+        "rows": 22,
+        "tag": "DATACONTROL"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_ability_categories.lst": {
+        "rows": 78,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_companionmods.lst": {
+        "rows": 104,
+        "tag": "COMPANIONMOD"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_kits.lst": {
+        "rows": 15,
+        "tag": "KIT"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_armor.lst": {
+        "rows": 1,
+        "tag": "ARMORPROF"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_shields.lst": {
+        "rows": 1,
+        "tag": "SHIELDPROF"
+      },
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_weapons.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse__datacontrols.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_disadvantages.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_misc.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_racial.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_ability_categories.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_companionmods.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_equip.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_feats.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_kits.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_races_companions.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_races_samples.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_armor.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_shields.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_weapons.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills_ma.lst",
+      "35e/distant_horizons_games/eclipse_d20_classless/eclipse_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_eclipse",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2136,
+      "pcgen": 2136
+    },
+    "class": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "companion": {
+      "excluded": {},
+      "held": 58,
+      "pcgen": 58
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "monster_ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "race_trait": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 123,
+      "pcgen": 123
+    },
+    "spell": {
+      "excluded": {},
+      "held": 189,
+      "pcgen": 189
+    },
+    "template": {
+      "excluded": {},
+      "held": 68,
+      "pcgen": 68
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 2636,
+    "records_redacted": 34,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse.pcc",
+  "rows": {
+    "mod_rows_as_records": 27,
+    "mod_rows_merged": 72,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "eclipse_class.lst:100",
+        "eclipse_class.lst:102",
+        "eclipse_class.lst:104",
+        "eclipse_class.lst:112",
+        "eclipse_class.lst:114",
+        "eclipse_class.lst:116",
+        "eclipse_class.lst:118",
+        "eclipse_class.lst:126",
+        "eclipse_class.lst:128",
+        "eclipse_class.lst:13",
+        "eclipse_class.lst:130",
+        "eclipse_class.lst:132",
+        "eclipse_class.lst:144",
+        "eclipse_class.lst:15",
+        "eclipse_class.lst:154",
+        "eclipse_class.lst:155",
+        "eclipse_class.lst:156",
+        "eclipse_class.lst:157",
+        "eclipse_class.lst:158",
+        "eclipse_class.lst:159",
+        "eclipse_class.lst:160",
+        "eclipse_class.lst:161",
+        "eclipse_class.lst:162",
+        "eclipse_class.lst:163",
+        "eclipse_class.lst:164",
+        "eclipse_class.lst:165",
+        "eclipse_class.lst:166",
+        "eclipse_class.lst:167",
+        "eclipse_class.lst:168",
+        "eclipse_class.lst:169",
+        "eclipse_class.lst:17",
+        "eclipse_class.lst:170",
+        "eclipse_class.lst:171",
+        "eclipse_class.lst:172",
+        "eclipse_class.lst:173",
+        "eclipse_class.lst:174",
+        "eclipse_class.lst:175",
+        "eclipse_class.lst:176",
+        "eclipse_class.lst:177",
+        "eclipse_class.lst:178",
+        "eclipse_class.lst:179",
+        "eclipse_class.lst:180",
+        "eclipse_class.lst:181",
+        "eclipse_class.lst:182",
+        "eclipse_class.lst:183",
+        "eclipse_class.lst:184",
+        "eclipse_class.lst:185",
+        "eclipse_class.lst:186",
+        "eclipse_class.lst:187",
+        "eclipse_class.lst:188",
+        "eclipse_class.lst:189",
+        "eclipse_class.lst:19",
+        "eclipse_class.lst:190",
+        "eclipse_class.lst:191",
+        "eclipse_class.lst:192",
+        "eclipse_class.lst:193",
+        "eclipse_class.lst:194",
+        "eclipse_class.lst:195",
+        "eclipse_class.lst:196",
+        "eclipse_class.lst:197",
+        "eclipse_class.lst:198",
+        "eclipse_class.lst:199",
+        "eclipse_class.lst:200",
+        "eclipse_class.lst:201",
+        "eclipse_class.lst:202",
+        "eclipse_class.lst:203",
+        "eclipse_class.lst:204",
+        "eclipse_class.lst:205",
+        "eclipse_class.lst:206",
+        "eclipse_class.lst:207",
+        "eclipse_class.lst:208",
+        "eclipse_class.lst:209",
+        "eclipse_class.lst:210",
+        "eclipse_class.lst:211",
+        "eclipse_class.lst:212",
+        "eclipse_class.lst:213",
+        "eclipse_class.lst:214",
+        "eclipse_class.lst:215",
+        "eclipse_class.lst:216",
+        "eclipse_class.lst:217",
+        "eclipse_class.lst:218",
+        "eclipse_class.lst:219",
+        "eclipse_class.lst:220",
+        "eclipse_class.lst:221",
+        "eclipse_class.lst:222",
+        "eclipse_class.lst:223",
+        "eclipse_class.lst:224",
+        "eclipse_class.lst:225",
+        "eclipse_class.lst:226",
+        "eclipse_class.lst:227",
+        "eclipse_class.lst:228",
+        "eclipse_class.lst:229",
+        "eclipse_class.lst:230",
+        "eclipse_class.lst:231",
+        "eclipse_class.lst:232",
+        "eclipse_class.lst:233",
+        "eclipse_class.lst:234",
+        "eclipse_class.lst:235",
+        "eclipse_class.lst:236",
+        "eclipse_class.lst:237",
+        "eclipse_class.lst:238",
+        "eclipse_class.lst:239",
+        "eclipse_class.lst:240",
+        "eclipse_class.lst:241",
+        "eclipse_class.lst:242",
+        "eclipse_class.lst:243",
+        "eclipse_class.lst:244",
+        "eclipse_class.lst:245",
+        "eclipse_class.lst:246",
+        "eclipse_class.lst:247",
+        "eclipse_class.lst:248",
+        "eclipse_class.lst:249",
+        "eclipse_class.lst:250",
+        "eclipse_class.lst:251",
+        "eclipse_class.lst:252",
+        "eclipse_class.lst:253",
+        "eclipse_class.lst:254",
+        "eclipse_class.lst:255",
+        "eclipse_class.lst:256",
+        "eclipse_class.lst:257",
+        "eclipse_class.lst:258",
+        "eclipse_class.lst:259",
+        "eclipse_class.lst:261",
+        "eclipse_class.lst:27",
+        "eclipse_class.lst:271",
+        "eclipse_class.lst:272",
+        "eclipse_class.lst:273",
+        "eclipse_class.lst:274",
+        "eclipse_class.lst:29",
+        "eclipse_class.lst:304",
+        "eclipse_class.lst:305",
+        "eclipse_class.lst:306",
+        "eclipse_class.lst:307",
+        "eclipse_class.lst:308",
+        "eclipse_class.lst:31",
+        "eclipse_class.lst:33",
+        "eclipse_class.lst:338",
+        "eclipse_class.lst:347",
+        "eclipse_class.lst:348",
+        "eclipse_class.lst:349",
+        "eclipse_class.lst:350",
+        "eclipse_class.lst:351",
+        "eclipse_class.lst:352",
+        "eclipse_class.lst:354",
+        "eclipse_class.lst:355",
+        "eclipse_class.lst:362",
+        "eclipse_class.lst:363",
+        "eclipse_class.lst:364",
+        "eclipse_class.lst:365",
+        "eclipse_class.lst:366",
+        "eclipse_class.lst:367",
+        "eclipse_class.lst:371",
+        "eclipse_class.lst:372",
+        "eclipse_class.lst:373",
+        "eclipse_class.lst:374",
+        "eclipse_class.lst:375",
+        "eclipse_class.lst:376",
+        "eclipse_class.lst:381",
+        "eclipse_class.lst:385",
+        "eclipse_class.lst:389",
+        "eclipse_class.lst:393",
+        "eclipse_class.lst:40",
+        "eclipse_class.lst:401",
+        "eclipse_class.lst:402",
+        "eclipse_class.lst:407",
+        "eclipse_class.lst:408",
+        "eclipse_class.lst:409",
+        "eclipse_class.lst:410",
+        "eclipse_class.lst:411",
+        "eclipse_class.lst:412",
+        "eclipse_class.lst:413",
+        "eclipse_class.lst:414",
+        "eclipse_class.lst:415",
+        "eclipse_class.lst:416",
+        "eclipse_class.lst:417",
+        "eclipse_class.lst:418",
+        "eclipse_class.lst:419",
+        "eclipse_class.lst:42",
+        "eclipse_class.lst:420",
+        "eclipse_class.lst:421",
+        "eclipse_class.lst:422",
+        "eclipse_class.lst:423",
+        "eclipse_class.lst:424",
+        "eclipse_class.lst:425",
+        "eclipse_class.lst:426",
+        "eclipse_class.lst:432",
+        "eclipse_class.lst:44",
+        "eclipse_class.lst:46",
+        "eclipse_class.lst:56",
+        "eclipse_class.lst:58",
+        "eclipse_class.lst:60",
+        "eclipse_class.lst:62",
+        "eclipse_class.lst:69",
+        "eclipse_class.lst:71",
+        "eclipse_class.lst:73",
+        "eclipse_class.lst:75",
+        "eclipse_class.lst:83",
+        "eclipse_class.lst:85",
+        "eclipse_class.lst:87",
+        "eclipse_class.lst:89",
+        "eclipse_class.lst:98"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "eclipse_class.lst:11",
+        "eclipse_class.lst:110",
+        "eclipse_class.lst:124",
+        "eclipse_class.lst:141",
+        "eclipse_class.lst:151",
+        "eclipse_class.lst:25",
+        "eclipse_class.lst:269",
+        "eclipse_class.lst:302",
+        "eclipse_class.lst:38",
+        "eclipse_class.lst:406",
+        "eclipse_class.lst:52",
+        "eclipse_class.lst:67",
+        "eclipse_class.lst:81",
+        "eclipse_class.lst:96"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 39,
+        "tag": "BONUS",
+        "text": "BONUS:ABILITYPOOL|Disadvantages|3|PREVARGTEQ:EclipseClass,1"
+      },
+      {
+        "line": 99,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|SpecialQuality|SpecialAttack|Extraordinary|SpellLike|Supernatural|AttackOption|Aura|Immunity|ModifyAC|Resistance|Weakness"
+      },
+      {
+        "line": 100,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|DisadvantageCounter|Corruptable|Awareness|Base Attack Bonus|HD|SkillBuy|WayofDragonsCraft|WayofDragonsSpeech"
+      },
+      {
+        "line": 101,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|WayofWingsofFire|WayofHostingtheEssence|WayofInnerFire|WayoftheArtificer"
+      },
+      {
+        "line": 102,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|ArtoftheOccult|PathofDissonance|CelebratedWay|ChordsOfFate|PathOfWhispers|PathOfArtisticMastery|Synergy|Manipulation|Inspiration"
+      },
+      {
+        "line": 103,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|MartialArtsSkill|OccultMartialTech|MasterMartialTech|AdvancedMartialTech|BasicTechnique"
+      },
+      {
+        "line": 104,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Channeling|PathOfInfusions|PlanarBonds|HandOfDarkness|HatredsWeal|GloriousTouch|ChannelingBasicUpgrade|ChannelingBaseUpgrade"
+      },
+      {
+        "line": 105,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Focusing|MultipleMedia"
+      },
+      {
+        "line": 106,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|CharCreation|DivineWrath|Hexcrafting|PathOfThePharaoh|SpellCasterOutput|SpiritWeapon|SpiritWeaponCap|SpiritWeaponDamage|TheBoundlessRealms|TidesOfLightAndDark"
+      },
+      {
+        "line": 107,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|WayOfOmnipresence|WayOfTheLands|WayOfValor|WitchcraftOutput|Special Ability|ChannelingBase|EclipseAbilityOutput"
+      },
+      {
+        "line": 108,
+        "tag": "HIDETYPE",
+        "text": "HIDETYPE:FEAT|Template_Ancient_One|Template_Ancient_Onex"
+      }
+    ],
+    "source_rows": 2817
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_ability_categories.lst\"",
+      "what": "78 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_armor.lst\"",
+      "what": "1 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_companionmods.lst\"",
+      "what": "104 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_companionmods.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse__datacontrols.lst\"",
+      "what": "22 row(s) of 1 DATACONTROL file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse__datacontrols.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_kits.lst\"",
+      "what": "15 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_kits.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_shields.lst\"",
+      "what": "1 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_shields.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_weapons.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_profs_weapons.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_eclipse -path '*_mod/*.json' | wc -l",
+      "what": "27 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "eclipse_abilities.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(BONUS|HIDETYPE):' \"$PCGEN_CORPUS_ROOT/35e/distant_horizons_games/eclipse_d20_classless/eclipse.pcc\"",
+      "what": "11 .pcc rule line(s) (BONUS, HIDETYPE) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/distant_horizons_games/eclipse_d20_classless/eclipse.pcc"
+    }
+  ]
+}

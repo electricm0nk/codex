@@ -1,0 +1,55 @@
+name: Pack A end to end
+
+# The end-to-end test with Pack A's real file (R-12, G-4, G-5): it pulls Pack A's latest release with
+# PACK_A_REPO and PACK_A_TOKEN, makes a character through every build step by a scripted choice
+# list, prints it, and checks that the printed text holds no number that is not an engine
+# explanation row. The test is `#[ignore]`d in a plain `cargo test` (no key on a test guest, none in
+# the desktop sweep); this workflow runs it by name and needs its one pass line, so a filter that
+# matches no test fails. With either secret unset the test fails; it never skips.
+# Called by the PR check (.github/workflows/pr-tests.yml, job `pack-a`); `push` with `paths:` runs it
+# on any branch that changes the pack module. Uploads nothing; prints no key and no record text.
+# Tested by scripts/tests/test_pr_tests_workflow.py.
+on:
+  workflow_call:
+    secrets:
+      PACK_A_REPO:
+        required: true
+      PACK_A_TOKEN:
+        required: true
+  push:
+    paths:
+      - 'apps/desktop/src-tauri/src/packs/**'
+      - 'apps/desktop/src-tauri/src/print/layout/pack.rs'
+      - '.github/workflows/pack-a-tests.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  pack-a:
+    name: Pack A character made and printed
+    runs-on: ubuntu-latest
+    env:
+      PACK_A_REPO: ${{ secrets.PACK_A_REPO }}
+      PACK_A_TOKEN: ${{ secrets.PACK_A_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf mold
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri -> target
+
+      - name: Make and print a Pack A character
+        working-directory: apps/desktop/src-tauri
+        shell: bash
+        run: |
+          cargo test --locked --bin codex-desktop packs::character::tests::pack_a_character_made_through_every_step_prints_only_engine_row_numbers -- --ignored --exact 2>&1 | tee "$RUNNER_TEMP/pack-a.log"
+          grep -q "test result: ok. 1 passed" "$RUNNER_TEMP/pack-a.log"

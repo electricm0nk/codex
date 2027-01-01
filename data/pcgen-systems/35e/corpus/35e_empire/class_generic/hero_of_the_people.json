@@ -1,0 +1,140 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Hero of the People",
+    "name": "Hero of the People",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|HoP"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 38,
+        "head": "CLASS:Hero of the People",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Heroic Leader,Inspiring Leader,Leadership"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,TYPE.Perform=13"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Diplomacy=13"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "CLASS:Hero of the People",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Gather Information|Intimidate|Listen|TYPE=Perform|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Will of the People"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Army of the People"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Work of the People"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Army of Fanatics"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Exalted Monarch"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_classes.lst",
+    "sha256": "50552686bd29ac603cd1aaa33111fbb416e7b78d0706941cb918c3d493d91f4b",
+    "line": 36,
+    "record_key": "Hero of the People"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

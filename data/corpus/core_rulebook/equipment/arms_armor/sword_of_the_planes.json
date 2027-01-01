@@ -5,10 +5,16 @@
   "data": {
     "key": "Sword of the Planes",
     "category": "arms_armor",
-    "name": "Longsword (Base)",
+    "name": "Sword of the Planes",
     "cost_gp": 22315.0,
     "weight_lbs": null,
-    "description": "This longsword has an enhancement bonus of +1 on the Material Plane, but on any Elemental Plane its enhancement bonus increases to +2. The +2 enhancement bonus also applies whenever the weapon is used against creatures native to the Elemental Plane. It operates as a +3 longsword on the Astral Plane and the Ethereal Plane, or when used against opponents native to either of those planes. On any other plane, or against any outsider, it functions as a +4 longsword."
+    "description": "This longsword has an enhancement bonus of +1 on the Material Plane, but on any Elemental Plane its enhancement bonus increases to +2. The +2 enhancement bonus also applies whenever the weapon is used against creatures native to the Elemental Plane. It operates as a +3 longsword on the Astral Plane and the Ethereal Plane, or when used against opponents native to either of those planes. On any other plane, or against any outsider, it functions as a +4 longsword.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Longsword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_corrected_ingest",
@@ -16,7 +22,7 @@
     "sha256": "93dbb7ca43793137955851a68d745a069885e059f5eed8d77402380fea934f3a",
     "line": 280,
     "record_key": "Sword of the Planes",
-    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel (SD-25 criterion 7.N fix)"
+    "original_ingest_defect": "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; an earlier codegen pass captured only the .CLEAR sentinel"
   },
   "wiring_class": "display",
   "wiring_class_signals": [

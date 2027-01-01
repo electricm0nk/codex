@@ -5,7 +5,7 @@
     "cost_gp": 4500.0,
     "description": "This spell creates a number of illusory doubles of you that inhabit your square.",
     "key": "Wand of Mirror Image",
-    "name": "Wand",
+    "name": "Wand of Mirror Image",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

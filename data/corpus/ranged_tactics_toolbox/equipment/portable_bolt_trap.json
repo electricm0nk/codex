@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 125.0,
+    "description": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect Atk +10 ranged (1d10/19-20)",
+    "key": "Portable Bolt Trap",
+    "name": "Portable Bolt Trap",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "125"
+      },
+      {
+        "key": "WT",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "SPROP",
+        "value": "Type mechanical; Perception DC 20; Disable Device DC 20; Trigger touch; Reset manual; Effect Atk +10 ranged (1d10/19-20)"
+      }
+    ],
+    "weight_lbs": 9.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_equip_general.lst",
+    "record_key": "Portable Bolt Trap",
+    "sha256": "22ab4e3d75906b48bd11b3cd555573c670de921f8de76d200b83490a8df76aa0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

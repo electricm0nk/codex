@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Serren's Swift Girding",
+    "school": "Transmutation",
+    "level": 1,
+    "description": "Targets are instantly clad in their armors."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_spells.lst",
+    "sha256": "8d626bd9e0ca87abffc0279f9794d0fc9108c62c994e2fb569736f23b24eb66f",
+    "line": 16,
+    "record_key": "Serren's Swift Girding"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

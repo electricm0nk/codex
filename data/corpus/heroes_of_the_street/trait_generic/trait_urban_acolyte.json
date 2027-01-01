@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:10:42Z",
+  "data": {
+    "key": "Trait ~ Urban Acolyte",
+    "name": "Urban Acolyte",
+    "description": "You gain Knowledge (local) as a class skill. Additionally, you can select one of the new subdomains found in this book using the normal rules for subdomains so long as your deity grants access to its associated domain.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Urban Acolyte"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FaithTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[!PREABILITY:1,CATEGORY=Special Ability,TYPE.FaithTrait],[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Urban Acolyte]"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain Knowledge (local) as a class skill. Additionally, you can select one of the new subdomains found in this book using the normal rules for subdomains so long as your deity grants access to its associated domain."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (local)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities.lst",
+    "sha256": "ee576ae8538f6486b8b6a4aaf0d2c514351eedf5a25331fd374a856bdbda6084",
+    "line": 27,
+    "record_key": "Trait ~ Urban Acolyte"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

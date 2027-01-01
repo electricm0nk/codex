@@ -1,0 +1,7 @@
+run	workspace	exit	seconds	pgrep_cargo_before
+warm	root	0	192.7	0
+warm	desktop	0	569.9	0
+after	root	0	185.6	0
+after	desktop	0	436.7	0
+before2	root	0	263.4	0
+before2	desktop	0	709.8	0

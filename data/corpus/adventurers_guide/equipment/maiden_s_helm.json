@@ -8,7 +8,13 @@
     "name": "Maiden's Helm",
     "cost_gp": 3500.0,
     "weight_lbs": 3.0,
-    "description": null
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=(max(TL,1))|Command"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

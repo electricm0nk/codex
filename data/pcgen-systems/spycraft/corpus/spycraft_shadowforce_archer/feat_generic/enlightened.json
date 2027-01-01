@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Enlightened",
+    "name": "Enlightened",
+    "description": "You see the unseen world clearly now, and its vast powers are yours to command",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mystic"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Magus"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=FEAT,Philosopher"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=18"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Occult)=20"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "COUNT[FEATTYPE=Mystic],6"
+      },
+      {
+        "key": "DESC",
+        "value": "You see the unseen world clearly now, and its vast powers are yours to command"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.220"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 81,
+    "record_key": "Enlightened"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

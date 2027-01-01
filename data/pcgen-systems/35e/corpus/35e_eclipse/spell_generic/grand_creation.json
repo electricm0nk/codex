@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Grand Creation",
+    "name": "Grand Creation",
+    "description": "Grand Creation* - Allows the direct creation of useful materials and items and - at higher levels - creatures and magical items.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=12"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration|Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, possibly XP"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Special"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      },
+      {
+        "key": "DESC",
+        "value": "Grand Creation* - Allows the direct creation of useful materials and items and - at higher levels - creatures and magical items."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_spells.lst",
+    "sha256": "79f3bd0704c08549253d31d85b813bc0a2bc556eaf5e5c4356b08867d33b22e5",
+    "line": 97,
+    "record_key": "Grand Creation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

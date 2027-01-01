@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Leafmail",
+    "name": "Leafmail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Leafmail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Light"
+      },
+      {
+        "key": "COST",
+        "value": "170"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "9"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_equip_armor.lst",
+    "sha256": "c28444cca1dbe7c4323e0ea2909eafadc212fd3d7d723d1c5bc15255e8c72814",
+    "line": 7,
+    "record_key": "Leafmail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

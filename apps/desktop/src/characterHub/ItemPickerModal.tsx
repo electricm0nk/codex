@@ -7,6 +7,8 @@ import {
   visibleItemPickerEntries,
   type ItemPickerEntry,
 } from './itemPickerFilter';
+import { filterSpellRows } from './spellDialogModel';
+import { SpellFilterSelects } from './SpellFilterSelects';
 
 export type { ItemPickerEntry } from './itemPickerFilter';
 
@@ -43,6 +45,7 @@ export function ItemPickerModal(props: {
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
   // `null` is the All category.
   const [group, setGroup] = useState<string | null>(props.initialGroup ?? null);
+  const [filters, setFilters] = useState<Record<string, string | null>>({});
 
   useEffect(() => {
     if (!props.open) {
@@ -53,6 +56,7 @@ export function ItemPickerModal(props: {
     setSearch('');
     setSelectedKey(null);
     setGroup(props.initialGroup ?? null);
+    setFilters({});
     props
       .loadEntries()
       .then(setEntries)
@@ -73,12 +77,14 @@ export function ItemPickerModal(props: {
 
   // Catalogs with categories (equipment) get a category rail; others (spells, feats) are unchanged.
   const hasGroups = (entries ?? []).some((entry) => entry.group !== undefined);
-  const listed = visibleItemPickerEntries(entries ?? [], props.hideUnavailable?.checked ?? false);
+  // The spell picker's Level and School filters narrow the rows before the search and categories do.
+  const narrowed = filterSpellRows(entries ?? [], filters);
+  const listed = visibleItemPickerEntries(narrowed, props.hideUnavailable?.checked ?? false);
   const groupCounts = hasGroups ? itemPickerGroupCounts(listed, search) : [];
   const activeGroup = hasGroups ? group : null;
   const filtered = filterItemPickerEntriesInGroup(listed, search, activeGroup);
   // The search's matches the checkbox is keeping out, so "No matches." cannot read as "no such feat".
-  const hiddenCount = filterItemPickerEntriesInGroup(entries ?? [], search, activeGroup).length - filtered.length;
+  const hiddenCount = filterItemPickerEntriesInGroup(narrowed, search, activeGroup).length - filtered.length;
   const searchedTotal = groupCounts.reduce((sum, item) => sum + item.count, 0);
   // A disabled row can never become the selection, so the Add button cannot
   // fire for one even if a stale `selectedKey` survives a re-filter.
@@ -170,6 +176,9 @@ export function ItemPickerModal(props: {
                 ? 'Catalog unavailable'
                 : 'Loading…'}
           </p>
+          <div style={{ display: 'flex', gap: '1rem', marginTop: '0.5rem' }}>
+            <SpellFilterSelects rows={entries ?? []} chosen={filters} onChange={(label, value) => setFilters((current) => ({ ...current, [label]: value }))} />
+          </div>
           {props.hideUnavailable ? (
             <label style={{ alignItems: 'center', color: 'var(--color-text)', cursor: 'pointer', display: 'flex', fontSize: '0.85rem', gap: '0.4rem', marginTop: '0.5rem' }}>
               <input

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Cure Minor Wound (Mass)~ AP",
+    "name": "Cure Minor Wound (Mass)~ AP",
+    "description": "This spell functions like cure light wounds, mass [PHB Chapter.11], except it only heals 1 point.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Cure Minor Wound, Mass"
+      },
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "see text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "see cure light wounds, mass"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will half (harmless); see text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless); see text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell functions like cure light wounds, mass [PHB Chapter.11], except it only heals 1 point."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_spells.lst",
+    "sha256": "79c00786219aaf611722e72151cc30c1f12f3de5c4cf526190a5053258bfc7c0",
+    "line": 6,
+    "record_key": "Cure Minor Wound (Mass)~ AP"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

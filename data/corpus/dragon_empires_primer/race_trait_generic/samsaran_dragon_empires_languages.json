@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:26Z",
+  "data": {
+    "key": "Samsaran ~ Dragon Empires Languages",
+    "name": "Languages",
+    "description": "Samsarans begin play speaking Samsaran and Tien. Samsarans with high Intelligence scores can choose bonus languages from the following: any human tongue, Abyssal, Aquan, Auran, Celestial, Draconic, Giant, Ignan, Infernal, Nagaji, Senzar, Tengu, Terran, and Wayang.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Samsaran ~ Dragon Empires Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Samsaran Racial Trait.Samsaran Racial Default.SpecialQuality.Racial Language"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREFACT",
+        "value": "1,ABILITIES,Samsaran_ReplaceLanguages=True"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Samsaran_AlternateLanguages,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Samsarans begin play speaking Samsaran and Tien. Samsarans with high Intelligence scores can choose bonus languages from the following: any human tongue, Abyssal, Aquan, Auran, Celestial, Draconic, Giant, Ignan, Infernal, Nagaji, Senzar, Tengu, Terran, and Wayang."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Any Human Language|Bonus Language ~ Abyssal|Bonus Language ~ Aquan|Bonus Language ~ Auran|Bonus Language ~ Celestial|Bonus Language ~ Draconic|Bonus Language ~ Giant|Bonus Language ~ Ignan|Bonus Language ~ Infernal|Bonus Language ~ Nagaji|Bonus Language ~ Senzar|Bonus Language ~ Tengu|Bonus Language ~ Terran|Bonus Language ~ Wayang"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Samsaran|Tien"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_race.lst",
+    "sha256": "7e762581497f7e2ead8993723efc112e91594320dddaad4d170a6dfd9f3f3099",
+    "line": 98,
+    "record_key": "Samsaran ~ Dragon Empires Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

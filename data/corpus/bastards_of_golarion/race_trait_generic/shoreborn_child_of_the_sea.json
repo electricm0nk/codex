@@ -1,0 +1,78 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:14Z",
+  "data": {
+    "key": "Shoreborn ~ Child of the Sea",
+    "name": "Child of the Sea",
+    "description": "Shoreborn gain a +4 racial bonus on Swim checks as well as on Profession (sailor) and Wisdom checks to pilot a sea vessel. They also have an innate sense of direction and can never get lost at sea.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shoreborn ~ Child of the Sea"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Half-Elf Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Shoreborn ~ Child of the Sea],[!PREFACT:1,ABILITIES,HalfElf_ReplaceKeenSenses=true,HalfElf_ReplaceVision=true]"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Half-Elf ~ Aquatic"
+      },
+      {
+        "key": "DESC",
+        "value": "Shoreborn gain a +4 racial bonus on Swim checks as well as on Profession (sailor) and Wisdom checks to pilot a sea vessel. They also have an innate sense of direction and can never get lost at sea."
+      },
+      {
+        "key": "DESC",
+        "value": "This racial trait replaces the low-light vision and keen senses racial traits.|!PREABILITY:1,CATEGORY=Special Ability,Shoreborn ~ Child of the Sea"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Profession (Sailor)=to pilot a sea vessel|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Swim|4|TYPE=Racial"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceKeenSenses|true"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceVision|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/bastards_of_golarion/bog_abilities_race.lst",
+    "sha256": "1c840847998d7194e9d4de5b932eb7d8aec0370af5cc6cfb26f069287aa2389f",
+    "line": 15,
+    "record_key": "Shoreborn ~ Child of the Sea"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

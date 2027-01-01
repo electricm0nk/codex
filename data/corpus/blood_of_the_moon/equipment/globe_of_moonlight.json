@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 700.0,
+    "description": "When shattered with a standard action, this skull-sized globe floods a 30-foot-radius burst in dim moonlight that replaces the current illumination in the area with a 4th level light spell effect. This light affects any creatures or effects that rely on moonlight, causing afflicted lycanthropes to transform for instance.",
+    "key": "Globe of Moonlight",
+    "name": "Globe of Moonlight",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.LeastMinor.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "SPROP",
+        "value": "When shattered with a standard action, this skull-sized globe floods a 30-foot-radius burst in dim moonlight that replaces the current illumination in the area with a 4th level light spell effect. This light affects any creatures or effects that rely on moonlight, causing afflicted lycanthropes to transform for instance."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 11,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_magic_items.lst",
+    "record_key": "Globe of Moonlight",
+    "sha256": "f5c22ad249f9cb91493f54dd1895a424fc2ce824a52fbae4b25afbf9b9885b91"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

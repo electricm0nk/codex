@@ -428,7 +428,7 @@ AUTOSPELLS:Y
 
 # Character Bio
 CHARACTERNAME:{name}
-PLAYERNAME:sd35-at-35-e4-002
+PLAYERNAME:bucket-v-parity
 
 # Character Attributes
 STAT:STR|SCORE:14
@@ -499,7 +499,7 @@ def cmd_carriers(args):
     # scores are a flat 14 for both.
     with open(os.path.join(args.out, "carrier_character.txt"), "w", encoding="utf-8") as f:
         f.write(
-            "# SD-35 AT-35-E4-002 -- the engine twin of every bucket-V carrier .pcg\n"
+            "# The engine twin of every bucket-V carrier .pcg\n"
             "# (bucket_v_parity.py carriers). Human Fighter 20, every ability score 14.\n"
             "case_id=bucket-v-carrier\n"
             "source_package_id=pf1.core_rulebook\n"

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar ~ Invest Skill Ranks",
+    "name": "Invest Skill Ranks",
+    "description": "Whenever a character with an item familiar gains skill points, she may choose to put some or all of those skill points into her item familiar. She assigns the skill points normally, but notes that they now reside in the item familiar. For every 3 ranks she assigns to the item familiar, she gains a +1 bonus that she can apply to any single skill. This bonus can be applied to a skill in which she already has maximum ranks. She can apply multiple bonuses to the same skill, but she may not have more points of bonus in a skill than she has ranks. If the character loses the item familiar, is separated from it for one day per level (see the Item Familiar feat description), or if the item familiar is destroyed, these skill points and the bonuses related to them are lost.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar ~ Invest Skill Ranks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a character with an item familiar gains skill points, she may choose to put some or all of those skill points into her item familiar. She assigns the skill points normally, but notes that they now reside in the item familiar. For every 3 ranks she assigns to the item familiar, she gains a +1 bonus that she can apply to any single skill. This bonus can be applied to a skill in which she already has maximum ranks. She can apply multiple bonuses to the same skill, but she may not have more points of bonus in a skill than she has ranks. If the character loses the item familiar, is separated from it for one day per level (see the Item Familiar feat description), or if the item familiar is destroyed, these skill points and the bonuses related to them are lost."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.171"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 318,
+    "record_key": "Item Familiar ~ Invest Skill Ranks"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

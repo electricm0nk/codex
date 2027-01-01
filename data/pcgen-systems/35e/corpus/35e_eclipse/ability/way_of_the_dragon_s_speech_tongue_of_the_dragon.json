@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Dragon's Speech ~ Tongue of the Dragon",
+    "name": "Way of the Dragon's Speech / Tongue of the Dragon",
+    "description": "(+6 CP, requires Mindspeech). Using subliminal telepathy, a user of the Tongue enjoys enhanced persuasive powers and may insert thoughts into people's minds. This increases any Charisma-based skill check by +2, allows the user to say one thing and pass a hidden message to one particular target, lets the user make ideas occur to people (this is no more persuasive than whispering it to them, but they'll have a hard time distinguishing such an idea from a passing thought of their own), and allows the character to use Suggestion a number of times per day equal to his or her Cha Mod.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Dragon's Speech ~ Tongue of the Dragon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofDragonsSpeech"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Dragon's Speech ~ Mindspeech"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Mindspeech). Using subliminal telepathy, a user of the Tongue enjoys enhanced persuasive powers and may insert thoughts into people's minds. This increases any Charisma-based skill check by +2, allows the user to say one thing and pass a hidden message to one particular target, lets the user make ideas occur to people (this is no more persuasive than whispering it to them, but they'll have a hard time distinguishing such an idea from a passing thought of their own), and allows the character to use Suggestion a number of times per day equal to his or her Cha Mod."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 479,
+    "record_key": "Way of the Dragon's Speech ~ Tongue of the Dragon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,11 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 1m 54s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-532bb4d3ca239c6f)
+
+running 3 tests
+test casting_rows_for_tabled_casters::a_tabled_caster_below_its_first_slot_has_no_per_day_row ... ok
+test casting_rows_for_tabled_casters::tabled_casters_read_their_last_row_at_level_20 ... ok
+test casting_rows_for_tabled_casters::each_tabled_caster_reads_its_per_day_rows_at_its_first_casting_level ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 366 filtered out; finished in 13.19s
+

@@ -62,7 +62,7 @@ pub struct PilotSnapshot {
     /// builds this field itself via `PilotSpellbookViewModel::from_coverage`
     /// (epic-31-spell-wiring; see that function's doc comment for the
     /// "twin problem" this closes -- `decisions.md §29.1`/§29.2`,
-    /// `docs/release/SD-28-ultimate-book-content-ingestion/artifacts/e14-harness-widening.md`).
+    /// `docs/stc/stc-28-ultimate-book-content-ingestion/artifacts/e14-harness-widening.md`).
     pub spellbook: Option<PilotSpellbookViewModel>,
 }
 

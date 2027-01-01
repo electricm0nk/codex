@@ -1,0 +1,178 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Recharge",
+    "name": "Recharge",
+    "description": "Removes debilitating conditions and grants a +4 bonus on Fortitude saves against poison for 1 minute.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and special (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 115,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Removes debilitating conditions and grants a +4 bonus on Fortitude saves against poison for 1 minute.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 177,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "By converting electrical energy into eldritch power, you can recover quickly from debilitating physical effects. However, you must draw current from a wall socket to power this healing magic. The recharge spell instantly eliminates the following conditions: cowering, dazed, exhausted, fatigued, nauseated, shaken, and stunned. The caster can heal herself of some of these conditions, but others (such as stunned) don't allow spellcasting or other actions. In addition, the recharge spell instantly cures blindness or deafness caused by a spell or spell-like ability, and it grants a +4 bonus on Fortitude saves against poison for 1 minute. Focus: An active electrical outlet.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 251,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Mystic=3"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Acolyte,Holy Unholy Knight=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Healing"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Creature touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous and special (see text)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Removes debilitating conditions and grants a +4 bonus on Fortitude saves against poison for 1 minute.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "By converting electrical energy into eldritch power, you can recover quickly from debilitating physical effects. However, you must draw current from a wall socket to power this healing magic. The recharge spell instantly eliminates the following conditions: cowering, dazed, exhausted, fatigued, nauseated, shaken, and stunned. The caster can heal herself of some of these conditions, but others (such as stunned) don't allow spellcasting or other actions. In addition, the recharge spell instantly cures blindness or deafness caused by a spell or spell-like ability, and it grants a +4 bonus on Fortitude saves against poison for 1 minute. Focus: An active electrical outlet.|PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mystic=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 38,
+    "record_key": "Recharge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

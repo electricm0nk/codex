@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Expanded Versatility ~ Percussion Instruments ~ Disguise",
+    "name": "Disguise (Perform (Percussion Instruments))",
+    "class": "Expanded Versatility",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Expanded Versatility ~ Percussion Instruments ~ Disguise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ExpandedVersatilityPercussionSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Disguise (Perform (Percussion Instruments))|var(\"SKILL.Perform (Percussion Instruments).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Disguise (Perform (Percussion Instruments))|skillinfo(\"TOTALRANK\", \"Perform (Percussion Instruments)\")|TYPE=SkillGranted|PREABILITY:1,CATEGORY=Special Ability,Expanded Versatility ~ Percussion Instruments"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 62,
+    "record_key": "Expanded Versatility ~ Percussion Instruments ~ Disguise"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

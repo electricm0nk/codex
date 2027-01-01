@@ -1,0 +1,16 @@
+run_tests.sh: running on guest test-01 at ed9262c41ec0046c2c3674af0b4e626648205aae plus the uncommitted tree
+codex verify — mode: --only, jobs: 6
+repo:  /home/ubuntu/trees/stc45-spells
+logs:  /tmp/codex-verify-r2XwYc
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 376 listed tests, every one marked)
+---------------------------------------------------------------
+==> slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)
+    FAIL  slow  (exit 1; slow tier root: 98 of 99 listed tests passed; cargo exit 101;slow tier desktop: 276 of 277 listed tests passed; cargo exit 101; — /tmp/codex-verify-r2XwYc/slow.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  slow-list-check
+  FAILED:  1  slow
+
+RESULT: FAIL — logs in /tmp/codex-verify-r2XwYc

@@ -1,0 +1,31 @@
+Planted copy of docs/packs (scratch, not committed): safety.md ShaMismatch renamed to ShaMismatchX; FilePath row's check cell blanked. Both R-18 tests:
+test_every_rule_names_a_check_the_checker_has (test_pack_rule_docs.PackRuleDocs.test_every_rule_names_a_check_the_checker_has) ... FAIL
+test_every_checker_check_is_in_the_docs (test_pack_rule_docs.PackRuleDocs.test_every_checker_check_is_in_the_docs) ... FAIL
+
+======================================================================
+FAIL: test_every_rule_names_a_check_the_checker_has (test_pack_rule_docs.PackRuleDocs.test_every_rule_names_a_check_the_checker_has)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 65, in test_every_rule_names_a_check_the_checker_has
+    self.assertIn(check, checks, f"{name}: the rule '{rule}' names {check}, which the checker lacks")
+AssertionError: 'ReadError::ShaMismatchX' not found in {'ManifestError::PackMakerMustUpdate', 'ManifestError::UpdateTheApp', 'ReadError::DuplicateMember', 'ReadError::ShaListMissing', 'LinkError::NoSuchImage', 'ManifestError::LicenseMissing', 'ReadError::ImageTooLarge', 'ReadError::UnsafePath', 'RecordError::Schema', 'LinkError::UnknownValue', 'RecordError::TooManyRecords', 'ReadError::ShaNotListed', 'ReadError::ShaListedButAbsent', 'ReadError::PackTooLarge', 'ManifestError::MakerMissing', 'RecordError::NotAnArray', 'ReadError::NotData', 'RecordError::KindNotInManifest', 'ReadError::NotGzipTar', 'LinkError::Layout', 'ManifestError::Missing', 'RecordError::KindDiffersFromFile', 'LinkError::DuplicateName', 'LinkError::NoSuchRecord', 'LinkError::NoSuchKind', 'LinkError::NoSuchPick', 'RecordError::CountDiffers', 'ReadError::UnpackedTooLarge', 'ReadError::ShaListMalformed', 'ReadError::ShaMismatch', 'RecordError::NotJson', 'LinkError::Url', 'ReadError::ImageBytesNotItsType', 'ManifestError::NotJson', 'ReadError::Link', 'ManifestError::Schema', 'LinkError::FilePath'} : safety.md: the rule 'Every member's SHA-256 matches the list' names ReadError::ShaMismatchX, which the checker lacks
+
+======================================================================
+FAIL: test_every_checker_check_is_in_the_docs (test_pack_rule_docs.PackRuleDocs.test_every_checker_check_is_in_the_docs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc46-rules/scripts/tests/test_pack_rule_docs.py", line 69, in test_every_checker_check_is_in_the_docs
+    self.assertEqual(sorted(checker_checks() - named), [], "checker errors no rule in safety.md or versions.md names")
+AssertionError: Lists differ: ['LinkError::FilePath', 'ReadError::ShaMismatch'] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+'LinkError::FilePath'
+
+- ['LinkError::FilePath', 'ReadError::ShaMismatch']
++ [] : checker errors no rule in safety.md or versions.md names
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+FAILED (failures=2)

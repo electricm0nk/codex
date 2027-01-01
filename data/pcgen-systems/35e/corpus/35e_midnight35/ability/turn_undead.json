@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Faithful ~ Turn Undead",
+    "name": "Turn Undead",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Faithful ~ Turn Undead"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Faithful"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.HeroicPathAbilities.FaithfulPathAbilities.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Turn Undead|1|TYPE=ClassAbility"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelBase,TurnDamagePlusBase|TL|TYPE=Level.REPLACE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 98,
+    "record_key": "Faithful ~ Turn Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

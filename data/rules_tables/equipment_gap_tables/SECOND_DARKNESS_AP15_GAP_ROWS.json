@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/SECOND_DARKNESS_AP15_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP15",
+      "key": "Bolt (Acid)",
+      "name": "Bolt, Acid",
+      "category": "ArmsArmor",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.1,
+      "description": "1d4 points of additional acid damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP15",
+      "key": "Bolt (Fire)",
+      "name": "Bolt (Fire)",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.1,
+      "description": "1d4 points of additional fire damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP15",
+      "key": "Bolt (Drow/Poison)",
+      "name": "Bolt (Drow/Poison)",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.1,
+      "description": "DC 13 Fortitude save or fall unconscious for 1 minute",
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Armor ~ Superheavy ~ Smooth",
+    "name": "Armor ~ Superheavy ~ Smooth",
+    "description": "Allows the user to ignore armor check penalties and spell failure checks for Superheavy Armor.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Prof_Armor_2d"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Armor Proficiency (Superheavy Smooth)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Proficiencies.Corruptable.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=Special Ability,Armor ~ Light ~ Smooth,Armor ~ Medium  ~ Smooth,Armor ~ Heavy ~ Smooth"
+      },
+      {
+        "key": "DESC",
+        "value": "Allows the user to ignore armor check penalties and spell failure checks for Superheavy Armor."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Eclipse Armor ~ Smooth Output"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+    "sha256": "752f1aa4f3e9fb2066dffc8a99adef121c8b2b75dc9a2fb48593348741572b19",
+    "line": 17,
+    "record_key": "Armor ~ Superheavy ~ Smooth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

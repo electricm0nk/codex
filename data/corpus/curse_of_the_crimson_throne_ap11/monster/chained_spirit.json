@@ -1,0 +1,79 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:41Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "14",
+    "corpus_key": "Chained Spirit",
+    "external_ability_refs": [
+      "Chained Spirit Charisma Drain",
+      "Chained Spirit Fast Healing",
+      "Chains",
+      "Chain Spirit",
+      "Create Spawn ~ Chained Spirit",
+      "Flight Maneuverability",
+      "Spectral Bindings",
+      "Spectral Sight",
+      "Spirit Anchor",
+      "Spiritsense",
+      "Telepathy"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap11:monster:chained_spirit",
+    "monster_class": "Undead:14",
+    "name": "Chained Spirit",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "incorporeal Touch"
+      },
+      {
+        "damage_dice": "2d4",
+        "name": "Chains"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Undead",
+    "size": "M",
+    "source_page": "p.78",
+    "speeds": [
+      {
+        "feet": 60,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "DEX",
+        "amount": 9
+      },
+      {
+        "ability": "INT",
+        "amount": 5
+      },
+      {
+        "ability": "WIS",
+        "amount": 10
+      },
+      {
+        "ability": "CHA",
+        "amount": 17
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap11/ap11_races.lst",
+    "sha256": "ab50935238547f81f03a838047e732e531e3c2428b0a633506dc89aa71593f9a",
+    "line": 11,
+    "record_key": "Chained Spirit"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

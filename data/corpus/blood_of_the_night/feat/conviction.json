@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Conviction",
+    "category": "General",
+    "name": "Conviction",
+    "description": "Your actions are bolstered by divine determination. When you present to a vampire a holy symbol or other object it is averse to, the DC for the creature to overcome such an aversion increases by 2.",
+    "prerequisites": [
+      "PRESTAT:1,CHA=13",
+      "PRETEXT:Cha 13."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst",
+    "sha256": "2ca11d07cf2d4af988ee837819a31b77346c8f3ada549902f01b8c5c0d0bcd73",
+    "line": 12,
+    "record_key": "Conviction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

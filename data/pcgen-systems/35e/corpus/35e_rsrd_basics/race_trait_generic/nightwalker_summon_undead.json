@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Nightwalker ~ Summon Undead",
+    "name": "Summon Undead",
+    "description": "A nightwalker can summon undead creatures once per night: 7-12 shadows, 2-5 greater shadows, or 1-2 dread wraiths. The undead arrive in 1d10 rounds and serve for 1 hour or until released.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nightwalker ~ Summon Undead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NightwalkerRaceTrait.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A nightwalker can summon undead creatures once per night: 7-12 shadows, 2-5 greater shadows, or 1-2 dread wraiths. The undead arrive in 1d10 rounds and serve for 1 hour or until released."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2185,
+    "record_key": "Nightwalker ~ Summon Undead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

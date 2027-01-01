@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Rogue Weapon Proficiencies",
+    "name": "Rogue Weapon Proficiencies",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Rogue Weapon Proficiencies",
+      "category": "Special Ability"
+    },
+    "raw_tokens": [
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Gauntlets (Clawed)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogue_abilities.lst",
+    "sha256": "edb29f34bf9cf461ba88b779329f376ff6ed487d6752387e846ba90f88f720cf",
+    "line": 6,
+    "record_key": "CATEGORY=Special Ability|Rogue Weapon Proficiencies.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

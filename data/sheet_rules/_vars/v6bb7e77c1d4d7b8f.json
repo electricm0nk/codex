@@ -1,0 +1,1 @@
+{"var":"v6bb7e77c1d4d7b8f","label":"Pirate Trick LVL","declared_by":["pirates_of_the_inner_sea:class_feature:inner_sea_pirate_pirate_tricks"],"contributions":[{"rule_id":"pirates_of_the_inner_sea:class:inner_sea_pirate","expr":{"ClassLevel":"inner_sea_pirate"},"when":{"Compare":{"lhs":{"ClassLevel":"inner_sea_pirate"},"op":"Gte","rhs":{"Const":2}}}}],"provenance":{}}

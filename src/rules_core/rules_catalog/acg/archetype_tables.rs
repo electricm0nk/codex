@@ -62,7 +62,7 @@ mod tests {
             .count();
         // SD31-E4-F1-001: Deliverer (4 replaces/4 grants) and Stygian Slayer
         // (4/4) are both equal-count; Bounty Hunter (5/4) is not. 29->31.
-        assert_eq!(equal_count_records, 31, "of 90 -- see this module's own doc comment for the base 87's 33% figure; +2 equal-count records added by SD31-E4-F1-001");
+        assert_eq!(equal_count_records, 31, "of 90 -- see this module's own doc comment for the base 87's 33% figure; +2 equal-count records added ");
     }
 
     #[test]

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Fencing foil",
+    "name": "Fencing foil",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Foil"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Melee.Slashing"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "3"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1-3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6+1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_melee_weapons.lst",
+    "sha256": "df6f224cf9cc4196b0b65d8ce9ee1391cb9ef0897acd757a11153c0fbcaf35e8",
+    "line": 38,
+    "record_key": "Fencing foil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

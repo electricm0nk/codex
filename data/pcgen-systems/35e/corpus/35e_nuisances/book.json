@@ -1,0 +1,152 @@
+{
+  "campaign": "Skirmisher - Nuisances: Director's Cut",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "nuisances_ability_categories.lst",
+      "nuisances_kits_monsters.lst"
+    ],
+    "not_ingested": {
+      "35e/skirmisher_publishing/nuisances/nuisances_ability_categories.lst": {
+        "rows": 1,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/skirmisher_publishing/nuisances/nuisances_kits_monsters.lst": {
+        "rows": 115,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/skirmisher_publishing/nuisances/nuisances_abilities.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_ability_categories.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_class.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_equipment.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_equipmod.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_feats_defects.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_kits_monsters.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_races.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_skills.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_spells.lst",
+      "35e/skirmisher_publishing/nuisances/nuisances_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_nuisances",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 87,
+      "pcgen": 87
+    },
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 51,
+      "pcgen": 51
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "feat": {
+      "excluded": {},
+      "held": 50,
+      "pcgen": 50
+    },
+    "monster": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "skill": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "template": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 214,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      2,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/skirmisher_publishing/nuisances/nuisances.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "nuisances_class.lst:11",
+        "nuisances_class.lst:20",
+        "nuisances_class.lst:29",
+        "nuisances_class.lst:30",
+        "nuisances_class.lst:31",
+        "nuisances_class.lst:43",
+        "nuisances_class.lst:44"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "nuisances_class.lst:10",
+        "nuisances_class.lst:17",
+        "nuisances_class.lst:19",
+        "nuisances_class.lst:26",
+        "nuisances_class.lst:28",
+        "nuisances_class.lst:40",
+        "nuisances_class.lst:42",
+        "nuisances_class.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 229
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/skirmisher_publishing/nuisances/nuisances.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/skirmisher_publishing/nuisances/nuisances.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/skirmisher_publishing/nuisances/nuisances_ability_categories.lst\"",
+      "what": "1 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/skirmisher_publishing/nuisances/nuisances_ability_categories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/skirmisher_publishing/nuisances/nuisances_kits_monsters.lst\"",
+      "what": "115 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/skirmisher_publishing/nuisances/nuisances_kits_monsters.lst"
+    }
+  ]
+}

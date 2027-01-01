@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Guardian",
+    "name": "Guardian",
+    "description": "You are trained to be especially proficient at guarding a location or spotting deception.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Silvera"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are trained to be especially proficient at guarding a location or spotting deception."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Sense Motive,Spot|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Listen|Sense Motive|Spot"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "086c11e1ae14ba44b10713881ab285c150648eea1a5b1f0b6d02c898c6882b3b",
+    "line": 14,
+    "record_key": "Guardian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

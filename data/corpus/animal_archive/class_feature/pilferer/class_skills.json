@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Pilferer ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Pilferer",
+    "description": "A pilferer treats Disable Device, Escape Artist, and Sleight of Hand as class skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pilferer ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FamiliarClassFeatures.ArchetypeAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A pilferer treats Disable Device, Escape Artist, and Sleight of Hand as class skills."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Disable Device|Escape Artist|Sleight of Hand"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 182,
+    "record_key": "Pilferer ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

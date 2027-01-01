@@ -144,12 +144,13 @@ fn skill_display_name(skill_id: &str) -> String {
 
 /// The full roster of traits this crate's real compute-and-apply path
 /// supports -- `ultimate_campaign`'s 31 flat skill-bonus traits, its 5
-/// fixed-choice open-skill-slot traits, its 4 open-family
+/// fixed-choice open-skill-slot traits (and `advanced_players_guide`'s World Traveler, a sixth), its 4 open-family
 /// open-skill-slot traits, its 2 flat saving-throw-bonus traits, its 3
 /// situational-bonus traits, its 3 flat initiative-bonus /
 /// concentration-bonus traits, and its 4 ability-score-
 /// difference-formula traits (52 total; the eighth slice's Eldritch Delver makes 53, and
-/// Brief 1 F3 adds the 17 drawbacks, `is_drawback: true`, for 70 options) -- every option returned
+/// Brief 1 F3 adds the 17 drawbacks, `is_drawback: true`; with Chance Savior, Brigand and World
+/// Traveler, 56 traits and 73 options) -- every option returned
 /// genuinely grants its stated bonus when selected (and, for a
 /// choice-based option, a valid `skill_options` choice recorded) and
 /// passed through `create_character`/`compose_character_input`
@@ -175,7 +176,7 @@ fn skill_display_name(skill_id: &str) -> String {
 /// (`INITIATIVE_TRAIT_BONUSES`/`CONCENTRATION_TRAIT_BONUSES` merged into
 /// `other_pillars`, `ABILITY_DIFF_SKILL_TRAIT_BONUSES` into
 /// `ability_substitution`), closing the gap for all 7.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_available_character_traits() -> Vec<CharacterTraitOptionDto> {
     let flat = FLAT_SKILL_TRAIT_BONUSES.iter().map(|entry| CharacterTraitOptionDto {
         id: entry.trait_id.to_owned(),
@@ -434,13 +435,13 @@ pub fn list_available_character_traits() -> Vec<CharacterTraitOptionDto> {
 mod tests {
     use super::*;
 
-    /// The command must return exactly the 31 flat-slice traits plus the 5
+    /// The command must return exactly the 31 flat-slice traits plus the 6
     /// fixed-choice-slice traits plus the 4 family-choice-slice traits
     /// plus the 2 flat-save-slice traits plus the 3 situational-slice
     /// traits plus the fifth-slice initiative/concentration traits
     /// (merged by `trait_id`, so `Trait ~ Arcane Temper` counts once, not
     /// twice) plus the 4 sixth-slice ability-diff traits plus the 1
-    /// eighth-slice caster-level+skill trait (53 total), never a subset
+    /// eighth-slice caster-level+skill trait (with Chance Savior and Brigand, 56 total), never a subset
     /// or a hand-typed duplicate that could drift from `trait_effects`'
     /// own tables.
     #[test]
@@ -463,7 +464,7 @@ mod tests {
                 + CASTER_LEVEL_SKILL_TRAIT_BONUSES.len()
                 + DRAWBACKS.len()
         );
-        assert_eq!(options.len(), 53 + 17, "53 traits and the 17 drawbacks");
+        assert_eq!(options.len(), 56 + 17, "56 traits (D-5 adds Chance Savior, the campaign trait Brigand; World Traveler is the sixth skill-choice trait) and the 17 drawbacks");
     }
 
     /// Brief 1 F3: every `ultimate_campaign` drawback is offered, flagged `is_drawback`, with the

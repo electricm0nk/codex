@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:37Z",
+  "data": {
+    "key": "Numerology",
+    "name": "Numerology",
+    "description": "You can use your knowledge of arcane number theory to aid your attempts to forecast the future.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Second Sight"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Physical Sciences)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your knowledge of arcane number theory to aid your attempts to forecast the future."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/rpg_objects/blood_and_relics/bnr2_feat_mod.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "CovenEnchantress"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Second Sight"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Physical Sciences)=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your knowledge of arcane number theory to aid your attempts to forecast the future."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "TYPE",
+        "value": "CovenEnchantress"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_relics/bnr2_feat.lst",
+    "sha256": "0afccca32638ae9ea4cad74fd1125e1f9c6ea56e82742b68140d00ed76cc35b2",
+    "line": 24,
+    "record_key": "Numerology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

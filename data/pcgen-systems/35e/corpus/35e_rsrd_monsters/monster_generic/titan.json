@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Titan",
+    "name": "Titan",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,60"
+      },
+      {
+        "key": "FACE",
+        "value": "15"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|19|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Balance|Bluff|Climb|Concentration|Diplomacy|Disguise|Heal|Intimidate|Jump|Listen|Perform (Oratory)|Search|Sense Motive|Spellcraft|Spot|Survival|Swim|TYPE=Craft|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Heavy|ARMORTYPE=Light|ARMORTYPE=Medium"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Abyssal|Celestial|Common|Draconic|Giant"
+      },
+      {
+        "key": "AUTO",
+        "value": "SHIELDPROF|SHIELDTYPE=Buckler|SHIELDTYPE=Heavy|SHIELDTYPE=Light"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Javelin|Warhammer|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Titan"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Weapon.Natural.Melee.Finesseable.Bludgeoning,*2,1d8"
+      },
+      {
+        "key": "SR",
+        "value": "32"
+      },
+      {
+        "key": "DR",
+        "value": "15/Lawful"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:20"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Chaotic|Extraplanar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "30,60"
+      },
+      {
+        "key": "CR",
+        "value": "21"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersT-Z"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Chain Lightning,16+CHA|Charm Monster,14+CHA|Cure Critical Wounds,14+CHA|Dispel Magic (Greater),16+CHA|Fire Storm,17+CHA|Hold Monster,15+CHA|Invisibility Purge,13+CHA|Invisibility,12+CHA|Levitate,12+CHA|Persistent Image,15+CHA|Polymorph,14+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=20|Gate,19+CHA|Maze,18+CHA|Meteor Swarm,19+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=20|Etherealness,19+CHA|Word of Chaos,15+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Daylight,13+CHA|Holy Smite,14+CHA|Remove Curse,14+CHA|PREALIGN:LG,NG,CG,LN,TN,CN"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=20|Restoration (Greater),17+CHA|PREALIGN:LG,NG,CG,LN,TN,CN"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=20|Bestow Curse,14+CHA|Deeper Darkness,13+CHA|Unholy Blight,14+CHA|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=20|Crushing Hand,19+CHA|PREALIGN:LE,NE,CE"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE|CG|CN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 405,
+    "record_key": "Titan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

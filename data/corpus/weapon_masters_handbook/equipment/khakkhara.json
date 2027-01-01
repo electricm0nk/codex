@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 7.0,
+    "description": null,
+    "key": "Khakkhara",
+    "name": "Khakkhara",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Khakkhara"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Specialized.TwoHanded.TwoHandedMelee.Monk"
+      },
+      {
+        "key": "COST",
+        "value": "7"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "QUALITY",
+        "value": "SPROP|QUALITIES improved critical multiplier (3), improved damage (3), weapon feature (monk) (1)"
+      }
+    ],
+    "weight_lbs": 10.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 7,
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_equip.lst",
+    "record_key": "Khakkhara",
+    "sha256": "700a8b1b1f34dd8b1d3b25c48208d9d331022538a274629d6604cccbc916c21e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

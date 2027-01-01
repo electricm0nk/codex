@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:01Z",
+  "data": {
+    "key": "Wildshape ~ Sea Druid",
+    "name": "Wildshape",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildshape ~ Sea Druid"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day"
+      },
+      {
+        "key": "DESC",
+        "value": "may assume Large shapes|PREVARGTEQ:WildshapeLvl,1"
+      },
+      {
+        "key": "DESC",
+        "value": "may assume Large and Tiny Shapes|PREVARGTEQ:WildshapeLvl,2"
+      },
+      {
+        "key": "DESC",
+        "value": "may assume Large, Tiny and Dire Shapes|PREVARGTEQ:WildshapeLvl,3"
+      },
+      {
+        "key": "DESC",
+        "value": "may assume Large, Tiny, Dire and Huge Shapes|PREVARGTEQ:WildshapeLvl,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Elemental Wildshape %1/day|EWildshape|PREVARGTEQ:EWildshape,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/travellers_tales/seas_of_blood/seablood_abilities.lst",
+    "sha256": "ba556bd234b9a5cf4edfd06fff51cad6ecad865b37082dabce42482421474185",
+    "line": 38,
+    "record_key": "Wildshape ~ Sea Druid"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

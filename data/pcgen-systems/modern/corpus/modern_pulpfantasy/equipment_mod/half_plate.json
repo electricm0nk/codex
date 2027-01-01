@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Half Plate",
+    "name": "Half Plate",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Half Plate",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Half Plate Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_armor.lst",
+    "sha256": "eaa12d927d52ccab672992349503152066c162cb48fb39633ab67a2fe92e5a88",
+    "line": 23,
+    "record_key": "Half Plate.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

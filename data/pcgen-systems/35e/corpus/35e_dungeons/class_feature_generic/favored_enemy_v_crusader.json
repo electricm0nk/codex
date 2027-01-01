@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:36Z",
+  "data": {
+    "key": "Favored Enemy V ~ Crusader",
+    "name": "Favored Enemy V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Favored Enemy V ~ Crusader"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.CrusaderFavored"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Favored Enemy V ~ Crusader"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Crusader=20,Ranger=20"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "CrusaderFavoredEnemy,4"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemy5|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|FavoredEnemy5"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Aberration|Animal|Beast|Construct|Dragon|Elemental|Fey|Giant|Humanoid (Aquatic)|Humanoid (Dwarf)|Humanoid (Elf)|Humanoid (Gnoll)|Humanoid (Gnome)|Humanoid (Goblinoid)|Humanoid (Halfling)|Humanoid (Human)|Humanoid (Orc)|Humanoid (Reptilian)|Magical Beast|Ooze|Outsider (Air)|Outsider (Chaotic)|Outsider (Earth)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Water)|Plant|Shapechanger|Undead|Vermin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemy5|var(\"CrusaderFavoredEnemy\")-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CrusaderFavoredEnemy|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dungeons/dungeons_abilities_class.lst",
+    "sha256": "456d66b2b61d8e69268ba8800192df5742c3bb5c9f2a18f149d91e7a33fce921",
+    "line": 42,
+    "record_key": "Favored Enemy V ~ Crusader"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

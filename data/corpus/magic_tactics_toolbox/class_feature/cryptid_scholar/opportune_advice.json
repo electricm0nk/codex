@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Cryptid Scholar ~ Opportune Advice",
+    "name": "Opportune Advice",
+    "class": "Investigator",
+    "description": "When the cryptid scholar succeeds at a Knowledge check to identify a monster's special powers or vulnerabilities, he can take a move action to share his insights with his allies. Allies within 30 feet who can hear the cryptid scholar gain a +%1 insight bonus to their ACs and on saving throws against extraordinary, supernatural, and spell-like abilities used by creatures of the same type and all the same subtypes as the monster identified. This bonus lasts for %2 rounds or until he uses knowledgeable strike (see below), whichever comes first. A creature cannot benefit from opportune advice regarding more than one specific kind of monster at a time. Once the cryptid scholar has used this ability to provide a bonus against a specific kind of monster, he can't grant a bonus against that same kind of monster again for 24 hours, unless he expends one use of inspiration when taking a move action to use this ability. The cryptid scholar cannot choose investigator talents that add effects to studied combat or studied strike.|OpportuneAdviceBonus|max(1,INT)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cryptid Scholar ~ Opportune Advice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Features.CryptidScholarClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OpportuneAdviceBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "When the cryptid scholar succeeds at a Knowledge check to identify a monster's special powers or vulnerabilities, he can take a move action to share his insights with his allies. Allies within 30 feet who can hear the cryptid scholar gain a +%1 insight bonus to their ACs and on saving throws against extraordinary, supernatural, and spell-like abilities used by creatures of the same type and all the same subtypes as the monster identified. This bonus lasts for %2 rounds or until he uses knowledgeable strike (see below), whichever comes first. A creature cannot benefit from opportune advice regarding more than one specific kind of monster at a time. Once the cryptid scholar has used this ability to provide a bonus against a specific kind of monster, he can't grant a bonus against that same kind of monster again for 24 hours, unless he expends one use of inspiration when taking a move action to use this ability. The cryptid scholar cannot choose investigator talents that add effects to studied combat or studied strike.|OpportuneAdviceBonus|max(1,INT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OpportuneAdviceBonus|min(5,InvestigatorLVL/4)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_abilities_class.lst",
+    "sha256": "1cc1c26b977d3b376204ede93db93e2f8fdb1af3c4ed1c322fac4ead93544d3f",
+    "line": 109,
+    "record_key": "Cryptid Scholar ~ Opportune Advice"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -128,6 +128,7 @@ pub struct FeatCatalogResponse {
 /// not a second opinion about it.
 fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
     match rule_set {
+        // BEGIN GENERATED book_registry rule_set_book_feat_catalog (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
         RuleSetId::Crb => "core_rulebook",
         RuleSetId::Apg => "advanced_players_guide",
         RuleSetId::Acg => "advanced_class_guide",
@@ -166,6 +167,109 @@ fn corpus_book_dir(rule_set: RuleSetId) -> &'static str {
         RuleSetId::InnerSeaMagic => "inner_sea_magic",
         RuleSetId::InnerSeaTaverns => "inner_sea_taverns",
         RuleSetId::InnerSeaTemples => "inner_sea_temples",
+        RuleSetId::AdventurersArmory2 => "adventurers_armory_2",
+        RuleSetId::MeleeTacticsToolbox => "melee_tactics_toolbox",
+        RuleSetId::AdventurersArmory => "adventurers_armory",
+        RuleSetId::TechnologyGuide => "technology_guide",
+        RuleSetId::MonsterHuntersHandbook => "monster_hunters_handbook",
+        RuleSetId::AnimalArchive => "animal_archive",
+        RuleSetId::MartialArtsHandbook => "martial_arts_handbook",
+        RuleSetId::AdvancedClassOrigins => "advanced_class_origins",
+        RuleSetId::OccultOrigins => "occult_origins",
+        RuleSetId::HauntedHeroesHandbook => "haunted_heroes_handbook",
+        RuleSetId::Heog => "heroes_of_golarion",
+        RuleSetId::BloodOfTheBeast => "blood_of_the_beast",
+        RuleSetId::Abof => "andoran_birthplace_of_freedom",
+        RuleSetId::AquaticAdventures => "aquatic_adventures",
+        RuleSetId::ArtifactsAndLegends => "artifacts_and_legends",
+        RuleSetId::ChronicleOfTheRighteous => "chronicle_of_the_righteous",
+        RuleSetId::Cog => "cities_of_golarion",
+        RuleSetId::CityOfStrangers => "city_of_strangers",
+        RuleSetId::ClassicTreasuresRevisited => "classic_treasures_revisited",
+        RuleSetId::DarkMarkets => "dark_markets",
+        RuleSetId::PathfinderSocietyFieldGuide => "pathfinder_society_field_guide",
+        RuleSetId::Asol => "andoran_spirit_of_liberty",
+        RuleSetId::FactionGuide => "faction_guide",
+        RuleSetId::Bog => "bastards_of_golarion",
+        RuleSetId::GuideToTheRiverKingdoms => "guide_to_the_river_kingdoms",
+        RuleSetId::Ceod => "cheliax_empire_of_devils",
+        RuleSetId::RivalGuide => "rival_guide",
+        RuleSetId::CurseOfTheCrimsonThronePlayersGuide => "curse_of_the_crimson_throne_players_guide",
+        RuleSetId::SeekersOfSecrets => "seekers_of_secrets",
+        RuleSetId::AgentsOfEvil => "agents_of_evil",
+        RuleSetId::HellsRebelsPlayersGuide => "hells_rebels_players_guide",
+        RuleSetId::AlchemyManual => "alchemy_manual",
+        RuleSetId::IronGodsPlayersGuide => "iron_gods_players_guide",
+        RuleSetId::ArcaneAnthology => "arcane_anthology",
+        RuleSetId::LegacyOfFirePlayersGuide => "legacy_of_fire_players_guide",
+        RuleSetId::ArmorMastersHandbook => "armor_masters_handbook",
+        RuleSetId::RiseOfTheRunelordsRiseOfTheRunelordsAe => "rise_of_the_runelords_rise_of_the_runelords_ae",
+        RuleSetId::SecondDarknessAp15 => "second_darkness_ap15",
+        RuleSetId::BlackMarkets => "black_markets",
+        RuleSetId::SecondDarknessAp16 => "second_darkness_ap16",
+        RuleSetId::BloodOfAngels => "blood_of_angels",
+        RuleSetId::SecondDarknessAp17 => "second_darkness_ap17",
+        RuleSetId::BloodOfFiends => "blood_of_fiends",
+        RuleSetId::SecondDarknessPlayersGuide => "second_darkness_players_guide",
+        RuleSetId::BloodOfShadows => "blood_of_shadows",
+        RuleSetId::IronfangInvasionAp115 => "ironfang_invasion_ap115",
+        RuleSetId::BloodOfTheElements => "blood_of_the_elements",
+        RuleSetId::IronfangInvasionAp116 => "ironfang_invasion_ap116",
+        RuleSetId::BloodOfTheMoon => "blood_of_the_moon",
+        RuleSetId::DragonEmpiresPrimer => "dragon_empires_primer",
+        RuleSetId::BloodOfTheNight => "blood_of_the_night",
+        RuleSetId::DragonslayersHandbook => "dragonslayers_handbook",
+        RuleSetId::ChampionsOfBalance => "champions_of_balance",
+        RuleSetId::DungeoneersHandbook => "dungeoneers_handbook",
+        RuleSetId::ChampionsOfCorruption => "champions_of_corruption",
+        RuleSetId::Dog => "dwarves_of_golarion",
+        RuleSetId::ChampionsOfPurity => "champions_of_purity",
+        RuleSetId::ElementalMastersHandbook => "elemental_masters_handbook",
+        RuleSetId::CohortsAndCompanions => "cohorts_and_companions",
+        RuleSetId::Eog => "elves_of_golarion",
+        RuleSetId::DemonHuntersHandbook => "demon_hunters_handbook",
+        RuleSetId::FaithsAndPhilosophies => "faiths_and_philosophies",
+        RuleSetId::DirtyTacticsToolbox => "dirty_tactics_toolbox",
+        RuleSetId::FaithsOfBalance => "faiths_of_balance",
+        RuleSetId::DisciplesDoctrine => "disciples_doctrine",
+        RuleSetId::FaithsOfCorruption => "faiths_of_corruption",
+        RuleSetId::DivineAnthology => "divine_anthology",
+        RuleSetId::FaithsOfPurity => "faiths_of_purity",
+        RuleSetId::FamiliarFolio => "familiar_folio",
+        RuleSetId::GiantHuntersHandbook => "giant_hunters_handbook",
+        RuleSetId::Gnog => "gnomes_of_golarion",
+        RuleSetId::Goog => "goblins_of_golarion",
+        RuleSetId::Haog => "halflings_of_golarion",
+        RuleSetId::HarrowHandbook => "harrow_handbook",
+        RuleSetId::HealersHandbook => "healers_handbook",
+        RuleSetId::HeroesOfTheHighCourt => "heroes_of_the_high_court",
+        RuleSetId::HeroesOfTheStreet => "heroes_of_the_street",
+        RuleSetId::HeroesOfTheWild => "heroes_of_the_wild",
+        RuleSetId::KnightsOfTheInnerSea => "knights_of_the_inner_sea",
+        RuleSetId::Kog => "kobolds_of_golarion",
+        RuleSetId::LegacyOfDragons => "legacy_of_dragons",
+        RuleSetId::LegacyOfTheFirstWorld => "legacy_of_the_first_world",
+        RuleSetId::MagicTacticsToolbox => "magic_tactics_toolbox",
+        RuleSetId::MagicalMarketplace => "magical_marketplace",
+        RuleSetId::MerchantsManifest => "merchants_manifest",
+        RuleSetId::MonsterSummonersHandbook => "monster_summoners_handbook",
+        RuleSetId::Oog => "orcs_of_golarion",
+        RuleSetId::PathfinderSocietyPrimer => "pathfinder_society_primer",
+        RuleSetId::PathsOfTheRighteous => "paths_of_the_righteous",
+        RuleSetId::PeopleOfTheNorth => "people_of_the_north",
+        RuleSetId::PeopleOfTheStars => "people_of_the_stars",
+        RuleSetId::Qgtte => "qadira_gateway_to_the_east",
+        RuleSetId::QuestsAndCampaigns => "quests_and_campaigns",
+        RuleSetId::RangedTacticsToolbox => "ranged_tactics_toolbox",
+        RuleSetId::PeopleOfTheRiver => "people_of_the_river",
+        RuleSetId::PeopleOfTheSands => "people_of_the_sands",
+        RuleSetId::SargavaTheLostColony => "sargava_the_lost_colony",
+        RuleSetId::SpymastersHandbook => "spymasters_handbook",
+        RuleSetId::Teog => "taldor_echoes_of_glory",
+        RuleSetId::UndeadSlayersHandbook => "undead_slayers_handbook",
+        RuleSetId::Vbol => "varisia_birthplace_of_legends",
+        RuleSetId::WeaponMastersHandbook => "weapon_masters_handbook",
+        // END GENERATED book_registry rule_set_book_feat_catalog
     }
 }
 
@@ -239,7 +343,7 @@ fn map_catalog_entry(
         // pinned by `feats_all`'s
         // `category_names_match_the_debug_form_of_every_variant`.
         category: entry.category.to_string(),
-        name: entry.name.to_string(),
+        name: codex::rules_core::display_name::display_name(entry.key, entry.name),
         // The converted record's own words, from [`row_description`]. The Add
         // Feat picker folds this straight into its `detail` line
         // (`itemPickerFilter::mapFeatCatalogEntries`), so whatever this field
@@ -408,7 +512,7 @@ fn filter_feat_catalog_for(
 
 /// Returns the all-book feat catalog narrowed by `filter` — see
 /// `FeatCatalogFilter`'s own doc comment for the supported fields.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feats(filter: FeatCatalogFilter) -> FeatCatalogResponse {
     filter_feat_catalog(&filter)
 }
@@ -512,7 +616,8 @@ mod tests {
         println!("feat rows={total_rows} with_description={with_description}");
         println!("by book: {served_by_book:?}");
 
-        assert_eq!(total_rows, 2227, "the served catalog is the whole aggregate, unchanged");
+        // + 21 gap rows of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
+        assert_eq!(total_rows, 3477, "the served catalog is the whole aggregate, unchanged");
         assert!(
             with_description >= FEAT_PROSE_FLOOR,
             "served feat descriptions fell to {with_description}, below the pinned floor of \
@@ -609,7 +714,7 @@ mod tests {
                 );
             }
         }
-        assert_eq!(total, 649, "the feat gap lane is 649 rows (SD31-E6-F8-001's 83 + SD31-E6-F8-002's 242 + SD31-E6-F2-007's 199 Mythic Adventures rows -- SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 -- + SD31-E6-F8-003's 7 + SD-32 Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows + SD-32 T9 onboarding's (card 11) 109: inner_sea_combat 23 + inner_sea_gods 86)");
+        assert_eq!(total, 1899, "the feat gap lane is 920 rows (26 from blood_of_the_beast; 21 from heroes_of_golarion; 20 from haunted_heroes_handbook; 13 from occult_origins; 14 from advanced_class_origins; 67 from martial_arts_handbook; 13 from animal_archive; 37 from monster_hunters_handbook; 10 from technology_guide; 4 from adventurers_armory; 46 from the two Player Companion books: adventurers_armory_2 15, melee_tactics_toolbox 31; 83, 242, 199 Mythic Adventures rows -- excluded 159 VISIBLE:EXPORT display-plumbing twins from the original 358 --, Gate 0 book-onboarding precondition's 9 inner_sea_taverns rows, onboarding's (card 11) 109: inner_sea_combat 23, inner_sea_gods 86)");
     }
 
     #[test]
@@ -617,19 +722,19 @@ mod tests {
         let response = build_feat_catalog();
         assert_eq!(
             response.entries.len(),
-            2227,
-            "1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
+            3477,
+            "2498 = 2472 + 26 feat gap rows of blood_of_the_beast; 2472 = 2451 + 21 feat gap rows of heroes_of_golarion; 2451 = 2431 + 20 feat gap rows of haunted_heroes_handbook; 2431 = 2418 + 13 feat gap rows of occult_origins; 2418 = 2404 + 14 feat gap rows of advanced_class_origins; 2404 = 2337 + 67 feat gap rows of martial_arts_handbook; 2337 = 2324 + 13 feat gap rows of animal_archive; 2324 = 2287 + 37 feat gap rows of monster_hunters_handbook; 2287 = 2277 + 10 feat gap rows of technology_guide; 2277 = 2273 + 4 feat gap rows of adventurers_armory; 2273 = 2227 + 46 feat gap rows of the two Player Companion books (adventurers_armory_2 15 + melee_tactics_toolbox 31, `cargo run --bin gen_feat_gap_tables` stdout); 1578 hand-authored (185 CRB + 172 APG + 129 ACG + 187 ARG + 17 PU + 23 UCA \
              + 104 UI + 135 UW + 261 UC + 144 UM + 221 UPsi + 0 Ce + 0 Ha + 0 Isr + 0 Oa \
              + 0 Iswg + 0 MonsterCodex + 0 Mythic + 0 Isi + 0 Botd2 + 0 InnerSeaTaverns \
              + 0 Isc + 0 Isg) \
              + 649 corpus gap rows \
-             (SD31-E6-F8-001's original 83 + SD31-E6-F8-002's 242: 61 Ha, 50 Isr, 68 Oa, \
-             31 Iswg, 32 MonsterCodex + SD31-E6-F2-007's 199 Mythic Adventures rows -- \
-             SD31-W10-INTEGRATE-001 excluded 159 VISIBLE:EXPORT display-plumbing twins \
-             from the original 358 -- + SD31-E6-F8-003's 7: inner_sea_intrigue 6, \
-             book_of_the_damned_volume_2 1 + SD-32 Gate 0 book-onboarding \
+ (original 83 + 242: 61 Ha, 50 Isr, 68 Oa, \
+ 31 Iswg, 32 MonsterCodex + 199 Mythic Adventures rows -- \
+ excluded 159 VISIBLE:EXPORT display-plumbing twins \
+ from the original 358 -- + 7: inner_sea_intrigue 6, \
+             book_of_the_damned_volume_2 1 + the Gate 0 book-onboarding \
              precondition's 9 inner_sea_taverns rows, this book's FIRST \
-             compiled rule set of any kind + SD-32 T9 onboarding's (card 11) 109: \
+             compiled rule set of any kind + the book-onboarding pass's 109: \
              inner_sea_combat 23, inner_sea_gods 86, `decisions.md §19` PI sign-off). \
              Each per-source count below is that book's hand-authored figure \
              plus its gap rows; the rows themselves are asserted by key in \
@@ -668,7 +773,7 @@ mod tests {
         // `SD31-E6-F2-007` -- Mythic Adventures' first compiled rule set of
         // any kind; every served entry is a gap row (`ma_feats.lst`'s 358
         // non-`.MOD` declarations).
-        assert_eq!(by_source("Mythic"), 199, "0 + 199 (SD31-W10-INTEGRATE-001: 358 - 159 VISIBLE:EXPORT twins)");
+        assert_eq!(by_source("Mythic"), 199, "0 + 199 (358 - 159 VISIBLE:EXPORT twins)");
         // `SD31-E6-F8-003` -- two more books already compiled for another
         // kind that had no feat table at all before this cycle; every one
         // of their served entries is a gap row.
@@ -685,6 +790,16 @@ mod tests {
         // served entry is a gap row.
         assert_eq!(by_source("Isc"), 23, "0 + 23");
         assert_eq!(by_source("Isg"), 86, "0 + 86");
+        assert_eq!(by_source("AdventurersArmory"), 4, "0 + 4");
+        assert_eq!(by_source("TechnologyGuide"), 10, "0 + 10");
+        assert_eq!(by_source("MonsterHuntersHandbook"), 37, "0 + 37");
+        assert_eq!(by_source("AnimalArchive"), 13, "0 + 13");
+        assert_eq!(by_source("MartialArtsHandbook"), 67, "0 + 67");
+        assert_eq!(by_source("AdvancedClassOrigins"), 14, "0 + 14");
+        assert_eq!(by_source("OccultOrigins"), 13, "0 + 13");
+        assert_eq!(by_source("HauntedHeroesHandbook"), 20, "0 + 20 (21 rows; one declares NAMEISPI:YES and is dropped)");
+        assert_eq!(by_source("Heog"), 21, "0 + 21 (heroes_of_golarion)");
+        assert_eq!(by_source("BloodOfTheBeast"), 26, "0 + 26 (blood_of_the_beast: 20 + 5 support/botb_feats_fap.lst + Fox Shape)");
 
         let counts = |category: &str| {
             response.entries.iter().filter(|e| e.category == category).count()
@@ -703,7 +818,22 @@ mod tests {
         // + 65 with SD-32 T9 onboarding's (card 11) 109 new rows joined on
         // (isc_abilities_feat.lst 1 + isg_abilities_feat.lst 64 -- re-derived
         // directly against the generated `feat_gap_tables.rs`).
-        assert_eq!(counts("General"), 854);
+        // + 6 with the two Player Companion books' gap rows (3 + 3 carry `TYPE:General`).
+        // + 2 with adventurers_armory's 4 gap rows (2 carry `TYPE:General`).
+        // + 9 with technology_guide's 10 gap rows (9 carry category General).
+        // + 13 with monster_hunters_handbook's 37 gap rows (13 carry category General; its `_FEAT_GAP_ROWS.json`).
+        // + 1 with animal_archive's 13 gap rows (Boon Companion; its `_FEAT_GAP_ROWS.json`).
+        // + 6 with martial_arts_handbook's 67 gap rows (Change of Heart and the 5 of support/mah_feats_oa.lst).
+        // + 6 with advanced_class_origins's 14 gap rows (6 carry category General; its `_FEAT_GAP_ROWS.json`).
+        // + 13 with occult_origins's 13 gap rows (all 13 carry category General; its `_FEAT_GAP_ROWS.json`).
+        // + 16 with haunted_heroes_handbook's 20 gap rows (16 carry category General; its `_FEAT_GAP_ROWS.json`).
+        // + 11 with heroes_of_golarion's 21 gap rows (11 carry category General; its `_FEAT_GAP_ROWS.json`).
+        // + 12 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
+        // + 26 with the STC-50 batch 1 gap rows (J1; their `_FEAT_GAP_ROWS.json`).
+        // + 29 with the STC-50 batch 2 gap rows (J2; this test's failing run).
+        // + 48 with the batch 3 gap rows (J3; this test's failing run).
+        // + 35 with the batch 4 gap rows (J4; this test's failing run).
+        assert_eq!(counts("General"), 1340);
         // CRB + APG + ACG + ARG 52 + UI 46 + UW 41 + UC 182 + UM 3 + UPsi 9,
         // and so on.
         // + 2 corpus gap rows + 65 SD31-E6-F8-002 gap rows (Ha 24, Isr 18,
@@ -712,24 +842,46 @@ mod tests {
         // inner_sea_taverns rows joined on (`Implacable`, `TYPE:Combat`).
         // + 42 with SD-32 T9 onboarding's (card 11) 109 new rows joined on
         // (isc_abilities_feat.lst 20 + isg_abilities_feat.lst 22).
-        assert_eq!(counts("Combat"), 692);
+        // + 27 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 11 + melee_tactics_toolbox 16.
+        // + 2 with adventurers_armory's 4 gap rows (2 carry `TYPE:Combat`).
+        // + 1 with technology_guide's 10 gap rows (Technology Adept, the one `TYPE:Combat`).
+        // + 24 with monster_hunters_handbook's 37 gap rows (24 carry category Combat).
+        // + 60 with martial_arts_handbook's 67 gap rows (60 carry category Combat; its `_FEAT_GAP_ROWS.json`).
+        // + 8 with advanced_class_origins's 14 gap rows (8 carry category Combat; its `_FEAT_GAP_ROWS.json`).
+        // + 3 with haunted_heroes_handbook's 20 gap rows (3 carry category Combat; its `_FEAT_GAP_ROWS.json`).
+        // + 7 with heroes_of_golarion's 21 gap rows (7 carry category Combat).
+        // + 10 with blood_of_the_beast's 26 gap rows (its `_FEAT_GAP_ROWS.json`).
+        // + 10 with the STC-50 batch 1 gap rows (J1).
+        // + 12 with the STC-50 batch 2 gap rows (J2; this test's failing run).
+        // + 64 with the batch 3 gap rows (J3; this test's failing run).
+        // + 24 with the batch 4 gap rows (J4; their `_FEAT_GAP_ROWS.json` categories).
+        assert_eq!(counts("Combat"), 1154);
         // Brand-new category, present ONLY as SD-32 T9 onboarding gap rows
         // (card 11): `isc_abilities_feat.lst`'s 2 `TYPE:Monstrous Mount`
         // records (`Monstrous Mount`, `Monstrous Mount Mastery`).
         assert_eq!(counts("Monstrous Mount"), 2, "inner_sea_combat's own TYPE:Monstrous Mount feats");
+        // melee_tactics_toolbox's gap rows whose TYPE names two categories (its `_FEAT_GAP_ROWS.json`).
+        assert_eq!(counts("Combat,Style"), 12); // + 3 batch 4 gap rows (J4)
+        assert_eq!(counts("Combat,Teamwork"), 6);
         // + UW 1 + UM 2 + UPsi 3.
         // + 1 corpus gap row (`Craft Construct`, via core_essentials).
-        assert_eq!(counts("ItemCreation"), 15);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): adventurers_armory_2 1.
+        // + 1 with haunted_heroes_handbook's 20 gap rows (Haunt Scavenger; its `_FEAT_GAP_ROWS.json`).
+        // + 1 with heroes_of_golarion's 21 gap rows (1 carries category ItemCreation).
+        // + 1 with the STC-50 batch 2 gap rows (J2; Craft Ooze, am_feats.lst).
+        assert_eq!(counts("ItemCreation"), 22); // + 2 batch 4 gap rows (J4)
         // + UI 4 + UW 2 + UM 9.
         // + 7 SD31-E6-F8-002 gap rows (Oa 6, Ha 1).
         // +1 with `SD31-E6-F2-007`'s 358 Mythic Adventures rows joined on
         // (`Ascendant Spell`, `TYPE:Metamagic`).
-        assert_eq!(counts("Metamagic"), 59);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
+        // + 1 with animal_archive's gap rows (Familiar Spell).
+        assert_eq!(counts("Metamagic"), 85); // + 2 STC-50 batch 1 gap rows, + 3 batch 3 (J3, this test's failing run), + 3 batch 4 (J4)
         // + UI 2 + UW 3 + UC 7 + UM 1.
         // + 29 SD31-E6-F8-002 gap rows (Isr 26, MonsterCodex 3).
         // + 1 with SD-32 Gate 0 book-onboarding precondition's 9
         // inner_sea_taverns rows joined on (`Drinking Buddy`, `TYPE:Teamwork`).
-        assert_eq!(counts("Teamwork"), 53);
+        assert_eq!(counts("Teamwork"), 80); // + 4 batch 3 gap rows (J3), + 5 batch 4 (J4)
         assert_eq!(counts("Panache"), 4);
         // PU's three `###Block:`-derived categories; no other book has them.
         assert_eq!(counts("Alignment"), 9);
@@ -739,32 +891,35 @@ mod tests {
         // `TYPE:Story`.
         // + 4 SD31-E6-F8-002 gap rows (horror_adventures, its own
         // `TYPE:Story` feats).
-        assert_eq!(counts("Story"), 27);
+        assert_eq!(counts("Story"), 66); // + 1 STC-50 batch 1 gap row, + 7 batch 2 (J2), + 2 batch 4 (J4)
         // `SD31-E6-F8-002` -- two brand-new categories, present ONLY as gap
         // rows (`category` is the corpus `TYPE:` token's first dot-segment
         // verbatim, never remapped to an existing book's enum spelling, so
         // `Item Creation` (with a space) is a distinct string from the
         // hand-authored tables' own `ItemCreation`).
         assert_eq!(counts("Monster"), 12, "horror_adventures' own TYPE:Monster feats");
-        assert_eq!(counts("Item Creation"), 1, "horror_adventures, one TYPE:Item Creation feat");
-        // UW's own new category -- Companion/animal-focused feats. No
-        // other book carries this facet.
-        assert_eq!(counts("Animal"), 11);
+        assert_eq!(counts("Item Creation"), 2, "horror_adventures, one TYPE:Item Creation feat; + 1 batch 3 gap row (J3)");
+        // UW's category -- Companion/animal-focused feats (UW 11); animal_archive is the
+        // other book that carries it.
+        // + 11 with animal_archive's 13 gap rows (its `_FEAT_GAP_ROWS.json` category Animal).
+        assert_eq!(counts("Animal"), 22);
         // UC's own new categories -- Gunslinger Grit, and its own bare
         // `Critical`/`Style`/`Called Shot` facets, distinct from the
         // `Combat.*` sub-facets that fold to `Combat`. `UcPanache` never
         // appears (0 records; see `ultimate_combat::feat_tables`'s own
         // doc comment). UC + UM both carry a bare `Critical` facet
         // (1 + 3 = 4).
-        assert_eq!(counts("Grit"), 7);
+        assert_eq!(counts("Grit"), 13); // + 4 batch 4 gap rows (J4)
         assert_eq!(counts("CalledShot"), 2);
-        assert_eq!(counts("Critical"), 4);
-        assert_eq!(counts("Style"), 1);
+        assert_eq!(counts("Critical"), 5);
+        // + 1 with martial_arts_handbook's gap rows (Style Shifter Wildcard, category Style).
+        assert_eq!(counts("Style"), 3);
         // UM's own new categories -- Bard `Masterpiece` performance feats
         // and Wizard `Discovery`-as-feat records. No other book carries
         // either facet.
-        assert_eq!(counts("Masterpiece"), 15);
-        assert_eq!(counts("Discovery"), 11);
+        // + 1 with the two Player Companion books' gap rows (their `_FEAT_GAP_ROWS.json` categories): melee_tactics_toolbox 1.
+        assert_eq!(counts("Masterpiece"), 43); // + 1 STC-50 batch 1 gap row, + 7 batch 3 (J3), + 2 batch 4 (J4)
+        assert_eq!(counts("Discovery"), 25); // + 5 batch 4 gap rows (J4)
         // UPsi's own new categories -- `Psionic` (this book's dominant
         // facet) and `Metapsionic` (its metamagic equivalent). No other
         // book carries either facet.
@@ -803,16 +958,32 @@ mod tests {
         // enumerator excludes — these are real records carrying an Internal
         // type facet, and `v06_work_inventory` counts them as units for the
         // same reason.
-        assert_eq!(counts("Internal"), 2);
+        assert_eq!(counts("Internal"), 3); // + 1 STC-50 batch 1 gap row
         assert_eq!(counts("Kobold Scale Color"), 5);
         assert_eq!(counts("MultitalentedMasteryBonus"), 2);
         assert_eq!(counts("OrcWeaponExpertise"), 6);
         assert_eq!(counts("SaurianShamanBonus"), 1);
         assert_eq!(counts("SharkShamanBonus"), 1);
-        assert_eq!(counts("Special"), 1);
-        assert_eq!(counts("SpecialQuality"), 4);
+        assert_eq!(counts("Special"), 2); // + 1 batch 3 gap row (J3)
+        assert_eq!(counts("SpecialQuality"), 9);
         assert_eq!(counts("Supernatural"), 6);
         assert_eq!(counts("Umbral Scion Spell"), 3);
+        // heroes_of_golarion's two `TYPE:Stare` feats (`jq -r '.. | .category? // empty'
+        // data/rules_tables/feat_gap_tables/HEROES_OF_GOLARION_FEAT_GAP_ROWS.json | sort | uniq -c`).
+        assert_eq!(counts("Stare"), 2);
+        // blood_of_the_beast's four `TYPE:Meditation` feats (`jq -r '.rows[].category'
+        // data/rules_tables/feat_gap_tables/BLOOD_OF_THE_BEAST_FEAT_GAP_ROWS.json | sort | uniq -c`).
+        assert_eq!(counts("Meditation"), 9);
+        // Two categories new with the batch 3 gap rows (J3): armor_masters_handbook's armor mastery feats and one
+        // elven magic feat (the gap tables' categories).
+        assert_eq!(counts("ArmorMastery"), 11);
+        assert_eq!(counts("ElfMagic"), 1);
+        // Four categories new with the batch 4 gap rows (J4; the gap tables' categories): champions_of_corruption's
+        // betrayal and damnation feats, and two TYPE lines the generator keeps joined.
+        assert_eq!(counts("Betrayal"), 6);
+        assert_eq!(counts("Damnation"), 4);
+        assert_eq!(counts("Combat,Panache"), 1);
+        assert_eq!(counts("Combat,Critical"), 1);
 
         let categorised: usize = [
             "General",
@@ -863,6 +1034,33 @@ mod tests {
             // SD-32 T9 onboarding (card 11) -- brand-new category, present
             // only as `inner_sea_combat`'s own gap rows.
             "Monstrous Mount",
+            // melee_tactics_toolbox's gap rows: two TYPE lines the generator keeps joined.
+            "Combat,Style",
+            "Combat,Teamwork",
+            // heroes_of_golarion's gap rows.
+            "Stare",
+            // blood_of_the_beast's gap rows.
+            "Meditation",
+            "ArmorMastery",
+            "ElfMagic",
+            "Betrayal",
+            "Damnation",
+            "Combat,Panache",
+            "Combat,Critical",
+            // The land of batches 1 to 13: twelve categories new to the catalog, 80 gap rows (`category` over
+            // data/rules_tables/feat_gap_tables).
+            "Achievement",
+            "Astronomical",
+            "Blood Hex",
+            "Campaign",
+            "Epic",
+            "Familiar",
+            "Item Mastery",
+            "Jinx",
+            "Saga",
+            "Targeting",
+            "Weapon Mastery",
+            "WizardBonus",
         ]
         .iter()
         .map(|category| counts(category))
@@ -1124,7 +1322,12 @@ mod tests {
         // no Metamagic feat records. + 7 corpus gap rows (SD31-E6-F8-002:
         // occult_adventures 6, horror_adventures 1). +1 with
         // `SD31-E6-F2-007`'s Mythic `Ascendant Spell` (`TYPE:Metamagic`).
-        assert_eq!(response.entries.len(), 59);
+        // +1 with melee_tactics_toolbox's one `TYPE:Metamagic` gap row.
+        // +1 with animal_archive's one `TYPE:Metamagic` gap row (Familiar Spell).
+        // +2 with the STC-50 batch 1 Metamagic gap rows (J1).
+        // +3 with the batch 3 Metamagic gap rows (J3; this test's failing run).
+        // +3 with the batch 4 Metamagic gap rows (J4).
+        assert_eq!(response.entries.len(), 85);
         for entry in &response.entries {
             assert_eq!(entry.category, "Metamagic");
         }
@@ -1191,9 +1394,141 @@ pub fn list_weapon_targets() -> Vec<WeaponTargetDto> {
     build_weapon_target_list()
 }
 
+/// The weapons one weapon chooser feat may name, for a character whose Exotic Weapon Proficiency
+/// picks are `exotic_picks`. `None` for a feat that takes no weapon.
+///
+/// - Exotic Weapon Proficiency: the exotic weapons of the loaded books ([`exotic_weapon_targets`]).
+/// - Weapon Focus: the core weapon table and those exotic weapons (it is Slashing Grace's prerequisite).
+/// - Slashing Grace: the core weapon table, and the estoc for a character with Exotic Weapon
+///   Proficiency (Estoc). That is a Codex rule (the operator's): the book's feat takes a slashing
+///   weapon, and the estoc is a piercing one that the exotic pick makes one-handed.
+/// - Every other weapon feat: the core weapon table, as before.
+pub fn weapon_targets_for_feat(feat_id: &str, exotic_picks: &[String]) -> Option<Vec<WeaponTargetDto>> {
+    use codex::rules_core::feat_effects::{chooser_contract_for_feat, ChooserTargetKind};
+    let contract = chooser_contract_for_feat(feat_id)?;
+    if contract.target_kind != ChooserTargetKind::Weapon {
+        return None;
+    }
+    let exotic = exotic_weapon_targets();
+    let mut list = match contract.feat_key {
+        "Exotic Weapon Proficiency" => return Some(exotic.to_vec()),
+        "Weapon Focus" => [build_weapon_target_list(), exotic.to_vec()].concat(),
+        "Slashing Grace" => {
+            let mut list = build_weapon_target_list();
+            if exotic_picks.iter().any(|pick| pick.trim().eq_ignore_ascii_case(ESTOC)) {
+                list.extend(exotic.iter().filter(|target| target.key == ESTOC).cloned());
+            }
+            list
+        }
+        _ => return Some(build_weapon_target_list()),
+    };
+    let mut seen = std::collections::BTreeSet::new();
+    list.retain(|target| seen.insert(target.key.to_ascii_lowercase()));
+    Some(list)
+}
+
+/// The estoc's catalog key, the one weapon Slashing Grace takes past its list (see above).
+const ESTOC: &str = "Estoc";
+
+/// Why the save refuses this weapon feat pick, or `None` when it may be saved: a weapon feat needs
+/// a weapon, and one on its own list ([`weapon_targets_for_feat`]). A feat that takes no weapon is
+/// never refused here (skill and school feats are not checked).
+pub fn weapon_target_refusal(feat_id: &str, target: Option<&str>, exotic_picks: &[String]) -> Option<String> {
+    let list = weapon_targets_for_feat(feat_id, exotic_picks)?;
+    match target.map(str::trim).filter(|target| !target.is_empty()) {
+        None => Some(format!("{feat_id} needs a weapon: choose one from its list")),
+        Some(target) if list.iter().any(|entry| entry.key.eq_ignore_ascii_case(target)) => None,
+        Some(target) => Some(format!("'{target}' is not a weapon {feat_id} can take: choose one from its list")),
+    }
+}
+
+/// The exotic weapons of the loaded books: every catalog weapon typed `Exotic`, a magic item and a
+/// `(Base)` template row left out (the template's own weapon is in the list), each key once.
+/// PCGen's Exotic Weapon Proficiency picks from the same set (`CHOOSE:WEAPONPROFICIENCY|ANY[TYPE=Exotic]`).
+pub fn exotic_weapon_targets() -> &'static [WeaponTargetDto] {
+    static LIST: std::sync::OnceLock<Vec<WeaponTargetDto>> = std::sync::OnceLock::new();
+    LIST.get_or_init(|| {
+        let Ok(types) = codex::rules_core::equipment_types::equipment_types() else { return Vec::new() };
+        let mut seen = std::collections::BTreeSet::new();
+        let mut list: Vec<WeaponTargetDto> = codex::rules_core::equipment_resolver::equipment_catalog_rows()
+            .iter()
+            .filter(|row| !row.key.ends_with(" (Base)"))
+            .filter(|row| types.get(row.key).is_some_and(|tags| {
+                let has = |word: &str| tags.iter().any(|tag| tag == word);
+                has("Weapon") && has("Exotic") && !has("Magic")
+            }))
+            .filter(|row| seen.insert(row.key))
+            .map(|row| WeaponTargetDto { key: row.key.to_owned(), detail: exotic_weapon_detail(row.key) })
+            .collect();
+        list.sort_by(|a, b| a.key.cmp(&b.key));
+        list
+    })
+}
+
+/// `"2d4 · threat 18-20/x2"` from the weapon's record, or `"Exotic weapon"` where it states none.
+fn exotic_weapon_detail(key: &str) -> String {
+    let record = codex::rules_core::equipment_resolver::equipment_converted_resolve(key, crate::corpus_fixtures::corpus_fixture_bundle());
+    match record.and_then(|record| Some((record.base_damage_dice.as_ref()?, record.critical_threat_range?, record.critical_multiplier?))) {
+        Some((dice, (low, high), multiplier)) => format!("{}d{} · threat {low}-{high}/x{multiplier}", dice.count, dice.die_size),
+        None => "Exotic weapon".to_owned(),
+    }
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ListWeaponTargetsForFeatRequest {
+    pub feat_id: String,
+    /// The character's Exotic Weapon Proficiency picks (on the sheet, or chosen so far at creation).
+    #[serde(default)]
+    pub exotic_picks: Vec<String>,
+}
+
+/// The weapon list of one weapon chooser feat; an error for a feat that takes no weapon. Async: the
+/// first call reads the type tags and the weapon records, off the main thread.
+#[tauri::command(async)]
+pub fn list_weapon_targets_for_feat(request: ListWeaponTargetsForFeatRequest) -> Result<Vec<WeaponTargetDto>, String> {
+    weapon_targets_for_feat(&request.feat_id, &request.exotic_picks).ok_or_else(|| format!("{} takes no weapon", request.feat_id))
+}
+
 #[cfg(test)]
 mod weapon_target_tests {
     use super::*;
+
+    fn keys(feat: &str, exotic_picks: &[&str]) -> Vec<String> {
+        let picks: Vec<String> = exotic_picks.iter().map(|pick| (*pick).to_owned()).collect();
+        weapon_targets_for_feat(feat, &picks).expect("a weapon chooser feat").into_iter().map(|target| target.key).collect()
+    }
+
+    /// Exotic Weapon Proficiency picks from the exotic weapons of the loaded books: the estoc (Melee
+    /// Tactics Toolbox), the CRB's bastard sword, and no weapon typed martial and not exotic.
+    #[test]
+    fn the_exotic_weapon_proficiency_list_holds_estoc_and_no_martial_only_weapon() {
+        let list = keys("Exotic Weapon Proficiency", &[]);
+        for exotic in ["Estoc", "Sword (Bastard)", "Chain (Spiked)", "Katana"] {
+            assert!(list.iter().any(|key| key == exotic), "{exotic} is an exotic weapon: {list:?}");
+        }
+        let types = codex::rules_core::equipment_types::equipment_types().as_ref().expect("the type tags");
+        for key in &list {
+            let tags = types.get(key).unwrap_or_else(|| panic!("{key} has type tags"));
+            assert!(tags.iter().any(|tag| tag == "Exotic"), "{key} is not exotic: {tags:?}");
+        }
+        assert!(!list.iter().any(|key| key == "Longsword"), "the longsword is martial only");
+        let estoc = weapon_targets_for_feat("feat:exotic_weapon_proficiency", &[]).unwrap().into_iter().find(|target| target.key == "Estoc").unwrap();
+        assert_eq!(estoc.detail, "2d4 · threat 18-20/x2");
+    }
+
+    /// The Codex rule the operator gave: Slashing Grace takes the estoc only for a character with
+    /// Exotic Weapon Proficiency (Estoc). Weapon Focus, its prerequisite, takes the estoc for anyone.
+    #[test]
+    fn the_slashing_grace_list_holds_estoc_only_with_the_exotic_pick() {
+        assert!(!keys("Slashing Grace", &[]).iter().any(|key| key == "Estoc"));
+        assert!(!keys("Slashing Grace", &["Katana"]).iter().any(|key| key == "Estoc"));
+        let with_pick = keys("Slashing Grace", &["Estoc"]);
+        assert!(with_pick.iter().any(|key| key == "Estoc"), "{with_pick:?}");
+        assert!(with_pick.iter().any(|key| key == "Longsword"), "the core list stays");
+        assert!(keys("Weapon Focus", &[]).iter().any(|key| key == "Estoc"));
+        assert!(weapon_targets_for_feat("Skill Focus", &[]).is_none(), "a skill feat takes no weapon");
+    }
 
     #[test]
     fn the_weapon_target_list_is_the_real_ingested_table() {

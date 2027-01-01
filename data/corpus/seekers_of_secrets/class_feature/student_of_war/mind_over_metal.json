@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures",
+      "Student of War Class Feature"
+    ],
+    "key": "Student of War ~ Mind Over Metal",
+    "name": "Mind Over Metal",
+    "class": "Student of War",
+    "description": "You are skilled at taking blows such that your armor or shield deflect them harmlessly. When using armor or shield, you can use your Intelligence modifier in place of your Dexterity modifier for determining your Armor Class.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Student of War ~ Mind Over Metal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at taking blows such that your armor or shield deflect them harmlessly. When using armor or shield, you can use your Intelligence modifier in place of your Dexterity modifier for determining your Armor Class."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|INT-DEX|TYPE=Ability.STACK|PREMULT:2,[PREEQUIP:1,TYPE=Armor,TYPE=Shield],[PREVARGT:INT,DEX]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 43,
+    "record_key": "Student of War ~ Mind Over Metal"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

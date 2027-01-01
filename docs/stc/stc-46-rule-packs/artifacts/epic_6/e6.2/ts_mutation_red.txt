@@ -1,0 +1,5 @@
+Error: a pack tile opens its build screens: <section style="display:flex;flex-direction:column;gap:1.25rem;margin-top:1rem"><div style="display:flex;flex-wrap:wrap;gap:0.75rem"><button type="button" t
+FAIL src/characterHub/landingScreenPacks.test.ts
+Error: Grit 4, Wits 3 and Nerve 4 cost 3 + 2 + 3 of 8: expected 0, got 8
+FAIL src/packs/build/buildPieces.test.ts
+0/2 test files passed.

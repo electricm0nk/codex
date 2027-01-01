@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Empower Spell Like Ability (Draconic)",
+    "name": "Empower Spell-Like Ability",
+    "description": "An epic dragon can apply the Empower Spell feat to one of its spell-like abilities that it can use at least twice per day. If the dragon has limited use of the spell-like ability, the empowered ability uses up two uses of the ability. If the dragon can use the ability at will, there is no cost for empowering the ability. The dragon does not need to specify a spell-like ability when it chooses this feat; it can apply the feat to any spell-like ability it possesses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Empower Spell Like Ability (Draconic)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "EpicDragon,1"
+      },
+      {
+        "key": "DESC",
+        "value": "An epic dragon can apply the Empower Spell feat to one of its spell-like abilities that it can use at least twice per day. If the dragon has limited use of the spell-like ability, the empowered ability uses up two uses of the ability. If the dragon can use the ability at will, there is no cost for empowering the ability. The dragon does not need to specify a spell-like ability when it chooses this feat; it can apply the feat to any spell-like ability it possesses."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMonsters(A-E)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_feats_monster_epic.lst",
+    "sha256": "7567c72df3bb584063e08f2a22364190fea669757da3b2848c47a74393b43712",
+    "line": 6,
+    "record_key": "Empower Spell Like Ability (Draconic)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

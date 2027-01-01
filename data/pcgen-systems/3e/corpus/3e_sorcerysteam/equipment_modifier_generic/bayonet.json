@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "BAYONET",
+    "name": "Bayonet",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BAYONET"
+      },
+      {
+        "key": "TYPE",
+        "value": "Musket"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equipmods_ranged.lst",
+    "sha256": "47b20a9cb173f22b55540cbe655e2dcbfefe096e50821c88b61e4e7aa94098a3",
+    "line": 6,
+    "record_key": "BAYONET"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

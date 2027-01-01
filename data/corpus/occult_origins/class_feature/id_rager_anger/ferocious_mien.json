@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Anger ~ Ferocious Mien",
+    "name": "Ferocious Mien",
+    "class": "Id Rager / Anger",
+    "description": "Once per day as a swift action, when raging, an id rager can grow more ferocious and frightening. He becomes one size category larger than its current size, as affected by an enlarge person spell, and grows fiercer in combat, as if affected by a rage spell. This effect lasts for %1 rounds. When the id rager reaches 18th level, when using ferocious mien he also gains the frightful presence extraordinary ability (Bestiary 300; range 30 feet, duration 5d6 rounds).|BloodragerLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Anger ~ Ferocious Mien"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2f"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a swift action, when raging, an id rager can grow more ferocious and frightening. He becomes one size category larger than its current size, as affected by an enlarge person spell, and grows fiercer in combat, as if affected by a rage spell. This effect lasts for %1 rounds. When the id rager reaches 18th level, when using ferocious mien he also gains the frightful presence extraordinary ability (Bestiary 300; range 30 feet, duration 5d6 rounds).|BloodragerLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 287,
+    "record_key": "Id Rager / Anger ~ Ferocious Mien"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

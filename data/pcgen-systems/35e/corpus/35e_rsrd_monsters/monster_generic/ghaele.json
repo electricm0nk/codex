@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:12Z",
+  "data": {
+    "key": "Ghaele",
+    "name": "Ghaele",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50,Fly,150"
+      },
+      {
+        "key": "FACE",
+        "value": "5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|14|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Cleric|13"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Concentration|Diplomacy|Escape Artist|Handle Animal|Hide|Listen|Move Silently|Ride|Sense Motive|Spot|Use Rope|TYPE=Knowledge"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Celestial|Draconic|Infernal"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Greatsword|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Race Traits ~ Ghaele"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Light Ray,Weapon.Natural.Ranged.Touch.Piercing,*2,2d12"
+      },
+      {
+        "key": "SR",
+        "value": "28"
+      },
+      {
+        "key": "DR",
+        "value": "10/Evil and Cold Iron"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:10"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Chaotic|Extraplanar|Good"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "15,30"
+      },
+      {
+        "key": "CR",
+        "value": "13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersG"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=12|Aid,12+CHA|Charm Monster,14+CHA|Color Spray,11+CHA|Comprehend Languages,11+CHA|Continual Flame,13+CHA|Cure Light Wounds,11+CHA|Dancing Lights,10+CHA|Detect Evil,11+CHA|Detect Thoughts,12+CHA|Disguise Self,11+CHA|Dispel Magic,13+CHA|Hold Monster,15+CHA|Invisibility (Greater/Self Only),14+CHA|Major Image,13+CHA|See Invisibility,13+CHA|Teleport (Greater/Self Only),17+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=12|Chain Lightning,16+CHA|Prismatic Spray,17+CHA|Wall of Force,15+CHA"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Cleric"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CG"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/monsters/rsrd_races.lst",
+    "sha256": "44bf16650025d90f31d7d606f40d4d855757e33b37e42ee5131ff00302fd1699",
+    "line": 199,
+    "record_key": "Ghaele"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

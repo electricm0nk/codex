@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Martial Weapon Proficiency Output",
+    "name": "Martial Weapon Proficiency",
+    "description": "You understand how to use all types of martial weapons in combat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Weapon Proficiency Output"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "You understand how to use all types of martial weapons in combat."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_class.lst",
+    "sha256": "48b7fbfacca5f82f866b6900dc0b1b485da9d95ac373bb8562abaafd3e4d59f2",
+    "line": 54,
+    "record_key": "Martial Weapon Proficiency Output"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

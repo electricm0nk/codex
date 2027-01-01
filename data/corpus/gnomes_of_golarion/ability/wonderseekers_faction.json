@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:42:32Z",
+  "data": {
+    "key": "Wonderseekers Faction",
+    "name": "Wonderseekers Faction",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/_pfs/pfs_gnog_abilities_pfs.lst",
+    "sha256": "1c3effcd19c34ba43d681480dd627f64995ae7891ad459dc3fb4a6fb4dfea2ba",
+    "line": 10,
+    "record_key": "Wonderseekers Faction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

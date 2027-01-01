@@ -1,0 +1,40 @@
+id	page	claim	doc_says_refused	checker_refused	exit	error_lines	agree	at
+base	README	the example pack passes	no	no	0	0	yes	
+f-trailing-op	formulas	rejected: an operator with nothing after it	yes	no	0	0	NO	
+f-unclosed	formulas	rejected: an unclosed bracket	yes	no	0	0	NO	
+f-two-values	formulas	rejected: two values with no operator	yes	no	0	0	NO	
+f-ceil-two-args	formulas	rejected: ceil takes one argument	yes	no	0	0	NO	
+f-max-one-arg	formulas	rejected: max takes two or more	yes	no	0	0	NO	
+f-die-in-product	formulas	rejected: a die in a product	yes	no	0	0	NO	
+f-die-in-function	formulas	rejected: a die inside a function	yes	no	0	0	NO	
+f-two-compares	formulas	rejected: more than one comparison	yes	no	0	0	NO	
+f-when-good	formulas	control: a condition in an effect's when passes	no	no	0	0	yes	
+f-when-unknown-name	formulas	control: a when is read (an unknown name in it is refused)	yes	yes	1	1	yes	derived_value.json:effects/0/when
+f-fourth-ability-control	formulas	control: a fourth ability with a plain abbreviation passes	no	no	0	0	yes	
+f-dot-no-field	formulas	rejected: a . with no field after it	yes	yes	1	1	yes	derived_value.json:formula
+f-caret	formulas	rejected: ^ is not an operator (schema pattern)	yes	yes	1	1	yes	derived_value.json:formula
+f-compare-outside-when	formulas	a comparison only in an effect's when	yes	no	0	0	NO	
+f-unknown-name	formulas	the checker refuses a formula whose name it cannot find	yes	yes	1	1	yes	derived_value.json:formula
+f-case	formulas	names are matched as written (grt is not GRT)	yes	yes	1	1	yes	derived_value.json:formula
+f-reserved-function-name	formulas	no value may be named by a function name	yes	no	0	0	NO	
+f-reserved-die-name	formulas	no value may be named by a word of the shape of a die	yes	no	0	0	NO	
+b-unknown-piece	build-steps	a piece not in the table	yes	yes	1	1	yes	creation_step.json:pieces/0/piece
+b-no-pieces	build-steps	a step with no pieces that is not text_only	yes	yes	1	1	yes	creation_step.json:
+b-extra-field	build-steps	a field a piece does not have	yes	yes	1	1	yes	creation_step.json:pieces/0
+b-from-no-record	build-steps	a pick_list whose from names no record	yes	yes	1	1	yes	creation_step.json:pieces/1/from/0
+b-order-twice	build-steps	order is unique within the pack	yes	no	0	0	NO	
+b-piece-name-twice	build-steps	a piece's name is unique within its step	yes	no	0	0	NO	
+b-kit-from-later-step	build-steps	from_choice names a pick_list of this or an earlier step	yes	no	0	0	NO	
+b-kit-from-nothing	build-steps	from_choice names a pick_list	yes	yes	1	1	yes	creation_step.json:pieces/2/kit/from_choice
+l-unknown-piece	sheet-layout	a piece the rules do not have	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/0/piece
+l-past-grid	sheet-layout	a piece past the grid's last column	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/0/place/span
+l-foot	sheet-layout	a foot field is refused	yes	yes	1	1	yes	layout/sheet.json:
+l-image-not-under-images	sheet-layout	an image that is not a PNG or JPEG member under images/	yes	yes	1	2	yes	layout/sheet.json:pages/0/pieces/9/image
+l-image-web-address	sheet-layout	an image is never a web address	yes	yes	1	2	yes	layout/sheet.json:pages/0/pieces/9/image
+l-image-absent	sheet-layout	an image names a member of the pack	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/9/image
+l-pointer-no-record	sheet-layout	a pointer that names no record of the pack	yes	yes	1	1	yes	layout/sheet.json:pages/0/pieces/4/track
+l-no-pages	sheet-layout	pages: at least one	yes	yes	1	1	yes	layout/sheet.json:pages
+l-row-gap	sheet-layout	a gap in a row (the page says the PRINT refuses it, not the checker)	no	no	0	0	yes	
+l-number-row-unknown	sheet-layout	number.row is an engine explanation row's id (no refusal is stated)	no	no	0	0	yes	
+l-track-points-at-other-kind	sheet-layout	track: a pointer to a track record	yes	no	0	0	NO	
+s-key-shaped-value	safety	what never goes in a pack: a key (no check is named)	no	no	0	0	yes	

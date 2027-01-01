@@ -1,0 +1,18 @@
+# Identifier audit
+OK_NO_BUNDLE_TAGS
+# four-check
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+# R-7 on this card's added lines (no number derived in the print)
+OK_R7_NO_DERIVED_NUMBER
+# name guard
+RESULT: PASS
+logs in /tmp/codex-verify-RiMKpR
+# package name guard
+PASS: no class rose above the baseline
+exit=0
+# push scan
+name-terms: stdin 507 lines, 0 hits
+exit=0

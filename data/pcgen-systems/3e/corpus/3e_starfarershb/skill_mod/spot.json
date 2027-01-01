@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Spot",
+    "name": "Spot",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Spot",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "Sensor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_skills.lst",
+    "sha256": "f32e97b4b0dbd296c5c89773fba2080041a60af6647df18f1d65131d4f0eb5c8",
+    "line": 48,
+    "record_key": "Spot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

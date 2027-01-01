@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Block ~ Missile ~ Master",
+    "name": "Block / Missile / Master",
+    "description": "(+6 CP) upgrades the roll, so that it requires only a DC 15 save.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Block ~ Missile ~ Master"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Block_1b_Missile / Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Block ~ Missile"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) upgrades the roll, so that it requires only a DC 15 save."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlockMissileDC|-5"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 37,
+    "record_key": "Block ~ Missile ~ Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

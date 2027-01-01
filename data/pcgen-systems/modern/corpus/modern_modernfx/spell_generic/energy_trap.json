@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Energy Trap",
+    "name": "Energy Trap",
+    "description": "Opened object deals 1d4 + (CASTERLEVEL) damage of given energy type.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Opened object deals 1d4 + (CASTERLEVEL) damage of given energy type."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 179,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Opened object deals 1d4 +1/level damage of given energy type.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 299,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Energy trap creates an explosion of one energy type (acid, cold, electricity, fire, or sonic/concussion) when an intruder opens the item that the trap wards. The energy trap can ward any closeable item. When casting energy trap, the caster selects the energy type and a point on the item as the spell's center. When someone other than the caster opens the item, the resulting explosion fills the area within a 5-foot radius around the spell's center. The energy blast deals 1d4 points of damage (of the given energy type) +1 point per caster level. The item protected by the trap is not harmed by this explosion. The warded item cannot have a second closure or warding spell placed on it. An unsuccessful dispel magic spell does not detonate the spell. Underwater, the acid and fire versions of this spell deal half damage. The caster can use the trapped object without discharging it, as can any individual to whom the spell was specifically attuned when cast. \"Attuning\" to an individual usually involves denoting a password that the caster can share with friends. A successful Search check (DC 29) finds an energy trap, and a successful Disable Device check (DC 29) safely removes it. Material Components: Purchase DC 10.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Abjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S,M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Reflex half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Opened object deals 1d4 + (CASTERLEVEL) damage of given energy type."
+      },
+      {
+        "key": "DESC",
+        "value": "Opened object deals 1d4 +1/level damage of given energy type.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "Energy trap creates an explosion of one energy type (acid, cold, electricity, fire, or sonic/concussion) when an intruder opens the item that the trap wards. The energy trap can ward any closeable item. When casting energy trap, the caster selects the energy type and a point on the item as the spell's center. When someone other than the caster opens the item, the resulting explosion fills the area within a 5-foot radius around the spell's center. The energy blast deals 1d4 points of damage (of the given energy type) +1 point per caster level. The item protected by the trap is not harmed by this explosion. The warded item cannot have a second closure or warding spell placed on it. An unsuccessful dispel magic spell does not detonate the spell. Underwater, the acid and fire versions of this spell deal half damage. The caster can use the trapped object without discharging it, as can any individual to whom the spell was specifically attuned when cast. \"Attuning\" to an individual usually involves denoting a password that the caster can share with friends. A successful Search check (DC 29) finds an energy trap, and a successful Disable Device check (DC 29) safely removes it. Material Components: Purchase DC 10.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 47,
+    "record_key": "Energy Trap"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

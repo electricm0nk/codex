@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Life Leach",
+    "name": "Life Leach",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can drain the life essence from one living target within 30 feet. The target takes %1d6 points of damage. You gain temporary hit points equal to the damage you deal. You can't gain more than the target's current hit points + the target's Constitution score (which is enough to kill the subject). The temporary hit points last %2 hours. The target receives a Fortitude save (DC %3) to halve the damage (and the temporary hit points you gain). You may use this ability %4 time(s) per day.|RavenerHunterLifeLeachDamageDice|RavenerHunterLifeLeachDuration|RavenerHunterRevelationDC|RavenerHunterLifeLeachTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Life Leach"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterLifeLeachDamageDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterLifeLeachDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterLifeLeachTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can drain the life essence from one living target within 30 feet. The target takes %1d6 points of damage. You gain temporary hit points equal to the damage you deal. You can't gain more than the target's current hit points + the target's Constitution score (which is enough to kill the subject). The temporary hit points last %2 hours. The target receives a Fortitude save (DC %3) to halve the damage (and the temporary hit points you gain). You may use this ability %4 time(s) per day.|RavenerHunterLifeLeachDamageDice|RavenerHunterLifeLeachDuration|RavenerHunterRevelationDC|RavenerHunterLifeLeachTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterLifeLeachDamageDice|InquisitorLVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterLifeLeachDuration|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterLifeLeachTimes|(InquisitorLVL-3)/4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 506,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Life Leach"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

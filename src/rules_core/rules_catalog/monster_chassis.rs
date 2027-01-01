@@ -283,8 +283,7 @@ pub struct MonsterStatBlock {
     /// per ability (`companion_chassis::StatAdjustment`, reused rather than
     /// duplicated — the two chassis kinds parse the identical PCGen token).
     ///
-    /// **An adjustment, never a score** (SD31-E6-F1-002, `OPEN-ISSUES.md` row
-    /// 26). PCGen computes a monster's actual ability scores at runtime from a
+    /// **An adjustment, never a score** (`OPEN-ISSUES.md` row 26). PCGen computes a monster's actual ability scores at runtime from a
     /// base template plus these tokens plus whatever the row's other `BONUS:`
     /// fields add, and this ingest does not compute the result — exactly as
     /// [`Self::monster_class`] carries the hit-dice token without computing hit
@@ -316,14 +315,12 @@ pub struct MonsterStatBlock {
     /// `derived_evaluator_fixture_check` reads this field before applying PF1's
     /// Spell-Like Abilities universal monster rule, so a monster with no
     /// spell-like abilities at all is never served a caster level it has no
-    /// use for (SD31-E6-F1-002, `OPEN-ISSUES.md` row 44).
+    /// use for (`OPEN-ISSUES.md` row 44).
     pub has_spell_like_abilities: bool,
     /// The row's `BONUS:VAR|SLA_CL|<value>` trailing value, verbatim, when
     /// [`Self::has_spell_like_abilities`] is `true`; `None` otherwise.
     ///
-    /// **Load-bearing, not decorative** (SD31-E6-F9-003, `OPEN-ISSUES.md` row
-    /// 44's own follow-on, already forecast in `progress.md`'s
-    /// `SD31-E6-F11-002` receipt as "a follow-on within THIS seam"). PF1's
+    /// **Load-bearing, not decorative** (`OPEN-ISSUES.md` row 44's own follow-on). PF1's
     /// Universal Monster Rule states a spell-like ability's caster level
     /// "equal[s] its Hit Dice" **unless otherwise noted**, and the corpus
     /// routinely notes otherwise: `BONUS:VAR|SLA_CL|HD` and
@@ -750,7 +747,10 @@ mod tests {
 
         assert_eq!(
             triples.len(),
-            3806,
+            4116,
+            // 3806 -> 4116 (+310): 27 joined books' first monster tables. Additions only: the
+            // (book, key, facet) triples of every `MONSTER_ABILITIES.json` against the tree
+            // before the join, 0 removed, 0 changed, 310 added.
             // 3706 -> 3711 (`decisions.md §27b`, +5): `occult_adventures`
             // registered for the first time, all 5 rows owner-less.
             // 3711 -> 3726 (`decisions.md §24`/round 7, +15): the T9
@@ -853,7 +853,7 @@ mod tests {
              per `decisions.md §17a`."
         );
         assert_eq!(
-            digest, 0x874e_04c1_47ee_bb76,
+            digest, 0x85e9_052e_1a70_f825,
             "an EXISTING record's facet moved. `Weakness`/`Defensive`/`Aura`/`Sense`/\
              `Communicate` may only be reached by rows that previously raised \
              `parse_type`'s SystemExit — if this fires, some already-shipped \
@@ -923,8 +923,10 @@ mod tests {
              per-record against the pinned oracle rather than asserted, and it is the reason the \
              count assert above stays fixed at 3806 while this digest alone moves. Re-derived \
              live from this test's own failing run at HEAD (`f76242cc69`, already merged to \
-             `origin/tranche/12` — this cycle only updates the stale ratchet pin left behind), \
-             never guessed, per `decisions.md §17a`."
+             the then-current release branch — this cycle only updates the stale ratchet pin left behind), \
+             never guessed, per `decisions.md §17a`. 0x874e04c147eebb76 -> 0x85e9052e1a70f825: \
+             the 310 triples of 27 joined books' first monster tables, additions only (count \
+             assert above); re-derived from this test's own failing run."
         );
     }
 }

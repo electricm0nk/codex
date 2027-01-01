@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:42Z",
+  "data": {
+    "key": "Zero G Assault Training",
+    "name": "Zero G Assault Training",
+    "description": "You have received advanced training in microgravity environments.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Zero-G Assault Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdvancedTraining"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Zero G Training"
+      },
+      {
+        "key": "DESC",
+        "value": "You have received advanced training in microgravity environments."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/high_flyers_and_ground_pounders/bns_hfngp_feats_advanced_training.lst",
+    "sha256": "ffbaf4867ddfecf2c283f4b6e4a6b48c1584a05365372528849804faf690619c",
+    "line": 12,
+    "record_key": "Zero G Assault Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

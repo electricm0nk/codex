@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Wild Shape (Dire Bat)",
+    "name": "Wild Shape (Dire Bat)",
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "FACE",
+        "value": "10,5"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmonstersd"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "WildShapeProgression,2,DruidWildShape,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|20-MOVEBASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|4|TYPE=Racial|PRERULE:2,SYS_DWS_RACIAL,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|17-STRSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|22-DEXSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|17-CONSCORE.BASE"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Bite|DAMAGE|max(0,(STR/2))"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blindsight Negated|PRERULE:2,SYS_DWS_RACIAL,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Wildshape Blindsight|PRERULE:1,SYS_DWS_EXTRA"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,40"
+      },
+      {
+        "key": "VISION",
+        "value": "Normal (10')"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_templates_tempmods.lst",
+    "sha256": "712416457b7343199526dd054e6618e637968218dd063c3f60117a3cf3b5b50c",
+    "line": 79,
+    "record_key": "Wild Shape (Dire Bat)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

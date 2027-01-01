@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wind Mystery ~ Air Barrier",
+    "name": "Air Barrier",
+    "class": "Inquisitor",
+    "description": "You can create an invisible shell of air that grants you a +%1 armor bonus.|RavenerHunterAirBarrierACBonus This barrier causes incoming arrows, rays, and other ranged attacks requiring an attack roll against you to have a 50%% miss chance.|PRECLASS:1,Inquisitor=11 You can use this barrier for %1 hour(s) per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|RavenerHunterAirBarrierDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wind Mystery ~ Air Barrier"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWindRevelation.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterAirBarrierACBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterAirBarrierDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can create an invisible shell of air that grants you a +%1 armor bonus.|RavenerHunterAirBarrierACBonus"
+      },
+      {
+        "key": "DESC",
+        "value": " This barrier causes incoming arrows, rays, and other ranged attacks requiring an attack roll against you to have a 50%% miss chance.|PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this barrier for %1 hour(s) per day. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|RavenerHunterAirBarrierDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterAirBarrierACBonus|4+2*max(0,((InquisitorLVL-3)/4))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterAirBarrierDuration|InquisitorLVL"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants an armor bonus to AC"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|AC|RavenerHunterAirBarrierACBonus|TYPE=Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 599,
+    "record_key": "Ravener Hunter ~ Wind Mystery ~ Air Barrier"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "computed:tempbonus",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

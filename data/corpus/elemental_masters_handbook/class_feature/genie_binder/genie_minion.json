@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Genie Binder ~ Genie Minion",
+    "name": "Genie Minion",
+    "class": "Genie Binder",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Genie Minion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "GenieMasteryChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Companion ~ Eidolon"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EidolonCompanionLVL|GenieBinderLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 17,
+    "record_key": "Genie Binder ~ Genie Minion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

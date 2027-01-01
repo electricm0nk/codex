@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "PLUS1A",
+    "name": "PLUS1A",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "PLUS1A",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "REPLACES",
+        "value": "PLUS2A,PLUS3A,PLUS4A,PLUS5A,PLUS_6_ARMR,PLUS_7_ARMR,PLUS_8_ARMR,PLUS_9_ARMR,PLUS_10_ARMR,MWORKA"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Armor|10000*PLUSTOTAL*PLUSTOTAL-1000*PLUSTOTAL*PLUSTOTAL|PREMULT:1,[PRETYPE:1,Epic],[PREVARGTEQ:PLUSTOTAL,11]"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 122,
+    "record_key": "PLUS1A.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

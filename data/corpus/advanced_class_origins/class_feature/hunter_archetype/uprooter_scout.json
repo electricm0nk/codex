@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Hunter Archetype ~ Uprooter Scout",
+    "name": "Uprooter Scout",
+    "class": "Hunter Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hunter Archetype ~ Uprooter Scout"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.HunterArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Hunter=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Hunter Archetype ~ Uprooter Scout],[!PREFACT:1,ABILITIES,Hunter_Archetype_ImprovedEmpathicLink=True,Hunter_Archetype_GreaterEmpathicLink=True,Hunter_Archetype_SpeakWithMaster=True,Hunter_Archetype_RaiseAnimalCompanion=True,Hunter_Archetype_OneWithTheWild=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uprooter Scout ~ Lore of the Blight|PRECLASS:1,Hunter=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uprooter Scout ~ Unnatural Stride|PRECLASS:1,Hunter=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Uprooter Scout ~ Demon's End|PRECLASS:1,Hunter=17"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_ImprovedEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_GreaterEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_SpeakWithMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_RaiseAnimalCompanion|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_OneWithTheWild|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_ImprovedEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_GreaterEmpathicLink|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_Archetype_SpeakWithMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_RaiseAnimalCompanion|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Hunter_CF_OneWithTheWild|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 246,
+    "record_key": "Hunter Archetype ~ Uprooter Scout"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

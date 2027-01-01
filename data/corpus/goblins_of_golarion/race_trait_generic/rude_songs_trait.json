@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:40Z",
+  "data": {
+    "key": "Rude Songs ~ Trait",
+    "name": "Rude Songs",
+    "description": "Providing an opponent can hear and understand you, the lyrics of your songs are so personally insulting that you gain a +2 trait bonus on all Perform (song) checks. Perform is always a class skill for you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rude Songs ~ Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RaceTrait.Goblin Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[PREABILITY:1,CATEGORY=Special Ability,Rude Songs ~ Trait],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsGoblin=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Goblin]"
+      },
+      {
+        "key": "DESC",
+        "value": "Providing an opponent can hear and understand you, the lyrics of your songs are so personally insulting that you gain a +2 trait bonus on all Perform (song) checks. Perform is always a class skill for you."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Perform (Sing)|2|TYPE=Trait"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Perform (Sing)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/goblins_of_golarion/goog_abilities_race.lst",
+    "sha256": "07d126deec4585d4a29fa3e12347b7fe58508d13754e420c1ea6371a02563834",
+    "line": 40,
+    "record_key": "Rude Songs ~ Trait"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

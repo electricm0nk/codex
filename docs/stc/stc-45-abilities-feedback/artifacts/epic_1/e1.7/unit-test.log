@@ -1,0 +1,12 @@
+test_a_card_that_is_not_a_board_row_is_named (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_card_that_is_not_a_board_row_is_named) ... ok
+test_a_listed_difference_the_table_lacks_is_named (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_listed_difference_the_table_lacks_is_named) ... ok
+test_a_mechanism_the_mechanism_file_lacks_is_named (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_mechanism_the_mechanism_file_lacks_is_named) ... ok
+test_a_row_with_no_mechanism_is_named (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_row_with_no_mechanism_is_named) ... ok
+test_a_table_row_no_list_holds_is_named (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_table_row_no_list_holds_is_named) ... ok
+test_a_whole_table_passes (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_a_whole_table_passes) ... ok
+test_the_committed_number_must_equal_the_rows (scripts.tests.test_check_difference_table.CheckDifferenceTable.test_the_committed_number_must_equal_the_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.020s
+
+OK

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Persistent",
+    "name": "Metamagic / Persistent",
+    "description": "You have learned how to extend the duration of your spells. (6 CP).  The available effects include: &nl; Persistent (+1 SL) makes spells last longer, doubling the duration. &nl; Improved Persistent allows the user to add +2/3/4 levels to change the duration from hours/a few hours/a few minutes to 24-hours. This can only make the duration 24 hours long. After using Improved Persistent, a character may make a spell last for a week with another +2 SL, for a month with +4 SL, for a year with +8 SL, or permanent until dispelled or cancelled for +12 SL. &nl; Sacrifice lets you make a spell with a duration truly permanent in a different fashion; you must permanently sacrifice a spell slot three levels higher than the level of the spell in question. It then becomes an innate ability and remains in effect permanently as a supernatural power. Note that this does not mean that you can keep casting it; if you give up a sixth level spell slot to gain the ability to Fly indefinitely, you can't grant that ability to other people.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Persistent"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Persistent"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned how to extend the duration of your spells."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  The available effects include: &nl; Persistent (+1 SL) makes spells last longer, doubling the duration. &nl; Improved Persistent allows the user to add +2/3/4 levels to change the duration from hours/a few hours/a few minutes to 24-hours. This can only make the duration 24 hours long. After using Improved Persistent, a character may make a spell last for a week with another +2 SL, for a month with +4 SL, for a year with +8 SL, or permanent until dispelled or cancelled for +12 SL. &nl; Sacrifice lets you make a spell with a duration truly permanent in a different fashion; you must permanently sacrifice a spell slot three levels higher than the level of the spell in question. It then becomes an innate ability and remains in effect permanently as a supernatural power. Note that this does not mean that you can keep casting it; if you give up a sixth level spell slot to gain the ability to Fly indefinitely, you can't grant that ability to other people."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 15,
+    "record_key": "Metamagic ~ Persistent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

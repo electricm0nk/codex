@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Spirited Selection",
+    "name": "Spirited Selection",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpiritedSelection"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Burrow|Climb|Fly|Swim|Walk"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.%LIST|10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 72,
+    "record_key": "Spirited Selection"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

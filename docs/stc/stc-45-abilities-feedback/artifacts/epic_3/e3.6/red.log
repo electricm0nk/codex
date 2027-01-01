@@ -1,0 +1,10 @@
+thread 'rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_a_projectile_and_a_thrown_table_weapon' (1296) panicked at src/rules_core/pilot_compute_corpus.rs:1398:9:
+assertion `left == right` failed: a projectile weapon reaches ten range increments: []
+  left: 0
+ right: 10
+thread 'rules_core::pilot_compute_corpus::range_band_row_tests::range_bands_of_the_pepperbox_rifle_read_three_attacks_two_less_per_band_and_touch_ac_in_the_first' (1297) panicked at src/rules_core/pilot_compute_corpus.rs:1380:9:
+assertion `left == right` failed: a firearm reaches five range increments: []
+  left: 0
+ right: 5
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 3309 filtered out; finished in 10.58s
+error: test failed, to rerun pass `--lib`

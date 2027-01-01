@@ -8,7 +8,17 @@
     "name": "Staff of Guarding",
     "cost_gp": 5500.0,
     "weight_lbs": 5.0,
-    "description": null
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Staff of Guarding|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Protection from Evil|Remove Fear|Shield of Faith"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of Guarding|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Invisibility Purge"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

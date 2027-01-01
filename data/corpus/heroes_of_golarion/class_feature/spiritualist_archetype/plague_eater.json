@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Spiritualist Archetype ~ Plague Eater",
+    "name": "Plague Eater",
+    "class": "Spiritualist Archetype",
+    "description": "Iobaria has been ravaged by plague for centuries, and many of its dead do not rest. These ghosts often flock around specialized spiritualists called plague eaters. Such a spiritualist bears the weight of many souls within her consciousness, spirits that remember the devastation of disease and seek to protect their host from infections, cleanse others of plague, and use disease itself as a weapon.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritualist Archetype ~ Plague Eater"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SpiritualistArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Plague Eater],[!PREFACT:1,ABILITIES,Spiritualist_Archetype_DetectUndead=True,Spiritualist_Archetype_CalmSpirit=True,Spiritualist_Archetype_SeeInvisibility=True,Spiritualist_Archetype_FusedConsciousness=True,Spiritualist_Archetype_CallSpirit=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Iobaria has been ravaged by plague for centuries, and many of its dead do not rest. These ghosts often flock around specialized spiritualists called plague eaters. Such a spiritualist bears the weight of many souls within her consciousness, spirits that remember the devastation of disease and seek to protect their host from infections, cleanse others of plague, and use disease itself as a weapon."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Plague Ward"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Spiritual Inoculation|PRECLASS:1,Spiritualist=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Remove Sickness|PRECLASS:1,Spiritualist=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Disfiguring Touch|PRECLASS:1,Spiritualist=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Remove Disease|PRECLASS:1,Spiritualist=9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Fused Well-Being|PRECLASS:1,Spiritualist=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Greater Spiritual Inoculation"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Spiritualist Class Feature|AUTOMATIC|Plague Eater ~ Withdraw Affliction|PRECLASS:1,Spiritualist=16"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_DetectUndead|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CalmSpirit|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SeeInvisibility|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_FusedConsciousness|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CallSpirit|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_DetectUndead|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CalmSpirit|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_SeeInvisibility|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_FusedConsciousness|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CallSpirit|True"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Spiritualist"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 11,
+    "record_key": "Spiritualist Archetype ~ Plague Eater"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

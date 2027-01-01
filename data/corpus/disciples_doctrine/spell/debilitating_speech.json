@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Debilitating Speech",
+    "school": "Enchantment",
+    "level": 4,
+    "description": "By speaking eloquently on the subject of your opponents' ineptitude in combat, past failures, personal hygiene, or other faults, you sap their will to fight. This spell can be cast as a standard action or as a full-round action. If cast as a standard action, it takes effect in 1d4 rounds following the spell's casting. If cast as a full-round action, it takes effect 1 round after its casting. Enemies with 4 Hit Dice or fewer are panicked, enemies with 5-8 Hit Dice are cowering, and enemies with more than 8 Hit Dice are shaken."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_spells.lst",
+    "sha256": "a62be7dab2dd8625aef2e0e6d05c689db6ae0da1261b03819063647383fc2d37",
+    "line": 9,
+    "record_key": "Debilitating Speech"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

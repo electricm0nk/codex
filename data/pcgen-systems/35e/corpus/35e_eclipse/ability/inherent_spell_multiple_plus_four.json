@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inherent Spell ~ Multiple ~ Plus Four",
+    "name": "Inherent Spell / Multiple / Plus Four",
+    "description": "adds +4 uses per day for +6 CP. If this is applied to a pair of L1 effects it increases the uses per day of both.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inherent Spell ~ Multiple ~ Plus Four"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Inherent Spell_1e"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inherent Spell / Multiple (+4)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "adds +4 uses per day for +6 CP. If this is applied to a pair of L1 effects it increases the uses per day of both."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "ABILITY|Special Ability|TYPE=InherentSpellSelection"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 317,
+    "record_key": "Inherent Spell ~ Multiple ~ Plus Four"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,1 @@
+{"var":"vbf32db9ac9354202","label":"Allow Apocryphal Subdomain","declared_by":["divine_anthology:trait:trait_acolyte_of_apocrypha"],"contributions":[{"rule_id":"divine_anthology:trait:trait_acolyte_of_apocrypha","expr":{"Const":1},"when":"Always"}],"provenance":{}}

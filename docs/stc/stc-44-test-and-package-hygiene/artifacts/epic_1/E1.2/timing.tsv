@@ -1,0 +1,9 @@
+run	workspace	exit	seconds	pgrep_cargo_before	links	link_seconds_sum
+before-cold	root	0	272.0	0	31	6.0
+before-touch	root	0	24.4	0	21	6.1
+before-cold	desktop	0	708.1	0	141	19.8
+before-touch	desktop	0	27.1	0	2	3.2
+after-cold	root	0	261.2	0	31	4.4
+after-touch	root	0	24.9	0	21	3.5
+after-cold	desktop	0	711.2	0	141	16.0
+after-touch	desktop	0	26.5	0	2	0.9

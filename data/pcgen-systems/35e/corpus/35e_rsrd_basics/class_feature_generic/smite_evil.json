@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Smite Evil",
+    "name": "Smite Evil",
+    "description": "You may attempt to smite evil with one normal melee attack. You add your Charisma modifier (if positive) to your attack roll and deals 1 extra point of damage per granting class level. If you accidentally smites a creature that is not evil, the smite has no effect, but the use is still spent.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You may attempt to smite evil with one normal melee attack. You add your Charisma modifier (if positive) to your attack roll and deals 1 extra point of damage per granting class level. If you accidentally smites a creature that is not evil, the smite has no effect, but the use is still spent."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 89,
+    "record_key": "Smite Evil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

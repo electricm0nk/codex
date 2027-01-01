@@ -53,7 +53,7 @@ as the base record's full definition.
 
 **Product Identity — the exact `decisions.md §19a`/`§19c`-approved companion
 screen, reused rather than re-derived a third time.** Imports
-`scripts/sd32_t9_pi_exposure_audit.py::classify_row` (the exact declared-tag
+`scripts/pi_exposure_audit.py::classify_row` (the exact declared-tag
 + 60-term blacklist scan) and `scripts/sd32_t9_pi_review_companion_
 monsterability.py::normalized_scan`/`classify_uncertain_content` (the
 operator-approved normalized re-scan and per-record content classifier that
@@ -90,8 +90,8 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import sd32_t9_pi_exposure_audit as pi_audit  # noqa: E402
-from sd32_t9_pi_review_companion_monsterability import (  # noqa: E402
+import pi_exposure_audit as pi_audit  # noqa: E402
+from pi_review_companion_monster_ability import (  # noqa: E402
     classify_uncertain_content,
     extract_free_text,
     normalized_scan,

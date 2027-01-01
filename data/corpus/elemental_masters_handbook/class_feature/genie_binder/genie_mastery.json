@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Genie Binder ~ Genie Mastery",
+    "name": "Genie Mastery",
+    "class": "Genie Binder",
+    "description": "A genie binder must decide whether to bind a genie minion or pursue spellcasting power. Once this decision is made, it can't be changed. If she selects a genie minion, she gains an eidolon with the genie subtype, treating her genie binder level as her effective summoner level; her genie binder levels stack with any summoner levels she has for this purpose, but only for an eidolon with the genie subtype. If she selects spellcasting, she gains the benefits of her aligned spellcasting class feature at 3rd level, in addition to the other indicated levels.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Genie Binder ~ Genie Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Genie Binder Class Features.ClassFeatures.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A genie binder must decide whether to bind a genie minion or pursue spellcasting power. Once this decision is made, it can't be changed. If she selects a genie minion, she gains an eidolon with the genie subtype, treating her genie binder level as her effective summoner level; her genie binder levels stack with any summoner levels she has for this purpose, but only for an eidolon with the genie subtype. If she selects spellcasting, she gains the benefits of her aligned spellcasting class feature at 3rd level, in addition to the other indicated levels."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Genie Binder Mastery Choice|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/support/emh_abilities_class_pu.lst",
+    "sha256": "f5409c0a69e663532c605c71a6a48177d2a1b8698ff613d78ccf7bb52be85cf1",
+    "line": 12,
+    "record_key": "Genie Binder ~ Genie Mastery"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

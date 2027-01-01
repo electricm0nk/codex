@@ -1,0 +1,168 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Dracula",
+    "name": "Dracula",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Maverick"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise,Hide,Knowledge (Local),Knowledge (Arcana),Knowledge (History),Move Silently,Search|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Disguise,Listen,Profession (Soldier),Profession (Politician),Ride,Sense Motive,Spot|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|13"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|11"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English|Magyar|Romanian"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Cleave|Dodge|Multiattack|Power Attack|Run"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing,*2,1d6|Bite,Weapon.Natural.Melee.Piercing.Slashing,*1,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Improved grab(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Gaze attack(Sp)"
+      },
+      {
+        "key": "SAB",
+        "value": "Energy drain(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Maverick(Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Summon swarms(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Gaseous form(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Fog(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Shapechange(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Undead(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Vampiric weaknesses(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Coup"
+      },
+      {
+        "key": "DEFINESTAT",
+        "value": "NONSTAT|CON"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Undead:12"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "CR",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesd.lst",
+    "sha256": "e6ef4f945769283a50592d6cca4dbdc4746f19df14de87c133efa8b6302866d5",
+    "line": 9,
+    "record_key": "Dracula"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

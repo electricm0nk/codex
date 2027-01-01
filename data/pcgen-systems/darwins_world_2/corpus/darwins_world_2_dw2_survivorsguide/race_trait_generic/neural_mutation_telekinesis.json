@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Neural Mutation - Telekinesis",
+    "name": "Neural Mutation - Telekinesis",
+    "description": "You have %1 uses available for 'Telekinesis' feats (range: %2'); move %3 lbs. at 10' per round",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Mutation"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Mutation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "tkUses|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "tkWeight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "tkRange|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have %1 uses available for 'Telekinesis' feats (range: %2'); move %3 lbs. at 10' per round|tkUses|tkRange|tkWeight"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|tkUses|CON+(2*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Precognition\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|tkWeight|10+((10*CON)*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Telekinesis\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|tkRange|50+((10*CON)*count(\"ABILITIES\",\"CATEGORY=Mutation\",\"NAME=Neural Mutation - Telekinesis\"))"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 415,
+    "record_key": "Neural Mutation - Telekinesis"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

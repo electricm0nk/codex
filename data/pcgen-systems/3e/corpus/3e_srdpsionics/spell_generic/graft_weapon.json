@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Graft Weapon",
+    "name": "Graft Weapon",
+    "description": "A weapon becomes a natural part of you",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=5"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "A weapon becomes a natural part of you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 461,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester permanently attaches any weapon-mundane, psionic, or magical-onto the end of one of his or her arms. The weapon becomes a natural extension of the arm, and that hand is nowhere to be seen. If the character is proficient with the weapon, he or she adds +1 to all attack and damage rolls while using the weapon (this stacks with all other bonuses, including those granted by Weapon Focus and Weapon Specialization). The grafted weapon becomes subject to powers that normally do not effect equipment, such as expansion. More importantly, since the weapon is a natural part of the character's body, powers that normally only enhance unarmed attacks and touch attacks now apply to the grafted weapon. However, the character loses the use of one hand and receives a -2 competence penalty on all skill checks requiring the use of hands. Powers that temporarily polymorph or metamorphose the character (or just his or her hands) can ignore the grafted weapon or alter it normally, at the manifester's discretion. If the weapon takes damage, the character takes the damage as well. If the character is healed, so is the grafted weapon. If the weapon is destroyed, the character loses 2 points of Constitution; the ability damage persists until the character can graft another weapon or restore his or her natural anatomy (see below). A character can change out weapons by using this power again. If the character manifests this power without any weapon, his or her natural anatomy returns (but the character can't use this power to recover a limb lost through some other mishap).|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=5"
+      },
+      {
+        "key": "STAT",
+        "value": "STR"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychometabolism"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ol"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "A weapon becomes a natural part of you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester permanently attaches any weapon-mundane, psionic, or magical-onto the end of one of his or her arms. The weapon becomes a natural extension of the arm, and that hand is nowhere to be seen. If the character is proficient with the weapon, he or she adds +1 to all attack and damage rolls while using the weapon (this stacks with all other bonuses, including those granted by Weapon Focus and Weapon Specialization). The grafted weapon becomes subject to powers that normally do not effect equipment, such as expansion. More importantly, since the weapon is a natural part of the character's body, powers that normally only enhance unarmed attacks and touch attacks now apply to the grafted weapon. However, the character loses the use of one hand and receives a -2 competence penalty on all skill checks requiring the use of hands. Powers that temporarily polymorph or metamorphose the character (or just his or her hands) can ignore the grafted weapon or alter it normally, at the manifester's discretion. If the weapon takes damage, the character takes the damage as well. If the character is healed, so is the grafted weapon. If the weapon is destroyed, the character loses 2 points of Constitution; the ability damage persists until the character can graft another weapon or restore his or her natural anatomy (see below). A character can change out weapons by using this power again. If the character manifests this power without any weapon, his or her natural anatomy returns (but the character can't use this power to recover a limb lost through some other mishap).|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 146,
+    "record_key": "Graft Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

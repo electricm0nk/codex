@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Save Bonus ~ Dwarf Paragon",
+    "name": "Save Bonus",
+    "description": "A 2nd-level dwarf paragon's racial bonus on saves against poison and against spells and spell-like effects increases by 1.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Save Bonus ~ Dwarf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A 2nd-level dwarf paragon's racial bonus on saves against poison and against spells and spell-like effects increases by 1."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfPoisonSaveBonus,DwarfSpellSaveBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 282,
+    "record_key": "Save Bonus ~ Dwarf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

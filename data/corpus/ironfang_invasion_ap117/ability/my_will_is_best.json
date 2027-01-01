@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Exalted Boon ~ Hadregash ~ My Will Is Best!",
+    "name": "My Will Is Best!",
+    "description": "If you have performed your daily obedience, targets of your compulsion spells dont receive the +2 bonus on new saving throws attempted after being forced to act against their natures. In addition, you receive a +4 bonus on Charisma checks against targets of your charm spells to convince them to do things they wouldnt normally do.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Exalted Boon ~ Hadregash ~ My Will Is Best!"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Boon.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "If you have performed your daily obedience, targets of your compulsion spells dont receive the +2 bonus on new saving throws attempted after being forced to act against their natures. In addition, you receive a +4 bonus on Charisma checks against targets of your charm spells to convince them to do things they wouldnt normally do."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 24,
+    "record_key": "Exalted Boon ~ Hadregash ~ My Will Is Best!"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

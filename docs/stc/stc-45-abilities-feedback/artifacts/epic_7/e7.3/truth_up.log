@@ -1,0 +1,10 @@
+[truth-up] receipts.md: /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/receipts.md
+[truth-up] repo root: /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+[truth-up] working tree: clean
+[truth-up] branch: c2309a07d46010eafed10ebb8b5c7d1e093a61ae (c2309a07)
+[truth-up] integration target: develop
+[truth-up] diff path count: 5764 (in arch scope: 360, out of scope: 5404)
+[truth-up] docs touched: none — no architecture impact
+[truth-up] verification: cited-path check + relative-link check both pass
+[truth-up] appended receipt to /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main/docs/stc/stc-45-abilities-feedback/receipts.md
+[truth-up] architecture truth-up complete

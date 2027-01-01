@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Arsenal Shipka 9mm (9mm Submachine Gun)",
+    "name": "Arsenal Shipka 9mm (9mm Submachine Gun)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Arsenal Shipka (9mm Submachine Gun)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Arsenal Shipka"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.SubMachineGun.Container.Ballistic.Police.Military.SpecialOperations.Automatic.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=25"
+      },
+      {
+        "key": "COST",
+        "value": "20"
+      },
+      {
+        "key": "WT",
+        "value": "6"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "40"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4|!PREABILITY:1,CATEGORY=FEAT,Advanced Firearms Proficiency|TYPE=Weapon.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 25,Res(+2)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_submachine_guns.lst",
+    "sha256": "1b060143bc101683b6e6b5fa05b56a02406d6d470bdeb1525a4fccc60e66abe7",
+    "line": 116,
+    "record_key": "Arsenal Shipka 9mm (9mm Submachine Gun)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

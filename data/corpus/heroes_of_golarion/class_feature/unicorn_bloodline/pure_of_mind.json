@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Unicorn Bloodline ~ Pure of Mind",
+    "name": "Pure of Mind",
+    "class": "Sorcerer",
+    "description": "At 3rd level, you gain a +%1 bonus on saving throws against charm effects and a +%2 bonus on saving throws against spells with the evil descriptor. At 9th level, your bonus on saving throws against charm effects increases to +4 and your bonus on saving throws against spells with the evil descriptor increases to +6.|if(CL<9,2,4)|if(CL<9,4,6)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Unicorn Bloodline ~ Pure of Mind"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Unicorn Bloodline ~ Power LVL 03.Sorcerer Bloodline Power.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Sorcerer Bloodline ~ Unicorn"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Unicorn_BloodlineProgressionLVL,3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Unicorn_BloodlinePower3LVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, you gain a +%1 bonus on saving throws against charm effects and a +%2 bonus on saving throws against spells with the evil descriptor. At 9th level, your bonus on saving throws against charm effects increases to +4 and your bonus on saving throws against spells with the evil descriptor increases to +6.|if(CL<9,2,4)|if(CL<9,4,6)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|UnicornBloodlinePowers"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 on saving throws against charm effects, +%2 on saving throws against spells with the evil descriptor.|if(CL<9,2,4)|if(CL<9,4,6)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 379,
+    "record_key": "Unicorn Bloodline ~ Pure of Mind"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

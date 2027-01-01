@@ -1,0 +1,115 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/LEGACY_OF_THE_FIRST_WORLD_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Biological Lattice",
+      "category": "General",
+      "name": "Biological Lattice",
+      "description": "You have practiced storing items in and retrieving them from the tangled vines on your back. As a move action, you can store an item you are carrying in your vines. While you are holding an item in your vines, you lose your fly speed. You can retrieve the stored item as a swift action or drop it as a free action, immediately regaining your fly speed in either case."
+    },
+    {
+      "key": "Centered Spell",
+      "category": "Metamagic",
+      "name": "Centered Spell",
+      "description": "You can make a spell explode around you, leaving a safe zone for yourself at the center of the blast. You can center the area of a spell with an area effect and duration of instantaneous on you, and exclude yourself from the effects of the spell. Your familiar (if any) is also excluded from the effect, provided that it is in your square and at least one size category smaller than you. A centered spell does not use up a higher-level spell slot than the spell's actual level."
+    },
+    {
+      "key": "Conduit Casting",
+      "category": "Teamwork",
+      "name": "Conduit Casting",
+      "description": "Your magic flows through your ally. Whenever you are within 30 feet of an ally who also has this feat, you can channel your magic through her when casting a spell or using a spell-like ability, provided that she has the spell on her class list or has the ability to cast it as a spell-like ability. The spell cannot have a range of personal. When you finish casting the spell, the ally may spend an immediate action to act as your conduit. Your ally must concentrate to act as the conduit for the spell, just as if she were casting the spell, and the spell is lost if a concentration check is required and she fails (such as from damage, or to cast the spell defensively). If successfully cast, the spell originates from the ally's space instead of yours. You remain the spell's caster for the purpose of determining the caster level, saving throw DC, and so on, but your ally selects the targets or area affected and makes any required attack rolls for the spell."
+    },
+    {
+      "key": "Eerily Centered",
+      "category": "General",
+      "name": "Eerily Centered",
+      "description": "Little can shake your peaceful temperament. You gain a +4 racial bonus on saving throws against spells and effects with the emotion descriptor. Effects with the fear descriptor or that grant you a morale bonus affect you for only half the normal duration (minimum 1 round), and such effects that you can activate on yourself (such as a barbarian's rage) require you to expend daily uses or rounds of those abilities at twice the normal rate."
+    },
+    {
+      "key": "Hydroponic Adaptation",
+      "category": "General",
+      "name": "Hydroponic Adaptation",
+      "description": "You can change your wings to instead be effective underwater. Once per day as a full-round action, you can lose your fly speed to gain a swim speed of 30 feet as you reconfigure your symbiotic vines to help you move underwater. This effect lasts for 1 hour, or until you end it as a full-round action."
+    },
+    {
+      "key": "Improved Outflank",
+      "category": "Combat",
+      "name": "Improved Outflank",
+      "description": "You can easily find openings in your enemies' defenses. Whenever you and an ally who also has this feat are threatening the same foe, you are considered to be flanking that foe if you are adjacent to an unoccupied square from which you would be able to flank the foe with your ally. [Normal] You must be positioned opposite an ally to flank an opponent."
+    },
+    {
+      "key": "Improved Precise Strike",
+      "category": "Combat",
+      "name": "Improved Precise Strike",
+      "description": "Your precise timing and smooth teamwork allow you to strike a foe where it hurts. Whenever you deal additional damage with Precise Strike, you also deal 1 point of bleed damage. This bleed damage does not stack with itself."
+    },
+    {
+      "key": "Introspective Performance",
+      "category": "General",
+      "name": "Introspective Performance",
+      "description": "With no other allies to enjoy your performance, you improvise to make it more inspiring for yourself. Whenever you are the only creature affected by a bardic performance or raging song that normally affects all allies within a range, any bonuses granted by your bardic performance or raging song are calculated as though your class level were 4 higher. This feat does not allow you to activate a bardic performance or raging song if your actual class level is not high enough to use that performance."
+    },
+    {
+      "key": "Selfish Channel",
+      "category": "General",
+      "name": "Selfish Channel",
+      "description": "You can hoard channeled energy for yourself. Whenever you channel positive energy to heal creatures, you regain half again as many hit points (+50%) as normal if you're the only creature healed by the channeled energy (either because there are no other living creatures within the area or because you exclude them with Selective Channeling or a similar effect). [Special] If you are healed by negative energy, this feat applies when you channel negative energy and you're the only creature healed by the channeled energy."
+    },
+    {
+      "key": "Spell Synergy",
+      "category": "Teamwork",
+      "name": "Spell Synergy",
+      "description": "You and an ally can amplify the effects of beneficial spells. Whenever you are adjacent to an ally who also has this feat and both of you are affected by the same spell or spell-like ability, you may amplify the spell's effect on yourself. As an immediate action as the spell affects you and your ally, you can increase the effective caster level of the spell by 3. This increase in caster level doesn't affect the spell's duration or the effects for any target of the spell other than yourself. The increase doesn't stack with any other effects that might increase the spell's caster level."
+    },
+    {
+      "key": "Step of the Flighty Fey",
+      "category": "General",
+      "name": "Step of the Flighty Fey",
+      "description": "Your spell-like ability taps the magic and resilience of the First World. A creature under the effect of your feather step spell-like ability gains DR /cold iron for the duration of the effect."
+    },
+    {
+      "key": "Strange Yield",
+      "category": "General",
+      "name": "Strange Yield",
+      "description": "Your vines produce fruit with helpful properties. Once per day as a full-round action, you can withdraw a small fruit from your symbiotic vines. Roll d% to determine a Common Potion or Oil on Table 7-17: 1st-Level Potions and Oils on page 371 of Pathfinder RPG Ultimate Equipment; the fruit functions as the result of that roll. After 24 hours, the fruit loses its magic."
+    },
+    {
+      "key": "Unfettered Rage",
+      "category": "General",
+      "name": "Unfettered Rage",
+      "description": "When no allies are nearby, you can safely unleash the full extent of your fury. While raging, when you make a full attack with a melee weapon, you can expend an extra round of rage and make one additional attack at your highest base attack bonus, taking a -2 penalty on all of your attacks and a -2 penalty to your AC until your next turn. You cannot use this ability if there are any allies within 5 feet of you or of any squares you threaten. This benefit does not stack with similar effects, such as haste."
+    },
+    {
+      "key": "Wild Speaker",
+      "category": "General",
+      "name": "Wild Speaker",
+      "description": "The Bleaching enhances a gnome's ability to communicate with the natural world. You can use your speak with animals spell-like ability at will."
+    },
+    {
+      "key": "City-Locked",
+      "category": "Story",
+      "name": "City-Locked",
+      "description": "Your soul craves travel through wild places, but you are stuck in a sedentary urban life by legal matters, honor-bound duties, or other responsibilities. When interacting with NPCs who live in your settlement, you gain a +1 bonus on Bluff, Diplomacy, and Sense Motive checks.  [Goal] Complete the tasks to satisfy the terms of the law, matter of honor, or other responsibility, freeing you to leave the settlement without shame.  [Completion Benefit] Your newfound freedom inspires your body and mind. You gain a +1 bonus on Dexterity- and Intelligence-based ability checks and skill checks and on Will saving throws."
+    },
+    {
+      "key": "Embrace the Dark Fey",
+      "category": "Story",
+      "name": "Embrace the Dark Fey",
+      "description": "The blood of an evil fey ancestor in your veins lends you aggressive, often bloodthirsty impulses that you strive to keep under control. You gain a +2 bonus on Intimidate checks. If you have 10 or more ranks in Intimidate, this bonus increases to +4. You also gain a +2 circumstance bonus on attack rolls made to confirm critical hits.  [Goal] Demoralize an appropriate number of creatures using the Intimidate skill.  [Completion Benefit] While a creature is shaken because you have demoralized it using the Intimidate skill, your attacks that deal damage to the creature also deal 1 point of bleed damage. Bleed damage from this ability does not stack with itself."
+    },
+    {
+      "key": "Fascinated by the Mundane",
+      "category": "Story",
+      "name": "Fascinated by the Mundane",
+      "description": "Your perspective of normality is slightly skewed, and you are easily awed by things such as commonplace tools or mundane activities. You struggle to find your place in a world that seems continually poised to overwhelm your senses. You gain a +2 bonus on Charisma-based ability checks and skill checks other than Diplomacy checks.  [Goal] You must succeed at your saving throws against five different spells with the emotion descriptor or attempts to apply the fascinated condition to you.  [Completion Benefit] Your ever-present awe is under your control. Your bonus on Charisma-based skill checks now also applies on your Diplomacy checks. You can increase any morale bonus you receive by 1."
+    }
+  ]
+}

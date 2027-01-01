@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Master of the Field",
+    "name": "Master of the Field",
+    "description": "You are a legendary figure within your field of expertise.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Skill Focus"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,TYPE.Strength=10,TYPE.Dexterity=10,TYPE.Constitution=10,TYPE.Intelligence=10,TYPE.Wisdom=10,TYPE.Charisma=10"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Three or more renowned uses of that skill tied to your name and efforts."
+      },
+      {
+        "key": "DESC",
+        "value": "You are a legendary figure within your field of expertise."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Charisma|TYPE=Constitution|TYPE=Dexterity|TYPE=Intelligence|TYPE=Strength|TYPE=Wisdom"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.138"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 28,
+    "record_key": "Master of the Field"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

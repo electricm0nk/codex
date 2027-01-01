@@ -1,0 +1,68 @@
+{
+  "completeness": "full",
+  "data": {
+    "corpus_key": "Companion Advancement ~ Panda",
+    "delivery": null,
+    "description": null,
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "CompanionAdvancement",
+    "key": "animal_archive:companion:companion_advancement_panda",
+    "name": "Companion Advancement (Panda)",
+    "owners": [
+      "animal_archive:companion:companion_panda"
+    ],
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Panda ~ Powerful Bite"
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "KEY",
+        "value": "Companion Advancement ~ Panda"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Companion (Panda)"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionAdvancement"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      }
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "CompanionAdvancement"
+    ]
+  },
+  "ingested_at": "2026-12-15T08:54:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 40,
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_race.lst",
+    "record_key": "Companion Advancement ~ Panda",
+    "sha256": "e397386b7506176064bf41fad4af2895eeb143bd8d0c9bd3052dc323a1d8710c"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

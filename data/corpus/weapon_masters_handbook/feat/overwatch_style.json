@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Style",
+      "Chernasardo Warden"
+    ],
+    "key": "Overwatch Style",
+    "category": "Combat",
+    "name": "Overwatch Style",
+    "description": "You have learned to wait until your ranged attacks have the greatest effect. While using this style, as a full-round action you can ready two ranged attacks with the chosen weapon, each with its own triggering event. You take a -2 penalty on attack rolls made with these readied actions. Special: A character with this feat and the weapon training (bows, crossbows, or firearms) class feature can use Overwatch Style with any bow, crossbow, or firearm, respectively, in addition to the chosen weapon.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Precise Shot,Rapid Shot",
+      "PREABILITY:1,CATEGORY=FEAT,Weapon Focus",
+      "PRETEXT:Prerequisites: Precise Shot, Rapid Shot, Weapon Focus with the chosen weapon."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 33,
+    "record_key": "Overwatch Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

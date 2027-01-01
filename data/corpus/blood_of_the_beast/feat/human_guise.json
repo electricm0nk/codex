@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Human Guise",
+    "category": "General",
+    "name": "Human Guise",
+    "description": "You have the ability to perfectly emulate a human. [NOT IMPLEMENTED] You count as both human and your race for the purpose of taking character options, such as archetypes, feats, spells, traits, and prestige classes. In addition, you count as human for all other effects whenever you would otherwise appear human. For instance, a +1 human bane arrow would deal additional damage to a kitsune with this feat while she was in her human form (as per change shape), but not in her true form.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.ChangeShape",
+      "PRERACE:1,RACESUBTYPE=Shapechanger",
+      "PRETEXT:Change shape ability, shapechanger subtype, must be able to change shape into a human or must have a true form that appears human."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 18,
+    "record_key": "Human Guise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

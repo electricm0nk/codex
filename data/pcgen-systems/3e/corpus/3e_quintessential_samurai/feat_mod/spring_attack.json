@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Spring Attack",
+    "name": "Spring Attack",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Spring Attack",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "SamuraiFeat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/collectors_series/quintessential_samurai/mpgqs_feats.lst",
+    "sha256": "462e939b7c0dfac71975b066718dd97f6f8e48908db74f33057fad47fae5fd5f",
+    "line": 64,
+    "record_key": "CATEGORY=FEAT|Spring Attack.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

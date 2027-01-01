@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Extra Stamina",
+    "category": "Combat",
+    "name": "Extra Stamina",
+    "description": "You can push yourself to higher limits. Your stamina pool increases by 3 points. Special: You can select this feat up to three times. Each time you do, your stamina pool grows by 3 points.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Combat Stamina",
+      "!PREABILITY:3,CATEGORY=FEAT,Extra Stamina",
+      "PRETEXT:Prerequisites: Combat Stamina, base attack bonus +5.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 96,
+    "record_key": "Extra Stamina"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

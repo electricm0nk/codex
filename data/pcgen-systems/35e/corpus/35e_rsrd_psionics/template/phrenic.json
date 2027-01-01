@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Phrenic",
+    "name": "Phrenic",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "2"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Phrenic (Animal)"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Psionic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicMonsters"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACESUBTYPE=Psionic"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Mindless"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PREHD:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|2|PRESTAT:1,INT=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BonusPowerPoints|1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Naturally Psionic"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "SR",
+        "value": "10+HD"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=HD|Precognition (Defensive),11+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Force Screen,11+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=HD|Empty Mind,11+CHA|Mind Thrust,11+CHA|PREHD:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Body Adjustment,13+CHA|Brain Lock,12+CHA|PREHD:MIN=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Aversion,12+CHA|Psionic Blast,13+CHA|PREHD:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=HD|Intellect Fortress,14+CHA|PREHD:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Psychic Crush,15+CHA|PREHD:MIN=9"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Dominate (Psionic),14+CHA|PREHD:MIN=11"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Energy Current,15+CHA|Tower of Iron Will,15+CHA|PREHD:MIN=13"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=HD|Teleport (Psionic),15+CHA|PREHD:MIN=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Fission,17+CHA|PREHD:MIN=17"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=HD|Ultrablast,17+CHA|PREHD:MIN=19"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_templates.lst",
+    "sha256": "4ede13ac5f0eddf83b89386fac26a4c916a1061abc98fe312e18095bee00cb44",
+    "line": 17,
+    "record_key": "Phrenic"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

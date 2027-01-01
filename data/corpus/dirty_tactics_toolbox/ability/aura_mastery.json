@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Wondrous Item Trick ~ Aura Mastery",
+    "name": "Aura Mastery",
+    "description": "Once per day, you can choose a single school of magic represented by one of your wondrous items' auras; you treat your caster level as 1 higher when casting a single spell of that school. You can make this choice at any time during the day, but you must choose the item (and school) before casting the spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wondrous Item Trick ~ Aura Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, you can choose a single school of magic represented by one of your wondrous items' auras; you treat your caster level as 1 higher when casting a single spell of that school. You can make this choice at any time during the day, but you must choose the item (and school) before casting the spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 39,
+    "record_key": "Wondrous Item Trick ~ Aura Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

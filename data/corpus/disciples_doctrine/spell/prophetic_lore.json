@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Prophetic Lore",
+    "school": "Divination",
+    "level": 6,
+    "description": "You call to mind prophecies regarding a person, place, item, or event. These might be predictions made in the past, lost to history, or entirely new. If the person or item is present or if you are at the desired location, the casting time is 1d4×10 minutes; if you have general but specific information about the subject, the casting time is 1d4×2 hours. If you have only rumors, you cannot cast this spell with any effect. More than one prophecy can come to mind when you cast this spell, and each are of varying detail and accuracy. Roll d%% and add %1 to determine results this spell returns, as listed in the spell description."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_spells.lst",
+    "sha256": "a62be7dab2dd8625aef2e0e6d05c689db6ae0da1261b03819063647383fc2d37",
+    "line": 17,
+    "record_key": "Prophetic Lore"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

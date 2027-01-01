@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:11Z",
+  "data": {
+    "key": "Dragon (Black Young Adult Dragon)",
+    "name": "Dragon (Black Young Adult Dragon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "FACT",
+        "value": "BaseSize|L"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40,Fly,150"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsight (150')|Darkvision (500')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Juvenile|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Dragon Spelllike Ability ~ Young Adult|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|18|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON,INT,WIS,CHA|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponRange|80"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDice|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDamageDie|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BreathWeaponDC|23"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraRange|150"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FearAuraDC|23"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Bluff|Concentration|Diplomacy|Hide|Jump|Knowledge (Arcane Lore)|Knowledge (History)|Listen|Read/Write Language|Search|Sense Motive|SPEAK LANGUAGE|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Breath Weapon ~ Line of Acid|Fear Aura|Immunity To Acid"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Piercing,*1,2d6|Claw,Weapon.Natural.Melee.Slashing,*2,1d8|Wing,Weapon.Natural.Melee.Bludgeoning,*2,1d6|Tail Slap,Weapon.Natural.Melee.Bludgeoning,*1,2d6"
+      },
+      {
+        "key": "SR",
+        "value": "20"
+      },
+      {
+        "key": "DR",
+        "value": "5/+1"
+      },
+      {
+        "key": "SKILLMULT",
+        "value": "0"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon (True):19"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "CR",
+        "value": "13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_dragons.lst",
+    "sha256": "1388d61ce15ccc1cf7d48ac64964c9e5d002452faf511c44a625466fec7d3901",
+    "line": 58,
+    "record_key": "Dragon (Black Young Adult Dragon)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

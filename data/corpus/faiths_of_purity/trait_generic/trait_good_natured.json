@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Trait ~ Good Natured",
+    "name": "Good Natured",
+    "description": "You have an unusually sunny spirit, and it takes serious doing to dampen your mood. You gain a +2 trait bonus on all saving throws against fear effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Good Natured"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Good Natured],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.ReligionTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an unusually sunny spirit, and it takes serious doing to dampen your mood. You gain a +2 trait bonus on all saving throws against fear effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus vs. fear effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 11,
+    "record_key": "Trait ~ Good Natured"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

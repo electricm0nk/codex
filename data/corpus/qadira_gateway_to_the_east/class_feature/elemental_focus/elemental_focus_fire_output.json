@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Focus ~ Fire Output",
+    "name": "Elemental Focus ~ Fire Output",
+    "class": "Elemental Focus",
+    "description": "You gain a measure of connection with elemental powers. When casting spells of the Fire descriptor, you are considered to possess the Spell Focus feat for that spell.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elemental Focus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a measure of connection with elemental powers. When casting spells of the Fire descriptor, you are considered to possess the Spell Focus feat for that spell."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/qadira_gateway_to_the_east/qgtte_abilities_class.lst",
+    "sha256": "1bcab8f2aee3178a3301a2efe266c5b7624773c3184cb03b1f518f44278a8ea8",
+    "line": 22,
+    "record_key": "Elemental Focus ~ Fire Output"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

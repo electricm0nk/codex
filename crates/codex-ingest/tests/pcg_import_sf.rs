@@ -1,6 +1,7 @@
 //! Starfinder import (SD-42 `decisions.md §8`, `§21` Q-A): a file of PCGen's `Starfinder` game mode
 //! reads the Starfinder package's records, is saved as a Starfinder character (`gameSystem`), and the
-//! Starfinder engine computes it; a companion file (the drone) is refused by name.
+//! Starfinder engine computes it; a companion file (the drone) imports onto its master, and read
+//! alone is refused by name.
 //!
 //! **Does not cover:** whether each imported total equals PCGen's (E1.7's parity harness); Starfinder
 //! spells (none of the 3 Starfinder samples casts; a spell line becomes a custom spell), a pick whose
@@ -11,9 +12,12 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use codex::rules_core::pilot_compute::sf_companion::follower_choice_key;
 use codex::saved_character::equipment_sets::{CopyKey, Location, location_of};
 use codex_ingest::pcg_import::catalog::Catalog;
-use codex_ingest::pcg_import::map::{SF_SOURCE_PACKAGE_ID, character_input_of, convert, starfinder_build, starfinder_verdict};
+use codex_ingest::pcg_import::map::{
+    SF_SOURCE_PACKAGE_ID, character_input_of, companion_master_file, convert, convert_onto_master, starfinder_build, starfinder_verdict,
+};
 use codex_ingest::pcg_import::parse::parse;
 use codex_ingest::pcg_import::wire::ImportFile;
 
@@ -96,9 +100,29 @@ fn sf_mechanic_imports_with_its_gear() {
 
     // Worn is Equipped, armour included; Carried stays Carried.
     let state = |id: &str| rows.iter().find(|row| row.item_id == id).map(|row| row.active_state.as_str());
-    assert_eq!(state("core:equipment:abadarcorp_travel_suit_silver"), Some("EquippedActive"));
+    assert_eq!(state("core:equipment:codex_named_unit_equipment_core_scr_equip_lst_416"), Some("EquippedActive"));
     assert_eq!(state("armory:equipment:travel_treads_mk_2"), Some("SelectedInactive"));
     assert!(file.equipment_sets.active_set().locations.iter().all(|entry| entry.location == Location::Equipped), "no Pathfinder body slot");
+}
+
+/// The mechanic's gear costs what its lines say (`COST` × `QUANTITY`, summed): an item no record
+/// prices (the configured Computer, the Credit and Cred Stick lines: a Create item each) costs its
+/// own price, and a stack's pieces past its one row (2 Adaptive Serums) cost theirs. The file's
+/// credits left stay the engine's credits remaining.
+#[test]
+fn sf_mechanic_spends_what_its_gear_lines_cost() {
+    let Some(text) = sample("sf_mechanic") else { return };
+    let file = convert(&text, "sf_mechanic.pcg", catalog()).expect("converts");
+    let lines = parse(&text);
+    let number = |line: &codex_ingest::pcg_import::parse::Line, key: &str| line.get(key).and_then(|v| v.trim().parse::<f64>().ok()).unwrap_or(0.0);
+    let cost: f64 = lines.iter().filter(|line| line.key() == "EQUIPNAME").map(|line| number(line, "COST") * number(line, "QUANTITY")).sum();
+    let package = catalog().for_game_mode("Starfinder").unwrap().starfinder_package().unwrap();
+    let (build, loadout) = starfinder_build(package, &character_input_of(&file));
+    let carried = codex::rules_core::pilot_compute::sf_loadout::compute(package, &build, &loadout).expect("the loadout computes");
+    assert_eq!(carried.credits_spent.total, cost.round() as i64, "{:?}", carried.credits_spent);
+    assert!(carried.credits_spent.terms.iter().any(|t| t.label.starts_with("Computer (") && t.value == 321_111), "{:?}", carried.credits_spent);
+    assert_eq!(carried.credits_remaining.total, 1000);
+    verdict(&file).expect("the Starfinder engine computes the mechanic");
 }
 
 /// A Starfinder selection line (`PRIMARY FIGHTING STYLE ~ Blitz`; `Opening Volley Choice` keyed
@@ -128,11 +152,83 @@ fn sf_selection_lines_are_engine_picks() {
     assert!(held.held.rules.contains_key("core:feat:opening_volley"), "Hit-and-Run grants Opening Volley");
 }
 
+/// Read alone, with no master to take it, a drone file is no character: it is refused by name.
 #[test]
-fn sf_drone_per_q_a() {
+fn a_drone_file_read_alone_is_refused_by_name() {
     let Some(text) = sample("sf_mechanic_drone") else { return };
     let err = convert(&text, "sf_mechanic_drone.pcg", catalog()).expect_err("a drone file is a companion");
     assert!(err.starts_with("sf_mechanic_drone.pcg is a Drone file, a companion of "), "{err}");
     assert!(err.contains("import the master (sf_mechanic.pcg)"), "{err}");
-    assert!(err.contains("The Starfinder engine does not compute it alone: sf_chassis."), "the engine's own refusal: {err}");
+    assert_eq!(companion_master_file(&text).as_deref(), Some("sf_mechanic.pcg"));
+}
+
+/// A drone file imports onto its mechanic: the mechanic's own import, with each of the drone's
+/// picks saved under the drone chooser the master's drone block reads.
+#[test]
+fn a_drone_file_imports_onto_its_mechanic() {
+    let (Some(master), Some(text)) = (sample("sf_mechanic"), sample("sf_mechanic_drone")) else { return };
+    let file = convert_onto_master(&master, "sf_mechanic.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("imports onto the mechanic");
+    assert_eq!(file.character_input.chosen.class_levels[0].class_id, "core:class:mechanic");
+    let chosen: Vec<(String, String)> = file.character_input.chosen.selected_choices.iter().map(|c| (c.choice_set_id.clone(), c.selection_id.clone())).collect();
+    let pick = |slot: &str, option: &str| (slot.to_owned(), option.to_owned());
+    let mut want = vec![
+        pick("core:companion_mod:drone", "core:pool_option:drone_chassis_selection_stealth"),
+        pick("core:companion_mod:drone#bonus1", "core:pool_option:drone_skill_unit_computers"),
+        pick("core:ability:drone", "core:ability:initial_drone_proficiency_small_arms"),
+    ];
+    want.extend(["far_shot", "iron_will", "skill_focus", "suppressive_fire"].map(|f| pick("core:companion_mod:drone#bonus2", &format!("core:pool_option:drone_feat_{f}"))));
+    want.extend(
+        ["excavator", "flight_system", "invisibility_field", "manipulator_arms", "melee_weapon_arm"]
+            .map(|m| pick("core:companion_mod:drone#bonus3", &format!("core:ability:drone_mod_{m}"))),
+    );
+    for pick in &want {
+        assert!(chosen.contains(pick), "{pick:?} not saved: {chosen:?}");
+    }
+    assert!(!file.bio.notes.contains("Import Errors"), "{}", file.bio.notes);
+    verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
+}
+
+/// A drone's own feat line (`Skill Focus`, `APPLIEDTO:Computers`) is saved as the drone's: the feat
+/// as the pick of the drone feat line that offers it, its skill under the follower's key of the
+/// feat's offer. The mechanic's own Skill Focus (Engineering) keeps its key and gains nothing.
+#[test]
+fn a_drone_files_own_feat_and_its_target_are_saved_as_the_drones() {
+    let (Some(master), Some(text)) = (sample("sf_mechanic"), sample("sf_mechanic_drone")) else { return };
+    let file = convert_onto_master(&master, "sf_mechanic.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("imports onto the mechanic");
+    let picks = |slot: &str| -> Vec<String> {
+        file.character_input.chosen.selected_choices.iter().filter(|c| c.choice_set_id == slot).map(|c| c.selection_id.clone()).collect()
+    };
+    assert_eq!(picks("core:pool_option:drone_feat_skill_focus"), ["core:feat:skill_focus"]);
+    assert_eq!(picks(&follower_choice_key("drone", "core:feat:skill_focus")), ["computers"]);
+    assert_eq!(picks("core:feat:skill_focus"), ["engineering"], "the mechanic's own pick");
+    verdict(&file).expect("the Starfinder engine computes the mechanic with its drone");
+}
+
+/// A master that holds no drone takes nothing of it: the drone is listed under "Import Errors".
+#[test]
+fn a_drone_file_whose_master_holds_no_drone_is_listed_under_import_errors() {
+    let (Some(master), Some(text)) = (sample("sf_soldier"), sample("sf_mechanic_drone")) else { return };
+    let file = convert_onto_master(&master, "sf_soldier.pcg", &text, "sf_mechanic_drone.pcg", catalog()).expect("the soldier imports");
+    let errors = file.bio.notes.split("## Import Errors").nth(1).unwrap_or_else(|| panic!("no Import Errors section: {}", file.bio.notes));
+    assert!(errors.contains("- Drone: the master holds no Drone"), "{errors}");
+    assert!(!errors.contains(".pcg"), "a line names no file (it may carry a name): {errors}");
+    assert!(!file.character_input.chosen.selected_choices.iter().any(|c| c.choice_set_id.contains("drone")), "nothing of the drone is taken");
+}
+
+/// The sidecar reads the master named by a companion file's MASTER line beside it.
+#[test]
+fn the_sidecar_imports_a_drone_file_onto_the_master_beside_it() {
+    let dir = match std::env::var("PCGEN_REPO_DIR") {
+        Ok(dir) if !dir.is_empty() => PathBuf::from(dir),
+        _ => PathBuf::from(std::env::var("HOME").expect("HOME")).join("workspace/repos/pcgen"),
+    }
+    .join("code/testsuite/PCGfiles/sf_mechanic_drone.pcg");
+    if !dir.is_file() {
+        println!("SKIPPED: the oracle's sf_mechanic_drone.pcg is absent");
+        return;
+    }
+    let out = Path::new(env!("CARGO_TARGET_TMPDIR")).join("drone-onto-mechanic.json");
+    let file = codex_ingest::pcg_import::run(&dir, &out, &repo_root()).expect("the drone file imports");
+    assert_eq!(file.character_input.chosen.class_levels[0].class_id, "core:class:mechanic");
+    assert!(file.character_input.chosen.selected_choices.iter().any(|c| c.choice_set_id == "core:companion_mod:drone"));
 }

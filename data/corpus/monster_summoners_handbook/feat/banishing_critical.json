@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Banishing Critical",
+    "category": "Combat",
+    "name": "Banishing Critical",
+    "description": "Your familiarity with summoning creatures has taught you how to send them away with a well-timed strike. When you confirm a critical hit against a target while using Arcane Strike or with a weapon enhanced by your arcane pool, if the target was summoned by a spell you identified using a Spellcraft check, it must succeed at a Will save (DC ) or be sent back to its home plane as per the dismissal spell.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Arcane Strike,Disruptive",
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Magus Arcane Pool",
+      "PRESKILL:1,Spellcraft=8",
+      "PRETEXT:Arcane Strike or Disruptive; Spellcraft 8 ranks; arcane pool class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 8,
+    "record_key": "Banishing Critical"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

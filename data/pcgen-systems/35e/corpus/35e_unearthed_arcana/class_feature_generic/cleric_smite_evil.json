@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Cleric ~ Smite Evil",
+    "name": "Smite Evil Cleric",
+    "description": "Some clerics prefer to be champions of good (or evil), standing at the forefront of the battle against the enemy. Gain: Smite evil, if the cleric would normally channel positive energy, or smite good, if the cleric would normally channel negative energy (as paladin); aura of courage (as paladin). Lose: Turn undead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric ~ Smite Evil"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Cleric"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "ACF"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF.ClericTurnUndead"
+      },
+      {
+        "key": "DESC",
+        "value": "Some clerics prefer to be champions of good (or evil), standing at the forefront of the battle against the enemy. Gain: Smite evil, if the cleric would normally channel positive energy, or smite good, if the cleric would normally channel negative energy (as paladin); aura of courage (as paladin). Lose: Turn undead."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Smite Evil"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilTimes|1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 198,
+    "record_key": "Cleric ~ Smite Evil"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

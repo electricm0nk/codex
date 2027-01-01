@@ -1,0 +1,16 @@
+# CODEX-126 cycle receipt
+
+- **Card ID:** CODEX-126 (found in E6.2 / CODEX-73). **Status:** complete
+- **Change:** `CharacterHubPage.tsx`: the Load list's `onOpenSheet` now calls `setLoadFromSheet(false)`. A character picked on Load ends "Load entered from a sheet", so after Close (back to Load) Cancel reaches the landing screen. Sheet-Open then Cancel without picking still returns to the sheet (unchanged; pinned by the existing `loadCancelTarget` asserts).
+- **Cause check:** `grep -n 'setLoadFromSheet' apps/desktop/src/characterHub/CharacterHubPage.tsx` showed `true` set on the three sheets' Open and `false` only on the landing's Load; the Load list's pick never cleared it. One fix point covers the Pathfinder, Starfinder and Cyberpunk sheets.
+- **Test:** `apps/desktop/src/characterHub/hubNavigation.test.ts`, new assert "opening a character from the Load list clears the entered-from-sheet mark" (a source-shape assert, like its neighbours).
+  - RED (test-01, before the fix): `Error: opening a character from the Load list clears the entered-from-sheet mark: expected true, got false`.
+  - GREEN (test-01, after): `PASS src/characterHub/hubNavigation.test.ts`, 1/1 via `npm test -- hubNavigation CharacterHubPage`.
+  - Type check `npx tsc --noEmit -p .` on test-01 at 152daf5e77: exit 0 (before the test-only follow-up commit).
+- **Smoke rows (running app built from this tree at 36ac8e193a; run on this box, because test-02 was held and test-01 held another lane's live app from `stc49-E6.2`):** `RUN_DESKTOP_AGENT=e126d node scripts/ui-smoke/run.mjs --only sheet-market-starfinder-open,sheet-market-starfinder-buy,sheet-market-starfinder-sell,sheet-close-then-cancel-reaches-landing` -> 4/4 green (`awk '/^(PASS|FAIL|BLOCKED)/' ~/smoke-e126d.log`). Before the fix: `-buy` BLOCKED (reset loop) and the new row red at 0604c18ea5. Evidence `~/smoke-e126d`. Real store untouched (sha256 equal).
+  - Attempts that are not product results: e126 and e126b on test-01 reused another agent's live app (E6.2 tree, without this fix) and stalled on the command channel; e126c local had no `node_modules` (`npm error could not determine executable to run`).
+- **Re-pins:** no row text changed (the landing is the correct screen the rows already expect). Only the row note "Red until that holds" was reworded in `spec.json` and `docs/testing/ui-smoke-inventory.md`.
+- **Audits (vs origin/tranche-49 for scope):** bundle-tag leak and no-stub greps print nothing; name guard on the card diff (`git diff origin/tranche-49...`): 0 hits. Against develop the guard shows 5 hits at stdin 6312..7988 that come from earlier tranche-49 commits, not this card. Write scope: CharacterHubPage.tsx, hubNavigation.test.ts, spec.json, ui-smoke-inventory.md (`hubNavigation.ts` needed no change). No new test file, so no inventory row change.
+- **YouTrack:** Done (read back). **Found cards:** none.
+- **Smoke rows this change breaks or needs:** none broken; `sheet-close-then-cancel-reaches-landing` and the 3 Starfinder market rows are green for E6.2's one full run.
+- **Does not cover:** the unit assert checks source shape, not a rendered page; behaviour is proven by smoke on the Starfinder sheet only. The Pathfinder and Cyberpunk sheets share the same Load-list path but were not driven. No full smoke, no full suites (AGENTS.md rule 10; PR check and E6.2 own them).

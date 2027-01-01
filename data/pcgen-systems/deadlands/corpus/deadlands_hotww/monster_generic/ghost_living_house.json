@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:47Z",
+  "data": {
+    "key": "Ghost (Living House)",
+    "name": "Ghost (Living House)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "C"
+      },
+      {
+        "key": "REACH",
+        "value": "25"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|18"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|6"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Thrown Items (Blunt),Weapon.Natural.Ranged.Bludgeoning,*5,1d3|Thrown Items (Sharp),Weapon.Natural.Ranged.Piercing.Slashing,*5,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Thrown items(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Climate control(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Memory fog(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Dominion(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Night terrors"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Aberration:37"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Aberration"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "38,74"
+      },
+      {
+        "key": "CR",
+        "value": "34"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "KIT",
+        "value": "1|CE"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/horrors_o_the_weird_west/hotwwracesg.lst",
+    "sha256": "e30de8470074a939c7387e9f2bf7182b018dbe478a8c41eca987240df1feb864",
+    "line": 11,
+    "record_key": "Ghost (Living House)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

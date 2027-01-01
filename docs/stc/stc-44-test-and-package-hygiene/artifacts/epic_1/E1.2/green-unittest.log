@@ -1,0 +1,24 @@
+test_config_links_linux_with_mold (scripts.tests.test_fast_linker.FastLinker.test_config_links_linux_with_mold) ... ok
+test_every_linux_cargo_job_installs_mold_or_opts_out (scripts.tests.test_fast_linker.FastLinker.test_every_linux_cargo_job_installs_mold_or_opts_out) ... ok
+test_macos_and_windows_jobs_unchanged (scripts.tests.test_fast_linker.FastLinker.test_macos_and_windows_jobs_unchanged) ... ok
+test_mold_is_set_for_the_linux_target_only (scripts.tests.test_fast_linker.FastLinker.test_mold_is_set_for_the_linux_target_only) ... ok
+test_ci_sets_the_three_profile_values (scripts.tests.test_local_test_profile.LocalTestProfile.test_ci_sets_the_three_profile_values) ... ok
+test_no_nearer_config_overrides_the_desktop_workspace (scripts.tests.test_local_test_profile.LocalTestProfile.test_no_nearer_config_overrides_the_desktop_workspace) ... ok
+test_root_cargo_config_matches_ci (scripts.tests.test_local_test_profile.LocalTestProfile.test_root_cargo_config_matches_ci) ... ok
+test_an_empty_listing_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_an_empty_listing_runs_the_sweep) ... ok
+test_any_other_file_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_any_other_file_runs_the_sweep) ... ok
+test_docs_and_markdown_only_skip_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_docs_and_markdown_only_skip_the_sweep) ... ok
+test_the_api_file_cap_runs_the_sweep (scripts.tests.test_pr_tests_workflow.Classify.test_the_api_file_cap_runs_the_sweep) ... ok
+test_a_failed_classifier_fails_the_check (scripts.tests.test_pr_tests_workflow.Report.test_a_failed_classifier_fails_the_check) ... ok
+test_code_pr_passes_only_when_both_sweeps_pass (scripts.tests.test_pr_tests_workflow.Report.test_code_pr_passes_only_when_both_sweeps_pass) ... ok
+test_docs_only_pr_passes_with_both_sweeps_skipped (scripts.tests.test_pr_tests_workflow.Report.test_docs_only_pr_passes_with_both_sweeps_skipped) ... ok
+test_each_job_runs_its_slow_tier_after_its_sweep (scripts.tests.test_pr_tests_workflow.Shape.test_each_job_runs_its_slow_tier_after_its_sweep) ... ok
+test_every_pr_checks_the_test_inventory_before_any_sweep (scripts.tests.test_pr_tests_workflow.Shape.test_every_pr_checks_the_test_inventory_before_any_sweep) ... ok
+test_frontend_steps_stay_in_the_pr_check (scripts.tests.test_pr_tests_workflow.Shape.test_frontend_steps_stay_in_the_pr_check) ... ok
+test_report_job_always_runs_and_keeps_the_check_name (scripts.tests.test_pr_tests_workflow.Shape.test_report_job_always_runs_and_keeps_the_check_name) ... ok
+test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier (scripts.tests.test_pr_tests_workflow.Shape.test_root_and_desktop_are_separate_jobs_that_wait_only_for_the_classifier) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.491s
+
+OK

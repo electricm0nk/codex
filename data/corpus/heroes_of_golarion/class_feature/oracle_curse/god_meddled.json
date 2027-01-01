@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Oracle Curse ~ God-Meddled",
+    "name": "God-Meddled",
+    "class": "Oracle",
+    "description": "The isle of Iblydos is populated and watched over by hero-gods, some of whom are known for entangling mortals in their own affairs. The godsâ€™ interference in your life has left you with strange, unpredictable powers dependent on divine whim. Bizarre side effects occur whenever you are affected by a spell from a divine casterâ€\"for better or for worse. Once per round, when a creature casts a divine spell including you as a target, roll 1d20 and consult the table below. The effect resulting from this roll begins at the end of that enemyâ€™s turn. This effect targets only you, even if other creatures were included as targets of the triggering spell.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Oracle Curse ~ God-Meddled"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleCurse"
+      },
+      {
+        "key": "DESC",
+        "value": "The isle of Iblydos is populated and watched over by hero-gods, some of whom are known for entangling mortals in their own affairs. The godsâ€™ interference in your life has left you with strange, unpredictable powers dependent on divine whim. Bizarre side effects occur whenever you are affected by a spell from a divine casterâ€\"for better or for worse. Once per round, when a creature casts a divine spell including you as a target, roll 1d20 and consult the table below. The effect resulting from this roll begins at the end of that enemyâ€™s turn. This effect targets only you, even if other creatures were included as targets of the triggering spell."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Oracle Curse ~ God-Meddled ~ Hide Table"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 competence bonus on saving throws to resist divine spells.|PREVARGTEQ:OracleCurseLVL,5"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 competence bonus on saving throws to resist divine spells.|PREMULT:2,[PREVARGTEQ:OracleCurseLVL,5],[PREVARLT:OracleCurseLVL,15]"
+      },
+      {
+        "key": "DESC",
+        "value": "You become immune to the confused condition.|PREVARGTEQ:OracleCurseLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 competence bonus on saving throws to resist mind-affecting effects.|PREVARGTEQ:OracleCurseLVL,15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 competence bonus on saving throws to resist divine spells, +4 competence bonus on saving throws to resist mind-affecting effects.|PREVARGTEQ:OracleCurseLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; &nl; 1. You provoke an attack of opportunity from one enemy adjacent to you. If no enemy is adjacent, the closest enemy can move its full movement speed in your direction as a free action. If multiple enemies qualify, the GM determines which creature attacks or moves. This movement does not trigger attacks of opportunity.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 2-3. Your movement speed is halved for 1 round.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 4-5. You are deafened for 1 round.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 6-7. You are knocked prone.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 8-10. You shrink by one size category for 1 round, as reduce person.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 11-13. You grow by one size category for 1 round, as enlarge person.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 14-15. Your caster level is treated as 1 higher for the purpose of spell durations for 1 round.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 16-17. Creatures in squares adjacent to you are pushed 10 feet away from the space you occupy.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 18-19. You are able to understand all languages for 1 round.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; 20. You gain the benefits of haste for 1 round.|PREVARNEQ:HideGodMeddledCurseTable,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 221,
+    "record_key": "Oracle Curse ~ God-Meddled"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

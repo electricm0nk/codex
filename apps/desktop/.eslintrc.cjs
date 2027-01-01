@@ -33,13 +33,13 @@ module.exports = {
         selector:
           "CallExpression[callee.name='fetch'][arguments.0.type='Literal'][arguments.0.value=/(^https?:\\/\\/(api\\.)?github\\.com\\/repos\\/|\\/releases)/i]",
         message:
-          'SD-16 AV-UI-7: the shell must not call fetch() against api.github.com/repos or /releases. Discovery goes through the protected update-index branch.',
+          'The shell must not call fetch() against api.github.com/repos or /releases. Discovery goes through the protected update-index branch.',
       },
       {
         selector:
           "CallExpression[callee.name='fetch'][arguments.0.type='TemplateLiteral'][arguments.0.quasis.0.value.raw=/(^https?:\\/\\/(api\\.)?github\\.com\\/repos\\/|\\/releases)/i]",
         message:
-          'SD-16 AV-UI-7: the shell must not call fetch() against api.github.com/repos or /releases. Discovery goes through the protected update-index branch.',
+          'The shell must not call fetch() against api.github.com/repos or /releases. Discovery goes through the protected update-index branch.',
       },
     ],
   },

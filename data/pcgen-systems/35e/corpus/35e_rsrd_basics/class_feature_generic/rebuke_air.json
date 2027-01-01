@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Rebuke Air",
+    "name": "Rebuke Air",
+    "description": "%1/day (Rebuke level %2) (Rebuke damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialAttack.Turning.Rebuke.TurnAir.RebukeAir"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeTimesAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeLevelAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDiceAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDieSizeAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeDamagePlusAir|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RebukeCheckAir|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (Rebuke level %2) (Rebuke damage %3d%4+%5)|RebukeTimesAir|RebukeLevelAir|RebukeDiceAir|RebukeDieSizeAir|RebukeDamagePlusAir"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeTimesAir|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeLevelAir|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDiceAir|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDieSizeAir|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeDamagePlusAir|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RebukeCheckAir|TurnCheckBase"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Air"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|RebukeTimesAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|RebukeLevelAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|RebukeDiceAir|RebukeDieSizeAir|RebukeDamagePlusAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|RebukeCheckAir"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Air creatures with total hit dice up to %1.|RebukeLevelAir/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 186,
+    "record_key": "Rebuke Air"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

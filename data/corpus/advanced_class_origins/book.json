@@ -1,0 +1,243 @@
+{
+  "campaign": "Advanced Class Origins",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "advanced_class_origins",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_origins:ability:crown_of_the_world"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 228,
+      "pcgen": 228
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 37,
+      "pcgen": 37
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_origins:feat:daggermark_lore"
+        ]
+      },
+      "held": 14,
+      "pcgen": 15
+    },
+    "language": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_origins:language:erutaki"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "template": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_origins:template:regional_affinity_crown_of_the_world"
+        ]
+      },
+      "held": 0,
+      "pcgen": 1
+    },
+    "trait": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "advanced_class_origins:trait:trait_absalom_bouncer",
+          "advanced_class_origins:trait:trait_analytical",
+          "advanced_class_origins:trait:trait_bekyar_slave_maestro",
+          "advanced_class_origins:trait:trait_cultist_lineage",
+          "advanced_class_origins:trait:trait_erutaki_sky_reader",
+          "advanced_class_origins:trait:trait_failed_aspirant",
+          "advanced_class_origins:trait:trait_fangwood_insurgent",
+          "advanced_class_origins:trait:trait_greenskin_stalker",
+          "advanced_class_origins:trait:trait_hellknight_devotion",
+          "advanced_class_origins:trait:trait_lastwall_defender",
+          "advanced_class_origins:trait:trait_lepidstadt_scar",
+          "advanced_class_origins:trait:trait_lichblood",
+          "advanced_class_origins:trait:trait_lion_s_audacity",
+          "advanced_class_origins:trait:trait_nexian_corpse_hunter",
+          "advanced_class_origins:trait:trait_scion_of_the_shory",
+          "advanced_class_origins:trait:trait_scourge_of_the_seas",
+          "advanced_class_origins:trait:trait_screaming_leap",
+          "advanced_class_origins:trait:trait_shadow_shaman",
+          "advanced_class_origins:trait:trait_shoanti_spirit_singer",
+          "advanced_class_origins:trait:trait_wild_wanderer"
+        ]
+      },
+      "held": 0,
+      "pcgen": 20
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "isogl": true,
+    "records_processed": 295,
+    "records_redacted": 32,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Inner Sea World Guide",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_world_guide",
+      "status": "held:inner_sea_world_guide"
+    },
+    {
+      "campaign": "Inner Sea Gods",
+      "path": "pathfinder/paizo/campaign_setting/inner_sea_gods",
+      "status": "held:inner_sea_gods"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/advanced_class_origins",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 32,
+        "date": "2014-10"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 1,
+        "module": "advanced_class_origins"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 28,
+        "file": "aco_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 22,
+        "code": "ACO"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 35
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 35
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 11
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 35,
+        "code": "ACO"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 35
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 32
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 26,
+        "variant": "AdvancedClassOrigins"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 23
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 16
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 26
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 44,
+        "variant": "AdvancedClassOrigins"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 44,
+        "variant": "AdvancedClassOrigins"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 44,
+        "comment": [
+          "    /// Advanced Class Origins, a Player Companion book added through the one book table. Its",
+          "    /// feats come through `feat_gap_tables`, its spells through",
+          "    /// `rules_catalog::advanced_class_origins::spell_list`."
+        ],
+        "variant": "AdvancedClassOrigins"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 16,
+        "code": "ACO"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 26,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Advanced Class Origins",
+        "lst_rel": "pathfinder/paizo/player_companion/advanced_class_origins/aco_spells.lst",
+        "spell_id": "advanced_class_origins",
+        "table_id": "advanced_class_origins/spell_list/SPELL_LIST"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

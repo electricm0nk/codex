@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "AK-101 w/GP-30 GL (5.56mm/40mm assault rifle)",
+    "name": "AK-101 w/GP-30 GL (5.56mm/40mm assault rifle)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|AK-101 w/GP-30 GL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Assault.GrenadeLauncher.Container.Ballistic.Military.Automatic.Semiauto.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=30"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "8"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "80"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 30,integrated GP-30 GL,Mil(+3), see text"
+      },
+      {
+        "key": "AUTO",
+        "value": "EQUIP|GP-30 40mm GL (40mm grenade launcher)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S,A"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_rifles.lst",
+    "sha256": "f3b8aefdf0f9c06361e4071101816e0f2cf2a779662ff47535af69109bdb91bd",
+    "line": 262,
+    "record_key": "AK-101 w/GP-30 GL (5.56mm/40mm assault rifle)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

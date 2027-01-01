@@ -1,0 +1,1 @@
+{"var":"vafd89aa7f1a0010a","label":"Mythic Impervious Body Bonded Mount","declared_by":["mythic_adventures:ability:impervious_companion_bonded_mount"],"contributions":[{"rule_id":"mythic_adventures:ability:impervious_companion_bonded_mount","expr":{"Const":1},"when":"Always"}],"provenance":{}}

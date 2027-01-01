@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Whispering Wind",
+    "name": "Whispering Wind",
+    "description": "You send a message or sound on the wind to a designated spot. The Whispering Wind travels to a specific location within range that is familiar to you, provided that it can find a way to the location. A Whispering Wind is as gentle and unnoticed as a zephyr until it reaches the location. It then delivers its whisper-quiet message or other sound. Note that the message is delivered regardless of whether anyone is present to hear it. The Wind then dissipates. You can prepare the spell to bear a message of no more than twenty-five words, cause the spell to deliver other sounds for 1 round, or merely have the Whispering Wind seem to be a faint stirring of the air. You can likewise cause the Whispering Wind to move as slowly as one mile per hour or as quickly as one mile per ten minutes. When the spell reaches its objective, it swirls and remains in place until the message is delivered.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=3"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "1 mile per level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Chosen location"
+      },
+      {
+        "key": "DURATION",
+        "value": "No more than 1 hour per level or until discharged (destination is reached)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "You send a message or sound on the wind to a designated spot. The Whispering Wind travels to a specific location within range that is familiar to you, provided that it can find a way to the location. A Whispering Wind is as gentle and unnoticed as a zephyr until it reaches the location. It then delivers its whisper-quiet message or other sound. Note that the message is delivered regardless of whether anyone is present to hear it. The Wind then dissipates. You can prepare the spell to bear a message of no more than twenty-five words, cause the spell to deliver other sounds for 1 round, or merely have the Whispering Wind seem to be a faint stirring of the air. You can likewise cause the Whispering Wind to move as slowly as one mile per hour or as quickly as one mile per ten minutes. When the spell reaches its objective, it swirls and remains in place until the message is delivered."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 214,
+    "record_key": "Whispering Wind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

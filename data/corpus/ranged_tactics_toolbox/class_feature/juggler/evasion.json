@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Juggler ~ Evasion",
+    "name": "Evasion",
+    "class": "Bard",
+    "description": "At 2nd level, a juggler gains evasion, as the rogue class feature of the same name. At 12th level, he gains improved evasion, as the rogue advanced talent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Juggler ~ Evasion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Bard Class Feature.SpecialQuality.Extraordinary.BardWellVersed.BardSoothingPerformance"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, a juggler gains evasion, as the rogue class feature of the same name. At 12th level, he gains improved evasion, as the rogue advanced talent."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_abilities_class.lst",
+    "sha256": "ca65a64845120d31eed72abc6388ac5321e0a4ee7bc5fa28bc96c8cb744cb89b",
+    "line": 53,
+    "record_key": "Juggler ~ Evasion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

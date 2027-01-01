@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Solar Mystery ~ Sungazer",
+    "name": "Sungazer",
+    "class": "Inquisitor",
+    "description": "You can study the sun and gaze upon any place its light touches. You can use clairaudience/clairvoyance as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|!PRECLASS:1,Inquisitor=10 You can use scrying as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15 You can use greater scrying as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|PRECLASS:1,Inquisitor=15 You can sungaze for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|InquisitorLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Solar Mystery ~ Sungazer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterSolarRevelation.SpecialQuality.Spelllike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can study the sun and gaze upon any place its light touches."
+      },
+      {
+        "key": "DESC",
+        "value": " You can use clairaudience/clairvoyance as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|!PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use scrying as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|PRECLASS:1,Inquisitor=10|!PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use greater scrying as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight.|PRECLASS:1,Inquisitor=15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can sungaze for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 527,
+    "record_key": "Ravener Hunter ~ Solar Mystery ~ Sungazer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

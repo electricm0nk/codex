@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Vengeance",
+    "name": "Vengeance",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, when the cleric takes damage from a melee strike he may immediately take a single attack at his highest base attack bonus against the creature that struck him. That creature must stand within the cleric's threatened area, and he must have a weapon readied in his hand, unless he chooses to take an unarmed attack. If the cleric has the Quick Draw feat, he may draw a weapon and attack using this power."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Vengeance=1|Cause Fear|Vengeance=2|Spiritual Weapon|Vengeance=3|Bestow Curse|Vengeance=4|Divine Power|Vengeance=5|Mark of Justice|Vengeance=6|Animate Objects|Vengeance=7|Forcecage|Vengeance=8|Discern Location|Vengeance=9|Storm of Vengeance"
+      }
+    ],
+    "description": "Once per day, when the cleric takes damage from a melee strike he may immediately take a single attack at his highest base attack bonus against the creature that struck him. That creature must stand within the cleric's threatened area, and he must have a weapon readied in his hand, unless he chooses to take an unarmed attack. If the cleric has the Quick Draw feat, he may draw a weapon and attack using this power."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 40,
+    "record_key": "Vengeance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

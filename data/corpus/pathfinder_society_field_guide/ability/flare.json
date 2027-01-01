@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-22T23:34:18Z",
+  "data": {
+    "key": "Flare ~ Sunrod Trick",
+    "name": "Flare",
+    "description": "As a standard action, you can expend the remaining life of a sunrod (lit or unlit) in an instant. Sighted reatures within a 20-foot-radius burst of the sunrod must succeed at a DC 15 Fortitude save or be dazzled for 2d4 rounds. Creatures with light sensitivity or light blindness receive a −2 penalty on their saving throws. Alternatively, as a full-round action, you can strike a creature with the sunrod or throw the sunrod as a ranged attack with a range increment of 10 feet. When it strikes a hard surface, it flares as describe above. Since you don't have to hit a specific target, you can simply aim at the corner of particular 5-foot square. Treat the target corner as AC 5. If a creature is struck by the sunrod and fails its Fortitude save, it is blinded for the first round of its dazzled condition.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Flare ~ Sunrod Trick"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can expend the remaining life of a sunrod (lit or unlit) in an instant. Sighted reatures within a 20-foot-radius burst of the sunrod must succeed at a DC 15 Fortitude save or be dazzled for 2d4 rounds. Creatures with light sensitivity or light blindness receive a −2 penalty on their saving throws. Alternatively, as a full-round action, you can strike a creature with the sunrod or throw the sunrod as a ranged attack with a range increment of 10 feet. When it strikes a hard surface, it flares as describe above. Since you don't have to hit a specific target, you can simply aim at the corner of particular 5-foot square. Treat the target corner as AC 5. If a creature is struck by the sunrod and fails its Fortitude save, it is blinded for the first round of its dazzled condition."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_abilities.lst",
+    "sha256": "eb5605262ac0b0542e53ee043847e553bf0335cca1e81d9e5f9022af9d90e390",
+    "line": 41,
+    "record_key": "Flare ~ Sunrod Trick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

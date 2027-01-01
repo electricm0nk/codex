@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Good Impression",
+    "name": "Good Impression",
+    "description": "You have the gift of gab that can convince people that you know what you're talking about (even when you don't). Before attempting a Bluff check, you may first use this feat to try to improve your chances of success. Make a check against your Reputation, opposed by the appropriate Knowledge check. If the target does not have any ranks in the appropriate Knowledge skill, it is instead opposed by an Intelligence check. If you are successfull, you gain a +4 circumstance Bonus to your Bluff check.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.ConArtist.Fixer.OpinionMaker"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You have the gift of gab that can convince people that you know what you're talking about (even when you don't). Before attempting a Bluff check, you may first use this feat to try to improve your chances of success. Make a check against your Reputation, opposed by the appropriate Knowledge check. If the target does not have any ranks in the appropriate Knowledge skill, it is instead opposed by an Intelligence check. If you are successfull, you gain a +4 circumstance Bonus to your Bluff check."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.56"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 20,
+    "record_key": "Good Impression"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

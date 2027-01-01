@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Skeptic ~ Suspect Hoax",
+    "name": "Suspect Hoax",
+    "class": "Investigator",
+    "description": "Regardless of the actual situation at hand, a skeptic naturally suspects that trickery or hoaxing is at hand. This mindset helps to set the skeptic at ease even when confronted by the most terrifying of situations, be the source of that fear mundane or legitimately supernatural. A skeptic gains a +%1 insight bonus on saving throws against spells and spell-like abilities used to falsely create the impression of a supernatural presence, as well as a +%1 insight bonus on saving throws caused by the effects of actual haunts or incorporeal undead.|1+(InvestigatorLVL>=5)+(InvestigatorLVL>=8) A skeptic is immune to fear effects.|PRECLASS:1,Investigator=11",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skeptic ~ Suspect Hoax"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Investigator Class Feature.SkepticClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Regardless of the actual situation at hand, a skeptic naturally suspects that trickery or hoaxing is at hand. This mindset helps to set the skeptic at ease even when confronted by the most terrifying of situations, be the source of that fear mundane or legitimately supernatural. A skeptic gains a +%1 insight bonus on saving throws against spells and spell-like abilities used to falsely create the impression of a supernatural presence, as well as a +%1 insight bonus on saving throws caused by the effects of actual haunts or incorporeal undead.|1+(InvestigatorLVL>=5)+(InvestigatorLVL>=8)"
+      },
+      {
+        "key": "DESC",
+        "value": "A skeptic is immune to fear effects.|PRECLASS:1,Investigator=11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Immunity to Fear|PRECLASS:1,Investigator=11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 68,
+    "record_key": "Skeptic ~ Suspect Hoax"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

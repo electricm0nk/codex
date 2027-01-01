@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "second_darkness_ap14/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "second_darkness_ap14",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Interplanetary Teleport",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 9,
+      "description": "This spell functions as teleport, save that there is truly no range limit and you do not need to have seen your destination."
+    },
+    {
+      "key": "Drunkard's Breath",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": 2,
+      "description": "This spell emanates from your mouth and functions like stinking cloud"
+    }
+  ]
+}

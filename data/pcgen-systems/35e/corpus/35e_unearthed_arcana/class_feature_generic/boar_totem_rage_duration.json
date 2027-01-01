@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Boar Totem ~ Rage Duration",
+    "name": "Rage Duration",
+    "description": "At 3rd level and higher, a boar-totem barbarian's rage lasts for 2 rounds longer than normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boar Totem ~ Rage Duration"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.BarbarianClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level and higher, a boar-totem barbarian's rage lasts for 2 rounds longer than normal."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageDuration|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 27,
+    "record_key": "Boar Totem ~ Rage Duration"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

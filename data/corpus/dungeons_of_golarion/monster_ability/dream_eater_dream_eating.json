@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Dream Eater ~ Dream Eating",
+    "delivery": "Supernatural",
+    "description": "As a full-round action that provokes attacks of opportunity, a dream eater can consume a creature's subconscious dreams if the victim fails to resist with a Will save (DC %1). A sleeping victim takes a -2 penalty on saving throws against this ability, but automatically wakens if the save is successful. On a failed save, the victim takes 1d4 points of Charisma damage, and the dream eater gains a number of psychic points equal to the Charisma drained, to a maximum amount of %2 psychic points.",
+    "description_variables": [
+      "10+HD/2+CHA",
+      "HD"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dungeons_of_pi:monster_ability:dream_eater_dream_eating",
+    "name": "Dream Eating",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.42",
+    "traits": [
+      "DreamEater"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 8,
+    "record_key": "Dream Eater ~ Dream Eating"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

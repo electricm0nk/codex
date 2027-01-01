@@ -1,0 +1,206 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Gunslinger",
+    "name": "Gunslinger",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.173"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL-1)/2+1"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Gns"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 76,
+        "head": "CLASS:Gunslinger",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Personal Firearms Proficiency,Quick Draw"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Sleight of Hand=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "CLASS:Gunslinger",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Escape Artist|Intimidate|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Move Silently|Profession|Read/Write Language|Ride|Sleight of Hand|SPEAK LANGUAGE|Spot|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Greased Lightning"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|INITIATIVE|(CL-1)/2+1"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Close Combat Shot"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Lightning Shot"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Steel-Eyed"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Greater Weapon Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gunslinger Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Bullseye"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_advanced.lst",
+    "sha256": "fc6f0bddb4d0e82e55059ce96addec37abbc71e64c8fd557d43e363c7c0a197b",
+    "line": 74,
+    "record_key": "Gunslinger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

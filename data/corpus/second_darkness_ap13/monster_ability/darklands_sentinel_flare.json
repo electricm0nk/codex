@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:51Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Darklands Sentinel Flare",
+    "delivery": "Supernatural",
+    "description": "DC %1 Fortitude save or be dazzled for 1d6 rounds",
+    "description_variables": [
+      "11+CON"
+    ],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap13:monster_ability:darklands_sentinel_flare",
+    "name": "Darklands Sentinel Flare",
+    "owners": [
+      "second_darkness_ap13:monster:darklands_sentinel"
+    ],
+    "rename": null,
+    "source_page": "p.80",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap13/ap13_abilities_race.lst",
+    "sha256": "ccb0f846b77b21e4c586a8d5f9b01df3a0fa24aa40cff7b1120021058645d9af",
+    "line": 6,
+    "record_key": "Darklands Sentinel Flare"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

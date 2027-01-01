@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "FirstMothersFangCombatFeat"
+    ],
+    "key": "Archon Justice",
+    "category": "Combat",
+    "name": "Archon Justice",
+    "description": "Your righteous indignation knows no bounds, and foes that attack your companions soon learn the error of their foolish ways. Your righteous indignation knows no bounds, and foes that attack your companions soon learn the error of their foolish ways. You no longer take a penalty to AC for using Archon Style to grant nearby allies a bonus to AC against a single opponent, and you can spend a swift action instead of a move action to use this ability.  Whenever you take damage from using Archon Diversion to divert an opponent's attack toward yourself, any allies threatening your opponent can make an attack of opportunity against the diverted opponent.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:4,CATEGORY=FEAT,Archon Diversion,Archon Style,Combat Expertise,Improved Unarmed Strike],[PREMULT:1,[PRETOTALAB:8],[PREVARGTEQ:MonkFeatQualify,7]]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_feats.lst",
+    "sha256": "6adb6498049441bfbcfe0be0b218ba14bd03abfe2016ac11ad4792d4de4fccce",
+    "line": 10,
+    "record_key": "Archon Justice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

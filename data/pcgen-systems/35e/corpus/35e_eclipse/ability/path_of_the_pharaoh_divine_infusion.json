@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of the Pharaoh ~ Divine Infusion",
+    "name": "Path of the Pharaoh / Divine Infusion",
+    "description": "(+6 CP, requires Creation). Every level after taking this ability, you gain a number of CP equal to your (Cha Mod). This is good. However, the Game Master allocates these points to conform to your followers' beliefs, tales, and ideas about you. While rarely a bad thing overall, the character often gets points in abilities he or she doesn't use or has little interest in, general attribute enhancements, strange relics, and weird minions. Much of it is likely to wind up in Endowment, below.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of the Pharaoh ~ Divine Infusion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Dominion_4i"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Dominion.PathOfThePharaoh"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of the Pharaoh ~ Creation"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Creation). Every level after taking this ability, you gain a number of CP equal to your (Cha Mod). This is good. However, the Game Master allocates these points to conform to your followers' beliefs, tales, and ideas about you. While rarely a bad thing overall, the character often gets points in abilities he or she doesn't use or has little interest in, general attribute enhancements, strange relics, and weird minions. Much of it is likely to wind up in Endowment, below."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 239,
+    "record_key": "Path of the Pharaoh ~ Divine Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

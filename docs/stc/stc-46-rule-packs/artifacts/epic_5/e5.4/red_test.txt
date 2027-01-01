@@ -1,0 +1,20 @@
+cat: write error: No space left on device
+run_tests.sh: could not send the tree to guest test-02; running here
+run_tests.sh: running here (test-01 held, test-02 sync failed)
+error[E0425]: cannot find value `NO_KEY_STORE` in this scope
+error[E0425]: cannot find value `NO_KEY_STORE` in this scope
+error[E0425]: cannot find function `latest_release_with` in module `github`
+error[E0425]: cannot find value `KEY_REFUSED` in module `github`
+error[E0425]: cannot find function `latest_release` in module `github`
+error[E0425]: cannot find value `KEY_REFUSED` in module `github`
+error[E0425]: cannot find function `latest_release_with` in module `github`
+error[E0425]: cannot find function `store_key` in this scope
+error[E0425]: cannot find function `read_key` in this scope
+error[E0425]: cannot find function `delete_key` in this scope
+error[E0425]: cannot find function `read_key` in this scope
+error[E0425]: cannot find function `delete_key` in this scope
+error[E0425]: cannot find function `read_key` in this scope
+error[E0425]: cannot find function `store_key` in this scope
+error[E0425]: cannot find function `store_key` in this scope
+error[E0425]: cannot find function `delete_key` in this scope
+error: could not compile `codex-desktop` (bin "codex-desktop" test) due to 16 previous errors; 1 warning emitted

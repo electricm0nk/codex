@@ -1,0 +1,34 @@
+run_tests.sh: running on guest test-01 at 19fca7436f916ca213625cc788b1d9fafbb379eb plus the uncommitted tree
+    Finished `test` profile [optimized] target(s) in 0.06s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/codex_pack-13e59977cc1232e9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/read.rs (/home/ubuntu/cargo-target/stc46-checker/debug/deps/read-069fed052c19b94a)
+
+running 14 tests
+test read_refuses_a_file_over_the_pack_limit ... ok
+test read_refuses_a_member_missing_from_the_sha_list_and_a_listed_name_that_is_absent ... ok
+test read_accepts_a_good_pack_and_returns_every_member ... ok
+test read_refuses_a_member_path_with_a_leading_slash ... ok
+test read_refuses_a_member_name_given_twice ... ok
+test read_refuses_a_member_whose_sha_does_not_match_the_list ... ok
+test read_refuses_a_member_path_with_a_parent_step ... ok
+test read_refuses_a_pack_without_a_sha_list_or_with_a_malformed_line ... ok
+test read_refuses_a_png_whose_bytes_are_not_png ... ok
+test read_refuses_a_symbolic_link_and_a_hard_link ... ok
+test read_refuses_a_script_member ... ok
+test read_refuses_bytes_that_are_not_a_gzip_tar ... ok
+test read_refuses_an_image_over_the_image_limit ... ok
+test read_refuses_contents_that_unpack_past_the_pack_limit ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+
+   Doc-tests codex_pack
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

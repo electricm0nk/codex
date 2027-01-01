@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager ~ Bonus Feats",
+    "name": "Bonus Feats",
+    "class": "Bloodrager",
+    "description": "At 6th level and every 3 bloodrager levels thereafter, an id rager can select one of the following feats as a bonus feat: Combat Casting, Empath (OA), Extra Rage, Intuitive Spell (OA), Logical Spell (OA), Psychic Combatant (OA), Psychic Defender (OA), Psychic Healing (OA), Psychic Maestro (OA), Psychic Virtuoso (OA), Raging Concentration (ACG), Spell Focus, or Spell Penetration.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager ~ Bonus Feats"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Features.IdRagerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "At 6th level and every 3 bloodrager levels thereafter, an id rager can select one of the following feats as a bonus feat: Combat Casting, Empath (OA), Extra Rage, Intuitive Spell (OA), Logical Spell (OA), Psychic Combatant (OA), Psychic Defender (OA), Psychic Healing (OA), Psychic Maestro (OA), Psychic Virtuoso (OA), Raging Concentration (ACG), Spell Focus, or Spell Penetration."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Id Rager Bonus Feat|(BloodragerLVL-3)/3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 270,
+    "record_key": "Id Rager ~ Bonus Feats"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

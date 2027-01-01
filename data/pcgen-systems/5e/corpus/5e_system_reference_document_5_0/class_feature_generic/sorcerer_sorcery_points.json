@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Sorcerer ~ Sorcery Points",
+    "name": "Sorcery Points",
+    "description": "You have %1 sorcery points. You can never have more sorcery points than %1 at once. You regain all spent sorcery points when you finish a long rest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer ~ Sorcery Points"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Sorcerer Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcery_Points|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have %1 sorcery points. You can never have more sorcery points than %1 at once. You regain all spent sorcery points when you finish a long rest.|Sorcery_Points"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcery_Points|SorcererLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 782,
+    "record_key": "Sorcerer ~ Sorcery Points"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

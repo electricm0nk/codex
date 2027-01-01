@@ -30,14 +30,10 @@ import sys
 # Paths (operator-overridable via env vars)
 # ---------------------------------------------------------------------------
 
-DEFAULT_STATUS = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_STATUS.md")
 DEFAULT_MAILBOX_GLOB = os.path.expanduser("~/.claude/teams/*/inboxes/*.json")
 DEFAULT_TASK_GLOB = os.path.expanduser("~/.claude/tasks/*/*.json")
 DEFAULT_OUT = os.path.expanduser("~/swarm-observer/dashboard.html")
 DEFAULT_LIVE = os.path.expanduser("~/swarm-observer/SWARM_LIVE.txt")
-DEFAULT_TASKS_SIDECAR = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_TASKS.md")
-DEFAULT_RISKS_DOC = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/risks-and-open-questions.md")
-DEFAULT_REPORT = os.path.expanduser("~/workspace/repos/codex/docs/release/v0.6/SWARM_REPORT.md")
 DEFAULT_USAGE_CACHE = os.path.expanduser("~/swarm-observer/.usage-cache.txt")
 DEFAULT_WEEKLY_CAP = 0
 
@@ -1848,14 +1844,14 @@ def render_live_text(status, task_counts, refreshed,
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Release-swarm observer renderer.")
-    p.add_argument("--status", default=os.environ.get("SWARM_STATUS", DEFAULT_STATUS))
+    p.add_argument("--status", default=os.environ.get("SWARM_STATUS"), required="SWARM_STATUS" not in os.environ)
     p.add_argument("--mailbox-glob", default=os.environ.get("SWARM_MAILBOX_GLOB", DEFAULT_MAILBOX_GLOB))
     p.add_argument("--task-glob", default=os.environ.get("SWARM_TASK_GLOB", DEFAULT_TASK_GLOB))
     p.add_argument("--out", default=os.environ.get("SWARM_OUT", DEFAULT_OUT))
     p.add_argument("--live", default=os.environ.get("SWARM_LIVE", DEFAULT_LIVE))
-    p.add_argument("--tasks-sidecar", default=os.environ.get("SWARM_TASKS_SIDECAR", DEFAULT_TASKS_SIDECAR))
-    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC", DEFAULT_RISKS_DOC))
-    p.add_argument("--report", default=os.environ.get("SWARM_REPORT", DEFAULT_REPORT))
+    p.add_argument("--tasks-sidecar", default=os.environ.get("SWARM_TASKS_SIDECAR"), required="SWARM_TASKS_SIDECAR" not in os.environ)
+    p.add_argument("--risks-doc", default=os.environ.get("SWARM_RISKS_DOC"), required="SWARM_RISKS_DOC" not in os.environ)
+    p.add_argument("--report", default=os.environ.get("SWARM_REPORT"), required="SWARM_REPORT" not in os.environ)
     p.add_argument("--usage-cache", default=os.environ.get("SWARM_USAGE_CACHE", DEFAULT_USAGE_CACHE))
     args = p.parse_args()
 

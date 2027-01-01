@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Arcane Archer ~ Enhance Arrow",
+    "name": "Enhance Arrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Archer ~ Enhance Arrow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Arcane ArcherClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArrowEnhancementBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArrowEnhancementLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1|ArrowEnhancementBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArrowEnhancementBonus|(ArrowEnhancementLVL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArrowEnhancementLVL|ArchaneArcherLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Enhance Arrow +%1|ArrowEnhancementBonus"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "At 1st level, every nonmagical arrow an arcane archer nocks and lets fly becomes magical, gaining a +1 enhancement bonus. Unlike magic weapons created by normal means, the archer need not spend experience points or gold pieces to accomplish this task. However, an archer's magic arrows only function for her. For every two levels the character advances past 1st level in the prestige class, the magic arrows she creates gain +1 greater potency (+1 at 1st level, +2 at 3rd level, +3 at 5th level, +4 at 7th level, and +5 at 9th level)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 623,
+    "record_key": "Arcane Archer ~ Enhance Arrow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

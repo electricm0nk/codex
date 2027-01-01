@@ -1,0 +1,2 @@
+AttributeError: module 'spell_surface_census' has no attribute 'psionic_gap'
+AssertionError: 'E8.9' != 'E8.10'

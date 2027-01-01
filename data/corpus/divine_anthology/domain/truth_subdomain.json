@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Truth Subdomain",
+    "name": "Truth Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Truth Subdomain],[PREVARLT:MadnessDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Truth Subdomain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Truth Subdomain=1|Confusion (Lesser)|Truth Subdomain=2|Touch of Idiocy|Truth Subdomain=3|Wall of Nausea|Truth Subdomain=4|Confusion|Truth Subdomain=5|Contact Other Plane|Truth Subdomain=6|Litany of Madness|Truth Subdomain=7|Insanity|Truth Subdomain=8|Scintillating Pattern|Truth Subdomain=9|Weird"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 17,
+    "record_key": "Truth Subdomain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

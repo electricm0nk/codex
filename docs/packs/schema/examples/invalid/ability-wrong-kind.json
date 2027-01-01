@@ -1,0 +1,15 @@
+{
+  "schema": "kinds/ability.schema.json",
+  "fails_because": {
+    "keyword": "const",
+    "at": "/kind",
+    "reason": "a record in an ability file has kind ability"
+  },
+  "instance": {
+    "kind": "item",
+    "name": "Grit",
+    "abbreviation": "GRT",
+    "range_min": 1,
+    "range_max": 6
+  }
+}

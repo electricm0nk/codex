@@ -1,0 +1,19 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/IRON_GODS_PLAYERS_GUIDE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Technologist",
+      "category": "General",
+      "name": "Technologist",
+      "description": "You are familiar with the basic mechanics of technology. You are considered to be trained in any skill used against a technology-based subject. If the skill in question requires training to use even against non-technological subjects, you must still have ranks in that skill in order to gain the benefit of Technologist. Normal: You treat all skill checks made against technology as if they were untrained skill checks. This may mean that you cannot attempt certain skill checks, even if you possess ranks in the skill in question."
+    }
+  ]
+}

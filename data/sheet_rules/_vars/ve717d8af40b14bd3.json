@@ -1,1 +1,1 @@
-{"var":"ve717d8af40b14bd3","label":"Halfling Slayer Fav Class Bonus","declared_by":[],"contributions":[],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/advanced_class_guide/acg_abilities_race.lst:201"]}}
+{"var":"ve717d8af40b14bd3","label":"Halfling Slayer Fav Class Bonus","declared_by":["advanced_class_guide:race_trait:halfling_favored_class_bonus_dodge_2"],"contributions":[{"rule_id":"advanced_class_guide:race_trait:halfling_favored_class_bonus_dodge_2","expr":{"Const":1},"when":"Always"}],"provenance":{}}

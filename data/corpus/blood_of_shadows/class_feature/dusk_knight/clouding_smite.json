@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dusk Knight ~ Clouding Smite",
+    "name": "Clouding Smite",
+    "class": "Paladin",
+    "description": "A dusk knight's smite impairs her foe's abilities in the dark. When a dusk knight successfully smites a foe, she reduces the target's darkvision by 60 feet for the duration of the smite. If the target has the see in darkness ability, it must succeed at a DC%1 Fortitude save or lose this ability for the duration of the smite.|PaladinLVL/2+10+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dusk Knight ~ Clouding Smite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Dusk Knight Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A dusk knight's smite impairs her foe's abilities in the dark. When a dusk knight successfully smites a foe, she reduces the target's darkvision by 60 feet for the duration of the smite. If the target has the see in darkness ability, it must succeed at a DC%1 Fortitude save or lose this ability for the duration of the smite.|PaladinLVL/2+10+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 113,
+    "record_key": "Dusk Knight ~ Clouding Smite"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

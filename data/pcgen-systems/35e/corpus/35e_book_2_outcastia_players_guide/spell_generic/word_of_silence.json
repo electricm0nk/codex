@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Word of Silence",
+    "name": "Word of Silence",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist,Utter Master=3|Bard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20-ft. radius emanation centered on a creature, object, or point in space"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates; see text or none (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes; see text or no (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.227"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 235,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Elocutionist=3"
+          }
+        ]
+      },
+      {
+        "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells_mod.lst",
+        "line": 908,
+        "raw_tokens": [
+          {
+            "key": "CLASSES",
+            "value": "Utter Master=3"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist,Utter Master=3|Bard=4"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Glamer"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Power"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "20-ft. radius emanation centered on a creature, object, or point in space"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes (D)"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates; see text or none (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes; see text or no (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.227"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Elocutionist=3"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Utter Master=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 139,
+    "record_key": "Word of Silence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Spellcaster Spell Slots",
+    "name": "Spellcaster Spell Slots",
+    "description": "1st = %1, 2nd = %2, 3rd = %3, 4th = %4, 5th = %5, 6th = %6, 7th = %7, 8th = %8, 9th = %9",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spellcaster Spell Slots"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "0_1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL1|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL2|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL3|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL4|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL5|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL6|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL7|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL8|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpellSlotsLVL9|0"
+      },
+      {
+        "key": "DESC",
+        "value": "1st = %1, 2nd = %2, 3rd = %3, 4th = %4, 5th = %5, 6th = %6, 7th = %7, 8th = %8, 9th = %9|SpellSlotsLVL1|SpellSlotsLVL2|SpellSlotsLVL3|SpellSlotsLVL4|SpellSlotsLVL5|SpellSlotsLVL6|SpellSlotsLVL7|SpellSlotsLVL8|SpellSlotsLVL9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Caster Spell Slots ~ Full|PREMULT:1,[PRECLASS:1,Wizard=1,Sorcerer=1,Druid=1,Cleric=1,Bard=1],[PREVARGTEQ:SpellCasterClassCount,2]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Caster Spell Slots ~ Moderate|PREMULT:2,[PRECLASS:1,Paladin,Ranger],[PREVAREQ:SpellCasterClassCount,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Caster Spell Slots ~ Limited|PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,Eldritch Knight ~ Spellcasting,Arcane Trickster ~ Spellcasting],[PREVAREQ:SpellCasterClassCount,1]"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Spellcaster Spell Slots|PREVAREQ:SpellCasterClassCount,1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Multiclass Spellcaster Spell Slots|PREVARGTEQ:SpellCasterClassCount,2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 95,
+    "record_key": "Spellcaster Spell Slots"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ The Inner Eye",
+    "name": "Witchcraft / The Inner Eye",
+    "description": "Thought-sensing can be used to see surface thoughts, to detect the presence of a hidden being, to share a target's senses, or to read any psychic impressions left behind on an object by strong emotion. This provides a +6 on any relevant Spot, Sense Motive, or Listen checks for 1 Power per 10 minutes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ The Inner Eye"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "Thought-sensing can be used to see surface thoughts, to detect the presence of a hidden being, to share a target's senses, or to read any psychic impressions left behind on an object by strong emotion. This provides a +6 on any relevant Spot, Sense Motive, or Listen checks for 1 Power per 10 minutes."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 591,
+    "record_key": "Witchcraft ~ The Inner Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

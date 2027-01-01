@@ -1,0 +1,79 @@
+{
+  "campaign": "SEP - Gunpowder Plots",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "gunpowderplots_weaponprof.lst"
+    ],
+    "not_ingested": {
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_weaponprof.lst": {
+        "rows": 11,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern_equip_weap_ranged.lst",
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_equip.lst",
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_equip_weap_ranged.lst",
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_feat.lst",
+      "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_weaponprof.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_gunpowderplots",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 16,
+      "pcgen": 16
+    },
+    "feat": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 20,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 16,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 36
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/modern/gunpowderplots_modern.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_weaponprof.lst\"",
+      "what": "11 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_weaponprof.lst"
+    }
+  ]
+}

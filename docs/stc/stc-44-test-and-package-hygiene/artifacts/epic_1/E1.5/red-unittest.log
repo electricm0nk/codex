@@ -1,0 +1,32 @@
+test_another_commit_or_command_starts_fresh (scripts.tests.test_test_shards.TestShards.test_another_commit_or_command_starts_fresh) ... FAIL
+test_killed_run_resumes_without_rerunning_finished_shards (scripts.tests.test_test_shards.TestShards.test_killed_run_resumes_without_rerunning_finished_shards) ... FAIL
+test_seeded_failure_is_rerun_alone (scripts.tests.test_test_shards.TestShards.test_seeded_failure_is_rerun_alone) ... FAIL
+
+======================================================================
+FAIL: test_another_commit_or_command_starts_fresh (scripts.tests.test_test_shards.TestShards.test_another_commit_or_command_starts_fresh)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_test_shards.py", line 111, in test_another_commit_or_command_starts_fresh
+    self.assertEqual(code, 0)
+AssertionError: 2 != 0
+
+======================================================================
+FAIL: test_killed_run_resumes_without_rerunning_finished_shards (scripts.tests.test_test_shards.TestShards.test_killed_run_resumes_without_rerunning_finished_shards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_test_shards.py", line 78, in test_killed_run_resumes_without_rerunning_finished_shards
+    self.assertIsNone(p.poll(), "the wrapper ended before shard b_slow started")
+AssertionError: 2 is not None : the wrapper ended before shard b_slow started
+
+======================================================================
+FAIL: test_seeded_failure_is_rerun_alone (scripts.tests.test_test_shards.TestShards.test_seeded_failure_is_rerun_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_test_shards.py", line 98, in test_seeded_failure_is_rerun_alone
+    self.assertIn("test c_seeded ... FAILED", out)
+AssertionError: 'test c_seeded ... FAILED' not found in "/usr/bin/python3: can't open file '/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/test_shards.py': [Errno 2] No such file or directory\n"
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.434s
+
+FAILED (failures=3)

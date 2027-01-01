@@ -157,7 +157,7 @@ class ShrunkFamiliesUnitTests(unittest.TestCase):
             "entries", "spell_entries", "spell_range_entries",
             "class_feature_entries", "class_feature_description_entries",
             "companion_entries", "companion_skill_entries",
-            "companion_save_dc_entries",
+            "companion_save_dc_entries", "race_trait_formula_entries",
         }
         self.assertEqual(set(violations), expected_families, violations)
 
@@ -253,6 +253,7 @@ class HeldStatusesRegressionTests(unittest.TestCase):
         needle = (
             'HELD_STATUSES = (\n'
             '    "ingested-magnitude", "grounded", "text-complete", "fixture-verified",\n'
+            '    "oracle-agree", "oracle-unverifiable",\n'
             ')'
         )
         self.assertIn(
@@ -297,6 +298,7 @@ class HeldStatusesRegressionTests(unittest.TestCase):
         needle = (
             'HELD_STATUSES = (\n'
             '    "ingested-magnitude", "grounded", "text-complete", "fixture-verified",\n'
+            '    "oracle-agree", "oracle-unverifiable",\n'
             ')\n'
             'assert "fixture-verified" in HELD_STATUSES, (\n'
             '    "fixture-verified must stay in HELD_STATUSES -- its absence is silently "\n'

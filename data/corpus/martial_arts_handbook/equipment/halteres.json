@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 8.0,
+    "description": "These paired stone or metal weights look like a pair of curved stones with handles. An athlete can take one weight in each hand and swing them back and forth before jumping, using the momentum to gain greater distance when taking off. Training with halteres requires 1 hour of practice and a DC 16 Acrobatics check. If you succeed at the check, you gain a +2 circumstance bonus on Acrobatics checks to make long jumps. This bonus lasts for 24 hours or until you fail an Acrobatics check.",
+    "key": "Halteres",
+    "name": "Halteres",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "WT",
+        "value": "24"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "DESC",
+        "value": "These paired stone or metal weights look like a pair of curved stones with handles. An athlete can take one weight in each hand and swing them back and forth before jumping, using the momentum to gain greater distance when taking off. Training with halteres requires 1 hour of practice and a DC 16 Acrobatics check. If you succeed at the check, you gain a +2 circumstance bonus on Acrobatics checks to make long jumps. This bonus lasts for 24 hours or until you fail an Acrobatics check."
+      }
+    ],
+    "weight_lbs": 24.0
+  },
+  "ingested_at": "2026-12-15T10:00:36Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 18,
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_equipment.lst",
+    "record_key": "Halteres",
+    "sha256": "7349631b9324e374e7badd6d97d8f96bca9653e4509dffb0c24f87badb177310"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

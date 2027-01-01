@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Spiritual Channeler ~ Master of Two Worlds ~ Universal Effect",
+    "name": "Master of Two Worlds ~ Universal Effect",
+    "description": "When the spiritual channeler uses master of two worlds, he may include any mastery power he knows in the attempt.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritual Channeler ~ Master of Two Worlds ~ Universal Effect"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ChannelerTraditionGift.MasterofTwoWorlds.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Nature,Spiritual Channeler ~ Master of Two Worlds ~ Mastery of the Unnatural,Spiritual Channeler ~ Master of Two Worlds ~ Mastery of Spirits"
+      },
+      {
+        "key": "DESC",
+        "value": "When the spiritual channeler uses master of two worlds, he may include any mastery power he knows in the attempt."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "78"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 49,
+    "record_key": "Spiritual Channeler ~ Master of Two Worlds ~ Universal Effect"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Extemporaneous Channeler ~ Improvised Spell",
+    "name": "Improvised Spell",
+    "class": "Extemporaneous Channeler",
+    "description": "An extemporaneous channeler learns to use her implements to improvise a spell similar to one she already knows. %1 time(s) per day, an extemporaneous channeler can cast an occultist spell from an implement school she knows as if it were one of her spells known, expending a spell slot of the same level and an amount of generic focus equal to the spell's level to cast the desired spell. A spell cast as an improvised spell always has a minimum casting time of 1 round, regardless of the casting time of the spell.|ImprovisedSpellTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Extemporaneous Channeler ~ Improvised Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OccultistClassFeatures.ExtemporaneousChannelerClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovisedSpellTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "An extemporaneous channeler learns to use her implements to improvise a spell similar to one she already knows. %1 time(s) per day, an extemporaneous channeler can cast an occultist spell from an implement school she knows as if it were one of her spells known, expending a spell slot of the same level and an amount of generic focus equal to the spell's level to cast the desired spell. A spell cast as an improvised spell always has a minimum casting time of 1 round, regardless of the casting time of the spell.|ImprovisedSpellTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovisedSpellTimes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovisedSpellTimes|1|PREVARGTEQ:OccultistLVL,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovisedSpellTimes|1|PREVARGTEQ:OccultistLVL,17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 80,
+    "record_key": "Extemporaneous Channeler ~ Improvised Spell"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

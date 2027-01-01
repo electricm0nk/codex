@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "BATTERY_OF_5",
+    "name": "Battery of 5",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "BATTERY_OF_5"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "BATTERY_OF_2,BATTERY_OF_3,BATTERY_OF_4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureStarship"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Starship"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|CRITRANGEADD|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Battery of 5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equipmods_starships.lst",
+    "sha256": "1f2fb2bf7d1b411090e20b3a19297ba48d56a1f96a50442fa9bdb3f584fd747c",
+    "line": 270,
+    "record_key": "BATTERY_OF_5"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

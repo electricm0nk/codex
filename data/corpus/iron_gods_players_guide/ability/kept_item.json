@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:23Z",
+  "data": {
+    "key": "Skymetal Smith ~ Kept Item",
+    "name": "Kept Item",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Skymetal Smith ~ Kept Item"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skymetal Smith"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus on Will saving throws made against emotion and fear effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/iron_gods/players_guide/ig_abilities.lst",
+    "sha256": "c6d8f03d3ef857826d0127c88cbf1010af7b92874f92957f6bae7570a7863238",
+    "line": 17,
+    "record_key": "Skymetal Smith ~ Kept Item"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

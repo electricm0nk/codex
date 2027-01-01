@@ -1,0 +1,27 @@
+test_attack_ability_rules_name_the_engine_rule_that_applies_them (scripts.tests.test_damage_ability_census.DamageAbilityCensusTest.test_attack_ability_rules_name_the_engine_rule_that_applies_them) ... ok
+test_check_fails_on_a_rule_with_no_disposition (scripts.tests.test_damage_ability_census.DamageAbilityCensusTest.test_check_fails_on_a_rule_with_no_disposition) ... ok
+test_check_passes_when_every_rule_has_a_disposition (scripts.tests.test_damage_ability_census.DamageAbilityCensusTest.test_check_passes_when_every_rule_has_a_disposition) ... ok
+test_class_feature_damage_rules_name_the_engine_rule_that_applies_them (scripts.tests.test_damage_ability_census.DamageAbilityCensusTest.test_class_feature_damage_rules_name_the_engine_rule_that_applies_them) ... ok
+test_lists_token_and_prose_rules_and_skips_flat_bonuses_and_monsters (scripts.tests.test_damage_ability_census.DamageAbilityCensusTest.test_lists_token_and_prose_rules_and_skips_flat_bonuses_and_monsters) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.015s
+
+OK
+$ awk -F"\t" "\$4 ~ /ATTACK_ABILITY_RULES/ {print \$1\" | \"\$4}" damage-ability-census.tsv
+Champion's Finesse | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Classically Trained | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Dervish Dance | applied: damage_total::DAMAGE_ABILITY_RULES; its attack half applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Furious Huntress | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Inspired Finesse | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Musketeer Instruction | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Replace All with Wisdom | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Sabre Fighting | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Swashbuckler Finesse | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Two-Weapon Finesse | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+Zen Archery | applied: the attack rows (damage_total::ATTACK_ABILITY_RULES)
+$ disposition tally
+24 no weapon row
+24 applied
+15 not a weapon roll
+5 open

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "EPIC_BONUS_SPELL",
+    "name": "|Epic Bonus Spell",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "EPIC_BONUS_SPELL"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Shield.Weapon.Amulet.Belt.Bracer.Cape.Glove.Headgear.Instrument.Mantle.Ring.Robe.Shirt.Eyegear.Boot.Staff.Rod"
+      },
+      {
+        "key": "COST",
+        "value": "(10000*(max(%CHOICE,1))*(max((%CHOICE),(1/2))))"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Enhancement.Magic.Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "epicMagicItems"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRETYPE:1,Enhancement],[PRETYPE:1,Armor,Shield,Weapon]],[PRETYPE:1,Amulet,Belt,Bracer,Cape,Glove,Headgear,Instrument,Mantle,Ring,Robe,Shirt,Eyegear,Boot]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Any;LEVEL=%CHOICE|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "bonus spell"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|10|11|12|13|14|15|16|17|18|19|MULTIPLE|TITLE=Spell Level"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMBER|10|11|12|13|14|15|16|17|18|19|MULTIPLE|TITLE=Spell Level"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 91,
+    "record_key": "EPIC_BONUS_SPELL"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

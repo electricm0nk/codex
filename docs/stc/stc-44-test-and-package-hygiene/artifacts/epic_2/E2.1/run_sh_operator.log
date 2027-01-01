@@ -1,0 +1,3 @@
+<operator>.pcg ok -> $HOME/workspace/outbox/codex/samples/parity/<operator>.txt
+exit 0
+export unchanged (sha256 equal)

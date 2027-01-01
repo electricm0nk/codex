@@ -1,0 +1,9 @@
+# files holding FUMBLERANGE: grep -rl FUMBLERANGE "$PCGEN_CORPUS_ROOT" --include=*.lst | awk END{print NR}
+9
+# lines holding a FUMBLERANGE token, and of them lines whose TYPE holds Firearm, by game system (awk)
+pathfinder lines=4 firearm=4
+spycraft lines=163 firearm=67
+# second implementation (python): lines, firearm-typed
+lines 167 firearm 71
+# converted books holding the token (data/sheet_rules/<book> exists for the line's book folder)
+0

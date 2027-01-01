@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Operate Vehicle (Watercraft)",
+    "name": "Operate Vehicle (Watercraft)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.Base.Standard.LevelMod.OperateVehicle.Operate Vehicle"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "skillinfo(\"TOTALRANK\",\"Operate Vehicle (Watercraft)\"),Skill_Rank_Cap_Operate_Vehicle_Watercraft"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.161"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Display ~ Operate Vehicle (Watercraft)|var(\"SKILL.Operate Vehicle (Watercraft).MISC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLRANK|Display ~ Operate Vehicle (Watercraft)|skillinfo(\"TOTALRANK\", \"Operate Vehicle (Watercraft)\")|TYPE=Base"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_skills.lst",
+    "sha256": "4866bb9839dfe6f3863b030ca2c952f565ed69d75149696fa0cc967620f8aaa8",
+    "line": 58,
+    "record_key": "Operate Vehicle (Watercraft)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Winchester 94 (.444 hunting rifle)",
+    "name": "Winchester 94 (.444 hunting rifle)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Winchester 94 (.444 hunting rifle)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Winchester 94"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_equip_weap_ranged.lst",
+    "sha256": "eccdf24cb31fd9f36b4a339a173e3c7c5de2a1e36b693a58ce6e1d8e0177ccc1",
+    "line": 30,
+    "record_key": "Winchester 94 (.444 hunting rifle).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

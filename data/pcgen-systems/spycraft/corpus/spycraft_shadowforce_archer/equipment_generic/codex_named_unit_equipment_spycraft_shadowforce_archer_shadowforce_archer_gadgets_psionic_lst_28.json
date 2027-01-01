@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_28)",
+    "name": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_28)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gadget"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.206"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_gadgets_psionic.lst",
+    "sha256": "573fe0178c0ff42a05ed0574ef332f7c56443329ebffcba21d6f849c4854315a",
+    "line": 28,
+    "record_key": "Codex-Named Unit (equipment_spycraft_shadowforce_archer_shadowforce_archer_gadgets_psionic_lst_28)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "spycraft_shadowforce_archer:shadowforce_archer_gadgets_psionic.lst:28"
+  }
+}

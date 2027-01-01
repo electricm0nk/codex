@@ -1,0 +1,90 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:23:07Z",
+  "data": {
+    "key": "Water Breathing (Self Only)",
+    "name": "Water Breathing (Self Only)",
+    "description": "Subjects can breathe underwater.",
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Water Breathing",
+      "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+      "line": 612
+    },
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Cleric,Druid,Sorcerer,Wizard=3"
+      },
+      {
+        "key": "DOMAINS",
+        "value": "Water=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M/DF"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "ITEM",
+        "value": "Potion"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Living creatures touched"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*2) hours; see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates (harmless)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsT-Z"
+      },
+      {
+        "key": "DESC",
+        "value": "Subjects can breathe underwater.|!PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_green/35e/intothegreen_35e_spells.lst",
+    "sha256": "bf725a05cc3cb79a0b37e5884abaf2d027c7fd036d499ad62bf70b9cf100fbc7",
+    "line": 32,
+    "record_key": "Water Breathing (Self Only)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

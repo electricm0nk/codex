@@ -1,0 +1,226 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blood Blade Technique (Dex)",
+    "name": "Blood Blade Technique (Dex)",
+    "description": "This outlawed assassin's art allows an assailant to strike in an instant, inflict potentially-lethal injuries, and vanish as swiftly as he or she appeared. &nl; [Requires] Weapon Finesse (Dagger) or equivalent point buy &nl; [Basic Techniques] Attack 3, Synergy 3 (Disguise, Move Silently, and Hide) &nl; [Advanced Techniques] Sneak Attack 3 (+3d6), and Master Technique; Quick Draw &nl; [Occult Techniques] Serpent Strike (Con), Light Foot, Vanishing, and Ki Focus",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This outlawed assassin's art allows an assailant to strike in an instant, inflict potentially-lethal injuries, and vanish as swiftly as he or she appeared. &nl; [Requires] Weapon Finesse (Dagger) or equivalent point buy &nl; [Basic Techniques] Attack 3, Synergy 3 (Disguise, Move Silently, and Hide) &nl; [Advanced Techniques] Sneak Attack 3 (+3d6), and Master Technique; Quick Draw &nl; [Occult Techniques] Serpent Strike (Con), Light Foot, Vanishing, and Ki Focus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 97,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Disguise)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Disguise))"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Move Silently)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Move Silently))"
+          },
+          {
+            "key": "DESC",
+            "value": "Synergy (Hide)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Hide))"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 99,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Sneak Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Sneak Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Sneak Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Quick Draw|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Quick Draw)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 101,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Serpent Strike (Con)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Serpent Strike (Con))"
+          },
+          {
+            "key": "DESC",
+            "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Light Foot)"
+          },
+          {
+            "key": "DESC",
+            "value": "Vanishing|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Vanishing)"
+          },
+          {
+            "key": "DESC",
+            "value": "Ki Focus|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Ki Focus)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This outlawed assassin's art allows an assailant to strike in an instant, inflict potentially-lethal injuries, and vanish as swiftly as he or she appeared. &nl; [Requires] Weapon Finesse (Dagger) or equivalent point buy &nl; [Basic Techniques] Attack 3, Synergy 3 (Disguise, Move Silently, and Hide) &nl; [Advanced Techniques] Sneak Attack 3 (+3d6), and Master Technique; Quick Draw &nl; [Occult Techniques] Serpent Strike (Con), Light Foot, Vanishing, and Ki Focus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.84"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Attack 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Disguise)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Disguise))"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Move Silently)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Move Silently))"
+      },
+      {
+        "key": "DESC",
+        "value": "Synergy (Hide)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ BC (Synergy (Hide))"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Sneak Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Sneak Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Sneak Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Sneak Attack 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Quick Draw|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ AC (Quick Draw)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Serpent Strike (Con)|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Serpent Strike (Con))"
+      },
+      {
+        "key": "DESC",
+        "value": "Light Foot|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Light Foot)"
+      },
+      {
+        "key": "DESC",
+        "value": "Vanishing|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Vanishing)"
+      },
+      {
+        "key": "DESC",
+        "value": "Ki Focus|PREABILITY:1,CATEGORY=Special Ability,MA ~ Blood Blade ~ OC (Ki Focus)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+    "sha256": "a6f32effca289e651eae3100b5b13ad08a37d8c340976772f5082eff6a7fae80",
+    "line": 95,
+    "record_key": "Blood Blade Technique (Dex)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

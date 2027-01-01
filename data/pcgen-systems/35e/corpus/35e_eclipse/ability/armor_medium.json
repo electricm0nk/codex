@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Armor ~ Medium",
+    "name": "Armor ~ Medium",
+    "description": "Proficient with Medium Armors",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Prof_Armor_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Armor Proficiency (Medium)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Proficiencies.SpecialQuality"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Armor ~ Light"
+      },
+      {
+        "key": "DESC",
+        "value": "Proficient with Medium Armors"
+      },
+      {
+        "key": "AUTO",
+        "value": "ARMORPROF|ARMORTYPE=Medium"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_proficiencies.lst",
+    "sha256": "752f1aa4f3e9fb2066dffc8a99adef121c8b2b75dc9a2fb48593348741572b19",
+    "line": 9,
+    "record_key": "Armor ~ Medium"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

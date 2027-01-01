@@ -1,0 +1,8 @@
+    PASS  declared-pi-audit  (clean)
+---------------------------------------------------------------
+SUMMARY
+  passed:  2  pi-sweep declared-pi-audit
+
+RESULT: PASS
+logs in /tmp/codex-verify-dbmhNE
+exit=0

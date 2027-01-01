@@ -1,0 +1,180 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:02Z",
+  "data": {
+    "key": "Roofrunner",
+    "name": "Roofrunner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26-29"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|RRN"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 36,
+        "head": "CLASS:Roofrunner",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "7,Knowledge (Home City)=5,Urban Lore=8,Climb=5,Balance=5,Jump=5,Move Silently=5,Gather Information=5"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "CLASS:Roofrunner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Bluff|Climb|Diplomacy|Disable Device|Disguise|Escape Artist|Gather Information|Hide|Innuendo|Intuit Direction|Jump|Move Silently|Open Lock|TYPE=Profession|Search|Sense Motive|Swim|Tumble|Urban Lore|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 40,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Guildmaster Weapon Proficiencies"
+          }
+        ]
+      },
+      {
+        "line": 41,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Roofrunning"
+          },
+          {
+            "key": "SAB",
+            "value": "Never Lost"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Find the Way %/day|FindTheWay"
+          },
+          {
+            "key": "SAB",
+            "value": "Home Turf +%|HomeTurf"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FindTheWay|(CL+2)/4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HomeTurf|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FindTheWay|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HomeTurf|0"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sense the City's Soul"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Safehouse"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Turn the Tables"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/traps_and_treachery/traptreach_classes.lst",
+    "sha256": "8d54d5f02d71eba875016cb51aba275d2d163409381661b31ab578ae90fd9113",
+    "line": 34,
+    "record_key": "Roofrunner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

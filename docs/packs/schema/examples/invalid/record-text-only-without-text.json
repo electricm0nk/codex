@@ -1,0 +1,13 @@
+{
+  "schema": "record.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "a text-only record must carry the text the app prints"
+  },
+  "instance": {
+    "kind": "travel_rule",
+    "name": "Night Road",
+    "text_only": true
+  }
+}

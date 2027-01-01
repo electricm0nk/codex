@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wizard Patron ~ Protection",
+    "name": "Protection",
+    "class": "Wizard Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Patron ~ Protection"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PactWizardPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=1|Sanctuary|PREVARGTEQ:WizardLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=2|Resist Energy|PREVARGTEQ:WizardLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=3|Wrathful Mantle|PREVARGTEQ:WizardLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=4|Stoneskin|PREVARGTEQ:WizardLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=5|Interposing Hand|PREVARGTEQ:WizardLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=6|Forbiddance|PREVARGTEQ:WizardLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=7|Spell Immunity (Greater)|PREVARGTEQ:WizardLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=8|Prismatic Wall|PREVARGTEQ:WizardLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=9|Freedom|PREVARGTEQ:WizardLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_hothc.lst",
+    "sha256": "659f3129b84f6634c7c7a286224ef17f466ab2c54753df0d13655e31b276fa3c",
+    "line": 4,
+    "record_key": "Wizard Patron ~ Protection"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

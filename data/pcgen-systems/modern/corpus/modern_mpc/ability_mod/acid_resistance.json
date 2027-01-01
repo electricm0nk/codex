@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Acid Resistance",
+    "name": "Acid Resistance",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Acid Resistance",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "EnResImprove"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_abilities.lst",
+    "sha256": "b4bbf088c912bbbad9c08c311018f7fd1af4b34a3c87313f853d7ac850aa27eb",
+    "line": 25,
+    "record_key": "CATEGORY=Talent|Acid Resistance.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

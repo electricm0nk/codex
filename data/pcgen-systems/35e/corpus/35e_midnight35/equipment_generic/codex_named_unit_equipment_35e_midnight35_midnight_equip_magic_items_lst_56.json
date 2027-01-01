@@ -1,0 +1,111 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_56)",
+    "name": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_56)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sepi"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Melee.Slashing.MeleeSlashing.Light.Enhancement.Magic.Covenant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FistoftheAruunLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FistoftheAruunLvlMx|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "STEEL"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "310"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|[redacted PI] Alignment|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Craft|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FistoftheAruunLvl|1+(TL>=2)+(TL>=5)+(TL>=8)+(TL>=11)+CovenantPrimaryWeaponAbilityCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FistoftheAruunLvlMx|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|(FistoftheAruunLvl>=3)+(FistoftheAruunLvl>=5)+max(FistoftheAruunLvl-FistoftheAruunLvlMx,0)|TYPE=Enhancement"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "2b495de8ba044a189f1646a444967ea52d5d7117923e827b2f82b66251dcc567",
+    "line": 56,
+    "record_key": "Codex-Named Unit (equipment_35e_midnight35_midnight_equip_magic_items_lst_56)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_equip_magic_items.lst:56"
+  }
+}

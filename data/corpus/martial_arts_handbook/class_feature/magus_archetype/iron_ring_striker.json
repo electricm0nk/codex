@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Magus Archetype ~ Iron-Ring Striker",
+    "name": "Iron-Ring Striker",
+    "class": "Magus Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Magus Archetype ~ Iron-Ring Striker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MagusArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Magus=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Magus Archetype ~ Iron-Ring Striker],[!PREFACT:1,ABILITIES,Magus_Archetype_Proficiencies=True,Magus_Archetype_WeaponProficiency=True,Magus_Archetype_Spells=True,Magus_Archetype_ArcanePool=True,Magus_Archetype_Spellstrike=True,Magus_Archetype_BonusFeat5=True,Magus_Archetype_MediumArmorProficiency=True,Magus_Archetype_HeavyArmorProficiency=True,Magus_Archetype_KnowledgePool=True,Magus_Archetype_Counterstrike=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Iron-Ring Striker ~ Weapon Proficiency|Iron-Ring Striker ~ Diminished Spellcasting|Iron-Ring Striker ~ Arcane Pool|Iron-Ring Striker ~ Unarmed Strike|PRECLASS:1,Magus=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Iron-Ring Striker ~ Unarmed Spellstrike|PRECLASS:1,Magus=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Iron-Ring Striker ~ Bonus Feat 5|PRECLASS:1,Magus=5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Iron-Ring Striker ~ Empower Combat|Iron-Ring Striker ~ Spell Maneuvers|PRECLASS:1,Magus=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Iron-Ring Striker ~ Reflexive Spell Maneuver|PRECLASS:1,Magus=16"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_Spells|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_ArcanePool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_Spellstrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_MediumArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_HeavyArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_KnowledgePool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_Archetype_Counterstrike|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_WeaponProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_ArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_WeaponProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_BonusFeat5|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_MediumArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_HeavyArmorProficiency|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_KnowledgePool|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Magus_CF_Counterstrike|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 25,
+    "record_key": "Magus Archetype ~ Iron-Ring Striker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

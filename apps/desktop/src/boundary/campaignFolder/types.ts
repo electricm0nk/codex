@@ -18,6 +18,8 @@ export interface CampaignFolderSnapshot {
   members: FolderMember[];
   createdAt: string;
   updatedAt: string;
+  /** Show the in-game date column in the Adventure Log list; off when absent (optional so the many snapshot literals outside this lane keep compiling). */
+  showAdventureLogDate?: boolean;
 }
 
 export interface OpenedCampaign {
@@ -25,6 +27,13 @@ export interface OpenedCampaign {
   campaign: CampaignFolderSnapshot;
   /** Pass back as `expectedNonce` when saving `campaign.json`. */
   nonce: number;
+}
+
+/** `relocate_campaign_folder`: the campaign at its new folder; the old folder is kept as it was. */
+export interface RelocatedCampaign extends OpenedCampaign {
+  previousDir: string;
+  /** 0 when the new folder already held this campaign (a synced copy) and was opened as is. */
+  copiedFiles: number;
 }
 
 /** One entry of `<app data>/campaign-folders.json`: `name` when it opens, else `error`. */

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Floating Disk",
+    "name": "Floating Disk",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Floating Disk",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Technomancer=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_spells.lst",
+    "sha256": "4ff8af570f56dde7dabb7a762005d225c4c0cccb19aa3d768c6d4f327989fff3",
+    "line": 48,
+    "record_key": "Floating Disk.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

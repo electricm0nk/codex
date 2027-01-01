@@ -5,10 +5,16 @@
   "data": {
     "key": "Hide",
     "category": "arms_armor",
-    "name": "Hide Armor (Base)",
+    "name": "Hide Armor",
     "cost_gp": 15.0,
     "weight_lbs": null,
-    "description": "Hide armor is made up of the tanned and preserved skin of any thick-hided beast."
+    "description": "Hide armor is made up of the tanned and preserved skin of any thick-hided beast.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Hide Armor (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

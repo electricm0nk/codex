@@ -1,0 +1,568 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:21Z",
+  "data": {
+    "key": "Combination 4",
+    "name": "Combination 4",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Chemeti, Golok, Kapak, Kris, Kwanto, Lajatang, Parang, Pendjepit, Petjat, Pisau, Rante, Sjang Sutai, Tekken (or Brass Knuckles), Titjio, Tjabang, Tjaluk, Tongkat"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 138,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chemeti|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chemeti"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 139,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Golok|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Golok"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 140,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kapak|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kapak"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 141,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kris|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kris"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 142,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kwanto|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kwanto"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 143,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Lajatang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Lajatang"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 144,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Parang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Parang"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 145,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Pendjepit|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Pendjepit"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 146,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Petjat|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Petjat"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 147,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Pisau|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Pisau"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 148,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Rante|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Rante"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 149,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Sjang Sutai|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Sjang Sutai"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 150,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tekken|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tekken"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 151,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Brass Knuckles|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Brass Knuckles"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 152,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Titjio|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Titjio"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 153,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tjabang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tjabang"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 154,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tjaluk|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tjaluk"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 155,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tongkat|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tongkat"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 156,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Chemeti|DAMAGE|2|PREWEAPONPROF:1,Chemeti|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 157,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Golok|DAMAGE|2|PREWEAPONPROF:1,Golok|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 158,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kapak|DAMAGE|2|PREWEAPONPROF:1,Kapak|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 159,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kris|DAMAGE|2|PREWEAPONPROF:1,Kris|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 160,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Kwanto|DAMAGE|2|PREWEAPONPROF:1,Kwanto|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 161,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Lajatang|DAMAGE|2|PREWEAPONPROF:1,Lajatang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 162,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Parang|DAMAGE|2|PREWEAPONPROF:1,Parang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 163,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Pendjepit|DAMAGE|2|PREWEAPONPROF:1,Pendjepit|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 164,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Petjat|DAMAGE|2|PREWEAPONPROF:1,Petjat|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 165,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Pisau|DAMAGE|2|PREWEAPONPROF:1,Pisau|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 166,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Rante|DAMAGE|2|PREWEAPONPROF:1,Rante|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 167,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Sjang Sutai|DAMAGE|2|PREWEAPONPROF:1,Sjang Sutai|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 168,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tekken|DAMAGE|2|PREWEAPONPROF:1,Tekken|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 169,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Brass Knuckles|DAMAGE|2|PREWEAPONPROF:1,Brass Knuckles|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 170,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Titjio|DAMAGE|2|PREWEAPONPROF:1,Titjio|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 171,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tjabang|DAMAGE|2|PREWEAPONPROF:1,Tjabang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 172,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tjaluk|DAMAGE|2|PREWEAPONPROF:1,Tjaluk|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      },
+      {
+        "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+        "line": 173,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "WEAPONPROF=Tongkat|DAMAGE|2|PREWEAPONPROF:1,Tongkat|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "KobujutsuCombi"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Kobujutsu Weapons - Chemeti, Golok, Kapak, Kris, Kwanto, Lajatang, Parang, Pendjepit, Petjat, Pisau, Rante, Sjang Sutai, Tekken (or Brass Knuckles), Titjio, Tjabang, Tjaluk, Tongkat"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chemeti|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Chemeti"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Golok|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Golok"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kapak|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kapak"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kris|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kris"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kwanto|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Kwanto"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Lajatang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Lajatang"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Parang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Parang"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Pendjepit|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Pendjepit"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Petjat|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Petjat"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Pisau|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Pisau"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rante|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Rante"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sjang Sutai|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Sjang Sutai"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tekken|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tekken"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Brass Knuckles|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Brass Knuckles"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Titjio|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Titjio"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tjabang|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tjabang"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tjaluk|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tjaluk"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tongkat|TOHIT|1|TYPE=WeaponFocus|PREWEAPONPROF:1,Tongkat"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Chemeti|DAMAGE|2|PREWEAPONPROF:1,Chemeti|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Golok|DAMAGE|2|PREWEAPONPROF:1,Golok|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kapak|DAMAGE|2|PREWEAPONPROF:1,Kapak|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kris|DAMAGE|2|PREWEAPONPROF:1,Kris|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Kwanto|DAMAGE|2|PREWEAPONPROF:1,Kwanto|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Lajatang|DAMAGE|2|PREWEAPONPROF:1,Lajatang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Parang|DAMAGE|2|PREWEAPONPROF:1,Parang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Pendjepit|DAMAGE|2|PREWEAPONPROF:1,Pendjepit|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Petjat|DAMAGE|2|PREWEAPONPROF:1,Petjat|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Pisau|DAMAGE|2|PREWEAPONPROF:1,Pisau|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Rante|DAMAGE|2|PREWEAPONPROF:1,Rante|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Sjang Sutai|DAMAGE|2|PREWEAPONPROF:1,Sjang Sutai|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tekken|DAMAGE|2|PREWEAPONPROF:1,Tekken|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Brass Knuckles|DAMAGE|2|PREWEAPONPROF:1,Brass Knuckles|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Titjio|DAMAGE|2|PREWEAPONPROF:1,Titjio|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tjabang|DAMAGE|2|PREWEAPONPROF:1,Tjabang|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tjaluk|DAMAGE|2|PREWEAPONPROF:1,Tjaluk|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Tongkat|DAMAGE|2|PREWEAPONPROF:1,Tongkat|PREABILITY:1,CATEGORY=FEAT,3rd Degree Mastery - Kobujutsu"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_hidden.lst",
+    "sha256": "ef0274d7403637a125b7e770865062b225b0b166e366505e161dce24acc850ad",
+    "line": 137,
+    "record_key": "Combination 4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

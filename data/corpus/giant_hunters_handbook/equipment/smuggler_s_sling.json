@@ -1,0 +1,95 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 5300.0,
+    "description": "+5 Slight of Hand to conceal. 5/day load with a conjured, magical bullet.",
+    "key": "Smuggler's Sling",
+    "name": "Smuggler's Sling",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "WEAPON",
+          "DAMAGE",
+          "STR"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Sling"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Simple.Ranged.Specific.Bludgeoning.Container.Projectile.Sling"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|SlingStone"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ Enhancement Cost|3000.Special Ability ~ +1 ~ Weapon.Material ~ Leather"
+      },
+      {
+        "key": "WIELD",
+        "value": "OneHandOnly"
+      },
+      {
+        "key": "RANGE",
+        "value": "50"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "SPROP",
+        "value": "+5 Slight of Hand to conceal. 5/day load with a conjured, magical bullet."
+      }
+    ],
+    "weight_lbs": 0.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_equip_arms_armor.lst",
+    "record_key": "Smuggler's Sling",
+    "sha256": "d61e03845a873674f1f4cc0ab32abd6f57e59b28fb52bbaff1872f33e8446f97"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

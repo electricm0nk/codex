@@ -1,0 +1,10 @@
+run_tests.sh: running here (no guest configured)
+App data root: /tmp/codex-ui-smoke-stc46-character-e66-O4GLRq/data/io.electricm0nk.codex (isolated; the real store /home/ubuntu/.local/share/io.electricm0nk.codex is never opened)
+Example pack built: /tmp/codex-ui-smoke-stc46-character-e66-O4GLRq/data/example.codexpack
+Real store before: 15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf
+Launching app for agent 'stc46-character-e66'...
+PASS  pack-sheet-tab-shows-example-character-rows-and-parts
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+
+1/1 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+Evidence: /tmp/claude-1000/s/632431519402/scratchpad/smoke

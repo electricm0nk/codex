@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Mystifying Speech",
+    "name": "Mystifying Speech",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Supernatural"
+      },
+      {
+        "key": "SAB",
+        "value": "Mystifying Speech %/day (Su) [% targets DC:%]|MystifyingSpeechTimes|MystifyingSpeechTargets|MystifyingSpeechDC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MystifyingSpeechTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MystifyingSpeechTargets|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MystifyingSpeechDC|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 333,
+    "record_key": "Mystifying Speech"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

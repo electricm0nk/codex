@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 0.0,
+    "description": "3/day-breath weapon (70-ft. cone, 24d8 neg. energy, DC 32); Grants AC 39, Fort +24, Ref +14, and Will +24 (these replace existing values)",
+    "key": "Orb of Dragonkind ~ Umbral ~ AandL",
+    "name": "Orb of Dragonkind (Umbral)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Orb of Dragonkind ~ Umbral ~ AandL"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "The [NAME] Dragon Orb"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artifact.Major"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Orb of Dragonkind|TIMES=1|TIMEUNIT=Round|CASTERLEVEL=10|Shadow Walk"
+      },
+      {
+        "key": "SPROP",
+        "value": "3/day-breath weapon (70-ft. cone, 24d8 neg. energy, DC 32); Grants AC 39, Fort +24, Ref +14, and Will +24 (these replace existing values)"
+      }
+    ],
+    "weight_lbs": 5.0
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 50,
+    "path": "pathfinder/paizo/campaign_setting/artifacts_and_legends/aandl_equip_magic_items.lst",
+    "record_key": "Orb of Dragonkind ~ Umbral ~ AandL",
+    "sha256": "355c73d6ad641470fb139cfcc166a453cf48bb87e3c7f50ea515e0f084747681"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,25 @@
+run_tests.sh: running on guest test-01 at 3f710e3b116419fd863755d3a60c0a268a199972 plus the uncommitted tree
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/trees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 36.72s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-56996621afa6d3ad)
+
+running 3 tests
+test abilities::tests::abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed ... FAILED
+test abilities::tests::abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command ... ok
+test abilities::tests::abilities_class_features_a_starfinder_character_made_by_creation_has_its_choices_charged_to_their_pools ... ok
+
+failures:
+
+---- abilities::tests::abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed stdout ----
+
+thread 'abilities::tests::abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed' (275909) panicked at src/abilities.rs:1054:9:
+A starfinder-1e character's picks are not saved through the Abilities sub-tabs; only a pathfinder-1e character's are
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    abilities::tests::abilities_class_features_a_starfinder_exploit_is_added_up_to_its_count_and_gate_and_removed
+
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1548 filtered out; finished in 0.82s
+
+error: test failed, to rerun pass `--bin codex-desktop`

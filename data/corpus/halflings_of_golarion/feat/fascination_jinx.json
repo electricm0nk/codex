@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "WizardBonus"
+    ],
+    "key": "Fascination Jinx",
+    "category": "Jinx",
+    "name": "Fascination Jinx",
+    "description": "If you jinx an already fascinated creature, it doesn't fully recover until the jinx ends. If you jinx a creature under the effect of a bard's fascinate ability, it also takes a -10 penalty on initiative checks while affected by the jinx. A creature under the effect of your fascinate ability has a -2 penalty on its save against your jinx.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx,Bardic Performance"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_feats.lst",
+    "sha256": "1f1552e500a5e71d376f47447c30065abfc9101473aefd6ae0f5d11f5e6d624f",
+    "line": 24,
+    "record_key": "Fascination Jinx"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

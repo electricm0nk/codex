@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Dra-Di Ki Grandmaster",
+    "name": "Dra-Di Ki Grandmaster",
+    "description": "Your long devotion to the art of Dra-Di Ki has honed your skills and raised your mind and spirit to an enlightened state.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "All Dra-Di Ki feats, train with a grandmaster"
+      },
+      {
+        "key": "DESC",
+        "value": "Your long devotion to the art of Dra-Di Ki has honed your skills and raised your mind and spirit to an enlightened state."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_epic.lst",
+    "sha256": "d3935ef7809d5bed5ee0314fde1292a7e8e4414e6cafb446e20287799a9d3e9a",
+    "line": 15,
+    "record_key": "Dra-Di Ki Grandmaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,10 +5,16 @@
   "data": {
     "key": "Sword (Short)",
     "category": "arms_armor",
-    "name": "Short Sword (Base)",
+    "name": "Sword, Short",
     "cost_gp": 10.0,
     "weight_lbs": null,
-    "description": "This sword is about 2 feet in length."
+    "description": "This sword is about 2 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Short Sword (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

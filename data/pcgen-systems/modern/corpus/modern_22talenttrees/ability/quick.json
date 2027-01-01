@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:09Z",
+  "data": {
+    "key": "Quick",
+    "name": "Quick",
+    "description": "spend action point and attacks suffer a %1%% miss chance for %2 rounds",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.FastTalent.QuickerThanEye"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "QuickMissChance|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "QuickRounds|0"
+      },
+      {
+        "key": "DESC",
+        "value": "spend action point and attacks suffer a %1%% miss chance for %2 rounds|QuickMissChance|QuickRounds"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|QuickMissChance|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|QuickRounds|3+var(\"CL=Fast\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/bloodstone_press/22_talent_trees/22talenttrees_abilities_talents.lst",
+    "sha256": "f82c6ecdb7a2dd516c1c0c20bb29314f114daa7f282ce563df5aca4e050d45a4",
+    "line": 67,
+    "record_key": "Quick"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

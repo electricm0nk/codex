@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Chanceborn ~ Take 20",
+    "name": "Take 20",
+    "description": "The chanceborn is at times so confident that he creates his own luck.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chanceborn ~ Take 20"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Chanceborn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.ChancebornHeroicPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The chanceborn is at times so confident that he creates his own luck."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "54"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times Per Day|1/day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 65,
+    "record_key": "Chanceborn ~ Take 20"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

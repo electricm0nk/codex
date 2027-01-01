@@ -1,0 +1,1 @@
+{"var":"vaffd07ab0b4da568","label":"Vested Power DC","declared_by":["heroes_of_the_high_court:class_feature:invested_regent_vested_power"],"contributions":[{"rule_id":"heroes_of_the_high_court:class_feature:invested_regent_vested_power","expr":{"Sum":[{"Const":10},{"Div":[{"Var":"v4df3d6f86dee7b25"},{"Const":2}]},{"AbilityMod":"Cha"}]},"when":"Always"}],"provenance":{}}

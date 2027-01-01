@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Marksmans Bullet",
+    "name": "Marksmans Bullet",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Equipment.Goods.FX.Ammunition.Bullet.Standard.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "35"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|RANGEMULT|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_equipment.lst",
+    "sha256": "b5fa125d59525e3973fb54770d4b84320aba699e179bad3a2fd1ea48a4de9589",
+    "line": 34,
+    "record_key": "Marksmans Bullet"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

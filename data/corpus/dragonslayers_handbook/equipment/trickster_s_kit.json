@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 474.0,
+    "description": "This kit includes a pot of alchemical grease, a board game, five candles, a candle lamp, a common snorkel, fake footprint shoes, a grappling hook, a mirror, a periscope, a potion of eagle's splendor, two sacks, a scent cloak,  50 feet of silk rope, a smokestick, a dose of sneezing powder, five tindertwigs, and 50 feet of twine.",
+    "key": "Trickster's Kit",
+    "name": "Trickster's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "474"
+      },
+      {
+        "key": "WT",
+        "value": "23"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit includes a pot of alchemical grease, a board game, five candles, a candle lamp, a common snorkel, fake footprint shoes, a grappling hook, a mirror, a periscope, a potion of eagle's splendor, two sacks, a scent cloak,  50 feet of silk rope, a smokestick, a dose of sneezing powder, five tindertwigs, and 50 feet of twine."
+      }
+    ],
+    "weight_lbs": 23.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 39,
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_equip.lst",
+    "record_key": "Trickster's Kit",
+    "sha256": "91a3849f352cd16824bdad29569123034f00819b68c555b3315ef115a94810c2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 100.0,
+    "description": "DC 13 Fortitude save or fall unconscious for 1 minute",
+    "key": "Bolt (Drow/Poison)",
+    "name": "Bolt (Drow/Poison)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Drow Poison Bolt"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Resizable.Standard.Bolt.Individual"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "BASEQTY",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "MODS",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "SPROP",
+        "value": "DC 13 Fortitude save or fall unconscious for 1 minute"
+      }
+    ],
+    "weight_lbs": 0.1
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_equip_arms_armor.lst",
+    "record_key": "Bolt (Drow/Poison)",
+    "sha256": "d64d81ede6ffa76a88ba2128387c6110ea33900c8b91223ffee884a44200fa97"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

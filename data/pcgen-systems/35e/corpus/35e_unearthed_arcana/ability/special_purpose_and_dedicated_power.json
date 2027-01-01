@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Special Ability ~ Special Purpose and Dedicated Power",
+    "name": "Special Purpose and Dedicated Power",
+    "description": "An item familiar empowered with this special ability gains a special purpose and a dedicated power chosen by its master (see the Intelligent Item Purpose and Special Purpose Item Dedicated Powers tables on page 270 of the Dungeon Master's Guide). An item familiar usually displays more flexibility in how it carries out its special purpose than a standard intelligent item, especially if its purpose conflicts with its master. However, if a master (especially one who gave the item a special purpose in the first place) consistently acts against the item's special purpose, the item has even more leverage for keeping the \"master\" in line. An item familiar can temporarily sever the link between item and master, essentially shutting down access to any abilities invested in the item plus all its normal magical abilities, as if the item had been lost or destroyed. The item only reestablishes the link if it is convinced the master is committed to helping it fulfill its special purpose. No item familiar may have more than one special purpose and one dedicated power. Prerequisite: The master must spend the amount of gold pieces given in the Base Price Modifier column of the Special Purpose Item Dedicated Powers table to purchase the dedicated power. The process of empowering an item in this way takes 24 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Special Ability ~ Special Purpose and Dedicated Power"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Item Familiar Special Ability.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An item familiar empowered with this special ability gains a special purpose and a dedicated power chosen by its master (see the Intelligent Item Purpose and Special Purpose Item Dedicated Powers tables on page 270 of the Dungeon Master's Guide). An item familiar usually displays more flexibility in how it carries out its special purpose than a standard intelligent item, especially if its purpose conflicts with its master. However, if a master (especially one who gave the item a special purpose in the first place) consistently acts against the item's special purpose, the item has even more leverage for keeping the \"master\" in line. An item familiar can temporarily sever the link between item and master, essentially shutting down access to any abilities invested in the item plus all its normal magical abilities, as if the item had been lost or destroyed. The item only reestablishes the link if it is convinced the master is committed to helping it fulfill its special purpose. No item familiar may have more than one special purpose and one dedicated power. Prerequisite: The master must spend the amount of gold pieces given in the Base Price Modifier column of the Special Purpose Item Dedicated Powers table to purchase the dedicated power. The process of empowering an item in this way takes 24 hours."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.173"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 334,
+    "record_key": "Item Familiar Special Ability ~ Special Purpose and Dedicated Power"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points ~ Druid 32",
+    "name": "Bonus Spell Points ~ Druid 32",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|3|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|12|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|24|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|38|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|56|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|78|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|104|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|119|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Druid_Bonus|136|TYPE=Bonus|PREVARGTEQ:DruidSpellLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 134,
+    "record_key": "Bonus Spell Points ~ Druid 32"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

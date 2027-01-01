@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:32Z",
+  "data": {
+    "key": "Werewolf (Hybrid form)",
+    "name": "Werewolf (Hybrid form)",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DR",
+        "value": "15/Silver"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreatures"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Werewolf (Human form),Werewolf (Wolf form)"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Hide|Listen|Move Silently|Spot|Survival|Control Shape"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Alternate Form|Curse of Lycanthropy|Scent|Tracking by Scent|Trip|Wolf Empathy"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Iron Will|Weapon Finesse (Bite)"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,50"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "YES"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Bite,Weapon.Natural.Melee.Bludgeoning.Piercing.Slashing,*1,1d6"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_creatures/moderncreatures_templates.lst",
+    "sha256": "bcda9cc922e37526eed793eb1645a23631826324e96a0f3b1d075911df8c3ad8",
+    "line": 11,
+    "record_key": "Werewolf (Hybrid form)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

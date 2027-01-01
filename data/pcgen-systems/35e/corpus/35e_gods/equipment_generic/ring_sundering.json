@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Ring (Sundering)",
+    "name": "Ring (Sundering)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ring of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "3500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ADAMANT_WONDROUS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Sunder"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2|TYPE=Competance|PRERACE:1,Minotaur"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_equip_magic_35e.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Improved Sunder"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Ring of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Ring"
+      },
+      {
+        "key": "COST",
+        "value": "3500"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ADAMANT_WONDROUS"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Sunder"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2|TYPE=Competance|PRERACE:1,Minotaur"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Sunder"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_equip_magic.lst",
+    "sha256": "87e7fa521e0500eb75ca76f2cfab3aa8f5f4fc6fa5c794816f8cbbcf693b7689",
+    "line": 36,
+    "record_key": "Ring (Sundering)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

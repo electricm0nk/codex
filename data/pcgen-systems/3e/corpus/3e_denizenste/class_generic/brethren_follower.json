@@ -1,0 +1,208 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:33Z",
+  "data": {
+    "key": "Brethren Follower",
+    "name": "Brethren Follower",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.108,109"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|BrF"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 17,
+        "head": "CLASS:Brethren Follower",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Great Fortitude"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Mutant Lore)=4"
+          },
+          {
+            "key": "PRETEMPLATE",
+            "value": "1,[redacted PI]%,[redacted PI],Radical,[redacted PI]%,[redacted PI]%"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "line": 19,
+        "head": "CLASS:Brethren Follower",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Handle Animal|Heal|Hide|Knowledge (Nature)|Move Silently|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RageTimes|CL/4+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RageTimes|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Rage"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Experience Bonus"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Improved Unarmed Strike"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Trap-Making %d6 (DC%)|TrapMaking|TrapMakingDC"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TrapMaking|(CL-1)/4+1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|TrapMakingDC|floor((CL-1)/4)*3+16"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TrapMaking|0"
+          },
+          {
+            "key": "DEFINE",
+            "value": "TrapMakingDC|0"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Weapon Specialization|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|WeapSpecQualify|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "WeapSpecQualify|0"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/denizens/denizensteclasses.lst",
+    "sha256": "20af3820f6365181de7d75028140bfa293a3fa2c26badfbf7f45f62d357ae60b",
+    "line": 15,
+    "record_key": "Brethren Follower"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

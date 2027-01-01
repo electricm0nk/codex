@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AASPELLREFLECTIONDW",
+    "name": "Spell Reflection ~ Divination",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AASPELLREFLECTIONDW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "AASPELLREFLECTIONCW,AASPELLREFLECTIONAW,AASPELLREFLECTIONEW,AASPELLREFLECTIONEVW,AASPELLREFLECTIONIW,AASPELLREFLECTIONNW,AASPELLREFLECTIONTW,AAGREATERSPELLREFLECTIONW"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Weapon,Enhancement,Melee"
+      },
+      {
+        "key": "SPROP",
+        "value": "On a successful Reflex save the weapon will reflect a spell of the Divination school back on the caster."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 203,
+    "record_key": "AASPELLREFLECTIONDW"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

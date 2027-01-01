@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ Ghost Blade",
+    "name": "Ghost Blade",
+    "class": "Shaman Spirit Hex",
+    "description": "The shaman can touch a creature to grant all of her weapons the ghost touch weapon property for %1 rounds. Once a creature has been the target of this ability, it cannot be the target of this ability again for 24 hours.|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ Ghost Blade"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanAncestorsHex.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Ghost Blade"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman can touch a creature to grant all of her weapons the ghost touch weapon property for %1 rounds. Once a creature has been the target of this ability, it cannot be the target of this ability again for 24 hours.|CHA"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanAncestorsSpirit,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 107,
+    "record_key": "Shaman Spirit Hex ~ Ghost Blade"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Harrowed",
+    "category": "General",
+    "name": "Harrowed",
+    "description": "Numerous Harrow readings early in your life seem to have hit the mark precisely, increasing your belief that you are destined for a specific purpose in life; the Harrow deck and your destiny seem intertwined.",
+    "prerequisites": [
+      "PREPCLEVEL:MAX=1",
+      "PRESTAT:1,CHA=13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_feats.lst",
+    "sha256": "82a7734116c7781633806a2c65abfd7f379bc9aca7d7e64ade858cc4a4dacf8b",
+    "line": 11,
+    "record_key": "Harrowed"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

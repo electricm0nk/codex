@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:05:33Z",
+  "data": {
+    "key": "Terminal Limb Development",
+    "name": "Terminal Limb Development",
+    "description": "Your %1s are severely handicapped or even not present at all",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Defect"
+      },
+      {
+        "key": "TYPE",
+        "value": "MutantAbility.Defect"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SAB",
+        "value": "Deformed/Missing Arm (% to Str, Dex in the Arm)|DeArmPen|PREVAREQ:TerminalLimbDevelopment,1"
+      },
+      {
+        "key": "SAB",
+        "value": "Deformed/Missing Leg (% to Base Speed, -6 to Balance,Climb,Jump and Swim)|DeLegPen|PREVAREQ:TerminalLimbDevelopment,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TerminalLimbDevelopment|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeLegPen|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DeArmPen|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your %1s are severely handicapped or even not present at all|%CHOICE"
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Arm|Leg"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|DeLegPen|PREABILITY:1,CATEGORY=Defect,Terminal Limb Development (Leg)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Jump,Swim|-6|PREABILITY:1,CATEGORY=Defect,Terminal Limb Development (Leg)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TerminalLimbDevelopment|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeLegPen|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeArmPen|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TerminalLimbDevelopment|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeArmPen|-4|PREABILITY:1,CATEGORY=Defect,Terminal Limb Development (Arm)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DeLegPen|-10|PREABILITY:1,CATEGORY=Defect,Terminal Limb Development (Leg)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 51,
+    "record_key": "Terminal Limb Development"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Martyred Bloodline",
+    "name": "Martyred Bloodline",
+    "class": "Sorcerer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Arcanist Bloodline Development"
+      },
+      {
+        "key": "TYPE",
+        "value": "SorcererBloodlineChoice"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=Martyred Bloodline ~ Power LVL 01"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Sorcerer Bloodline ~ Martyred"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Martyred_BloodlineLVL|1|!PREABILITY:1,CATEGORY=Sorcerer Bloodline,Martyred Bloodline|!PREABILITY:1,CATEGORY=Crossblooded Bloodline,Martyred Bloodline"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Martyred_BloodlineLVL|ArcanistLVL|PREMULT:1,[PREABILITY:1,CATEGORY=Sorcerer Bloodline,Martyred Bloodline],[PREABILITY:1,CATEGORY=Crossblooded Bloodline,Martyred Bloodline]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_Martyred_BloodlinePower1LVL|1|!PREABILITY:1,CATEGORY=Sorcerer Bloodline,Martyred Bloodline|!PREABILITY:1,CATEGORY=Crossblooded Bloodline,Martyred Bloodline"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/support/boa_abilities_class_acg.lst",
+    "sha256": "e56633f9eae106410ce8421f460f84c1e1bb6759dc805497b68401381d640dbb",
+    "line": 8,
+    "record_key": "Martyred Bloodline"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

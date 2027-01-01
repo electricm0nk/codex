@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Summoner Archetype ~ Blood Summoner",
+    "name": "Blood Summoner",
+    "class": "Summoner Archetype",
+    "description": "A blood summoner conjures an eidolon born from violence and blood.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Summoner Archetype ~ Blood Summoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SummonerArchetype.SummonerShieldAlly.SummonerTransposition.SummonerGreaterShieldAlly.SummonerMergeForms"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Summoner=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Summoner Archetype ~ Blood Summoner],[!PREABILITY:1,CATEGORY=Archetype,TYPE.SummonerShieldAlly,TYPE.SummonerTransposition,TYPE.SummonerGreaterShieldAlly,TYPE.SummonerMergeForms]"
+      },
+      {
+        "key": "DESC",
+        "value": "A blood summoner conjures an eidolon born from violence and blood."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blood Summoner ~ Blood Offering|PRECLASS:1,Summoner=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blood Summoner ~ Blood Travel|PRECLASS:1,Summoner=8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blood Summoner ~ Fiendish Calling|PRECLASS:1,Summoner=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Blood Summoner ~ Blood Possession|PRECLASS:1,Summoner=16"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Heal"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Archetype Base Class|Summoner"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+    "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+    "line": 21,
+    "record_key": "Summoner Archetype ~ Blood Summoner"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

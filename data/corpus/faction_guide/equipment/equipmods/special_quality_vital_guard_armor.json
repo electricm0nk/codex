@@ -1,0 +1,82 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 500.0,
+    "description": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats.",
+    "key": "Special Quality ~ Vital Guard ~ Armor",
+    "name": "Vital Guard",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "MOVEADD",
+          "TYPE.Walk",
+          "-5",
+          "!PREABILITY:1,CATEGORY=Internal,Steady"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQM",
+          "WEIGHTADD",
+          "15"
+        ]
+      },
+      {
+        "qualifiers": [
+          "ITEMCOST",
+          "TYPE.Enhancement.WEAPON",
+          "250"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Quality ~ Vital Guard ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Treat the wearer's armor bonus as +2 higher than normal for the confirmation roll against critical threats."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equipmods.lst",
+    "record_key": "Special Quality ~ Vital Guard ~ Armor",
+    "sha256": "9561efbf97c4c24bce988dbce2bd0bc8005843880164082c111764aa8c68692e"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

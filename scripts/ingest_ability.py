@@ -17,7 +17,7 @@ units whose physical file lives there), then searching that directory for a
 file named `source_file`. No book is named in this file's own source; adding
 a 29th book costs nothing here. Verified against the current 28-book/102-file
 population before this cycle built anything:
-`docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
+`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/17-ability-ingest-receipt.md`
 records the resolution check.
 
 **Nothing is computed.** Every emitted `raw_tokens` entry is a verbatim
@@ -30,7 +30,7 @@ generator and `decisions.md §15/§19`'s standing rule:
 
 1. The row's own declaration (`NAMEISPI:YES`/`DESCISPI:YES`).
 2. The amended, word-boundary, OCR-normalized 60-term blacklist scan
-   (`scripts/sd32_t9_pi_review_feat_equipment.py`'s own `normalized_term_hit`
+   (`scripts/pi_review_feat_equipment.py`'s own `normalized_term_hit`
    -- imported, not re-typed, so this cycle's ingest inherits the exact
    correction `decisions.md §19a` approved rather than forking a fourth copy
    of the stale 57-term substring scan `src/rules_core/pi_screening.rs` still
@@ -90,7 +90,7 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from sd32_t9_pi_review_feat_equipment import (  # noqa: E402
+from pi_review_feat_equipment import (  # noqa: E402
     PI_BLACKLIST_TERMS,
     extract_free_text,
     normalized_term_hit,
@@ -106,6 +106,9 @@ from pi_scrub import (  # noqa: E402
     blacklist_term_hit_including_concatenated,
     scrub_name_pi_tokens,
 )
+
+# The name and description screen: the scan `declared_pi_shipping_audit` runs (a term inside a word, `Varisian`).
+pi_term_hit = blacklist_term_hit_including_concatenated
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INVENTORY_PATH = os.path.join(REPO_ROOT, "docs/work-inventory.json")
@@ -181,7 +184,7 @@ def row_tokens(line: str) -> list[dict[str, str]]:
     """Skip the identity column, split each remaining field on its first `:`.
     Mirrors `cache_gen::class_feature::row_tokens` exactly (same rule, same
     order) so the two generators' output is directly comparable."""
-    fields = [f.strip() for f in line.split("\t") if f.strip()]
+    fields = [f.lstrip() for f in line.rstrip("\r\n").split("\t") if f.strip()]  # a value keeps its trailing spaces (byte-exact)
     fields = fields[1:]
     tokens = []
     for field in fields:
@@ -256,6 +259,14 @@ def desc_value(tokens: list[dict[str, str]]) -> str | None:
         if t["key"] == "DESC":
             return t["value"]
     return None
+
+
+def stored_description(description: str | None, pi_redacted: bool) -> str | None:
+    """The marker for a redacted row, also one with no `DESC:` token (the shipping audit wants it there)."""
+    return REDACTED_PI_MARKER if pi_redacted else description
+
+
+stored_description_of = stored_description
 
 
 def declared_pi(tokens: list[dict[str, str]]) -> tuple[bool, bool]:
@@ -363,16 +374,15 @@ def main() -> int:
         # cycle: `isg_abilities_faith.lst`'s "Exalted Boon ~ Asmodeus ~
         # Hellfire Blast" has name "Hellfire Blast", clean, but its key
         # names a blacklisted deity).
-        name_hit = normalized_term_hit(name) or normalized_term_hit(key)
+        name_hit = pi_term_hit(name) or pi_term_hit(key)
         name_is_pi = name_declared or bool(name_hit)
 
         description = desc_value(tokens)
         free_text = extract_free_text(raw_line)
-        desc_hit = normalized_term_hit(free_text) if free_text else None
+        desc_hit = pi_term_hit(free_text) if free_text else None
         pi_redacted = desc_declared or bool(desc_hit)
-        stored_description = description
-        if pi_redacted and description is not None:
-            stored_description = REDACTED_PI_MARKER
+        stored_description = stored_description_of(description, pi_redacted)
+        if pi_redacted:
             for t in tokens:
                 if t["key"] == "DESC":
                     t["value"] = REDACTED_PI_MARKER

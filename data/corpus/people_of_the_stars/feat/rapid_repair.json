@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Rapid Repair",
+    "category": "General",
+    "name": "Rapid Repair",
+    "description": "You can use your nanite surge to repair hit point damage. You can use your nanite surge racial trait to heal a number of hit points equal to your character level, instead of its usual effects.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Nanite Surge",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Prerequisites: Wis 13, nanite surge racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_feat.lst",
+    "sha256": "54337bebbdd6ba6f0db20c7db17535f9b00c07b8c1e95f04760f62546f519754",
+    "line": 8,
+    "record_key": "Rapid Repair"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

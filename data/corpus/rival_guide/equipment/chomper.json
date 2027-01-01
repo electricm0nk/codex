@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": null,
+    "description": "Intelligent Bag of Devouring; CE; 13 (17 against any non-demon); Int 10, Wis 14, Cha 13; Senses 30 ft, blindsense; Speech - Abyssal; Has a bite attack and can curse non-demons who attempt to carry it.",
+    "key": "Chomper",
+    "name": "Chomper",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Artifact.Minor"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "SPROP",
+        "value": "Intelligent Bag of Devouring; CE; 13 (17 against any non-demon); Int 10, Wis 14, Cha 13; Senses 30 ft, blindsense; Speech - Abyssal; Has a bite attack and can curse non-demons who attempt to carry it."
+      }
+    ],
+    "weight_lbs": 15.0
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 20,
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_equip_magic.lst",
+    "record_key": "Chomper",
+    "sha256": "37145c7eaffe5a8c05b4dd040352cf2808ae4b9e90ddff09d7221461237297c0"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

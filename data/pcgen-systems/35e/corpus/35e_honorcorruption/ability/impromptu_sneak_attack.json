@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Impromptu Sneak Attack ~ Scoundrel Subclass",
+    "name": "Impromptu Sneak Attack",
+    "description": "%1/day",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Impromptu Sneak Attack ~ Scoundrel Subclass"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImpromptuSneakTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day|ImpromptuSneakTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_abilities_template.lst",
+    "sha256": "383952e0fef08b54b4b3ca434475b8dd02228f89c5c71cee8c47d9dc5b64a017",
+    "line": 46,
+    "record_key": "Impromptu Sneak Attack ~ Scoundrel Subclass"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

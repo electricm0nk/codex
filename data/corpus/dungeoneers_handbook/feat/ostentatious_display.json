@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ostentatious Display",
+    "category": "General",
+    "name": "Ostentatious Display",
+    "description": "Your extravagant jewelry and accessories give you an air of importance you can use to your advantage in many social situations. As long as you are wearing a valuable nonmagical item in a magic item slot, you gain a +i bonus on skill checks with a corresponding skill. Bonuses from wearing items in multiple slots that affect the same skill do not stack.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 14,
+    "record_key": "Ostentatious Display"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

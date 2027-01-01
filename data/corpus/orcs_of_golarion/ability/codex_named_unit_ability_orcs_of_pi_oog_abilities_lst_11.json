@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:13Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_orcs_of_pi_oog_abilities_lst_11)",
+    "name": "Codex-Named Unit (ability_orcs_of_pi_oog_abilities_lst_11)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Region"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_abilities.lst",
+    "sha256": "a10402e52febc135dd1db7dd01d33869ac966574a11458d17d96798564aed768",
+    "line": 11,
+    "record_key": "Codex-Named Unit (ability_orcs_of_pi_oog_abilities_lst_11)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "orcs_of_golarion:oog_abilities.lst:11"
+  }
+}

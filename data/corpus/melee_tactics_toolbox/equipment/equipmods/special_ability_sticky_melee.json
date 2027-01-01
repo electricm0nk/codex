@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Forego critical to attempt a steal combat maneuver at +2",
+    "key": "Special Ability ~ Sticky ~ Melee",
+    "name": "Sticky",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Sticky ~ Melee"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Reach.Piercing.Flail"
+      },
+      {
+        "key": "PLUS",
+        "value": "1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PRETYPE:1,WeaponEnhancement],[PRETYPE:1,Reach,Piercing,Flail]"
+      },
+      {
+        "key": "SPROP",
+        "value": "Forego critical to attempt a steal combat maneuver at +2"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 27,
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_equipmods.lst",
+    "record_key": "Special Ability ~ Sticky ~ Melee",
+    "sha256": "9ee53e2f9da008ff1f15ca7cc8df4f0383fe4669987581ffb553682859d90407"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

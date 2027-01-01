@@ -168,6 +168,18 @@ class IngestedBookAlwaysWinsTest(unittest.TestCase):
             result = CENSUS.extract(corpus_root, repo_root)
             self.assertNotIn("Thrallherd", result)
 
+    def test_an_adventure_path_part_is_matched_by_path_and_part_folder(self):
+        """An adventure-path part's book id is `<path>_<part>` (its last folder alone, `players_guide`, is shared
+        by many paths), so its prestige class is kept under that id."""
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_root = Path(tmp) / "repo"
+            corpus_root = Path(tmp) / "oracle"
+            _touch(str(repo_root / "data" / "corpus" / "reign_of_winter_players_guide" / ".keep"))
+            _touch(str(corpus_root / "pathfinder" / "paizo" / "adventure_path" / "reign_of_winter" / "players_guide"
+                       / "rowpg_classes.lst"), INGESTED_LINE)
+            result = CENSUS.extract(corpus_root, repo_root)
+            self.assertEqual(result["Thrallherd"]["source_book"], "reign_of_winter_players_guide")
+
     def test_output_json_matches_the_committed_fixture_shape(self):
         """Sanity check that `main()`'s payload shape (a `_comment` plus a
         sorted `entries` list keyed by `display_name`) still round-trips,

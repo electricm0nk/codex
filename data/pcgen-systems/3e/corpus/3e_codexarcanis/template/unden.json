@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:07Z",
+  "data": {
+    "key": "Unden",
+    "name": "Unden",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Unden"
+      },
+      {
+        "key": "REGION",
+        "value": "League of Princes (Unden)"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "Unden"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_templates.lst",
+    "sha256": "c56654f4ab260931bfb8e13dd78c9a0d4d2c02b32e4bce06ec98b0e80d4f1b4c",
+    "line": 36,
+    "record_key": "Unden"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

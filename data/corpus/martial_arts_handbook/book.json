@@ -1,0 +1,202 @@
+{
+  "campaign": "Martial Arts Handbook",
+  "generated_by": "scripts/book_lane.py schema; held folder, made before the book lanes",
+  "id": "martial_arts_handbook",
+  "kinds": {
+    "ability": {
+      "excluded": {
+        "not held: no record of this unit in the folder (held book, made before the book lanes)": [
+          "martial_arts_handbook:ability:weapon_trick_block_and_counter",
+          "martial_arts_handbook:ability:weapon_trick_grab_and_stab",
+          "martial_arts_handbook:ability:weapon_trick_one_handed_lunge",
+          "martial_arts_handbook:ability:weapon_trick_one_handed_weapons",
+          "martial_arts_handbook:ability:weapon_trick_pole_vault",
+          "martial_arts_handbook:ability:weapon_trick_polearms",
+          "martial_arts_handbook:ability:weapon_trick_shield_charge",
+          "martial_arts_handbook:ability:weapon_trick_switch_hands",
+          "martial_arts_handbook:ability:weapon_trick_two_handed_weapons",
+          "martial_arts_handbook:ability:weapon_trick_two_weapons",
+          "martial_arts_handbook:ability:weapon_trick_weapon_and_shield",
+          "martial_arts_handbook:ability:weapon_trick_weapon_juggle"
+        ]
+      },
+      "held": 0,
+      "pcgen": 12
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 215,
+      "pcgen": 215
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "feat": {
+      "excluded": {},
+      "held": 67,
+      "pcgen": 67
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 297,
+    "records_redacted": 9,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    },
+    {
+      "campaign": "Weapon Master's Handbook",
+      "path": "pathfinder/paizo/player_companion/weapon_masters_handbook",
+      "status": "lane:weapon_masters_handbook"
+    },
+    {
+      "campaign": "Ultimate Wilderness",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_wilderness",
+      "status": "held:ultimate_wilderness"
+    },
+    {
+      "campaign": "Ultimate Intrigue",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_intrigue",
+      "status": "held:ultimate_intrigue"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/martial_arts_handbook",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 31,
+        "date": "2018-11"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 27,
+        "file": "mah_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 21,
+        "code": "MAH"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 34
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 34
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 10
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 34,
+        "code": "MAH"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 34
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 31
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 25,
+        "variant": "MartialArtsHandbook"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 22
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 15
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 25
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 43,
+        "variant": "MartialArtsHandbook"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 43,
+        "variant": "MartialArtsHandbook"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 43,
+        "comment": [
+          "    /// Martial Arts Handbook, a Player Companion book added through the one book table. Its feats",
+          "    /// come through `feat_gap_tables`; it prints no spells."
+        ],
+        "variant": "MartialArtsHandbook"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

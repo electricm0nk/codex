@@ -61,6 +61,10 @@ export function scroll(x, y, ticks = 5, direction = 'down') {
   return run(['scroll', String(Math.round(x)), String(Math.round(y)), String(ticks), direction]);
 }
 
+export function focus() {
+  return run(['focus']);
+}
+
 export function type(text) {
   return run(['type', text]);
 }

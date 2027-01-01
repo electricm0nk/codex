@@ -135,6 +135,7 @@ pub fn render_sheet_pdf_at_root(root: &Path, request: &PrintRequest) -> Result<R
 /// The load is the one the `load_saved_character` command makes (`load_saved_character_via_envelope`,
 /// which serves a Pathfinder save exactly as `load_saved_character_at_root` does). Starfinder and
 /// Cyberpunk RED have no owned-copies list and no Custom tab, so their sources hold none.
+/// One exception: a Starfinder character's `custom` holds its player-made items (`custom.json` equipment).
 pub fn sheet_document_at_root(root: &Path, request: &PrintRequest) -> Result<model::SheetDocument, String> {
     let loaded = load_saved_character_via_envelope(root)?;
     let system = loaded.summary.game_system.as_str();
@@ -144,14 +145,19 @@ pub fn sheet_document_at_root(root: &Path, request: &PrintRequest) -> Result<mod
         CYBERPUNK_RED_ID => layout::cpr::layout,
         other => return Err(format!("print.unsupported_system: no print layout for game system `{other}`")),
     };
-    let (held, custom) =
-        if system == "pf1" { (list_held_equipment_stacks_at_root(root)?, custom_or_empty(root)) } else { (Vec::new(), CharacterCustomDto::default()) };
+    let (held, custom) = match system {
+        "pf1" => (list_held_equipment_stacks_at_root(root)?, custom_or_empty(root)),
+        // Only the player-made items (the Starfinder "Player-made items" block): no Custom tab, so no grants or rest text.
+        STARFINDER_RULE_SYSTEM_ID => (Vec::new(), CharacterCustomDto { equipment: custom_or_empty(root).equipment, ..Default::default() }),
+        _ => (Vec::new(), CharacterCustomDto::default()),
+    };
     let money = if system == "pf1" { Some(crate::character_hub::load_character_money_at_root(root)?) } else { None };
     // No saved portrait: the box prints the game system's logo, never the word (SD-41 `decisions.md §34` (7)).
     let portrait = if system == "pf1" { saved_portrait(root).or_else(|| typst::logo(system)) } else { None };
     // Read as the Show Progression drawer reads it, and only when the section prints: it runs the engine once per level.
     let progression = if system == "pf1" && request.sections().progression { Some(list_progression_ledger_at_root(root)?) } else { None };
-    let sources = blocks::SheetSources { loaded: &loaded, held, custom, bio: load_character_bio_at_root(root)?, money, portrait, progression, request };
+    let chosen_abilities = if system == "pf1" && request.sections().feats { blocks::chosen_abilities_at_root(root)? } else { Vec::new() };
+    let sources = blocks::SheetSources { loaded: &loaded, held, custom, bio: load_character_bio_at_root(root)?, money, portrait, progression, chosen_abilities, request };
     let document = layout(&sources);
     if document.blocks.is_empty() {
         return Err("print.no_sections: no section of this sheet is ticked, so there is nothing to print".to_owned());
@@ -187,9 +193,20 @@ pub struct SavedSheetPdf {
 
 /// Renders the sheet and writes it to `target`. A refused write names the path and writes nothing.
 pub fn write_sheet_pdf_at_root(root: &Path, request: &PrintRequest, target: &Path) -> Result<SavedSheetPdf, String> {
-    let rendered = render_sheet_pdf_at_root(root, request)?;
+    write_rendered_pdf(render_sheet_pdf_at_root(root, request)?, target)
+}
+
+/// Writes a rendered sheet to `target`. A refused write names the path.
+pub fn write_rendered_pdf(rendered: RenderedSheet, target: &Path) -> Result<SavedSheetPdf, String> {
     std::fs::write(target, &rendered.pdf).map_err(|err| format!("{}: {err}", target.display()))?;
     Ok(SavedSheetPdf { file_path: target.display().to_string(), bytes: rendered.pdf.len(), warnings: rendered.warnings })
+}
+
+/// Typesets a sheet already laid out (a pack character's, `layout::pack`) through the shared frame,
+/// with `foot` printed at the foot of every page.
+pub fn render_document_pdf(document: &model::SheetDocument, foot: Option<&str>) -> Result<RenderedSheet, String> {
+    let typeset = typst::typeset_with_foot(document, foot)?;
+    Ok(RenderedSheet { pdf: typeset.pdf, warnings: typeset.warnings })
 }
 
 #[derive(Debug, Clone, Deserialize)]

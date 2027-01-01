@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Vampiric Companion",
+    "category": "General",
+    "name": "Vampiric Companion",
+    "description": "Just as your undead existence mocks nature, so too are you granted a twisted companion that reflects the vile nature of vampirism. Your animal companion or familiar's type changes to \"undead.\" The creature gains your vampire or dhampir weaknesses and fast healing 5 ·",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Animal Companion,TYPE.Familiar",
+      "PREALIGN:LN,TN,CN,LE,NE,CE",
+      "PRECLASS:1,SPELLCASTER=10",
+      "PREFACT:1,TEMPLATES,IsDhampir=true",
+      "PRETEXT:Dhampir or vampire, nongood alignment, 10 levels in a class that grants a familiar or animal companion."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_night/botn_feats.lst",
+    "sha256": "2ca11d07cf2d4af988ee837819a31b77346c8f3ada549902f01b8c5c0d0bcd73",
+    "line": 17,
+    "record_key": "Vampiric Companion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

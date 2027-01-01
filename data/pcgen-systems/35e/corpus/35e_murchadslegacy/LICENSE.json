@@ -1,0 +1,36 @@
+{
+  "book": "35e_murchadslegacy",
+  "classified_at": "2026-12-25T17:27:20Z",
+  "classified_by_cycle": "book lane (scripts/book_lane.py run)",
+  "license_declaration": {
+    "open_game_content": "OGL 1.0a (Wizards of the Coast), inlined verbatim per docs/governance/ogl-pi-blacklist.md §2.2; the book's .pcc carries ISOGL:YES and 4 COPYRIGHT line(s)",
+    "product_identity_note": "Names and texts the source flags (NAMEISPI:YES, DESCISPI:YES in its rows, or in the rows of a book it needs) are hidden; names the source does not flag are kept as shipped. Rules text is Open Game Content.",
+    "product_identity_source": "the source's own row flags: a name is hidden where its row (or a row of a book it needs) says NAMEISPI:YES, a text where it says DESCISPI:YES; section_15 is the copyright notice the licence asks to carry, not a list of Product Identity"
+  },
+  "operator_sign_off": {
+    "note": "Set true only after an operator has reviewed this book's classification pass, per docs/governance/ogl-pi-blacklist.md's DRAFT header.",
+    "signed_off": false,
+    "signed_off_at": null
+  },
+  "records_processed": 261,
+  "records_redacted": 0,
+  "redaction_policy": {
+    "blacklist_source": "none: no fixed term list acts on a system book (operator rulings R1, R3)",
+    "blacklist_version_reviewed": null,
+    "flags": "NAMEISPI:YES, DESCISPI:YES",
+    "marker": "[redacted PI]",
+    "pi_field_recorded": true,
+    "schema_preserving": true
+  },
+  "redistribution_posture": "ogl-notice-attached",
+  "screening_method_note": "records_processed 261 = find data/pcgen-systems/35e/corpus/35e_murchadslegacy -mindepth 2 -name '*.json' ! -name LICENSE.json ! -name book.json -not -path '*/_parity/*' -not -path '*/_settled/*' | wc -l; records_redacted 0 = those whose pi_marker or pi_field is set or whose license is not OGL. Third-party COPYRIGHT lines: 1 (book.json license). Written by scripts/book_lane.py; not an exhaustive human legal review.",
+  "section_15": [
+    "Open Game License v 1.0a Copyright 2000, Wizards of the Coast, Inc.",
+    "System Rules Document Copyright 2000, Wizards of the Coast, Inc.; Authors Jonathan Tweet, Monte Cook, Skip Williams, based on original material by E. Gary Gygax and Dave Arneson.",
+    "Murchad's Legacy Copyright 2005 Parent's Basement Games. All rights reserved.",
+    "PCGen dataset conversion for Murchad's Legacy Copyright 2005, PCgen Data team (Including, but not limited to Eddy Anthony (MoSaT), Andrew (Tir Gwaith) McDougall)"
+  ],
+  "section_15_sources": {
+    "pcc_copyright_lines": 4
+  }
+}

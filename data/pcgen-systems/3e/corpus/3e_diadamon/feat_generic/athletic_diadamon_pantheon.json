@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Athletic ~ Diadamon Pantheon",
+    "name": "Athletic ~ Diadamon Pantheon",
+    "description": "You are trained in the physical skills used in sporting competitions.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Athletic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Shizle"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,STR=13,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "You are trained in the physical skills used in sporting competitions."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Jump,Swim,Tumble|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Balance|Climb|Jump|Swim|Tumble"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_feat.lst",
+    "sha256": "086c11e1ae14ba44b10713881ab285c150648eea1a5b1f0b6d02c898c6882b3b",
+    "line": 8,
+    "record_key": "Athletic ~ Diadamon Pantheon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

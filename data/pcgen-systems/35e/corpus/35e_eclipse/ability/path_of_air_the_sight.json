@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Air ~ The Sight",
+    "name": "Path of Air / The Sight",
+    "description": "This ~ sometimes uncontrollable ability allows the Witch to see other times and places, read the future written in the stars, cards, or crystal balls, or otherwise seek guidance by auguries. A reading costs 1 Power, and may sometimes give the Witch a vague idea of whether the future holds danger or peace ~ i.e., which one the GM has planned today. Using clairsentience costs 3 Power unless it is being used on very close things ~ like listening accurately through a wall, in which case it costs 1 Power. Similar effects, such as pathfinding or locating thieves of the Witch's personal goods cost 2 Power.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Air ~ The Sight"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_6j"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "This ~ sometimes uncontrollable ability allows the Witch to see other times and places, read the future written in the stars, cards, or crystal balls, or otherwise seek guidance by auguries. A reading costs 1 Power, and may sometimes give the Witch a vague idea of whether the future holds danger or peace ~ i.e., which one the GM has planned today. Using clairsentience costs 3 Power unless it is being used on very close things ~ like listening accurately through a wall, in which case it costs 1 Power. Similar effects, such as pathfinding or locating thieves of the Witch's personal goods cost 2 Power."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 716,
+    "record_key": "The Path of Air ~ The Sight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

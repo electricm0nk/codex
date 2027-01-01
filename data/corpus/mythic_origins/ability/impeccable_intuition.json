@@ -1,0 +1,81 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Impeccable Intuition",
+    "name": "Impeccable Intuition",
+    "description": "Choose one of the following: concealed information, concealed emotion, or secret messages. When talking or dealing with a non-mythic intelligent creature, you always detect the selected type of information without a skill check, though you do not necessarily understand what the information means. For example, realizing that someone is concealing an emotion doesn't necessarily tell you what emotion the person is hiding, whether she's lying, or why. This ability has no effect against mythic creatures. You can select this path ability up to three times. Each additional time you take it, you must choose an additional option.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Impeccable Intuition"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Hierophant"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Mythic Path Ability ~ Impeccable Intuition\"),3"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose one of the following: concealed information, concealed emotion, or secret messages. When talking or dealing with a non-mythic intelligent creature, you always detect the selected type of information without a skill check, though you do not necessarily understand what the information means. For example, realizing that someone is concealing an emotion doesn't necessarily tell you what emotion the person is hiding, whether she's lying, or why. This ability has no effect against mythic creatures. You can select this path ability up to three times. Each additional time you take it, you must choose an additional option."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Impeccable Intuition|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 66,
+    "record_key": "Mythic Path Ability ~ Impeccable Intuition"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice",
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

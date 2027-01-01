@@ -5,7 +5,7 @@
     "cost_gp": 500.0,
     "description": "Destroys 1d4/level HD of undead (max. 20d4).",
     "key": "Scroll of Undeath to Death (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Undeath to Death (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

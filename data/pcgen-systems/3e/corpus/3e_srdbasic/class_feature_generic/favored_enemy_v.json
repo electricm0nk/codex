@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Favored Enemy V",
+    "name": "Favored Enemy V",
+    "description": "+%1 vs. %2",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.AttackOption.FavoredEnemy"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=Special Ability,Favored Enemy I,Favored Enemy II,Favored Enemy III,Favored Enemy IV"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FavoredEnemy5|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 vs. %2|FavoredEnemy5|%CHOICE"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=1|STRING|Aberration|Animal|Beast|Construct|Dragon|Elemental|Fey|Giant|Humanoid (Aquatic)|Humanoid (Dwarf)|Humanoid (Elf)|Humanoid (Gnoll)|Humanoid (Gnome)|Humanoid (Goblinoid)|Humanoid (Halfling)|Humanoid (Human)|Humanoid (Orc)|Humanoid (Reptilian)|Magical Beast|Ooze|Outsider (Air)|Outsider (Chaotic)|Outsider (Earth)|Outsider (Evil)|Outsider (Fire)|Outsider (Good)|Outsider (Lawful)|Outsider (Water)|Plant|Shapechanger|Undead|Vermin"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemy5|FavoredEnemies-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemies|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_class.lst",
+    "sha256": "48b7fbfacca5f82f866b6900dc0b1b485da9d95ac373bb8562abaafd3e4d59f2",
+    "line": 205,
+    "record_key": "Favored Enemy V"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,17 @@
+    Finished `test` profile [optimized] target(s) in 0.17s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 10 tests
+test rules_core::pilot_compute::multiclass_fold::tests::every_census_class_at_levels_1_to_20_is_asked_whether_it_joins_a_two_class_mix ... ignored, slow
+test rules_core::pilot_compute::multiclass_fold::tests::printings_that_disagree_answer_nothing ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::a_prestige_save_folds_its_own_table_form_exactly ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::two_more_prestige_saves_the_f3c_carriers_reach_are_the_same_oracle_formula_defect ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::the_four_unrecognized_prestige_saves_are_oracle_formula_defects_not_a_missed_shape ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::every_slug_two_books_state_has_one_chassis_across_its_printings ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::the_chassis_cites_the_newest_printing_in_any_order ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::a_class_with_no_table_and_no_record_is_named_unknown ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::a_class_whose_record_states_no_skill_ranks_is_named_unknown ... ok
+test rules_core::pilot_compute::multiclass_fold::tests::skill_ranks_come_from_the_record_or_the_base_class_it_is_taken_on ... ok
+
+test result: ok. 9 passed; 0 failed; 1 ignored; 0 measured; 3253 filtered out; finished in 3.18s
+

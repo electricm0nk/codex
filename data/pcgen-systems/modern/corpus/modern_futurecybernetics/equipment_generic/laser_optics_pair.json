@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "Laser Optics (Pair)",
+    "name": "Laser Optics (Pair)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Laser Optics"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cybernetics.PL7.Weapon.Simple.Ranged.Unarmed"
+      },
+      {
+        "key": "COST",
+        "value": "28"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6+2"
+      },
+      {
+        "key": "RANGE",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureCybernetics"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|CyborgRestrictions|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImplantTotal|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_implants.lst",
+    "sha256": "ec8b549695a76c53646089260960db422fb48942af3a7911b773dc0ffd094f6a",
+    "line": 59,
+    "record_key": "Laser Optics (Pair)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

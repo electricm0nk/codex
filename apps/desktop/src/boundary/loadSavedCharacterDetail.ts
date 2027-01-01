@@ -33,7 +33,7 @@ export interface LoadSavedCharacterRequest {
 /** The backend's `OverrideFlag`: one of the `Overrides` keys `custom.json` saves. */
 export type OverrideFlagDto = keyof CustomOverrides;
 
-export type AdmittedKindDto = 'feat' | 'spell' | 'equipment' | 'class_level';
+export type AdmittedKindDto = 'feat' | 'spell' | 'equipment' | 'class_level' | 'ability';
 
 /** One thing the character holds that the rules would have refused, and the flag that let it in. */
 export interface AdmittedRecordDto {
@@ -381,6 +381,8 @@ export interface WeaponDamageDto {
   inHand: boolean;
   /** The Unarmed strike row every character ends with (`decisions.md §22`). */
   unarmed: boolean;
+  /** An attack a class feature gives (an alchemist's Bomb), no copy behind it: nothing to drop. Absent when false. */
+  granted?: boolean;
   /** The strike deals nonlethal damage (Unarmed without Improved Unarmed Strike). */
   nonlethal: boolean;
   /** The weapon fires ammunition (`decisions.md §23`). */
@@ -393,8 +395,10 @@ export interface WeaponDamageDto {
   damageOverride?: string;
   /** The copy's properties (a `.pcg` line's `SPROP`), printed as text; absent when it has none. */
   properties?: string[];
-  /** The name the row prints under: the copy's custom name, else an alias's base record name (`Heavy Flail`); absent when the record's own name serves. */
+  /** The name the row prints under: the copy's custom name (`Flail +1 (Heavy)`); absent when the record's own name serves. */
   name?: string;
+  /** The key of this copy's own `combat.weapon_*` rows: the first copy of a kind reads `longsword`, the n-th further copy `longsword.<n>`. Every Weapons row carries it. */
+  copyRow?: string;
 }
 
 export interface ChosenFeatTargetsDto {

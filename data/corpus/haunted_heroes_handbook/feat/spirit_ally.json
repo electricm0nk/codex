@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:37Z",
+  "data": {
+    "key": "Spirit Ally",
+    "category": "General",
+    "name": "Spirit Ally",
+    "description": "You have a close connection with a spiritual assistant capable of aiding you in small ways. You gain the assistance of an invisible shapeless spirit. This acts as a constant unseen servant spell, using your character level as your effective caster level. For every 4 character levels you have, the spirit ally’s effective Strength score increases by 2 (to a maximum of 12 at 20th level). If the spirit ally dissipates or is dispelled, it returns after 24 hours.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_feats.lst",
+    "sha256": "844d33423c0440c2d3d7f91260d9735f6d2626da4126485a1d36ef79ae1889e8",
+    "line": 18,
+    "record_key": "Spirit Ally"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

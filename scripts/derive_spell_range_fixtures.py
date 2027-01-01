@@ -213,7 +213,7 @@ def main() -> int:
             "derived-evaluator-fixtures.json's `spell_range_entries` in place, "
             "instead of printing them for a caller to paste. The fixture is a "
             "GENERATED artifact; hand-merging it is how a figure stops being "
-            "re-derivable (SD-30 loop-instruction.md, \"generated, never "
+            "re-derivable (loop instruction, \"generated, never "
             "hand-maintained\")."
         ),
     )

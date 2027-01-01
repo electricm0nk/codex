@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:41Z",
+  "data": {
+    "key": "Anvil Trick ~ Improve Armor",
+    "name": "Improve Armor",
+    "description": "You can spend an hour with your anvil and a suit of nonmagical metal armor to temporarily increase the armor's armor bonus by 1. This bonus ends after the next time the wearer is hit.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Anvil Trick ~ Improve Armor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can spend an hour with your anvil and a suit of nonmagical metal armor to temporarily increase the armor's armor bonus by 1. This bonus ends after the next time the wearer is hit."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_abilities.lst",
+    "sha256": "98a17bc591e922ed07f258aeeedd9d98638b586d8fb8ba74328990792fca6af8",
+    "line": 15,
+    "record_key": "Anvil Trick ~ Improve Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

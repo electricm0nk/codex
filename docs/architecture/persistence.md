@@ -1,8 +1,12 @@
 # Persistence
 
-> Scope: how saved characters and campaigns are typed, stored on disk, and reached from the desktop shell.
-> Last verified: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
-> store-ownership rule and the six-seed list below. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
+> Scope: how saved characters (the built-in systems' and rule-pack characters) and campaigns are typed, stored on disk, and reached from the desktop shell.
+> Updated **2026-12-30 against `tranche-51` (STC-51 E8.2)** for §"`pack-characters/`: rule-pack characters": the Delete, Clone, Export and Import bullets, read from `apps/desktop/src-tauri/src/packs/character.rs`. No saved-file shape file changed in STC-51 (`git diff origin/develop...HEAD --name-only -- src crates apps/desktop/src-tauri/src | grep -i 'saved\|persist\|local_store\|envelope\|store'` prints nothing; a name search, not a proof that no saved field was added).
+> Last verified: **2026-12-15 against `tranche-49` (STC-49 E7.4)** for the `campaign.json` row and the Campaigns versioning bullet (the new `showAdventureLogDate` field; `git diff origin/develop...HEAD -- src/campaign/mod.rs`).
+> Earlier: **2026-12-13 against `tranche-47` (`d1284d48a1`, STC-47 E7.3; every added line checked in the code by the claims critic)** for §"STC-47: save shapes the PCGen import package added"; The code is unchanged from there to `3dc9117b4c`, the head merged into `tranche-47` (`git diff --name-only 983a4e832f 3dc9117b4c -- src crates apps` prints 0 lines).
+> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"`pack-characters/`: rule-pack characters" and its versioning bullet.
+> Last verified: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for the `custom.json` row (grant targets; the two count switches removed, an older file still loads). Earlier: **2026-11-20 against `tranche-22` (`fc465cddd1`, SD-42 E5.3)** for the campaign folder (`src/campaign/`: `folder.rs`, `characters.rs`, `migrate.rs`, `adventure_log.rs`, `maps.rs`, `wiki.rs`, `frontmatter.rs`; `campaign_folder.rs`), the `Characters/` backup with `master.json` and the stand-in, `campaigns.json`'s fields, the known-folders file and the `.pcg` import's sets file. Earlier pass: **2026-11-16 against `tranche-21` (`be27ecc83d`, SD-41 E5.3)** for `equipment_sets.json`, `campaigns.json`, the campaign write-through and `custom.json`'s Create-item fields. Earlier pass: **2026-11-14 against `tranche-20` (`2fd74a5c15`, SD-40 E5.4)** for the sidecar table (no `hp.json` writer; `bio.json`'s Languages, Biography and Notes). Earlier pass: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `ledger.json` sidecar. Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for the Cyberpunk RED routing note, the
+> store-ownership rule and the six-seed list below (seven seeds since 2026-12-11). Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`)** for the `game_system` routing note below. The rest was last verified
 > 2026-09-29 against `tranche/16`. Earlier: **2026-09-29 against `tranche/16` (`165cc205e7`)** — added the SD-36 F6e starter-seeds
 > section (`starter_seeds()` is a list, each entry with its own marker; `character_hub.rs`,
 > `stage-f6/f6e-receipt.md`). Prior pass **2026-09-20 against `tranche/16`, HEAD `424e93e93c`** — SD-36
@@ -120,7 +124,7 @@ once for that character:
 | `bio.json` | `BIO_FILE_NAME` | `update_character_bio` | no bio saved yet — `load_character_bio` returns `CharacterBioDto::default()` (all-empty), not an error |
 | `money.json` | `MONEY_FILE_NAME` | `adjust_character_money` | zero balance — `load_character_money` returns a zero `CharacterMoneyDto`, not an error |
 | `ledger.json` | `LEDGER_FILE_NAME` (`character_ledger.rs`) | every Pathfinder change through `mutate_saved_character_at_root`, and an ability grant on the Custom tab | no ledger yet — the first load (or first change) builds one from what the character holds, each thing in the earliest slot of its kind, marked as worked out afterwards; `list_progression_ledger` reads it. The engine never reads it and no number depends on it. It also holds `admitted`: each record an Overrides flag let in, with that flag |
-| `custom.json` | `CUSTOM_FILE_NAME` (`character_custom.rs`) | `save_character_custom`, `create_custom_item` (the Market's Create); an import restores it (`import_character_from_json`, behind `import_character` and `import_pcg`); `clone_character` copies it | nothing custom — `load_character_custom_at_root` returns `CharacterCustomDto::default()` (no grants, records, conditions, and every Overrides flag off), not an error. An equipment record may carry `weight_lbs`, `price_gp` and `container_capacity_lbs`, and the overrides `ignore_container_capacity`; all are serde-defaulted, so an older file loads unchanged |
+| `custom.json` | `CUSTOM_FILE_NAME` (`character_custom.rs`) | `save_character_custom`, `create_custom_item` (the Market's Create); an import restores it (`import_character_from_json`, behind `import_character` and `import_pcg`); `clone_character` copies it | nothing custom — `load_character_custom_at_root` returns `CharacterCustomDto::default()` (no grants, records, conditions, and every Overrides flag off), not an error. An equipment record may carry `weight_lbs`, `price_gp` and `container_capacity_lbs`, and the overrides `ignore_container_capacity`; all are serde-defaulted, so an older file loads unchanged. A grant's `target` is `ability:<name>`, `hit_points`, `skill_points`, `feat_budget`, `ability_pool:<traits\|class_features\|background\|misc>` or `spells_known:<class>:<spell level>`. The two count switches (`ignoreFeatBudget`, `ignoreAbilityBudget`) are gone: a file saved with one loads, the switch is not read, the picks it let in stay held, and `ledger.json`'s `admitted` rows naming either switch read as no override (`admitted_without_legacy_count_switches`) |
 | `equipment_sets.json` | `EQUIPMENT_SETS_FILE` (`src/saved_character/equipment_sets.rs`) | `equipment_sets::save` (temp file + rename), called from the desktop through `save_sets` (`character_hub.rs`): the first load of a save without one (the `Default` set, `default_from`), the move / set / buy / sell / discard / rename commands; `clone_character` copies it | the first load writes one active `Default` set from the saved `active_state`s. The file holds `schema`, the `active` set's name, every named set's `locations` (a copy a set does not name is Carried) and the `copies` map (`"<itemId>\|<bonus>\|<ordinal>"` → custom `name`, piece `quantity`, `size`). The engine never reads it: `equipment_sets::project` turns the active set into the `equipment=` lines' `active_state`s, which stay the only input the engine reads |
 | `campaigns.json` | `MEMBERSHIPS_FILE` (`src/saved_character/campaign_mirror.rs`) | `set_character_campaigns` (the sheet's Campaign dialog) | no campaigns — nothing is copied anywhere. Each entry is `{ campaignId, campaignName, campaignDir, active, standIn, lastBackupCounter }` (`Membership`); `active: false` keeps the old backup and stops new ones; `standIn: true` (a character imported from another device's backup) never writes a backup; `lastBackupCounter` is the save counter this install last wrote to that campaign's backup. `clone_character` does not copy it, and it is never copied into a campaign folder |
 | `hit_points.json` | `HIT_POINTS_FILE_NAME` | `create_character` (the per-level hit point results), an import (`import_character_from_json`); `clone_character` copies it | no saved results — `load_character_hit_points_at_root` returns an empty list, not an error |
@@ -183,6 +187,28 @@ subdirectory is collected into `SavedCharacterListing::unreadable_entries`
 (as a `SavedCharacterListingError { entry_name, message }`) without failing
 the rest of the listing.
 
+### STC-47: save shapes the PCGen import package added
+
+- **One skill per specialty.** Craft, Perform and Profession are one skill per specialty
+  (`skill:perform_dance`; `skill_allocation::SPECIALTY_FAMILIES`). A save written before this change holds
+  ranks on the family id (`skill:perform`). `SavedCharacterStore::load` (`local_store.rs`) calls
+  `skill_allocation::family_ranks_to_one_specialty` on every PF load, so every reader that loads through the store sees the new
+  shape. That call moves the family's ranks to the book's untrained record of the
+  family (`skill:perform_untrained`). When the save also holds that record, the two become one allocation with
+  the ranks summed. The file on disk is rewritten only by the next save.
+- **SF ability increases are recorded.** Each increase is a `selected_choices` row: `choice_set_id`
+  `sf.ability_increase.<character level>` (`INCREASE_RECORD`, `increase_set_id`, `sf_level_up.rs`), one row per
+  ability raised, with the selection `<lower-case ability code>+<step>` (`increase_selection`). The sheet's "Ability
+  increases" dialog sends `SfChoicesDto.ability_increases`, and the save replaces the recorded rows
+  (`sf_choices.rs`). The creation form and the level-up send `None`, which keeps the rows already saved.
+- **SF skill ranks.** `SfChoicesDto.skill_ranks` (`sf_choices.rs`) replaces `skill_allocations` when present:
+  it comes from the creation form's ranks step and the sheet's Skill ranks dialog. `None` (the level-up, which
+  adds its own) keeps the saved ranks.
+- **An imported companion's picks.** A drone imported with its master (`pcg-import.md` §"A companion file") is
+  saved as the master's `selected_choices`, one row per pick. The import writes no companion file.
+- **Import Errors in `bio.json`.** What an import left out is the `## Import Errors` section of `bio.notes`
+  (`pcg-import.md` §"Import Errors and the report"). No other file holds it.
+
 ## `campaign/`: the campaign folder
 
 A campaign is a folder the player chooses and syncs however they like (`src/campaign/folder.rs`'s module
@@ -193,7 +219,7 @@ command reads or writes outside the folder.
 
 ```text
 <campaign folder>/
-  campaign.json            # CampaignFolderSnapshot (schema 2): name, rule set, description, members, dates
+  campaign.json            # CampaignFolderSnapshot (schema 2): name, rule set, description, members, dates, showAdventureLogDate
   .codex/nonce             # the conflict counter
   Party Resources.md       # free Markdown; a starter on request (create_party_resources_starter)
   Adventure Log/*.md       # one file per session per author; frontmatter read by frontmatter::parse
@@ -201,9 +227,10 @@ command reads or writes outside the folder.
   Wiki/{NPCs,Places,Factions,Items}/...       # free folders; one page per .md
   Characters/<slug>-<id>/  # the members' character backups, each with master.json (above)
   Attachments/             # images dropped into the editor (save_attachment)
+  Custom Items/<name>.json # custom item exchange files (export_custom_items / import_custom_items)
 ```
 
-`folder::create_layout` makes every directory in `LAYOUT_DIRS` (10) and writes `campaign.json`;
+`folder::create_layout` makes every directory in `LAYOUT_DIRS` (11) and writes `campaign.json`;
 `folder::open` reads it with its nonce. `CampaignFolderSnapshot` (`CAMPAIGN_FOLDER_SCHEMA_VERSION = 2`)
 holds no assets and no party: the files are the assets and `Characters/` is the party. Members are
 `FolderMember { name, added_at }` — no email, no invite, no role; the creator is member #1. The other
@@ -275,11 +302,13 @@ on-disk revision); every other write path that persists a
 
 **Starter seeds are a list, not a single hardcoded character.** `seed_default_character_if_needed`
 resolves the app-data directory and calls `character_hub.rs`'s `seed_default_characters_at`, which
-walks `starter_seeds()` — six `StarterSeed` entries: three Pathfinder ones (tranche-17-ui brief 3) — Aldric Ironhand (Human Fighter 3),
+walks `starter_seeds()` — seven `StarterSeed` entries: three Pathfinder ones (tranche-17-ui brief 3) — Aldric Ironhand (Human Fighter 3),
 Elowen Ashgrave (Human Wizard 5, with Fireball recorded and prepared) and Brother Tomas Vane (Cleric 3 / Fighter 2,
 id `00000000-0000-0000-0000-000000000003`) — and three Cyberpunk RED ones chained on from `cpr_adapter::starter_requests` (SD-38 E7.1):
 Jax Moreno (Solo, Streetrat, id `…0004`, marker `.default_character_seeded_4`), Nyx Calder (Netrunner, Complete Package, `…0005`,
-`.default_character_seeded_5`) and Imani Okafor (Medtech, Edgerunner, `…0006`, `.default_character_seeded_6`). A seed is a
+`.default_character_seeded_5`) and Imani Okafor (Medtech, Edgerunner, `…0006`, `.default_character_seeded_6`) — and last an
+imported Pathfinder starter, a drow Fighter 10 / Barbarian 1 / Ranger 5 (`…0007`, `.default_character_seeded_7`; his name is the one
+third-party name `docs/governance/ogl-pi-blacklist.md`'s named exception allows). A seed is a
 `StarterBuild::Pathfinder` or `StarterBuild::CyberpunkRed`; the Cyberpunk builds run the Create screen's own path
 (`cpr_creation::create_at_root`) with every die fixed by the request, so a restore rebuilds the same character. Each seed carries its own marker file
 (`DEFAULT_CHARACTER_SEED_MARKER` = `.default_character_seeded` for Aldric, `SECOND_SEED_MARKER` =
@@ -292,6 +321,10 @@ touches a seed whose directory exists. A seed whose character directory already 
 overwritten at launch either (its marker is written instead, so a player's edits survive even a lost marker). A seed
 that fails to build is reported, not dropped: the pass collects its error, `list_starter_seed_errors` returns the
 latest pass's errors, and the Load screen shows "A starter character could not be created: <errors>".
+The last seed is a `StarterBuild::Imported`: it runs the PCGen import's path (`import_pcg_json`) over a committed JSON
+beside `character_hub.rs` (`starter_drow_ranger.import.json`, the converter's output for his test build with no line of
+the file in it, plus his two Custom-tab text entries); a warning, an element left out or a refused custom entry refuses
+the seed, and a test rewrites the JSON when the converter's output moves (`CODEX_WRITE_IMPORTED_STARTER=1`).
 Each Pathfinder seed
 is built through `compose_character_input`, the same composer `create_character` uses, plus
 `pf1_adapter::apply_record_and_prepare_spell_selection` for any extra spells — never a hand-written
@@ -309,6 +342,43 @@ path; `resolve_character_root` joins one more path segment, `character_id`).
 Campaigns root: there is none — a campaign is any folder the player chose, remembered in
 `campaign-folders.json` (above).
 
+## `pack-characters/`: rule-pack characters
+
+A character of a rule pack ([rule-packs.md](./rule-packs.md)) is not a `SavedCharacterEnvelope` and does not live
+under the characters root. `apps/desktop/src-tauri/src/packs/character.rs` keeps it as one JSON file,
+`<app data>/pack-characters/<character_id>.json` (`characters_dir`, `character_path`), written with
+`codex::campaign::folder::write_atomic` by `save_character` (command `pack_save_character`). A character id reaches a
+path only when it is 1 to 64 lowercase letters, digits and dashes; `new_character` gives a UUID v4.
+
+| Field (`PackCharacter`) | Meaning |
+|---|---|
+| `schema_version` | `PACK_CHARACTER_SCHEMA_VERSION`, 1; written at each save |
+| `character_id`, `display_label` | The id and the label; the print's title is the label, or `<pack name> character` (`print_label`) |
+| `saved_at` | Unix seconds of the last save; 0 before the first |
+| `game_system` | The pack id; the store pack the character is computed against |
+| `pack` | `PackRef {id, version, rules_version}`, stamped from the stored pack at each save |
+| `choices` | `Choices {abilities, picks, track_current, texts}`; every field defaults when absent (`#[serde(default)]`) |
+
+- **Load** (`load_character`, command `pack_load_character`): a file whose `schema_version` is newer than the app's
+  is refused ("saved by a newer app"); otherwise the character is computed against the newest stored copy of its pack
+  (`store::load`, which checks the pack again). A record the character names that the pack no longer has becomes a
+  warning row, never a load failure (`compute`).
+- **List** (`list_characters`, command `pack_list_characters`): the characters whose `game_system` is the pack, newest
+  first; a file that does not parse as a `PackCharacter` is left out and not deleted.
+- **Delete** (`delete_character`, command `pack_delete_character`): checks the id with `character_path`, removes
+  `pack-characters/<character_id>.json`; a missing file is an error ("No saved character ..."), never a quiet success
+  (the core `delete_character` answers ok for a missing folder, so a pack row never reaches it).
+- **Clone** (`clone_character`, command `pack_clone_character`): a new `character_id`, the label `<name> (Copy)`, the
+  same choices; the original is unchanged.
+- **Export / Import** (`export_character`, `import_character`; commands `pack_export_character`,
+  `pack_import_character`): the export file is the saved character's own JSON; import gives it a fresh id and saves it
+  beside the others. A file that is not a pack character is answered `NotPackCharacter` and the Load screen then sends it
+  to the core import. A file whose pack is not stored saves nothing and returns the pack store's lines
+  (`<path>: <os error>`).
+- **No other store reads this folder.** `SavedCharacterStore` and the campaign folder never name `pack-characters`;
+  the test `old_saves_of_every_existing_system_still_load_beside_a_pack_character` (in `packs/character.rs`) loads
+  the built-in systems' saves beside a pack character.
+
 ## Versioning and migration rules
 
 - **`SavedCharacterEnvelope`**: `CURRENT_SAVED_CHARACTER_SCHEMA_VERSION = 2`.
@@ -319,9 +389,11 @@ Campaigns root: there is none — a campaign is any folder the player chose, rem
   is no write-side upgrade: an old file is read compatibly, but the next save
   of that character writes schema_version 2 going forward (no migration
   script rewrites old files in place).
+- **Pack characters**: `PACK_CHARACTER_SCHEMA_VERSION = 1` (`packs/character.rs`). A file with a higher
+  `schema_version` is refused on load; a save always writes the current version and the stored pack's `PackRef`.
 - **Campaigns**: `campaign.json` is schema 2 (`CAMPAIGN_FOLDER_SCHEMA_VERSION`). Schema 1
   (`CampaignSnapshot`, `CURRENT_CAMPAIGN_SCHEMA_VERSION = 1`, `.config/<name>.json`) is never opened as a
-  campaign: `migrate_campaign` upgrades it into a new folder (above).
+  campaign: `migrate_campaign` upgrades it into a new folder (above). `showAdventureLogDate` (boolean, camelCase, `#[serde(default)]`) is the per-campaign option that shows the Adventure Log's In-game date column; a file saved without it reads false and the schema version stays 2 (`campaign::folder::tests::campaign_date_column_option_defaults_off_and_round_trips`).
 - **Sidecar files** (`bio.json`, `money.json`, `hp.json`, `portrait.png`) carry
   no schema-version field of their own. Each loader treats "file absent" as
   the only backward-compatibility case it needs to handle (see the table

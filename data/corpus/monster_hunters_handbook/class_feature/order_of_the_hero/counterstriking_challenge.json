@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Order of the Hero ~ Counterstriking Challenge",
+    "name": "Counterstriking Challenge",
+    "class": "Order of the Hero",
+    "description": "Once per day when he challenges a Large or larger creature, the cavalier can also prepare to interrupt the creature's special attacks. The challenged target provokes an attack of opportunity from the cavalier whenever it activates an extraordinary or a supernatural attack (such as a breath weapon or gaze attack). If the cavalier deals damage with this attack, the creature must succeed at a Will save (DC %1) or it fails to activate the special attack and loses the action it took to do so. The cavalier can perform three such attacks of opportunity over the course of a counterstriking challenge.|10+CavalierLVL/2+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Hero ~ Counterstriking Challenge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day when he challenges a Large or larger creature, the cavalier can also prepare to interrupt the creature's special attacks. The challenged target provokes an attack of opportunity from the cavalier whenever it activates an extraordinary or a supernatural attack (such as a breath weapon or gaze attack). If the cavalier deals damage with this attack, the creature must succeed at a Will save (DC %1) or it fails to activate the special attack and loses the action it took to do so. The cavalier can perform three such attacks of opportunity over the course of a counterstriking challenge.|10+CavalierLVL/2+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_abilities_class.lst",
+    "sha256": "0f8e541b370c0b4256fc77239bf1ab3d771c48dd5777316bb5df10b9de1f1354",
+    "line": 62,
+    "record_key": "Order of the Hero ~ Counterstriking Challenge"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

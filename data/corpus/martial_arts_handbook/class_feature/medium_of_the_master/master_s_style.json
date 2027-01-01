@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium of the Master ~ Master's Style",
+    "name": "Master's Style",
+    "class": "Medium of the Master",
+    "description": "(Supreme) You gain a bonus style feat and the two feats in that style's feat path. She does not have to meet the prerequisites for these feats. This alters spirit power (supreme).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium of the Master ~ Master's Style"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MediumClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "(Supreme) You gain a bonus style feat and the two feats in that style's feat path. She does not have to meet the prerequisites for these feats. This alters spirit power (supreme)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Master's Style Feat|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 33,
+    "record_key": "Medium of the Master ~ Master's Style"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

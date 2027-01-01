@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:36Z",
+  "data": {
+    "key": "Trait ~ Formerly Mind-Swapped",
+    "name": "Formerly Mind-Swapped",
+    "description": "You awake with a strange sensation beyond the frightening experience of extensive memory loss. Full recollections of the experience like so many others have been wiped from your mind, but at some point in your past your mind was swapped with that of a yithian, an alien being from beyond time and space. You don't remember details of your experiences wandering the yithians' peculiar city in a foreign body and even worry whether this might be some strange hallucination but every so often, a flash of insight strikes you as a result of this experience. You know that you can rely on these alien flashbacks during your investigation into your current situation, as it gives you greater perspective into an otherwise confusing world. Once per day, you can reroll one Knowledge check that you have just failed. In addition, you can attempt untrained Knowledge checks with DCs up to 20 instead of 10.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Formerly Mind-Swapped"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Formerly Mind-Swapped],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You awake with a strange sensation beyond the frightening experience of extensive memory loss. Full recollections of the experience like so many others have been wiped from your mind, but at some point in your past your mind was swapped with that of a yithian, an alien being from beyond time and space. You don't remember details of your experiences wandering the yithians' peculiar city in a foreign body and even worry whether this might be some strange hallucination but every so often, a flash of insight strikes you as a result of this experience. You know that you can rely on these alien flashbacks during your investigation into your current situation, as it gives you greater perspective into an otherwise confusing world. Once per day, you can reroll one Knowledge check that you have just failed. In addition, you can attempt untrained Knowledge checks with DCs up to 20 instead of 10."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/strange_aeons/players_guide/sa_abilities.lst",
+    "sha256": "4410c54fbf55c9fd4b84ba55ab235f56f6bada9698f3b7ba2301dbc0e48f083c",
+    "line": 8,
+    "record_key": "Trait ~ Formerly Mind-Swapped"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

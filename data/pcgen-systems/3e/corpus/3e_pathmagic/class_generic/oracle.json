@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Oracle",
+    "name": "Oracle",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Ora"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 95,
+        "head": "CLASS:Oracle",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Skill Focus (Scry)"
+          },
+          {
+            "key": "PREMULT",
+            "value": "5,[PRESPELLSCHOOL:5,Divination=1],[PRESPELLSCHOOL:4,Divination=2],[PRESPELLSCHOOL:3,Divination=3],[PRESPELLSCHOOL:2,Divination=4],[PRESPELLSCHOOL:1,Divination=5]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Concentration=8,Sense Motive=5,Scry=15"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must suffer some physical deformity, such as being blind or missing a hand or foot. Quests: See Text."
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "CLASS:Oracle",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Oracle Selection 1|1"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Oracle Selection 2|1"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Oracle Selection 3|1"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Oracle Selection 4|1"
+          }
+        ]
+      },
+      {
+        "line": 106,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Oracle Selection 5|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_classes_legendary.lst",
+    "sha256": "7929d147b64c3af2d7ce22b5a1a1ecf057c13e61f9878cdd2a6a67c298bcbbf7",
+    "line": 93,
+    "record_key": "Oracle"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

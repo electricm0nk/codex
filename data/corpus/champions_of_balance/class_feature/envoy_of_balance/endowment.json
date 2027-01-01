@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Envoy of Balance ~ Endowment",
+    "name": "Endowment",
+    "class": "Envoy of Balance",
+    "description": "At 2nd level and again at 4th, 6th, and 8th level, an envoy of balance gains one of the available endowments.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Envoy of Balance ~ Endowment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.EoBClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EoBEndowmentLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EoBEndowmentCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level and again at 4th, 6th, and 8th level, an envoy of balance gains one of the available endowments."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Envoy of Balance Endowment|min(4,(EoBEndowmentLVL/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EoBEndowmentCount|1+(EnvoyOfBalanceLVL>=4)+(EnvoyOfBalanceLVL>=6)+(EnvoyOfBalanceLVL>=8)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EoBEndowmentLVL|EnvoyOfBalanceLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 61,
+    "record_key": "Envoy of Balance ~ Endowment"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

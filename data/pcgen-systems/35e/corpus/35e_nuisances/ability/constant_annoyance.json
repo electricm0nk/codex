@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Constant Annoyance",
+    "name": "Constant Annoyance",
+    "description": "Once the Humming Rats begin their droning, all within hearing must make a Will saving throw at DC 15 or suffer -3 to all combat rolls, spell attempts, and Concentration checks due to severe disruption of the character's ability to concentrate.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Once the Humming Rats begin their droning, all within hearing must make a Will saving throw at DC 15 or suffer -3 to all combat rolls, spell attempts, and Concentration checks due to severe disruption of the character's ability to concentrate."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.121"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_abilities.lst",
+    "sha256": "bc199ee7a18fd66efa7fe44b1239f56479737b37ec576773d43fc1c07f802b93",
+    "line": 22,
+    "record_key": "Constant Annoyance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,33 @@
+# The two comparison gates, run twice by E1.7 (key lines of the logs under /home/ubuntu/cargo-target/stc45-tests-e1.7; PCG_PARITY_OUT set; CODEX_OPERATOR_PCG pointed at a missing path)
+## at 5aa2c1328638761840c0dc58db4e080fecea5cb9 (the card's base)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 1513 filtered out; finished in 1467.04s
+pcg_import_parity: 62 of 62 builds compared, 1383 differences (committed number, both gates: 10818)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.33s
+## at 9a5f7d31b1695d5b9a0034e35877bf924eaf114f (after the rebase onto origin/tranche-45)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_every_build_is_compared_before_the_gate_fails ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_a_value_the_sheet_lacks_is_a_difference_and_is_named ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_goldielocks ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 1513 filtered out; finished in 1678.48s
+pcg_import_parity: 62 of 62 builds compared, 1383 differences (committed number, both gates: 10818)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.48s
+## measured lists against the committed lists (LC_ALL=C sort, diff): sheet equal, import equal, at both SHAs for the sheet list and at the second for the import list
+engine row files read by classify.py: 59 (at the base SHA); the second run's: 59

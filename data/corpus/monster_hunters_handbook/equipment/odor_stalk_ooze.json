@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 70.0,
+    "description": null,
+    "key": "Odor Stalk (Ooze)",
+    "name": "Odor Stalk (Ooze)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "70"
+      },
+      {
+        "key": "WT",
+        "value": "0.1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ],
+    "weight_lbs": 0.1
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 51,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_general.lst",
+    "record_key": "Odor Stalk (Ooze)",
+    "sha256": "783cec37e4e6baf1e2af4f0385d1b411d488cfa26e68a6e0160adc6b2964c5be"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

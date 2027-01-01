@@ -1,0 +1,368 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Character Points Total",
+    "name": "Character Points Total",
+    "description": "Character Points Total %1 &nl;Character Points Total %1,",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Character Points Total"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "01_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharacterPointsTotal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Character Points Total %1|CharacterPointsTotal"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Character Points Total %1,|CharacterPointsTotal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Bonus Feats have added %1 CP,|CPBonusFeat|PREVARGTEQ:CPBonusFeat,1"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Disadvantages have added %1 CP,|var(\"DisadvantagePoints\")|PREABILITY:1,CATEGORY=Special Ability,TYPE.Disadvantage"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Duties adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Duties (+2)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 59,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Fast Learner adds %1 CP,|var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (+1)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Fast Learner adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (Other)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 61,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Fast Learner adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (Specialized)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 62,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Fast Learner adds %1 CP,|2*(2+var(\"EclipseClassLvl\"))|PREABILITY:1,CATEGORY=Special Ability,Fast Learner Level Zero"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 63,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Restrictions adds %1 CP,|var(\"EclipseClassLvl\")*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Eclipse Restrictions\")|PREABILITY:1,CATEGORY=Special Ability,Eclipse Restrictions"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Very Limited Spell List adds %1 CP,|var(\"EclipseClassLvl\")*1/2|PREABILITY:1,CATEGORY=Special Ability,Very Limited Spell List (+1/2 CP)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 66,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Untrained deducts %1 CP,|6*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Untrained (-6)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Dabbler deducts %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Dabbler (-2)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 69,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 0 adds %1 CP|4*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d0\")|PREABILITY:1,CATEGORY=Internal,HD Taken d0"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 2 adds %1 CP|2*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d2\")|PREABILITY:1,CATEGORY=Internal,HD Taken d2"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 71,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 4 is 0 CP|PREABILITY:1,CATEGORY=Internal,HD Taken d4"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 6 deducts %1 CP|2*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d6\")|PREABILITY:1,CATEGORY=Internal,HD Taken d6"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 8 deducts %1 CP|4*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d8\")|PREABILITY:1,CATEGORY=Internal,HD Taken d8"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 10 deducts %1 CP|6*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d10\")|PREABILITY:1,CATEGORY=Internal,HD Taken d10"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 75,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 12 deducts %1 CP|8*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d12\")|PREABILITY:1,CATEGORY=Internal,HD Taken d12"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;&pipe; HD 20 deducts %1 CP|16*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d20\")|PREABILITY:1,CATEGORY=Internal,HD Taken d20"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+        "line": 78,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": " &nl;Companions adds %1 CP|MasterGrantedCompanionPoints|PREABILITY:1,CATEGORY=Special Ability,Companion"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Character Points Total"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "01_A"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CharacterPointsTotal|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Character Points Total %1|CharacterPointsTotal"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Character Points Total %1,|CharacterPointsTotal"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Bonus Feats have added %1 CP,|CPBonusFeat|PREVARGTEQ:CPBonusFeat,1"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Disadvantages have added %1 CP,|var(\"DisadvantagePoints\")|PREABILITY:1,CATEGORY=Special Ability,TYPE.Disadvantage"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Duties adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Duties (+2)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Fast Learner adds %1 CP,|var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (+1)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Fast Learner adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (Other)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Fast Learner adds %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Fast Learner (Specialized)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Fast Learner adds %1 CP,|2*(2+var(\"EclipseClassLvl\"))|PREABILITY:1,CATEGORY=Special Ability,Fast Learner Level Zero"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Restrictions adds %1 CP,|var(\"EclipseClassLvl\")*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"KEY=Eclipse Restrictions\")|PREABILITY:1,CATEGORY=Special Ability,Eclipse Restrictions"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Very Limited Spell List adds %1 CP,|var(\"EclipseClassLvl\")*1/2|PREABILITY:1,CATEGORY=Special Ability,Very Limited Spell List (+1/2 CP)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Untrained deducts %1 CP,|6*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Untrained (-6)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Dabbler deducts %1 CP,|2*var(\"EclipseClassLvl\")|PREABILITY:1,CATEGORY=Special Ability,Dabbler (-2)"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 0 adds %1 CP|4*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d0\")|PREABILITY:1,CATEGORY=Internal,HD Taken d0"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 2 adds %1 CP|2*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d2\")|PREABILITY:1,CATEGORY=Internal,HD Taken d2"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 4 is 0 CP|PREABILITY:1,CATEGORY=Internal,HD Taken d4"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 6 deducts %1 CP|2*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d6\")|PREABILITY:1,CATEGORY=Internal,HD Taken d6"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 8 deducts %1 CP|4*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d8\")|PREABILITY:1,CATEGORY=Internal,HD Taken d8"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 10 deducts %1 CP|6*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d10\")|PREABILITY:1,CATEGORY=Internal,HD Taken d10"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 12 deducts %1 CP|8*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d12\")|PREABILITY:1,CATEGORY=Internal,HD Taken d12"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;&pipe; HD 20 deducts %1 CP|16*count(\"ABILITIES\",\"CATEGORY=Internal\",\"NAME=HD Taken d20\")|PREABILITY:1,CATEGORY=Internal,HD Taken d20"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;Companions adds %1 CP|MasterGrantedCompanionPoints|PREABILITY:1,CATEGORY=Special Ability,Companion"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 47,
+    "record_key": "Character Points Total"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

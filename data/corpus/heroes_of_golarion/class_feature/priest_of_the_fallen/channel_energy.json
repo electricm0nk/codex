@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Priest of the Fallen ~ Channel Energy",
+    "name": "Channel Energy",
+    "class": "Priest of the Fallen",
+    "description": "At 3rd level, a priest of the fallen can channel her phantom’s divine energy. This functions as the cleric’s channel energy class feature, except that the amount of damage dealt or hit points restored is equal to 1d6 points plus an additional 1d6 points for every 2 spiritualist levels beyond 3rd. The priest of the fallen decides to channel positive or negative energy based on her alignment. A neutral priest of the fallen can channel either positive or negative energy, but once this choice is made, it cannot be changed. She can use this ability %1 times per day.|max(1,CHA) &nl; This alters phantom and replaces shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Priest of the Fallen ~ Channel Energy"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Feature.SpecialQuality.Supernatural.Channel Energy"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, a priest of the fallen can channel her phantom’s divine energy. This functions as the cleric’s channel energy class feature, except that the amount of damage dealt or hit points restored is equal to 1d6 points plus an additional 1d6 points for every 2 spiritualist levels beyond 3rd. The priest of the fallen decides to channel positive or negative energy based on her alignment. A neutral priest of the fallen can channel either positive or negative energy, but once this choice is made, it cannot be changed. She can use this ability %1 times per day.|max(1,CHA)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; This alters phantom and replaces shared consciousness.|!PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Priest of the Fallen"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_oa.lst",
+    "sha256": "3301fdc67b9822636b0342fccb1593cb2e99ce456f484e5e26518d406c8e1feb",
+    "line": 31,
+    "record_key": "Priest of the Fallen ~ Channel Energy"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

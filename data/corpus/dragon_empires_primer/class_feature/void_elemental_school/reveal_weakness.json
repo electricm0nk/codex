@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Void Elemental School ~ Reveal Weakness",
+    "name": "Reveal Weakness",
+    "class": "Void Elemental School",
+    "description": "When you activate this school power as a standard action, you select a foe within 30 feet. That creature takes a -%1 penalty to its AC and on saving throws for 1 round. You can use this ability %2 times per day|RevealWeaknessPenalty|RevealWeaknessTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Void Elemental School ~ Reveal Weakness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RevealWeaknessPenalty|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RevealWeaknessTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When you activate this school power as a standard action, you select a foe within 30 feet. That creature takes a -%1 penalty to its AC and on saving throws for 1 round. You can use this ability %2 times per day|RevealWeaknessPenalty|RevealWeaknessTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RevealWeaknessPenalty|max(VoidElementalSchoolLVL/2,1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RevealWeaknessTimes|ArcaneSchoolPowerTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(-%1, %2/day)|RevealWeaknessPenalty|RevealWeaknessTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|RevealWeaknessTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per day"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower1,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 117,
+    "record_key": "Void Elemental School ~ Reveal Weakness"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

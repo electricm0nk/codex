@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Wild Talent ~ Enervating Infusion",
+    "name": "Enervating Infusion",
+    "class": "Wild Talent",
+    "description": "Element void; Type substance infusion; Level 7; Burn 4 &nl; Associated Blasts negative, void; Saving Throw Fortitude negates; Your kinetic blast drains life force. Foes that take damage from your infused blast also take 1 temporary negative level. Negative levels from this infusion fade after 24 hours and never become permanent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wild Talent ~ Enervating Infusion"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Wild Talent.Infusion Wild Talent.Infusion Wild Talent Void"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KineticistLVL_Void,14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "DESC",
+        "value": "Element void; Type substance infusion; Level 7; Burn 4"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Associated Blasts negative, void; Saving Throw Fortitude negates; Your kinetic blast drains life force. Foes that take damage from your infused blast also take 1 temporary negative level. Negative levels from this infusion fade after 24 hours and never become permanent."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 43,
+    "record_key": "Wild Talent ~ Enervating Infusion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

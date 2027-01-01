@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Improved Familiar Bond",
+    "category": "General",
+    "name": "Improved Familiar Bond",
+    "description": "Your familiar gains greater power. Your familiar gains all the normal abilities available to a familiar of a wizard with a level equal to your total Hit Dice. You also gain the special ability normally gained by a master of your type of familiar. [NOTE:To use this feat, you must deactivate the Familiar Bond Feat option AND remove the Feat-Granted Familiar archetype from your familiar]",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Iron Will,Familiar Bond"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_feats.lst",
+    "sha256": "3cca217217b3d53892ebf12354b3750068d835a3a94f2ebbc6a20b5b53a24e43",
+    "line": 14,
+    "record_key": "Improved Familiar Bond"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

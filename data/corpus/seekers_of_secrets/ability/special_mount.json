@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:33:02Z",
+  "data": {
+    "key": "Boon Companion ~ Special Mount",
+    "name": "Special Mount",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Boon Companion ~ Special Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "BoonCompanionSelection"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGT:SpecialMountLVL,0],[PREABILITY:1,CATEGORY=Special Ability,TYPE.Special Mount]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMountLVL|BoonCompanionBonus_SpecialMount|TYPE=NoStack|PREVARGTEQ:SpecialMountLVL,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities.lst",
+    "sha256": "21338f2b486b931ebd0dedb895a673792152feac04ccf000a6d5ed3d9e4178d1",
+    "line": 30,
+    "record_key": "Boon Companion ~ Special Mount"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

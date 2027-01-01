@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:00Z",
+  "data": {
+    "key": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_13)",
+    "name": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_13)",
+    "description": "Spend 1 hour loudly proclaiming (or singing) the superiority of the various goblinoid races: the regimented militaristic mind of hobgoblins, the unbounded cruelty of goblins, and the sheer physical might of bugbears. You gain a +2 bonus on Intimidate checks to demoralize foes, and the DC of Intimidate checks to demoralize you increases by 2.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Faith Based Obedience.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 1 hour loudly proclaiming (or singing) the superiority of the various goblinoid races: the regimented militaristic mind of hobgoblins, the unbounded cruelty of goblins, and the sheer physical might of bugbears. You gain a +2 bonus on Intimidate checks to demoralize foes, and the DC of Intimidate checks to demoralize you increases by 2."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap117/ap117_abilities_faith.lst",
+    "sha256": "97dd6f9a149094e278a4c9d1946bbc26ff49e1bda65ff7040f264eeab424a8cd",
+    "line": 13,
+    "record_key": "Codex-Named Unit (ability_ironfang_invasion_ap117_ap117_abilities_faith_lst_13)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "ironfang_invasion_ap117:ap117_abilities_faith.lst:13"
+  }
+}

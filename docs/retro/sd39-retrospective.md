@@ -19,12 +19,12 @@ python3 scripts/retro.py summary --since 2026-11-01 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-39-ui-print-corrections/artifacts/epic_9/E9.6_logs/retro-summary.json` (generated
+`docs/stc/stc-39-ui-print-corrections/artifacts/epic_9/E9.6_logs/retro-summary.json` (generated
 `2026-11-07T18:19:02Z`; the log keeps growing, so a later re-run reads higher).
 
 **State at writing.** 60 of 66 `kanban.md` rows `complete`; the six that are not are E9.6 (this card) to E9.11,
 the closure chain
-(`cd docs/release/SD-39-ui-print-corrections && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
+(`cd docs/stc/stc-39-ui-print-corrections && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
 -> 60, total rows `... '$2 ~ /^ (C|E)[0-9]/' kanban.md | awk 'END{print NR}'` -> 66). The bundle ran
 2026-11-01 to 2026-11-07 on `tranche-19`: 136 commits past the cut from develop
 (`git log --oneline $(git merge-base origin/develop origin/tranche-19)..origin/tranche-19 | awk 'END{print NR}'`

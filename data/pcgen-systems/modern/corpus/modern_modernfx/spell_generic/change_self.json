@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Change Self",
+    "name": "Change Self",
+    "description": "Changes the caster's appearance.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes the caster's appearance."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Disguise|10|TYPE=Temporary"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 159,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Changes your appearance.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 279,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The caster can make him or herself-including clothing, armor, weapons, and equipment-look different. The caster can seem 1 foot shorter or taller, thin, fat, or in between. The caster cannot change body type. Otherwise, the changes can be as minor or as major as the caster desires. The spell does not provide the abilities or mannerisms of the chosen form. It does not alter the perceived tactile (touch) or audible (sound) properties of the caster or his or her equipment. If a character uses this spell to create a disguise, he or she gets a +10 bonus on the Disguise check. Note: Creatures get a Will save to recognize the illusion if they interact with it.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=1"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Illusion"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL*10) minutes [D]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes the caster's appearance."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Disguise|10|TYPE=Temporary"
+      },
+      {
+        "key": "DESC",
+        "value": "Changes your appearance.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The caster can make him or herself-including clothing, armor, weapons, and equipment-look different. The caster can seem 1 foot shorter or taller, thin, fat, or in between. The caster cannot change body type. Otherwise, the changes can be as minor or as major as the caster desires. The spell does not provide the abilities or mannerisms of the chosen form. It does not alter the perceived tactile (touch) or audible (sound) properties of the caster or his or her equipment. If a character uses this spell to create a disguise, he or she gets a +10 bonus on the Disguise check. Note: Creatures get a Will save to recognize the illusion if they interact with it.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 27,
+    "record_key": "Change Self"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

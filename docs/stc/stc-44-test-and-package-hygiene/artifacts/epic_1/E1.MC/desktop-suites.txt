@@ -1,0 +1,20 @@
+  Executable unittests src/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/codex_desktop-7cf29fe9af3a442f)
+  Executable tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/build_script_git_head-bff9bdf4a632336b)
+  Executable tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/every_character_root_writer_mirrors-6e1a9d5dfd4fd2d7)
+  Executable tests/market_counts.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_counts-6430f7190f23e65b)
+  Executable tests/market_price_census.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_price_census-a1a44d523e1afefa)
+  Executable tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/old_save_loads_unchanged-4032dd254fe46299)
+  Executable tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/packaged_resources-92422a8328a11347)
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/codex_desktop-7cf29fe9af3a442f)
+test result: ok. 1287 passed; 0 failed; 220 ignored; 0 measured; 0 filtered out; finished in 177.03s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/build_script_git_head-bff9bdf4a632336b)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/every_character_root_writer_mirrors-6e1a9d5dfd4fd2d7)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_counts-6430f7190f23e65b)
+test result: ok. 114 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 31.41s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/market_price_census-a1a44d523e1afefa)
+test result: ok. 116 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 32.27s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/old_save_loads_unchanged-4032dd254fe46299)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc44-speed/debug/deps/packaged_resources-92422a8328a11347)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s

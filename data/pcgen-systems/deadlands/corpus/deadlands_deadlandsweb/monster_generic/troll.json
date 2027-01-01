@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:42Z",
+  "data": {
+    "key": "Troll",
+    "name": "Troll",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-1"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|English"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claw,Weapon.Natural.Melee.Piercing.Slashing.Bludgeoning,*2,1d4"
+      },
+      {
+        "key": "SAB",
+        "value": "Illusion(Su)"
+      },
+      {
+        "key": "SAB",
+        "value": "Mimic(Su)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Monstrous Humanoid:5"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Monstrous Humanoid"
+      },
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEWEB",
+        "value": "/WeirdWest/Support/Adventures/HotWW"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_web/deadlandswebmonraces.lst",
+    "sha256": "74c19d2c76e684dbab82eb3723304b463573b1e90098414d2a22e98a6aba0f11",
+    "line": 13,
+    "record_key": "Troll"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

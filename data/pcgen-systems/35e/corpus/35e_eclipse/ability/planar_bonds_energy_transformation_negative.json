@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Planar Bonds ~ Energy Transformation ~ Negative",
+    "name": "Planar Bonds / Energy Transformation / Negative",
+    "description": "(6 CP). You may expend a Channeling attempt to become an incorporeal being of pure negative energy, gaining the Incorporeal ability, Flight 60', (Intensity +10) resistance to positive and negative energy effects (as per Spell Resistance) and a touch attack inflicting 3d6 profane damage. Your Channeling-based abilities will continue to affect material creatures normally. You may maintain this state for (Magnitude) rounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Planar Bonds ~ Energy Transformation ~ Negative"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_5f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.PlanarBonds"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Planar Bonds ~ Aura of Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to become an incorporeal being of pure negative energy, gaining the Incorporeal ability, Flight 60', (Intensity +10) resistance to positive and negative energy effects (as per Spell Resistance) and a touch attack inflicting 3d6 profane damage. Your Channeling-based abilities will continue to affect material creatures normally. You may maintain this state for (Magnitude) rounds"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 135,
+    "record_key": "Planar Bonds ~ Energy Transformation ~ Negative"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

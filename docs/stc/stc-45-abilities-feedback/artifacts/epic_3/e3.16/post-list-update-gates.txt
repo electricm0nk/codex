@@ -1,0 +1,26 @@
+run_tests.sh: running on guest test-02 at a42ae5eb3436274cd58fe1c797ea10e508cdfd9e plus the uncommitted tree
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-b63d3f1d10a568ed)
+running 22 tests
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bow_rated_over_the_wielders_strength_is_minus_two_to_hit ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_composite_bows_rating_caps_the_strength_it_adds_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_plain_bow_takes_the_wielders_strength_penalty_on_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::an_adaptive_bow_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::composite_bow_rating_reads_the_copys_bowstr_line ... ok
+test rules_core::damage_total::damage_ability_rule_tests::a_sling_adds_the_wielders_strength_to_damage ... ok
+test rules_core::damage_total::damage_ability_rule_tests::crossbow_training_adds_dexterity_to_the_chosen_crossbows_damage ... ok
+test rules_core::damage_total::attack_ability_rule_tests::furious_huntress_puts_strength_on_a_bows_attack ... ok
+test rules_core::pilot_compute_corpus::carried_weapon_attack_row_tests::carried_weapon_attack_row_longbow_reads_dexterity ... ok
+test rules_core::damage_total::attack_ability_rule_tests::zen_archery_puts_wisdom_on_a_bows_attack ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 3315 filtered out; finished in 2.66s
+ROOT_T=0
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-6203695e8f564525)
+running 6 tests
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_the_lists_hold_the_committed_number_and_name_known_builds ... ok
+test character_hub::tests::a_longbow_held_by_a_weak_character_reads_the_strength_penalty_on_its_damage_total ... ok
+test character_hub::tests::a_composite_bow_rated_over_the_wielders_strength_reads_minus_two_on_its_attack_row ... ok
+test character_hub::tests::composite_bow_rating_kept_on_the_copy_reaches_the_bows_damage_total ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1549 filtered out; finished in 539.96s
+DESK_T=0

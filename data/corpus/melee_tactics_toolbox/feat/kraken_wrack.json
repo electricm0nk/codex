@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-11T22:25:39Z",
+  "data": {
+    "key": "Kraken Wrack",
+    "category": "Combat,Style",
+    "name": "Kraken Wrack",
+    "description": "You squeeze your opponent tightly enough to crush armor or items between you. The damage you deal with the Kraken Style feat on a successful grapple combat maneuver check increases to . While using this style, you can crush your opponent when you successfully maintain a grapple instead of choking, damaging, moving, pinning, or tying up your opponent. When you do, you deal an amount of damage equal to that of your unarmed strike or one of your natural attacks to your foe's armor or an item held in your foe's hand. This crushing damage bypasses half of the hardness of the armor or item.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Improved Grapple,Improved Unarmed Strike,Kraken Throttle",
+      "PREMULT:1,[PRETOTALAB:7],[PREVARGTEQ:MonkFeatQualify,7]",
+      "PRESTAT:1,WIS=13",
+      "PRETEXT:Wis 13, Improved Grapple, Improved Unarmed Strike, Kraken Style, Kraken Throttle, base attack bonus +7 or monk level 7th."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/melee_tactics_toolbox/mtt_feats.lst",
+    "sha256": "8cfeac1e2e2d58a0930b120134f365a27d522a3eba1dc17fe67218de7d1ee5db",
+    "line": 42,
+    "record_key": "Kraken Wrack"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

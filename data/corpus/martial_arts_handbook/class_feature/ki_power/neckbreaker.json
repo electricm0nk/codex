@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Ki Power ~ Neckbreaker",
+    "name": "Neckbreaker",
+    "class": "Ki Power",
+    "description": "Spend 2 ki points to make a Stunning Fist attack at -5 against an opponent your size or smaller that you have helpless or pinned. If you successfully hit you deal 2d6 Strength or Dexterity damage; if the targeted ability score is reduced to 0 the remaining damage is done to the target's Constitution.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ki Power ~ Neckbreaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.KiPower"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Monk=14"
+      },
+      {
+        "key": "DESC",
+        "value": "Spend 2 ki points to make a Stunning Fist attack at -5 against an opponent your size or smaller that you have helpless or pinned. If you successfully hit you deal 2d6 Strength or Dexterity damage; if the targeted ability score is reduced to 0 the remaining damage is done to the target's Constitution."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 201,
+    "record_key": "Ki Power ~ Neckbreaker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

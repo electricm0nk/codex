@@ -1,0 +1,236 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Technomancer",
+    "name": "Technomancer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Tnm"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 53,
+        "head": "CLASS:Technomancer",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Technical Proficiency,TYPE=ItemCreation"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Repair=5,Use Device=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "CLASS:Technomancer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Cryptography|Decipher Script|Disable Device|TYPE=Knowledge|TYPE=Profession|Repair|Research|Scry|Spellcraft|Use Device|Use Magic Device"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "CLASS:Technomancer",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Technomancer|CL"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "0"
+          },
+          {
+            "key": "SAB",
+            "value": "Arcane Tools"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1"
+          },
+          {
+            "key": "SAB",
+            "value": "Energy Flux"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,0"
+          },
+          {
+            "key": "SAB",
+            "value": "Confuse Construct"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Enhance Construct"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,0"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1,1,0"
+          },
+          {
+            "key": "SAB",
+            "value": "Dominate Machine"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,1,1,1"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,2,1,1"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "2,2,2,1"
+          },
+          {
+            "key": "SAB",
+            "value": "Meld with Construct"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_prestige.lst",
+    "sha256": "bc9b3e710aab1979036e16351f507beb314a4114d15856dea060797f84871ed5",
+    "line": 51,
+    "record_key": "Technomancer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

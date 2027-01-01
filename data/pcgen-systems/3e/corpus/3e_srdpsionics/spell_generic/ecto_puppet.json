@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Ecto Puppet",
+    "name": "Ecto Puppet",
+    "description": "As astral construct I except it is visibly tethered to you",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A 'tethered' astral construct of the highest level you can manifest"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As astral construct I except it is visibly tethered to you|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 429,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power manifests an astral construct that is visibly tethered to the manifester, and the manifester directly controls its actions. It appears within 5 feet of the character and can move up to the noted range. The \"tether\" consists of light connecting the character's hands with its forelimbs. Except for being visibly tethered, the astral construct is as normal. The power creates an astral construct of the highest level possible, corresponding to the highest-level astral construct power the manifester knows. As a consequence of the direct control, the construct gains a +2 enhancement bonus to Strength and Dexterity, and a +2 enhancement bonus on Will saves. The cost to manifest ecto puppet is equal to the cost of the astral construct power being emulated +2.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=2"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au, Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "A 'tethered' astral construct of the highest level you can manifest"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "As astral construct I except it is visibly tethered to you|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This power manifests an astral construct that is visibly tethered to the manifester, and the manifester directly controls its actions. It appears within 5 feet of the character and can move up to the noted range. The \"tether\" consists of light connecting the character's hands with its forelimbs. Except for being visibly tethered, the astral construct is as normal. The power creates an astral construct of the highest level possible, corresponding to the highest-level astral construct power the manifester knows. As a consequence of the direct control, the construct gains a +2 enhancement bonus to Strength and Dexterity, and a +2 enhancement bonus on Will saves. The cost to manifest ecto puppet is equal to the cost of the astral construct power being emulated +2.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 114,
+    "record_key": "Ecto Puppet"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

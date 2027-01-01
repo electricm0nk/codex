@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Legalistic Reading",
+    "category": "General",
+    "name": "Legalistic Reading",
+    "description": "Your ability to find loopholes in technical, legalistic writing extends even to magical writing on scrolls. Any Wisdom check you attempt to avoid a mishap when casting a spell from a scroll fails only on a natural 1. When you cast a spell from a scroll, you can attempt a caster level check with a DC equal to 25 + the scroll’s caster level as a free action. If you succeed, the magical writing does not vanish for 1 round; if the spell’s casting time is no longer than a standard action, the scroll can be used again in the following round before its writing fades. You can’t use this feat on a scroll a second time, and you can’t use this feat if the spell on the scroll requires a material component worth more than 10 gp.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Scribe Scroll",
+      "PRESKILL:1,Linguistics=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 14,
+    "record_key": "Legalistic Reading"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

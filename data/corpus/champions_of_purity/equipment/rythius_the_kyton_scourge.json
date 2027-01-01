@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T19:29:26Z",
+  "data": {
+    "key": "Rythius (The Kyton Scourge)",
+    "category": "General",
+    "name": "Rythius, The Kyton Scourge",
+    "cost_gp": 53000.0,
+    "weight_lbs": 2.0,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_purity/cop_equip.lst",
+    "sha256": "bc30432d4df42413eeeb9a1b28c71af2cc9c4d98ffda96def735dd5786ffa4ef",
+    "line": 8,
+    "record_key": "Rythius (The Kyton Scourge)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

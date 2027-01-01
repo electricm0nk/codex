@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Prismatic Spray",
+    "name": "Prismatic Spray",
+    "description": "Rays hit subjects with variety of effects.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cone-shaped burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Rays hit subjects with variety of effects.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 1156,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This spell causes seven shimmering, intertwined, multicolored beams of light to spray from your hand. Each beam has a different power. Creatures in the area of the spell with 8 HD or less are automatically blinded for 2d4 rounds. Every creature in the area is randomly struck by one or more beams, which have additional effects. &nl;1d8 &pipe;Color of Beam &pipe;Effect &nl;1 &pipe;Red &pipe;20 points fire damage [Reflex half] &nl;2 &pipe;Orange &pipe;40 points acid damage [Reflex half] &nl;3 &pipe;Yellow &pipe;80 points electricity damage [Reflex half] &nl;4 &pipe;Green &pipe;Poison [Kills; Fortitude partial, take 1d6 points of Con damage instead] &nl;5 &pipe;Blue &pipe;Turned to stone [Fortitude negates] &nl;6 &pipe;Indigo &pipe;Insane, as insanity spell [Will negates] &nl;7 &pipe;Violet &pipe;Sent to another plane [Will negates] &nl;8 &pipe;Struck by two rays; roll twice more, ignoring any \"8\" results.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=7"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "60 ft."
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cone-shaped burst"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsP-R"
+      },
+      {
+        "key": "DESC",
+        "value": "Rays hit subjects with variety of effects.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell causes seven shimmering, intertwined, multicolored beams of light to spray from your hand. Each beam has a different power. Creatures in the area of the spell with 8 HD or less are automatically blinded for 2d4 rounds. Every creature in the area is randomly struck by one or more beams, which have additional effects. &nl;1d8 &pipe;Color of Beam &pipe;Effect &nl;1 &pipe;Red &pipe;20 points fire damage [Reflex half] &nl;2 &pipe;Orange &pipe;40 points acid damage [Reflex half] &nl;3 &pipe;Yellow &pipe;80 points electricity damage [Reflex half] &nl;4 &pipe;Green &pipe;Poison [Kills; Fortitude partial, take 1d6 points of Con damage instead] &nl;5 &pipe;Blue &pipe;Turned to stone [Fortitude negates] &nl;6 &pipe;Indigo &pipe;Insane, as insanity spell [Will negates] &nl;7 &pipe;Violet &pipe;Sent to another plane [Will negates] &nl;8 &pipe;Struck by two rays; roll twice more, ignoring any \"8\" results.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 412,
+    "record_key": "Prismatic Spray"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

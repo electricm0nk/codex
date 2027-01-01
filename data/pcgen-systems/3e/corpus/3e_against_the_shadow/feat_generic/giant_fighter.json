@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Giant Fighter",
+    "name": "Giant Fighter",
+    "description": "You have studied with everyone you can find who knows how to doge giants' blows and hit them where it hurts.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Giant-Fighter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Dodge"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Weapon Focus"
+      },
+      {
+        "key": "DESC",
+        "value": "You have studied with everyone you can find who knows how to doge giants' blows and hit them where it hurts."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.75"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|AC|4|TYPE=Dodge"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=TYPE.Simple|CRITRANGEMULT|2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=TYPE.Martial|CRITRANGEMULT|2"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|WEAPONPROF=TYPE.Exotic|CRITRANGEMULT|2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_feats.lst",
+    "sha256": "b0a4f149691f7f3fedadfc1202a6980120906017de127d5ee35e07b8aae6ae21",
+    "line": 12,
+    "record_key": "Giant Fighter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

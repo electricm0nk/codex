@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:50Z",
+  "data": {
+    "key": "Robot Chassis (Tiny)",
+    "name": "Robot Chassis (Tiny)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "RoboticChassis"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "MODS",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.116"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Mech Chassis (Tiny)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_mech.lst",
+    "sha256": "16252f995e4741ad07e27d2993313409b48db2f67b81044c3e5086cfad7dcf9a",
+    "line": 6,
+    "record_key": "Robot Chassis (Tiny)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

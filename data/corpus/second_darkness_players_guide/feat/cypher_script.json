@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cypher Script",
+    "category": "General",
+    "name": "Cypher Script",
+    "description": "Through researching endless ancient arcane script, you have discovered a more efficient method to record spells.",
+    "prerequisites": [
+      "PRESKILL:1,Linguistics=1",
+      "PRESTAT:1,INT=12"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/players_guide/sdpg_feats.lst",
+    "sha256": "324ab76b321845b7630f3e46abe75c88b27e7864a795fe1a2a3a24aba2fe4a63",
+    "line": 7,
+    "record_key": "Cypher Script"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

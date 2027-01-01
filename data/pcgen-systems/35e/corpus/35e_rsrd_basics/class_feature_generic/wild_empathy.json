@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Wild Empathy",
+    "name": "Wild Empathy",
+    "description": "You can improve the attitude of an animal. This ability functions just like a Diplomacy check made to improve the attitude of a person. The typical domestic animal has a starting attitude of indifferent, while wild animals are usually unfriendly. To use wild empathy, you and the animal must be able to study each other, which means that they must be within 30 feet of one another under normal conditions. Generally, influencing an animal in this way takes 1 minute but, as with influencing people, it might take more or less time. You can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but you take a -4 penalty on the check.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildEmpathyBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildEmpathyAnimalBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WildEmpathyMagicalBeastBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can improve the attitude of an animal. This ability functions just like a Diplomacy check made to improve the attitude of a person. The typical domestic animal has a starting attitude of indifferent, while wild animals are usually unfriendly. To use wild empathy, you and the animal must be able to study each other, which means that they must be within 30 feet of one another under normal conditions. Generally, influencing an animal in this way takes 1 minute but, as with influencing people, it might take more or less time. You can also use this ability to influence a magical beast with an Intelligence score of 1 or 2, but you take a -4 penalty on the check."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Wild Empathy (Animals)|WildEmpathyAnimalBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Diplomacy=Wild Empathy (Magical Beasts)|WildEmpathyMagicalBeastBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyAnimalBonus,WildEmpathyMagicalBeastBonus|WildEmpathyBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyMagicalBeastBonus|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyBonus|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WildEmpathyBonus|SynergyBonus|PRESKILL:1,Handle Animal=5|TYPE=Synergy.STACK"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Wild Empathy +%1|WildEmpathyBonus"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|Wild Empathy is +%1 for Animals and +%2 for Magical Beasts|WildEmpathyAnimalBonus|WildEmpathyMagicalBeastBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 84,
+    "record_key": "Wild Empathy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

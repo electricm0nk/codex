@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Psychic Warrior",
+    "name": "Psychic Warrior",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Psychic Warrior",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "MAXLEVEL",
+        "value": "NOLIMIT"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 12,
+        "head": "21:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Epic Psychic Warrior Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic_psionics/rsrd_classes_psionic_epic.lst",
+    "sha256": "8d2915a3bcf923397941ccebf00246869ca7b7a6c853ce886bd2e7831b4cc64b",
+    "line": 11,
+    "record_key": "CLASS:Psychic Warrior.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

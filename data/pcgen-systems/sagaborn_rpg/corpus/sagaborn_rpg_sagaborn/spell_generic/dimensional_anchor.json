@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Dimensional Anchor",
+    "name": "Dimensional Anchor",
+    "description": "A green ray springs from your outstretched hand. You must make a ranged touch attack to hit the target. Any creature or object struck by the ray is covered with a shimmering emerald field that completely blocks extradimensional travel. Forms of movement barred by a Dimensional Anchor include Astral Projection, Blink, Dimension Door, Ethereal Jaunt, Etherealness, Gate, Maze, Plane Shift, Shadow Walk, Teleport, and similar spell-like or psionic abilities. The spell also prevents the use of a Gate or Teleportation Circle for the duration of the spell. A Dimensional Anchor does not interfere with the movement of creatures already in ethereal or astral form when the spell is cast, nor does it block extra-dimensional perception or attack forms. Also, Dimensional Anchor does not prevent summoned creatures from disappearing at the end of a summoning spell.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=7"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium (100') + 10' per level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Ray"
+      },
+      {
+        "key": "DURATION",
+        "value": "1 minute per level"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "DESC",
+        "value": "A green ray springs from your outstretched hand. You must make a ranged touch attack to hit the target. Any creature or object struck by the ray is covered with a shimmering emerald field that completely blocks extradimensional travel. Forms of movement barred by a Dimensional Anchor include Astral Projection, Blink, Dimension Door, Ethereal Jaunt, Etherealness, Gate, Maze, Plane Shift, Shadow Walk, Teleport, and similar spell-like or psionic abilities. The spell also prevents the use of a Gate or Teleportation Circle for the duration of the spell. A Dimensional Anchor does not interfere with the movement of creatures already in ethereal or astral form when the spell is cast, nor does it block extra-dimensional perception or attack forms. Also, Dimensional Anchor does not prevent summoned creatures from disappearing at the end of a summoning spell."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 47,
+    "record_key": "Dimensional Anchor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

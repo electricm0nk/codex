@@ -1,0 +1,153 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PEOPLE_OF_THE_NORTH_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "POTN",
+      "key": "Ember Pot",
+      "name": "Ember Pot",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Mammoth",
+      "name": "Mammoth",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 16000.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Mammoth (combat-trained)",
+      "name": "Mammoth (combat-trained)",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": 16000.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Mammoth Goad",
+      "name": "Mammoth Goad",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 10.0,
+      "description": "The goad grants a +2 bonus on all Handle Animal checks made against mammoths and other megafauna.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Reindeer",
+      "name": "Reindeer",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 450.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Whale Oil (1 Pint Flask)",
+      "name": "Whale Oil (1 Pint Flask)",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 1.0,
+      "description": "Thrown splash weapon, full-round action to prepare, 50% chance to ignite",
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Cloak of the Saga Keeper",
+      "name": "Cloak of the Saga Keeper",
+      "category": "General",
+      "cost_gp": 13800.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Helm of the Mammoth",
+      "name": "Helm of the Mammoth",
+      "category": "General",
+      "cost_gp": 8500.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Hex Nail",
+      "name": "Hex Nail",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Pelt of Primal Power",
+      "name": "Pelt of Primal Power",
+      "category": "General",
+      "cost_gp": 26000.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Saga of the Linnorm Kings",
+      "name": "Saga of the Linnorm Kings",
+      "category": "General",
+      "cost_gp": 26000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Buoyant Harpoon",
+      "name": "Buoyant Harpoon",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 16.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Mammoth Lance",
+      "name": "Mammoth Lance",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "POTN",
+      "key": "Shard of Winter",
+      "name": "Shard of Winter",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

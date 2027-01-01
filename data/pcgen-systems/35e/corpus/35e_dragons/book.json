@@ -1,0 +1,232 @@
+{
+  "campaign": "AEG - Dragons Source Book - 3.5 Conversion",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "dragonsabilitycategories.lst",
+      "dragonsweapprofs.lst"
+    ],
+    "not_ingested": {
+      "35e/alderac_entertainment_group/dragons/dragonsabilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "35e/alderac_entertainment_group/dragons/dragonsweapprofs.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/alderac_entertainment_group/dragons/dragons_35e/dragons_ability_35e.lst",
+      "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsclasses_35e.lst",
+      "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsequipweapons_35e.lst",
+      "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsfeats_35e.lst",
+      "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsskills_35e.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsabilitycategories.lst",
+      "35e/alderac_entertainment_group/dragons/dragons_ability_class.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsclasses.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsdeities.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequip.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequippotionspoisons.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequipwondrousitems.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequipweapmelee.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequipweapmeleespecific.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequipweapammospecific.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsequipmods.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsfeats.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsspells.lst",
+      "35e/alderac_entertainment_group/dragons/dragonsweapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_dragons",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "deity": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "feat": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "skill": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "spell": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 64,
+    "pi_review": "needed",
+    "pi_review_note": "operator ruling 2026-12-26: the book is written; its 3 marked name(s) that are also rules words of the system are hidden in their own record only (name, key, description, file name), never inside tokens; pi_review stays needed",
+    "pi_rules_word_hashes": [
+      "864ea39f",
+      "8f2cc936",
+      "a6e65fce"
+    ],
+    "pi_rules_words_count": 3,
+    "records_processed": 147,
+    "records_redacted": 60,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc",
+  "rows": {
+    "mod_rows_as_records": 8,
+    "mod_rows_merged": 8,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "dragonsclasses.lst:10",
+        "dragonsclasses.lst:11",
+        "dragonsclasses.lst:12",
+        "dragonsclasses.lst:13",
+        "dragonsclasses.lst:14",
+        "dragonsclasses.lst:15",
+        "dragonsclasses.lst:16",
+        "dragonsclasses.lst:17",
+        "dragonsclasses.lst:18",
+        "dragonsclasses.lst:19",
+        "dragonsclasses.lst:27",
+        "dragonsclasses.lst:28",
+        "dragonsclasses.lst:29",
+        "dragonsclasses.lst:30",
+        "dragonsclasses.lst:31",
+        "dragonsclasses.lst:32",
+        "dragonsclasses.lst:33",
+        "dragonsclasses.lst:34",
+        "dragonsclasses.lst:35",
+        "dragonsclasses.lst:36",
+        "dragonsclasses.lst:44",
+        "dragonsclasses.lst:45",
+        "dragonsclasses.lst:46",
+        "dragonsclasses.lst:47",
+        "dragonsclasses.lst:48",
+        "dragonsclasses.lst:49",
+        "dragonsclasses.lst:50",
+        "dragonsclasses.lst:51",
+        "dragonsclasses.lst:52",
+        "dragonsclasses.lst:53",
+        "dragonsclasses.lst:59",
+        "dragonsclasses.lst:60",
+        "dragonsclasses.lst:61",
+        "dragonsclasses.lst:62",
+        "dragonsclasses.lst:63",
+        "dragonsclasses.lst:64",
+        "dragonsclasses.lst:65",
+        "dragonsclasses.lst:66",
+        "dragonsclasses.lst:67",
+        "dragonsclasses.lst:68",
+        "dragonsclasses.lst:74",
+        "dragonsclasses.lst:75",
+        "dragonsclasses.lst:76",
+        "dragonsclasses.lst:77",
+        "dragonsclasses.lst:78",
+        "dragonsclasses.lst:79",
+        "dragonsclasses.lst:80",
+        "dragonsclasses.lst:81",
+        "dragonsclasses.lst:82",
+        "dragonsclasses.lst:83"
+      ],
+      "excluded by the INCLUDE/EXCLUDE option of its .pcc line": [
+        "dragons_ability_class.lst:11"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "dragonsclasses.lst:24",
+        "dragonsclasses.lst:26",
+        "dragonsclasses.lst:41",
+        "dragonsclasses.lst:43",
+        "dragonsclasses.lst:58",
+        "dragonsclasses.lst:7",
+        "dragonsclasses.lst:73",
+        "dragonsclasses.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 54,
+        "tag": "FORWARDREF",
+        "text": "FORWARDREF:FEAT|Ride-By Attack,Sunder"
+      }
+    ],
+    "source_rows": 214
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc"
+    },
+    {
+      "command": "grep -rn 'NAMEISPI:YES' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dragons/dragons_35e\"",
+      "what": "PI review needed: 3 marked name(s) are also rules words of the system (a TYPE value, token key or row name of the open SRD books), redacted only in the name, key, description and file name of the marked record, never inside tokens; by the 8 hex of the SHA-256 of the name (`book_lane.name_hash`): 864ea39f, 8f2cc936, a6e65fce",
+      "where": "35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dragons/dragonsabilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/dragons/dragonsabilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dragons/dragonsweapprofs.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/alderac_entertainment_group/dragons/dragonsweapprofs.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_dragons -path '*_mod/*.json' | wc -l",
+      "what": "8 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "dragonsskills_35e.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(FORWARDREF):' \"$PCGEN_CORPUS_ROOT/35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc\"",
+      "what": "1 .pcc rule line(s) (FORWARDREF) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "35e/alderac_entertainment_group/dragons/dragons_35e/dragons_35e.pcc"
+    }
+  ]
+}

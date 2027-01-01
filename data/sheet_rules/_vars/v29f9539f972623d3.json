@@ -1,0 +1,1 @@
+{"var":"v29f9539f972623d3","label":"Slumbering Armor Drawback","declared_by":["adventurers_armory_2:feat:armor_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:slumbering_armor_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

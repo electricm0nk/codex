@@ -1,0 +1,23 @@
+run_tests.sh: running on guest test-02 at 370bfc2e316dc3192efd5ed6ea35ca5e417ef2e7 plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 46.11s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-b63d3f1d10a568ed)
+
+running 1 test
+test rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows ... FAILED
+
+failures:
+
+---- rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows stdout ----
+
+thread 'rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows' (221221) panicked at src/rules_core/pilot_compute/class_casting_tables.rs:836:114:
+level 1: the engine row class_spell.oa.psychic_detective.base_spells_per_day.spell_level_1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules_core::pilot_compute::class_casting_tables::granted_class_spell_rows_tests::an_investigator_with_the_psychic_detective_archetype_has_psychic_detective_spell_rows_and_no_extract_rows
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3337 filtered out; finished in 2.57s
+
+error: test failed, to rerun pass `--lib`

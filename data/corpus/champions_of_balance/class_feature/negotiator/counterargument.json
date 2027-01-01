@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Negotiator ~ Counterargument",
+    "name": "Counterargument",
+    "class": "Bard",
+    "description": "This performance acts as countersong, except a negotiator can use only Perform (act, comedy, oratory, or sing) to perform a counterargument.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Negotiator ~ Counterargument"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BardClassFeatures.SpecialQuality.Supernatural.BardCountersong"
+      },
+      {
+        "key": "DESC",
+        "value": "This performance acts as countersong, except a negotiator can use only Perform (act, comedy, oratory, or sing) to perform a counterargument."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/champions_of_balance/cob_abilities_class.lst",
+    "sha256": "d0cbc6ef935740867c2adce8e959d99f7e3592b480a0c16c3f34a88b06c69e09",
+    "line": 23,
+    "record_key": "Negotiator ~ Counterargument"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

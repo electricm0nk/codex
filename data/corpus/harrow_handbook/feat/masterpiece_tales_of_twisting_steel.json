@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Masterpiece (Tales of Twisting Steel)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Tales of Twisting Steel)",
+    "description": "You learn the masterpiece Tales of Twisting Steel",
+    "prerequisites": [
+      "PREVARGTEQ:MasterpieceLVL,1",
+      "PRESKILL:1,Perform (act)=3,Perform (oratory)=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 23,
+    "record_key": "Masterpiece (Tales of Twisting Steel)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

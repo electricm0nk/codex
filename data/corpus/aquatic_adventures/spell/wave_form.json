@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Wave Form",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "You transform into a wave of frothing water."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_spells.lst",
+    "sha256": "cee887eeebbc275137a295dc030e9273026e68ee35646a70dcdfaff2ef9da288",
+    "line": 20,
+    "record_key": "Wave Form"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

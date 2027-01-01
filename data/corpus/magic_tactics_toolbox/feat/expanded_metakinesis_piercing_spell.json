@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Expanded Metakinesis (Piercing Spell)",
+    "category": "General",
+    "name": "Expanded Metakinesis (Piercing Spell)",
+    "description": "You can augment the destructive force of your kinetic blast in new ways. By accepting 1 point of burn, you can alter your kinetic blast as if using the selected metamagic feat.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=Special Ability,Kineticist ~ Kinetic Blast,Kineticist ~ Metakinesis"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 29,
+    "record_key": "Expanded Metakinesis (Piercing Spell)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

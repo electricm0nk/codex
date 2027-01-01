@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Magic Initiate ~ Warlock",
+    "name": "Warlock Magic Initiate",
+    "description": "Spell save DC %1; Spell attack modifier +%2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Magic Initiate ~ Warlock"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic Initiate.SpecialQuality.Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Warlock_Cantrip|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "POOL_Warlock_Magic_Initiate_Spell|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell save DC %1; Spell attack modifier +%2|8+Proficiency_Bonus+CHA|Proficiency_Bonus+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Warlock_Cantrip|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Warlock_Magic_Initiate_Spell|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 1018,
+    "record_key": "Magic Initiate ~ Warlock"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

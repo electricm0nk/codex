@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Damage Reduction I",
+    "name": "Damage Reduction I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Talent"
+      },
+      {
+        "key": "TYPE",
+        "value": "Talent.ToughTalent.DamageReduction"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Talent,TYPE=Unbreakable,TYPE=EnergyResistance"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ToughDamageReduction|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/-|ToughDamageReduction"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|-|(ToughDamageReduction-1)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ToughDamageReduction|1"
+      },
+      {
+        "key": "DR",
+        "value": "1/-"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdbasicclasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_talents.lst",
+    "sha256": "4014199288b82ada51f8e1b544eb2abd3e2452f6deefe275d4fea54ad96b8eea",
+    "line": 30,
+    "record_key": "Damage Reduction I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

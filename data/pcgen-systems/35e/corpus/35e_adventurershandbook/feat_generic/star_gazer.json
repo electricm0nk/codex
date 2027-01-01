@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Star Gazer",
+    "name": "Star Gazer",
+    "description": "You are skilled at reading the stars and understanding the destiny of kingdoms and people that has been mapped out amongst the heavens. Your talents are the envy of many who seek your guidance in understanding their future.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:1,[PREABILITY:1,CATEGORY=FEAT,Gypsy Background],[PRESKILL:1,Star Reading=3]],[PRESKILL:1,Star Reading=7]"
+      },
+      {
+        "key": "DESC",
+        "value": "You are skilled at reading the stars and understanding the destiny of kingdoms and people that has been mapped out amongst the heavens. Your talents are the envy of many who seek your guidance in understanding their future."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Star Reading|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.88"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_feats.lst",
+    "sha256": "0471e107264a51dfd728a8e63ce060e5da689e728f7cf32a0fb33f6da495cf07",
+    "line": 35,
+    "record_key": "Star Gazer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

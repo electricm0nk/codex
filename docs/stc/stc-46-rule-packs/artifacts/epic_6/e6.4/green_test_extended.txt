@@ -1,0 +1,16 @@
+run_tests.sh: running on guest test-01 at 69a429ae154d97fa58c082caee54218ea450a1d6 plus the uncommitted tree
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-character/debug/deps/codex_desktop-f0dd96ccb5ff399c)
+test packs::character::tests::a_character_of_a_pack_that_is_gone_is_refused_with_the_reason ... ok
+test packs::character::tests::pack_character_saves_and_loads_with_its_pack_and_rows ... ok
+test packs::character::tests::pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row ... ok
+test packs::character::tests::step_answers_the_pack_does_not_allow_are_refused ... ok
+test packs::character::tests::pack_print_example_character_prints_every_row_by_the_layout_and_the_foot_line ... ok
+test packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1587 filtered out; finished in 12.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 143 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 145 filtered out; finished in 0.00s
+test old_save_loads_unchanged ... ok
+test old_save_has_no_ability_selections_and_a_new_one_round_trips ... ok
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:45Z",
+  "data": {
+    "key": "Quick-Change Plate",
+    "name": "Quick-Change Plate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Half-Plate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "950"
+      },
+      {
+        "key": "WT",
+        "value": "55"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-8"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "20"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "Removable as full-round action.  Cannot be donned hastily."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_rogue/quintrogueequiparmorshields.lst",
+    "sha256": "3d55619cfa4026a42f1c154311319c97f43844b29d4cd38e87ef66bb544f94bd",
+    "line": 22,
+    "record_key": "Quick-Change Plate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

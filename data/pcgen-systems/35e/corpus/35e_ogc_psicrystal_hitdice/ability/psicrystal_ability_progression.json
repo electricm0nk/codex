@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:27Z",
+  "data": {
+    "key": "Psicrystal Ability Progression",
+    "name": "Psicrystal Ability Progression",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "PCSTAT|ALL"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|%LIST|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/pcgen/psicrystal_hitdice/pcgen_ogc_abilities.lst",
+    "sha256": "a6c7942f1a8a4465344dc46a59fdd09895ab15484514c462af5816998163c3d9",
+    "line": 4,
+    "record_key": "Psicrystal Ability Progression"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

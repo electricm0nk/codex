@@ -1,0 +1,12 @@
+codex verify — mode: --only, jobs: 6
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-main
+logs:  /tmp/codex-verify-vwE1fJ
+---------------------------------------------------------------
+==> slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)
+    FAIL  slow  (exit 1; slow tier root: 98 of 98 listed tests passed; cargo exit 0;slow tier desktop: 267 of 269 listed tests passed; cargo exit 101; — /tmp/codex-verify-vwE1fJ/slow.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  0  
+  FAILED:  1  slow
+
+RESULT: FAIL — logs in /tmp/codex-verify-vwE1fJ

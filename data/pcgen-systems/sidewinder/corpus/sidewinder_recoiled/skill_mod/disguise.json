@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Disguise",
+    "name": "Disguise",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Disguise",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.74"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_skills.lst",
+    "sha256": "7c84fee156cbdba81c378696e5cf1982a748e0bcf37e58689a8f6b3866561e57",
+    "line": 36,
+    "record_key": "Disguise.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

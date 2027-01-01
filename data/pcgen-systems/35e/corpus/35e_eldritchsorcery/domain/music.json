@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Music",
+    "name": "Music",
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "TYPE=Perform"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 resistance bonus to saves against sonic attacks.  Perform is a class skill."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Music=1|Hypnotism|Music=2|Sound Burst|Music=3|Sculpt Sound|Music=4|Blade Song|Music=5|Harmonic Discord|Music=6|Irresistible Dance|Music=7|Harmonious Dissolution|Music=8|Charm Monster (Mass)|Music=9|Wail of the Banshee"
+      }
+    ],
+    "description": "You gain a +2 resistance bonus to saves against sonic attacks.  Perform is a class skill."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 25,
+    "record_key": "Music"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,11 @@
+## git grep -q neutral_key (the lead's RED, on the real paths)
+exit 0
+## cargo test --locked --lib -- pi_screening codex_neutral_name conditional_notes (repo root)
+test result: ok. 66 passed; 0 failed; 0 ignored; 0 measured; 3205 filtered out; finished in 14.67s
+## cargo test --locked -p codex-ingest --lib
+test result: ok. 733 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 65.58s
+## cargo test --locked -p codex-ingest --bin neutral_name_token_map --bin enrich_class_raw_tokens
+     Running unittests src/bin/enrich_class_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/enrich_clas
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/neutral_name_token_map.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/neutral_name
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s

@@ -5,7 +5,7 @@
     "cost_gp": 700.0,
     "description": "Cures 4d8 damage + 1/level (max +20).",
     "key": "Scroll of Cure Critical Wounds",
-    "name": "Scroll",
+    "name": "Scroll of Cure Critical Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

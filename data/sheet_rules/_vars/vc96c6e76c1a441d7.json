@@ -1,0 +1,1 @@
+{"var":"vc96c6e76c1a441d7","label":"Human Inquisitor FCBCount HA","declared_by":[],"contributions":[{"rule_id":"horror_adventures:race_trait:fcb_human_inquisitor_ha","expr":{"Const":1},"when":"Always"}],"provenance":{"outside_corpus_rows":["pathfinder/paizo/roleplaying_game/horror_adventures/ha_abilities_race.lst:114"]}}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Greater Summoning",
+    "name": "Manipulation / Greater Summoning",
+    "description": "You may attempt to call a creature to you from a known location anywhere within one mile per level on the plane you currently occupy. The affected creature travels normally to reach you and you must continue to use your art for the duration of the trip. The creature is free to dress and bring along minions if he, she, or it so desires. As a static effect this can be used to bind a creature to a location. Alternatively, you may create a general summons, calling any creatures of a specific (and non-immune) type within several miles. These creatures won't be initially hostile, and may be negotiated with. One could, for example, call \"animals\" in general or opt to merely call \"elephants and mammoths\". The affected creatures will be drawn to the location of the art, but travel normally to get there.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Greater Summoning"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2g"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 30 ~ Greater Summoning"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,5"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,30"
+      },
+      {
+        "key": "DESC",
+        "value": "You may attempt to call a creature to you from a known location anywhere within one mile per level on the plane you currently occupy. The affected creature travels normally to reach you and you must continue to use your art for the duration of the trip. The creature is free to dress and bring along minions if he, she, or it so desires. As a static effect this can be used to bind a creature to a location. Alternatively, you may create a general summons, calling any creatures of a specific (and non-immune) type within several miles. These creatures won't be initially hostile, and may be negotiated with. One could, for example, call \"animals\" in general or opt to merely call \"elephants and mammoths\". The affected creatures will be drawn to the location of the art, but travel normally to get there."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 354,
+    "record_key": "Manipulation ~ Greater Summoning"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

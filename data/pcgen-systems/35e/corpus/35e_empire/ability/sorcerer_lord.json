@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Sorcerer Lord",
+    "name": "Sorcerer Lord",
+    "description": "Sorcerer Lord The sorcerer gains a +5 circumstance bonus when scrying any area within his domain.  Also, if the sorcerer takes part in a battle involving units he raised and hired, his army gains a +2 morale bonus to all saves against magical spells, supernatural abilities, and spell-like abilities.  The sorcerer and all spellcasters under his command gain a +2 morale bonus to all caster level checks to defeat spell resistance.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Sorcerer Lord"
+      },
+      {
+        "key": "DESC",
+        "value": "The sorcerer gains a +5 circumstance bonus when scrying any area within his domain.  Also, if the sorcerer takes part in a battle involving units he raised and hired, his army gains a +2 morale bonus to all saves against magical spells, supernatural abilities, and spell-like abilities.  The sorcerer and all spellcasters under his command gain a +2 morale bonus to all caster level checks to defeat spell resistance."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+    "sha256": "2308d513d54606d1dd0c98bb5a660db9a0729da3ab1014ddb0e4d073e574b7cd",
+    "line": 87,
+    "record_key": "Sorcerer Lord"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

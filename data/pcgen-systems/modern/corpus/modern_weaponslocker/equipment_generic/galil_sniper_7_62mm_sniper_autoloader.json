@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "Galil Sniper (7.62mm Sniper Autoloader)",
+    "name": "Galil Sniper (7.62mm Sniper Autoloader)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Galil Sniper"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Sniper.Container.Ballistic.DeadAim.Military.Automatic.Semiauto.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=20"
+      },
+      {
+        "key": "COST",
+        "value": "19"
+      },
+      {
+        "key": "WT",
+        "value": "15"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SCP_STD"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|TOHIT|1|PREABILITY:1,CATEGORY=FEAT,Dead Aim"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 20, Adj. Bipod,6x Scope,Res(+2), see text on silencer/suppressor"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+    "sha256": "a10529e068d5ac15c7135974e6995c6f906f50a406e65e3529076258942271ff",
+    "line": 140,
+    "record_key": "Galil Sniper (7.62mm Sniper Autoloader)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

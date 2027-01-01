@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Greedy Eyes",
+    "name": "Greedy Eyes",
+    "description": "You have an extraordinary skill for rapidly assessing the value of items.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "You have an extraordinary skill for rapidly assessing the value of items."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Appraise|-2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsfeats.lst",
+    "sha256": "67af2ec49ecdc29110a5f11f06d2626ca266fa4c4747603e7ddc3ca50da6a8ea",
+    "line": 14,
+    "record_key": "Greedy Eyes"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

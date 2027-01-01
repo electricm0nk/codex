@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Covenant Item (Elenial's Quiver)",
+    "name": "Covenant Item (Elenial's Quiver)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Elenial's Quiver"
+      },
+      {
+        "key": "TYPE",
+        "value": "Container.Magic"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Total=20|Arrow=20|Bolt=20"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "T"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Rapid Shot|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Will always have at least one arrow"
+      },
+      {
+        "key": "SPROP",
+        "value": "Concealment miss chances are reduced by 10 percent with quivers arrows|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Can cast Magic Weapon on all arrows inside 1/day|PREPCLEVEL:MIN=6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_magic_items.lst",
+    "sha256": "0e96480720e1e61d2c6a6838c24c5c464cba83ff9fe76628b78ba423ce305e58",
+    "line": 52,
+    "record_key": "Covenant Item (Elenial's Quiver)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

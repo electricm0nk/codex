@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Blinding Strike",
+    "name": "Martial Arts Advanced / Blinding Strike",
+    "description": "You may attempt to partially blind or otherwise disorient an opponent on a critical hit. The effect, whether ringing ears, blood in the eyes, or vertigo from a head wound, persists for 2d4 rounds. It imposes a 20%% spell failure chance and a -2 circumstance penalty on attack rolls, AC, and saving throws. It does not affect opponents immune to critical hits or who are two size categories or more larger than you, or who make a Fort save at DC 15 +(Str Mod). The critical hit deals damage as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Blinding Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_2b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.AdvancedMartialTech.AdvAndMastMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.AdvAndMastMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsBasicTaken,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You may attempt to partially blind or otherwise disorient an opponent on a critical hit. The effect, whether ringing ears, blood in the eyes, or vertigo from a head wound, persists for 2d4 rounds. It imposes a 20%% spell failure chance and a -2 circumstance penalty on attack rolls, AC, and saving throws. It does not affect opponents immune to critical hits or who are two size categories or more larger than you, or who make a Fort save at DC 15 +(Str Mod). The critical hit deals damage as normal."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 284,
+    "record_key": "Martial Arts Skill ~ Blinding Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

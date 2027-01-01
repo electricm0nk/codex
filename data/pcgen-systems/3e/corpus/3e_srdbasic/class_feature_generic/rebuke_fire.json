@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Rebuke Fire",
+    "name": "Rebuke Fire",
+    "description": "%1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnFire"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckFire|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesFire|TurnLevelFire|TurnDiceFire|TurnDieSizeFire|TurnDamagePlusFire"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesFire|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelFire|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceFire|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeFire|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusFire|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckFire|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_class.lst",
+        "line": 131,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Fire"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesFire"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelFire"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceFire|TurnDieSizeFire|TurnDamagePlusFire"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckFire"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Fire creatures with total hit dice up to %1.|TurnLevelFire/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.Turning.TurnFire"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusFire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckFire|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesFire|TurnLevelFire|TurnDiceFire|TurnDieSizeFire|TurnDamagePlusFire"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesFire|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelFire|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceFire|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeFire|TurnDieSizeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusFire|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckFire|TurnCheckBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspellsi"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Fire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesFire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelFire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceFire|TurnDieSizeFire|TurnDamagePlusFire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckFire"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Fire creatures with total hit dice up to %1.|TurnLevelFire/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_ability_class.lst",
+    "sha256": "48b7fbfacca5f82f866b6900dc0b1b485da9d95ac373bb8562abaafd3e4d59f2",
+    "line": 122,
+    "record_key": "Rebuke Fire"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

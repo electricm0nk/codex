@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Rock-Warden Wild Shape",
+    "name": "Rock-Warden Wild Shape",
+    "description": "1/day",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Wild Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RockWardenWildShape|0"
+      },
+      {
+        "key": "DESC",
+        "value": "1/day|PREVAREQ:RockWardenWildShape,1"
+      },
+      {
+        "key": "DESC",
+        "value": "2/day (tiny)|PREVAREQ:RockWardenWildShape,2"
+      },
+      {
+        "key": "DESC",
+        "value": "3/day (tiny, large / fungus)|PREVAREQ:RockWardenWildShape,3"
+      },
+      {
+        "key": "DESC",
+        "value": "4/day (tiny, large / fungus, dire / ooze)|PREVAREQ:RockWardenWildShape,4"
+      },
+      {
+        "key": "DESC",
+        "value": "5/day (tiny, large / fungus, dire / ooze, elemental)|PREVARGTEQ:RockWardenWildShape,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "7203703846fa6f49db96600c948c17c6c663fdc86eae5a1eff0484b07432d3fb",
+    "line": 28,
+    "record_key": "Rock-Warden Wild Shape"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

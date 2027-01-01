@@ -1,0 +1,16 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (2)
+  apps/desktop/src-tauri/src/character_hub.rs
+  src/rules_core/pilot_compute_corpus.rs
+docs (6)
+  docs/stc/stc-41-gear-and-equipment-sets/artifacts/epic_4/E4.5_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_1/e1.2/ledger-rows-removed.tsv
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.14_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.MC_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
+total files: 8

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Undead Familiarity",
+    "name": "Undead Familiarity",
+    "description": "Some undead still linger in your homeland, and you have seen enough of them in your upbringing to know how to deal with them more effectively than most.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "DESC",
+        "value": "Some undead still linger in your homeland, and you have seen enough of them in your upbringing to know how to deal with them more effectively than most."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.164"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_background.lst",
+    "sha256": "564155b4d98b8e20c8bf535aa71842531886177fc51cd093eaa1ada637f31175",
+    "line": 14,
+    "record_key": "Undead Familiarity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

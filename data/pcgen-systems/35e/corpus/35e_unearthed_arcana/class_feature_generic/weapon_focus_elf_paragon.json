@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Weapon Focus ~ Elf Paragon",
+    "name": "Weapon Focus",
+    "description": "At 2nd level, an elf paragon gains Weapon Focus as a bonus feat. This feat must apply to either the rapier, longsword, shortsword, shortbow, longbow, composite shortbow, or composite longbow.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Weapon Focus ~ Elf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level, an elf paragon gains Weapon Focus as a bonus feat. This feat must apply to either the rapier, longsword, shortsword, shortbow, longbow, composite shortbow, or composite longbow."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Elf Paragon Weapon Choice|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 290,
+    "record_key": "Weapon Focus ~ Elf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

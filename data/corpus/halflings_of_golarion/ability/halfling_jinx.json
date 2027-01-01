@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:42:36Z",
+  "data": {
+    "key": "Halfling ~ Halfling Jinx",
+    "name": "Halfling Jinx",
+    "description": "You lose the halfling luck racial trait (and its +1 racial bonus on saving throws) and instead|!PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling ~ Halfling Jinx"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Halfling Racial Trait.SpecialAttack.Special Attack.Supernatural"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx],[!PREFACT:1,ABILITIES,Halfling_ReplaceHalflingLuck=true]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Halfling_HalflingJinx_Range|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Halfling_HalflingJinx_DC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You lose the halfling luck racial trait (and its +1 racial bonus on saving throws) and instead|!PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx"
+      },
+      {
+        "key": "DESC",
+        "value": "You|PREABILITY:1,CATEGORY=Special Ability,Halfling ~ Halfling Jinx"
+      },
+      {
+        "key": "DESC",
+        "value": "gain the ability to curse another creature with bad luck at will as a standard action. This curse has a range of %1 feet, and you must be able to see the target and have line of effect to it. The target gets a Will saving throw to resist this jinx (DC = %2 [10 + 1/2 your level + your Charisma modifier]). If your target makes this saving throw, it is immune to your jinx ability for 24 hours. A jinxed creature takes a -1 penalty on all saving throws. This jinx lasts for 24 hours or until you attempt to use your jinx again. A jinx is a supernatural ability, is not mind-affecting, does not allow spell resistance, and can affect any kind of creature not immune to luck effects.|Halfling_HalflingJinx_Range|Halfling_HalflingJinx_DC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Halfling_HalflingJinx_Range|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Halfling_HalflingJinx_DC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 ft., DC %2)|Halfling_HalflingJinx_Range|Halfling_HalflingJinx_DC"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceHalflingLuck|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities_racial.lst",
+    "sha256": "664e10a80f7d0c71739e0412cc22a4071ed51c91dbca65809881a2d53d56a75f",
+    "line": 10,
+    "record_key": "Halfling ~ Halfling Jinx"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

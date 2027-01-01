@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Marshal",
+    "name": "Marshal",
+    "description": "You command a large number of units on the battlefield.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Order"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Banneret"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Profession (Soldier)=15"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=17"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,TYPE=KnighthoodAPG"
+      },
+      {
+        "key": "DESC",
+        "value": "You command a large number of units on the battlefield."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 31,
+    "record_key": "Marshal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

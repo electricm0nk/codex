@@ -1,0 +1,202 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Spider Warrior",
+    "name": "Spider Warrior",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|SpdrWr"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 118,
+        "head": "CLASS:Spider Warrior",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "1,Elf (Drow)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Animal Empathy=6,Ride=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "CLASS:Spider Warrior",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Balance|Climb|Handle Animal|Hide|Jump|Move Silently|Ride"
+          }
+        ]
+      },
+      {
+        "line": 122,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          }
+        ]
+      },
+      {
+        "line": 123,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 125,
+        "head": "1:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Spider Warrior Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 126,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spider Mount"
+          }
+        ]
+      },
+      {
+        "line": 127,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Immunity to Webs"
+          }
+        ]
+      },
+      {
+        "line": 128,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Summon Spiders"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SummonSpidersTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 129,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Immunity to Poison"
+          }
+        ]
+      },
+      {
+        "line": 130,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SummonSpidersTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 131,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spider Climb"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Spider Shape"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SummonSpidersTimes|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "dfd00e2f7ee736f97cda8a9bf8b3fb5cb08cabc7a765460c4c5f4b0576946572",
+    "line": 116,
+    "record_key": "Spider Warrior"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

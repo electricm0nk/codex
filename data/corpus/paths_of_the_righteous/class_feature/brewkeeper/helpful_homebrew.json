@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Brewkeeper ~ Helpful Homebrew",
+    "name": "Helpful Homebrew",
+    "class": "Brewkeeper",
+    "description": "At 2nd level and every 2 class levels thereafter, a brewkeeper can select one of a select few metamagic feats. She can spend points from her brew reservoir as a swift action to add a metamagic effect to a spell as she casts it, an extract as she drinks it, or a draught as she creates it. She does not need to meet the feat's prerequisites in order to select the effect. Using this ability costs a number of brew points equal to the metamagic feat's level increase (minimum 1).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Brewkeeper ~ Helpful Homebrew"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Brewkeeper Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "DESC",
+        "value": "At 2nd level and every 2 class levels thereafter, a brewkeeper can select one of a select few metamagic feats. She can spend points from her brew reservoir as a swift action to add a metamagic effect to a spell as she casts it, an extract as she drinks it, or a draught as she creates it. She does not need to meet the feat's prerequisites in order to select the effect. Using this ability costs a number of brew points equal to the metamagic feat's level increase (minimum 1)."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Helpful Homebrew Feat|BrewkeeperLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 31,
+    "record_key": "Brewkeeper ~ Helpful Homebrew"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Dimension Door (Psionics)",
+    "name": "Dimension Door",
+    "description": "Instantly transfer yourself to any location in range.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dimension Door (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Instantly transfer yourself to any location in range.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 408,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester instantly transfers him or herself from the character's current location to any other spot within range. The character always arrives at exactly the spot desired-whether by simply visualizing the area or by stating direction. The character can bring along up to 500 pounds of nonliving matter or 250 pounds of living matter. After using this power, the manifester can't take any other actions until his or her next turn. If the character arrives in a place that is already occupied by a solid body, he or she becomes trapped in the Astral Plane. Each round that the character is trapped in the Astral Plane in this way, he or she may make a Will save (DC 25) to return to the Material Plane at a random open space on a suitable surface within 100 feet of the intended location. If there is no free space within 100 feet, make a Will save each minute to appear in a free space within 1,000 feet. If there is no free space within 1,000 feet, the character is stuck on the Astral Plane until rescued.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dimension Door (Psionics)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=4"
+      },
+      {
+        "key": "STAT",
+        "value": "DEX"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychoportation"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Long"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and touched objects or other touched willing creatures (see text)"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Instantly transfer yourself to any location in range.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester instantly transfers him or herself from the character's current location to any other spot within range. The character always arrives at exactly the spot desired-whether by simply visualizing the area or by stating direction. The character can bring along up to 500 pounds of nonliving matter or 250 pounds of living matter. After using this power, the manifester can't take any other actions until his or her next turn. If the character arrives in a place that is already occupied by a solid body, he or she becomes trapped in the Astral Plane. Each round that the character is trapped in the Astral Plane in this way, he or she may make a Will save (DC 25) to return to the Material Plane at a random open space on a suitable surface within 100 feet of the intended location. If there is no free space within 100 feet, make a Will save each minute to appear in a free space within 1,000 feet. If there is no free space within 1,000 feet, the character is stuck on the Astral Plane until rescued.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 93,
+    "record_key": "Dimension Door (Psionics)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

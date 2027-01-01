@@ -133,12 +133,11 @@ fn first_class_template(package: &SheetRulePackage, class_slug: &str) -> Result<
     }
 }
 
-/// The package's held set for `build`, and the facts its gates read.
-pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfChassisRefusal> {
+/// What `build` holds outright: its classes, and the race, first class's template, theme, armour and picks.
+pub fn seed(package: &SheetRulePackage, build: &SfBuild) -> Result<HeldSeed, SfChassisRefusal> {
     let chassis = &build.chassis;
     let classes: Vec<(String, i64)> =
         chassis.classes.iter().map(|(id, l)| (split_rule_id(id).2.to_string(), i64::from(*l))).collect();
-    let level: i64 = classes.iter().map(|(_, l)| l).sum();
     let mut rule_ids: Vec<RuleId> = vec![chassis.race.clone()];
     if let Some((first, _)) = classes.first() {
         rule_ids.push(first_class_template(package, first)?);
@@ -151,7 +150,15 @@ pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfCha
             return Err(refuse(REFUSED_NOT_HELD, format!("{id}: no such record in the Starfinder package")));
         }
     }
-    let seed = HeldSeed { classes: classes.clone(), rule_ids, ..HeldSeed::default() };
+    Ok(HeldSeed { classes, rule_ids, ..HeldSeed::default() })
+}
+
+/// The package's held set for `build`, and the facts its gates read.
+pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfChassisRefusal> {
+    let chassis = &build.chassis;
+    let seed = seed(package, build)?;
+    let classes = seed.classes.clone();
+    let level: i64 = classes.iter().map(|(_, l)| l).sum();
     let mut facts = CharacterFacts {
         level,
         class_levels: classes,
@@ -186,7 +193,7 @@ pub fn held(package: &SheetRulePackage, build: &SfBuild) -> Result<SfHeld, SfCha
 
 /// Every class skill a held rule grants (`FactGrant(ClassSkill)`, a gated grant whose gate
 /// includes, a chosen class skill), and every skill family granted whole.
-fn class_skills_of(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts) -> (BTreeSet<String>, BTreeSet<String>) {
+pub(crate) fn class_skills_of(package: &SheetRulePackage, held: &HeldSet, facts: &CharacterFacts) -> (BTreeSet<String>, BTreeSet<String>) {
     use crate::rules_core::sheet_rule::{resolve_gated_fact_grant, Effect, Fact, GatedFact};
     let mut skills = BTreeSet::new();
     let mut groups = BTreeSet::new();
@@ -249,7 +256,8 @@ pub(crate) struct Contribution {
 /// Every held, open row whose target `wants` accepts, evaluated by the one evaluator: a number
 /// is a contribution; words, dice or a situational gate are not added ([`SfNotFolded`]).
 /// A `Chosen` target is offered to `wants` once per option the character chose: as an
-/// `Ability` target when the option names an ability (`CHOOSE:PCSTAT`), else as a `Skill`.
+/// `Ability` target when the option names an ability (`CHOOSE:PCSTAT`), else as a `Skill`. A `ChosenSkillRanks`
+/// target (ranks, not a bonus) is offered as itself, never as a `Skill`: the skill fold reads it as ranks.
 pub(crate) fn held_rows(
     package: &SheetRulePackage,
     sf: &SfHeld,
@@ -416,10 +424,10 @@ pub(crate) mod seed_support {
     use super::*;
     use crate::rules_core::corpus_loader::live_sheet_rules_for;
 
-    pub const HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-hand-values.md";
-    pub const INITIATIVE_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.2-initiative-hand-values.md";
-    pub const SPELL_DC_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.4-spell-dc-hand-values.md";
-    pub const LOADOUT_HAND_VALUES: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_4/E4.5-loadout-hand-values.md";
+    pub const HAND_VALUES: &str = "tests/fixtures/starfinder/seed-hand-values.md";
+    pub const INITIATIVE_HAND_VALUES: &str = "tests/fixtures/starfinder/initiative-hand-values.md";
+    pub const SPELL_DC_HAND_VALUES: &str = "tests/fixtures/starfinder/spell-dc-hand-values.md";
+    pub const LOADOUT_HAND_VALUES: &str = "tests/fixtures/starfinder/loadout-hand-values.md";
 
     pub fn package() -> &'static SheetRulePackage {
         live_sheet_rules_for(GameSystem::Starfinder1e).expect("the Starfinder package loads (data/starfinder-1e/sheet_rules)")

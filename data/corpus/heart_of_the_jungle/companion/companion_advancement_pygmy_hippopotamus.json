@@ -1,0 +1,38 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:32Z",
+  "data": {
+    "corpus_key": "Companion Advancement ~ Pygmy Hippopotamus",
+    "delivery": null,
+    "description": null,
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "CompanionAdvancement",
+    "key": "heart_of_the_jungle:companion:companion_advancement_pygmy_hippopotamus",
+    "name": "Companion Advancement (Pygmy Hippopotamus)",
+    "owners": [
+      "heart_of_the_jungle:companion:companion_pygmy_hippopotamus"
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "CompanionAdvancement"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_companion.lst",
+    "sha256": "cb488324410535cd69586ddbf138bede67a5ac327af85a2dfe45bf6ed5927fd2",
+    "line": 7,
+    "record_key": "Companion Advancement ~ Pygmy Hippopotamus"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

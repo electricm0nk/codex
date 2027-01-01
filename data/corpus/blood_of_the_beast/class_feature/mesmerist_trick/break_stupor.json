@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Mesmerist Trick ~ Break Stupor",
+    "name": "Break Stupor",
+    "class": "Mesmerist Trick",
+    "description": "The mesmerist can trigger this trick whenever the subject is under an effect such as the fascinated condition or magical slumber as per the sleep spell that would be ended by the subject taking damage or by an obvious threat. The trick sends a momentary phantom threat and sensation of pain, ending the effect. This ability works fast enough to prevent a sleeping creature from falling prone or dropping what it is holding, if the mesmerist uses it immediately. The mesmerist can also trigger the trick if the subject becomes confused as per confusion, but if he does so, the subject attacks the mesmerist on its next turn, as if the mesmerist attacked the subject.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mesmerist Trick ~ Break Stupor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MesmeristTrick.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The mesmerist can trigger this trick whenever the subject is under an effect such as the fascinated condition or magical slumber as per the sleep spell that would be ended by the subject taking damage or by an obvious threat. The trick sends a momentary phantom threat and sensation of pain, ending the effect. This ability works fast enough to prevent a sleeping creature from falling prone or dropping what it is holding, if the mesmerist uses it immediately. The mesmerist can also trigger the trick if the subject becomes confused as per confusion, but if he does so, the subject attacks the mesmerist on its next turn, as if the mesmerist attacked the subject."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 656,
+    "record_key": "Mesmerist Trick ~ Break Stupor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

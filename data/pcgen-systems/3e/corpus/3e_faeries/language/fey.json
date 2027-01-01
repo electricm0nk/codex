@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Fey",
+    "name": "Fey",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Spoken"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_languages.lst",
+    "sha256": "389df7ac0b4a0bd1f37cba0a7b6887b164a49016e5e536aca0d3544c5b6fd8ac",
+    "line": 7,
+    "record_key": "Fey"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

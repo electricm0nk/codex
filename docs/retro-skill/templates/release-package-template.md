@@ -23,7 +23,7 @@ date: <ISO-8601>
 > per-cycle procedure, orchestration mode, concurrency map, dual-audit gate, event-logging
 > discipline, and epic/bundle closure steps live in `workflow-instruction.md`'s body, authored
 > from `./workflow-instruction-template.md`. The scope-draft
-> ([`./scope-draft.md`](./scope-draft.md)) is the canonical handoff *what*; the
+> (`./scope-draft.md`) is the canonical handoff *what*; the
 > workflow-instruction is the *how*.
 
 This folder is the canonical surface for `<PREFIX-NN>`. Everything the bundle needs is in this
@@ -35,8 +35,8 @@ the drafting-workspace copy is no longer consulted.
 ## 0. Preamble
 
 The bundle's intent, scope, and acceptance-evidence obligations live in
-[`scope-draft.md`](./scope-draft.md). The per-cycle launch form, eligibility checks, and self-heal
-mechanics live in [`workflow-instruction.md`](./workflow-instruction.md). This README is the index.
+`scope-draft.md`. The per-cycle launch form, eligibility checks, and self-heal
+mechanics live in `workflow-instruction.md`. This README is the index.
 
 ## 1. Bundle snapshot
 

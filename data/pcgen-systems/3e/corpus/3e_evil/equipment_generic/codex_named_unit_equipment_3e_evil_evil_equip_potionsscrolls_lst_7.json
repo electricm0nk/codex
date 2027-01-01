@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:00Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_3e_evil_evil_equip_potionsscrolls_lst_7)",
+    "name": "Codex-Named Unit (equipment_3e_evil_evil_equip_potionsscrolls_lst_7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Potion.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "750"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_equip_potionsscrolls.lst",
+    "sha256": "069a6d50a8dd678e668003f6f6a8b9af97011c98fde6614c9d9ee6b19fb4e842",
+    "line": 7,
+    "record_key": "Codex-Named Unit (equipment_3e_evil_evil_equip_potionsscrolls_lst_7)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_evil:evil_equip_potionsscrolls.lst:7"
+  }
+}

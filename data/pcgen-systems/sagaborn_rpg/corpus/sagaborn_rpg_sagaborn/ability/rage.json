@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Barbarian ~ Rage",
+    "name": "Rage",
+    "description": "A barbarian gains +2 to hit and damage in melee attacks and Damage Reduction of 1 for 30 minutes.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian ~ Rage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Barbarian Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RageTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A barbarian gains +2 to hit and damage in melee attacks and Damage Reduction of 1 for 30 minutes."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RageTimes|1+if(BarbarianLVL>=4,2,0)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Rage (%1/day)|RageTimes"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 155,
+    "record_key": "Barbarian ~ Rage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

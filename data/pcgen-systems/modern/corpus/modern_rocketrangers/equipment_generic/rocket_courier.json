@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "Rocket (Courier)",
+    "name": "Rocket (Courier)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Rocket"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Vegan.Rocket"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vt_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vdefense|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|4000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vt_speed|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vdefense|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equip_vehicles.lst",
+    "sha256": "d32b1205a443b2e73a02d803d1e9e909460352a78da371d0f7c8bc7e41318d16",
+    "line": 8,
+    "record_key": "Rocket (Courier)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

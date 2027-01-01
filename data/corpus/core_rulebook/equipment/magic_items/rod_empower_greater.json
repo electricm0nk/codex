@@ -5,7 +5,7 @@
     "cost_gp": 73000.0,
     "description": "The wielder can cast up to three spells per day that are empowered as though using the Empower Spell feat.",
     "key": "Rod (Empower/Greater)",
-    "name": "Rod",
+    "name": "Greater Empower Metamagic Rod",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

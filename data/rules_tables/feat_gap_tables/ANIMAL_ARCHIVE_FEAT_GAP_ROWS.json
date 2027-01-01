@@ -1,0 +1,91 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/ANIMAL_ARCHIVE_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Boon Companion",
+      "category": "General",
+      "name": "Boon Companion",
+      "description": null
+    },
+    {
+      "key": "Critical Conduit",
+      "category": "Animal",
+      "name": "Critical Conduit",
+      "description": null
+    },
+    {
+      "key": "Extra Item Slot",
+      "category": "Animal",
+      "name": "Extra Item Slot",
+      "description": null
+    },
+    {
+      "key": "Familiar Focus",
+      "category": "Animal",
+      "name": "Familiar Focus",
+      "description": null
+    },
+    {
+      "key": "Familiar Spell",
+      "category": "Metamagic",
+      "name": "Familiar Spell",
+      "description": null
+    },
+    {
+      "key": "Jumper",
+      "category": "Animal",
+      "name": "Jumper",
+      "description": null
+    },
+    {
+      "key": "Lithe Attacker",
+      "category": "Animal",
+      "name": "Lithe Attacker",
+      "description": null
+    },
+    {
+      "key": "Master Of Your Kind",
+      "category": "Animal",
+      "name": "Master Of Your Kind",
+      "description": null
+    },
+    {
+      "key": "Narrow Frame",
+      "category": "Animal",
+      "name": "Narrow Frame",
+      "description": null
+    },
+    {
+      "key": "Spell Sponge",
+      "category": "Animal",
+      "name": "Spell Sponge",
+      "description": null
+    },
+    {
+      "key": "Stable Gallop",
+      "category": "Animal",
+      "name": "Stable Gallop",
+      "description": null
+    },
+    {
+      "key": "Sure-Footed",
+      "category": "Animal",
+      "name": "Sure-Footed",
+      "description": null
+    },
+    {
+      "key": "Valiant Steed",
+      "category": "Animal",
+      "name": "Valiant Steed",
+      "description": null
+    }
+  ]
+}

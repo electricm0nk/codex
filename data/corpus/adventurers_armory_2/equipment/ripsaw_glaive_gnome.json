@@ -1,0 +1,91 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 30.0,
+    "description": "When the cord is pulled as a move action, the blade spins rapidly for %1 rounds. While spinning, gain a +2 bonus on damage rolls with the weapon. When not spinning, treat this weapon as a glaive.|STR",
+    "key": "Ripsaw Glaive (Gnome)",
+    "name": "Ripsaw Glaive, Gnome",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ripsaw Glaive (Gnome)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Glaive"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Resizable.Melee.TwoHanded.Exotic.Reach.Standard.Slashing.Gnome"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Material ~ Steel"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "REACHMULT",
+        "value": "2"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "SPROP",
+        "value": "When the cord is pulled as a move action, the blade spins rapidly for %1 rounds. While spinning, gain a +2 bonus on damage rolls with the weapon. When not spinning, treat this weapon as a glaive.|STR"
+      },
+      {
+        "key": "TYPE",
+        "value": "Polearm.Weapon Group Pole Arms.Weapon Group Pole Arms TwoHanded"
+      }
+    ],
+    "weight_lbs": 12.0
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 59,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equip_arms_armor.lst",
+    "record_key": "Ripsaw Glaive (Gnome)",
+    "sha256": "c2b0148a9dcde8433f1b42efe4b7f3022e56b7d811a638b7295de4099db55ec4"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment"
+  ]
+}

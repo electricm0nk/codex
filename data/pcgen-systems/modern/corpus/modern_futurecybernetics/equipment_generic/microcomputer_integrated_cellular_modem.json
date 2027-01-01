@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "Microcomputer (Integrated cellular modem)",
+    "name": "Microcomputer (Integrated cellular modem)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Cybernetics.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "36"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureCybernetics"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|CyborgRestrictions|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImplantTotal|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_implants.lst",
+    "sha256": "ec8b549695a76c53646089260960db422fb48942af3a7911b773dc0ffd094f6a",
+    "line": 46,
+    "record_key": "Microcomputer (Integrated cellular modem)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

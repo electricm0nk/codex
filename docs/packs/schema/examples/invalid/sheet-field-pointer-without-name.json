@@ -1,0 +1,18 @@
+{
+  "schema": "kinds/sheet_field.schema.json",
+  "fails_because": {
+    "keyword": "oneOf",
+    "at": "/filled_by",
+    "reason": "filled_by names a record (kind and name), an engine value, or null"
+  },
+  "instance": {
+    "kind": "sheet_field",
+    "name": "Lamp line",
+    "sheet_page": 1,
+    "position": 4,
+    "section": "Gear",
+    "filled_by": {
+      "kind": "item"
+    }
+  }
+}

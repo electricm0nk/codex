@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "1d6 damage per level, 20-ft. radius.",
     "key": "Scroll of Fireball",
-    "name": "Scroll",
+    "name": "Scroll of Fireball",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

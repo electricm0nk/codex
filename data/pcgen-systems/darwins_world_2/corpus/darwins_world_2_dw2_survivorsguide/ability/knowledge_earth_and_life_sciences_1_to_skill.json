@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Knowledge (Earth and Life Sciences - +1 to skill)",
+    "name": "Knowledge (Earth and Life Sciences - +1 to skill)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation_Skill.Academic_Skills.Corium_Prospector_Skills.Healer_Skills"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,SmartSkills,DedicatedSkills"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Knowledge (Earth and Life Sciences)|1|TYPE=Competance"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Earth and Life Sciences)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 178,
+    "record_key": "Knowledge (Earth and Life Sciences - +1 to skill)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

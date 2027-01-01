@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Detective",
+    "name": "Detective",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Det"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 106,
+        "head": "CLASS:Detective",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Skill Focus (Search),Skill Focus (Sense Motive)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "6,Diplomacy=5,Knowledge (Local)=5,Profession (Detective)=5,Gather Information=8,Search=8,Sense Motive=8"
+          }
+        ]
+      },
+      {
+        "line": 108,
+        "head": "CLASS:Detective",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Concentration|TYPE=Craft|Decipher Script|Diplomacy|Drive|Gather Information|Forgery|TYPE=Knowledge|Listen|Munitions|TYPE=Profession|Read Lips|Search|Sense Motive|Spot"
+          }
+        ]
+      },
+      {
+        "line": 109,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 110,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 112,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Reference Material|1"
+          }
+        ]
+      },
+      {
+        "line": 113,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Eye for Clues (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Spot|4|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 114,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Second Thought %/day (Ex)|SecondThought"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SecondThought|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SecondThought|0"
+          }
+        ]
+      },
+      {
+        "line": 115,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Reference Material|1"
+          }
+        ]
+      },
+      {
+        "line": 116,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Experienced Detective (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Sense Motive,Spot|2|TYPE=Competence"
+          }
+        ]
+      },
+      {
+        "line": 117,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SecondThought|1"
+          }
+        ]
+      },
+      {
+        "line": 118,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Reference Material|1"
+          }
+        ]
+      },
+      {
+        "line": 119,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Understanding the Criminal Mind (Ex)"
+          }
+        ]
+      },
+      {
+        "line": 120,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SecondThought|1"
+          }
+        ]
+      },
+      {
+        "line": 121,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master Detective (Ex)"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Reference Material|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_prestige.lst",
+    "sha256": "c8437d2aa8f570d899b2d4596588bb6527ca08527ecd4912268b1bde55b8c0c3",
+    "line": 104,
+    "record_key": "Detective"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

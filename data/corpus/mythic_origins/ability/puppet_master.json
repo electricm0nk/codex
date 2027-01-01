@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Puppet Master",
+    "name": "Puppet Master",
+    "description": "As a standard action, you can temporarily raise a dead creature within 60 feet to serve as your puppet for up to %1 rounds or until you end this effect as a free action, whichever comes first. In order to use this ability, you must expend a number of uses of mythic power equal to half the target's Hit Dice. The creature must have been slain within %1 rounds. You imbue the creature with enough positive or negative energy to allow its body to function without its spirit. This shell of a creature gains the mindless quality, and it acts like a puppet with you as the puppeteer. The creature is neither living nor dead, and positive and negative energy have no effect on the creature. It immediately regains half its maximum number of hit points, which becomes its new maximum hit point total for the duration of this effect. You can command the puppet as though it were under the effects of a Dominate Monster spell cast by you (no save), and it can use any of the abilities it normally had access to at the time of death (prepared spells, special abilities, and so on). The puppet must still have all the necessary components to activate special abilities and spells. Abilities that normally refresh periodically, like breath weapons, do not refresh. Once the puppet takes an amount of damage equal to its total number of hit points or the duration of this effect ends, the puppet is destroyed and becomes a corpse once again. The puppet can be affected as normal by resurrection spells and effects during this time, which immediately end the effects of this ability. You can't affect the same creature with this ability more than once in 24 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Puppet Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Hierophant"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Channel Energy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,6"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can temporarily raise a dead creature within 60 feet to serve as your puppet for up to %1 rounds or until you end this effect as a free action, whichever comes first. In order to use this ability, you must expend a number of uses of mythic power equal to half the target's Hit Dice. The creature must have been slain within %1 rounds. You imbue the creature with enough positive or negative energy to allow its body to function without its spirit. This shell of a creature gains the mindless quality, and it acts like a puppet with you as the puppeteer. The creature is neither living nor dead, and positive and negative energy have no effect on the creature. It immediately regains half its maximum number of hit points, which becomes its new maximum hit point total for the duration of this effect. You can command the puppet as though it were under the effects of a Dominate Monster spell cast by you (no save), and it can use any of the abilities it normally had access to at the time of death (prepared spells, special abilities, and so on). The puppet must still have all the necessary components to activate special abilities and spells. Abilities that normally refresh periodically, like breath weapons, do not refresh. Once the puppet takes an amount of damage equal to its total number of hit points or the duration of this effect ends, the puppet is destroyed and becomes a corpse once again. The puppet can be affected as normal by resurrection spells and effects during this time, which immediately end the effects of this ability. You can't affect the same creature with this ability more than once in 24 hours."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Channel Energy"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 72,
+    "record_key": "Mythic Path Ability ~ Puppet Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,105 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Radiation Subdomain",
+    "name": "Radiation Subdomain",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Radiation Subdomain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Radiation Subdomain],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Radiation Subdomain],[PREVARLT:EarthDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorDomainRadiationSubdomain,1]"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "KoboldFaithDomain,1"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarth|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainEarthAbilityTriggerLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Radiating Touch|PREVARGTEQ:DomainEarthAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Acid Resistance|PREVARGTEQ:DomainEarthAbilityTriggerLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarth|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthLVL|DomainLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthDC|10+(DomainEarthLVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthTimes|DomainPowerTimes"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainEarthAbilityTriggerLVL|DomainAbilityTriggerLVL"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/kobolds_of_golarion/kog_abilities_class.lst",
+    "sha256": "217eea58a4677673d785f938bd1a98fd3471a1a77095f12abbedd01da8df601b",
+    "line": 21,
+    "record_key": "Inquisitor Domain ~ Radiation Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

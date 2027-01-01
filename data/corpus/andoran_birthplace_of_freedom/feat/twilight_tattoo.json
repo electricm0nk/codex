@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T10:32:29Z",
+  "data": {
+    "key": "Twilight Tattoo",
+    "category": "General",
+    "name": "Twilight Tattoo",
+    "description": "You have a special tattoo that identifies you as a Twilight Talon when you speak a designated command word. You gain an invisible magical tattoo that identifies you as a Twilight Talon. When you speak the command word, the tattoo becomes visible for 1 round before fading again. The tattoo has no magical aura when not visible and is not an illusion; it can't be observed through magical means. Additionally, you gain a +2 bonus on Disguise checks and Sleight of Hand checks to hide small objects on your person, and a +2 bonus on all Will saving throws against attempts to scry upon you or read your mind.",
+    "prerequisites": [
+      "PRETEXT:Member of the Twilight Talons.",
+      "PREVARGTEQ:PreStatScore_WIS,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/andoran_birthplace_of_freedom/abof_feats.lst",
+    "sha256": "e3620f2161ce79aa06a6503e8550b5b240096292582dced7550c73f58ae5678a",
+    "line": 17,
+    "record_key": "Twilight Tattoo"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

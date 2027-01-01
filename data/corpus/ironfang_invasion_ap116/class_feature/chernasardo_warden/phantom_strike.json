@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Phantom Strike",
+    "name": "Phantom Strike",
+    "class": "Chernasardo Warden",
+    "description": "You can always move at your full speed across nonmagical difficult terrain and don't not take movement penalties due to poor visibility. %1 times per day, when you deal weapon damage to an opponent who is unaware of your presence, you can deal an additional 2d6 points of precision damage or cause the target to cower for 2d6 rounds. The target receives a Will saving throw to negate the cowering effect (DC %2).|INT|10+(ChernasardoWardenLVL/2)+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Phantom Strike"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "You can always move at your full speed across nonmagical difficult terrain and don't not take movement penalties due to poor visibility. %1 times per day, when you deal weapon damage to an opponent who is unaware of your presence, you can deal an additional 2d6 points of precision damage or cause the target to cower for 2d6 rounds. The target receives a Will saving throw to negate the cowering effect (DC %2).|INT|10+(ChernasardoWardenLVL/2)+INT"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 11,
+    "record_key": "Chernasardo Warden ~ Phantom Strike"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

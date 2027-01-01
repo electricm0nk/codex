@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Whisper Sense",
+    "name": "Whisper Sense",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Extraordinary"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices]|PREVARLT:WhisperSenseLvl,2"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices,Elven warning]|PREMULT:2,[PREVARGTEQ:WhisperSenseLvl,2],[PREVARLT:WhisperSenseLvl,4]"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices, Elven warning, No suprise]|PREMULT:2,[PREVARGTEQ:WhisperSenseLvl,4],[PREVARLT:WhisperSenseLvl,6]"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices, Elven warning, No suprise, Clairaudience]|PREMULT:2,[PREVARGTEQ:WhisperSenseLvl,6],[PREVARLT:WhisperSenseLvl,8]"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices, Elven warning, No suprise, Clairaudience, Clairvoyance]|PREMULT:2,[PREVARGTEQ:WhisperSenseLvl,8],[PREVARLT:WhisperSenseLvl,10]"
+      },
+      {
+        "key": "SAB",
+        "value": "Whisper Sense (Ex) [Flowing voices, Elven Warning, No suprise, Clairaudience, Clairvoyance, Commune with Nature]|PREVARGTEQ:WhisperSenseLvl,10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WhisperSenseLvl|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 342,
+    "record_key": "Whisper Sense"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

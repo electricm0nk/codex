@@ -1,0 +1,1363 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ANIMAL_ARCHIVE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "ANAR",
+      "key": "Aquatic Pinger",
+      "name": "Aquatic Pinger",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Barding Stitches",
+      "name": "Barding Stitches",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Beast-Training Kit",
+      "name": "Beast-Training Kit",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 26.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Birdfeed (Per Day)",
+      "name": "Birdfeed (Per Day)",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Bird-Training Kit",
+      "name": "Bird-Training Kit",
+      "category": "General",
+      "cost_gp": 17.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Carnivore Feed (Per Day)",
+      "name": "Carnivore Feed (Per Day)",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dandy Brush",
+      "name": "Dandy Brush",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Mastodon Brush",
+      "name": "Mastodon Brush",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Poison Caps",
+      "name": "Poison Caps",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Training Sleeve",
+      "name": "Training Sleeve",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Whet Bone",
+      "name": "Whet Bone",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Deodorizing Agent (Vial)",
+      "name": "Deodorizing Agent (Vial)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Fury Drops",
+      "name": "Fury Drops",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Noxious Aromatic (Flask)",
+      "name": "Noxious Aromatic (Flask)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Aurochs",
+      "name": "Aurochs",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Bison",
+      "name": "Bison",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Boar",
+      "name": "Boar",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Elk",
+      "name": "Elk",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Chameleon",
+      "name": "Giant Chameleon",
+      "category": "General",
+      "cost_gp": 225.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Frilled Lizard",
+      "name": "Giant Frilled Lizard",
+      "category": "General",
+      "cost_gp": 375.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Gecko",
+      "name": "Giant Gecko",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Owl",
+      "name": "Giant Owl",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Vulture",
+      "name": "Giant Vulture",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Goblin Dog",
+      "name": "Goblin Dog",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Lion",
+      "name": "Lion",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Ram",
+      "name": "Ram",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Rhinoceros",
+      "name": "Rhinoceros",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Roc",
+      "name": "Roc",
+      "category": "General",
+      "cost_gp": 7200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Tiger",
+      "name": "Tiger",
+      "category": "General",
+      "cost_gp": 325.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Woolly Rhinoceros",
+      "name": "Woolly Rhinoceros",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Allosaurus",
+      "name": "Allosaurus",
+      "category": "General",
+      "cost_gp": 3850.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Ankylosaurus",
+      "name": "Ankylosaurus",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Archelon",
+      "name": "Archelon",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Arsinoitherium",
+      "name": "Arsinoitherium",
+      "category": "General",
+      "cost_gp": 3150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Baluchitherium",
+      "name": "Baluchitherium",
+      "category": "General",
+      "cost_gp": 4800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Basilosaurus",
+      "name": "Basilosaurus",
+      "category": "General",
+      "cost_gp": 10200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Brachiosaurus",
+      "name": "Brachiosaurus",
+      "category": "General",
+      "cost_gp": 9000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Compsognathus",
+      "name": "Compsognathus",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Deinoychus",
+      "name": "Deinoychus",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dimetrodon",
+      "name": "Dimetrodon",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Elasmosaurus",
+      "name": "Elasmosaurus",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Glyptodon",
+      "name": "Glyptodon",
+      "category": "General",
+      "cost_gp": 2700.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Iguanodon",
+      "name": "Iguanodon",
+      "category": "General",
+      "cost_gp": 2700.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Megalania",
+      "name": "Megalania",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Megaloceros",
+      "name": "Megaloceros",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Megatherium",
+      "name": "Megatherium",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Pachycephalosaurus",
+      "name": "Pachycephalosaurus",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Parasaurus",
+      "name": "Parasaurus",
+      "category": "General",
+      "cost_gp": 1200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Pteranodon",
+      "name": "Pteranodon",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Spinosaurus",
+      "name": "Spinosaurus",
+      "category": "General",
+      "cost_gp": 11000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Stegosaurus",
+      "name": "Stegosaurus",
+      "category": "General",
+      "cost_gp": 4200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Triceratops",
+      "name": "Triceratops",
+      "category": "General",
+      "cost_gp": 5600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Tylosaurus",
+      "name": "Tylosaurus",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Tyrannosaurus",
+      "name": "Tyrannosaurus",
+      "category": "General",
+      "cost_gp": 8100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Blue Whale",
+      "name": "Blue Whale",
+      "category": "General",
+      "cost_gp": 12500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Crimson Whale",
+      "name": "Crimson Whale",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Crocodile",
+      "name": "Crocodile",
+      "category": "General",
+      "cost_gp": 55.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dolphin",
+      "name": "Dolphin",
+      "category": "General",
+      "cost_gp": 105.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dwarf Caiman",
+      "name": "Dwarf Caiman",
+      "category": "General",
+      "cost_gp": 7.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Electric Eel",
+      "name": "Electric Eel",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Gar",
+      "name": "Gar",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Frog",
+      "name": "Giant Frog",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Gar",
+      "name": "Giant Gar",
+      "category": "General",
+      "cost_gp": 1200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Moray Eel",
+      "name": "Giant Moray Eel",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Octopus",
+      "name": "Giant Octopus",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Squid",
+      "name": "Giant Squid",
+      "category": "General",
+      "cost_gp": 2500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Toad",
+      "name": "Giant Toad",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Great White Whale",
+      "name": "Great White Whale",
+      "category": "General",
+      "cost_gp": 12600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Manta Ray",
+      "name": "Manta Ray",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Marine Iguana",
+      "name": "Marine Iguana",
+      "category": "General",
+      "cost_gp": 6.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Narwhal",
+      "name": "Narwhal",
+      "category": "General",
+      "cost_gp": 350.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Orca",
+      "name": "Orca",
+      "category": "General",
+      "cost_gp": 1350.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Sea Krait",
+      "name": "Sea Krait",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Seal",
+      "name": "Seal",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Shark",
+      "name": "Shark",
+      "category": "General",
+      "cost_gp": 325.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Squid",
+      "name": "Squid",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Stingray",
+      "name": "Stingray",
+      "category": "General",
+      "cost_gp": 18.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Whale",
+      "name": "Whale",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Ape",
+      "name": "Dire Ape",
+      "category": "General",
+      "cost_gp": 450.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Badger",
+      "name": "Dire Badger",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Bat",
+      "name": "Dire Bat",
+      "category": "General",
+      "cost_gp": 220.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Bear",
+      "name": "Dire Bear",
+      "category": "General",
+      "cost_gp": 1750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Boar",
+      "name": "Dire Boar",
+      "category": "General",
+      "cost_gp": 370.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Crocodile",
+      "name": "Dire Crocodile",
+      "category": "General",
+      "cost_gp": 2700.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Hyena",
+      "name": "Dire Hyena",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Lion",
+      "name": "Dire Lion",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Shark",
+      "name": "Dire Shark",
+      "category": "General",
+      "cost_gp": 3375.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Tiger",
+      "name": "Dire Tiger",
+      "category": "General",
+      "cost_gp": 1055.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Wolf",
+      "name": "Dire Wolf",
+      "category": "General",
+      "cost_gp": 380.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dire Wolverine",
+      "name": "Dire Wolverine",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Antelope",
+      "name": "Antelope",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Baboon",
+      "name": "Baboon",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Behemoth Hippopotamus",
+      "name": "Behemoth Hippopotamus",
+      "category": "General",
+      "cost_gp": 7900.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Cheetah",
+      "name": "Cheetah",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Constrictor Snake",
+      "name": "Constrictor Snake",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Dodo",
+      "name": "Dodo",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Eagle",
+      "name": "Eagle",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Emperor Cobra",
+      "name": "Emperor Cobra",
+      "category": "General",
+      "cost_gp": 1600.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Anaconda",
+      "name": "Giant Anaconda",
+      "category": "General",
+      "cost_gp": 6300.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Porcupine",
+      "name": "Giant Porcupine",
+      "category": "General",
+      "cost_gp": 135.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Skunk",
+      "name": "Giant Skunk",
+      "category": "General",
+      "cost_gp": 190.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Giant Snapping Turtle",
+      "name": "Giant Snapping Turtle",
+      "category": "General",
+      "cost_gp": 5200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Gorilla",
+      "name": "Gorilla",
+      "category": "General",
+      "cost_gp": 175.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Great Horned Owl",
+      "name": "Great Horned Owl",
+      "category": "General",
+      "cost_gp": 22.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Grizzly Bear",
+      "name": "Grizzly Bear",
+      "category": "General",
+      "cost_gp": 740.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Hippopotamus",
+      "name": "Hippopotamus",
+      "category": "General",
+      "cost_gp": 1050.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Hyena",
+      "name": "Hyena",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Kangaroo",
+      "name": "Kangaroo",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Leopard",
+      "name": "Leopard",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Mongoose",
+      "name": "Mongoose",
+      "category": "General",
+      "cost_gp": 4.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Monitor Lizard",
+      "name": "Monitor Lizard",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Osprey",
+      "name": "Osprey",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Poison Frog",
+      "name": "Poison Frog",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Porcupine",
+      "name": "Porcupine",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Snail Kite",
+      "name": "Snail Kite",
+      "category": "General",
+      "cost_gp": 18.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Snapping Turtle",
+      "name": "Snapping Turtle",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Thylacine",
+      "name": "Thylacine",
+      "category": "General",
+      "cost_gp": 18.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Toucan",
+      "name": "Toucan",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Vulture",
+      "name": "Vulture",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Wolf",
+      "name": "Wolf",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Wolverine",
+      "name": "Wolverine",
+      "category": "General",
+      "cost_gp": 125.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Circlet of Speaking",
+      "name": "Circlet of Speaking",
+      "category": "General",
+      "cost_gp": 4800.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Collar of Obediance",
+      "name": "Collar of Obediance",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Horseshoes of Sacred Silver",
+      "name": "Horseshoes of Sacred Silver",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Pull-Ring of Scent",
+      "name": "Pull-Ring of Scent",
+      "category": "General",
+      "cost_gp": 11000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Saddle of the Sky-River",
+      "name": "Saddle of the Sky-River",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Familiar Metamagic Rod (Lesser)",
+      "name": "Familiar Metamagic Rod (Lesser)",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Familiar Metamagic Rod",
+      "name": "Familiar Metamagic Rod",
+      "category": "General",
+      "cost_gp": 54000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Familiar Metamagic Rod (Greater)",
+      "name": "Familiar Metamagic Rod (Greater)",
+      "category": "General",
+      "cost_gp": 121500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Figurine of Wondrous Power (Glass Walrus)",
+      "name": "Figurine of Wondrous Power (Glass Walrus)",
+      "category": "General",
+      "cost_gp": 14000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Instant Muzzle",
+      "name": "Instant Muzzle",
+      "category": "General",
+      "cost_gp": 6500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Rod of Animal Training",
+      "name": "Rod of Animal Training",
+      "category": "General",
+      "cost_gp": 12300.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Tamer's Whip",
+      "name": "Tamer's Whip",
+      "category": "General",
+      "cost_gp": 11901.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "Special Quality ~ Combat-Trained ~ Animal",
+      "name": "Combat-Trained",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "ANAR",
+      "key": "COMBAT_TRAINED",
+      "name": "COMBAT_TRAINED",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

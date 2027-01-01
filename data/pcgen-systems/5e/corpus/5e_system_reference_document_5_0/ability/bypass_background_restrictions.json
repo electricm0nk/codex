@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Bypass Background Restrictions",
+    "name": "Bypass Background Restrictions",
+    "description": "Allows the PC to take any Background desired.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Rules"
+      },
+      {
+        "key": "DESC",
+        "value": "Allows the PC to take any Background desired."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities.lst",
+    "sha256": "d70d846e11d73d2aa5e5ec74bd831ff7faef32eaaf9a10829a44544c3de11bdb",
+    "line": 501,
+    "record_key": "Bypass Background Restrictions"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

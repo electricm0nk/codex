@@ -1,0 +1,43 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:30Z",
+  "data": {
+    "key": "Self-Realization Subdomain (Strength)",
+    "name": "Self-Realization Subdomain (Strength)",
+    "raw_tokens": [
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREDOMAIN:1,Self-Realization Subdomain (Strength)],[PREVARLT:StrengthDomain,1]],[!PREDOMAIN:1,Self-Realization Subdomain (Liberation)]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Core Domain ~ Self-Realization Subdomain (Liberation)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Self-Realization Subdomain (Strength)=1|Enlarge Person|Self-Realization Subdomain (Strength)=2|Bull's Strength|Self-Realization Subdomain (Strength)=3|Magic Vestment|Self-Realization Subdomain (Strength)=4|Paragon Surge (any race)|Self-Realization Subdomain (Strength)=5|Righteous Might|Self-Realization Subdomain (Strength)=6|Primal Scream|Self-Realization Subdomain (Strength)=7|Transformation|Self-Realization Subdomain (Strength)=8|Clenched Fist|Self-Realization Subdomain (Strength)=9|Crushing Hand"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/da_domains.lst",
+    "sha256": "0c242ba51790e129964f4169510f574efbaf738e72c56b4950eea1f18156d23e",
+    "line": 14,
+    "record_key": "Self-Realization Subdomain (Strength)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

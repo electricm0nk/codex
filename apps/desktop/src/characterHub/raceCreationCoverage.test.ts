@@ -383,9 +383,9 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
     chassis.length,
     30,
     'race chassis records on disk (18 -> 24: ARG contributed 0 chassis of its own until ' +
-      'SD-31-E6-F4-002, 2026-08-16, which added 6 -- Catfolk, Kitsune, Ratfolk, Strix, Suli, ' +
-      'Wayang; 24 -> 28: SD31-E6-F4-004, 2026-08-17, added 4 more -- Gillman, Nagaji, Vanara, ' +
-      'Vishkanya; 28 -> 30: SD31-E6-F4-007, 2026-08-17, added the last 2 -- Changeling, ' +
+      '2026-08-16, which added 6 -- Catfolk, Kitsune, Ratfolk, Strix, Suli, ' +
+      'Wayang; 24 -> 28: 2026-08-17, added 4 more -- Gillman, Nagaji, Vanara, ' +
+      'Vishkanya; 28 -> 30: 2026-08-17, added the last 2 -- Changeling, ' +
       'Samsaran, closing arg_races.lst\'s full 37-row playable-race roster -- this test only ' +
       'loads CRB/B1/ARG, so Bestiary 2/5\'s chassis stay out of its scope, but ARG\'s own is ' +
       'now real)',
@@ -394,21 +394,21 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
     loadTraits().length,
     605,
     'race trait records across all three books (CRB 76 + B1 108 + ARG 421; ARG 156 -> 201 by ' +
-      'SD-31 Epic 1-F2, 2026-08-15, 201 -> 259 by SD-31-E6-F4-002\'s own 6-race chassis batch, ' +
-      '259 -> 283 by SD-31-E6-F4-003\'s own 24-record alternate-trait batch for those same 6 ' +
-      'races, both 2026-08-16, 283 -> 321 by SD31-E6-F4-004\'s own 4-race chassis batch ' +
-      '(38 standard-tier records), 2026-08-17, 321 -> 332 by SD31-E6-F4-006\'s own 11-record ' +
-      'alternate-trait batch for the same 4 races, 2026-08-17, 332 -> 350 by SD31-E6-F4-007\'s ' +
-      'own 2-race chassis batch (18 standard-tier records: Changeling, Samsaran), 2026-08-17, ' +
+      'the 2026-08-15 race batch, 2026-08-15, 201 -> 259 by ARG\'s own 6-race chassis batch, ' +
+      '259 -> 283 by ARG\'s own 24-record alternate-trait batch for those same 6 ' +
+      'races, both 2026-08-16, 283 -> 321 by ARG\'s own 4-race chassis batch ' +
+      '(38 standard-tier records), 2026-08-17, 321 -> 332 by ARG\'s own 11-record ' +
+      'alternate-trait batch for the same 4 races, 2026-08-17, 332 -> 350 by ' +
+      'ARG\'s own 2-race chassis batch (18 standard-tier records: Changeling, Samsaran), 2026-08-17, ' +
       'closing arg_races.lst\'s full 37-row playable-race roster -- this test only loads ' +
       'CRB/B1/ARG, so Bestiary 2/5\'s new chassis is out of its scope, but ARG\'s own growth ' +
       'still moves this total; 350 -> 414 by the Core Essentials removal, 2026-08-18 ' +
-      '(SD31-CE-COMPANION-001, decisions.md 9): Aasimar\'s and Tiefling\'s 64 heritage records ' +
+      ' (decisions.md 9): Aasimar\'s and Tiefling\'s 64 heritage records ' +
       '-- 16 selectable heritages plus the 48 replacement rows they grant -- re-filed here from ' +
       'data/corpus/core_essentials/race_trait/, which this test never loaded; 414 -> 421 by ' +
-      'SD-32 card-11 T2b lane, 2026-08-23 (decisions.md 16 item 2): the 7 ' +
+      'The 7 ' +
       '`Human ~ Adoptive Parentage` CHOOSE-pool members, Drow/Dwarf/Elf/Gnome/Grippli/' +
-      'Halfling/Orc; 596 -> 605 by SD-34 AT-34-E3-001\'s race_trait_absent_from_race_traits ' +
+      'Halfling/Orc; 596 -> 605 by the AT-34-E3-001 race_trait_absent_from_race_traits ' +
       'mechanism, 2026-08-27 (`ae25d75d7d`): 9 new core_rulebook rows -- 7 ' +
       '`Adopted Race ~ <Race>` selectors (Dwarf/Elf/Gnome/Half-Elf/Half-Orc/Halfling/Human) ' +
       'plus 2 `Human Ethnicity ~ None`/`~ Unknown` placeholder rows, a fifth row shape the ' +
@@ -416,7 +416,7 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
   );
   const standard = loadStandardTraits();
   assertEqual(standard.length, 184, 'standard racial trait records (CRB 76 + B1 108; CRB 67 -> 76 by ' +
-    'SD-34 AT-34-E3-001\'s race_trait_absent_from_race_traits mechanism, 2026-08-27 (`ae25d75d7d`), ' +
+    'the AT-34-E3-001 race_trait_absent_from_race_traits mechanism, 2026-08-27 (`ae25d75d7d`), ' +
     'see loadTraits() assertion above for the 9-record breakdown)');
   const defaults = standard.filter((t) => t.is_racial_default);
   // 173, not 184: eleven standard-tier records carry no `<Race> Racial
@@ -451,9 +451,9 @@ function verifiesTheRecordsAreReallyOnDiskAndCarryThirtyRaces() {
   assertEqual(
     argDefaults.length,
     114,
-    "ARG's own 6-race batch (SD-31-E6-F4-002) contributes 58 racial defaults, plus " +
-      "SD31-E6-F4-004's 4-race follow-on batch (Gillman, Nagaji, Vanara, Vishkanya) " +
-      "contributes 38 more, plus SD31-E6-F4-007's 2-race follow-on batch (Changeling, " +
+    "ARG's own 6-race batch contributes 58 racial defaults, plus " +
+      "4-race follow-on batch (Gillman, Nagaji, Vanara, Vishkanya) " +
+      "contributes 38 more, plus 2-race follow-on batch (Changeling, " +
       "Samsaran, closing arg_races.lst's full 37-row playable-race roster) contributes " +
       "18 more (114 total), each with its own real default builds",
   );

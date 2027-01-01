@@ -1,0 +1,8 @@
+thread 'print::blocks::print_pf_blocks::print_pf_blocks_a_grants_note_prints_on_the_math_row_of_the_number_it_changed' (2872508) panicked at src/print/blocks/print_pf_blocks.rs:4089:5:
+5 of 6 targets do not print the note: [
+    "pool count: no math row `Chosen Abilities · Traits picks` prints the note",
+    "skill points: no math row `Class Features · Chassis: Skill Points` prints the note",
+    "hit points: no math row `Hit Points · Max` prints the note",
+    "ability score: no math row `Abilities · Strength` prints the note",
+    "spells known: no math row `Spells · Level 1` prints the note",
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1533 filtered out; finished in 71.23s

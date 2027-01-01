@@ -62,7 +62,7 @@
         "value": "This ring continually allows the wearer to leap about, providing a +5 competence bonus on all his Acrobatics checks made to make high or long jumps."
       }
     ],
-    "weight_lbs": null
+    "weight_lbs": 0.0
   },
   "ingested_at": "2026-08-03T17:42:22Z",
   "license": "OGL",

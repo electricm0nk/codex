@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 12.0,
+    "description": "Contains: backpack, bedroll, belt pouch, clay mug, dagger, 2 fishhooks, flint and steel, sewing needle, signal whistle, 50 feet of string, 50 feet of thread, a waterskin, 7 days trail rations, whetstone.",
+    "key": "Pathfinder's Kit (Small)",
+    "name": "Pathfinder's Kit (Small)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "WT",
+        "value": "7.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "Contains: backpack, bedroll, belt pouch, clay mug, dagger, 2 fishhooks, flint and steel, sewing needle, signal whistle, 50 feet of string, 50 feet of thread, a waterskin, 7 days trail rations, whetstone."
+      }
+    ],
+    "weight_lbs": 7.5
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Pathfinder's Kit (Small)",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

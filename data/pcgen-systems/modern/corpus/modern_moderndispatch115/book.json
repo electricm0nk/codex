@@ -1,0 +1,81 @@
+{
+  "campaign": "Modern Dispatch - #115 - Airborne Legionnaire",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [],
+    "not_ingested": {},
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115_class.lst",
+      "modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115_feat.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_moderndispatch115",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 10,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115.pcc",
+  "rows": {
+    "mod_rows_as_records": 9,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "moderndispatch115_class.lst:10",
+        "moderndispatch115_class.lst:11",
+        "moderndispatch115_class.lst:12",
+        "moderndispatch115_class.lst:13",
+        "moderndispatch115_class.lst:14",
+        "moderndispatch115_class.lst:15",
+        "moderndispatch115_class.lst:16",
+        "moderndispatch115_class.lst:17",
+        "moderndispatch115_class.lst:18",
+        "moderndispatch115_class.lst:19"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "moderndispatch115_class.lst:7",
+        "moderndispatch115_class.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 22
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/modern_dispatch/115_airborne_legionnaire/moderndispatch115.pcc"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_moderndispatch115 -path '*_mod/*.json' | wc -l",
+      "what": "9 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "moderndispatch115_feat.lst"
+    }
+  ]
+}

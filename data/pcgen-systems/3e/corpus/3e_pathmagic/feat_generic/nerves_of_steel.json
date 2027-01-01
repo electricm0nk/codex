@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Nerves of Steel",
+    "name": "Nerves of Steel",
+    "description": "It is difficult to break your concentration.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Concentration=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CON=16"
+      },
+      {
+        "key": "DESC",
+        "value": "It is difficult to break your concentration."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_feats.lst",
+    "sha256": "9a18e109446c0850ab413b9a6e58bceddd6582bdc78c0cdeea14071cc2b4b0c1",
+    "line": 29,
+    "record_key": "Nerves of Steel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

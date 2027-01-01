@@ -1,0 +1,71 @@
+{
+ "card": "E4.10",
+ "lens": "refute-damage",
+ "round": "after fix round 2",
+ "read_sha": {
+  "tranche-47": "bcf74d363d1f3817b7b03ab818bac034183a8cc9",
+  "stc47/e4.10": "f64cef73c04a59a67973a428b0b81426484a9ef6",
+  "merge_tree": "d9e12807bdc593fb1b1721bc1a3cd7b3c2438dd7",
+  "oracle_pin": "7f818006e371188e5717fd18d74d18a420747fc6"
+ },
+ "refuted": false,
+ "points": [],
+ "checked_and_held": [
+  {
+   "claim": "fix round 2 changed no code",
+   "evidence": "3 files: retro jsonl, receipt, named-files.tsv (+1 row)",
+   "command": "git diff --stat 63ddb71cf9 f64cef73c0"
+  },
+  {
+   "claim": "the converter reads the same 38 book folders as before",
+   "evidence": "25 children of the roleplaying_game subtree at the pin == the 25 roleplaying_game rows of BOOK_DIRS; plus 13 former EXTRA_BOOK_DIRS = 38; build-stage fingerprint-before == fingerprint-after (38 231bc02d5c...)",
+   "command": "ls -d $PCGEN_CORPUS_ROOT/pathfinder/paizo/roleplaying_game/*/ | basename | sort | diff - <BOOK_DIRS roleplaying_game ids> -> SAME; cat $HAND/logs/fingerprint-{before,after}.txt"
+  },
+  {
+   "claim": "supersession gate's book map is unchanged",
+   "evidence": "old FileFinder.BOOK_DIRS dict (38 rows) equals new table rows in content and order",
+   "command": "awk extract of git show origin/tranche-47:scripts/supersession_register_gate.py vs system_books.rs BOOK_DIRS -> diff empty"
+  },
+  {
+   "claim": "no other consumer of the removed EXTRA_BOOK_DIRS const",
+   "evidence": "only references left are comments (archived test, ground_truth_evidence_guard.py); desktop crate names neither; FileFinder.BOOK_DIRS consumers (book_census, class_spell_census, producer) get the same dict",
+   "command": "git grep -n EXTRA_BOOK_DIRS origin/stc47/e4.10 -- ':!docs'"
+  },
+  {
+   "claim": "the required added-inventory file reaches no other runtime path",
+   "evidence": "read_inventory callers are inventory_source_rows and load_population in codex-ingest only; desktop src-tauri calls neither; added json books=0 units=0, producer --check OK",
+   "command": "git grep -n 'read_inventory(' origin/stc47/e4.10 -- crates apps src; python3 scripts/book_inventory_producer.py --repo <merge archive> --check -> OK books=0"
+  },
+  {
+   "claim": "licence-doc addenda break no parser",
+   "evidence": "sf_license_registry reads only lines starting '| `starfinder/'; the new row starts '| Player Companion line'; other referrers only cite the file in comments/JSON text",
+   "command": "git grep -ln license-matrix.md origin/stc47/e4.10 -- crates src apps scripts tests"
+  },
+  {
+   "claim": "merges clean with the moved tranche and suites pass at the merge",
+   "evidence": "merge-tree clean (d9e12807bd); onboarding_check 8 OK, inventory_producer 9 OK, supersession_register_gate 18 OK, book_census 4 OK, class_spell_census 10 OK, census_independent 28 OK; supersession gate 116 objects OK; test_inventory check 1376=1376; package_name_guard PASS exit 0",
+   "command": "git archive <merge tree> to $HAND/refute-damage/r3-merge; python3 -m unittest scripts/tests/<each>.py; git-reading gates via GIT_INDEX_FILE read-tree"
+  },
+  {
+   "claim": "no test weakened, no stub",
+   "evidence": "only removed asserts are the two EXTRA_BOOK_DIRS asserts, replaced by stronger table asserts (38 rows, sorted, 13 outside, other systems empty) and a new corpus-drift test; the only added 'pass' is an Exception subclass body",
+   "command": "git diff origin/tranche-47...origin/stc47/e4.10 -- '*.py' '*.rs' | awk '/^-.*(assert|#\\[test\\]|def test_)/'"
+  },
+  {
+   "claim": "no guarded name in the net diff",
+   "evidence": "5911 lines, 0 hits",
+   "command": "git diff origin/tranche-47...origin/stc47/e4.10 | python3 scripts/name_term_guard.py --scan-stdin --token-shapes"
+  },
+  {
+   "claim": "codex-ingest suite green at build",
+   "evidence": "177 result lines, 0 FAILED, 1863 passed; the new corpus test ran (ok), did not skip",
+   "command": "awk over $HAND/logs/test-codex-ingest.log"
+  }
+ ],
+ "not_covered": [
+  "no cargo run in this stage (forbidden): codex-ingest/clippy results read from build logs at 50aa4deb8c; later commits touched no .rs",
+  "root and desktop cargo test not re-run; desktop's dependency on codex-ingest checked by grep only",
+  "verify.sh full (non-quick) not run",
+  "agreement and folder equality hold at oracle pin 7f818006e3 only"
+ ]
+}

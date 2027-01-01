@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Tainted Sorcerer ~ Blood Component",
+    "name": "Blood Component",
+    "description": "A tainted sorcerer must use blood in place of any spell's material component (if the spell has no material component, ignore this cost). She has two choices for a source of blood: herself or someone else. If she uses her own blood, the minor knife cut to draw the requisite blood is a free action that becomes a normal part of casting the spell. Using this ability deals 1 point of damage to the tainted sorcerer, but the character does not need to make a Concentration check to successfully cast the spell, despite the wound. Substituting blood for a costly material component requires drawing a greater amount of blood. A tainted sorcerer deals more damage to herself when drawing a large amount of blood, as shown on the table below. Also, when using blood to replace a costly component in this way, the tainted sorcerer must make a Concentration check (DC 10 + damage taken + spell level) to successfully cast the spell. If the tainted sorcerer draws someone else's blood to use as a material component, the rules given above generally apply. If the source of blood is willing (or helpless) and is adjacent to the tainted sorcerer, she can make a minor knife cut to obtain a small amount of blood as a free action during the casting of the spell. (If the source is not willing or helpless and not adjacent, how long it takes to draw blood depends entirely on the circumstances.) No single source of blood can be used to replace a costly material component unless the character or creature's current hit point total is high enough to absorb all the damage without falling below -10. For example, the blood of an orc with 6 hit points remaining is not sufficient to replace a component that costs 301 gp or more, because the orc cannot take the necessary 17 points of damage before it is dead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tainted Sorcerer ~ Blood Component"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Tainted SorcererClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A tainted sorcerer must use blood in place of any spell's material component (if the spell has no material component, ignore this cost). She has two choices for a source of blood: herself or someone else. If she uses her own blood, the minor knife cut to draw the requisite blood is a free action that becomes a normal part of casting the spell. Using this ability deals 1 point of damage to the tainted sorcerer, but the character does not need to make a Concentration check to successfully cast the spell, despite the wound. Substituting blood for a costly material component requires drawing a greater amount of blood. A tainted sorcerer deals more damage to herself when drawing a large amount of blood, as shown on the table below. Also, when using blood to replace a costly component in this way, the tainted sorcerer must make a Concentration check (DC 10 + damage taken + spell level) to successfully cast the spell. If the tainted sorcerer draws someone else's blood to use as a material component, the rules given above generally apply. If the source of blood is willing (or helpless) and is adjacent to the tainted sorcerer, she can make a minor knife cut to obtain a small amount of blood as a free action during the casting of the spell. (If the source is not willing or helpless and not adjacent, how long it takes to draw blood depends entirely on the circumstances.) No single source of blood can be used to replace a costly material component unless the character or creature's current hit point total is high enough to absorb all the damage without falling below -10. For example, the blood of an orc with 6 hit points remaining is not sufficient to replace a component that costs 301 gp or more, because the orc cannot take the necessary 17 points of damage before it is dead."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 391,
+    "record_key": "Tainted Sorcerer ~ Blood Component"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Gives +2 on attack rolls, saves, skill checks.",
     "key": "Wand of Heroism",
-    "name": "Wand",
+    "name": "Wand of Heroism",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ooze Traits",
+    "name": "Ooze Traits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TraitAbility"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OozeObjectAcidDamageAmount|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "OozeHasObjectAcidDamage|0"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Ooze"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ooze Shared ~ Blindsight"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|OozeObjectAcidDamageAmount|10+(HD/2)+CON"
+      },
+      {
+        "key": "VISION",
+        "value": "Blind"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "TypesSubtypesAbilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 307,
+    "record_key": "Ooze Traits"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

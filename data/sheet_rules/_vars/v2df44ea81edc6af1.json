@@ -1,0 +1,1 @@
+{"var":"v2df44ea81edc6af1","label":"Boost Steed Bonus","declared_by":["ultimate_psionics:ability:forgesteed_rider_boost_steed"],"contributions":[{"rule_id":"ultimate_psionics:ability:forgesteed_rider_boost_steed","expr":{"Mul":[{"Const":2},{"Floor":{"Div":[{"Sum":[{"Var":"v92fd06113d454d82"},{"Const":4}]},{"Const":6}]}}]},"when":"Always"}],"provenance":{}}

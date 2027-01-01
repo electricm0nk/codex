@@ -1,0 +1,310 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Chosen of Ba en Aset",
+    "name": "Chosen of Ba en Aset",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27-29"
+      },
+      {
+        "key": "ATTACKCYCLE",
+        "value": "UAB|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 60,
+        "head": "CLASS:Chosen of Ba en Aset",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Power Attack,Cleave"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG,CN"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Artathi"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "CLASS:Chosen of Ba en Aset",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Jump|Knowledge (Religion)|Listen|Move Silently|TYPE=Profession|Ride|Swim|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Heavy)|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light)|PREVARLT:CL,2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Evasion"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Improved Unarmed Strike"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot)|PREVARLT:CL,3"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Detect Evil"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Stunning Fist"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1,1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight)|PREVARLT:CL,4"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Aura of Courage"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball)|PREVARLT:CL,5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Grace"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis)|PREVARLT:CL,6"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Purity of Body"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis/Improved Invisibility)|PREVARLT:CL,7"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|VIRTUAL|Improved Trip"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d2,1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis/Improved Invisibility/Lesser Geas)|PREVARLT:CL,8"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Wholeness of Body"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis/Improved Invisibility/Lesser Geas/Wall of Force)|PREVARLT:CL,9"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Improved Evasion"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis/Improved Invisibility/Lesser Geas/Wall of Force/Dismissal)|PREVARLT:CL,10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diamond Body"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "UDAM",
+            "value": "1d3,1d4,1d6,1d8,1d10,1d12,2d8,2d10,2d12"
+          },
+          {
+            "key": "SAB",
+            "value": "Mystic Discipline (Light/Fleetness of Foot/Daylight/Fireball/Telekinesis/Improved Invisibility/Lesser Geas/Wall of Force/Dismissal/Antimagic Field)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Diamond Soul"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesclasses.lst",
+    "sha256": "7b85d17b79357639ace9a6669a9942c746ed5cdf83c8091f3e3287c78fcd8363",
+    "line": 58,
+    "record_key": "Chosen of Ba en Aset"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:35Z",
+  "data": {
+    "key": "Focused Aberration Expertise (Fortitude)",
+    "category": "Combat",
+    "name": "Focused Aberration Expertise (Fortitude)",
+    "description": "You hold strong against aberrations. Choose either Fortitude saves against transformation effects (including transmutation spells and spell-like abilities) or Will saves against mind-affecting effects. You gain a bonus on the selected saving throw equal to half your favored enemy (aberration) bonus. Against aberrations' spells and abilities, you gain this bonus on Fortitude saves against transmutation effects and on Will saves against mind-affecting effects.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Favored Enemy ~ Aberration",
+      "!PREABILITY:1,CATEGORY=FEAT,Focused Aberration Expertise (Will)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_feats.lst",
+    "sha256": "d53f15d515248e36d82b0213a832a1a791506f478f2c5985ad573942b076e2fc",
+    "line": 12,
+    "record_key": "Focused Aberration Expertise (Fortitude)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

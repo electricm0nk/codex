@@ -1,0 +1,25 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/QADIRA_GATEWAY_TO_THE_EAST_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Mounted Blade",
+      "category": "General",
+      "name": "Mounted Blade",
+      "description": "When you use the Ride-By Attack feat, if your attack hits, you may also make an attack against a target adjacent to your original target. This additional attack has a -5 penalty to the attack roll. You may use this feat whether riding a mount or using a flying item such as a broom of flying or carpet of flying."
+    },
+    {
+      "key": "Dervish Dance",
+      "category": "Combat",
+      "name": "Dervish Dance",
+      "description": "When wielding a scimitar with one hand, you can use your Dexterity modifier instead of your Strength modifier on melee attack and damage rolls. You treat the scimitar as a one-handed piercing weapon for all feats and class abilities that require such a weapon (such as a duelist's precise strike ability). The scimitar must be for a creature of your size. You cannot use this feat if you are carrying a weapon or shield in your off hand."
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Greater Invocation VI",
+    "name": "Greater Invocation VI",
+    "description": "Produces a variety of lesser effects within a particular field.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=6"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, F (a symbol appropriate to the entity invoked, normally costing about 100 GP)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Special"
+      },
+      {
+        "key": "DURATION",
+        "value": "Special"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Special, albeit always against the level of the invocation used"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Special (varies with effect)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - The Practical Enchanter Spell Access"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.176"
+      },
+      {
+        "key": "DESC",
+        "value": "Produces a variety of lesser effects within a particular field."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 576,
+    "record_key": "Greater Invocation VI"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:27:56Z",
+  "data": {
+    "key": "Rod (Hunter Might)",
+    "name": "Rod (Hunter Might)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rod of [NAME]"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Rod.Weapon.Martial.Ranged.Standard.Piercing.Container.Projectile.Bow.Longbow.Composite"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Arrow=1"
+      },
+      {
+        "key": "COST",
+        "value": "51700"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Longbow (Composite)"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKW.PLUS2W.WOOD"
+      },
+      {
+        "key": "MODS",
+        "value": "REQUIRED"
+      },
+      {
+        "key": "RANGE",
+        "value": "110"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Arcane Archer ~ Seeker Arrow"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=ATWILL|Darkvision|Detect Animals or Plants|Detect Snares and Pits"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|Hold Person|Shield|True Strike"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SeekerArrow|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|min(STR,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/arcane_archer/arcanearcher_equip.lst",
+    "sha256": "194294e0257cc0185bbef4553dcb15206b9045723a868c63c24e2977e579934b",
+    "line": 24,
+    "record_key": "Rod (Hunter Might)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,265 @@
+{
+  "campaign": "RPGObjects - Darwin's World - World Rules",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "3e/wizards_of_the_coast/srd/basics/srd__align.lst",
+      "3e/wizards_of_the_coast/srd/basics/srd__datacontrols.lst",
+      "3e/wizards_of_the_coast/srd/basics/srd__saves.lst",
+      "3e/wizards_of_the_coast/srd/basics/srd__stats.lst"
+    ],
+    "not_enumerated": [
+      "worldrulesbiosettings.lst",
+      "worldrulesweapprofs.lst",
+      "wr_abilitycategories.lst",
+      "wr_profs_armor.lst",
+      "wr_profs_shield.lst"
+    ],
+    "not_ingested": {
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesbiosettings.lst": {
+        "rows": 4,
+        "tag": "BIOSET"
+      },
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesweapprofs.lst": {
+        "rows": 95,
+        "tag": "WEAPONPROF"
+      },
+      "3e/rpg_objects/darwins_world/world_rules/wr_abilitycategories.lst": {
+        "rows": 23,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/rpg_objects/darwins_world/world_rules/wr_profs_armor.lst": {
+        "rows": 6,
+        "tag": "ARMORPROF"
+      },
+      "3e/rpg_objects/darwins_world/world_rules/wr_profs_shield.lst": {
+        "rows": 4,
+        "tag": "SHIELDPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/rpg_objects/darwins_world/world_rules/wr_abilitycategories.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_equipmods.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_feats_srd.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_profs_armor.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_profs_shield.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_skills_srd.lst",
+      "3e/rpg_objects/darwins_world/world_rules/wr_templates_srd.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesbiosettings.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesclasses.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequip.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequiparmorshields.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequipcoins.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapammo.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapmelee.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesequipweapranged.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesfeats.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldruleslanguage.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesraces.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesskills.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulestemplates.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulestemplatesmutations.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulestemplatesdefects.lst",
+      "3e/rpg_objects/darwins_world/world_rules/worldrulesweapprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_worldrules",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 260,
+      "pcgen": 260
+    },
+    "class": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 385,
+      "pcgen": 385
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 31,
+      "pcgen": 31
+    },
+    "feat": {
+      "excluded": {},
+      "held": 81,
+      "pcgen": 81
+    },
+    "language": {
+      "excluded": {},
+      "held": 5,
+      "pcgen": 5
+    },
+    "race": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "skill": {
+      "excluded": {},
+      "held": 105,
+      "pcgen": 105
+    },
+    "template": {
+      "excluded": {},
+      "held": 152,
+      "pcgen": 152
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 9,
+    "pi_review": "not needed",
+    "records_processed": 1028,
+    "records_redacted": 27,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "RPGObjects - Darwin's World - Complete World Rules",
+      "path": "3e/rpg_objects/darwins_world/darwinworld.pcc",
+      "status": "campaign:3e_darwinworld"
+    },
+    {
+      "campaign": "RPGObjects - Darwin's World - World Rules",
+      "path": "3e/rpg_objects/darwins_world/world_rules/worldrules.pcc",
+      "status": "held:3e_worldrules"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/rpg_objects/darwins_world/world_rules/worldrules.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 173,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "worldrulesclasses.lst:100",
+        "worldrulesclasses.lst:101",
+        "worldrulesclasses.lst:102",
+        "worldrulesclasses.lst:103",
+        "worldrulesclasses.lst:104",
+        "worldrulesclasses.lst:105",
+        "worldrulesclasses.lst:106",
+        "worldrulesclasses.lst:16",
+        "worldrulesclasses.lst:17",
+        "worldrulesclasses.lst:18",
+        "worldrulesclasses.lst:20",
+        "worldrulesclasses.lst:21",
+        "worldrulesclasses.lst:22",
+        "worldrulesclasses.lst:23",
+        "worldrulesclasses.lst:24",
+        "worldrulesclasses.lst:25",
+        "worldrulesclasses.lst:26",
+        "worldrulesclasses.lst:27",
+        "worldrulesclasses.lst:28",
+        "worldrulesclasses.lst:29",
+        "worldrulesclasses.lst:30",
+        "worldrulesclasses.lst:31",
+        "worldrulesclasses.lst:39",
+        "worldrulesclasses.lst:40",
+        "worldrulesclasses.lst:42",
+        "worldrulesclasses.lst:43",
+        "worldrulesclasses.lst:44",
+        "worldrulesclasses.lst:45",
+        "worldrulesclasses.lst:46",
+        "worldrulesclasses.lst:47",
+        "worldrulesclasses.lst:48",
+        "worldrulesclasses.lst:49",
+        "worldrulesclasses.lst:50",
+        "worldrulesclasses.lst:51",
+        "worldrulesclasses.lst:52",
+        "worldrulesclasses.lst:53",
+        "worldrulesclasses.lst:54",
+        "worldrulesclasses.lst:62",
+        "worldrulesclasses.lst:63",
+        "worldrulesclasses.lst:65",
+        "worldrulesclasses.lst:66",
+        "worldrulesclasses.lst:67",
+        "worldrulesclasses.lst:68",
+        "worldrulesclasses.lst:69",
+        "worldrulesclasses.lst:75",
+        "worldrulesclasses.lst:77",
+        "worldrulesclasses.lst:78",
+        "worldrulesclasses.lst:79",
+        "worldrulesclasses.lst:80",
+        "worldrulesclasses.lst:81",
+        "worldrulesclasses.lst:82",
+        "worldrulesclasses.lst:83",
+        "worldrulesclasses.lst:84",
+        "worldrulesclasses.lst:85",
+        "worldrulesclasses.lst:86",
+        "worldrulesclasses.lst:87",
+        "worldrulesclasses.lst:93",
+        "worldrulesclasses.lst:94",
+        "worldrulesclasses.lst:95",
+        "worldrulesclasses.lst:97",
+        "worldrulesclasses.lst:98",
+        "worldrulesclasses.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "worldrulesclasses.lst:15",
+        "worldrulesclasses.lst:36",
+        "worldrulesclasses.lst:38",
+        "worldrulesclasses.lst:59",
+        "worldrulesclasses.lst:61",
+        "worldrulesclasses.lst:74",
+        "worldrulesclasses.lst:92"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 1270
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/worldrules.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "3e/rpg_objects/darwins_world/world_rules/worldrules.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/wr_abilitycategories.lst\"",
+      "what": "23 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/world_rules/wr_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/wr_profs_armor.lst\"",
+      "what": "6 row(s) of 1 ARMORPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/world_rules/wr_profs_armor.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/worldrulesbiosettings.lst\"",
+      "what": "4 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/world_rules/worldrulesbiosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/wr_profs_shield.lst\"",
+      "what": "4 row(s) of 1 SHIELDPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/world_rules/wr_profs_shield.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/rpg_objects/darwins_world/world_rules/worldrulesweapprofs.lst\"",
+      "what": "95 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/rpg_objects/darwins_world/world_rules/worldrulesweapprofs.lst"
+    }
+  ]
+}

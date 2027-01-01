@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Extra HD 6",
+    "name": "Extra HD 6",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "6"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|x"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 371,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L1"
+          }
+        ]
+      },
+      {
+        "line": 372,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L2"
+          }
+        ]
+      },
+      {
+        "line": 373,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L3"
+          }
+        ]
+      },
+      {
+        "line": 374,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L4"
+          }
+        ]
+      },
+      {
+        "line": 375,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L5"
+          }
+        ]
+      },
+      {
+        "line": 376,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "DONOTADD",
+            "value": "SKILLPOINTS"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HD6L6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_class.lst",
+    "sha256": "1f1c679cb9451b0730f8a154d25eefdd335a0d0addc15407ebe52e8a74524f7e",
+    "line": 370,
+    "record_key": "Extra HD 6"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

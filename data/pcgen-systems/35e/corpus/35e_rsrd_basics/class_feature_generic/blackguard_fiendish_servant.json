@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Blackguard ~ Fiendish Servant",
+    "name": "Fiendish Servant",
+    "description": "Upon or after reaching 5th level, a blackguard can call a fiendish bat, cat, dire rat, horse, pony, raven, or toad to serve him. The blackguard's servant further gains HD and special abilities based on the blackguard's character level (see the table below). A blackguard may have only one fiendish servant at a time. Should the blackguard's servant die, he may call for another one after a year and a day. The new fiendish servant has all the accumulated abilities due a servant of the blackguard's current level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blackguard ~ Fiendish Servant"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BlackguardClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FiendishServantLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Upon or after reaching 5th level, a blackguard can call a fiendish bat, cat, dire rat, horse, pony, raven, or toad to serve him. The blackguard's servant further gains HD and special abilities based on the blackguard's character level (see the table below). A blackguard may have only one fiendish servant at a time. Should the blackguard's servant die, he may call for another one after a year and a day. The new fiendish servant has all the accumulated abilities due a servant of the blackguard's current level."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FiendishServantLVL|BlackguardLVL"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Fiendish Servant|Companion ~ Dire Animal (Dire Rat)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 682,
+    "record_key": "Blackguard ~ Fiendish Servant"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

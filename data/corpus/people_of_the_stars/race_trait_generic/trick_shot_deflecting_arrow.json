@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Trick Shot ~ Deflecting Arrow",
+    "name": "Deflecting Arrow",
+    "description": "At 3rd level, as an immediate action that doesn't provoke attacks of opportunity, a Bow Nomad can deflect a single ranged attack. This ability functions as the Deflect Arrows feat, except the Bow Nomad need not have a hand free and can deflect an attack targeting any creature within 30 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trick Shot ~ Deflecting Arrow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bow Nomad 4 ~ Trick Shot 1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 3rd level, as an immediate action that doesn't provoke attacks of opportunity, a Bow Nomad can deflect a single ranged attack. This ability functions as the Deflect Arrows feat, except the Bow Nomad need not have a hand free and can deflect an attack targeting any creature within 30 feet."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 128,
+    "record_key": "Trick Shot ~ Deflecting Arrow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Starship Mobility",
+    "name": "Starship Mobility",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Starship Mobility",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "StarshipDesigner.StarshipTestPilot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/starship_construction_manual/starshipconstruction_feats_mods.lst",
+    "sha256": "74e270b3c1555273fc6ff2c671cb218ff6b896a88cb8facb58e7e931172695e2",
+    "line": 21,
+    "record_key": "CATEGORY=FEAT|Starship Mobility.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

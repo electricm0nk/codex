@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Trait ~ Suspicious",
+    "name": "Suspicious",
+    "description": "You are naturally suspicious of everyone and everything. While this trait makes you hard to fool, it makes others slightly less likely to agree with you or find you threatening.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Suspicious"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Trait"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Traits.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "You are naturally suspicious of everyone and everything. While this trait makes you hard to fool, it makes others slightly less likely to agree with you or find you threatening."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Sense Motive|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Intimidate|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "You gain a +1 bonus on Sense Motive checks. Drawback - You take a -1 penalty on Diplomacy checks and Intimidate checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 311,
+    "record_key": "Trait ~ Suspicious"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

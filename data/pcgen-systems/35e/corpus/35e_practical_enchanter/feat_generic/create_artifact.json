@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Create Artifact",
+    "name": "Create Artifact",
+    "description": "You may create magical items the old-fashioned way, with bizarre mystic ingredients, strange rituals, and guesswork. While very powerful, and supremely flexible, this is laborious, dangerous, and unreliable, which is why modern methods supplanted it. Occasional adventurers, whether in search of supreme power, or simply because they prefer the quests and mysticism of such creations to spending time and effort to learn modern methods, still study such antiquities.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MIN=5"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=8,Knowledge (Religion)=8"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "2,INT=14,CON=14"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "ability to cast spells of level five or above"
+      },
+      {
+        "key": "DESC",
+        "value": "You may create magical items the old-fashioned way, with bizarre mystic ingredients, strange rituals, and guesswork. While very powerful, and supremely flexible, this is laborious, dangerous, and unreliable, which is why modern methods supplanted it. Occasional adventurers, whether in search of supreme power, or simply because they prefer the quests and mysticism of such creations to spending time and effort to learn modern methods, still study such antiquities."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.129"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_feats.lst",
+    "sha256": "d34be78e8406e77cb0a00c549c4a6d781614369e699b279bbb564ec54943e89a",
+    "line": 14,
+    "record_key": "Create Artifact"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

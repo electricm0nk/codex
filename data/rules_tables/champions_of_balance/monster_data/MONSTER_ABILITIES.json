@@ -1,0 +1,33 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "champions_of_balance/monster_data/MONSTER_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "champions_of_balance",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Counterpoised Creature ~ Smite Bias",
+      "name": "Smite Bias",
+      "facet": "SpecialAttack",
+      "delivery": "Supernatural",
+      "traits": [],
+      "description": "%1/day as a swift action. Add +%2 to attack rolls and +%3 damage bonus against non-neutral foes; smite persists until target is dead or the counterpoised creature rests.",
+      "description_variables": [
+        "SmiteBiasTimes",
+        "SmiteBiasAttackBonus",
+        "SmiteBiasDamageBonus"
+      ],
+      "source_page": "p.33",
+      "owners": [],
+      "source_file": "cob_abilities_race",
+      "source_line": 8,
+      "codex_generated_name": false,
+      "rename_reason": null,
+      "rename_coordinate": null
+    }
+  ]
+}

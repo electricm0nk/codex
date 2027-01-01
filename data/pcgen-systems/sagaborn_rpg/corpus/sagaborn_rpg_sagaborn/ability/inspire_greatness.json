@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bard ~ Inspire Greatness",
+    "name": "Inspire Greatness",
+    "description": "A bard can use music or poetics to inspire greatness in himself or a single willing ally within 30', granting him or her extra fighting capability. To inspire greatness, a bard must sing and an ally must hear him sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. A creature inspired with greatness gains 12 bonus Hit Points, a +2 bonus on attack rolls, and a +1 bonus on Fortitude saves. Inspire Greatness is a mind-affecting ability.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard ~ Inspire Greatness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Bard Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard can use music or poetics to inspire greatness in himself or a single willing ally within 30', granting him or her extra fighting capability. To inspire greatness, a bard must sing and an ally must hear him sing. The effect lasts for as long as the ally hears the bard sing and for 5 rounds thereafter. A creature inspired with greatness gains 12 bonus Hit Points, a +2 bonus on attack rolls, and a +1 bonus on Fortitude saves. Inspire Greatness is a mind-affecting ability."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 195,
+    "record_key": "Bard ~ Inspire Greatness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

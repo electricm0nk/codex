@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Smoke Subschool ~ Smokesight",
+    "name": "Smokesight",
+    "class": "Smoke Subschool",
+    "description": "You can see normally through natural fog and smoke, as well as any fog and smoke that you (but not others) magically create. %1 times per day, you can touch another creature as a standard action to grant it this vision for 1 hour.|3+INT",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smoke Subschool ~ Smokesight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WizardClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see normally through natural fog and smoke, as well as any fog and smoke that you (but not others) magically create. %1 times per day, you can touch another creature as a standard action to grant it this vision for 1 hour.|3+INT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower1,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 325,
+    "record_key": "Smoke Subschool ~ Smokesight"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

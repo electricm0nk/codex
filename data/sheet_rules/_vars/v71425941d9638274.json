@@ -1,0 +1,1 @@
+{"var":"v71425941d9638274","label":"Kracken Caller Wild Shape Times","declared_by":["dirty_tactics_toolbox:class_feature:kracken_caller_wild_shape"],"contributions":[{"rule_id":"dirty_tactics_toolbox:class_feature:kracken_caller_wild_shape_times","expr":{"Var":"v5f04656217ca53a4"},"when":"Always"}],"provenance":{}}

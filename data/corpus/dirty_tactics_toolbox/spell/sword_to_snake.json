@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Sword to Snake",
+    "school": "Transmutation",
+    "level": 4,
+    "description": "The target item changes slightly to resemble a cross between its original form and that of a venomous animal. If cast on a held item, the wielder adds his Will save bonus to the saving throw. You must be able to see the item to cast this spell on it. The item retains all its properties, but whenever a creature picks up, attacks with, activates, or otherwise manipulates the item , it animates and bites the creature. The attack is resolved before the action that triggered it. This spell otherwise does not affect the creature's ability to use the item. If the item is a nonmagical weapon, it has an attack bonus equal to your caster level plus your spellcasting ability score modifier, and its attack deals 1d4 points of piercing damage. If the target item is a magic weapon, it retains any magical qualities, and its enhancement bonus is still added to both the attack roll and the damage roll. A creature that takes damage from the bite is affected as if by a venomous snake's poison (frequency 1/round for 6 rounds; effect 1d2 Con; cure 1 save). The poison's save DC is equal to this spell's DC."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_spells.lst",
+    "sha256": "a1478cb284355453b224610c22003a73c6ce113378f562e7bf655b4b75afd5c6",
+    "line": 25,
+    "record_key": "Sword to Snake"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

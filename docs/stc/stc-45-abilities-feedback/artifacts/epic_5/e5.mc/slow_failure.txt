@@ -1,0 +1,14 @@
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-editor/debug/deps/codex_desktop-a48dd0aeed9506f0)
+---- character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim stdout ----
+
+thread 'character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim' (1273608) panicked at src/character_hub.rs:22345:9:
+assertion `left == right` failed: no explanation record may be dropped at the boundary
+  left: 59
+ right: 57
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+slow tier root: 98 of 98 listed tests passed; cargo exit 0
+test result: FAILED. 222 passed; 1 failed; 0 ignored; 0 measured; 1302 filtered out; finished in 1787.32s
+slow tier desktop: 271 of 272 listed tests passed; cargo exit 101
+  FAILED unittests src/main.rs [codex_desktop] character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim

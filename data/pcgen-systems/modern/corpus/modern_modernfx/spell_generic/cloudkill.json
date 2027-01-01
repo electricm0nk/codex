@@ -1,0 +1,164 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Cloudkill",
+    "name": "Cloudkill",
+    "description": "Kills 3 HD or less; 4-6 HD save or die.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cloud spreads 30 ft. wide and 20 ft. high"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills 3 HD or less; 4-6 HD save or die."
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 160,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Kills 3 HD or less; 4-6 HD save or die.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+        "line": 280,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A bank of yellowish green poisonous fog billows out from the point the character designates. The fog obscures all sight, including darkvision, beyond 5 feet. A creature within 5 feet has one-half concealment (attacks suffer a 20%% miss chance). Creatures farther away have total concealment (50%% miss chance, and the attacker can't use sight to locate the target). The fog's vapors kill any living creature with 3 or fewer HD (no save) and cause creatures with 4 to 6 HD to make Fortitude saving throws or die. Living creatures above 6 HD, and creatures of 4 to 6 HD who make their saving throws, take 1d10 points of poison damage each round while in the cloud. Holding one's breath doesn't help.  The cloudkill moves away from the character at 10 feet per round, rolling along the surface of the ground. (Figure out the cloud's new spread each round based on its new point of origin, 10 feet farther away from the point of origin where the character cast the spell.) Because the vapors are heavier than air, they sink to the lowest level of the land, even pouring down openings. It cannot penetrate liquids, nor can it be cast underwater. A moderate wind (11+ mph) disperses the fog in 4 rounds; a strong wind (21+ mph) disperses the fog in 1 round.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V,S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "Attack action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Cloud spreads 30 ft. wide and 20 ft. high"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspells"
+      },
+      {
+        "key": "DESC",
+        "value": "Kills 3 HD or less; 4-6 HD save or die."
+      },
+      {
+        "key": "DESC",
+        "value": "Kills 3 HD or less; 4-6 HD save or die.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "A bank of yellowish green poisonous fog billows out from the point the character designates. The fog obscures all sight, including darkvision, beyond 5 feet. A creature within 5 feet has one-half concealment (attacks suffer a 20%% miss chance). Creatures farther away have total concealment (50%% miss chance, and the attacker can't use sight to locate the target). The fog's vapors kill any living creature with 3 or fewer HD (no save) and cause creatures with 4 to 6 HD to make Fortitude saving throws or die. Living creatures above 6 HD, and creatures of 4 to 6 HD who make their saving throws, take 1d10 points of poison damage each round while in the cloud. Holding one's breath doesn't help.  The cloudkill moves away from the character at 10 feet per round, rolling along the surface of the ground. (Figure out the cloud's new spread each round based on its new point of origin, 10 feet farther away from the point of origin where the character cast the spell.) Because the vapors are heavier than air, they sink to the lowest level of the land, even pouring down openings. It cannot penetrate liquids, nor can it be cast underwater. A moderate wind (11+ mph) disperses the fog in 4 rounds; a strong wind (21+ mph) disperses the fog in 1 round.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_spells.lst",
+    "sha256": "b81c9a53b4b18c2dfc26114f22ba4126a1bb9c43149af71761895d6b75640573",
+    "line": 28,
+    "record_key": "Cloudkill"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

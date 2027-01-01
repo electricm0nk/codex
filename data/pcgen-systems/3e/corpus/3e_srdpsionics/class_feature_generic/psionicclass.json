@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "PsionicClass",
+    "name": "PsionicClass",
+    "description": "%3 Total Power Points (%1 Base Power Points + %2 Bonus Power Points)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Psionic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Manifester|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BasePowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BonusPowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TotalPowerPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Manifester|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%3 Total Power Points (%1 Base Power Points + %2 Bonus Power Points)|BasePowerPoints|BonusPowerPoints|TotalPowerPoints"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Manifester|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotalPowerPoints|BasePowerPoints"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TotalPowerPoints|BonusPowerPoints"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_abilities_class_psionic.lst",
+    "sha256": "8f61f2e4fc4f93ecf0b871bd9d9b5acd2734ee3a4e8aaa5522463b64dda5c466",
+    "line": 19,
+    "record_key": "PsionicClass"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

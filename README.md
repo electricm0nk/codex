@@ -191,6 +191,14 @@ Docs to read first:
 Each bundle's `docs/release/<bundle>/release-notes.md` is also a CI contract.
 `tools/release/check_release_manifest.py` checks its required section headers.
 
+## Rule packs
+
+A rule pack is a game system the app does not ship with, written as data: one `.codexpack` file of records, a
+sheet layout and images, never code. Anyone may write one; the app itself is always free.
+
+- [`docs/packs/README.md`](docs/packs/README.md): what a pack is, the rules it follows, and the checker.
+- [`docs/packs/ai-start-here.md`](docs/packs/ai-start-here.md): the page to give an AI that is making a pack.
+
 ## Troubleshooting
 
 ### `npm run typecheck` fails with `sh: 1: tsc: not found`
@@ -218,6 +226,20 @@ CODEX_REPO_ROOT=/path/to/your/codex/checkout cargo test --no-fail-fast
 Errors like `ld terminated with signal 7 [Bus error]` or "couldn't create a temp dir" usually
 mean the disk is full or `CARGO_TARGET_DIR` is stale. Check `df -h` and `unset CARGO_TARGET_DIR`
 first.
+
+## Privacy
+
+This program does not transfer information to other networked systems, with these exceptions:
+
+- **Update check.** The app reads the release feed of this repository on GitHub. When you choose to install an
+  update, it downloads the installer from this repository's GitHub releases. No personal data is sent.
+- **Rule packs from GitHub.** If you add a GitHub repository as a pack source, the app asks GitHub for that
+  repository's latest release at each start and downloads the pack. A key for a private repository stays in the
+  system key store and goes only to GitHub.
+- **Reports.** If you choose "Send" in the report form, the app sends the kind, the title and the text that you
+  wrote to `https://campaign-codex.org/api/report`. Nothing is sent unless you send it.
+
+The app has no telemetry and no advertising. Your characters and campaigns stay in files on your machine.
 
 ## Long-lived infrastructure branches
 

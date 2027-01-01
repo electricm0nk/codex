@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Flintlock Musket (Double-Barrel)",
+    "name": "Flintlock Musket (Double-Barrel)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Flintlock Musket"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Piercing.Standard.Container.Projectile.Firearms.Musket"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Bullet=2|Shot=2"
+      },
+      {
+        "key": "COST",
+        "value": "350"
+      },
+      {
+        "key": "WT",
+        "value": "18"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d8"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.150"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_weap_ranged.lst",
+    "sha256": "317139d4df5687c93d763a991b0a3922ac7017b26281cd490435736f77b2cf7e",
+    "line": 26,
+    "record_key": "Flintlock Musket (Double-Barrel)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

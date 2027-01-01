@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Celebrated Way ~ Fame",
+    "name": "Celebrated Way / Fame",
+    "description": "(6 CP). Fame grants you fame, naturally enough. With this, you're a celebrity, are recognized as a great artist in your own lifetime, get invited to all the best parties, have many close friends you've never met, and may often obtain safe passage into restricted areas to show off your art. Fans constantly ask for autographs or whatever passes as the local equivalent.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celebrated Way ~ Fame"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_8a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.CelebratedWay"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Fame grants you fame, naturally enough. With this, you're a celebrity, are recognized as a great artist in your own lifetime, get invited to all the best parties, have many close friends you've never met, and may often obtain safe passage into restricted areas to show off your art. Fans constantly ask for autographs or whatever passes as the local equivalent."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 407,
+    "record_key": "Celebrated Way ~ Fame"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -5,10 +5,16 @@
   "data": {
     "key": "Longspear",
     "category": "arms_armor",
-    "name": "Longspear (Base)",
+    "name": "Longspear",
     "cost_gp": 5.0,
     "weight_lbs": null,
-    "description": "A longspear is about 8 feet in length."
+    "description": "A longspear is about 8 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Longspear (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

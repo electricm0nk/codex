@@ -35,7 +35,7 @@
 //! fixture-check it against, and most of their source books are exactly
 //! the "28 books-without-ruleset" `AT-32-E3-001` names as Epic 4's own
 //! precondition. The 77 figure is corrected in
-//! `docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/`'s
+//! `docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/`'s
 //! cycle receipt for this card, via a logged `scripts/retro.py correction`.
 //!
 //! **62 -> 74, a REAL script-bug fix (SD-34 wave 44, 2026-09-05).** The
@@ -132,7 +132,9 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
                 .entries
                 .into_iter()
                 .map(|e| PrestigeClassEntryRequirement {
-                    class_id: e.class_id,
+                    // The fixture names a class by the slug of its source name; one renamed since
+                    // (its name is product identity) is read under its new slug.
+                    class_id: crate::rules_core::sheet_rule_package::current_class_id(&e.class_id),
                     display_name: e.display_name,
                     source_book: e.source_book,
                     source_file: e.source_file,
@@ -143,9 +145,10 @@ pub fn prestige_class_entry_requirements() -> &'static [PrestigeClassEntryRequir
 }
 
 fn find_by_class_id(class_id_str: &str) -> Option<&'static PrestigeClassEntryRequirement> {
+    let class_id = crate::rules_core::sheet_rule_package::current_class_id(class_id_str);
     prestige_class_entry_requirements()
         .iter()
-        .find(|entry| entry.class_id == class_id_str)
+        .find(|entry| entry.class_id == class_id)
 }
 
 /// True iff `class_id_str` names a prestige class this registry census'd --
@@ -341,6 +344,7 @@ mod prestige_class_entry_gate_tests {
                 selected_traits: Vec::new(),
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         }
@@ -354,7 +358,10 @@ mod prestige_class_entry_gate_tests {
         // this file's own module doc comment ("62 -> 74, a REAL script-bug
         // fix") for the ingested-book-collision bug the script's own
         // extract() function had, and its fix.
-        assert_eq!(entries.len(), 74, "population drifted from the fixture the script wrote");
+        // 74 -> 75: technology_guide's Technomancer. 75 -> 78: the 3 prestige classes of the first book
+        // lane batch (chronicle_of_the_righteous, city_of_strangers, dark_markets). 78 -> 79: champions_of_balance's Envoy of Balance.
+        // 79 -> 108: the land (batches 1 to 13); an adventure-path part's class is matched by its `<path>_<part>` id.
+        assert_eq!(entries.len(), 108, "population drifted from the fixture the script wrote");
         assert!(entries.iter().all(|e| e.class_id.starts_with("class:")));
         // SD-35 `AT-35-E6-001`: the gate decides the CONVERTED record, so a registry row
         // whose record the package does not carry is a row this gate silently stops

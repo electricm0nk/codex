@@ -5,7 +5,7 @@
     "cost_gp": 12.5,
     "description": "Orb deals 1d3 acid damage.",
     "key": "Scroll of Acid Splash",
-    "name": "Scroll",
+    "name": "Scroll of Acid Splash",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

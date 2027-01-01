@@ -1,0 +1,75 @@
+== python3 scripts/files_you_own.py PackSheetTab
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  apps/desktop/src/packs/PackSheetTab.test.ts
+callers (2)
+  apps/desktop/src-tauri/src/print/layout/pack.rs
+  apps/desktop/src/packs/PackSheetTab.tsx
+docs (11)
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_3/e3.7/files_you_own.txt
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.3/desktop_frontend.txt
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.3/red_test.txt
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+  docs/stc/stc-46-rule-packs/progress.md
+  docs/testing/test-inventory.md
+  docs/testing/test-inventory.tsv
+total files: 14
+== python3 scripts/files_you_own.py PackView
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (2)
+  apps/desktop/src-tauri/src/packs/character.rs
+  apps/desktop/src/packs/build/buildSteps.ts
+tests (0)
+callers (1)
+  apps/desktop/src/packs/build/PackBuildScreen.tsx
+docs (7)
+  docs/retro/events/stc46-e6.4.jsonl
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.1_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.2_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.4_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+total files: 10
+== python3 scripts/files_you_own.py pack_load_character
+ui-smoke (0)
+registrations (1)
+  apps/desktop/src-tauri/src/main.rs
+boundary (0)
+producers (0)
+tests (0)
+callers (1)
+  apps/desktop/src-tauri/src/packs/character.rs
+docs (6)
+  docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.1_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.2_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.3_cycle_receipt.md
+  docs/stc/stc-46-rule-packs/epic-breakdown.md
+  docs/stc/stc-46-rule-packs/technical-design.md
+total files: 8
+== python3 scripts/files_you_own.py PackBuildScreen
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (1)
+  apps/desktop/src/layout/AppMenu.test.ts
+callers (2)
+  apps/desktop/src/characterHub/CharacterHubPage.tsx
+  apps/desktop/src/packs/build/PackBuildScreen.tsx
+docs (1)
+  docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.2_cycle_receipt.md
+total files: 4
+== added by hand (the command registration and the smoke spec the new command and row need; the tool crashes on several targets at once)
+  apps/desktop/scripts/ui-smoke/spec.json
+  docs/testing/ui-smoke-inventory.md

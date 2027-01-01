@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Mana Transfer (Various)",
+    "name": "Mana Transfer (Various)",
+    "description": "Transfers magical energy from a donor to a spellcaster to power spells.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, Special"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One standard action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch, +1 level per additional range category"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One unresisting item or spellcaster and one spellcaster (possibly the caster). +2 levels for affecting a resisting target, +4 levels to affect a resisting target if the user wishes to specify the abilities drained."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - The Practical Enchanter Spell Access,01 - Allow Practical Enchanter Spell Templates"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.96"
+      },
+      {
+        "key": "DESC",
+        "value": "Transfers magical energy from a donor to a spellcaster to power spells."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 446,
+    "record_key": "Mana Transfer (Various)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

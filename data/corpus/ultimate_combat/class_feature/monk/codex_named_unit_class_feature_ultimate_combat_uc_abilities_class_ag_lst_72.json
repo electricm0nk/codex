@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_ultimate_combat_uc_abilities_class_ag_lst_72)"
       },
       {
         "key": "CATEGORY",
@@ -26,7 +26,7 @@
       },
       {
         "key": "!PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=FEAT,Codex-Named Unit (class_feature_ultimate_combat_uc_abilities_class_ag_lst_72)"
       },
       {
         "key": "PREVARGTEQ",
@@ -34,7 +34,7 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "FEAT|VIRTUAL|Codex-Named Unit (class_feature_ultimate_combat_uc_abilities_class_ag_lst_72)"
       }
     ]
   },

@@ -1,0 +1,3 @@
+set_contribution	data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json	core:ability:technomancer_class_feature_cache_capacitor	changed
+set_members	data/starfinder-1e/sheet_rules/_pool_members.json	bellflower_training_feat	changed
+rows 2 changed 2

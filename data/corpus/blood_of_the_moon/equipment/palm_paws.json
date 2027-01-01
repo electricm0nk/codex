@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 80.0,
+    "description": "This set of four pouchlike boots are shaped with human footprints.  It takes a DC 20 Survival or Knowledge (nature) check allows a tracker to recognize the tracks as fake but gives no clue as to the identity of the real perpetrator.",
+    "key": "Palm Paws",
+    "name": "Palm Paws",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Boot"
+      },
+      {
+        "key": "COST",
+        "value": "80"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "This set of four pouchlike boots are shaped with human footprints.  It takes a DC 20 Survival or Knowledge (nature) check allows a tracker to recognize the tracks as fake but gives no clue as to the identity of the real perpetrator."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_general.lst",
+    "record_key": "Palm Paws",
+    "sha256": "799deba7702a6b50bafcb10667c1ababd408502d47477be45d4297ba2abd840f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

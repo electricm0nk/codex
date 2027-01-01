@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ghost Whisperer",
+    "category": "General",
+    "name": "Ghost Whisperer",
+    "description": "Your words soothe the dead and undead alike, and can even affect haunts. You gain Necril as a bonus language, and gain a +2 bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks against undead creatures or when you speak Necril. Add speak with dead to your list of spells known. As soon as you gain the ability to cast 4th-level spells, add speak with haunt ACG to your list of spells known. Whenever you cast speak with dead or speak with haunt, treat your alignment as identical to that of the dead creature or haunt with which you are speaking, and increase the effective caster level of the spell by 2.",
+    "prerequisites": [
+      "PRESPELLTYPE:1,ANY=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_feats.lst",
+    "sha256": "df66703f20c4239e6300f1006076b2dc4eb44d5104faa918542433dc0fd7844f",
+    "line": 8,
+    "record_key": "Ghost Whisperer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

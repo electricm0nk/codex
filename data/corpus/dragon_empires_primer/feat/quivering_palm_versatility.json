@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Quivering Palm Versatility",
+    "category": "Combat",
+    "name": "Quivering Palm Versatility",
+    "description": "You can alter the way you apply a quivering palm's vibrations to an opponent's body to cause extreme pain, put it in a coma, or destroy its memories. After successfully using your quivering palm attack on a creature, you can produce one of the following effects instead of killing the creature, as long as you do so within days.\nComa: The subject falls unconscious and is helpless for days.\nMemory Loss: The subject falls unconscious for 24 hours and awakens with huge gaps in its memory. The target's memories of the recent past ( consecutive days) are completely obliterated, and can only be restored by a Wish or Miracle spell.\nPain: The subject takes d6 points of nonlethal damage.\nYou must choose the desired effect before the quivering palm's attack roll is made. Unless the target succeeds at its Fortitude save against your quivering palm attack, it succumbs to the desired effect when you will it (a free action). This feat is otherwise subject to all of the limits and conditions of quivering palm.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Quivering Palm",
+      "PRETOTALAB:13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_feats.lst",
+    "sha256": "2ca3704a63d2a5912499b6ed059129a44941c78bebb8c2c0aeaaf76491251e1a",
+    "line": 16,
+    "record_key": "Quivering Palm Versatility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

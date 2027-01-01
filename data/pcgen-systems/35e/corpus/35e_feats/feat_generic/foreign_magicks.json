@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Foreign Magicks",
+    "name": "Foreign Magicks",
+    "description": "You have journeyed the length and breadth of the world, and harvested its mysteries for your own purposes.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=12"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Arcana)=8,Spellcraft=8"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must personally discover no fewer than three lost spells which you can cast, each from a different time and/or creator."
+      },
+      {
+        "key": "DESC",
+        "value": "You have journeyed the length and breadth of the world, and harvested its mysteries for your own purposes."
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|TYPE.Arcane|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 20,
+    "record_key": "Foreign Magicks"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

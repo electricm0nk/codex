@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Skill Specialty",
+    "name": "Skill Specialty",
+    "description": "Characters may buy a \"specialty\" in a given skill for 1 CP, these add +3 to the roll, but only for a chosen limited application. Only one specialty ever applies at a single time, even if they overlap. For example, many riders specialize in \"Horses.\"",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Character Creation.Conversion Stuff.SkillInfo"
+      },
+      {
+        "key": "DESC",
+        "value": "Characters may buy a \"specialty\" in a given skill for 1 CP, these add +3 to the roll, but only for a chosen limited application. Only one specialty ever applies at a single time, even if they overlap. For example, many riders specialize in \"Horses.\""
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Name the Skill and Specialty"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+3 Specialty to %1|%LIST"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 45,
+    "record_key": "Skill Specialty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

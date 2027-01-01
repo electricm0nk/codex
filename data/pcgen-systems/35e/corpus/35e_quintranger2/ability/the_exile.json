@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Exile",
+    "name": "The Exile",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TheWindingPaths"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Animal Affinity,Dodge,Endurance,Iron Will,Leadership,Negotiator,Persuasive,Quick Draw,Skill Focus,Weapon Finesse,Weapon Focus"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Ranger=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Diplomacy=5,Knowledge (Nature)=5,Knowledge (Nobility and Royalty)=5,Survival=5"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=13"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Must have Skill Focus in any Charisma-based skill."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|The Exile|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_abilities_careers.lst",
+    "sha256": "87b498c3143eda12f02f3e5bbd9a22993719e4171d7897623b909a887272937a",
+    "line": 15,
+    "record_key": "The Exile"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

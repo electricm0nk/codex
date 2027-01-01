@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T03:27:11Z",
+  "data": {
+    "key": "Mad Dog ~ Damage Reduction",
+    "name": "Damage Reduction",
+    "class": "Mad Dog",
+    "description": "At 10th level, a mad dog gains damage reduction. At 13th level and every 3 barbarian levels thereafter, this damage reduction rises by 1, to a maximum of DR 4/- at 19th level. A mad dog's war beast gains the same damage reduction as the mad dog.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mad Dog ~ Damage Reduction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.ClassFeatures.BarbarianClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "At 10th level, a mad dog gains damage reduction. At 13th level and every 3 barbarian levels thereafter, this damage reduction rises by 1, to a maximum of DR 4/- at 19th level. A mad dog's war beast gains the same damage reduction as the mad dog."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MadDogDRBonus|(BarbarianLVL-7)/3"
+      },
+      {
+        "key": "DR",
+        "value": "MadDogDRBonus/-"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/animal_archive/anar_abilities_class.lst",
+    "sha256": "0a46be4412bb93d052e0806f42518228c81800b439f5ac5ae710ac8681438fb7",
+    "line": 85,
+    "record_key": "Mad Dog ~ Damage Reduction"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:dr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

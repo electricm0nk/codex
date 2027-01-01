@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Silent Performer",
+    "category": "General",
+    "name": "Silent Performer",
+    "description": "[redacted PI]",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Master Performer",
+      "PRECLASS:1,Bard=12",
+      "PRETEXT:Bardic performance class feature, Extra Performance, Master Performer, bard level 12th, Kitharodian Academy 15 TPA."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_feats.lst",
+    "sha256": "0665b07b05c3a26e24010e5d3d15bd33e0870ee2e41137356f346ce9a6e88728",
+    "line": 27,
+    "record_key": "Silent Performer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted"
+}

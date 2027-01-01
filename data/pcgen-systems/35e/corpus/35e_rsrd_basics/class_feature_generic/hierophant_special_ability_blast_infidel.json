@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Hierophant Special Ability ~ Blast Infidel",
+    "name": "Blast Infidel",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hierophant Special Ability ~ Blast Infidel"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.HierophantClassFeatures.Hierophant.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "TN,CE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ LG|PREALIGN:LG"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ LN|PREALIGN:LN"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ LE|PREALIGN:LE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ NG|PREALIGN:NG"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ NE|PREALIGN:NE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ CG|PREALIGN:CG"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ CN|PREALIGN:CN"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Hierophant Align ~ CE|PREALIGN:CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Hierophant Align|1|PREALIGN:TN"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Lawful Good)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ LG"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Lawful Neutral)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ LN"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Lawful Evil)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ LE"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Neutral Good)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ NG"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Neutral Evil)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ NE"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Chaotic Good)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ CG"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Chaotic Neutral)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ CN"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Blast Infidel (Chaotic Evil)|PREABILITY:1,CATEGORY=Internal,Hierophant Align ~ CE"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "A hierophant can use negative energy spells to their maximum effect on creatures with an alignment opposed to the hierophant. (See the table below for a list of which alignments are opposed to each alignment.) Any spell with a description that involves inflicting or channeling negative energy cast on a creature of the opposed alignment works as if under the effect of a Maximize Spell feat (without using a higher-level spell slot). Undead affected by this ability heal the maximized amount of damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 759,
+    "record_key": "Hierophant Special Ability ~ Blast Infidel"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

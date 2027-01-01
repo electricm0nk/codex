@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "MA_OS ~ Blinding Strike",
+    "name": "Advanced / Blinding Strike",
+    "description": "You may attempt to partially blind or otherwise disorient an opponent on a critical hit. The effect, whether ringing ears, blood in the eyes, or vertigo from a head wound, persists for 2d4 rounds. It imposes a 20%% spell failure chance and a -2 circumstance penalty on attack rolls, AC, and saving throws. It does not affect opponents immune to critical hits or who are two size categories or more larger than you, or who make a Fort save at DC 15 +(Str Mod). The critical hit deals damage as normal.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MA_OS ~ Blinding Strike"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial_Arts_Display_B"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MASkillTrackerAdvanced"
+      },
+      {
+        "key": "DESC",
+        "value": "You may attempt to partially blind or otherwise disorient an opponent on a critical hit. The effect, whether ringing ears, blood in the eyes, or vertigo from a head wound, persists for 2d4 rounds. It imposes a 20%% spell failure chance and a -2 circumstance penalty on attack rolls, AC, and saving throws. It does not affect opponents immune to critical hits or who are two size categories or more larger than you, or who make a Fort save at DC 15 +(Str Mod). The critical hit deals damage as normal."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 204,
+    "record_key": "MA_OS ~ Blinding Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

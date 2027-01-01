@@ -47,7 +47,7 @@ Re-derive command
 ------------------
     python3 scripts/probe_surface_census.py --check
     python3 scripts/probe_surface_census.py > \
-        docs/release/SD-33-computed-value-verification/artifacts/epic-1-instruments/probe-surface-census.json
+        docs/stc/stc-33-computed-value-verification/artifacts/epic-1-instruments/probe-surface-census.json
 
 Source citations for each row are file:line into
 `src/bin/v06_work_inventory.rs` at the commit `derived_at_commit` (below)

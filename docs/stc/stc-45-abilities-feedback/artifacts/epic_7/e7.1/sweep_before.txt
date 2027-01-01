@@ -1,0 +1,126 @@
+# sweep, found (before), 2026-12-06T10:42:40Z
+## worktrees
+/home/ubuntu/workspace/repos/codex                                      dbf1b52b66 [develop]
+/home/ubuntu/workspace/repos/codex/.claude/worktrees/wf_efc41d16-7de-6  bad478827b (detached HEAD)
+/home/ubuntu/workspace/repos/codex/.worktrees/release-check             aac8273fdf (detached HEAD)
+/home/ubuntu/workspace/repos/codex/.worktrees/stc-46-intake             fa74d9da6b [stc-46-intake]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor              09a51b70b5 [stc45/editor]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine              5b9221865f [stc45/engine]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear                7d6109418e [stc45/gear]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-import              abdc34dfeb [stc45/import]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-main                aac8273fdf [stc45/main]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells              d809576980 [stc45/spells]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems             44f1329718 [stc45/systems]
+/home/ubuntu/workspace/repos/codex/.worktrees/stc45-tests               2618a88690 [stc45/tests]
+/home/ubuntu/workspace/repos/codex/.worktrees/tranche-45                aa66d211a4 [tranche-45]
+## local branches
+develop dbf1b52b66
+stc-46-intake fa74d9da6b
+stc45/editor 09a51b70b5
+stc45/engine 5b9221865f
+stc45/gear 7d6109418e
+stc45/import abdc34dfeb
+stc45/main aac8273fdf
+stc45/spells d809576980
+stc45/systems 44f1329718
+stc45/tests 2618a88690
+tranche-45 aa66d211a4
+worktree-agent-af607a3595fa8be08 dbf1b52b66
+worktree-wf_efc41d16-7de-1 dbf1b52b66
+worktree-wf_efc41d16-7de-10 dbf1b52b66
+worktree-wf_efc41d16-7de-11 dbf1b52b66
+worktree-wf_efc41d16-7de-12 dbf1b52b66
+worktree-wf_efc41d16-7de-13 dbf1b52b66
+worktree-wf_efc41d16-7de-14 dbf1b52b66
+worktree-wf_efc41d16-7de-15 dbf1b52b66
+worktree-wf_efc41d16-7de-16 dbf1b52b66
+worktree-wf_efc41d16-7de-17 dbf1b52b66
+worktree-wf_efc41d16-7de-18 dbf1b52b66
+worktree-wf_efc41d16-7de-19 dbf1b52b66
+worktree-wf_efc41d16-7de-2 dbf1b52b66
+worktree-wf_efc41d16-7de-20 dbf1b52b66
+worktree-wf_efc41d16-7de-21 dbf1b52b66
+worktree-wf_efc41d16-7de-22 dbf1b52b66
+worktree-wf_efc41d16-7de-23 dbf1b52b66
+worktree-wf_efc41d16-7de-24 dbf1b52b66
+worktree-wf_efc41d16-7de-25 dbf1b52b66
+worktree-wf_efc41d16-7de-26 dbf1b52b66
+worktree-wf_efc41d16-7de-27 dbf1b52b66
+worktree-wf_efc41d16-7de-28 dbf1b52b66
+worktree-wf_efc41d16-7de-29 dbf1b52b66
+worktree-wf_efc41d16-7de-3 dbf1b52b66
+worktree-wf_efc41d16-7de-30 dbf1b52b66
+worktree-wf_efc41d16-7de-31 dbf1b52b66
+worktree-wf_efc41d16-7de-32 dbf1b52b66
+worktree-wf_efc41d16-7de-33 dbf1b52b66
+worktree-wf_efc41d16-7de-34 dbf1b52b66
+worktree-wf_efc41d16-7de-35 dbf1b52b66
+worktree-wf_efc41d16-7de-36 dbf1b52b66
+worktree-wf_efc41d16-7de-37 dbf1b52b66
+worktree-wf_efc41d16-7de-38 dbf1b52b66
+worktree-wf_efc41d16-7de-39 dbf1b52b66
+worktree-wf_efc41d16-7de-4 dbf1b52b66
+worktree-wf_efc41d16-7de-40 dbf1b52b66
+worktree-wf_efc41d16-7de-41 dbf1b52b66
+worktree-wf_efc41d16-7de-42 dbf1b52b66
+worktree-wf_efc41d16-7de-43 dbf1b52b66
+worktree-wf_efc41d16-7de-44 dbf1b52b66
+worktree-wf_efc41d16-7de-45 dbf1b52b66
+worktree-wf_efc41d16-7de-46 dbf1b52b66
+worktree-wf_efc41d16-7de-47 dbf1b52b66
+worktree-wf_efc41d16-7de-48 dbf1b52b66
+worktree-wf_efc41d16-7de-49 dbf1b52b66
+worktree-wf_efc41d16-7de-5 dbf1b52b66
+worktree-wf_efc41d16-7de-50 dbf1b52b66
+worktree-wf_efc41d16-7de-51 dbf1b52b66
+worktree-wf_efc41d16-7de-52 dbf1b52b66
+worktree-wf_efc41d16-7de-6 dbf1b52b66
+worktree-wf_efc41d16-7de-7 dbf1b52b66
+worktree-wf_efc41d16-7de-8 dbf1b52b66
+worktree-wf_efc41d16-7de-9 dbf1b52b66
+## remote branches
+origin dbf1b52b66
+origin/develop dbf1b52b66
+origin/main fc689c0103
+origin/stc45/e1.4-characters 81811b172d
+origin/test 7ec9f650d3
+origin/tranche-45 d809576980
+origin/update-index 22e211068c
+## build folders and files named stc45-*
+/home/ubuntu/cargo-target/stc45-e04.pid
+/home/ubuntu/cargo-target/stc45-e07.pid
+/home/ubuntu/cargo-target/stc45-e2.2-census-full.log
+/home/ubuntu/cargo-target/stc45-e2.2-census.pid
+/home/ubuntu/cargo-target/stc45-e2.2-convert.pid
+/home/ubuntu/cargo-target/stc45-e2.2-probe-2.log
+/home/ubuntu/cargo-target/stc45-e2.2-probe-3.log
+/home/ubuntu/cargo-target/stc45-e2.2-probe-red.log
+/home/ubuntu/cargo-target/stc45-e2.2-verify-full.log
+/home/ubuntu/cargo-target/stc45-e2.2-verify.pid
+/home/ubuntu/cargo-target/stc45-e7.1-release.log
+/home/ubuntu/cargo-target/stc45-e7.1-release.pid
+/home/ubuntu/cargo-target/stc45-e7.1-smoke
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final-rerun
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final-rerun.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-final.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-keep
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-longwait
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun2
+/home/ubuntu/cargo-target/stc45-e7.1-smoke-rerun3
+/home/ubuntu/cargo-target/stc45-e7.1-smoke.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke.pid
+/home/ubuntu/cargo-target/stc45-e7.1-smoke2.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke3.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke4.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke5.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke6.log
+/home/ubuntu/cargo-target/stc45-e7.1-smoke7.log
+/home/ubuntu/cargo-target/stc45-import
+/home/ubuntu/cargo-target/stc45-locks
+/home/ubuntu/cargo-target/stc45-main
+/home/ubuntu/cargo-target/stc45-shards
+/home/ubuntu/cargo-target/stc45-tests-e1.7

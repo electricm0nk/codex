@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Solar Mystery ~ Sungazer",
+    "name": "Sungazer",
+    "class": "Oracle",
+    "description": "You can study the sun and gaze upon any place its light touches. You can use clairaudience/clairvoyance as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight. At 10th level, you can instead use scrying to observe any area touched by sunlight. At 15th level, you can use weater scrying instead. You can sungaze for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|OracleLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Solar Mystery ~ Sungazer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.SolarRevelation.SpellLike.MinutesPerDayOracleRevelation"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "You can study the sun and gaze upon any place its light touches. You can use clairaudience/clairvoyance as a spell-like ability, but only for visual observation and you can only place your sensor in places currently being touched by sunlight. At 10th level, you can instead use scrying to observe any area touched by sunlight. At 15th level, you can use weater scrying instead. You can sungaze for %1 minutes per day; the duration need not be continuous, but it must be used in 1-minute increments.|OracleLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_abilities_class.lst",
+    "sha256": "a61c68708612ffabed931e701f599ffbb3691976ff50eff45ebdb0e030fcd1e8",
+    "line": 138,
+    "record_key": "Solar Mystery ~ Sungazer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

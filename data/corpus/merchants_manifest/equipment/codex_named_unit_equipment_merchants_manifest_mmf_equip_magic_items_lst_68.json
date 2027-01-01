@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_68)",
+    "category": "MagicItems",
+    "name": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_68)",
+    "cost_gp": 5200.0,
+    "weight_lbs": 1.0,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_magic_items.lst",
+    "sha256": "c44eb5163022bfff9ce5eb161158be665edd1114864fabaa452a385fc0e222b7",
+    "line": 68,
+    "record_key": "Codex-Named Unit (equipment_merchants_manifest_mmf_equip_magic_items_lst_68)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "merchants_manifest:mmf_equip_magic_items.lst:68"
+  }
+}

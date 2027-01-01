@@ -1,0 +1,5 @@
+test: character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet (guest test-01, 370bfc2e31, /tmp/codex-verify-dBlcT1/slow.log:2040)
+assertion: Dagger in the pack moved a number
+rows only in `after` (left): 1
+rows only in `before` (right): 0
+"detail": String("1d4+4: damage with the equipped Dagger (Thrown): the 1d4 die + Strength +4 (primary hand, Thrown WIELD) + enhancement +0 + feats naming this weapon +0 = 1d4+4. The Strength part is the primary hand's: no input records which hand holds a weapon, so an off-hand weapon's half Strength is not applied."), "id": String("combat.weapon_damage_total.daggerthrown"), "value": Number(4)}

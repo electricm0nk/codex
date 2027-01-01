@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Magical Beast",
+    "name": "Magical Beast",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcreaturetypes"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "FEAT|POOL|max(0,INT)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel()/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel()/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Magical Beast;LEVEL=1|6|PREMULT:2,[PRESTAT:1,INT=2],[!PRESTAT:1,INT=3]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS=Magical Beast;LEVEL=1|8|PREMULT:2,[PRESTAT:1,INT=1],[!PRESTAT:1,INT=2]"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonsterLevel|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Monster"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 130,
+        "head": "CLASS:Magical Beast",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Magical Beast"
+          }
+        ]
+      },
+      {
+        "line": 132,
+        "head": "CLASS:Magical Beast",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "1"
+          },
+          {
+            "key": "MODTOSKILLS",
+            "value": "NO"
+          },
+          {
+            "key": "MONSKILL",
+            "value": "2*INTSCORE"
+          }
+        ]
+      },
+      {
+        "line": 133,
+        "head": "2:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SKILLPOOL|NUMBER|-1|!PRESTAT:1,INT=3"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_classes_npc.lst",
+    "sha256": "2e3040965fafaed2efec18d5b0c1641c4dbfceadfb89db86964377deccc33ef1",
+    "line": 128,
+    "record_key": "Magical Beast"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

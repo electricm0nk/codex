@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Liberty's Blade ~ Channel Liberty",
+    "name": "Channel Liberty",
+    "class": "Warpriest",
+    "description": "When a liberty's blade channels energy to heal, the effects of his healing is halved, but all creatures affected by his healing instantly benefit as if from a liberating command spell at the liberty's blade's caster level. When channeling to harm, the liberty's blade harms devils as if using Alignment Channel instead of harming undead, and she deals double the normal amount of damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Liberty's Blade ~ Channel Liberty"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Warpriest Class Features.LibertysBladeClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When a liberty's blade channels energy to heal, the effects of his healing is halved, but all creatures affected by his healing instantly benefit as if from a liberating command spell at the liberty's blade's caster level. When channeling to harm, the liberty's blade harms devils as if using Alignment Channel instead of harming undead, and she deals double the normal amount of damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 405,
+    "record_key": "Liberty's Blade ~ Channel Liberty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

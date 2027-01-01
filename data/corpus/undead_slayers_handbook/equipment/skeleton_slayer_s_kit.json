@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 120.0,
+    "description": "This kit contains three flasks of acid, a club, a sling, 10 sling bullets, two flasks of holy water, a tanglefoot bag, 50 feet of hemp rope, a crowbar, and a wooden holy symbol.",
+    "key": "Skeleton Slayer's Kit",
+    "name": "Skeleton Slayer's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "120"
+      },
+      {
+        "key": "WT",
+        "value": "32"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPROP",
+        "value": "This kit contains three flasks of acid, a club, a sling, 10 sling bullets, two flasks of holy water, a tanglefoot bag, 50 feet of hemp rope, a crowbar, and a wooden holy symbol."
+      }
+    ],
+    "weight_lbs": 32.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Skeleton Slayer's Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

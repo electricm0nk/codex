@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Purifying Light (MR)",
+    "name": "Purifying Light (MR)",
+    "description": "As a Luminous you can use your energies to aid allies from the harmful effects of poisons.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Luminous"
+      },
+      {
+        "key": "DESC",
+        "value": "As a Luminous you can use your energies to aid allies from the harmful effects of poisons."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracesfeats.lst",
+    "sha256": "2314467c8b618fa075b7ba6bb250bcdd9d154af8c675a6ce300023871345d8a0",
+    "line": 8,
+    "record_key": "Purifying Light (MR)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

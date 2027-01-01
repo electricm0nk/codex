@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Technical Mastery",
+    "name": "Technical Mastery",
+    "description": "Technical Mastery repairs complex devices with a mere touch [despite rumors, having a technician enter the room is not quite sufficient]. While it can't perform truly major feats  replacing automobile engines or rebuilding a computer from a pile of scraps  it can fix minor component damage and losses, restore broken wiring, fix power supplies, and lubricate jammed parts. If a technician could normally take the item to his or her shop and expect to fix it without too much in the way of special-order parts, Technical Mastery will fix it instantly.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One device"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "2,01 - Allow Hedge Magic Spells for non-feat users,01 - Allow Techno Hedge Magic Spells"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Technical Mastery repairs complex devices with a mere touch [despite rumors, having a technician enter the room is not quite sufficient]. While it can't perform truly major feats  replacing automobile engines or rebuilding a computer from a pile of scraps  it can fix minor component damage and losses, restore broken wiring, fix power supplies, and lubricate jammed parts. If a technician could normally take the item to his or her shop and expect to fix it without too much in the way of special-order parts, Technical Mastery will fix it instantly."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 698,
+    "record_key": "Technical Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

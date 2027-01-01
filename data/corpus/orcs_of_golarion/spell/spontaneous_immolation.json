@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Spontaneous Immolation",
+    "school": "Evocation",
+    "level": 2,
+    "description": "You point your finger at a creature, causing it to spontaneously burst into flames. The target takes 3d6 points of fire damage and catches on fire (see page 444 of the Pathfinder RPG Core Rulebook for rules on burning creatures). A succesful Fortitude save reduces this damage by half and prevents the target from catching on fire. Each round on your turn, a burning target can attempt a new save to extinguish the flames (DC equal to the DC of the spell); otherwise it takes another 1d6 fire damage."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/orcs_of_golarion/oog_spells.lst",
+    "sha256": "81cfcb8c2900490c2661e63224a515b24a23dea930e66eafe5a117972b6aab02",
+    "line": 12,
+    "record_key": "Spontaneous Immolation"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

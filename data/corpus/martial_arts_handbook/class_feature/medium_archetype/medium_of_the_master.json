@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Medium Archetype ~ Medium of the Master",
+    "name": "Medium of the Master",
+    "class": "Medium Archetype",
+    "description": "A medium of the master forgoes a connection with most spirits to form a bond with the spirits of great martial artists.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Archetype ~ Medium of the Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Medium Archetype ~ Medium of the Master],[!PREFACT:1,ABILITIES,Medium_Archetype_ClassSkills=True,Medium_Archetype_Proficiencies=True,Medium_Archetype_Spirit=True,Medium_Archetype_SpiritSurge=True,Medium_Archetype_SharedSeance=True,Medium_Archetype_TranceOfThree=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "A medium of the master forgoes a connection with most spirits to form a bond with the spirits of great martial artists."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Medium of the Master ~ Class Skills|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medium of the Master ~ Weapon and Armor Proficiency|Medium of the Master ~ Unarmed Strike|Medium of the Master ~ Dedicated Spirit|Medium of the Master ~ Dedicated Surge|Medium of the Master ~ Spirit Call|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medium of the Master ~ Shared Prowess|PRECLASS:1,Medium=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medium of the Master ~ Ki Contact|PRECLASS:1,Medium=15"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritSurge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SharedSeance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_TranceOfThree|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_Proficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SharedSeance|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SpiritSurge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_TranceOfThree|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_oa.lst",
+    "sha256": "acdd548e33e67b68c66a0d9551eb4bcaaa6f231b51eb49a50e1ead226e314e6d",
+    "line": 10,
+    "record_key": "Medium Archetype ~ Medium of the Master"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

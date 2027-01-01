@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:42Z",
+  "data": {
+    "key": "Martial Training",
+    "name": "Martial Training",
+    "description": "When raising or hiring armies, the fighter may upgrade his soldiers from warriors to fighters for free.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "When raising or hiring armies, the fighter may upgrade his soldiers from warriors to fighters for free."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_abilities.lst",
+    "sha256": "2308d513d54606d1dd0c98bb5a660db9a0729da3ab1014ddb0e4d073e574b7cd",
+    "line": 55,
+    "record_key": "Martial Training"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Witchcraft ~ The Hand of Shadows",
+    "name": "Witchcraft / The Hand of Shadows",
+    "description": "The Hand of Shadows covers basic telekinesis. Minor tricks (like bending spoons) cost no power. Exerting a force equal to what you could physically handle costs 1 Power per minute. Light but rapid work (like sorting wheat from chaff) costs 1 Power per hour's worth of work done. Minor animations (Entangle, Animate Rope) approximate the relevant spells at a cost of 2 power, +2 if excessive force or fine control is required.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witchcraft ~ The Hand of Shadows"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_1g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchcraftOutput.WitchcraftAbilities"
+      },
+      {
+        "key": "DESC",
+        "value": "The Hand of Shadows covers basic telekinesis. Minor tricks (like bending spoons) cost no power. Exerting a force equal to what you could physically handle costs 1 Power per minute. Light but rapid work (like sorting wheat from chaff) costs 1 Power per hour's worth of work done. Minor animations (Entangle, Animate Rope) approximate the relevant spells at a cost of 2 power, +2 if excessive force or fine control is required."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.110"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 587,
+    "record_key": "Witchcraft ~ The Hand of Shadows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

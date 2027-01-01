@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:03Z",
+  "data": {
+    "key": "Verminous Traits",
+    "name": "Verminous Traits",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Verminous Trait (Mandibles)|Verminous Trait (Chitin)|Verminous Trait (Scurry)|Verminous Trait (Survivor)|Verminous Trait (Poison)|Verminous Trait (Extreme Revulsion)|Verminous Trait (Web)|Verminous Trait (Wallcrawler)|Verminous Trait (Hard to Kill)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.167"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/mythic_races/mythicracestemplates.lst",
+    "sha256": "b185886a2d06e802cebec77ed0e56b036e31fba7eb7d479ded1bcae6127a14b0",
+    "line": 44,
+    "record_key": "Verminous Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

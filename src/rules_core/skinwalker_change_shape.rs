@@ -1,6 +1,6 @@
 //! Resolves Bestiary 5 Skinwalker's per-kin `Change Shape` TYPE-pool, the
 //! shape wave 33 lane B named as its own 20-unit remainder
-//! (`docs/release/SD-34-book-completion/artifacts/bucket-d-mining/
+//! (`docs/stc/stc-34-book-completion/artifacts/bucket-d-mining/
 //! wave33_laneB_race_trait_never_applies_cycle_receipt.md`, next-cycle plan
 //! item 2).
 //!

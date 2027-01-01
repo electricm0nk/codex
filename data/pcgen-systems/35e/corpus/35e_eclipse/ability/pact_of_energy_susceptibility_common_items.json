@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Pact ~ Energy ~ Susceptibility Common Items",
+    "name": "Pact of Energy / Susceptibility / Common Items",
+    "description": "means the character take 1 damage per round from contact with some ordinary substance or in some common situation, such as from holy or unholy objects, from large bodies of water (or being doused in it), iron weapons, and so on. Especially common objects, substances, or situations merit 12 CP instead of 6.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact ~ Energy ~ Susceptibility Common Items"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_3d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.Pact"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PactLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "means the character take 1 damage per round from contact with some ordinary substance or in some common situation, such as from holy or unholy objects, from large bodies of water (or being doused in it), iron weapons, and so on. Especially common objects, substances, or situations merit 12 CP instead of 6."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Pact"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Advanced Witchcraft Ability|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PactLevel|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.113"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 642,
+    "record_key": "Pact ~ Energy ~ Susceptibility Common Items"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

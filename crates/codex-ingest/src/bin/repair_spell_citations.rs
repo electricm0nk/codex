@@ -1,5 +1,5 @@
 //! Repairs the spell-citation defect `SD31-E6-F2-001` root-caused and logged
-//! at `docs/release/SD-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row
+//! at `docs/stc/stc-31-corpus-closure-grind/artifacts/OPEN-ISSUES.md` row
 //! 33: **101 `spell` corpus records cite a `.MOD` row instead of the base
 //! declaration row**, so `v06_work_inventory::apply_done_rung_stamps` (which
 //! joins `corpus_literal_sweep`'s verified set on the UNIT's own

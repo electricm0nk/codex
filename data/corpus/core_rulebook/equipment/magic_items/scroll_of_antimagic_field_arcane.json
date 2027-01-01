@@ -5,7 +5,7 @@
     "cost_gp": 1650.0,
     "description": "Negates magic within 10 ft.",
     "key": "Scroll of Antimagic Field (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Antimagic Field (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augment Attack ~ Continuing",
+    "name": "Augment Attack / Continuing",
+    "description": "(+6 CP) lets an attack cause +1 point/ round of damage until treated with an easy (DC 13) Heal check. It otherwise lasts up to twice the attacking character's level in rounds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Augment Attack ~ Continuing"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Augment Attack_1f"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) lets an attack cause +1 point/ round of damage until treated with an easy (DC 13) Heal check. It otherwise lasts up to twice the attacking character's level in rounds."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 26,
+    "record_key": "Augment Attack ~ Continuing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

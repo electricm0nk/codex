@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Tides of Light and Darkness ~ Armor of Darkness",
+    "name": "Tides of Light and Darkness / Armor of Darkness",
+    "description": "(6 CP). You may expend a Channeling attempt to create simple physical equipment from pure force. You may create up to (Intensity) individual pieces (complex items, such as a suit of plate armor, may count as up to six items at the option of the Game Master) which will last for up to (Magnitude) minutes. Such items are effectively unbreakable and, where relevant, have a +%1 (Cha Mod) Profane bonus.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tides of Light and Darkness ~ Armor of Darkness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_9h_4"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.TidesOfLightAndDark"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Tides of Light and Darkness ~ Force Barrier ~ Negative"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to create simple physical equipment from pure force. You may create up to (Intensity) individual pieces (complex items, such as a suit of plate armor, may count as up to six items at the option of the Game Master) which will last for up to (Magnitude) minutes. Such items are effectively unbreakable and, where relevant, have a +%1 (Cha Mod) Profane bonus.|CHA"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 177,
+    "record_key": "Tides of Light and Darkness ~ Armor of Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

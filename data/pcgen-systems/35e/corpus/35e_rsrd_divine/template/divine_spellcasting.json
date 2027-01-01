@@ -1,0 +1,120 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:29:44Z",
+  "data": {
+    "key": "Divine Spellcasting",
+    "name": "Divine Spellcasting",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Divine Spellcasting (Adept)|Divine Spellcasting (Assassin)|Divine Spellcasting (Bard)|Divine Spellcasting (Blackguard)|Divine Spellcasting (Cleric)|Divine Spellcasting (Druid)|Divine Spellcasting (Paladin)|Divine Spellcasting (Ranger)|Divine Spellcasting (Sorcerer)|Divine Spellcasting (Wizard)"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelAdept|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelAssassin|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelBard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelBlackguard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelCleric|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelDruid|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelPaladin|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelRanger|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelSorcerer|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EffectiveLevelWizard|0"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelAdept|(var(\"BL=Adept\")+var(\"CL=Adept\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelAssassin|(var(\"BL=Assassin\")+var(\"CL=Assassin\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelBard|(var(\"BL=Bard\")+var(\"CL=Bard\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelBlackguard|(var(\"BL=Blackguard\")+var(\"CL=Blackguard\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelCleric|(var(\"BL=Cleric\")+var(\"CL=Cleric\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelDruid|(var(\"BL=Druid\")+var(\"CL=Druid\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelPaladin|(var(\"BL=Paladin\")+var(\"CL=Paladin\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelRanger|(var(\"BL=Ranger\")+var(\"CL=Ranger\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelSorcerer|(var(\"BL=Sorcerer\")+var(\"CL=Sorcerer\"))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EffectiveLevelWizard|(var(\"BL=Wizard\")+var(\"CL=Wizard\"))"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/divine/rsrd_divine_templates.lst",
+    "sha256": "e073fecc33b3b8b556aca976bec4b1ad3d1018e9490ae0fd00918ccdab2e516f",
+    "line": 57,
+    "record_key": "Divine Spellcasting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

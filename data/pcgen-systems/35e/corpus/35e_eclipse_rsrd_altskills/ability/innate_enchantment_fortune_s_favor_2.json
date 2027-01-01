@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Fortunes Favor",
+    "name": "Innate Enchantment / Fortune's Favor",
+    "description": "Fortune's Favor grants the recipient a (Spell Level +1) luck bonus on skill and attribute checks for its duration. &nl;+2 Luck bonus to skills and checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Fortunes Favor"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Fortunes Favor"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "Fortune's Favor grants the recipient a (Spell Level +1) luck bonus on skill and attribute checks for its duration."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;+2 Luck bonus to skills and checks."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.AdeptChoice|2|TYPE=Luck"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 369,
+    "record_key": "Innate Enchantment ~ L1 ~ Fortunes Favor"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

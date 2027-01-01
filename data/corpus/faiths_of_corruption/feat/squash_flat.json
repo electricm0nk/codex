@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Combat"
+    ],
+    "key": "Squash Flat",
+    "category": "General",
+    "name": "Squash Flat",
+    "description": "You are able to bull rush an opponent straight to the ground.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Improved Bull Rush,Merciless Rush",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst",
+    "sha256": "2262345ba38f8b3e8285916fcc7f77c1b9334c18018393a4eb2a98c5a330f5aa",
+    "line": 16,
+    "record_key": "Squash Flat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

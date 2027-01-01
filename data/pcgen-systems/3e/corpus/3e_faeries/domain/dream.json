@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Dream",
+    "name": "Dream",
+    "raw_tokens": [
+      {
+        "key": "BONUS",
+        "value": "DC|DOMAIN.Dream|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "DESC",
+        "value": "You can cast dream domain spells ans those involving sleep at +1 caster level. You can also cast snooze as a 0-level spell."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Dream=0|Snooze|Dream=1|Sleep|Dream=2|Dreamspeak|Dream=3|Nap|Dream=4|Fitful Sleep|Dream=5|Sleepwalking|Dream=6|Sleepless Curse|Dream=7|Improved Nap|Dream=8|Recurring Nightmare|Dream=9|Mind Blank"
+      }
+    ],
+    "description": "You can cast dream domain spells ans those involving sleep at +1 caster level. You can also cast snooze as a 0-level spell."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_domains.lst",
+    "sha256": "809c0a41fde30d78a7518976c38d8e6b18bb3d591249791d17fc9e8e29e1b3a9",
+    "line": 6,
+    "record_key": "Dream"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

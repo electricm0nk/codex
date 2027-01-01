@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Initial Sorcerer Magic Level",
+    "name": "Initial Sorcerer Magic Level",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Initial Sorcerer Magic Level"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Magic_Level_01_Sorcerer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagicLevels.BaseLevel"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SorcererCasterLevel|0"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Sorcerer"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|Sorcerer|SorcererCasterLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "PCLEVEL|Sorcerer|var(\"SorcererMagicLvls\")-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SorcererCasterLevel|-var(\"SorcererMagicLvls\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SorcererCasterLevel|var(\"PointBuySorcererCasterLvl\")+var(\"CasterLevelAll\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 61,
+    "record_key": "Initial Sorcerer Magic Level"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

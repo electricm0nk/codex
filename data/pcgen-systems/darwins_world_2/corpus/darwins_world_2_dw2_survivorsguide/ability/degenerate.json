@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Degenerate",
+    "name": "Degenerate",
+    "description": "Degenerate background characters comes from a community that were once - often within recent ancestral memory - capable of fully understanding the technology and culture of the Ancients. Now, however, due to circumstances such as constant war, civil unrest, or a communal need to focus on other aspects of survival, the community has degenerated. A Degenerate community is able to utilize the stuff of the Ancients, even their language and culture, but has lost all sense of context.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Degenerate background characters comes from a community that were once - often within recent ancestral memory - capable of fully understanding the technology and culture of the Ancients. Now, however, due to circumstances such as constant war, civil unrest, or a communal need to focus on other aspects of survival, the community has degenerated. A Degenerate community is able to utilize the stuff of the Ancients, even their language and culture, but has lost all sense of context."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Degenerate)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 11,
+    "record_key": "Degenerate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

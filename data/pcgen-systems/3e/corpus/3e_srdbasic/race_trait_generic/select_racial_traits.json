@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Select Racial Traits",
+    "name": "Select Racial Traits",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 64,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Human Racial Trait Default|PRERACE:1,Human"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Dwarf Racial Trait Default|PRERACE:1,Dwarf"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 66,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Elf Racial Trait Default|PRERACE:1,Elf"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Gnome Racial Trait Default|PRERACE:1,Gnome"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 68,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Half-Elf Racial Trait Default|PRERACE:1,Half-Elf"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 69,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Half-Orc Racial Trait Default|PRERACE:1,Half-Orc"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|Halfling Racial Trait Default|PRERACE:1,Halfling"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Human Racial Trait Default|PRERACE:1,Human"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Dwarf Racial Trait Default|PRERACE:1,Dwarf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Elf Racial Trait Default|PRERACE:1,Elf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Gnome Racial Trait Default|PRERACE:1,Gnome"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Half-Elf Racial Trait Default|PRERACE:1,Half-Elf"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Half-Orc Racial Trait Default|PRERACE:1,Half-Orc"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Halfling Racial Trait Default|PRERACE:1,Halfling"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 45,
+    "record_key": "Select Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

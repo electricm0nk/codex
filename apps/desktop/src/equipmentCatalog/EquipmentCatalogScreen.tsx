@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import type { EquipmentCatalogEntryDto } from '../boundary/loadEquipmentCatalog';
 import { categoryTabs, equipmentCategoryFor } from '../characterHub/equipmentCategories';
+import { EQUIPMENT_BOOK_LABELS } from '../bookLabels';
 import { loadEquipmentCatalogWithNotice } from './equipmentCatalogRuntime';
 
 const panel: CSSProperties = {
@@ -22,15 +23,8 @@ export function typesWarning(typesError: string | null | undefined): string | nu
   return `Categories unavailable: ${typesError}. Items are listed under Uncategorized until the type data can be read.`;
 }
 
-/** Display labels for the wire's short book codes. */
-export const BOOK_LABELS: Record<string, string> = {
-  CRB: 'Core Rulebook',
-  APG: "Advanced Player's Guide",
-  ACG: 'Advanced Class Guide',
-  B1: 'Bestiary 1',
-  ARG: 'Advanced Race Guide',
-  PU: 'Pathfinder Unchained',
-};
+/** Display labels for the wire's short book codes: every book's title, generated from the book data. */
+export const BOOK_LABELS: Record<string, string> = EQUIPMENT_BOOK_LABELS;
 
 /**
  * The book codes `equipment_catalog.rs` exports as
@@ -215,7 +209,7 @@ export function EquipmentCatalogScreen(props: { onClose: () => void }) {
                 style={categoryButtonStyle(book === code)}
                 title={BOOK_LABELS[code] ?? code}
               >
-                {code} ({bookCounts[code] ?? 0})
+                {BOOK_LABELS[code] ?? code} ({bookCounts[code] ?? 0})
               </button>
             ))}
           </div>
@@ -291,7 +285,7 @@ export function EquipmentCatalogScreen(props: { onClose: () => void }) {
                       style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginLeft: '0.5rem' }}
                       title={BOOK_LABELS[entry.book] ?? entry.book}
                     >
-                      {entry.book}
+                      {BOOK_LABELS[entry.book] ?? entry.book}
                     </span>
                     <span style={{ color: 'var(--color-text-muted)', fontSize: '0.72rem', marginLeft: '0.5rem' }}>
                       {equipmentCategoryFor(entry)}

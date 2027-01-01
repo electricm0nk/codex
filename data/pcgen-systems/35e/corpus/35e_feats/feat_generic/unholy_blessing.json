@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Unholy Blessing",
+    "name": "Unholy Blessing",
+    "description": "Having been blessed by a demon, you radiate powerful evil and are rewarded with an unholy aura.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Infernal Pact,Immunity"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=12"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "500 XP cost."
+      },
+      {
+        "key": "DESC",
+        "value": "Having been blessed by a demon, you radiate powerful evil and are rewarded with an unholy aura."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_infernal.lst",
+    "sha256": "1f09050db50bc2d7dc1bac3749324263bdf2b6d8d0bb39389bd64da3baeaf949",
+    "line": 32,
+    "record_key": "Unholy Blessing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

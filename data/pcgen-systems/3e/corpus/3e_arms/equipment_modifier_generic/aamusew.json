@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AAMUSEW",
+    "name": "Muse",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AAMUSEW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Craft|2|TYPE=Competence|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Bardic Knowledge|5|TYPE=Insight|PRECLASS:1,Bard=1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Muse|TIMES=1|CASTERLEVEL=7|Legend Lore|PRECLASS:1,Bard=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 187,
+    "record_key": "AAMUSEW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

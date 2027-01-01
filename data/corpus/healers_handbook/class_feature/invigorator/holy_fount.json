@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Invigorator ~ Holy Fount",
+    "name": "Holy Fount",
+    "class": "Paladin",
+    "description": "For a %1 rounds equal to 1/2 the invigorator's paladin level, the invigorator and all nonevil allies within a 10-foot radius of her gain fast healing 10.|InvigoratorHolyFountRounds",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invigorator ~ Holy Fount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.InvigoratorClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvigoratorHolyFountRounds|0"
+      },
+      {
+        "key": "DESC",
+        "value": "For a %1 rounds equal to 1/2 the invigorator's paladin level, the invigorator and all nonevil allies within a 10-foot radius of her gain fast healing 10.|InvigoratorHolyFountRounds"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvigoratorHolyFountRounds|max(1,classlevel(\"Paladin\")/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_abilities_class.lst",
+    "sha256": "c2cd39ed2ebcd5e9cf9e78e8c5e9f8cd8d4d1f395ccc992cb6d5bccee2c20801",
+    "line": 268,
+    "record_key": "Invigorator ~ Holy Fount"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

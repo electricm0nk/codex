@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Self-Loading Blowgun",
+    "name": "Self-Loading Blowgun",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Blowgun",
+      "path": "3e/wizards_of_the_coast/srd/basics/srd_equip_weap_ranged.lst",
+      "line": 44
+    },
+    "mods": [
+      {
+        "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "COST",
+            "value": "2000"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Blowgun"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Simple.Ranged.Piercing.Container.Projectile.Asian.Projectile.Blowgun"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Needle"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1"
+      },
+      {
+        "key": "EQMOD",
+        "value": "WOOD"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SRDEquipmentI"
+      },
+      {
+        "key": "COST",
+        "value": "2000"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipment.lst",
+    "sha256": "bc03cf6f411446f40d191c89226f98419d7c65303374ec46583367ad91e22887",
+    "line": 102,
+    "record_key": "Self-Loading Blowgun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

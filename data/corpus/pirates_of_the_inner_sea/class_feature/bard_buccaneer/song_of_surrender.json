@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Bard Buccaneer ~ Song of Surrender",
+    "name": "Song of Surrender",
+    "class": "Bard",
+    "description": "You can use your performance to encourage an enemy to surrender. To be affected, an enemy must be within 30 feet and be able to see and hear your performance. An affected enemy feels the irresistible urge to drop any held weapons and fall prone. This effect lasts for 1 round-essentially, the affected enemy takes no actions on its next turn other than to lie prone, although it is not considered flat-footed or helpless. A Will saving throw (DC %1) negates the effect. This ability affects only a single creature. Song of Surrender is an Enchantment (Compulsion), Mind-Affecting, Language-Dependent ability and relies on audible components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard Buccaneer ~ Song of Surrender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural.BardSuggestion"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardSongOfSurrenderDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your performance to encourage an enemy to surrender. To be affected, an enemy must be within 30 feet and be able to see and hear your performance. An affected enemy feels the irresistible urge to drop any held weapons and fall prone. This effect lasts for 1 round-essentially, the affected enemy takes no actions on its next turn other than to lie prone, although it is not considered flat-footed or helpless. A Will saving throw (DC %1) negates the effect. This ability affects only a single creature. Song of Surrender is an Enchantment (Compulsion), Mind-Affecting, Language-Dependent ability and relies on audible components."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardSongOfSurrenderDC|10+(BardLvl/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pirates_of_the_inner_sea/potis_abilities_class.lst",
+    "sha256": "61389deca0b6d4d87f65a4960ea9db573b7af9004e001b65ec909648a5e147a5",
+    "line": 45,
+    "record_key": "Bard Buccaneer ~ Song of Surrender"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

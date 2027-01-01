@@ -1,7 +1,7 @@
 //! SD-26 Epic 3 Criterion 3.1 -- one-off codegen tool that dumps the
 //! *already-completed* `rules_catalog::crb` module state into the
 //! `data/corpus/core_rulebook/` JSON cache (Shape B, per
-//! `docs/release/SD-26-ingest-strategy-and-rule-system-plumbing/decisions.md`
+//! `docs/stc/stc-26-ingest-strategy-and-rule-system-plumbing/decisions.md`
 //! §7/§11).
 //!
 //! **This binary is a generation-time tool, not shipped runtime code.** It
@@ -277,7 +277,7 @@ fn equipment_source(file: &CorpusFile, index: &LineIndex<'_>, entry: &EquipmentT
             record_key: entry.key.to_string(),
             original_ingest_defect:
                 "same-line 'DESC:.CLEAR' sentinel followed by a real DESC: token on the same corpus row; \
-                 an earlier codegen pass captured only the .CLEAR sentinel (SD-25 criterion 7.N fix)"
+ an earlier codegen pass captured only the .CLEAR sentinel (fixed by the web second-source pass)"
                     .to_string(),
         });
     }
@@ -804,7 +804,7 @@ fn main() {
         }
     }
 
-    println!("SD-26 3.1 core_rulebook cache generation report");
+    println!("core_rulebook cache generation report");
     println!("  classes written: {class_written} / {}", ClassId::ALL.len());
     if !class_unattributed.is_empty() {
         println!("  classes UNATTRIBUTED (skipped, not written): {class_unattributed:?}");

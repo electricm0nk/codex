@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:04Z",
+  "data": {
+    "key": "GDGT_SPR_SHDN",
+    "name": "Sporadic Shut Down Flaw",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GDGT_SPR_SHDN"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.90"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Weird"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InventionLevel,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InventionLevel|-1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Sporadic Shut Down %|BaseInventionLevel"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/rocket_rangers/rocketrangers_equipmods.lst",
+    "sha256": "b14e3fffffd420c5942cb991d0546aff278225464608b8b850bda9ab5bba30ed",
+    "line": 39,
+    "record_key": "GDGT_SPR_SHDN"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

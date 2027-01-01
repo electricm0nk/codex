@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Bear Totem ~ Grapple Bonus",
+    "name": "Grapple Bonus",
+    "description": "+4 bonus on grapple checks when raging",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bear Totem ~ Grapple Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.BarbarianClassFeatures"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 bonus on grapple checks when raging"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Beginning at 5th level, a bear-totem barbarian gains a +4 bonus on grapple checks when raging."
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|COMBAT|TOHIT.Grapple|4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 24,
+    "record_key": "Bear Totem ~ Grapple Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Count the PCGen surface on the LIVE side of the repo and fail when it rises
--- `AT-35-E1-005` (`docs/release/SD-35-corpus-sheet-completion/epic-breakdown.md`),
+-- `AT-35-E1-005` (`docs/stc/stc-35-corpus-sheet-completion/epic-breakdown.md`),
 enforcing `decisions.md` §11 and `technical-design.md` §0.
 
 Why this exists
@@ -52,7 +52,7 @@ This gate used to count comments, on the premise that "a comment explaining a
 PCGen token on the live side is a sign the code next to it still needs one".
 That premise stopped holding. Epics 1-6 drained the code side and left the
 prose: by 2026-09-11 the census in
-`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003-SWEEP_cycle1_residue_shape_census.py`
+`docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003-SWEEP_cycle1_residue_shape_census.py`
 measured `comment_hits=2686 code_hits=3628` over 197 live files, of which
 `files_comment_only=114` -- 114 files whose code reads nothing and whose only
 remaining hits are doc comments. The "sign" was false in 58% of the files it

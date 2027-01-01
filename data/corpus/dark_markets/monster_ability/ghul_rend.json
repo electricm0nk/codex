@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:03Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Ghul ~ Rend",
+    "delivery": "Extraordinary",
+    "description": "A ghul that hits with both claw attacks latches onto the opponent's body and tears the flesh. This automatically deals an extra 2d6+6 points of damage.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "dark_markets:monster_ability:ghul_rend",
+    "name": "Rend",
+    "owners": [
+      "dark_markets:monster:ghul"
+    ],
+    "rename": null,
+    "source_page": "p.63",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_abilities_race.lst",
+    "sha256": "4d1cdb46b0d62bb0fbd1800ae2820c13ca23e23cc5393d7adb6737393da3c548",
+    "line": 27,
+    "record_key": "Ghul ~ Rend"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Dead Eye",
+    "name": "Dead Eye",
+    "description": "If you use the full-attack option while shooting, add your level to the damage of your attack. Creatures that aren't subject to Critical Hits do not suffer the additional damage caused by Dead Eye.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Brave=6,Gunslinger=6"
+      },
+      {
+        "key": "DESC",
+        "value": "If you use the full-attack option while shooting, add your level to the damage of your attack. Creatures that aren't subject to Critical Hits do not suffer the additional damage caused by Dead Eye."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.52"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 10,
+    "record_key": "Dead Eye"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

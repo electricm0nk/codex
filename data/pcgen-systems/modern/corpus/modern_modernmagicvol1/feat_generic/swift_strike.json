@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:27Z",
+  "data": {
+    "key": "Swift Strike",
+    "name": "Swift Strike",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SAB",
+        "value": "Swift Strike"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|INITIATIVE|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats_hidden.lst",
+    "sha256": "db43ec8e131980dd1d1bc62aa423781bd00612558ebdc6de0cf2a7ad72dd878c",
+    "line": 17,
+    "record_key": "Swift Strike"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

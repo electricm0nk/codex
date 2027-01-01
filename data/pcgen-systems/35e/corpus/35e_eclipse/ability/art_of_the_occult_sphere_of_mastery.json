@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Art of the Occult ~ Sphere of Mastery",
+    "name": "Art of the Occult / Sphere of Mastery",
+    "description": "(+6 CP, requires Spellweaver). Your art carries you out of the world. Performers can still be seen and heard for the duration of their performances, but they and the area immediately about them (a 5 foot radius) exist in a pocket dimension of their own. Nothing can enter that area or interrupt the performance unless it can cross dimensional boundaries or the artist permits it. Static artworks can be set into their own pocket-realms, although the artist can leave up to (Int Mod +1) routes open to reach them through.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Art of the Occult ~ Sphere of Mastery"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_9c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ArtoftheOccult"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Art of the Occult ~ Spellweaver"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Spellweaver). Your art carries you out of the world. Performers can still be seen and heard for the duration of their performances, but they and the area immediately about them (a 5 foot radius) exist in a pocket dimension of their own. Nothing can enter that area or interrupt the performance unless it can cross dimensional boundaries or the artist permits it. Static artworks can be set into their own pocket-realms, although the artist can leave up to (Int Mod +1) routes open to reach them through."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 424,
+    "record_key": "Art of the Occult ~ Sphere of Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

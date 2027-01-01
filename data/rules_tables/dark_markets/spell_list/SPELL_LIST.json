@@ -1,0 +1,62 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "dark_markets/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "dark_markets",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Euphoric Cloud",
+      "name_pi_line": null,
+      "school": "Conjuration",
+      "level": null,
+      "description": "Living creatures in the cloud are fascinated. Affected targets are considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+    },
+    {
+      "key": "Night Blindness",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": null,
+      "description": "Rendest the subject blind except in conditions of bright light."
+    },
+    {
+      "key": "Pesh Addiction (Lesser)",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": null,
+      "description": "Commands subject of 7 HD or less to use pesh or refined pesh."
+    },
+    {
+      "key": "Pesh Addiction",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": null,
+      "description": "This spell functions similarly to lesser pesh addiction, except that it affects a creature of any HD and allows no saving throw."
+    },
+    {
+      "key": "Pesh Vigor",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": null,
+      "description": "Gain 1d10+(min(CASTERLEVEL,10)) temporary hp. When the spell ends you gain a -2 penalty to all abily scores for 24 hours. You are considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+    },
+    {
+      "key": "Suffocation (Instant)",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": null,
+      "description": "Touch attack kills subject. Creatures that do not need to breathe are immune to this spell. The target is considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+    },
+    {
+      "key": "Suffocation (Slow)",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": null,
+      "description": "The target is unable to breathe and is treated as if she is holding her breath. Strong stimulants, effects that increase the target's Constitution, or physical trauma (such as taking 10 or more points of damage from a single attack) negate the spell immediately. Creatures that do not need to breathe are immune to this spell. The target is considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Restoration Mastery",
+    "category": "Item Mastery",
+    "name": "Restoration Mastery",
+    "description": "You can heal more than just injuries of the flesh. You can cause an item that has a conjuration (healing) spell of 2nd level or higher listed in its construction requirements to cast lesser restoration. If you have 9 ranks in both Heal and Use Magic Device, you can instead cause an item that has a conjuration (healing) spell of 3rd level or higher listed in its construction requirements to cast either remove blindness/deafness or remove paralysis. You can use this feat once per day, plus an additional time per day when your base Fortitude save bonus reaches +9 and +12.",
+    "prerequisites": [
+      "PRESKILL:2,Heal=5,Use Magic Device=5",
+      "PRECHECKBASE:1,Fortitude=3"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 43,
+    "record_key": "Restoration Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,132 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points (Bard)",
+    "name": "Bonus Spell Points (Bard)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Bard_Bonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardSpellStatScore|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BardSpellLVL|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 12|PREVAREQ:BardSpellStatScore,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 14|PREVAREQ:BardSpellStatScore,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 16|PREVAREQ:BardSpellStatScore,3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 18|PREVAREQ:BardSpellStatScore,4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 20|PREVAREQ:BardSpellStatScore,5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 22|PREVAREQ:BardSpellStatScore,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 24|PREVAREQ:BardSpellStatScore,7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 26|PREVAREQ:BardSpellStatScore,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 28|PREVAREQ:BardSpellStatScore,9"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 30|PREVAREQ:BardSpellStatScore,10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 32|PREVAREQ:BardSpellStatScore,11"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 34|PREVAREQ:BardSpellStatScore,12"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 36|PREVAREQ:BardSpellStatScore,13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 38|PREVAREQ:BardSpellStatScore,14"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 40|PREVAREQ:BardSpellStatScore,15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 42|PREVAREQ:BardSpellStatScore,16"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 44|PREVAREQ:BardSpellStatScore,17"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 46|PREVAREQ:BardSpellStatScore,18"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 48|PREVAREQ:BardSpellStatScore,19"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points ~ Bard 50|PREVARGTEQ:BardSpellStatScore,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardSpellStatScore|(CHASCORE-10)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BardSpellLVL|(BardLVL+1)/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 189,
+    "record_key": "Bonus Spell Points (Bard)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

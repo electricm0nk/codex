@@ -1,0 +1,17 @@
+{
+  "schema": "form.schema.json",
+  "instance": {
+    "fields": {
+      "Box 1": { "row": "Grit" }
+    },
+    "widgets": [
+      { "field": "Notes", "widget": 0, "fill": { "row": "Wits" } },
+      { "field": "Notes", "widget": 2, "fill": { "track": { "kind": "track", "name": "Oil" } } }
+    ],
+    "groups": [
+      { "boxes": [ { "field": "Tick 1" }, { "field": "Tick 2" }, { "field": "Pair", "widget": 0 } ],
+        "fill": { "track": { "kind": "track", "name": "Oil" } } },
+      { "boxes": [ { "field": "Tick 3" } ], "fill": { "row": "Oil.max" } }
+    ]
+  }
+}

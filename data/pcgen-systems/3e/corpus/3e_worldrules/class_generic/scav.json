@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Scav",
+    "name": "Scav",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "pp.21-23"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Scv"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 59,
+        "head": "CLASS:Scav",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LN,NG,TN,NE,CN"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "CLASS:Scav",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Bluff|TYPE=Craft|Decipher Script|Forgery|Gather Information|Hide|Intuit Direction|Move Silently|Open Lock|Pick Pocket|Search|Spot|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Skill Choice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|CL/5+1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nature Sense"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Radiation Sense"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Canny Defense (%)|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|AC|WIS|PREVAREQ:LowArmor,0|TYPE=Enhancement"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|LowArmor|var(\"COUNT[EQTYPE.ARMOR.EQUIPPED]\")-var(\"COUNT[EQTYPE.ARMOR.EQUIPPED.IS.LIGHT]\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "LowArmor|0"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Feign Death (% rounds)|FeignDeathRounds"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FeignDeathRounds|CL*10"
+          },
+          {
+            "key": "DEFINE",
+            "value": "FeignDeathRounds|0"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shadow in the Open"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulesclasses.lst",
+    "sha256": "72d82a31ea5968c46638a3e64c3c2610e7c92e233e1a41924c91b4db3568d2c6",
+    "line": 57,
+    "record_key": "Scav"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

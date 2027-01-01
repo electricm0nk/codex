@@ -1,0 +1,15 @@
+{
+  "schema": "kinds/item.schema.json",
+  "fails_because": {
+    "keyword": "type",
+    "at": "/values/light",
+    "reason": "a worn item's value read by a formula is a number"
+  },
+  "instance": {
+    "kind": "item",
+    "name": "Tin Lantern",
+    "values": {
+      "light": "bright"
+    }
+  }
+}

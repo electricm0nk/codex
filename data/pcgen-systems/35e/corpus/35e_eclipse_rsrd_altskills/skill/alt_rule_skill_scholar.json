@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Scholar",
+    "name": "Scholar",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Scholar"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Scholar"
+      },
+      {
+        "key": "DESC",
+        "value": " Covers Knowledge/Geography, Knowledge/History, and Knowledge/Nobility and Royalty - as well as creatures, customs, etiquette, and law. Every five full ranks of Scholar provides a one-level step in one of the Favored Enemy or Favored Foe variants from Eclipse."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Scholar|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Scholar),Full Skill Buy (Alt Rule Skill ~ Scholar)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Scholar"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dexterity.DEX.Base.Eclipse.Scholar"
+      },
+      {
+        "key": "DESC",
+        "value": " Covers Knowledge/Geography, Knowledge/History, and Knowledge/Nobility and Royalty - as well as creatures, customs, etiquette, and law. Every five full ranks of Scholar provides a one-level step in one of the Favored Enemy or Favored Foe variants from Eclipse."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Scholar|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Scholar),Full Skill Buy (Alt Rule Skill ~ Scholar)"
+      }
+    ],
+    "description": "Covers Knowledge/Geography, Knowledge/History, and Knowledge/Nobility and Royalty - as well as creatures, customs, etiquette, and law. Every five full ranks of Scholar provides a one-level step in one of the Favored Enemy or Favored Foe variants from Eclipse."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 21,
+    "record_key": "Alt Rule Skill ~ Scholar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

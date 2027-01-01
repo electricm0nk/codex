@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Void Elemental School ~ Aura of Prescience",
+    "name": "Aura of Prescience",
+    "class": "Void Elemental School",
+    "description": "You can emit a 30-foot aura of void energy for %1 rounds. Allies within this aura gain a +2 insight bonus on ability checks, attack rolls, damage rolls, saving throws, and skill checks. These rounds do not need to be consecutive.|VoidElementalSchoolLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Void Elemental School ~ Aura of Prescience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can emit a 30-foot aura of void energy for %1 rounds. Allies within this aura gain a +2 insight bonus on ability checks, attack rolls, damage rolls, saving throws, and skill checks. These rounds do not need to be consecutive.|VoidElementalSchoolLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Benefit|(%1 rounds/day)|VoidElementalSchoolLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|VoidElementalSchoolLVL"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Rounds per day"
+      },
+      {
+        "key": "PREVARLT",
+        "value": "Wizard_CF_SchoolPower8,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 118,
+    "record_key": "Void Elemental School ~ Aura of Prescience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

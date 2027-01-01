@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "This spell magically holds shut a door, gate, window, or shutter of wood, metal, or stone.",
     "key": "Wand of Hold Portal",
-    "name": "Wand",
+    "name": "Wand of Hold Portal",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

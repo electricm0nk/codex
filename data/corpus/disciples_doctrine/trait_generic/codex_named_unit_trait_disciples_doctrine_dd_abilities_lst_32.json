@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:22:07Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_32)",
+    "name": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_32)",
+    "description": "The creature gains a +%1 enhancement bonus to Charisma.|StormRocQuahAspect",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.FaithTrait"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.Animal Focus"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "StormRocQuahAspect|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The creature gains a +%1 enhancement bonus to Charisma.|StormRocQuahAspect"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormRocQuahAspect|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormRocQuahAspect|2|PRELEVEL:MIN=8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|StormRocQuahAspect|2|PRELEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|StormRocQuahAspect|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalFocusMouseDisabled|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/dd_abilities.lst",
+    "sha256": "c3051a5b224d38c2b98a90e5a162878f6641d7186b5c90f279c5aba3fd00a69d",
+    "line": 32,
+    "record_key": "Codex-Named Unit (trait_disciples_doctrine_dd_abilities_lst_32)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "disciples_doctrine:dd_abilities.lst:32"
+  }
+}

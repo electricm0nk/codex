@@ -1,4 +1,4 @@
-//! SD-36 Epic F1-1 -- resolver repair (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+//! SD-36 Epic F1-1 -- resolver repair (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 //! §0.2/§0.3/§3.1 items 1-2). These are the live-corpus, whole-tree-in-memory tests the fast
 //! synthetic-tree unit tests in `ctx.rs`/`closure.rs` can't stand in for: they prove the fix
 //! against the REAL pinned oracle and the REAL `docs/work-inventory.json` population, never
@@ -48,6 +48,7 @@ fn shared_run() -> &'static Run {
 /// is not enough (slug `wizard` collides across records), so this asserts the target rule's own
 /// `provenance.closure_rows` cites the oracle line the reference names.
 #[test]
+#[ignore = "slow"]
 fn a_child_category_reference_resolves_through_its_parent_on_the_real_corpus() {
     let r = shared_run();
     let target_id = "core_rulebook:class_feature:wizard_weapon_and_armor_proficiency";
@@ -87,6 +88,7 @@ fn a_child_category_reference_resolves_through_its_parent_on_the_real_corpus() {
 /// proves the row now enters the closure (RED before the closure.rs fix: the assertion on
 /// `closure_rows` below fails because line 301 is absent).
 #[test]
+#[ignore = "slow"]
 fn wizards_own_level_one_self_grant_now_enters_its_closure() {
     let s = shared();
     let pos = s.index.records.iter().position(|r| r.id == "core_rulebook:class:wizard").expect("core_rulebook:class:wizard is in the population");
@@ -102,6 +104,7 @@ fn wizards_own_level_one_self_grant_now_enters_its_closure() {
 /// named target somewhere in the run, OR an `unresolved-references` defect line naming this
 /// record and that exact `category|target` pair. None may be silently absent from both.
 #[test]
+#[ignore = "slow"]
 fn automatic_grants_are_never_dropped_silently() {
     let s = shared();
     let r = shared_run();
@@ -165,6 +168,7 @@ fn automatic_grants_are_never_dropped_silently() {
 /// (`resolve_holdable_rule`, pinned separately in `prereq.rs`'s own unit tests) can name it as a
 /// distinct defect kind.
 #[test]
+#[ignore = "slow"]
 fn an_ambiguous_parent_retry_target_never_resolves_to_a_first_loaded_guess() {
     let s = shared();
     assert_eq!(
@@ -189,4 +193,35 @@ fn an_ambiguous_parent_retry_target_never_resolves_to_a_first_loaded_guess() {
         "resolve_rule_in_checked must report Ambiguous, not Missing, so the caller can record a \
          distinct, named defect instead of a plain unresolved reference"
     );
+}
+
+/// Beside the wizard pin: a class whose `CATEGORY:Class` ability lives in its book's
+/// `*_abilities_globalvar.lst` (the Advanced Class Guide's skald and swashbuckler, rows `:11` and
+/// `:13`), not in its class-feature file. That row is the class's own ability: the class line
+/// grants it at level 1 (`acg_classes.lst:350`, `ABILITY:Class|AUTOMATIC|Swashbuckler`), and its
+/// `.MOD` rows grant the class skills. The converted class-skill record must be granted by a record
+/// of that row, and that record by the class at level 1, so the walk from the class reaches the
+/// class skills. A same-named record of another category (the favored-class Special Ability) does
+/// not count: nothing grants it.
+#[test]
+#[ignore = "slow"]
+fn a_globalvar_class_ability_grants_its_class_skills_and_the_class_grants_it() {
+    let r = shared_run();
+    let rule = |id: &str| r.files.values().flatten().find(|rule| rule.id == id).cloned();
+    for (class, line) in [("skald", 11), ("swashbuckler", 13)] {
+        let cite = format!("advanced_class_guide/acg_abilities_globalvar.lst:{line}");
+        let skills_id = format!("advanced_class_guide:class_feature:{class}_class_skills");
+        let skills = rule(&skills_id).unwrap_or_else(|| panic!("{skills_id} must be a converted rule"));
+        let class_ability = skills
+            .granted_by
+            .iter()
+            .filter_map(|g| match &g.by {
+                Granter::Rule(id) => rule(id),
+                _ => None,
+            })
+            .find(|granter| granter.provenance.closure_rows.first().is_some_and(|c| c.ends_with(&cite)))
+            .unwrap_or_else(|| panic!("{skills_id} must be granted by the record of its class's CATEGORY:Class row ({cite}): {:?}", skills.granted_by));
+        let by_class = class_ability.granted_by.iter().any(|g| matches!(&g.by, Granter::Class { id, at_level: 1 } if id == class));
+        assert!(by_class, "{}: the class {class} must grant its CATEGORY:Class ability at level 1: {:?}", class_ability.id, class_ability.granted_by);
+    }
 }

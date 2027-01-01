@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Techslinger ~ Technic Training",
+    "name": "Technic Training",
+    "class": "Gunslinger",
+    "description": "Starting at 5th level, a techslinger can select one specific type of advanced technology firearm (such as a laser pistol, mindrender, stun gun, or zero rifle). Thereafter, she gains a bonus equal to her Dexterity modifier on damage rolls when using that firearm. Furthermore, she treats all detrimental glitches of timeworn versions of her selected firearm as a result of no glitch. (She can retain the effects ofbeneficial glitches if she wishes.) Every 4 levels thereafter (9th, 13th, and 17th), the techslinger selects another type of advanced technology firearm, gaining these bonuses for those types as well. This ability replaces gun training.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Techslinger ~ Technic Training"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.Gunslinger Class Feature.SpecialQuality.GunslingerClassFeatures"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TechnicTrainingSelection|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 5th level, a techslinger can select one specific type of advanced technology firearm (such as a laser pistol, mindrender, stun gun, or zero rifle). Thereafter, she gains a bonus equal to her Dexterity modifier on damage rolls when using that firearm. Furthermore, she treats all detrimental glitches of timeworn versions of her selected firearm as a result of no glitch. (She can retain the effects ofbeneficial glitches if she wishes.) Every 4 levels thereafter (9th, 13th, and 17th), the techslinger selects another type of advanced technology firearm, gaining these bonuses for those types as well. This ability replaces gun training."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Technic Training Choice|TechnicTrainingSelection"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TechnicTrainingSelection|(GunslingerLVL-1)/4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 59,
+    "record_key": "Techslinger ~ Technic Training"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

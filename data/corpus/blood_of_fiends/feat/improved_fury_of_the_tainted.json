@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Improved Fury of the Tainted",
+    "category": "Combat",
+    "name": "Improved Fury of the Tainted",
+    "description": "Your hatred for goodness is rivaled only by your ability to repel it. While raging, you gain spell resistance equal to 10 + your class level against spells with the good descriptor.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Rage",
+      "PREABILITY:1,CATEGORY=FEAT,Fury of the Tainted",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling",
+      "PRESTAT:1,CHA=13",
+      "PRETOTALAB:8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 21,
+    "record_key": "Improved Fury of the Tainted"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

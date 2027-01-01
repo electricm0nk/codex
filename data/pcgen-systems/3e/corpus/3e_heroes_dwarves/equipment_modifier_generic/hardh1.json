@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "HARDH1",
+    "name": "Hardenedx1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "HARDH1"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "HARDH2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Heavy"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,EQMOD=HARDH1"
+      },
+      {
+        "key": "SPROP",
+        "value": "adds +5 to item Hardness"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_equipmods.lst",
+    "sha256": "eaecb88d795c7ce7fb742f255919c7c90d82e274bae59b8f3fa245692291155e",
+    "line": 54,
+    "record_key": "HARDH1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

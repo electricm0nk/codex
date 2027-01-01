@@ -73,7 +73,6 @@ const UPDATE_MANIFEST_CANON: CanonicalUpdateManifestSchemaShape = {
     'tranche_id',
     'source_branch',
     'source_commit',
-    'release_notes_path',
     'release_notes_url',
     'release_notes_hash',
     'linux_appimage',

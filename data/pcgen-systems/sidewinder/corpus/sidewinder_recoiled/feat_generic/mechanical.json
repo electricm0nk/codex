@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Mechanical",
+    "name": "Mechanical",
+    "description": "Provides a bonus on Operate Vehicle and Repair checks.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Tough.Smart.Professor.Artisan"
+      },
+      {
+        "key": "DESC",
+        "value": "Provides a bonus on Operate Vehicle and Repair checks."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|Repair|TYPE=OperateVehicle"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|LIST|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_feats.lst",
+    "sha256": "4061faefcf1b83e6c7b0e4c1321d8b6d74153251ad1c674ddccfb681ae6f910c",
+    "line": 28,
+    "record_key": "Mechanical"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

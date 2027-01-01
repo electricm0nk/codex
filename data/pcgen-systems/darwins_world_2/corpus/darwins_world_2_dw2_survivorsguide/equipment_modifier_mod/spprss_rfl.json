@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "SPPRSS_RFL",
+    "name": "SPPRSS_RFL",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment_modifier",
+      "key": "SPPRSS_RFL",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "COST",
+        "value": "1250"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_equipmods.lst",
+    "sha256": "0edb9b7ccab89a76749fe4645fbaf7e9ea6954813f824dd7380d11f4bc4644c4",
+    "line": 43,
+    "record_key": "SPPRSS_RFL.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

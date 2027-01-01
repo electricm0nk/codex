@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Sacred Oath ~ Oath of Devotion",
+    "name": "Oath of Devotion",
+    "description": "The Oath of Devotion binds a paladin to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these paladins meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels-the perfect servants of good-as their ideals, and incorporate images of angelic wings into their helmets or coats of arms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sacred Oath ~ Oath of Devotion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Class Feature.SpecialQuality.Sacred Oath"
+      },
+      {
+        "key": "DESC",
+        "value": "The Oath of Devotion binds a paladin to the loftiest ideals of justice, virtue, and order. Sometimes called cavaliers, white knights, or holy warriors, these paladins meet the ideal of the knight in shining armor, acting with honor in pursuit of justice and the greater good. They hold themselves to the highest standards of conduct, and some, for better or worse, hold the rest of the world to the same standards. Many who swear this oath are devoted to gods of law and good and use their gods' tenets as the measure of their devotion. They hold angels-the perfect servants of good-as their ideals, and incorporate images of angelic wings into their helmets or coats of arms."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Channel Divinity ~ Sacred Weapon|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Channel Divinity ~ Turn the Unholy|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Aura of Devotion|PRECLASS:1,Paladin=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Purity of Spirit|PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Holy Nimbus|PRECLASS:1,Paladin=20"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Channel Divinity ~ Sacred Weapon|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Channel Divinity ~ Turn the Unholy|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Aura of Devotion|PRECLASS:1,Paladin=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Purity of Spirit|PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Paladin Class Feature|AUTOMATIC|Oath of Devotion ~ Holy Nimbus|PRECLASS:1,Paladin=20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=1|Protection from Evil and Good,Sanctuary|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=2|Lesser Restoration,Zone Of Truth|PRECLASS:1,Paladin=5"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=3|Beacon Of Hope,Dispel Magic|PRECLASS:1,Paladin=9"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=4|Freedom Of Movement,Guardian Of Faith|PRECLASS:1,Paladin=13"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=5|Commune,Flame Strike|PRECLASS:1,Paladin=17"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=1|Protection from Evil and Good,Sanctuary|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=2|Lesser Restoration,Zone Of Truth|PRECLASS:1,Paladin=5"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=3|Beacon Of Hope,Dispel Magic|PRECLASS:1,Paladin=9"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=4|Freedom Of Movement,Guardian Of Faith|PRECLASS:1,Paladin=13"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=5|Commune,Flame Strike|PRECLASS:1,Paladin=17"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=1|Protection from Evil and Good,Sanctuary|PRECLASS:1,Paladin=3"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=2|Lesser Restoration,Zone Of Truth|PRECLASS:1,Paladin=5"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=3|Beacon Of Hope,Dispel Magic|PRECLASS:1,Paladin=9"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=4|Freedom Of Movement,Guardian Of Faith|PRECLASS:1,Paladin=13"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Paladin=5|Commune,Flame Strike|PRECLASS:1,Paladin=17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 637,
+    "record_key": "Sacred Oath ~ Oath of Devotion"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

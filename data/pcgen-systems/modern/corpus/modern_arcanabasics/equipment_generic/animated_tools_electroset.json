@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Animated Tools (electroset)",
+    "name": "Animated Tools (electroset)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Magic.Wondrous"
+      },
+      {
+        "key": "COST",
+        "value": "34"
+      },
+      {
+        "key": "WT",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaFXItems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Normally works like a deluxe tool kit (+2 equipment bonus on electrical Repair checks."
+      },
+      {
+        "key": "SPROP",
+        "value": "On command the tools animate and begin repairing a single damaged electrical item within 5 ft. (Repair skill +10). The user must remain within 30 ft during the repair."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_fx.lst",
+    "sha256": "ee06518ae09f169cad042f602f835c791d24bb5a8df5f288b10d287bc9774797",
+    "line": 68,
+    "record_key": "Animated Tools (electroset)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

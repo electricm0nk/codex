@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:40Z",
+  "data": {
+    "ability_keys": [],
+    "challenge_rating": "13",
+    "corpus_key": "Red Reaver",
+    "external_ability_refs": [
+      "Red Reaver Distracted",
+      "Red Reaver Flight",
+      "Red Reaver Rend",
+      "Red Reaver Roar"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "curse_of_the_crimson_throne_ap10:monster:red_reaver",
+    "monster_class": "Magical Beast:16",
+    "name": "Red Reaver",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d8",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": "2d6",
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Magical Beast",
+    "size": "L",
+    "source_page": "p.88",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 18
+      },
+      {
+        "ability": "DEX",
+        "amount": -4
+      },
+      {
+        "ability": "CON",
+        "amount": 12
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      },
+      {
+        "ability": "CHA",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/ap10_races.lst",
+    "sha256": "e471cdb4b2f119682f9911dc15c854ae75d096680aace43ecd0df7d48c2abc70",
+    "line": 10,
+    "record_key": "Red Reaver"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

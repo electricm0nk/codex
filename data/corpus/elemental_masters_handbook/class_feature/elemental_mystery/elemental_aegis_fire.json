@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Elemental Aegis/Fire",
+    "name": "Elemental Aegis (Fire)",
+    "class": "Oracle",
+    "description": "You can conjure an enveloping, protective force made of fire that grants you a +%1 armor bonus to AC. You can use this armor for 1 hour per day per oracle level. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|ElementalAegisBonus You also gain fire resistance 2 (this stacks with any other fire resistance you have).|PRECLASS:1,Oracle=13",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Elemental Aegis/Fire"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Elemental Aegis Type"
+      },
+      {
+        "key": "DESC",
+        "value": "You can conjure an enveloping, protective force made of fire that grants you a +%1 armor bonus to AC. You can use this armor for 1 hour per day per oracle level. This duration does not need to be consecutive, but it must be spent in 1-hour increments.|ElementalAegisBonus"
+      },
+      {
+        "key": "DESC",
+        "value": "You also gain fire resistance 2 (this stacks with any other fire resistance you have).|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance to Fire|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FireResistanceBonus|2|TYPE=Resistance.STACK|PRECLASS:1,Oracle=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 186,
+    "record_key": "Elemental Mystery ~ Elemental Aegis/Fire"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

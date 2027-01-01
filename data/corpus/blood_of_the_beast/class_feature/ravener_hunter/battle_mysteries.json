@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Battle Mystery",
+    "name": "Battle Mysteries",
+    "class": "Inquisitor",
+    "description": "You draw upon the divine mystery of Battle to grant your spells and powers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Battle Mystery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterMystery.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterBattleMysteriesQualify|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You draw upon the divine mystery of Battle to grant your spells and powers."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Ravener Hunter Battle Mysteries Class Skills"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Ravener Hunter Battle Mystery Revelation|RavenerHunterMysteryLevel"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterBattleMysteriesQualify|1"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=1|Enlarge Person|PRECLASS:1,Inquisitor=2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=2|Fog Cloud|PRECLASS:1,Inquisitor=4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=3|Magic Vestment|PRECLASS:1,Inquisitor=6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=4|Wall of Fire|PRECLASS:1,Inquisitor=8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=5|Righteous Might|PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=6|Bull's Strength (Mass)|PRECLASS:1,Inquisitor=12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=7|Control Weather|PRECLASS:1,Inquisitor=14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=8|Earthquake|PRECLASS:1,Inquisitor=16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Inquisitor=9|Storm of Vengeance|PRECLASS:1,Inquisitor=18"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 404,
+    "record_key": "Ravener Hunter ~ Battle Mystery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

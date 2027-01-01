@@ -8,14 +8,14 @@ This file is owned by god-emporer (doctrine + admin scaffold). Updates require t
 
 ## Files
 
-| File | Branch | Notes |
-|---|---|---|
-| `tranche-3.json` | `tranche/3` | Source of truth for Tranche 3 protection. No-PR shape per operator decision 2026-07-06. |
+No live ruleset file is held here today. The rulesets of closed tranche branches (`tranche-3.json`,
+`tranche-2-7.json`) are records, archived at `docs/governance/branch-rulesets-archive/` (STC-44
+`decisions.md` §21 D-19); nothing on GitHub changed when they moved.
 
 To add a new tranche:
 
 1. Cut the tranche branch per `devops/tranche-branch-governance` (§"Tranche start").
-2. Copy `tranche-3.json` to a new `<tranche-name>.json`, update `_meta.branch`, `_meta.baseline_sha`, `_meta.mirrors_doctrine`, the `enforcement` block, and any tranche-specific status checks.
+2. Copy `docs/governance/branch-rulesets-archive/tranche-3.json` to a new `<tranche-name>.json`, update `_meta.branch`, `_meta.baseline_sha`, `_meta.mirrors_doctrine`, the `enforcement` block, and any tranche-specific status checks.
 3. Commit on the new tranche branch (so the ruleset artifact lives next to the branch it protects).
 4. Apply via one of the methods below.
 
@@ -32,7 +32,7 @@ Each file in this directory is a single ruleset payload. There is no automatic a
 
 ```bash
 # Validate locally first:
-python3 -c "import json; json.load(open('.github/branch-protection-rulesets/tranche-3.json'))"
+python3 -c "import json; json.load(open('.github/branch-protection-rulesets/<ruleset>.json'))"
 
 # Apply (requires a token with `repo:admin` scope on electricm0nk/codex):
 curl -fsSL -X POST \
@@ -40,7 +40,7 @@ curl -fsSL -X POST \
   -H "Accept: application/vnd.github+json" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
   https://api.github.com/repos/electricm0nk/codex/rulesets \
-  -d @.github/branch-protection-rulesets/tranche-3.json
+  -d @.github/branch-protection-rulesets/<ruleset>.json
 ```
 
 On success, GitHub returns the created ruleset id; record it back into the file's `_meta.applied_ruleset_id` field for future audits.

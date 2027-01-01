@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Sphere Singer ~ Wandering Dream",
+    "name": "Wandering Dream",
+    "class": "Sphere Singer",
+    "description": "The sphere singer gains Lucid Dreamer as a bonus feat. Each night as she sleeps, she can contact a single person. This functions as dream, except that the sphere singer must be very familiar with the recipient. Many sphere singers keep contact with distant family or lovers this way.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sphere Singer ~ Wandering Dream"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Sphere Singer Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "DESC",
+        "value": "The sphere singer gains Lucid Dreamer as a bonus feat. Each night as she sleeps, she can contact a single person. This functions as dream, except that the sphere singer must be very familiar with the recipient. Many sphere singers keep contact with distant family or lovers this way."
+      },
+      {
+        "key": "DESC",
+        "value": "This effect allows the recipient to enter the sphere singer’s dreamscape, as per dream council (as if the recipient had cast dream in response).|PREVARGTEQ:SphereSingerLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Instead of contacting a familiar person, the sphere singer can travel to a creature’s dream and leave a suggestion. This functions as demand, but modifying dream instead of sending. When used this way, the normal restrictions on dream’s recipient apply. The sphere singer chooses which of these abilities to use (if any) when she goes to sleep.|PREVARGTEQ:SphereSingerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Lucid Dreamer"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_oa_ui.lst",
+    "sha256": "eab2b1bf160a41a86ad1bba928d1c0bb209a6e4178d83ac4c9faef8cb6906f86",
+    "line": 10,
+    "record_key": "Sphere Singer ~ Wandering Dream"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Wizard Patron ~ Rot",
+    "name": "Rot",
+    "class": "Wizard Patron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wizard Patron ~ Rot"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PactWizardPatron.SpecialQuality"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=1|Decompose Corpse|PREVARGTEQ:WizardLVL,2"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=2|Warp Wood|PREVARGTEQ:WizardLVL,4"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=3|Fungal Infestation|PREVARGTEQ:WizardLVL,6"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=4|Fleshworm Infestation|PREVARGTEQ:WizardLVL,8"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=5|Plague Carrier|PREVARGTEQ:WizardLVL,10"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=6|Epidemic|PREVARGTEQ:WizardLVL,12"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=7|Creeping Doom|PREVARGTEQ:WizardLVL,14"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=8|Horrid Wilting|PREVARGTEQ:WizardLVL,16"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Wizard=9|Cursed Earth|PREVARGTEQ:WizardLVL,18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/support/hhh_abilities_class_botc.lst",
+    "sha256": "e85e85d26414be59ceb2876d905796f5a368b0c6af16e5d474f6f6f5dbdec8fc",
+    "line": 6,
+    "record_key": "Wizard Patron ~ Rot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

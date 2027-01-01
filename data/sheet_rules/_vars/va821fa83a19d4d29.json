@@ -1,0 +1,1 @@
+{"var":"va821fa83a19d4d29","label":"Emerald Stone CStack","declared_by":["seekers_of_secrets:ability:ioun_stone_emerald_ellipsoid_cracked","seekers_of_secrets:equipment:ioun_stone_emerald_ellipsoid_cracked"],"contributions":[{"rule_id":"seekers_of_secrets:ability:ioun_stone_emerald_ellipsoid_cracked","expr":{"Const":1},"when":"Always"}],"provenance":{}}

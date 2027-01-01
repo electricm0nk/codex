@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Weapon Specialization",
+    "name": "Weapon Specialization",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Weapon Specialization",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "LotusWarrior"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat_mod.lst",
+    "sha256": "28800c569a71d89ba8592eac5265f30c5a2853d264cf3835b53d31f9dad51645",
+    "line": 11,
+    "record_key": "CATEGORY=FEAT|Weapon Specialization.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

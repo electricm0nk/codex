@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Psionic Body",
+    "name": "Psionic Body",
+    "description": "Your mind reinforces your body.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Psionic"
+      },
+      {
+        "key": "DESC",
+        "value": "Your mind reinforces your body."
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|CURRENTMAX|2*COUNT[FEATTYPE=Psionic]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PsionicFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_feats.lst",
+    "sha256": "bdc6c04de56c86c24c8fa24d2c445186d161ef1815fc280026cdaa45204d0ea7",
+    "line": 68,
+    "record_key": "Psionic Body"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

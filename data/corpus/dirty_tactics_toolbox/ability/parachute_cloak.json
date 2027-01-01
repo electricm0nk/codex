@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Cloak Trick ~ Parachute Cloak",
+    "name": "Parachute Cloak",
+    "description": "While wearing a cloak, you can adjust your grip so that it catches the air as you fall. If you use both of your hands to hold on to your cloak as you fall, you can attempt a DC 20 Acrobatics check to ignore the first 20 feet fallen (as opposed to the usual DC 15 check to ignore only the first 10 feet), and you avoid falling prone at the end of your jump even if you take damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloak Trick ~ Parachute Cloak"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "While wearing a cloak, you can adjust your grip so that it catches the air as you fall. If you use both of your hands to hold on to your cloak as you fall, you can attempt a DC 20 Acrobatics check to ignore the first 20 feet fallen (as opposed to the usual DC 15 check to ignore only the first 10 feet), and you avoid falling prone at the end of your jump even if you take damage."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 26,
+    "record_key": "Cloak Trick ~ Parachute Cloak"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

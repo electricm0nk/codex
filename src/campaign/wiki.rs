@@ -399,6 +399,7 @@ mod tests {
             members: vec![FolderMember { name: "Dana".to_owned(), added_at: "2026-11-17T00:00:00Z".to_owned() }],
             created_at: "2026-11-17T00:00:00Z".to_owned(),
             updated_at: "2026-11-17T00:00:00Z".to_owned(),
+            show_adventure_log_date: false,
         };
         folder::create_layout(&dir, &snapshot).expect("layout");
         dir

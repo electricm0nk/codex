@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Prone Combat",
+    "name": "Martial Arts Advanced / Prone Combat",
+    "description": "You take no penalties and opponents gain no bonuses when you lie on the ground.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Prone Combat"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_2h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.AdvancedMartialTech.AdvAndMastMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.AdvAndMastMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsBasicTaken,3"
+      },
+      {
+        "key": "DESC",
+        "value": "You take no penalties and opponents gain no bonuses when you lie on the ground."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 290,
+    "record_key": "Martial Arts Skill ~ Prone Combat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

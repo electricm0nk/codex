@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:42Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_faiths_of_purity_fop_abilities_lst_44)",
+    "name": "Codex-Named Unit (trait_faiths_of_purity_fop_abilities_lst_44)",
+    "description": "Your studies of Chaldira Zuzaristan's exploits have given you a knack for avoiding trouble. Once per day, when you fail a saving throw, you can reroll the saving throw. You must take the second result even if it is worse.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.ReligionTrait"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Chaldira Zuzaristan"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your studies of Chaldira Zuzaristan's exploits have given you a knack for avoiding trouble. Once per day, when you fail a saving throw, you can reroll the saving throw. You must take the second result even if it is worse."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_purity/fop_abilities.lst",
+    "sha256": "296ad1cb242fbbbc4c7e47176a3fdfdac717751609cce6d0c7dfff59debc4c96",
+    "line": 44,
+    "record_key": "Codex-Named Unit (trait_faiths_of_purity_fop_abilities_lst_44)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "faiths_of_purity:fop_abilities.lst:44"
+  }
+}

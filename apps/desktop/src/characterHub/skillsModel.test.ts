@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import {
   skillPointsStatus,
   allocationFromPersisted,
@@ -7,10 +8,14 @@ import {
   persistedFromAllocation,
   skillIdFor,
   SKILLS,
+  sheetSkillRanks,
   sheetSkillTotal,
   skillPointsSpent,
+  skillRows,
+  specialtySkillName,
   totalSkillPointsAvailable,
 } from './skillsModel';
+import { specialtyNames } from '../boundary/listSkillSpecialties';
 import { LOADING_CLASS_FACTS, failedClassFacts, loadedClassFacts, type ClassFactsState } from './classFactsModel';
 import { classFactsWire } from '../testSupport/classFactsWire';
 import { installClassRoster } from './classRoster';
@@ -88,21 +93,16 @@ function verifiesNewlyOfferedClassesHaveTheirClassSkills() {
 
 /**
  * Denominator: the 59 roster classes, each at level 1, as `list_class_facts` serves them. The
- * engine answers 50; the 9 ACG classes are Unknown by one mechanism (their class line's
- * `Class|<Class>` grant is an unresolved reference in the converted package, so the reader's walk
- * never reaches the class's own `<Class> ~ Class Skills` record) and each is NAMED with that reason.
+ * engine answers all 59 (the 9 Advanced Class Guide classes through their converted
+ * `CATEGORY:Class` ability); a class it could not answer would be NAMED with its reason.
  */
 function verifiesEveryRosterClassIsAnsweredOrNamed() {
   const served = classFactsWire().classes.filter((facts) => facts.level === 1);
   assertEqual(served.length, 59, 'every roster class served once at level 1');
   const answered = served.filter((facts) => facts.classSkills.status === 'known').map((facts) => facts.classId);
   const unknown = served.filter((facts) => facts.classSkills.status === 'unknown').map((facts) => facts.classId);
-  assertEqual(answered.length, 50, 'roster classes the engine answers');
-  assertEqual(
-    unknown.join(','),
-    'class:arcanist,class:brawler,class:hunter,class:investigator,class:shaman,class:skald,class:slayer,class:swashbuckler,class:warpriest',
-    'the 9 Unknown roster classes'
-  );
+  assertEqual(answered.length, 59, 'roster classes the engine answers');
+  assertEqual(unknown.join(','), '', 'no Unknown roster class');
   for (const classId of unknown) {
     const named = lookup([classId]).unanswered;
     assertEqual(named.length, 1, `${classId} is named`);
@@ -256,7 +256,61 @@ function verifiesTheSkillTotalIsTheLoadResponsesRow() {
   assertEqual(sheetSkillTotal(explanations, 'Climb'), null, 'no total row: Unknown');
 }
 
+/** A skill's ranks are the engine's `skill.ranks.<id>` row, whatever the bought ranks are; no row is null. */
+function verifiesTheSkillRanksAreTheLoadResponsesRow() {
+  const explanations = [
+    { id: 'skill.ranks.bluff', value: 7, detail: '7 ranks in bluff' },
+    { id: 'skill.ranks.perform_dance', value: 0, detail: '0 ranks in perform_dance' },
+    { id: 'skill.total.climb', value: 5, detail: 'not the ranks row' },
+  ];
+  assertEqual(sheetSkillRanks(explanations, 'Bluff'), 7, 'the row, award included');
+  assertEqual(sheetSkillRanks(explanations, 'Perform (Dance)'), 0, 'a specialty reads its own row; 0 is a value');
+  assertEqual(sheetSkillRanks(explanations, 'Climb'), null, 'no ranks row: null');
+}
+
+/**
+ * Craft, Perform and Profession are one skill per specialty: a specialty id reads as its book name,
+ * keys the allocation by that name, round-trips to the same id, reads its own `skill.total` row and
+ * is a row under its family; the Untrained records are offered as no specialty.
+ */
+function verifiesEachSpecialtyIsASkillOfItsOwn() {
+  assertEqual(specialtySkillName('skill:perform_keyboard_instruments'), 'Perform (Keyboard Instruments)', 'a two-word specialty');
+  assertEqual(specialtySkillName('skill:craft_traps'), 'Craft (Traps)', 'a Craft specialty');
+  assertEqual(specialtySkillName('skill:perform'), null, 'the family itself');
+  assertEqual(specialtySkillName('skill:knowledge_local'), null, 'Knowledge is a row already');
+  const persisted = [
+    { skillId: 'skill:perform_dance', ranks: 3 },
+    { skillId: 'skill:perform_sing', ranks: 1 },
+    { skillId: 'skill:profession_merchant', ranks: 5 },
+  ];
+  const allocation = allocationFromPersisted(persisted);
+  assertEqual(JSON.stringify(Object.keys(allocation)), JSON.stringify(['Perform (Dance)', 'Perform (Sing)', 'Profession (Merchant)']), 'keyed by name');
+  assertEqual(JSON.stringify(persistedFromAllocation(allocation)), JSON.stringify(persisted), 'the same ids go back');
+  const explanations = [{ id: 'skill.total.perform_dance', value: 7, detail: '3 ranks; Charisma +1; class skill +3 (class:bard)' }];
+  assertEqual(sheetSkillTotal(explanations, 'Perform (Dance)'), 7, 'a specialty reads its own total');
+  const rows = skillRows({ ...allocation, 'Craft (Traps)': 0 });
+  const names = rows.map((row) => row.name);
+  assertEqual(names.length, SKILLS.length + 4, 'one row per specialty held, a picked one at 0 ranks too');
+  assertEqual(names.indexOf('Perform (Dance)'), names.indexOf('Perform') + 1, 'under its family');
+  assertEqual(names.indexOf('Craft (Traps)'), names.indexOf('Craft') + 1, 'under its family');
+  assertEqual(rows.find((row) => row.name === 'Profession (Merchant)')?.ability, 'wisdom', "the family's ability");
+  assertEqual(
+    JSON.stringify(specialtyNames(['Perform (Untrained)', 'Perform (Sing)', 'Climb', 'Craft (Bows)', 'Knowledge (Local)'])),
+    JSON.stringify(['Craft (Bows)', 'Perform (Sing)']),
+    'only the specialties, never the untrained check'
+  );
+}
+
+/** The Skills panel lists its rows from `skillRows`, so a specialty held is a line of its own on the sheet. */
+function verifiesTheSkillsPanelListsEachSpecialty() {
+  const sheet = readFileSync(new URL('./CharacterSheet.tsx', import.meta.url), 'utf8');
+  assert(sheet.includes('skillRows(props.allocation).map((skill) =>'), 'the Skills box maps skillRows over the allocation');
+  assert(!/\bSKILLS\.map\(/.test(sheet), 'no Skills panel row list from SKILLS alone');
+}
+
 async function main() {
+  verifiesTheSkillsPanelListsEachSpecialty();
+  verifiesEachSpecialtyIsASkillOfItsOwn();
   verifiesSkillIdForOnAParentheticalSkillName();
   verifiesSkillIdForOnMultiWordNonParentheticalNames();
   verifiesIsClassSkillForAConfirmedBoundary();
@@ -265,6 +319,7 @@ async function main() {
   verifiesNewlyOfferedClassesHaveTheirClassSkills();
   verifiesEveryRosterClassIsAnsweredOrNamed();
   verifiesTheSkillTotalIsTheLoadResponsesRow();
+  verifiesTheSkillRanksAreTheLoadResponsesRow();
   verifiesLoadingAndFailureNameEveryClass();
   verifiesTotalSkillPointsAvailableReadsTheRoster();
   verifiesElowenPersistedAllocationLeavesNothingUnallocated();

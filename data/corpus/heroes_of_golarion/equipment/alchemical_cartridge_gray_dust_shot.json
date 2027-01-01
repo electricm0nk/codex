@@ -1,0 +1,39 @@
+{
+  "codex_generated_name": false,
+  "completeness": "chassis_only",
+  "data": {
+    "category": "General",
+    "cost_gp": 50.0,
+    "description": null,
+    "key": "Alchemical Cartridge (Gray Dust Shot)",
+    "name": "Alchemical Cartridge (Gray Dust Shot)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Ammunition.Resizable.FirearmGear.FirearmCartridge"
+      },
+      {
+        "key": "COST",
+        "value": "50"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T20:49:14Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 9,
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_equip.lst",
+    "record_key": "Alchemical Cartridge (Gray Dust Shot)",
+    "sha256": "23261135fc0ad00349e1fac9d26724c39f63de19a7e7d565999009dbab0ece28"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

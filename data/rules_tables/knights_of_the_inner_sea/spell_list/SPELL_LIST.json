@@ -1,0 +1,69 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "knights_of_the_inner_sea/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "knights_of_the_inner_sea",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Bed of Iron",
+      "name_pi_line": null,
+      "school": "Necromancy",
+      "level": 1,
+      "description": "Sleep comfortable in medium or heavy armor"
+    },
+    {
+      "key": "Carry Companion",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "Transform animal or magical beast into miniature stone figurine"
+    },
+    {
+      "key": "Clarion Call",
+      "name_pi_line": null,
+      "school": "Illusion",
+      "level": 1,
+      "description": "Amplify target's voice"
+    },
+    {
+      "key": "Emblazon Crest",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Target's armor or shield always display proper crest and coat of arms."
+    },
+    {
+      "key": "Keep Watch",
+      "name_pi_line": null,
+      "school": "Enchantment",
+      "level": 1,
+      "description": "Targets can keep vigil during the night and gain the benefit of a full night's sleep."
+    },
+    {
+      "key": "Serren's Armor Lock",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 2,
+      "description": "Cause target's armor to become a hindrance"
+    },
+    {
+      "key": "Serren's Swift Girding",
+      "name_pi_line": null,
+      "school": "Transmutation",
+      "level": 1,
+      "description": "Targets are instantly clad in their armors."
+    },
+    {
+      "key": "Ward Shield",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 4,
+      "description": "Enchant a shield to provide spell resistance (CASTERLEVEL+10)."
+    }
+  ]
+}

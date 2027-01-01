@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Honored Enemy",
+    "name": "Honored Enemy",
+    "description": "While you know that one day you must finally settle your differences, you have earned the trust and respect of an honorable foe.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Quest"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,LE"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "You must survive at least three combat encounters with the same, lawful-aligned enemy, at least one of which you must force him to flee. Afterwards, you must meet with the enemy again at least once, this time under peaceful conditions."
+      },
+      {
+        "key": "DESC",
+        "value": "While you know that one day you must finally settle your differences, you have earned the trust and respect of an honorable foe."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.137"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 25,
+    "record_key": "Honored Enemy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

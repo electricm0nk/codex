@@ -5,7 +5,7 @@
     "cost_gp": 1800.0,
     "description": "Imbue a suit of armor or a shield with an enhancement bonus of +1 for 12 hours.",
     "key": "Oil of Magic Vestment +3",
-    "name": "Potion",
+    "name": "Oil of Magic Vestment (CL 12th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

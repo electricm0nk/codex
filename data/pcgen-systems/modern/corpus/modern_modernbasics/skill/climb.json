@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Climb",
+    "name": "Climb",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "STR"
+      },
+      {
+        "key": "ACHECK",
+        "value": "YES"
+      },
+      {
+        "key": "TYPE",
+        "value": "Strength"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdskillsi"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb|8|PREMOVE:1,Climb=1|TYPE=Racial"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_skills.lst",
+    "sha256": "ccd690660dda464a3f4042a8938f9215962d72897e4d3112af63c2325e47007e",
+    "line": 19,
+    "record_key": "Climb"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

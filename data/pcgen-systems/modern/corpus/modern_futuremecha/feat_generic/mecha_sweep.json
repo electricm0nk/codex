@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Sweep",
+    "name": "Mecha Sweep",
+    "description": "You can use your mecha's great size and strength, along with your own knowledge of balance and leverage, to pick up a heavy object (such as a large tree or boulder) and attack an area as an attack action for %1d%2+%3 damage. The area affected is a half-circle with a radius equal to your mecha's reach. This attack deals damage to all creatures two or more size categories smaller than your mecha within the area. Though it can deal significant damage, this form of attack is awkward and unbalancing. You take a -2 penalty to your mecha's Defense and on Reflex saves until your next turn",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Mecha"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Mecha Operation,Power Attack"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "2 free hand slots"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your mecha's great size and strength, along with your own knowledge of balance and leverage, to pick up a heavy object (such as a large tree or boulder) and attack an area as an attack action for %1d%2+%3 damage. The area affected is a half-circle with a radius equal to your mecha's reach. This attack deals damage to all creatures two or more size categories smaller than your mecha within the area. Though it can deal significant damage, this form of attack is awkward and unbalancing. You take a -2 penalty to your mecha's Defense and on Reflex saves until your next turn|Sweep_Num|Sweep_Dice|STR*1.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_feats.lst",
+    "sha256": "81622af6da839540cfea2c379a8100b18270fbc68eabe434c31d6bcee562c5eb",
+    "line": 20,
+    "record_key": "Mecha Sweep"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

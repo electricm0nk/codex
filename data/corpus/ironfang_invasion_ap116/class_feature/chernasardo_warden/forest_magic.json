@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Forest Magic",
+    "name": "Forest Magic",
+    "class": "Chernasardo Warden",
+    "description": "You gain the ability to use a spell-like ability",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Forest Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChernasardoWardenBonusSpellCount|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to use a spell-like ability"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Chernasardo Warden Bonus Spell|ChernasardoWardenBonusSpellCount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChernasardoWardenBonusSpellCount|(ChernasardoWardenLVL+1)/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 9,
+    "record_key": "Chernasardo Warden ~ Forest Magic"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

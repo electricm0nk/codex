@@ -5,7 +5,7 @@
 //! math = 1+2+3+7, all = 1-7; then the Spellbook, Bio, Math and Notes each alone) and each PDF is
 //! written to `<dir>/<seed>-<paper>-<set>.pdf`; every path is printed. 2 x 2 x 8 = 32.
 //! Then Aldric, with seven languages stored through the bio save path (E2.16), prints the first-time
-//! set on both papers as `aldric-languages7-<paper>-none.pdf`: 32 + 2 = 34.
+//! set with the Bio box ticked (the languages print in the Bio section) on both papers as `aldric-languages7-<paper>-bio.pdf`: 32 + 2 = 34.
 //! With the variable unset the test writes nothing and passes.
 //!
 //! Run (from `apps/desktop/src-tauri`):
@@ -81,8 +81,8 @@ fn print_proof() {
     };
     save_character_bio_at_root(&aldric, &bio).expect("the seven languages save");
     for (paper, paper_name) in [(Paper::A4, "a4"), (Paper::Letter, "letter")] {
-        let request = PrintRequest { paper, sections: Some(FIRST_TIME), ..PrintRequest::default() };
-        let case = format!("aldric-languages7-{paper_name}-none");
+        let request = PrintRequest { paper, sections: Some(PrintSections { bio: true, ..FIRST_TIME }), ..PrintRequest::default() };
+        let case = format!("aldric-languages7-{paper_name}-bio");
         let rendered = render_sheet_pdf_at_root(&aldric, &request).unwrap_or_else(|err| panic!("{case}: renders: {err}"));
         let path = out.join(format!("{case}.pdf"));
         std::fs::write(&path, &rendered.pdf).unwrap_or_else(|err| panic!("{case}: writes {}: {err}", path.display()));

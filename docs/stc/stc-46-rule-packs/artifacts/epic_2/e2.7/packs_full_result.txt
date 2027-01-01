@@ -1,0 +1,5 @@
+run_tests.sh: running on guest test-01 at 872868119b68e14e793b25d02fe4d936d1c7ce4b plus the uncommitted tree
+==> packs-full — cargo test --locked --no-fail-fast -p <crate> -j 2 for every crate under crates/ but codex-ingest  (repo root)
+    PASS  packs-full  (codex-pack: 80 passed across 9 suites)
+  passed:  1  packs-full
+RESULT: PASS

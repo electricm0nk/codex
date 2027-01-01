@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:11Z",
+  "data": {
+    "key": "Subclass (Scoundrel Lvl 19)",
+    "name": "Subclass (Scoundrel Lvl 19)",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=19"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Subclass (Scoundrel Lvl 18)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImpromptuSneakTimes|1"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/honor_and_corruption/honorcorruption_templates.lst",
+    "sha256": "0c3e0a02a64b30c8f48984d83c2c3db46f8fccad30c3276dcad71d4df3a1360a",
+    "line": 55,
+    "record_key": "Subclass (Scoundrel Lvl 19)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

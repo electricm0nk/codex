@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Psychodermist ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Psychodermist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychodermist ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.PsychodermistClassFeatures"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Appraise|TYPE=Craft|Diplomacy|Disguise|Fly|Heal|Knowledge (arcana)|Knowledge (nature)|Knowledge (local)|Knowledge (planes)|Knowledge (religion)|Linguistics|Perception|TYPE=Profession|Sense Motive|Spellcraft|Survival|Use Magic Device"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/support/mhh_abilities_class_oa.lst",
+    "sha256": "0e6d6f3f80b090f5bc09c021604390270bc2c5daea648c769f8f936fbd6525bb",
+    "line": 9,
+    "record_key": "Psychodermist ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

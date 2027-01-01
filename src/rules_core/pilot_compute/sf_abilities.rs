@@ -256,7 +256,7 @@ mod sf_seed {
     use super::*;
     use crate::rules_core::pilot_compute::sf_defense::seed_support::{ability_builds, package, seeds};
 
-    const SEED_BUILDS: &str = "docs/release/SD-37-starfinder-1e/artifacts/epic_0/seed-builds.md";
+    const SEED_BUILDS: &str = "tests/fixtures/starfinder/seed-builds.md";
 
     /// `seed -> (row label -> six scores)` for the `At 1st level` and `**Final**` rows.
     fn seed_rows() -> BTreeMap<String, BTreeMap<String, [i64; 6]>> {

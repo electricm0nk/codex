@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:55Z",
+  "data": {
+    "key": "Short Stature",
+    "name": "Short Stature",
+    "description": "Even by dwarven standard, you are shorter and slighter of build than most.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Dwarf"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Dwarf"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "This feat may only be chosen at 1st level."
+      },
+      {
+        "key": "DESC",
+        "value": "Even by dwarven standard, you are shorter and slighter of build than most."
+      },
+      {
+        "key": "BONUS",
+        "value": "SIZEMOD|NUMBER|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_feats.lst",
+    "sha256": "61ecd6154a761c2b12eccce70dca5d48beef1151e1cb7c47ef7bc4b090ef0e25",
+    "line": 22,
+    "record_key": "Short Stature"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

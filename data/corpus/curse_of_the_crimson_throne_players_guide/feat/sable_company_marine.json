@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Sable Company Marine",
+    "category": "General",
+    "name": "Sable Company Marine",
+    "description": "You graduated from the elite hippogriff-riding school of the Endrin Military Academy",
+    "prerequisites": [
+      "PRECLASS:1,Ranger=4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_feats.lst",
+    "sha256": "82a7734116c7781633806a2c65abfd7f379bc9aca7d7e64ade858cc4a4dacf8b",
+    "line": 12,
+    "record_key": "Sable Company Marine"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

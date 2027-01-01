@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Credit Rating (Optional Rule)",
+    "name": "Credit Rating (Optional Rule)",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      },
+      {
+        "key": "SAB",
+        "value": "Credit Rating %|CREDIT_RATING"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CREDIT_RATING|0"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|WealthBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:1,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:2,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:3,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:4,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:5,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:6,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:7,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:8,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:9,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:10,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-3|PREABILITY:11,CHECKMULT,CATEGORY=FEAT,Windfall"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CREDIT_RATING|-1|PREABILITY:1,CATEGORY=FEAT,Star Employee"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_templates.lst",
+    "sha256": "4b77dfac0af3d97bb27a2e4e729ea2f87cc44b31bd22b92987fd4fb63a1faef4",
+    "line": 6,
+    "record_key": "Credit Rating (Optional Rule)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

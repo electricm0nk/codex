@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Heroic Path (Feyblooded)",
+    "name": "Heroic Path (Feyblooded)",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Feyblooded Heroic Path"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Fey Vision (Normal)|Fey Vision (Low Light)|Fey Vision (Darkvision 60)|Fey Vision (Darkvision 120)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      },
+      {
+        "key": "SAB",
+        "value": "Blinding Presence (Su)|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "SAB",
+        "value": "Unearthly Presence (Su)|PREPCLEVEL:MIN=20"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HeroicPath|0"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "HeroicPath,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|SR|10+(TL-HD)|PREPCLEVEL:MIN=13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HeroicPath|1"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=11)|CASTERLEVEL=(max(TL,1))|Detect Magic,10+MageStat|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=12)|CASTERLEVEL=(max(TL,1))|Change Self,11+MageStat|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=14)|CASTERLEVEL=(max(TL,1))|Charm Person,11+MageStat|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=15)|CASTERLEVEL=(max(TL,1))|Invisibility,11+MageStat|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=16)|CASTERLEVEL=(max(TL,1))|Detect Thoughts,12+MageStat|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=17)|CASTERLEVEL=(max(TL,1))|Dispel Magic,12+MageStat|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=18)|CASTERLEVEL=(max(TL,1))|Confusion,14+MageStat|PREPCLEVEL:MIN=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1+(TL>=19)|CASTERLEVEL=(max(TL,1))|Summon Nature's Ally IV,14+MageStat|PREPCLEVEL:MIN=9"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_templates.lst",
+    "sha256": "d171c5a4fbfe2ca3b51cbfaa2f1f36e65f7e1d5b4ea1607bdbf1116444a143c5",
+    "line": 17,
+    "record_key": "Heroic Path (Feyblooded)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

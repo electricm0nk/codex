@@ -1,0 +1,9 @@
+$ grep -c "STC-45 INTERIM NOTES" docs/stc/stc-45-abilities-feedback/release-notes.md
+0
+exit 1
+$ python3 tools/release/resolve_release_notes.py --repo-root .
+docs/stc/stc-45-abilities-feedback/release-notes.md
+exit 0
+$ python3 scripts/tranche/validate-tranche-notes.py --release-notes-path docs/stc/stc-45-abilities-feedback/release-notes.md
+{"status": "ok", "errors": [], "tranche_id": null, "channel": null, "release_notes_path": "docs/stc/stc-45-abilities-feedback/release-notes.md", "spec_domain": null, "required_sections_found": ["Summary", "User-Visible Changes", "Defects Fixed", "Operational Notes", "Verification Evidence", "Known Issues", "Update Eligibility"]}
+exit 0

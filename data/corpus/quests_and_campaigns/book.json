@@ -1,0 +1,256 @@
+{
+  "campaign": "Quests & Campaigns",
+  "generated_by": "scripts/book_lane.py",
+  "id": "quests_and_campaigns",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "qac_abilities.lst"
+      ],
+      "held": 23,
+      "pcgen": 23
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "qac_equip.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "quests_and_campaigns:equipment_modifier:fervent",
+          "quests_and_campaigns:equipment_modifier:heretical",
+          "quests_and_campaigns:equipment_modifier:kinslayer",
+          "quests_and_campaigns:equipment_modifier:patriotic",
+          "quests_and_campaigns:equipment_modifier:special_ability_fervent_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_heretical_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_kinslayer_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_patriotic_weapon",
+          "quests_and_campaigns:equipment_modifier:special_ability_treasonous_weapon",
+          "quests_and_campaigns:equipment_modifier:treasonous"
+        ]
+      },
+      "files": [
+        "qac_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 10
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "qac_feats.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "qac_spells.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "qac_abilities.lst"
+      ],
+      "held": 39,
+      "pcgen": 39
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 99,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/quests_and_campaigns",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 139,
+        "date": "2013-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 94,
+        "module": "quests_and_campaigns"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 102,
+        "code": "QAC"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 112
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 112
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 112
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 112,
+        "code": "QAC"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 112
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 108
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 89,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 89
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 89
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 89
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 49
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 49
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 106,
+        "variant": "QuestsAndCampaigns"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 85,
+        "code": "QAC"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 79,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Quests & Campaigns",
+        "lst_rel": "pathfinder/paizo/player_companion/quests_and_campaigns/qac_spells.lst",
+        "spell_id": "quests_and_campaigns",
+        "table_id": "quests_and_campaigns/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 49,
+        "spell_id": "quests_and_campaigns"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 49,
+        "spell_file": "qac_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 49
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 49
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 49,
+        "code": "QAC"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id quests_and_campaigns --pcgen-path pathfinder/paizo/player_companion/quests_and_campaigns (after the join's generators), then check",
+      "what": "equipment_modifier: 10 unit(s) not made in the lane",
+      "where": "data/corpus/quests_and_campaigns/equipment_modifier/"
+    }
+  ]
+}

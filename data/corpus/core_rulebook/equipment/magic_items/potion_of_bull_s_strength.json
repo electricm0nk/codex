@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "+4 enhancement bonus to Strength for 3 minutes",
     "key": "Potion of Bull's Strength",
-    "name": "Potion",
+    "name": "Potion of Bull's Strength",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

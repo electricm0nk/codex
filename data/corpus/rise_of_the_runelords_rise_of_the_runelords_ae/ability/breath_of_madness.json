@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:14Z",
+  "data": {
+    "key": "Black Magga ~ Breath of Madness",
+    "name": "Breath of Madness",
+    "description": "Black Magga can exhale a cloud of foul-smelling, poisonous breath as a standard action once every minute. This cloud of black smoke fills a 60-foot cone. All creatures in the area take ld6 points of Wisdom damage and become confused for ld6 rounds (a DC 27 Will save halves the Wisdom damage and negates the confusion effect). This is a mind-affecting poison effect. The save DC is Constitution-based. This breath weapon cannot be used while underwater.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Black Magga ~ Breath of Madness"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialAttack.Black Magga"
+      },
+      {
+        "key": "DESC",
+        "value": "Black Magga can exhale a cloud of foul-smelling, poisonous breath as a standard action once every minute. This cloud of black smoke fills a 60-foot cone. All creatures in the area take ld6 points of Wisdom damage and become confused for ld6 rounds (a DC 27 Will save halves the Wisdom damage and negates the confusion effect). This is a mind-affecting poison effect. The save DC is Constitution-based. This breath weapon cannot be used while underwater."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/rise_of_the_runelords/rise_of_the_runelords_ae/rotr_abilities.lst",
+    "sha256": "b9afe66c16baf91aa19148cdb3d94c1e6bbe5d3ef8e08da4eed60cb76f832d34",
+    "line": 10,
+    "record_key": "Black Magga ~ Breath of Madness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

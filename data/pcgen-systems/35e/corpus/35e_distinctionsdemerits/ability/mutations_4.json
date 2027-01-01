@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Mutations_4",
+    "name": "Mutations / 4",
+    "description": "are simply gifts which involve odd physical changes; they're rarely actually genetic. One might have gained claws (minor natural weapons), fur, or a tail (perhaps gaining a minor bonus to balance) from some beastman ancestors, have pupils which look like tiny skulls (A definite bonus on attempts to intimidate people if the target can see them, but likely to cause problems in other social situations), having an unusually tough hide (possibly equivalent to leather), be double-jointed (and thus get a bonus on escaping from bonds and such), having replacement limb(s) (These generally don't provide bonuses, but could have claws, or a secret compartment, or some such, depending on the origin), having scars, warped, or other obvious distinguishing features, (a set of fangs, scaly patches on the skin, \"anime hair\"), and so on. Mutations tend to cause minor social problems, and are usually pretty distinctive, this tends to make them either cheaper, or more effective, then the nonphysical gifts.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Mutations_4"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are simply gifts which involve odd physical changes; they're rarely actually genetic. One might have gained claws (minor natural weapons), fur, or a tail (perhaps gaining a minor bonus to balance) from some beastman ancestors, have pupils which look like tiny skulls (A definite bonus on attempts to intimidate people if the target can see them, but likely to cause problems in other social situations), having an unusually tough hide (possibly equivalent to leather), be double-jointed (and thus get a bonus on escaping from bonds and such), having replacement limb(s) (These generally don't provide bonuses, but could have claws, or a secret compartment, or some such, depending on the origin), having scars, warped, or other obvious distinguishing features, (a set of fangs, scaly patches on the skin, \"anime hair\"), and so on. Mutations tend to cause minor social problems, and are usually pretty distinctive, this tends to make them either cheaper, or more effective, then the nonphysical gifts."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 252,
+    "record_key": "Demerit_Mutations_4"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

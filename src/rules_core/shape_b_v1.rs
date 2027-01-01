@@ -1,5 +1,5 @@
 //! Shape B v1 — the license-aware, cross-book corpus-cache record schema
-//! authority for SD-27 (`docs/release/SD-27-future-state-book-content-ingestion/decisions.md`
+//! authority for SD-27 (`docs/stc/stc-27-future-state-book-content-ingestion/decisions.md`
 //! §17, cycle E2.0.5).
 //!
 //! **Consolidation, deliberately not book-local.** SD-26's Shape B v0

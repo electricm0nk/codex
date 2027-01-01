@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Mass Heroism",
+    "name": "Inspiration / Mass Heroism",
+    "description": "This works as per Heroism, except it affects %1 [level/2 + Cha Mod] targets. A target of Heroism becomes inspired to, well, heroism. The target gains a +2 Positive Level bonus [2 Positive Levels adds +2 to the user's BAB, saving throws, and AC, and adds 12 CP to the character, which he or she may spend on any desired feats or upgrades. With Mystic Artist, the artist selects the effects of the 12 CP ahead of time and it must be the same for each character affected. Positive Levels applied to Undead work like a level drain against a normal character.].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Mass Heroism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1h"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 48 ~ Mass Heroism"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,6"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,48"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MassHeroismTargets|0"
+      },
+      {
+        "key": "DESC",
+        "value": "This works as per Heroism, except it affects %1 [level/2 + Cha Mod] targets. A target of Heroism becomes inspired to, well, heroism. The target gains a +2 Positive Level bonus [2 Positive Levels adds +2 to the user's BAB, saving throws, and AC, and adds 12 CP to the character, which he or she may spend on any desired feats or upgrades. With Mystic Artist, the artist selects the effects of the 12 CP ahead of time and it must be the same for each character affected. Positive Levels applied to Undead work like a level drain against a normal character.].|MassHeroismTargets"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MassHeroismTargets|CHA+floor((EclipseHD/2)+(0.500001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 343,
+    "record_key": "Inspiration ~ Mass Heroism"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:59Z",
+  "data": {
+    "key": "Pact Ability ~ Starry Veil",
+    "name": "Starry Veil",
+    "description": "Once per day, the first time you suffer enough damage from a weapon attack to render you unconscious or dead, a strange nimbus of swirling darkness surrounds your opponent just before he lands the blow. Your opponent must succeed on a Fortitude saving throw (DC = 10 + 1/2 your level + your Con modifier) to avoid suffering a sudden bout of temporary blindness. Though your opponent's blindness only lasts for a moment (too brief a time for anyone to exploit it in battle), he automatically misses the attack that triggered the veil and you remain standing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pact Ability ~ Starry Veil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day, the first time you suffer enough damage from a weapon attack to render you unconscious or dead, a strange nimbus of swirling darkness surrounds your opponent just before he lands the blow. Your opponent must succeed on a Fortitude saving throw (DC = 10 + 1/2 your level + your Con modifier) to avoid suffering a sudden bout of temporary blindness. Though your opponent's blindness only lasts for a moment (too brief a time for anyone to exploit it in battle), he automatically misses the attack that triggered the veil and you remain standing."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_abilities.lst",
+    "sha256": "079d28fd3390344d59a022a54f52c8fa74b552338bc90415a6c96d6f0dc92cdb",
+    "line": 40,
+    "record_key": "Pact Ability ~ Starry Veil"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

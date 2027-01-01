@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Enduring Scar ~ Sacrifice",
+    "name": "Sacrifice",
+    "class": "Enduring Scar",
+    "description": "As an immediate action, the scar seeker can share the damage taken by one ally he can see within 30 feet. This functions as per shield other, but lasts only until the end of his next turn or until his ally moves farther than 30 feet from the scar seeker.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Enduring Scar ~ Sacrifice"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EnduringScar.SpecialQuality"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ScarSeekerLVL,3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "DESC",
+        "value": "As an immediate action, the scar seeker can share the damage taken by one ally he can see within 30 feet. This functions as per shield other, but lasts only until the end of his next turn or until his ally moves farther than 30 feet from the scar seeker."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 193,
+    "record_key": "Enduring Scar ~ Sacrifice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

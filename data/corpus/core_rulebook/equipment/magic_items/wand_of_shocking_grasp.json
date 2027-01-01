@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Your successful melee touch attack deals 1d6/level, max 5d6 points of electricity damage.",
     "key": "Wand of Shocking Grasp",
-    "name": "Wand",
+    "name": "Wand of Shocking Grasp",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hexcrafting ~ Card Slots",
+    "name": "Hexcrafting / Card Slots",
+    "description": "cost 8 CP each. Each adds one slot to your Hand. While cards are normally drawn randomly from your deck at the beginning of each session, characters may spend an extra +2 CP to designate a slot as \"Fixed\" when they buy it, in which case they simply put that card in their hand at the start of a session.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hexcrafting ~ Card Slots"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Hexcraft_1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Hexcrafting.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "cost 8 CP each. Each adds one slot to your Hand. While cards are normally drawn randomly from your deck at the beginning of each session, characters may spend an extra +2 CP to designate a slot as \"Fixed\" when they buy it, in which case they simply put that card in their hand at the start of a session."
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "COST",
+        "value": "8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.79"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 257,
+    "record_key": "Hexcrafting ~ Card Slots"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

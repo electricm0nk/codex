@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Wings of Fire ~ Mind Over Matter",
+    "name": "Way of the Wings of Fire / Mind Over Matter",
+    "description": "(+6 CP, requires Scales of the Dragon). Characters with Mind Over Matter may spend spell levels as needed to resist special attacks, even during other character's turns. They may sacrifice 2 spell levels per Negative Level, 1 spell level per point of attribute drain, or 3 spell levels against Paralysis. GM's may allow other, similar attacks to be resisted and set their own prices.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Wings of Fire ~ Mind Over Matter"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofWingsofFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Wings of Fire ~ Scales of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Scales of the Dragon). Characters with Mind Over Matter may spend spell levels as needed to resist special attacks, even during other character's turns. They may sacrifice 2 spell levels per Negative Level, 1 spell level per point of attribute drain, or 3 spell levels against Paralysis. GM's may allow other, similar attacks to be resisted and set their own prices."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.94"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 473,
+    "record_key": "Way of the Wings of Fire ~ Mind Over Matter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

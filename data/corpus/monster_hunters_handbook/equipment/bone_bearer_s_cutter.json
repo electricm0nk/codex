@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 21802.0,
+    "description": "1/day, as a standard action, make a melee attack at -5; if successful, dagger is lodged in target's bone, target takes -2 on attacks, damage, Reflex for one minute or until removed (DC 15 strength check)",
+    "key": "Bone Bearer's Cutter",
+    "name": "Bone Bearer's Cutter",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Bone Bearer's Cutter"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Bone Bearer's Cutter"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic"
+      },
+      {
+        "key": "EQMOD",
+        "value": "Special Ability ~ +1 ~ Weapon.Special Ability ~ Wounding ~ Weapon.Special Ability ~ Enhancement Cost|3500.Material ~ Steel"
+      },
+      {
+        "key": "SPROP",
+        "value": "1/day, as a standard action, make a melee attack at -5; if successful, dagger is lodged in target's bone, target takes -2 on attacks, damage, Reflex for one minute or until removed (DC 15 strength check)"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "28"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-15T01:31:12Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/mhh_equip_arms_armor.lst",
+    "record_key": "Bone Bearer's Cutter",
+    "sha256": "98dda03afde4c7e2adbfd65f3308d4a34c8ddf54f26eec2adac58e3b62737cfe"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

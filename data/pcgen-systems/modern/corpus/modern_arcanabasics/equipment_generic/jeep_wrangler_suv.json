@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Jeep Wrangler (SUV)",
+    "name": "Jeep Wrangler (SUV)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian.Truck.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*800"
+      },
+      {
+        "key": "COST",
+        "value": "28"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vm_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vacee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|800"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vm_speed|140"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vacee|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|32"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_vehicles.lst",
+    "sha256": "93a0551cc92a0f0e3b485273720d52b474f1595d60433f7e4a3386693719a477",
+    "line": 31,
+    "record_key": "Jeep Wrangler (SUV)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

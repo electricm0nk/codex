@@ -1,6 +1,6 @@
 //! Starfinder 1e book registry, licence exclusions and `.pcc` include structure (SD-37 E3.1).
 //!
-//! `docs/release/SD-37-starfinder-1e/decisions.md §6`: the converter's Starfinder book registry
+//! `docs/stc/stc-37-starfinder-1e/decisions.md §6`: the converter's Starfinder book registry
 //! lists only the books whose licence row in `docs/governance/license-matrix.md` says
 //! **include**; the three excluded PCCs (SSRGG, LPJ Design, the core `_society` add-on) are
 //! absent from it and are named in the exclusion record, so an excluded book cannot be read.

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Witch White-Haired Witch ~ White Hair Strangle",
+    "name": "White Hair Strangle",
+    "class": "Witch",
+    "description": "When your hair is grappling with an opponent, that creature is considered strangled, and cannot speak or cast spells with verbal components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Witch White-Haired Witch ~ White Hair Strangle"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "When your hair is grappling with an opponent, that creature is considered strangled, and cannot speak or cast spells with verbal components."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_class.lst",
+    "sha256": "9332ba433bcfbd4843e5899a2112c7c5a0eb65bca2aafef4b37e94666aa2220a",
+    "line": 37,
+    "record_key": "Witch White-Haired Witch ~ White Hair Strangle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

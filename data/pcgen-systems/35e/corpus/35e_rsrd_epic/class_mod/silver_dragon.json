@@ -1,0 +1,115 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Silver Dragon",
+    "name": "Silver Dragon",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Silver Dragon",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 218,
+        "head": "43",
+        "raw_tokens": [
+          {
+            "key": "DR",
+            "value": "15/Epic"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|DragonAge|1"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "MISC|CR|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|2"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "43:REPEATLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CON|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "46:REPEATLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "STAT|INT|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|WIS|2|TYPE=Racial.STACK"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|CHA|2|TYPE=Racial.STACK"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "46:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "51:REPEATLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spell Capacity|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_classes_monsters_dragons_epic.lst",
+    "sha256": "5340ec641f165fb0b9352922c43fade54579f94a59946d096d8029a3d057d66f",
+    "line": 217,
+    "record_key": "CLASS:Silver Dragon.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

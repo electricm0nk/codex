@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Fated Guide ~ Shepherd to the Dead",
+    "name": "Shepherd to the Dead",
+    "class": "Fated Guide",
+    "description": "A fated guide adds disrupt undead and sanctify corpse to her list of spells known.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fated Guide ~ Shepherd to the Dead"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Features.FatedGuideClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      },
+      {
+        "key": "DESC",
+        "value": "A fated guide adds disrupt undead and sanctify corpse to her list of spells known."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Spiritualist=0|Disrupt Undead"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Spiritualist=1|Sanctify Corpse"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 206,
+    "record_key": "Fated Guide ~ Shepherd to the Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

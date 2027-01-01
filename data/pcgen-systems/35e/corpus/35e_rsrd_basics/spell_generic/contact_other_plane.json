@@ -1,0 +1,142 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Contact Other Plane",
+    "name": "Contact Other Plane",
+    "description": "Lets you ask question of extraplanar entity.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "Lets you ask question of extraplanar entity.|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+        "line": 844,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You send your mind to another plane of existence [an Elemental Plane or some plane farther removed] in order to receive advice and information from powers there. [See the accompanying table for possible consequences and results of the attempt.] The powers reply in a language you understand, but they resent such contact and give only brief answers to your questions. [All questions are answered with \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or some other one-word answer.] You must concentrate on maintaining the spell [a standard action] in order to ask questions at the rate of one per round. A question is answered by the power during the same round. For every two caster levels, you may ask one question. Contact with minds far removed from your home plane increases the probability that you will incur a decrease to Intelligence and Charisma, but the chance of the power knowing the answer, as well as the probability of the entity answering correctly, are likewise increased by moving to distant planes. Once the Outer Planes are reached, the power of the deity contacted determines the effects. [Random results obtained from the table are subject to the personalities of individual deities.] On rare occasions, this divination may be blocked by an act of certain deities or forces. &nl;Plane Contacted Avoid Int/Cha Decrease True Answer Don't Know Lie Random Answer &nl;Elemental Plane DC 7/1 week 01-34 &pipe;35-62 &pipe;63-83 &pipe;84-100 &nl;[appropriate] &pipe;[DC 7/1 week] &pipe;[01-68] &pipe;[69-75] &pipe;[76-98] &pipe;[99-100] &nl;Positive/Negative Energy Plane &pipe;DC 8/1 week &pipe;01-39 &pipe;40-65 &pipe;66-86 &pipe;87-100 &nl;Astral Plane &pipe;DC 9/1 week &pipe;01-44 &pipe;45-67 &pipe;68-88 &pipe;89-100 &nl;Outer Plane, demideity &pipe;DC 10/2 weeks &pipe;01-49 &pipe;50-70 &pipe;71-91 &pipe;92-100 &nl;Outer Plane, lesser deity &pipe;DC 12/3 weeks &pipe;01-60 &pipe;61-75 &pipe;76-95 &pipe;96-100 &nl;Outer Plane, intermediate deity &pipe;DC 14/4 weeks &pipe;01-73 &pipe;74-81 &pipe;82-98 &pipe;99-100 &nl;Outer Plane, greater deity &pipe;DC 16/5 weeks &pipe;01-88 &pipe;89-90 &pipe;91-99 &pipe;100 &nl;Avoid Int/Cha Decrease: You must succeed on an Intelligence check against this DC to avoid a decrease in Intelligence and Charisma. If the check fails, your Intelligence and Charisma scores each fall to 8 for the stated duration, and you become unable to cast arcane spells. If you lose Intelligence and Charisma, the effect strikes as soon as the first question is asked, and no answer is received. [The entries in parentheses are for questions that pertain to the appropriate Elemental Plane.] &nl;Results of a Successful Contact: d%% is rolled for the result shown on the table: &nl;True Answer: You get a true, one-word answer. Questions that cannot be answered in this way are answered randomly. &nl;Don't Know: The entity tells you that it doesn't know. &nl;Lie: The entity intentionally lies to you. &nl;Random Answer: The entity tries to lie but doesn't know the answer, so it makes one up.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SpellsC"
+      },
+      {
+        "key": "DESC",
+        "value": "Lets you ask question of extraplanar entity.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You send your mind to another plane of existence [an Elemental Plane or some plane farther removed] in order to receive advice and information from powers there. [See the accompanying table for possible consequences and results of the attempt.] The powers reply in a language you understand, but they resent such contact and give only brief answers to your questions. [All questions are answered with \"yes,\" \"no,\" \"maybe,\" \"never,\" \"irrelevant,\" or some other one-word answer.] You must concentrate on maintaining the spell [a standard action] in order to ask questions at the rate of one per round. A question is answered by the power during the same round. For every two caster levels, you may ask one question. Contact with minds far removed from your home plane increases the probability that you will incur a decrease to Intelligence and Charisma, but the chance of the power knowing the answer, as well as the probability of the entity answering correctly, are likewise increased by moving to distant planes. Once the Outer Planes are reached, the power of the deity contacted determines the effects. [Random results obtained from the table are subject to the personalities of individual deities.] On rare occasions, this divination may be blocked by an act of certain deities or forces. &nl;Plane Contacted Avoid Int/Cha Decrease True Answer Don't Know Lie Random Answer &nl;Elemental Plane DC 7/1 week 01-34 &pipe;35-62 &pipe;63-83 &pipe;84-100 &nl;[appropriate] &pipe;[DC 7/1 week] &pipe;[01-68] &pipe;[69-75] &pipe;[76-98] &pipe;[99-100] &nl;Positive/Negative Energy Plane &pipe;DC 8/1 week &pipe;01-39 &pipe;40-65 &pipe;66-86 &pipe;87-100 &nl;Astral Plane &pipe;DC 9/1 week &pipe;01-44 &pipe;45-67 &pipe;68-88 &pipe;89-100 &nl;Outer Plane, demideity &pipe;DC 10/2 weeks &pipe;01-49 &pipe;50-70 &pipe;71-91 &pipe;92-100 &nl;Outer Plane, lesser deity &pipe;DC 12/3 weeks &pipe;01-60 &pipe;61-75 &pipe;76-95 &pipe;96-100 &nl;Outer Plane, intermediate deity &pipe;DC 14/4 weeks &pipe;01-73 &pipe;74-81 &pipe;82-98 &pipe;99-100 &nl;Outer Plane, greater deity &pipe;DC 16/5 weeks &pipe;01-88 &pipe;89-90 &pipe;91-99 &pipe;100 &nl;Avoid Int/Cha Decrease: You must succeed on an Intelligence check against this DC to avoid a decrease in Intelligence and Charisma. If the check fails, your Intelligence and Charisma scores each fall to 8 for the stated duration, and you become unable to cast arcane spells. If you lose Intelligence and Charisma, the effect strikes as soon as the first question is asked, and no answer is received. [The entries in parentheses are for questions that pertain to the appropriate Elemental Plane.] &nl;Results of a Successful Contact: d%% is rolled for the result shown on the table: &nl;True Answer: You get a true, one-word answer. Questions that cannot be answered in this way are answered randomly. &nl;Don't Know: The entity tells you that it doesn't know. &nl;Lie: The entity intentionally lies to you. &nl;Random Answer: The entity tries to lie but doesn't know the answer, so it makes one up.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_spells.lst",
+    "sha256": "3abaea061bdf4de70b8b2bfc4b6578f1ac5e34cc32d4abe31a891d87a0cd7b4e",
+    "line": 98,
+    "record_key": "Contact Other Plane"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

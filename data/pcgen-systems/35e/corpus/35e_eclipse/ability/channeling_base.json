@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Channeling Base",
+    "name": "Channeling Base",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingLevel|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingCheck|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingUses|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingIntensity|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingMagnitudeDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingMagnitudeSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingMagnitudeBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingRange|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingRangeBase|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeUses|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeIntensity|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeMagnitudeDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeMagnitudeSize|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeMagnitudeBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChannelingNegativeRange|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingLevel|EcliseHD+(TL-EclipseLevel)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingCheck|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingRange|ChannelingRangeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingRangeBase|60"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeSize|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeRange|ChannelingRangeBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingIntensity|1|PREABILITY:1,CATEGORY=Special Ability,Channeling ~ Intensity Increase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingIntensity|1|PREABILITY:2,CATEGORY=Special Ability,Channeling ~ Intensity Increase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeIntensity|1|PREABILITY:1,CATEGORY=Special Ability,Channeling ~ Negative Intensity Increase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeIntensity|1|PREABILITY:2,CATEGORY=Special Ability,Channeling ~ Negative Intensity Increase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingMagnitudeDice|count(\"ABILITIES\",\"NAME=Channeling / Positive / Magnitude Increase\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingIntensity|count(\"ABILITIES\",\"NAME=Channeling / Positive / Intensity Increase\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeMagnitudeDice|count(\"ABILITIES\",\"NAME=Channeling / Negative / Magnitude Increase\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChannelingNegativeIntensity|count(\"ABILITIES\",\"NAME=Channeling / Negative / Intensity Increase\",\"CATEGORY=Special Ability\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.66"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 16,
+    "record_key": "Channeling Base"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

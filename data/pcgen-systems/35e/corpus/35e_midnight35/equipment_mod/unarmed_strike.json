@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Unarmed Strike",
+    "name": "Unarmed Strike",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Unarmed Strike",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SPROP",
+        "value": "May ignore %1 points of damage reduction of any type whenever he inflicts damage|PreciseStrike|PREABILITY:1,CATEGORY=Special Ability,Defender ~ Precise Strike"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_weap_melee.lst",
+    "sha256": "93cc25cd85ca0265cc6d17c18f4edc5a9132ea76c560fd0fe51024cc9f16a8d2",
+    "line": 10,
+    "record_key": "Unarmed Strike.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

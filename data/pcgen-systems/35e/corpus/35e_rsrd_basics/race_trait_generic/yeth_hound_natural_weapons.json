@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Yeth Hound ~ Natural Weapons",
+    "name": "Natural Weapons",
+    "description": "A yeth hound's natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Yeth Hound ~ Natural Weapons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Yeth HoundRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A yeth hound's natural weapons, as well as any weapons it wields, are treated as evil-aligned for the purpose of overcoming damage reduction."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2630,
+    "record_key": "Yeth Hound ~ Natural Weapons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

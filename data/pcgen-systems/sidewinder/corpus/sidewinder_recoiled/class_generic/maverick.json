@@ -1,0 +1,210 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Maverick",
+    "name": "Maverick",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.175"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|(classlevel(\"APPLIEDAS=NONEPIC\")+4)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL+2)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)*2/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Mvk"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 93,
+        "head": "CLASS:Maverick",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Card Sharp"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Gamble=6"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Sleight of Hand=3"
+          }
+        ]
+      },
+      {
+        "line": 95,
+        "head": "CLASS:Maverick",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Diplomacy|Disguise|Escape Artist|Forgery|Gamble|Gather Information|Knowledge (Business)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Listen|Perform (Stand-Up)|Profession|Read/Write Language|Sense Motive|Sleight of Hand|SPEAK LANGUAGE|Spot"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Poker Face"
+          }
+        ]
+      },
+      {
+        "line": 97,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Ace in the Hole"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maverick Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Wild Card"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maverick Talent|1"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Improved Evasion"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Talent|AUTOMATIC|Evasion"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maverick Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Nothing Up My Sleeve"
+          }
+        ]
+      },
+      {
+        "line": 103,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Lady Luck"
+          }
+        ]
+      },
+      {
+        "line": 104,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Maverick Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 105,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Hear the Footsteps"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_advanced.lst",
+    "sha256": "fc6f0bddb4d0e82e55059ce96addec37abbc71e64c8fd557d43e363c7c0a197b",
+    "line": 91,
+    "record_key": "Maverick"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

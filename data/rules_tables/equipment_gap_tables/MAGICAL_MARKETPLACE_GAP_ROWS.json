@@ -1,0 +1,709 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/MAGICAL_MARKETPLACE_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "MM",
+      "key": "Gossamer Shrouds of the Clairvoyant",
+      "name": "Gossamer Shrouds of the Clairvoyant",
+      "category": "ArmsArmor",
+      "cost_gp": 100.0,
+      "weight_lbs": 25.0,
+      "description": "Glamered Mistmail, chaotic neutral, INT 14, WIS 10, CHA 14, EGO 7, Senses 120 ft, Language speech (auran, celestial, common), rainbow pattern 1/day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Infiltrator's Mail",
+      "name": "Infiltrator's Mail",
+      "category": "ArmsArmor",
+      "cost_gp": 50.0,
+      "weight_lbs": 30.0,
+      "description": "Armor check penalty does not apply to Stealth checks",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Shield of Covered Retreat",
+      "name": "Shield of Covered Retreat",
+      "category": "ArmsArmor",
+      "cost_gp": 7.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Channeler's Aspergillum",
+      "name": "Channeler's Aspergillum",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Fleshwarped Scorpion's Tail",
+      "name": "Fleshwarped Scorpion's Tail",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Lacerating Rapier",
+      "name": "Lacerating Rapier",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Lizardmarked Blade",
+      "name": "Lizardmarked Blade",
+      "category": "ArmsArmor",
+      "cost_gp": 15.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Loudshot Pistol",
+      "name": "Loudshot Pistol",
+      "category": "ArmsArmor",
+      "cost_gp": 1750.0,
+      "weight_lbs": 5.0,
+      "description": "Misfire 1-2 (5 ft.)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Marrowcracker",
+      "name": "Marrowcracker",
+      "category": "ArmsArmor",
+      "cost_gp": 12.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Sacrificial Sword",
+      "name": "Sacrificial Sword",
+      "category": "ArmsArmor",
+      "cost_gp": 35.0,
+      "weight_lbs": 6.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Skullduster",
+      "name": "Skullduster",
+      "category": "ArmsArmor",
+      "cost_gp": 8.0,
+      "weight_lbs": 6.0,
+      "description": "Disruption, neutral, INT 12, WIS 16, CHA 10, EGO 13, Senses 60 ft, darkvision, Language speech (common, orc, skald), remove paralysis 3/day, death ward at will",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Trailblazer's Spade",
+      "name": "Trailblazer's Spade",
+      "category": "ArmsArmor",
+      "cost_gp": 20.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo",
+      "name": "Animal Totem Tattoo",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Arcane Battery",
+      "name": "Arcane Battery",
+      "category": "General",
+      "cost_gp": 22000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Bracelets of Stone",
+      "name": "Bracelets of Stone",
+      "category": "General",
+      "cost_gp": 26760.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Clockwork Bug",
+      "name": "Clockwork Bug",
+      "category": "General",
+      "cost_gp": 1100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Clockwork Prosthesis",
+      "name": "Clockwork Prosthesis",
+      "category": "General",
+      "cost_gp": 6400.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Coldwarp Key",
+      "name": "Coldwarp Key",
+      "category": "General",
+      "cost_gp": 45700.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Copycat Siphon",
+      "name": "Copycat Siphon",
+      "category": "General",
+      "cost_gp": 1800.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Crusader's Scabbard",
+      "name": "Crusader's Scabbard",
+      "category": "General",
+      "cost_gp": 8500.0,
+      "weight_lbs": 3.0,
+      "description": "Scabbard of Vigor, lawful good, INT 10, WIS 12, CHA 14, EGO 6, Senses 60 ft, Language speech (common), bless weapon 3/day, demoralize enemies (Intimidate +7)",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Elemental Storing Stone",
+      "name": "Elemental Storing Stone",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Explorer's Pith Helmet",
+      "name": "Explorer's Pith Helmet",
+      "category": "General",
+      "cost_gp": 3200.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Floating Sail (10x15 ft)",
+      "name": "Floating Sail (10x15 ft)",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Floating Sail (15x30 ft)",
+      "name": "Floating Sail (15x30 ft)",
+      "category": "General",
+      "cost_gp": 15000.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Floating Sail (15x40 ft)",
+      "name": "Floating Sail (15x40 ft)",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 40.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Floating Sail (20x50 ft)",
+      "name": "Floating Sail (20x50 ft)",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": 50.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Healer's Burning Glass",
+      "name": "Healer's Burning Glass",
+      "category": "General",
+      "cost_gp": 32400.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_27)",
+      "name": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_27)",
+      "category": "General",
+      "cost_gp": 35000.0,
+      "weight_lbs": null,
+      "description": "Luckstone, neutral good, INT 10, WIS 16, CHA 14, EGO 10, Senses 120 ft, Language speech (common, halfling), good hope 1/day, +2 saves vs. emotion and fear effects",
+      "name_pi_citation": [
+        "mm_equip_general",
+        27
+      ]
+    },
+    {
+      "book": "MM",
+      "key": "Homunculus Clay",
+      "name": "Homunculus Clay",
+      "category": "General",
+      "cost_gp": 4100.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Hypnotic Tattoo",
+      "name": "Hypnotic Tattoo",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Murderer's Silence",
+      "name": "Murderer's Silence",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Orbicular Sac",
+      "name": "Orbicular Sac",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Poison Popcushion",
+      "name": "Poison Popcushion",
+      "category": "General",
+      "cost_gp": 700.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Poison Vial of Distance",
+      "name": "Poison Vial of Distance",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Quick Action Slippers",
+      "name": "Quick Action Slippers",
+      "category": "General",
+      "cost_gp": 10000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo",
+      "name": "Runeward Tattoo",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Saint's Protection Charm",
+      "name": "Saint's Protection Charm",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Saline Purge",
+      "name": "Saline Purge",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Scabbard of True Death",
+      "name": "Scabbard of True Death",
+      "category": "General",
+      "cost_gp": 32000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Scavenger's Ring",
+      "name": "Scavenger's Ring",
+      "category": "General",
+      "cost_gp": 15000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Serpentine Tattoo",
+      "name": "Serpentine Tattoo",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Spell-Capturing Gem",
+      "name": "Spell-Capturing Gem",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Sporecrafter's Kindness",
+      "name": "Sporecrafter's Kindness",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Stalagmite Seed",
+      "name": "Stalagmite Seed",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Thoqqua Snake",
+      "name": "Thoqqua Snake",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Trophy Box",
+      "name": "Trophy Box",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Wary Ring",
+      "name": "Wary Ring",
+      "category": "General",
+      "cost_gp": 14600.0,
+      "weight_lbs": null,
+      "description": "Ring of Mind Shielding, lawful good, INT 12, WIS 15, CHA 12, EGO 7, Senses 60 ft, Language (empathy), can read script in any language, timely inspiration 3/day",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Discordant Piccolo",
+      "name": "Discordant Piccolo",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_49)",
+      "name": "Codex-Named Unit (equipment_magical_marketplace_mm_equip_general_lst_49)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": [
+        "mm_equip_general",
+        49
+      ]
+    },
+    {
+      "book": "MM",
+      "key": "Music Box Trap",
+      "name": "Music Box Trap",
+      "category": "General",
+      "cost_gp": 20160.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (ape)",
+      "name": "Animal Totem Tattoo (ape)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (climb 20 ft., +4 Climb checks), senses (low-light, scent), natural weapons (2 slams, +2 on grapple), or toughness (+2 natural armor, Endurance feat), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (bat)",
+      "name": "Animal Totem Tattoo (bat)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (fly 30 ft. [average]), natural weapons (bite), or senses (blindsense 20 ft.), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (bear)",
+      "name": "Animal Totem Tattoo (bear)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (+10 land speed, +4 Swim checks), senses (low-light, scent), toughness (+2 natural armor, Endurance feat), or natural weapons (bite, 2 claws, +2 CMB to grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (boar)",
+      "name": "Animal Totem Tattoo (boar)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (+10 land speed), senses (low-light, scent), natural weapons (gore, +2 on overrun), or toughness (+2 natural armor, Endurance feat), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (dragon)",
+      "name": "Animal Totem Tattoo (dragon)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (fly 30 ft. [average]), senses (low-light, +4 Perception), toughness (+2 natural armor, Endurance feat), or natural weapons (bite, 2 claws, +2 CMB to grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (eagle)",
+      "name": "Animal Totem Tattoo (eagle)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (fly 30 ft. [average]), senses (low-light, +4 Perception), or natural weapons (bite, 2 talons), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (lion)",
+      "name": "Animal Totem Tattoo (lion)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (+20 land speed), senses (low-light, scent), or natural weapons (bite, 2 claws, rake, +2 CMB to grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (saurian)",
+      "name": "Animal Totem Tattoo (saurian)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (+10 land speed), scales (+2 natural armor), senses (low-light, scent), or natural weapons (bite, 2 claws, rake, +2 CMB to grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (serpent)",
+      "name": "Animal Totem Tattoo (serpent)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (climb 20 ft., swim 20 ft.), scales (+2 natural armor), senses (low-light, scent), or natural weapons (bite, poison [freq 1, round (6), 1 Con damage, Cure 1 save, Con-based DC], +2 CMB to grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (shark)",
+      "name": "Animal Totem Tattoo (shark)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (breathe water, swim 30 ft.), senses (scent 30 feet [90 feet in water]), natural weapons (bite), or shark skin (+2 natural armor, creatures grappling take 1 point of slashing damage per round of grapple), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Animal Totem Tattoo (wolf)",
+      "name": "Animal Totem Tattoo (wolf)",
+      "category": "General",
+      "cost_gp": 12000.0,
+      "weight_lbs": null,
+      "description": "Movement (+20 land speed), senses (low-light, scent, +4 Survival when tracking by scent), or natural weapons (bite, +2 CMB to trip), 5 min/day.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Abjuration)",
+      "name": "Runeward Tattoo (Abjuration)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the abjuration school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Conjuration)",
+      "name": "Runeward Tattoo (Conjuration)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the conjuration school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Divination)",
+      "name": "Runeward Tattoo (Divination)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the divination school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Enchantment)",
+      "name": "Runeward Tattoo (Enchantment)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the enchantment school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Evocation)",
+      "name": "Runeward Tattoo (Evocation)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the evocation school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Illusion)",
+      "name": "Runeward Tattoo (Illusion)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the illusion school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Necromancy)",
+      "name": "Runeward Tattoo (Necromancy)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the necromancy school",
+      "name_pi_citation": null
+    },
+    {
+      "book": "MM",
+      "key": "Runeward Tattoo (Transmutation)",
+      "name": "Runeward Tattoo (Transmutation)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": null,
+      "description": "+1 on saves vs. spells and abilities of the transmutation school",
+      "name_pi_citation": null
+    }
+  ]
+}

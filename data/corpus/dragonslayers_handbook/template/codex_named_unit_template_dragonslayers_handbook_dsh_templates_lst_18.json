@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:39:35Z",
+  "data": {
+    "key": "Codex-Named Unit (template_dragonslayers_handbook_dsh_templates_lst_18)",
+    "name": "Codex-Named Unit (template_dragonslayers_handbook_dsh_templates_lst_18)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Draconic"
+      },
+      {
+        "key": "REGION",
+        "value": "Hermea"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_templates.lst",
+    "sha256": "bced179d014abb1e31b8f983e1170319b15ea7c6c93785ab73d20da2bde3bf48",
+    "line": 18,
+    "record_key": "Codex-Named Unit (template_dragonslayers_handbook_dsh_templates_lst_18)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "dragonslayers_handbook:dsh_templates.lst:18"
+  }
+}

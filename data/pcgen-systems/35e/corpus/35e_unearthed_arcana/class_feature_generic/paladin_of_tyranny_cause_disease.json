@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Paladin of Tyranny ~ Cause Disease",
+    "name": "Cause Disease",
+    "description": "%1/week A paladin of tyranny can inflict disease with his touch (as the contagion spell) a number of times per week that a standard paladin of her level would normally be able to remove disease.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Paladin of Tyranny ~ Cause Disease"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality.SpellLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CauseDisease|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CauseDiseaseLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "%1/week|CauseDisease"
+      },
+      {
+        "key": "DESC",
+        "value": "A paladin of tyranny can inflict disease with his touch (as the contagion spell) a number of times per week that a standard paladin of her level would normally be able to remove disease."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CauseDisease|CauseDiseaseLVL/3-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 107,
+    "record_key": "Paladin of Tyranny ~ Cause Disease"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

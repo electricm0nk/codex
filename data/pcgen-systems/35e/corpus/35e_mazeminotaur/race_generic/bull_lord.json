@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:26:07Z",
+  "data": {
+    "key": "Bull Lord",
+    "name": "Bull Lord",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FAVCLASS",
+        "value": "Barbarian"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,40"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Search,Spot|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Survival|5|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ScentRange|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Gore|DAMAGE|-max(0,ceil(STR/2))"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Powerful Charge|TOHIT|1"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Intimidate|Jump|Listen|Search|Spot|Survival|Swim"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common|Giant"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Greataxe|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Great Fortitude|Improved Bull Rush|Shield Proficiency|Track"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Freedom|Natural Cunning|Onslaught|Pounce|Scent"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Gore,Weapon.Natural.Melee.Finesseable.Piercing,*1,1d8"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Monstrous Humanoid"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monstrous Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Minotaur"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Powerful Charge"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "6"
+      },
+      {
+        "key": "CR",
+        "value": "9"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "KIT",
+        "value": "1|Bull Lord Default Equipment"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/behemoth3/masters_and_minions/maze_of_the_minotaur/mazeminotaur_races.lst",
+    "sha256": "51e8bed6d92af83e36c240f1d12c9db3a3a368d72dcf667485c92e4ada5cca66",
+    "line": 10,
+    "record_key": "Bull Lord"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

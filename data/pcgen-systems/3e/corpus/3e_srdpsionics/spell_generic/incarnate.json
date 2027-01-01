@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Incarnate",
+    "name": "Incarnate",
+    "description": "You make some psionic effects permanent at an cost in experience - see text",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "2 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You make some psionic effects permanent at an cost in experience - see text|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 483,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester invests other powers with self-sustaining energy so that they become permanent. The manifester must be at least the minimum level required to manifest the power. This power has no effect on powers that already create a permanent effect. A character can't incarnate a power with no duration or a duration of instantaneous. A character can't incarnate a power that has an XP cost of its own, nor can a character incarnate a power of level 6 or higher. The manifester must expend XP when manifesting this power. A character can never expend so much XP that doing so would drop the character one or more levels (though a character could forgo gaining a level in order to incarnate a particularly costly power). The XP costs vary depending on the target. Incarnate can be negated by a higher-level psion who also manifests incarnate or by use of psychic chirurgery. The DM may not allow some powers to become permanent through incarnate. The manifester knows before attempting to incarnate a power if it can or cannot be made permanent. XP Cost: To make a power permanent in regard to the manifester's self, he or she must expend a number of XP equal to the power's level x 300. To make a power permanent in regard to another creature, the manifester must expend a number of XP equal to the power's level x 600. To make a power permanent on an object or location, the manifester must expend a number of XP equal to the power's level x 900.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "2 rounds"
+      },
+      {
+        "key": "RANGE",
+        "value": "See text"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "See text"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "You make some psionic effects permanent at an cost in experience - see text|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester invests other powers with self-sustaining energy so that they become permanent. The manifester must be at least the minimum level required to manifest the power. This power has no effect on powers that already create a permanent effect. A character can't incarnate a power with no duration or a duration of instantaneous. A character can't incarnate a power that has an XP cost of its own, nor can a character incarnate a power of level 6 or higher. The manifester must expend XP when manifesting this power. A character can never expend so much XP that doing so would drop the character one or more levels (though a character could forgo gaining a level in order to incarnate a particularly costly power). The XP costs vary depending on the target. Incarnate can be negated by a higher-level psion who also manifests incarnate or by use of psychic chirurgery. The DM may not allow some powers to become permanent through incarnate. The manifester knows before attempting to incarnate a power if it can or cannot be made permanent. XP Cost: To make a power permanent in regard to the manifester's self, he or she must expend a number of XP equal to the power's level x 300. To make a power permanent in regard to another creature, the manifester must expend a number of XP equal to the power's level x 600. To make a power permanent on an object or location, the manifester must expend a number of XP equal to the power's level x 900.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 170,
+    "record_key": "Incarnate"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

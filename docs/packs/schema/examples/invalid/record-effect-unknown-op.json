@@ -1,0 +1,19 @@
+{
+  "schema": "record.schema.json",
+  "fails_because": {
+    "keyword": "enum",
+    "at": "/effects/0/op",
+    "reason": "an effect only adds or sets"
+  },
+  "instance": {
+    "kind": "travel_rule",
+    "name": "Night Road",
+    "effects": [
+      {
+        "target": "Stamina",
+        "op": "multiply",
+        "value": 2
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+{"var":"v485f835f5a4969e8","label":"Pack Member8 LVL","declared_by":["ultimate_magic:class_feature:pack_lord_pack_member_8_display"],"contributions":[{"rule_id":"ultimate_magic:class_feature:pack_lord_pack_member_8_display","expr":{"HeldCount":{"pool":"special_ability","filter":{"Rule":"pack_member_8"}}},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Songs of the Suggestive Siren",
+    "name": "Songs of the Suggestive Siren",
+    "description": "Your voice and songs carry greater power when attempting to make a suggestion to a fascinated creature.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Bard=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Perform=9"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=17"
+      },
+      {
+        "key": "DESC",
+        "value": "Your voice and songs carry greater power when attempting to make a suggestion to a fascinated creature."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_feats.lst",
+    "sha256": "9a18e109446c0850ab413b9a6e58bceddd6582bdc78c0cdeea14071cc2b4b0c1",
+    "line": 35,
+    "record_key": "Songs of the Suggestive Siren"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

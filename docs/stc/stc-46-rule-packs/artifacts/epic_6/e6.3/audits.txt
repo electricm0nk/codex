@@ -1,0 +1,14 @@
+OK_NO_BUNDLE_TAGS
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+
+RESULT: PASS
+logs in /tmp/codex-verify-y14JBP
+name-terms: stdin 349 lines, 0 hits
+scan_exit=0
+  - txt/tsv/csv/lst/pcg: '#' opens a comment only at line start; a format with another comment mark is all data
+PASS: no class rose above the baseline
+png_exit=0
+OK_R7_NO_DERIVED_NUMBER

@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:34Z",
+  "data": {
+    "key": "Neglected Heritage ~ Wyvaran ~ Languages",
+    "name": "Languages",
+    "description": "Wyvarans with neglected heritage speak Common. A wyvaran with a high Intelligence score can choose from the following: Dwarven, Elven, Gnome, Goblin, and Orc.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Neglected Heritage ~ Wyvaran ~ Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Wyvaran Racial Trait.SpecialQuality.Racial Language"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREFACT",
+        "value": "1,ABILITIES,Wyvaran_ReplaceLanguages=True"
+      },
+      {
+        "key": "DESC",
+        "value": "Wyvarans with neglected heritage speak Common. A wyvaran with a high Intelligence score can choose from the following: Dwarven, Elven, Gnome, Goblin, and Orc."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Dwarven|Bonus Language ~ Elven|Bonus Language ~ Gnome|Bonus Language ~ Goblin|Bonus Language ~ Orc"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_race.lst",
+    "sha256": "327c5d61a9e66825400e7576b800d5ceadd6e5c1f75c00d3e86653414aecfff9",
+    "line": 53,
+    "record_key": "Neglected Heritage ~ Wyvaran ~ Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

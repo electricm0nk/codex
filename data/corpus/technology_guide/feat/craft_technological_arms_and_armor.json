@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:43:21Z",
+  "data": {
+    "key": "Craft Technological Arms and Armor",
+    "category": "General",
+    "name": "Craft Technological Arms and Armor",
+    "description": "You can build technological weapons and armor. You can create technological weapons or armor. Creating a technological weapon or suit of armor takes 1 day for every l,ooo gp in the item's price. To create the object, you must use up raw materials costing half of this total price. See Crafting High-Tech Items on page 16 for more information. You can also repair a broken technological weapon or suit of armor if it is one that you could make. Doing so costs halfthe raw materials and half the time it would take to craft that item from scratch.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_feat.lst",
+    "sha256": "b1d78f38cdb3d6e90a324ddb548ca9e7b9700c57a4a1314d13ddce480135ef82",
+    "line": 7,
+    "record_key": "Craft Technological Arms and Armor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

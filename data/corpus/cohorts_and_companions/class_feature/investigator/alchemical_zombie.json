@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Investigator ~ Discovery ~ Alchemical Zombie",
+    "name": "Alchemical Zombie",
+    "class": "Investigator",
+    "description": "You gain the ability to animate a relatively complete corpse as an alchemy-powered zombie.  This process takes 1 hour and costs 100 gp in alchemical reagents per HD of the corpse being animated; the dead creature gains the zombie template.  Zombies that are created in this manner count as undead created by Animate Dead for the purposes of determining how many undead the alchemist can control.  The created zombie is a creature, not a supernatural effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Investigator ~ Discovery ~ Alchemical Zombie"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InvestigatorAlchemistDiscovery.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Archetype,Investigator Archetype ~ Dread Investigator"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "DiscoveryQualifyLVL,8"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "Ultimate Magic"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "UM"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the ability to animate a relatively complete corpse as an alchemy-powered zombie.  This process takes 1 hour and costs 100 gp in alchemical reagents per HD of the corpse being animated; the dead creature gains the zombie template.  Zombies that are created in this manner count as undead created by Animate Dead for the purposes of determining how many undead the alchemist can control.  The created zombie is a creature, not a supernatural effect."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 52,
+    "record_key": "Investigator ~ Discovery ~ Alchemical Zombie"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

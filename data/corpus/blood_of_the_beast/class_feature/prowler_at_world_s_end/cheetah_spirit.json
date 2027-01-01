@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Cheetah Spirit",
+    "name": "Cheetah Spirit",
+    "class": "Bloodrager",
+    "description": "A cheetah spirit is a savvy and manipulative master of skills. Favored Locations: Altars, churches, sacred groves, and shrines. |PREVARLT:SpiritHideLocation,1 Influence Penalty: The cheetah within you is a protean manipulator, and you begin to see the possibility that everyone around you might have ulterior motives as well. You never count as an ally for the purpose of gaining benefits from another creature's abilities, nor do you count as a willing target for spells. Anyone attempting to target you with a touch range spell, even a beneficial spell, must succeed at a melee touch attack, though you need not attempt saving throws against harmless spells. You gain no benefit from another creature's aid another attempts, as you are too busy making sure they aren't secretly tricking or sabotaging you. Taboos: you must strongly revere nature and attempt to either destroy or incapacitate evil wherever you encounter it.|ProwlerSpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Cheetah Spirit"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.ProwlerSpirit"
+      },
+      {
+        "key": "DESC",
+        "value": "A cheetah spirit is a savvy and manipulative master of skills."
+      },
+      {
+        "key": "DESC",
+        "value": "Favored Locations: Altars, churches, sacred groves, and shrines. |PREVARLT:SpiritHideLocation,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Influence Penalty: The cheetah within you is a protean manipulator, and you begin to see the possibility that everyone around you might have ulterior motives as well. You never count as an ally for the purpose of gaining benefits from another creature's abilities, nor do you count as a willing target for spells. Anyone attempting to target you with a touch range spell, even a beneficial spell, must succeed at a melee touch attack, though you need not attempt saving throws against harmless spells. You gain no benefit from another creature's aid another attempts, as you are too busy making sure they aren't secretly tricking or sabotaging you. Taboos: you must strongly revere nature and attempt to either destroy or incapacitate evil wherever you encounter it.|ProwlerSpiritBonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Cheetah Spirit Bonus"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Cheetah's Edge"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Surprise Strike|PREVARGTEQ:BloodragerLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Prowler at World's End ~ Transfer Magic|PREVARGTEQ:BloodragerLVL,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Cheetah Seance Boon|1"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 200,
+    "record_key": "Prowler at World's End ~ Cheetah Spirit"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -529,7 +529,7 @@ let NO_GROUNDING_PROBE = ["companion", "spell"];
    time. loadData() below overwrites it from
    `DATA.work_inventory.no_grounding_probe_kinds` whenever the payload HAS the
    field at all (`Array.isArray`, checked without a truthiness/`.length` gate
-   since SD30-E0-F2, 2026-08-14 -- an intentionally empty shipped list must
+   since 2026-08-14 -- an intentionally empty shipped list must
    override this default too, not be treated as "field absent"), so the
    producer's `NO_GROUNDING_PROBE` stays the single source of truth instead of
    this array silently drifting out of sync with it again. Current live value
@@ -1662,7 +1662,7 @@ function renderCrossTab(wi) {
         kind-capping logic.)` : `
         No kind currently disagrees between this cell-level colour and its own
         kind-capped verdict (<code>NO_GROUNDING_PROBE</code> is empty as of
-        SD30-E0-F2, 2026-08-14 — see the per-lane cards above if that changes).`}
+        2026-08-14 — see the per-lane cards above if that changes).`}
         Whole corpus, every book — the ladder above is in-scope
         books only, so these do not sum to it either way. (Count shipped by the producer
         from <code>cross_tab_by_kind</code>, not hand-typed — see

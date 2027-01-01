@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Fills area with positive energy, weakening undead.",
     "key": "Scroll of Consecrate",
-    "name": "Scroll",
+    "name": "Scroll of Consecrate",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Boar",
+    "name": "Form of the Boar",
+    "class": "Style Shifter",
+    "description": "Once per round when you hit a single foe with two or more unarmed strikes, you can tear flesh. When you do, you deal an additional 1 point of bleed damage with the attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Boar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round when you hit a single foe with two or more unarmed strikes, you can tear flesh. When you do, you deal an additional 1 point of bleed damage with the attack."
+      },
+      {
+        "key": "DESC",
+        "value": "When you tear flesh, the target becomes sickened for 1 round.|PREVARGTEQ:ShifterLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you confirm a critical hit, you can attempt an Intimidate check to demoralize a target within 30 feet as an immediate action.|PREVARGTEQ:ShifterLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 20,
+    "record_key": "Style Shifter ~ Form of the Boar"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

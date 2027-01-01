@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "Enemies take -1 on attack rolls and saves against fear.",
     "key": "Scroll of Bane",
-    "name": "Scroll",
+    "name": "Scroll of Bane",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

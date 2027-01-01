@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10.0,
+    "description": "This heavy iron arrowhead is sealed with an alchemical resin; pulling a small string (a move action) breaks the seal and activates the reaction in the arrowhead, greatly increasing its magnetic properties. You gain a +4 bonus on attack rolls when firing a lodestone arrow at a target wearing a significant amount of metal armor (at least chain mail or a metal shield) or made of metal, but the magnetized arrow only deals half damage. In areas with a lot of magnetic metal, the attack bonus may drop to 0 or even become a penalty as competing sources steer the arrow away from your intended target. The increased magnetism fades 1 round after you activate it, after which time it is a normal arrow.",
+    "key": "Lodestone Arrow",
+    "name": "Lodestone Arrow",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arrow.Resizable.Ammunition.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "10"
+      },
+      {
+        "key": "WT",
+        "value": "0.15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "SPROP",
+        "value": "This heavy iron arrowhead is sealed with an alchemical resin; pulling a small string (a move action) breaks the seal and activates the reaction in the arrowhead, greatly increasing its magnetic properties. You gain a +4 bonus on attack rolls when firing a lodestone arrow at a target wearing a significant amount of metal armor (at least chain mail or a metal shield) or made of metal, but the magnetized arrow only deals half damage. In areas with a lot of magnetic metal, the attack bonus may drop to 0 or even become a penalty as competing sources steer the arrow away from your intended target. The increased magnetism fades 1 round after you activate it, after which time it is a normal arrow."
+      }
+    ],
+    "weight_lbs": 0.15
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst",
+    "record_key": "Lodestone Arrow",
+    "sha256": "6c38ab16c1ec9188f3d0e71aefb58264d0fc4a7f5153a962855ee6f65a67ba08"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

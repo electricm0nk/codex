@@ -8,7 +8,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (race_trait_inner_sea_races_isr_abilities_race_lst_67)"
       },
       {
         "key": "NAMEISPI",
@@ -20,11 +20,11 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "RacialTraits.Elf Racial Trait.SpecialQuality.Special Quality.Applied Bonus"
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (race_trait_inner_sea_races_isr_abilities_race_lst_67)],[!PREFACT:1,ABILITIES,Elf_ReplaceElvenMagic=true,Elf_ReplaceKeenSenses=true]"
       },
       {
         "key": "DESCISPI",

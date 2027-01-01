@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Shortbow (+1 Mighty/Composite)",
+    "name": "Shortbow (+1 Mighty/Composite)",
+    "description": null,
+    "mod_of": {
+      "kind": "equipment",
+      "key": "Shortbow (+1 Mighty/Composite)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "HandDrawn"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_equip_weap_ranged.lst",
+    "sha256": "db6b6d7b43b410970315acd450101a79f29573ff9c0398d688f956dba3ec56b4",
+    "line": 10,
+    "record_key": "Shortbow (+1 Mighty/Composite).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

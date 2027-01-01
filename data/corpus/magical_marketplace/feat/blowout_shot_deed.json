@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Blowout Shot Deed",
+    "category": "Grit",
+    "name": "Blowout Shot Deed",
+    "description": "By using a specially prepared mix of reagents, you can create concussive blasts with your firearm. Spend 1 grit point to specially prepare a dose of black powder. When used, the blast knocks you back 5 feet (if no obstacle). Creatures within the first range increment of the firearm struck by this attack take damage as normal and must succeed at a Reflex save (DC ) or be pushed back 10 feet. Creatures within two range increments are pushed back 5 feet, while creatures farther away than this are unaffected by the concussive blast.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Gunslinger ~ Grit],[PREABILITY:1,CATEGORY=FEAT,Amateur Gunslinger]",
+      "PRESKILL:1,Craft (Alchemy)=3",
+      "PRETEXT:Craft (alchemy) 3 ranks, grit class feature or Amateur Gunslinger feat."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magical_marketplace/mm_feats.lst",
+    "sha256": "cb76b7fb28862ad1cd360d84ef7fd538694c47b245b8cd0ea3e8d913eb5d8994",
+    "line": 20,
+    "record_key": "Blowout Shot Deed"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

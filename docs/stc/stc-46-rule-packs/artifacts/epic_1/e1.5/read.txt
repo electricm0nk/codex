@@ -1,0 +1,8 @@
+example pack (docs/packs/example):
+  errors: 0
+planted-error copy (4 planted: derived value without formula, blank maker, unknown layout piece, point_buy without range):
+  MANIFEST.json:Lantern Road:/maker: pattern
+  creation_step.json:Abilities and Gear:/pieces/0: required
+  derived_value.json:Stamina:: anyOf
+  layout/sheet.json::/pages/0/pieces/1/piece: enum
+  errors: 4

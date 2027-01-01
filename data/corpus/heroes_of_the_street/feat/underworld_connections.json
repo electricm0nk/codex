@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Underworld Connections",
+    "category": "General",
+    "name": "Underworld Connections",
+    "description": "You know people and things that interact with the underworld, whether through crime syndicate connections or friends that literally dwell beneath the surface. You gain a +2 bonus on all Knowledge (dungeoneering) checks and Survival checks while underground or in urban terrain. Additionally, while within a settlement and attempting a check modified by that settlement's corruption, crime, or economy modifiers (GameMastery Guide), you can use your knowledge of local contacts to gain a +4 bonus on that roll. However, if the check fails, anyone witnessing your attempt sees you committing some violation of local law.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_feats.lst",
+    "sha256": "e1fbc8ce6aaa79a49a0e60a4929e9326c6d1591f68371653399d2f6275b1539b",
+    "line": 20,
+    "record_key": "Underworld Connections"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

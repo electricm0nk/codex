@@ -1,0 +1,4 @@
+    Checking codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard)
+    Checking codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-guard/crates/codex-ingest)
+    Finished `dev` profile [unoptimized] target(s) in 54.08s
+root clippy exit 0

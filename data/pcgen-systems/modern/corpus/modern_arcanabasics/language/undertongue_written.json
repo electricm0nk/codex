@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Undertongue ~ Written",
+    "name": "Undertongue",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Undertongue ~ Written"
+      },
+      {
+        "key": "TYPE",
+        "value": "Written"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaCreatures"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_languages.lst",
+    "sha256": "907dfe76f105a88735aab36e338cc2c105cb9ff0b36b0de32459bcc68e6496cb",
+    "line": 35,
+    "record_key": "Undertongue ~ Written"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

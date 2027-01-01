@@ -1,0 +1,123 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/REIGN_OF_WINTER_AP67_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP67",
+      "key": "Pitchfork",
+      "name": "Pitchfork",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Icicle Wand",
+      "name": "Icicle Wand",
+      "category": "MagicItems",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "deals 1 extra point of cold damage, cast Ice Spears",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Icicle Wand (CL 7th)",
+      "name": "Icicle Wand (CL 7th)",
+      "category": "MagicItems",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "cast Ice Spears",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Spear of Manhunting",
+      "name": "Spear of Manhunting",
+      "category": "MagicItems",
+      "cost_gp": 5.0,
+      "weight_lbs": 8.0,
+      "description": "Once per day, on a successful hit the wielder can cast Hold Person as an immediate action on the target hit by the attack (Will DC 13 negates).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Attentive Mirror",
+      "name": "Attentive Mirror",
+      "category": "MagicItems",
+      "cost_gp": 1700.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Cauldron of Overwhelming Allies",
+      "name": "Cauldron of Overwhelming Allies",
+      "category": "MagicItems",
+      "cost_gp": 4500.0,
+      "weight_lbs": 5.0,
+      "description": "Once per day, when used as focus for Summon Monster or Summon Nature's Ally, summons 1d3 additional creatures of the same kind from the next lower level list.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Cloak of the Yeti",
+      "name": "Cloak of the Yeti",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 5.0,
+      "description": "provides constant Endure Elements in cold weather",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Ice Floe Elixir",
+      "name": "Ice Floe Elixir",
+      "category": "MagicItems",
+      "cost_gp": 2250.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Snowshoes of Northern Pursuit",
+      "name": "Snowshoes of Northern Pursuit",
+      "category": "MagicItems",
+      "cost_gp": 4300.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Spiteful Cookie",
+      "name": "Spiteful Cookie",
+      "category": "MagicItems",
+      "cost_gp": 750.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP67",
+      "key": "Suggestive Tea",
+      "name": "Suggestive Tea",
+      "category": "MagicItems",
+      "cost_gp": 1500.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Smiting Reversal",
+    "category": "Combat",
+    "name": "Smiting Reversal",
+    "description": "Your can withstand the onslaught of holy or unholy forces. Three times per day after being targeted by the smite attack of an enemy, you can immediately make an attack of opportunity against the target. You gain a bonus on this attack roll equal to your Charisma bonus. If this attack of opportunity hits, you gain a bonus on the damage roll equal to your character level. This attack of opportunity ignores all damage reduction the creature possesses.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Power Attack,Toughness"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_feats.lst",
+    "sha256": "5dc104f35a0309d87f35a4fb23340b18f0ea533a9ad75d9c1edaed87e5acaa75",
+    "line": 8,
+    "record_key": "Smiting Reversal"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

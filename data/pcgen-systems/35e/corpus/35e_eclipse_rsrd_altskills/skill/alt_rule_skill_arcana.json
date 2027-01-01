@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Arcana",
+    "name": "Arcana",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Arcana"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Arcana"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Arcana, Knowledge/Psionics, Psicraft, and Spellcraft, as well as performing magical rituals. Every three full ranks of Arcana allows the user to employ one minor ritual, even without any special ritual feats or abilities."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Arcana|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Arcana),Full Skill Buy (Alt Rule Skill ~ Arcana)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Arcana"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Arcana"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Arcana, Knowledge/Psionics, Psicraft, and Spellcraft, as well as performing magical rituals. Every three full ranks of Arcana allows the user to employ one minor ritual, even without any special ritual feats or abilities."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Arcana|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Arcana),Full Skill Buy (Alt Rule Skill ~ Arcana)"
+      }
+    ],
+    "description": "Includes Knowledge/Arcana, Knowledge/Psionics, Psicraft, and Spellcraft, as well as performing magical rituals. Every three full ranks of Arcana allows the user to employ one minor ritual, even without any special ritual feats or abilities."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 8,
+    "record_key": "Alt Rule Skill ~ Arcana"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

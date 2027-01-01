@@ -1,0 +1,49 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/SARGAVA_THE_LOST_COLONY_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Elephant Stomp",
+      "category": "Combat",
+      "name": "Elephant Stomp",
+      "description": "You deliver a crushing blow to downed enemies."
+    },
+    {
+      "key": "Equipment Trick",
+      "category": "Combat",
+      "name": "Equipment Trick",
+      "description": "You understand how to use a certain item in combat. You may use any equipment tricks relating to your chosen item if you meet the appropriate trick requirements. If the item would normally be considered an improvised weapon, you may treat it as a normal weapon or an improvised weapon, whichever is more beneficial for you."
+    },
+    {
+      "key": "Jaguar Pounce",
+      "category": "Combat",
+      "name": "Jaguar Pounce",
+      "description": "Your ambushes are especially lethal."
+    },
+    {
+      "key": "Monkey Lunge",
+      "category": "Combat",
+      "name": "Monkey Lunge",
+      "description": "You can quickly recover from your lunges, helping you to avoid counterattacks."
+    },
+    {
+      "key": "Piranha Strike",
+      "category": "Combat",
+      "name": "Piranha Strike",
+      "description": "You make a combination of quick strikes, sacrificing accuracy for multiple, minor wounds that prove exceptionally deadly."
+    },
+    {
+      "key": "Rhino Charge",
+      "category": "Combat",
+      "name": "Rhino Charge",
+      "description": "Your charges are both violent and unpredictable."
+    }
+  ]
+}

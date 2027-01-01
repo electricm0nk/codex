@@ -1,0 +1,87 @@
+//! Integration tests for per-class chassis and class features at levels 1 to 11: attack, saves, spells, choices.
+//!
+//! One test program instead of one per file: each module below was its own `tests/*.rs` program and
+//! keeps its tests and assertions unchanged. Run one module: `cargo test --test class_features <module>::`.
+
+#[path = "../common/mod.rs"]
+mod common;
+
+mod barbarian_level11_greater_rage;
+mod barbarian_level1_chassis;
+mod barbarian_rage_power_slots;
+mod bard_base_attack_and_saves;
+mod bard_base_spells_per_day;
+mod bard_bonus_spells;
+mod bard_fascinate_dc;
+mod bard_level1_class_features_and_spell_blockers;
+mod bard_spell_level_access_ladder;
+mod bard_spell_save_dcs;
+mod bard_spells_known_counts;
+mod bard_total_spells_per_day;
+mod bard_versatile_performance_slots;
+mod cleric_base_attack_and_saves;
+mod cleric_domain_powers;
+mod cleric_level1_class_features_and_spell_blockers;
+mod druid_base_attack_and_saves;
+mod druid_level1_class_features_and_spell_blockers;
+mod fighter_bravery;
+mod fighter_favored_class_bonus_choice;
+mod fighter_invalid_feat_choice_blocking;
+mod fighter_level11_armor_training_3;
+mod fighter_level1_core_sheet_records;
+mod fighter_level1_hit_points;
+mod monk_bonus_feat_choice;
+mod monk_bonus_feat_level2;
+mod monk_bonus_feats_level6_and_level10;
+mod monk_level11_diamond_body;
+mod monk_level1_chassis;
+mod paladin_base_attack_and_saves;
+mod paladin_base_spells_per_day;
+mod paladin_bonus_spells;
+mod paladin_level11_aura_of_justice;
+mod paladin_level1_class_features_and_spell_blockers;
+mod paladin_level2_lay_on_hands_and_divine_grace;
+mod paladin_level3_mercy;
+mod paladin_mercies_level6_and_level9;
+mod paladin_ranger_level1_chassis;
+mod paladin_ranger_spellcasting_starts_at_level_4;
+mod paladin_spell_level_access_ladder;
+mod paladin_spell_save_dcs;
+mod paladin_total_spells_per_day;
+mod prepared_spell_level_gate_covers_every_book;
+mod ranger_base_attack_and_saves;
+mod ranger_base_spells_per_day;
+mod ranger_bonus_spells_per_day;
+mod ranger_caster_level_and_spell_access;
+mod ranger_combat_style_level_gate;
+mod ranger_favored_terrain;
+mod ranger_level11_quarry;
+mod ranger_level16_improved_evasion;
+mod ranger_level17_hide_in_plain_sight;
+mod ranger_level1_class_features;
+mod ranger_second_favored_terrain;
+mod ranger_spell_posture_receipt_status;
+mod ranger_spell_save_dcs;
+mod ranger_third_favored_enemy;
+mod ranger_total_spells_per_day;
+mod rogue_level11_sneak_attack;
+mod rogue_level1_chassis;
+mod rogue_talent_slot_1;
+mod rogue_talent_slot_2;
+mod rogue_talent_slots_3_to_5;
+mod skill_rank_allocation_class_skills;
+mod sorcerer_arcane_bloodline_class_skill_choice;
+mod sorcerer_base_spells_per_day;
+mod sorcerer_bonus_spells_per_day;
+mod sorcerer_draconic_bloodline_dragon_resistances;
+mod sorcerer_level1_base_attack_and_saves;
+mod sorcerer_level1_spell_baseline;
+mod sorcerer_spell_level_access;
+mod sorcerer_spell_save_dcs;
+mod sorcerer_spells_known_counts;
+mod sorcerer_total_spells_per_day;
+mod wizard_abjuration_school_powers;
+mod wizard_base_attack_and_saves;
+mod wizard_evocation_school_powers;
+mod wizard_level1_prepared_caster_baseline;
+mod wizard_spell_save_dcs;

@@ -882,7 +882,13 @@
       "key": "Summon Monster V (fire elementals only)",
       "school": "Conjuration",
       "level": 5,
-      "description": "This spell functions like summon monster I, except that you can only summon Fire Elementals."
+      "description": "This spell functions like summon monster I, except that you can only summon Fire Elementals.",
+      "domains": [
+        {
+          "domain": "Flame (Spirit)",
+          "level": 5
+        }
+      ]
     }
   ]
 }

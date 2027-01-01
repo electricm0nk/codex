@@ -1,0 +1,27 @@
+ui-smoke (0)
+registrations (0)
+boundary (0)
+producers (0)
+tests (0)
+callers (5)
+  apps/desktop/src-tauri/src/character_hub.rs
+  apps/desktop/src-tauri/src/print/blocks/print_pf_blocks.rs
+  src/rules_core/damage_total.rs
+  src/rules_core/pilot_compute/feat_pillar_and_pool_aggregation.rs
+  src/rules_core/pilot_compute_corpus.rs
+docs (14)
+  docs/retro/events/stc45-e3.10.jsonl
+  docs/retro/events/stc45-e3.5.jsonl
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/artifacts/epic_4/E4.17_cycle_receipt.md
+  docs/stc/stc-42-pcgen-import-and-campaign-folder/decisions.md
+  docs/stc/stc-43-market-inventory-and-abilities/artifacts/epic_6/E6.4_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/cycle_0/workflow.js
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_1/e1.7/classify.py
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_1/e1.7/mechanisms.tsv
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.10_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.11_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.3_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_3/E3.5_cycle_receipt.md
+  docs/stc/stc-45-abilities-feedback/artifacts/epic_5/e5.mc/retro_summary.json
+  docs/stc/stc-45-abilities-feedback/epic-breakdown.md
+total files: 19

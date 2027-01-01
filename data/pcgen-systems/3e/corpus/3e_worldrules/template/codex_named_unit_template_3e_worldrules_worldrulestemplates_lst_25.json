@@ -1,0 +1,95 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_25)",
+    "name": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_25)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "RacialAdjust"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,1st Generation Mutant,2nd Generation Mutant"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,[redacted PI],[redacted PI],[redacted PI],Guardian,[redacted PI],Radical,[redacted PI],[redacted PI],[redacted PI],[redacted PI]"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Craft Class Skills|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Handle Animal,Knowledge (Local),Wilderness Lore|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Animal Empathy"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Guardian|Scav"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Unislang"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Trade"
+      },
+      {
+        "key": "REMOVABLE",
+        "value": "NO"
+      },
+      {
+        "key": "SUBRACE",
+        "value": "[redacted PI]"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulestemplates.lst",
+    "sha256": "5b1902a4263db9ee1d49d716984348d0755ec2573f113e60cca724374512ab2e",
+    "line": 25,
+    "record_key": "Codex-Named Unit (template_3e_worldrules_worldrulestemplates_lst_25)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_worldrules:worldrulestemplates.lst:25"
+  }
+}

@@ -770,7 +770,10 @@
     },
     "elf/elf_elven_arrogance.json": {
       "adopted_race_pool_suffix": null,
-      "automatic_trait_grants": [],
+      "automatic_trait_grants": [
+        "Elven Arrogance ~ Sylvan",
+        "Elven Arrogance ~ Senzar"
+      ],
       "category": "Special Ability",
       "declared_bonuses": {
         "ability_adjustments": [],

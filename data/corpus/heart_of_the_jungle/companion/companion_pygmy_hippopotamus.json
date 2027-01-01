@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:53:32Z",
+  "data": {
+    "ability_keys": [
+      "heart_of_the_jungle:companion:companion_advancement_pygmy_hippopotamus"
+    ],
+    "corpus_key": "Companion (Pygmy Hippopotamus)",
+    "external_ability_refs": [],
+    "key": "heart_of_the_jungle:companion:companion_pygmy_hippopotamus",
+    "monster_class": "Companion:2",
+    "name": "Companion (Pygmy Hippopotamus)",
+    "natural_armor": null,
+    "natural_attacks": [
+      {
+        "damage_dice": null,
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Companion",
+    "reach_feet": 5,
+    "record_type": "creature",
+    "size": "M",
+    "source_page": "p.60",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "CHA",
+        "amount": -8
+      }
+    ],
+    "type_segments": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_races_companion.lst",
+    "sha256": "51179a9a1f265b486193c4d286d65c1e2ef81547f741db13d8736f0d5dbfcab2",
+    "line": 8,
+    "record_key": "Companion (Pygmy Hippopotamus)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

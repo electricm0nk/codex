@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Sensor (Medicomp)",
+    "name": "Sensor (Medicomp)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Sensor, medicomp"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goods.Tools.Electronic.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "18"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Treat Injury|4|TYPE=Equipment"
+      },
+      {
+        "key": "SPROP",
+        "value": "identify a creature's current and maximum hit points, Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_equip.lst",
+    "sha256": "a6c04c40ed4f69940d049cec636eb10d4458a45c3135fadfc51fbad9289f45e0",
+    "line": 74,
+    "record_key": "Sensor (Medicomp)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

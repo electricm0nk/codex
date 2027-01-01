@@ -99,7 +99,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import census_independent as ci  # noqa: E402
-from sd32_t9_pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
+from pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
 # t9-onboarding-pi-final-leaks-and-generators cycle: `normalized_term_hit`
 # (word-bounded only) missed an adjectival/demonym form of a blacklisted
 # place name (`PI_BLACKLIST_TERMS` indices 23 and 33) with a suffix
@@ -506,7 +506,7 @@ def main(argv: list[str] | None = None) -> int:
                 "record_key": out_key,
             },
             "wiring_class": "display",
-            "wiring_class_signals": ["display:sd32_simple_filename_kind_ingest"],
+            "wiring_class_signals": ["display:simple_filename_kind_ingest"],
             "license": license_val,
             "pi_field": pi_field,
             "pi_marker": pi_marker,

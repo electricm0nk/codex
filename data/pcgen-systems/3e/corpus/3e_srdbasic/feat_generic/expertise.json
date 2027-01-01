@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Expertise",
+    "name": "Expertise",
+    "description": "When the character uses the attack action or full attack action in melee, the character can take a penalty of as much as -%1 on the character's attack and add the same number to the character's Armor Class.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=13"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatExpertiseMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "When the character uses the attack action or full attack action in melee, the character can take a penalty of as much as -%1 on the character's attack and add the same number to the character's Armor Class.|CombatExpertiseMax"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatExpertiseMax|min(BAB,5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 27,
+    "record_key": "Expertise"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

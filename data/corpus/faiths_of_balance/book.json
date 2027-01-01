@@ -1,0 +1,231 @@
+{
+  "campaign": "Faiths of Balance",
+  "generated_by": "scripts/book_lane.py",
+  "id": "faiths_of_balance",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "files": [
+        "fob_deities.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "fob_equip_arms_armor.lst",
+        "fob_equip_general.lst",
+        "fob_equip_magic_items.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "fob_feats.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "fob_spells.lst"
+      ],
+      "held": 9,
+      "pcgen": 9
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "fob_abilities.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 67,
+    "records_redacted": 29,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/faiths_of_balance",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 108,
+        "date": "2011-07"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 66,
+        "module": "faiths_of_balance"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 76,
+        "code": "FOB"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 86,
+        "code": "FOB"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 86
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 82
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 62,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 62
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 62
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 21
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 21
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 79,
+        "variant": "FaithsOfBalance"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 57,
+        "code": "FOB"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 51,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Faiths of Balance",
+        "lst_rel": "pathfinder/paizo/player_companion/faiths_of_balance/fob_spells.lst",
+        "spell_id": "faiths_of_balance",
+        "table_id": "faiths_of_balance/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 21,
+        "spell_id": "faiths_of_balance"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 21,
+        "spell_file": "fob_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 21
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 21
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 21,
+        "code": "FOB"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": []
+}

@@ -1,0 +1,14 @@
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/codex_desktop-5ce2adad0831dac0)
+test result: ok. 1287 passed; 0 failed; 220 ignored; 0 measured; 0 filtered out; finished in 132.39s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/build_script_git_head-57ecd6de743c5f4f)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/every_character_root_writer_mirrors-59223315f6ded1ea)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/market_counts-d897af30a9825c94)
+test result: ok. 114 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 24.06s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/market_price_census-93c6e6c9b079dc95)
+test result: ok. 116 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 21.59s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/old_save_loads_unchanged-281c5623995776ca)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc44-guard-desktop/debug/deps/packaged_resources-7d1a6fbbfc966f37)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+TEST_EXIT=0

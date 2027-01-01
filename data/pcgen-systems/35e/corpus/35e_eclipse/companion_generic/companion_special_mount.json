@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:16Z",
+  "data": {
+    "key": "Companion ~ Special Mount",
+    "name": "Special Mount",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Companion ~ Special Mount"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_4_Special Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CompanionChoice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MasterGrantedCompanionPoints|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "EclipseSpecialMount|0"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Master ~ Special Mount"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal,MasterGrantedCompanionPoints|6|PRETEMPLATE:1,01 - World Law - All Companions Grant 6 CP"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|EclipseSpecialMount|1"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Special Mount|EclipseSpecialMount"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Special Mount|ANY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_companion.lst",
+    "sha256": "17e5ca8ebb10edbb8f8287a641faad96f95ab112322b6dff2fab4526a53d33fd",
+    "line": 8,
+    "record_key": "Companion ~ Special Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

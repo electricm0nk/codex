@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Ring of Energy Resistance(sonic)",
+    "name": "Ring of Energy Resistance(sonic)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "FX.Ring.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "30"
+      },
+      {
+        "key": "WT",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Resistance To Sonic"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SonicResistanceBonus|15"
+      },
+      {
+        "key": "SPROP",
+        "value": "Subtract 15 points from any damage caused by sonic if total damage less than 15 wearer takes no damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 66,
+    "record_key": "Ring of Energy Resistance(sonic)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

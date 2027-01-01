@@ -1,0 +1,94 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Profession",
+    "name": "Profession",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Profession"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Profession"
+      },
+      {
+        "key": "DESC",
+        "value": " Profession skills are broad-based. For example, Profession / Sailor may be used to tie knots and use rope, predict the weather at sea, navigate, climb and balance in the rigging, patch sails, do basic carpentry on hulls, and load and fire cannons. Profession/Dungeoneering covers Knowledge/Dungeoneering, organizing an expedition, major monsters and their characteristics, lost treasures, locations of dungeons and caverns, not getting lost in them, and so on."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Profession|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Profession),Full Skill Buy (Alt Rule Skill ~ Profession)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Profession"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "WIS"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wisdom.WIS.Base.Eclipse.Profession"
+      },
+      {
+        "key": "DESC",
+        "value": " Profession skills are broad-based. For example, Profession / Sailor may be used to tie knots and use rope, predict the weather at sea, navigate, climb and balance in the rigging, patch sails, do basic carpentry on hulls, and load and fire cannons. Profession/Dungeoneering covers Knowledge/Dungeoneering, organizing an expedition, major monsters and their characteristics, lost treasures, locations of dungeons and caverns, not getting lost in them, and so on."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Profession|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Profession),Full Skill Buy (Alt Rule Skill ~ Profession)"
+      }
+    ],
+    "description": "Profession skills are broad-based. For example, Profession / Sailor may be used to tie knots and use rope, predict the weather at sea, navigate, climb and balance in the rigging, patch sails, do basic carpentry on hulls, and load and fire cannons. Profession/Dungeoneering covers Knowledge/Dungeoneering, organizing an expedition, major monsters and their characteristics, lost treasures, locations of dungeons and caverns, not getting lost in them, and so on."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 20,
+    "record_key": "Alt Rule Skill ~ Profession"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

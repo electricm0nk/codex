@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Find the Heart",
+    "name": "Find the Heart",
+    "description": "You are a feared vampire slayer",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Order"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "4,CATEGORY=FEAT,Blood of the Blessed,Spirit of the Blessed,Will of the Blessed,Vampire Hunter"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,PerpetualDay"
+      },
+      {
+        "key": "DESC",
+        "value": "You are a feared vampire slayer"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 18,
+    "record_key": "Find the Heart"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Smuggler ~ Information Network",
+    "name": "Information Network",
+    "description": "Whenever the smuggler enters a new city, settlement, or other definitive area, he is able to learn the latest gossip in very little time thanks to his widespread network of informants.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Smuggler ~ Information Network"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Smuggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.SmugglerAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever the smuggler enters a new city, settlement, or other definitive area, he is able to learn the latest gossip in very little time thanks to his widespread network of informants."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "109"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 399,
+    "record_key": "Smuggler ~ Information Network"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

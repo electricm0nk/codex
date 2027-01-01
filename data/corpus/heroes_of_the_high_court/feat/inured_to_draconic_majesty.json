@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Inured to Draconic Majesty",
+    "category": "General",
+    "name": "Inured to Draconic Majesty",
+    "description": "You have spent enough time around dragons to believe that much of their fearsomeness is bluster. You gain a +4 bonus on saving throws against extraordinary or supernatural fear effects (such as a dragon’s frightful presence). If a failed saving throw against an extraordinary or supernatural fear effect would make you frightened, you are instead shaken; and if a failed saving throw would make you panicked, you are instead frightened.",
+    "prerequisites": [
+      "PREMULT:1,[PREVARGTEQ:FavoredDragon,1],[PRESKILL:1,Knowledge (arcana)=1]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 13,
+    "record_key": "Inured to Draconic Majesty"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

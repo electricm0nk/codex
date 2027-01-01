@@ -3,7 +3,7 @@
 
 WHY THIS EXISTS
 ----------------
-The dispatch brief for this cycle (`docs/release/SD-32-compute-library-and-cause-closure/
+The dispatch brief for this cycle (`docs/stc/stc-32-compute-library-and-cause-closure/
 decisions.md §17` item 3: "re-run the shape ledger over everything") asked for the honest current
 state of the shape ledger, card 15's reconciliation, and card 11's five sub-populations
 (T2b/T9/T12/T2a-residual/T4-L9), each with a re-derivable command — never a bare, hand-copied

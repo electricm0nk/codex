@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Homunculist ~ Homunculus Familiar",
+    "name": "Homunculus Familiar",
+    "class": "Alchemist",
+    "description": "The homunculist has created a living homunculus (Bestiary 176) in the shape of an animal or vermin. It functions in all ways as a familiar, treating the homunculist's alchemist level as his effective wizard level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Homunculist ~ Homunculus Familiar"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Alchemist Class Features.HomunculistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "The homunculist has created a living homunculus (Bestiary 176) in the shape of an animal or vermin. It functions in all ways as a familiar, treating the homunculist's alchemist level as his effective wizard level."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FamiliarMasterLVL|AlchemistLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Familiar|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Familiar|Homunculus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 11,
+    "record_key": "Homunculist ~ Homunculus Familiar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

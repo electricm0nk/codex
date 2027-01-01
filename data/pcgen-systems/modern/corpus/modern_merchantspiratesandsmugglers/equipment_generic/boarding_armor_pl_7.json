@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Boarding Armor (PL 7)",
+    "name": "Boarding Armor (PL 7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Space Combat Suit"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Powered.PL7"
+      },
+      {
+        "key": "COST",
+        "value": "35"
+      },
+      {
+        "key": "WT",
+        "value": "60"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|5|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Equipment.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|4|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Powered)|TYPE=Equipment.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Mil (+3)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_equip_armor.lst",
+    "sha256": "6a474667544e4e5c715ffc126e5ddde95c36bd77cf1acf541675a3257cf63275",
+    "line": 7,
+    "record_key": "Boarding Armor (PL 7)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Pesh Vigor",
+    "school": "Necromancy",
+    "level": null,
+    "description": "Gain 1d10+(min(CASTERLEVEL,10)) temporary hp. When the spell ends you gain a -2 penalty to all abily scores for 24 hours. You are considered to have taken a dose of pesh for the purpose of addiction and withdrawal effects."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dark_markets/dm_spells.lst",
+    "sha256": "849c31d33475a4f4ede2bea07d3a3c5c2ad68635eee68abf39c2abd054caa1b1",
+    "line": 11,
+    "record_key": "Pesh Vigor"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

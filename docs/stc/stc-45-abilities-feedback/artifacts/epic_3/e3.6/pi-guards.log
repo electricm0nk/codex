@@ -1,0 +1,17 @@
+run_tests.sh: running on guest test-01 at 854ec50186398feec9b60b4de4be6013e4b8db52 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-gear
+logs:  /tmp/codex-verify-Dhs7Bv
+---------------------------------------------------------------
+==> pi-sweep — Product-Identity blacklist over src/rules_core/rules_catalog + data/rules_tables
+    PASS  pi-sweep  (12 hits over src/rules_core/rules_catalog (1) + data/rules_tables (11), 11 baseline rows, 0 package stamps disagree)
+---------------------------------------------------------------
+==> declared-pi-audit — corpus NAMEISPI:/DESCISPI: declarations vs. what shipped
+    PASS  declared-pi-audit  (clean)
+---------------------------------------------------------------
+SUMMARY
+  passed:  2  pi-sweep declared-pi-audit
+
+RESULT: PASS
+logs in /tmp/codex-verify-Dhs7Bv
+exit 0

@@ -1,0 +1,1 @@
+{"var":"v40af67981786bb9c","label":"Whirling Dervish Deed DC","declared_by":["advanced_class_origins:class_feature:whirling_dervish_deeds"],"contributions":[{"rule_id":"advanced_class_origins:class_feature:whirling_dervish_deeds","expr":{"Sum":[{"Const":10},{"Div":[{"Var":"vcfa810e54cf6258a"},{"Const":2}]},{"AbilityMod":"Dex"}]},"when":"Always"}],"provenance":{}}

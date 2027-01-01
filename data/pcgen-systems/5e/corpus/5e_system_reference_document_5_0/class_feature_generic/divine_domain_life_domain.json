@@ -1,0 +1,112 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Divine Domain ~ Life Domain",
+    "name": "Life Domain",
+    "description": "The Life domain focuses on the vibrant positive energy-one of the fundamental forces of the universe- that sustains all life. The gods of life promote vitality and health through healing the sick and wounded, caring for those in need, and driving away the forces of death and undeath. Almost any non-evil deity can claim influence over this domain, particularly agricultural deities (such as Chauntea, Arawai, and Demeter), sun gods (such as Lathander, Pelor, and Re-Horakhty), gods of healing or endurance (such as Ilmater, Mishakal, Apollo, and Diancecht), and gods of home and community (such as Hestia, Hathor, and Boldrei).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Divine Domain ~ Life Domain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Cleric Class Feature.Class Feature.Divine Domain"
+      },
+      {
+        "key": "DESC",
+        "value": "The Life domain focuses on the vibrant positive energy-one of the fundamental forces of the universe- that sustains all life. The gods of life promote vitality and health through healing the sick and wounded, caring for those in need, and driving away the forces of death and undeath. Almost any non-evil deity can claim influence over this domain, particularly agricultural deities (such as Chauntea, Arawai, and Demeter), sun gods (such as Lathander, Pelor, and Re-Horakhty), gods of healing or endurance (such as Ilmater, Mishakal, Apollo, and Diancecht), and gods of home and community (such as Hestia, Hathor, and Boldrei)."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Life Domain ~ Bonus Proficiency|PREVARGTEQ:ClericLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Life Domain ~ Disciple of Life|PREVARGTEQ:ClericLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Channel Divinity ~ Preserve Life|PREVARGTEQ:ClericLVL,2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Life Domain ~ Blessed Healer|PREVARGTEQ:ClericLVL,6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Life Domain ~ Divine Strike|PREVARGTEQ:ClericLVL,8"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Life Domain ~ Supreme Healing|PREVARGTEQ:ClericLVL,17"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Cleric=1|Bless,Cure Wounds|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Cleric=2|Lesser Restoration,Spiritual Weapon|PRECLASS:1,Cleric=3"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Cleric=3|Beacon of Hope,Revivify|PRECLASS:1,Cleric=5"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Cleric=4|Death Ward,Guardian of Faith|PRECLASS:1,Cleric=7"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Cleric=5|Mass Cure Wounds,Raise Dead|PRECLASS:1,Cleric=9"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=1|Bless,Cure Wounds|PRECLASS:1,Cleric=1"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=2|Lesser Restoration,Spiritual Weapon|PRECLASS:1,Cleric=3"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=3|Beacon of Hope,Revivify|PRECLASS:1,Cleric=5"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=4|Death Ward,Guardian of Faith|PRECLASS:1,Cleric=7"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "CLASS|Cleric=5|Mass Cure Wounds,Raise Dead|PRECLASS:1,Cleric=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 477,
+    "record_key": "Divine Domain ~ Life Domain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

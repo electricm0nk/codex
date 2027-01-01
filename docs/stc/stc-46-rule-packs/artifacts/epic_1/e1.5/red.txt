@@ -1,0 +1,61 @@
+run_tests.sh: running on guest test-01 at 71d3617b9c577068b406a4e3cbbe395afdf4415a plus the uncommitted tree
+FEFFFF
+======================================================================
+ERROR: test_the_manifest_counts_equal_the_members (scripts.tests.test_pack_example.PackExample.test_the_manifest_counts_equal_the_members)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 55, in test_the_manifest_counts_equal_the_members
+    manifest = json.loads((PACK / "MANIFEST.json").read_text())
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/ubuntu/trees/stc46-rules/docs/packs/example/MANIFEST.json'
+
+======================================================================
+FAIL: test_every_record_passes_its_kind_schema (scripts.tests.test_pack_example.PackExample.test_every_record_passes_its_kind_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 42, in test_every_record_passes_its_kind_schema
+    self.assertTrue(members, "the example pack has no record members")
+AssertionError: {} is not true : the example pack has no record members
+
+======================================================================
+FAIL: test_the_manifest_passes_its_schema_and_names_maker_and_licence (scripts.tests.test_pack_example.PackExample.test_the_manifest_passes_its_schema_and_names_maker_and_licence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 34, in test_the_manifest_passes_its_schema_and_names_maker_and_licence
+    self.assertTrue(path.is_file(), f"{path.relative_to(ROOT)} is missing")
+AssertionError: False is not true : docs/packs/example/MANIFEST.json is missing
+
+======================================================================
+FAIL: test_the_name_guard_passes_on_the_pack (scripts.tests.test_pack_example.PackExample.test_the_name_guard_passes_on_the_pack)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 77, in test_the_name_guard_passes_on_the_pack
+    self.assertTrue(PACK.is_dir())
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_the_pack_shows_every_shape_the_example_must (scripts.tests.test_pack_example.PackExample.test_the_pack_shows_every_shape_the_example_must)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 65, in test_the_pack_shows_every_shape_the_example_must
+    self.assertGreaterEqual(len(m.get("ability", [])), 3)
+AssertionError: 0 not greater than or equal to 3
+
+======================================================================
+FAIL: test_the_sheet_layout_passes_its_schema (scripts.tests.test_pack_example.PackExample.test_the_sheet_layout_passes_its_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc46-rules/scripts/tests/test_pack_example.py", line 60, in test_the_sheet_layout_passes_its_schema
+    self.assertTrue(path.is_file(), f"{path.relative_to(ROOT)} is missing")
+AssertionError: False is not true : docs/packs/example/layout/sheet.json is missing
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.003s
+
+FAILED (failures=5, errors=1)

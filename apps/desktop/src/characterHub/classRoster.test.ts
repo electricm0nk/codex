@@ -103,7 +103,7 @@ function verifiesAnInstalledRosterIsWhatLookupsRead() {
   assertEqual(findClassOption('class:arcane_archer'), undefined, 'but it is not a creation option');
   assertEqual(knownClass('class:rogue')?.skillRanksPerLevel, 8, 'Rogue 8 skill ranks per level, off the wire');
   assertEqual(knownClass('class:arcanist')?.skillRanksPerLevel, 2, 'Arcanist 2 (the removed frontend table said 3)');
-  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: 59 offered + 78 withheld = 137');
+  assertEqual(catalog.known.size, wire.classes.length + wire.withheld.length, 'every census id is known: offered plus withheld');
 }
 
 /** The command failing is the ONLY route to the fallback, and it is announced. */
@@ -165,7 +165,7 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   assertEqual(advance.choices[0].classId, 'class:fighter', 'advance id');
   assertEqual(advance.choices[0].nextLevel, 7, 'Fighter 6 -> 7');
   assertEqual(addBase.choices.length, 58, 'add a base class: 59 roster classes minus the held Fighter');
-  assertEqual(addPrestige.choices.length, 74, 'add a prestige class: 74 of 74 census prestige classes');
+  assertEqual(addPrestige.choices.length, 108, 'add a prestige class: 108 of 108 census prestige classes (the Technomancer joined; then the book lane batches added 33)');
 
   const archer = addPrestige.choices.find((choice) => choice.classId === 'class:arcane_archer');
   assert(archer !== undefined, 'Arcane Archer is offered');
@@ -174,14 +174,17 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   assertEqual(archer!.requirements.length, 4, 'four printed requirement lines (f4b-receipt §3)');
   assertEqual(archer!.requirements.map((line) => line.status).join(','), 'unmet,unmet,unmet,met', 'met/unmet notes');
   assertEqual(archer!.requirements[3].text, 'base attack bonus at least 6', 'BAB line in the rule’s words');
-  // SD-36 F6c: the six FS-15 prestige classes are shown with the engine's named refusal and are
-  // not selectable; every other option is.
-  const blocked = addPrestige.choices.filter((choice) => !choice.selectable);
+  // SD-36 F6c: an option the engine refuses is shown with its named refusal and is not selectable.
+  // Since ruling Q-6 (Sentinel's Fortitude) the engine refuses none for a Fighter 6.
   assertEqual(
-    blocked.map((choice) => choice.classId).sort().join(','),
-    'class:evangelist,class:exalted,class:mammoth_rider,class:pure_legion_enforcer,class:sentinel,class:ulfen_guard',
-    'the prestige options the engine refuses are the six FS-15 classes'
+    addPrestige.choices.filter((choice) => !choice.selectable).map((choice) => choice.classId).join(','),
+    '',
+    'the engine refuses no prestige option'
   );
+  // The refusal path, on the served wire with the blocker the engine served Sentinel before Q-6.
+  const refusedGroups = levelUpChoiceGroups(withSentinelRefused(response));
+  const blocked = refusedGroups.flatMap((group) => group.choices).filter((choice) => !choice.selectable);
+  assertEqual(blocked.map((choice) => choice.classId).join(','), 'class:sentinel', 'the planted refusal');
   for (const choice of blocked) {
     assertEqual(choice.blocker?.id ?? null, 'multiclass.save_shape.unrecognized', `${choice.classId} blocker id`);
     assertEqual(
@@ -189,15 +192,14 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
       ' (cannot be taken — save progression in the source data matches no PF1 form)',
       `${choice.classId} prints its blocker on the option`
     );
-    assert(!canAcceptLevelUp(groups.flatMap((group) => group.choices), choice.classId), `${choice.classId}: Accept is refused before the engine`);
+    assert(!canAcceptLevelUp(refusedGroups.flatMap((group) => group.choices), choice.classId), `${choice.classId}: Accept is refused before the engine`);
   }
-  assertEqual(addPrestige.choices.length - blocked.length, 68, 'the other 68 of 74 prestige options are selectable');
+  assertEqual(addPrestige.choices.length, 108, 'all 108 prestige options are selectable');
   assert(advance.choices.every((choice) => choice.selectable), 'the held Fighter can advance');
   assertEqual(
     addBase.choices.filter((choice) => !choice.selectable).map((choice) => `${choice.classId}=${choice.blocker?.id}`).join(','),
-    'class:unchained_barbarian=multiclass.save_shape.unknown,class:unchained_monk=multiclass.save_shape.unknown,' +
-      'class:unchained_rogue=multiclass.save_shape.unknown,class:unchained_summoner=multiclass.save_shape.unknown',
-    'the base classes a Fighter 6 cannot add: the four Unchained classes, whose saves no table or record states'
+    '',
+    'a Fighter 6 can add every base class (the four Unchained classes fold their own rows\' saves)'
   );
   assert(canAcceptLevelUp(groups.flatMap((group) => group.choices), 'class:arcane_archer'), 'Arcane Archer can be accepted');
   assertEqual(
@@ -211,12 +213,25 @@ function verifiesLevelUpChoiceGroupsForAFighter6() {
   );
 }
 
+/** The served Fighter 6 wire with Sentinel carrying the mix-gate blocker the engine served it before ruling Q-6. */
+function withSentinelRefused(response: LevelUpClassOptionsResponse): LevelUpClassOptionsResponse {
+  const blocker = {
+    id: 'multiclass.save_shape.unrecognized',
+    summary: 'save progression in the source data matches no PF1 form',
+    message: 'class:sentinel 1: the converted Fortitude save progression is neither good nor poor',
+  };
+  return {
+    ...response,
+    addPrestige: response.addPrestige.map((option) => (option.classId === 'class:sentinel' ? { ...option, blocker } : option)),
+  };
+}
+
 /** SD-36 F6c: Level Up never selects an option the engine refuses, even when it is asked to. */
 function verifiesTheDefaultChoiceIsNeverARefusedOption() {
-  const response = levelUpFighter6Wire();
+  const response = withSentinelRefused(levelUpFighter6Wire());
   const choices = levelUpChoiceGroups(response).flatMap((group) => group.choices);
   assertEqual(defaultLevelUpChoice(choices, ''), 'class:fighter', 'first selectable: the held Fighter');
-  assertEqual(defaultLevelUpChoice(choices, 'class:ulfen_guard'), 'class:fighter', 'a refused option is not kept as the selection');
+  assertEqual(defaultLevelUpChoice(choices, 'class:sentinel'), 'class:fighter', 'a refused option is not kept as the selection');
   assertEqual(defaultLevelUpChoice(choices, 'class:arcane_archer'), 'class:arcane_archer', 'a selectable option is kept');
   const onlyRefused = choices.filter((choice) => !choice.selectable);
   assertEqual(defaultLevelUpChoice(onlyRefused, ''), '', 'nothing is selected when every option is refused');

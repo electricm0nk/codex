@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L0 ~ Skill Mastery_Wis",
+    "name": "Innate Enchantment / Skill Mastery/+2 to all Wisdom-Linked Skills",
+    "description": "+2 Competence bonus to Wisdom Skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L0 ~ Skill Mastery_Wis"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_00_Skill Mastery_5_Wis_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "+2 Competence bonus to Wisdom Skills."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Wisdom|2|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.RuneCasting|1|PREABILITY:1,CATEGORY=Special Ability,Rune Casting Stat_WIS"
+      },
+      {
+        "key": "COST",
+        "value": "700"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 304,
+    "record_key": "Innate Enchantment ~ L0 ~ Skill Mastery_Wis"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

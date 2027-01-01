@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Jackal Heritage",
+    "category": "General",
+    "name": "Jackal Heritage",
+    "description": "A jackalwere crouches somewhere in your family tree. You gain a +2 racial bonus on saving throws against mind-affecting effects, and a +2 racial bonus on Perception checks.",
+    "prerequisites": [
+      "PREMULT:1,[PRERACE:1,RACETYPE=Humanoid],[PREFACT:1,TEMPLATES,IsHumanoid=True]",
+      "PRELEVEL:MAX=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_feats.lst",
+    "sha256": "d2977dcf3450c5502a2642fc99ab815a431a860123f87d757f1bce1e2f5d1cc3",
+    "line": 6,
+    "record_key": "Jackal Heritage"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

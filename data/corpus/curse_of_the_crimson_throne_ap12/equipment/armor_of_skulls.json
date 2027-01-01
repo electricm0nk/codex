@@ -1,0 +1,120 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "ArmsArmor",
+    "cost_gp": 0.0,
+    "description": "Unleash a 120-foot line of electricity, damage 24d8, Reflex DC 37 for half, or 30 ft. burst of electricity, damage 6d8, Reflex DC 37 for half 1/day.",
+    "key": "Armor of Skulls",
+    "name": "Armor of Skulls",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "4",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "COMBAT",
+          "AC",
+          "5",
+          "TYPE=Armor"
+        ]
+      },
+      {
+        "qualifiers": [
+          "STAT",
+          "STR,CON",
+          "4",
+          "TYPE=Enhancement"
+        ]
+      },
+      {
+        "qualifiers": [
+          "VAR",
+          "ElectricityResistanceBonus",
+          "10",
+          "TYPE=Resistance"
+        ]
+      },
+      {
+        "qualifiers": [
+          "EQMARMOR",
+          "ACCHECK",
+          "1",
+          "TYPE=Enhancement"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Breastplate"
+      },
+      {
+        "key": "TYPE",
+        "value": "Artifact.Armor.Medium.Suit"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "WT",
+        "value": "35"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "3"
+      },
+      {
+        "key": "MODS",
+        "value": "NO"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "SPELLFAILURE",
+        "value": "25"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Electricity"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Magic Item|TIMES=3|CASTERLEVEL=20|Fear|Freedom of Movement|Protection from Energy|Shout"
+      },
+      {
+        "key": "SPROP",
+        "value": "Unleash a 120-foot line of electricity, damage 24d8, Reflex DC 37 for half, or 30 ft. burst of electricity, damage 6d8, Reflex DC 37 for half 1/day."
+      }
+    ],
+    "weight_lbs": 35.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 6,
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap12/ap12_equip_arms_armor.lst",
+    "record_key": "Armor of Skulls",
+    "sha256": "020439bd44d26cbbfea39a5a13a11a7e05837e88f6ace26296f6001008e7b4db"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

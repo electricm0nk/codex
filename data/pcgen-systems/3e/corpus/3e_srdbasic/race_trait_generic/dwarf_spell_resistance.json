@@ -1,0 +1,58 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Dwarf Spell Resistance",
+    "name": "+2 racial bonus on saving throws against spells and spell-like effects",
+    "description": "+%1 racial bonus on saving throws against spells and spell-like effects",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dwarf Spell Resistance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.DwarfRacialTrait.DwarfRacialDefault.DwarfSpellResistance"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DwarfSpellSaveBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 racial bonus on saving throws against spells and spell-like effects|DwarfSpellSaveBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfSpellSaveBonus|2"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 racial bonus on saving throws against spells and spell-like effects"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 150,
+    "record_key": "Dwarf Spell Resistance"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Special Ability ~ Cantrips/Orisons",
+    "name": "Cantrips/Orisons",
+    "description": "An item familiar empowered with this special ability can cast 0-level spells. The familiar may cast any spell invested in it as a standard action (or longer, as defined by the spell's casting time) as long as the spell does not have an expensive material component or an XP component. The item familiar need not provide any verbal or somatic components, and it need not provide any material components that cost less than 1 gp. It has access to all the 0-level spells from any single class spell list of the master's choice (taking into account any alignment restrictions against casting spells of a certain class or alignment subtype). It can cast a number of 0-level spells per day as if it were a sorcerer of the master's character level (though the master does not have to be a spellcaster). The item familiar uses its own ability scores to determine spell save DCs but can cast its 0-level spells only on its master's order. The master may use a free action on her turn to issue these orders, or she may give a number of contingency orders (such as \"If I fall unconscious, cast cure minor wounds on me\") equal to one more than her Charisma modifier (minimum one).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Special Ability ~ Cantrips/Orisons"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Item Familiar Special Ability.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An item familiar empowered with this special ability can cast 0-level spells. The familiar may cast any spell invested in it as a standard action (or longer, as defined by the spell's casting time) as long as the spell does not have an expensive material component or an XP component. The item familiar need not provide any verbal or somatic components, and it need not provide any material components that cost less than 1 gp. It has access to all the 0-level spells from any single class spell list of the master's choice (taking into account any alignment restrictions against casting spells of a certain class or alignment subtype). It can cast a number of 0-level spells per day as if it were a sorcerer of the master's character level (though the master does not have to be a spellcaster). The item familiar uses its own ability scores to determine spell save DCs but can cast its 0-level spells only on its master's order. The master may use a free action on her turn to issue these orders, or she may give a number of contingency orders (such as \"If I fall unconscious, cast cure minor wounds on me\") equal to one more than her Charisma modifier (minimum one)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.172"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 328,
+    "record_key": "Item Familiar Special Ability ~ Cantrips/Orisons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

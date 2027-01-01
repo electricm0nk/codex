@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:08:05Z",
+  "data": {
+    "key": "Showman",
+    "name": "Showman",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.192"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+6)*2/5-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|(CL-1)/3+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Sho"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 263,
+        "head": "CLASS:Showman",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Renown"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Diplomacy=6,TYPE.Perform=6"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "CLASS:Showman",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Craft (Visual Art)|Craft (Writing)|Diplomacy|Disguise|Gather Information|Knowledge (Art)|Knowledge (Behavioral Sciences)|Knowledge (Business)|Knowledge (Civics)|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Perform (Act)|Perform (Dance)|Perform (Keyboards)|Perform (Percussion Instruments)|Perform (Sing)|Perform (Stand-Up)|Perform (Stringed Instruments)|Perform (Wind Instruments)|Profession|Read/Write Language|SPEAK LANGUAGE"
+          }
+        ]
+      },
+      {
+        "line": 266,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Notoriety"
+          }
+        ]
+      },
+      {
+        "line": 267,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "CLASSSKILLS|3|NONEXCLUSIVE"
+          }
+        ]
+      },
+      {
+        "line": 268,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Showman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 269,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "The Greatest Show on Earth"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Diplomacy|CL/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|Gather Information|CL/2"
+          },
+          {
+            "key": "BONUS",
+            "value": "SKILL|TYPE.Perform|CL/2"
+          }
+        ]
+      },
+      {
+        "line": 270,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Winning Smile|PREVARLT:CL,8"
+          }
+        ]
+      },
+      {
+        "line": 271,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Showman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 272,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Compelling Performance|PREVARLT:CL,10"
+          }
+        ]
+      },
+      {
+        "line": 273,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Winning Smile (Multiple Targets)"
+          }
+        ]
+      },
+      {
+        "line": 274,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Showman Feat|1"
+          }
+        ]
+      },
+      {
+        "line": 275,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Compelling Performance (Multiple Targets)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sidewinder/doghouse_rules/sidewinder_recoiled_rpg/sr_classes_advanced.lst",
+    "sha256": "fc6f0bddb4d0e82e55059ce96addec37abbc71e64c8fd557d43e363c7c0a197b",
+    "line": 261,
+    "record_key": "Showman"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

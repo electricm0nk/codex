@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ghost",
+    "name": "Ghost",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "12"
+      },
+      {
+        "key": "CR",
+        "value": "2"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "5"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Undead"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Incorporeal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Ghost (1 Special Attack)|Ghost (2 Special Attacks)|Ghost (3 Special Attacks)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersG"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GhostAbilityDC|0"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,RACETYPE=Aberration,RACETYPE=Animal,RACETYPE=Dragon,RACETYPE=Giant,RACETYPE=Humanoid,RACETYPE=Magical Beast,RACETYPE=Monstrous Humanoid,RACETYPE=Plant"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|max(CHA,1)|TYPE=Deflection"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide,Listen,Search,Spot|8|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnResistBonus|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GhostAbilityDC|10+(TL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Maneuverability|5"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Flight Maneuverability|Manifestation|Rejuvenation|Turn Resistance"
+      },
+      {
+        "key": "MOVE",
+        "value": "Fly,30"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Undead"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Incorporeal"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 755,
+    "record_key": "Ghost"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

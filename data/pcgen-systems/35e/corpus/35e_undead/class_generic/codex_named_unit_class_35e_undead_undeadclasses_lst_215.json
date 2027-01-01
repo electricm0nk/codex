@@ -1,0 +1,272 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:31Z",
+  "data": {
+    "key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_215)",
+    "name": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_215)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54-56"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/undead/undead_35e/undeadclasses_35e.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54-56"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2|TYPE=Base.REPLACE|PREVAREQ:UseFractionalBAB,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassBABPoor|classlevel(\"APPLIEDAS=NONEPIC\")|PREVAREQ:UseFractionalBAB,1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Spellcraft"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 217,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Spell Focus (Necromancy)"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,NG,TN,CG,CN"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Knowledge (Religion)=8"
+          },
+          {
+            "key": "PRESPELLSCHOOL",
+            "value": "1,Necromancy=3"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Arcane=3"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Special (see text)"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "CLASS:[redacted PI]",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bonus Spells ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Positive Energy Magic ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Secrets of the Dead ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Metamagic Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 224,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|De-animate Undead ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 225,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Holy Fire ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Song of the Dead ~ Sacred Theurgis"
+          }
+        ]
+      },
+      {
+        "line": 227,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Metamagic Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Item Creation Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Master of the Dead ~ Sacred Theurgis"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/undead/undeadclasses.lst",
+    "sha256": "6c9bb922461b6bb1f7a74527cee7c6f2ca98c6eb030bc0a86a2a46294f02c4c3",
+    "line": 215,
+    "record_key": "Codex-Named Unit (class_35e_undead_undeadclasses_lst_215)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_undead:undeadclasses.lst:215"
+  }
+}

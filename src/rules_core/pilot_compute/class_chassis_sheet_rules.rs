@@ -45,8 +45,8 @@ use std::sync::OnceLock;
 use crate::support::paths::repo_root;
 
 use crate::rules_core::sheet_rule::{
-    evaluate_expr_from_facts, Applies, BonusTarget, CharacterFacts, Cmp, Expr, ProseFamily,
-    ProsePiece, Rat, Save, SheetRule, SheetValue,
+    evaluate_expr_from_facts, Applies, BonusTarget, CharacterFacts, Cmp, Effect, Expr, ProseFamily,
+    ProsePiece, Rat, Save, SheetRule, SheetValue, CREATURE_KIT_LEVELS_FACT, RACIAL_HIT_DICE_FACT,
 };
 
 /// The default level ceiling for a class whose converted record states none:
@@ -475,6 +475,66 @@ pub fn hit_die_from_package(class_slug: &str) -> Option<(u8, String)> {
     read(class_slug).or_else(|| read(package.base_class_of(class_slug)?))
 }
 
+/// A race's racial hit dice as its converted record states them
+/// ([`RACIAL_HIT_DICE_FACT`]): `(class rule id, n)`, `n` levels of that Monster-typed class.
+/// `race_id` is a `race:<key>` token or a bare key; the record is the one of that slug in kind
+/// `race`, else in kind `monster`: the first of the two whose record states the fact (a slug both
+/// kinds carry, whose race record states none, still reads its monster record). `None` when
+/// neither states one.
+pub fn racial_hit_dice(race_id: &str) -> Option<(String, u8)> {
+    let package = crate::rules_core::sheet_rule_package::package().as_ref().ok()?;
+    let name = race_id.trim();
+    let slug = crate::rules_core::sheet_rule::slug(name.strip_prefix("race:").unwrap_or(name));
+    package.race_records(&slug).find_map(|id| {
+        package.rule(id)?.grants.iter().find_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == RACIAL_HIT_DICE_FACT => {
+                let (class, n) = value.rsplit_once(':')?;
+                Some((class.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
+    })
+}
+
+/// The creature kits that add levels of the Monster-typed class `class_rule` (`<book>:class:<slug>`)
+/// to a creature's racial hit dice, as its converted record states them
+/// ([`CREATURE_KIT_LEVELS_FACT`]): `(kit name, n)`. Empty when the record states none.
+pub fn creature_kit_levels(class_rule: &str) -> Vec<(String, u8)> {
+    let Ok(package) = crate::rules_core::sheet_rule_package::package() else { return Vec::new() };
+    let Some(rule) = package.rule(class_rule) else { return Vec::new() };
+    rule.grants
+        .iter()
+        .filter_map(|effect| match effect {
+            Effect::FactDeclare { name, value } if name == CREATURE_KIT_LEVELS_FACT => {
+                let (kit, n) = value.rsplit_once(':')?;
+                Some((kit.to_string(), n.parse().ok()?))
+            }
+            _ => None,
+        })
+        .collect()
+}
+
+/// The class level a character of `race_id` holds for its racial hit dice --
+/// `("class:<slug>", n)` -- only when the engine's chassis gate accepts it: the record states
+/// the fact, the class is a Monster-tagged class record, and that record has a row at `n`.
+/// The one predicate creation, the race roster and the chassis share.
+pub fn racial_class_level(race_id: &str) -> Option<(String, u8)> {
+    let (class_rule, n) = racial_hit_dice(race_id)?;
+    let class_id = format!("class:{}", crate::rules_core::sheet_rule::split_rule_id(&class_rule).2);
+    super::generic_class_chassis::resolve_monster(race_id, &class_id, n)?;
+    Some((class_id, n))
+}
+
+/// The Monster-typed classes a character of `race_id` may take level by level, as
+/// `("class:<slug>", display name, max level)`: each class whose record names this race and is not
+/// the race's racial hit dice (a naga's own naga class). The level-up picker offers these.
+pub fn race_named_classes(race_id: &str) -> Vec<(String, String, u8)> {
+    super::generic_class_chassis::race_named_classes(race_id)
+        .into_iter()
+        .map(|record| (format!("class:{}", record.slug), record.display_name.clone(), record.max_level))
+        .collect()
+}
+
 /// Builds one class's chassis from its converted rule file's rows, or `None`
 /// when the file is not a chassis-bearing class record.
 fn chassis_from_rules(book: &str, slug: &str, rules: &[SheetRule]) -> Option<ClassChassis> {
@@ -517,11 +577,15 @@ fn chassis_from_rules(book: &str, slug: &str, rules: &[SheetRule]) -> Option<Cla
     }
     let level_var =
         if ids.len() == 1 { ids.into_iter().next().unwrap_or_default() } else { slug.to_string() };
+    // A Monster-typed class is a creature's racial hit dice, which the class table does not cap
+    // (a great wyrm holds more than 20): with no stated ceiling its rows run to the type's limit.
     let max_level = rules
         .iter()
         .find_map(|r| ceiling_in(&r.applies, &level_var))
         .unwrap_or(if tags.iter().any(|t| t == "Prestige") {
             DEFAULT_PRESTIGE_MAX_LEVEL
+        } else if tags.iter().any(|t| t == "Monster") {
+            u8::MAX
         } else {
             DEFAULT_MAX_LEVEL
         });
@@ -580,7 +644,8 @@ pub fn records(books: &[&str]) -> BTreeMap<(String, String), ClassChassis> {
 pub fn record(book: &str, slug: &str) -> Option<&'static ClassChassis> {
     static CACHE: OnceLock<RecordCache> = OnceLock::new();
     let cache = CACHE.get_or_init(|| std::sync::Mutex::new(BTreeMap::new()));
-    let key = (book.to_string(), slug.to_string());
+    // An old slug of a class renamed since (its name is product identity) reads the class.
+    let key = (book.to_string(), crate::rules_core::sheet_rule_package::current_slug(crate::rules_core::game_system::GameSystem::Pathfinder1e, "class", slug));
     let mut guard = cache.lock().expect("class chassis cache");
     if let Some(hit) = guard.get(&key) {
         return *hit;
@@ -596,6 +661,24 @@ pub fn record(book: &str, slug: &str) -> Option<&'static ClassChassis> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A slug two books share names two creatures: the walrus is a Bestiary 4 monster race (4
+    /// racial hit dice) and an Animal Archive companion (5). The monster race reads the record of
+    /// the book its monster-table row comes from, for its hit dice and for the rules it holds.
+    #[test]
+    fn a_monster_race_reads_the_record_of_its_own_book_when_another_book_shares_its_slug() {
+        use crate::rules_core::sheet_rule::{held_set, HeldSeed};
+        let package = crate::rules_core::sheet_rule_package::package().as_ref().expect("package");
+        assert_eq!(package.race_record("walrus").map(String::as_str), Some("bestiary_4:monster:walrus"));
+        assert_eq!(racial_hit_dice("race:walrus"), Some(("bestiary:class:animal".to_string(), 4)));
+        let seed = HeldSeed { race: Some("walrus".into()), ..HeldSeed::default() };
+        let held = held_set(package, &seed, &CharacterFacts::default());
+        assert!(held.rules.contains_key("bestiary_4:monster:walrus"), "the Bestiary 4 record is held");
+        assert!(!held.rules.contains_key("animal_archive:monster:walrus"), "the companion record is not held");
+        // The book is found by record slug, so a key that is not its own slug is found too.
+        let donkey_rat = crate::rules_core::sheet_rule::slug("rat (donkey)");
+        assert!(crate::rules_core::race_resolver::monster_race_book(&donkey_rat).is_some(), "{donkey_rat}");
+    }
 
     #[test]
     fn warrior_full_bab_and_the_crb_save_progressions_come_off_the_converted_record() {
@@ -630,7 +713,7 @@ mod tests {
 
     #[test]
     fn a_prestige_class_carries_its_own_ten_level_ceiling() {
-        let delver = record("adventurers_guide", "pathfinder_delver")
+        let delver = record("adventurers_guide", "codex_named_unit_class_adventurers_guide_ag_classes_lst_279")
             .expect("Adventurer's Guide carries this prestige class");
         assert_eq!(delver.max_level, 10);
         assert!(delver.row_at(11).is_none());
@@ -650,7 +733,7 @@ mod tests {
         // 10 is 7, and the three saves (`(level+1)/2` Reflex, `(level+1)/3`
         // Fortitude and Will) are 5, 3 and 3.
         let delver =
-            record("adventurers_guide", "pathfinder_delver").expect("the record is present");
+            record("adventurers_guide", "codex_named_unit_class_adventurers_guide_ag_classes_lst_279").expect("the record is present");
         assert_eq!(delver.level_var, delver.slug, "the class is keyed by its unit slug since F1c-3");
         let row = delver.row_at(10).expect("level 10 resolves");
         assert_ne!(row.base_attack_bonus, 0, "a zero here is the wrong-binding failure");
@@ -715,7 +798,8 @@ mod tests {
         let books = crate::rules_core::class_census::prestige_scan_books();
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
-        assert_eq!(all.len(), 177, "measured chassis-bearing population moved off 177");
+        // + 1: technology_guide's Technomancer (177 -> 178).
+        assert_eq!(all.len(), 217, "measured chassis-bearing population moved off 217");
         let missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.hit_die.is_none())
@@ -765,7 +849,8 @@ mod tests {
         let books = crate::rules_core::class_census::prestige_scan_books();
         let book_refs: Vec<&str> = books.iter().map(String::as_str).collect();
         let all = records(&book_refs);
-        assert_eq!(all.len(), 177, "measured chassis-bearing population moved off 177");
+        // + 1: technology_guide's Technomancer (177 -> 178).
+        assert_eq!(all.len(), 217, "measured chassis-bearing population moved off 217");
         let mut missing: Vec<String> = all
             .values()
             .filter(|chassis| chassis.skill_ranks_per_level.is_none())
@@ -845,8 +930,8 @@ mod tests {
     /// They stay `Unrecognized` (and so stay Blocked in a mix, F3b) rather
     /// than folding as good or poor; correcting them is a source-data
     /// question, not a classifier one. See
-    /// `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f2-f3/f3a-save-shapes.md`.
-    const NAMED_UNRECOGNIZED_SAVES: [(&str, usize); 14] = [
+    /// `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f2-f3/f3a-save-shapes.md`.
+    const NAMED_UNRECOGNIZED_SAVES: [(&str, usize); 20] = [
         ("adventurers_guide:class:mammoth_rider", 0), // (classlevel+2)/2
         ("inner_sea_combat:class:pure_legion_enforcer", 0), // classlevel+3/2
         ("inner_sea_combat:class:pure_legion_enforcer", 1), // classlevel+1/3
@@ -861,6 +946,12 @@ mod tests {
         ("inner_sea_gods:class:sentinel", 0),      // classlevel+1/2
         ("inner_sea_gods:class:sentinel", 1),      // classlevel+1/3
         ("inner_sea_gods:class:sentinel", 2),      // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 0), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 1), // classlevel+1/3
+        ("qadira_gateway_to_the_east:class:daivrat", 2), // classlevel+1/2
+        ("reign_of_winter_players_guide:class:winter_witch", 0), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 1), // classlevel+1/3
+        ("reign_of_winter_players_guide:class:winter_witch", 2), // classlevel+1/2
     ];
 
     #[test]
@@ -871,7 +962,8 @@ mod tests {
         // book -- cyphermage, hellknight, red_mantis_assassin -- and the
         // 5 ids without one are named by
         // `registry_ids_without_a_chassis_record_are_named`).
-        assert_eq!(records.len(), 135, "registry chassis-record population moved off 135");
+        // + 1: technology_guide's Technomancer (135 -> 136).
+        assert_eq!(records.len(), 174, "registry chassis-record population moved off 174");
         let mut not_good_or_poor = Vec::new();
         for (id, chassis) in &records {
             for index in 0..3 {
@@ -1045,7 +1137,7 @@ mod tests {
         // Over every chassis record the registry knows: HP is Unknown exactly
         // where the hit die is absent (0 of 135 today), named by class.
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 135);
+        assert_eq!(records.len(), 174); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
         let mut unknown_hp = Vec::new();
         for (id, chassis) in &records {
             match (chassis.hit_die, chassis.hit_points(1, true, 0)) {
@@ -1085,7 +1177,7 @@ mod tests {
         // Over every chassis record the registry knows: skill points are
         // Known for 135 of 135 (Unknown for none; any Unknown is named).
         let (records, _) = registry_chassis_records();
-        assert_eq!(records.len(), 135);
+        assert_eq!(records.len(), 174); // 135 + technology_guide's Technomancer + 3 STC-50 batch 1 classes + 2 batch 2 + 1 batch 4 (Envoy of Balance)
         let unknown: Vec<&String> = records
             .iter()
             .filter(|(_, c)| matches!(c.skill_points(1, 0), Err(u) if u.id == SKILL_POINTS_UNKNOWN))

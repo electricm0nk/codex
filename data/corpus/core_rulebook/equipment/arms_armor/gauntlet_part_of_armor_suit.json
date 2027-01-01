@@ -5,10 +5,16 @@
   "data": {
     "key": "Gauntlet (Part of Armor Suit)",
     "category": "arms_armor",
-    "name": "Gauntlet (Base)",
+    "name": "Gauntlet",
     "cost_gp": 0.0,
     "weight_lbs": null,
-    "description": "This metal glove lets you deal lethal damage rather than nonlethal damage with unarmed strikes. A strike with a gauntlet is otherwise considered an unarmed attack. The cost and weight given are for a single gauntlet. Medium and heavy armors (except breastplate) come with gauntlets. Your opponent cannot use a disarm action to disarm you of gauntlets."
+    "description": "This metal glove lets you deal lethal damage rather than nonlethal damage with unarmed strikes. A strike with a gauntlet is otherwise considered an unarmed attack. The cost and weight given are for a single gauntlet. Medium and heavy armors (except breastplate) come with gauntlets. Your opponent cannot use a disarm action to disarm you of gauntlets.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Gauntlet (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

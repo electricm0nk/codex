@@ -1,0 +1,96 @@
+    Blocking waiting for file lock on build directory
+    Finished `test` profile [optimized] target(s) in 1m 03s
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-tests/debug/deps/pcg_import_parity-3df71496b12713e1)
+
+running 4 tests
+test pcg_import_parity_a_committed_ledger_row_that_is_not_ruled_is_refused - should panic ... ok
+test pcg_import_parity_names_a_difference_the_list_does_not_hold ... ok
+test pcg_import_parity_a_value_codex_lacks_is_a_difference ... ok
+test pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down ... FAILED
+
+failures:
+
+---- pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down stdout ----
+pf_Cleric: fields compared 48, equal 27, ruled 0, differences 21
+pf_Paladin: fields compared 66, equal 36, ruled 0, differences 30
+pf_Rogue: fields compared 96, equal 53, ruled 0, differences 43
+pf_goldielocks: fields compared 58, equal 19, ruled 0, differences 39
+sf_mechanic: fields compared 173, equal 120, ruled 0, differences 53
+sf_mechanic_drone: fields compared 60, equal 0, ruled 0, differences 60
+sf_soldier: fields compared 107, equal 97, ruled 0, differences 10
+aegis: fields compared 42, equal 22, ruled 0, differences 20
+alchemist: fields compared 31, equal 11, ruled 0, differences 20
+antipaladin: fields compared 38, equal 22, ruled 0, differences 16
+arcanist: fields compared 44, equal 25, ruled 0, differences 19
+barbarian: fields compared 43, equal 25, ruled 0, differences 18
+bard: fields compared 43, equal 25, ruled 0, differences 18
+bloodrager: fields compared 38, equal 22, ruled 0, differences 16
+brawler: fields compared 56, equal 31, ruled 0, differences 25
+cavalier: fields compared 43, equal 26, ruled 0, differences 17
+cleric: fields compared 38, equal 22, ruled 0, differences 16
+cryptic: fields compared 42, equal 21, ruled 0, differences 21
+dread: fields compared 52, equal 28, ruled 0, differences 24
+drizzt_dourden: fields compared 25, equal 18, ruled 0, differences 7
+druid: fields compared 64, equal 29, ruled 0, differences 35
+fighter: fields compared 54, equal 35, ruled 0, differences 19
+gunslinger: fields compared 54, equal 29, ruled 0, differences 25
+hunter: fields compared 46, equal 27, ruled 0, differences 19
+inquisitor: fields compared 47, equal 25, ruled 0, differences 22
+investigator: fields compared 54, equal 27, ruled 0, differences 27
+kineticist: fields compared 49, equal 26, ruled 0, differences 23
+magus: fields compared 45, equal 24, ruled 0, differences 21
+marksman: fields compared 51, equal 30, ruled 0, differences 21
+medium: fields compared 50, equal 28, ruled 0, differences 22
+mesmerist: fields compared 51, equal 27, ruled 0, differences 24
+monk: fields compared 42, equal 25, ruled 0, differences 17
+ninja: fields compared 56, equal 30, ruled 0, differences 26
+occultist: fields compared 13, equal 9, ruled 0, differences 4
+oracle: fields compared 47, equal 28, ruled 0, differences 19
+paladin: fields compared 51, equal 29, ruled 0, differences 22
+psion: fields compared 52, equal 26, ruled 0, differences 26
+psychic: fields compared 11, equal 8, ruled 0, differences 3
+psychic_warrior: fields compared 56, equal 29, ruled 0, differences 27
+ranger: fields compared 10, equal 7, ruled 0, differences 3
+rogue: fields compared 68, equal 36, ruled 0, differences 32
+samurai: fields compared 55, equal 30, ruled 0, differences 25
+shaman: fields compared 38, equal 21, ruled 0, differences 17
+shifter: fields compared 42, equal 25, ruled 0, differences 17
+skald: fields compared 57, equal 28, ruled 0, differences 29
+slayer: fields compared 49, equal 30, ruled 0, differences 19
+sorcerer: fields compared 43, equal 26, ruled 0, differences 17
+soulknife: fields compared 49, equal 24, ruled 0, differences 25
+spiritualist: fields compared 41, equal 25, ruled 0, differences 16
+summoner: fields compared 47, equal 25, ruled 0, differences 22
+swashbuckler: fields compared 49, equal 28, ruled 0, differences 21
+tactician: fields compared 42, equal 21, ruled 0, differences 21
+unchained_barbarian: fields compared 38, equal 21, ruled 0, differences 17
+unchained_monk: fields compared 50, equal 30, ruled 0, differences 20
+unchained_rogue: fields compared 39, equal 22, ruled 0, differences 17
+unchained_summoner: fields compared 42, equal 21, ruled 0, differences 21
+vigilante: fields compared 44, equal 25, ruled 0, differences 19
+vitalist: fields compared 39, equal 21, ruled 0, differences 18
+warpriest: fields compared 54, equal 32, ruled 0, differences 22
+wilder: fields compared 45, equal 24, ruled 0, differences 21
+witch: fields compared 58, equal 27, ruled 0, differences 31
+wizard: fields compared 68, equal 30, ruled 0, differences 38
+SKIPPED: operator .pcg absent at /nonexistent/none.pcg (decisions.md §10)
+pcg_import_parity: 62 of 62 builds compared, 1383 differences (committed number, both gates: 10643)
+
+thread 'pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down' (3854779) panicked at crates/codex-ingest/tests/pcg_import_parity.rs:596:5:
+8 failures:
+a difference the committed list does not hold: drizzt_dourden	feat.endurance	held	absent
+a difference the committed list does not hold: drizzt_dourden	gear.2_defending_scimitar@equipped.weight	4	absent
+a difference the committed list does not hold: drizzt_dourden	gear.3_frost_scimitar@equipped.weight	4	absent
+a difference the committed list does not hold: drizzt_dourden	gear.4_chainmail_mithral@equipped.weight	20	absent
+a difference the committed list does not hold: drizzt_dourden	spell.dancinglights	held	absent
+a difference the committed list does not hold: drizzt_dourden	spell.darkness	held	absent
+a difference the committed list does not hold: drizzt_dourden	spell.faeriefire	held	absent
+10650 differences, above the committed 10643 (difference-count.txt): that number only goes down
+
+
+failures:
+    pcg_import_parity_every_difference_is_listed_and_the_count_only_goes_down
+
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.74s
+
+error: test failed, to rerun pass `-p codex-ingest --test pcg_import_parity`

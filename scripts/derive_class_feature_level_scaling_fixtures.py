@@ -140,7 +140,7 @@ TARGETS = [
     #   (c) a REAL production consumer computes THIS token's quantity, not a
     #       different magnitude on the same record. Each is named below with
     #       the explanation id and the function behind it, and
-    #       `tests/derived_evaluator_fixture_check_class_feature_consumer_quantity.rs`
+    #       `tests/corpus_catalogs/derived_evaluator_fixture_check_class_feature_consumer_quantity.rs`
     #       drives the real engine to prove the two agree at concrete levels
     #       rather than leaving it to this comment.
     (

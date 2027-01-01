@@ -1,0 +1,1846 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Unlocked Potential Skill Tracker",
+    "name": "Unlocked Potential Skill Tracker",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      }
+    ],
+    "mods": [
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 8,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankAppraise|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Appraise)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBalance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Balance)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 10,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBluff|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Bluff)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBoating|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Boating)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 12,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBureaucracy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Bureaucracy)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankClimb|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Climb)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankComputers|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Computers)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 15,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankConcentration|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Concentration)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 16,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCryptography|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Cryptography)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 17,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCultures|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Cultures)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 18,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankDemolitions|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Demolitions)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 19,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankDiplomacy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Diplomacy)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 20,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankDisguise|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Disguise)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 21,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankDriver|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Driver)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 22,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankElectronics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Electronics)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 23,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankEscape_Artist|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Escape Artist)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 24,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankFirst_Aid|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (First Aid)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 25,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankForgery|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Forgery)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 26,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankGather_Information|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Gather Information)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 27,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHandle_Animal|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Handle Animal)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 28,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHide|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hide)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankInnuendo|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Innuendo)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 30,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankJump|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Jump)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 31,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankLanguages|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Languages)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 32,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankListen|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Listen)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 33,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankMechanics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Mechanics)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 34,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankMove_Silently|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Move Silently)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 35,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankOpen_Lock|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Open Lock)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 36,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankPerform|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Perform)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 37,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankPilot|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Pilot)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 38,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankRead_Lips|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Read Lips)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 39,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSearch|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Search)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 40,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSense_Motive|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sense Motive)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 41,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSleight_of_Hand|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sleight of Hand)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 42,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSpot|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Spot)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 43,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_CodexVare028ef056d|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential ([redacted PI])\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 44,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSurvival|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Survival)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 45,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSwim|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Swim)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 46,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankTumble|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Tumble)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 47,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankUse_Rope|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Use Rope)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 48,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankIntimidate|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Intimidate)\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 54,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Carpentry|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Carpentry))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 55,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Plumbing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Plumbing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 56,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Ceramics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Ceramics))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 57,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Welding|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Welding))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 58,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Bookbinding|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Bookbinding))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 59,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Calligraphy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Calligraphy))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 60,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankCraft_Painting|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Painting))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 62,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Clubbing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Clubbing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 63,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Creative_Writing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Creative Writing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 64,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Gambling|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gambling))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 65,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Gaming|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gaming))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 66,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Gardening|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gardening))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 67,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Internet_Surfing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Internet Surfing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 68,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Jogging|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Jogging))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 69,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Puzzle_Solving|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Puzzle Solving))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Reading|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Reading))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 71,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Shopping|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Shopping))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Stamp_Collecting|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Stamp Collecting))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 73,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Socializing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Socializing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Tinkering|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Tinkering))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 75,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankHobby_Travelling|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Travelling))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 77,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Architecture|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Architecture))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 78,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Big_Business|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Big Business))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 79,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Biology|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Biology))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 80,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Chaos_Theory|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Chaos Theory))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 81,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Chemistry|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Chemistry))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 82,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Conspiracy_Theory|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Conspiracy Theory))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 83,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Criminal_Behavior|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Criminal Behavior))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 84,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Engineering|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Engineering))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 85,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_English_Literature|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (English Literature))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 86,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Finance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Finance))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 87,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Forensics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Forensics))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 88,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Geography|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Geography))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 89,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_History|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (History))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 90,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Idle_Gossip|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Idle Gossip))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 91,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Local|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Local))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 92,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Munitions|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Munitions))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 93,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Nature|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Nature))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 94,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Occult_Science|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Occult Science))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 95,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Physics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Physics))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 96,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Political_Science|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Political Science))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 97,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Religion|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Religion))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 98,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Spy_Agencies|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Spy Agencies))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 99,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Underworld|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Underworld))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 100,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankKnowledge_Vehicals|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Vehicals))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 102,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Computer_Technicion|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Computer Technicion))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 103,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Diplomat|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Diplomat))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 104,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Doctor|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Doctor))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 105,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Hunter|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Hunter))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 106,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Lawyer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Lawyer))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 107,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Mechanic|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Mechanic))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 108,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Military_Officer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Military Officer))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 109,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Spy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Spy))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 110,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Teacher|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Teacher))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Terrorist|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Terrorist))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 112,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankProfession_Web_Programmer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Web Programmer))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 114,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Baseball|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Baseball))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 115,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Basketball|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Basketball))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 116,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Football|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Football))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 117,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Soccer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Soccer))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 118,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Hockey|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Hockey))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 119,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Jai_alai|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Jai-alai))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 120,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Boat_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Boat Racing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 121,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Drag_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Drag Racing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 122,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Horse_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Horse Racing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 123,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Plane_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Plane Racing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 124,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Stock_Car_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Stock Car Racing))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 125,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Rugby|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Rugby))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 126,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Swimming|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Swimming))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 127,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Tennis|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Tennis))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 128,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankSport_Track_and_Field|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Track and Field))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 130,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Amnesia|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Amnesia))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 131,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Debt|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Debt))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 132,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Defeated|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Defeated))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 133,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Fear|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Fear))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 134,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Game_Control_Fiat|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Game Control Fiat))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 135,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Hunted|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Hunted))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 136,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Long_Term_Mission|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Long Term Mission))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 137,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Lost_Love|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Lost Love))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 138,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Mistaken_Identity|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Mistaken Identity))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 139,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Nemesis|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Nemesis))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 140,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Obligation|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Obligation))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 141,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Romance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Romance))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 142,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Stolen_Object|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Stolen Object))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 143,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_True_Identity|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (True Identity))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 144,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Vendetta|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Vendetta))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 145,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Vow|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Vow))\")"
+          }
+        ]
+      },
+      {
+        "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+        "line": 146,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Mx_RankBackground_Resolved_Background_Points|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Resolved Background Points)\")"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankAppraise|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Appraise)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBalance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Balance)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBluff|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Bluff)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBoating|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Boating)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBureaucracy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Bureaucracy)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankClimb|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Climb)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankComputers|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Computers)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankConcentration|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Concentration)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCryptography|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Cryptography)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCultures|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Cultures)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankDemolitions|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Demolitions)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankDiplomacy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Diplomacy)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankDisguise|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Disguise)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankDriver|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Driver)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankElectronics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Electronics)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankEscape_Artist|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Escape Artist)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankFirst_Aid|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (First Aid)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankForgery|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Forgery)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankGather_Information|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Gather Information)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHandle_Animal|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Handle Animal)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHide|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hide)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankInnuendo|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Innuendo)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankJump|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Jump)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankLanguages|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Languages)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankListen|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Listen)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankMechanics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Mechanics)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankMove_Silently|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Move Silently)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankOpen_Lock|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Open Lock)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankPerform|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Perform)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankPilot|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Pilot)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankRead_Lips|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Read Lips)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSearch|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Search)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSense_Motive|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sense Motive)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSleight_of_Hand|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sleight of Hand)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSpot|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Spot)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_CodexVare028ef056d|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential ([redacted PI])\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSurvival|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Survival)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSwim|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Swim)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankTumble|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Tumble)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankUse_Rope|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Use Rope)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankIntimidate|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Intimidate)\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Carpentry|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Carpentry))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Plumbing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Plumbing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Ceramics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Ceramics))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Welding|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Welding))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Bookbinding|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Bookbinding))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Calligraphy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Calligraphy))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankCraft_Painting|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Craft (Painting))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Clubbing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Clubbing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Creative_Writing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Creative Writing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Gambling|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gambling))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Gaming|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gaming))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Gardening|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Gardening))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Internet_Surfing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Internet Surfing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Jogging|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Jogging))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Puzzle_Solving|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Puzzle Solving))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Reading|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Reading))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Shopping|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Shopping))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Stamp_Collecting|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Stamp Collecting))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Socializing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Socializing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Tinkering|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Tinkering))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankHobby_Travelling|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Hobby (Travelling))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Architecture|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Architecture))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Big_Business|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Big Business))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Biology|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Biology))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Chaos_Theory|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Chaos Theory))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Chemistry|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Chemistry))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Conspiracy_Theory|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Conspiracy Theory))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Criminal_Behavior|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Criminal Behavior))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Engineering|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Engineering))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_English_Literature|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (English Literature))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Finance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Finance))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Forensics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Forensics))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Geography|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Geography))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_History|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (History))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Idle_Gossip|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Idle Gossip))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Local|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Local))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Munitions|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Munitions))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Nature|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Nature))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Occult_Science|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Occult Science))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Physics|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Physics))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Political_Science|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Political Science))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Religion|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Religion))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Spy_Agencies|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Spy Agencies))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Underworld|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Underworld))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankKnowledge_Vehicals|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Knowledge (Vehicals))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Computer_Technicion|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Computer Technicion))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Diplomat|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Diplomat))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Doctor|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Doctor))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Hunter|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Hunter))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Lawyer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Lawyer))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Mechanic|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Mechanic))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Military_Officer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Military Officer))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Spy|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Spy))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Teacher|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Teacher))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Terrorist|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Terrorist))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankProfession_Web_Programmer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Profession (Web Programmer))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Baseball|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Baseball))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Basketball|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Basketball))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Football|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Football))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Soccer|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Soccer))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Hockey|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Hockey))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Jai_alai|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Jai-alai))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Boat_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Boat Racing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Drag_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Drag Racing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Horse_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Horse Racing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Plane_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Plane Racing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Stock_Car_Racing|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Stock Car Racing))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Rugby|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Rugby))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Swimming|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Swimming))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Tennis|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Tennis))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankSport_Track_and_Field|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Sport (Track and Field))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Amnesia|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Amnesia))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Debt|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Debt))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Defeated|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Defeated))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Fear|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Fear))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Game_Control_Fiat|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Game Control Fiat))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Hunted|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Hunted))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Long_Term_Mission|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Long Term Mission))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Lost_Love|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Lost Love))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Mistaken_Identity|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Mistaken Identity))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Nemesis|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Nemesis))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Obligation|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Obligation))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Romance|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Romance))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Stolen_Object|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Stolen Object))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_True_Identity|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (True Identity))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Vendetta|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Vendetta))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Vow|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Background (Vow))\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Mx_RankBackground_Resolved_Background_Points|3*count(\"ABILITIES\",\"CATEGORY=FEAT\",\"NAME=Unlocked Potential (Resolved Background Points)\")"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_skill.lst",
+    "sha256": "40d91b4ef1f9a90f773e44af70d48488e9c9735de551ba85d0ab6cee044e183c",
+    "line": 6,
+    "record_key": "Unlocked Potential Skill Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "effective_tokens,mods",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

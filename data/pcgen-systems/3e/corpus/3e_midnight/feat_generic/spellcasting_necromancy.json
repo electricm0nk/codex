@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Spellcasting (Necromancy)",
+    "name": "Spellcasting (Necromancy)",
+    "description": "You gain knowledge of spells from the Necromancy school of magic.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Spellcasting"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,TYPE.Magecraft"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain knowledge of spells from the Necromancy school of magic."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.71"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_feats.lst",
+    "sha256": "14348669a21c56194e03fb26c8872bf3f298ea8f32e106acb9ac35f3d18fdb25",
+    "line": 30,
+    "record_key": "Spellcasting (Necromancy)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -18,12 +18,12 @@ python3 scripts/retro.py summary --since 2026-10-13 --json
 ```
 
 whose output at writing is kept in
-`docs/release/SD-38-cyberpunk-red/artifacts/epic_7/E7.6_logs/retro-summary.json` (generated
+`docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/E7.6_logs/retro-summary.json` (generated
 `2026-10-15T20:17:56Z`; the log keeps growing, so a later re-run reads higher).
 
 **State at writing.** 64 of 70 `kanban.md` rows `complete`; the six that are not are E7.6 (this card)
 to E7.11, the closure chain
-(`cd docs/release/SD-38-cyberpunk-red && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
+(`cd docs/stc/stc-38-cyberpunk-red && awk -F'|' '$2 ~ /^ (C|E)[0-9]/ && $5 ~ /^ complete *$/' kanban.md | awk 'END{print NR}'`
 run before this card's row moved; E7.5's scan found 63 of 63 non-exempt complete and 7 waiting).
 The bundle ran 2026-10-13 to 2026-10-15 on `tranche-18`: 164 commits past the cut from develop
 (`git log --oneline $(git merge-base origin/develop origin/tranche-18)..origin/tranche-18 | awk 'END{print NR}'`

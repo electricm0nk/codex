@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dusk Knight ~ Class Skills",
+    "name": "Class Skills",
+    "class": "Paladin",
+    "description": "A dusk knight adds Stealth to her list of class skills, instead of Sense Motive. This alters the paladin's class skills.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dusk Knight ~ Class Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Dusk Knight Class Feature.Extraordinary.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A dusk knight adds Stealth to her list of class skills, instead of Sense Motive. This alters the paladin's class skills."
+      },
+      {
+        "key": "CSKILL",
+        "value": "Stealth"
+      },
+      {
+        "key": "CCSKILL",
+        "value": "Sense Motive"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 108,
+    "record_key": "Dusk Knight ~ Class Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

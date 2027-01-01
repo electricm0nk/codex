@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Forgery(class skill)",
+    "name": "Forgery(class skill)",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Forgery(class skill)",
+      "category": "Starting Occupation"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CriminalRecord"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_system/gangland/gangland_abilities.lst",
+    "sha256": "8e16a29ad9d2c9124f7b30fdd3e98de8c8d84400bcc869ae8114423d1ae1bcbe",
+    "line": 10,
+    "record_key": "CATEGORY=Starting Occupation|Forgery(class skill).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

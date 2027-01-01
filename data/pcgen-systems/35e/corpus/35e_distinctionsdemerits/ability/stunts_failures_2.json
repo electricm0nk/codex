@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Demerit_Stunt Failures_2",
+    "name": "Stunts / Failures / 2",
+    "description": "are negative stunts - an allotment of automatic failures for the game master to hand out during each session. The value per failure depends on just how cruel the game master intends to be with them - but this is NOT a good place to sink all of a characters demerit points into. It's most suitable for characters with really severe curses or lengthy histories of misfortune.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Demerit_Stunt Failures_2"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Demerits"
+      },
+      {
+        "key": "DESC",
+        "value": "are negative stunts - an allotment of automatic failures for the game master to hand out during each session. The value per failure depends on just how cruel the game master intends to be with them - but this is NOT a good place to sink all of a characters demerit points into. It's most suitable for characters with really severe curses or lengthy histories of misfortune."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 310,
+    "record_key": "Demerit_Stunt Failures_2"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

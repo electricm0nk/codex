@@ -1,0 +1,230 @@
+{
+  "campaign": "Pathfinder Campaign Setting: Distant Worlds",
+  "generated_by": "scripts/book_lane.py",
+  "id": "distant_worlds",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "dw_equip.lst"
+      ],
+      "held": 3,
+      "pcgen": 3
+    },
+    "language": {
+      "excluded": {},
+      "files": [
+        "dw_languages.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "dw_races.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "dw_abilities_race.lst"
+      ],
+      "held": 14,
+      "pcgen": 14
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "dw_spells.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 8,
+    "isogl": true,
+    "records_processed": 27,
+    "records_redacted": 1,
+    "third_party_copyright_lines": [
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Ultimate Combat",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_combat",
+      "status": "held:ultimate_combat"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/campaign_setting/distant_worlds",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 53,
+        "date": "2014-08"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 126,
+        "module": "distant_worlds"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 37,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 47,
+        "code": "DW"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 47
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 44
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 81
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 81
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 32
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 32
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 56,
+        "monster_name": "Distant Worlds"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 56,
+        "code": "DW",
+        "label": "Distant Worlds"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 56,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 117,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 111,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Pathfinder Campaign Setting: Distant Worlds",
+        "lst_rel": "pathfinder/paizo/campaign_setting/distant_worlds/dw_spells.lst",
+        "spell_id": "distant_worlds",
+        "table_id": "distant_worlds/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 81,
+        "spell_id": "distant_worlds"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 81,
+        "spell_file": "dw_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 81
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 81,
+        "code": "DW"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/distant_worlds\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4, 5, 6] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/campaign_setting/distant_worlds/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+PROBE data/corpus/adventurers_guide/class_feature/arcanist/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_600.json | Halcyon Spell Choice | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/aspis_agent/agency_secrets.json | Aspis Agent Agency Secret | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_18/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_18.json | Fighter Bonus Feat | own sub-tab | Feats
+PROBE data/corpus/adventurers_guide/class_feature/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_603/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_603.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_604/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_604.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/fighter/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_846.json | Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_846) | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/golden_legionnaire/combat_feat.json | Fighter Bonus Feat | own sub-tab | Feats
+PROBE data/corpus/adventurers_guide/class_feature/golden_legionnaire/legion_feats.json | Golden Legionnaire Bodyguard | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/golden_legionnaire/legion_feats.json | Golden Legionnaire In Harm's Way | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/golden_legionnaire/legion_feats.json | Golden Legionnaire Stand Still | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/golden_legionnaire/legion_feats.json | Golden Legionnaire Swift Aid | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/lantern_bearer/favored_enemy.json | Lantern Bearer Favored Enemy | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/lantern_bearer/favored_enemy.json | Lantern Bearer Favored Enemy Bonus | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/lantern_bearer/superior_discernment.json | Lantern Bearer Discernment | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/medium/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168.json | Trickster Seance Boon | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/shaman/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1041.json | Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1041) Focus | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/twilight_talon/enhanced_tattoo.json | Twilight Talon Tattoo Level 10 | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/twilight_talon/enhanced_tattoo.json | Twilight Talon Tattoo Level 2 | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/twilight_talon/enhanced_tattoo.json | Twilight Talon Tattoo Level 4 | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/twilight_talon/enhanced_tattoo.json | Twilight Talon Tattoo Level 6 | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/twilight_talon/enhanced_tattoo.json | Twilight Talon Tattoo Level 8 | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_891.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_892.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_893.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_894.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_895.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_896.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/warrior/codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_897.json | SPELLS | reachable | 
+PROBE data/corpus/adventurers_guide/class_feature/westcrown_devil/council_s_secret.json | Rogue Talent | reachable | 
+PROBE data/corpus/inner_sea_intrigue/class_feature/lantern_bearer/favored_terrain.json | Favored Terrain | reachable | 
+PROBE data/corpus/inner_sea_intrigue/class_feature/lantern_bearer/favored_terrain.json | Favored Terrain Bonus | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/bard/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_160.json | Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_160) Famous Region | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_187.json | Blessing of the Harrow Choice | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_224.json | Domain | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_225.json | Domain | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_226.json | Domain | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_227.json | Domain | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/cleric/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_228.json | Domain | reachable | 
+PROBE data/corpus/inner_sea_magic/class_feature/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_213/codex_named_unit_class_feature_inner_sea_magic_ism_abilities_class_lst_213.json | ABILITY | reachable | 
+PROBE data/corpus/inner_sea_world_guide/class_feature/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_177/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_177.json | [redacted PI] | reachable | 
+PROBE data/corpus/inner_sea_world_guide/class_feature/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_178/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_178.json | [redacted PI] | reachable | 
+PROBE data/corpus/inner_sea_world_guide/class_feature/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_179/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_179.json | [redacted PI] | reachable | 
+PROBE data/corpus/inner_sea_world_guide/class_feature/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_180/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_180.json | [redacted PI] | reachable | 
+PROBE data/corpus/inner_sea_world_guide/class_feature/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_181/codex_named_unit_class_feature_inner_sea_world_guide_iswg_abilities_class_lst_181.json | [redacted PI] | reachable | 

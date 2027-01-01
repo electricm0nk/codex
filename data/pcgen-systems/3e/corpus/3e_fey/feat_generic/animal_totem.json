@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:09Z",
+  "data": {
+    "key": "Animal Totem",
+    "name": "Animal Totem",
+    "description": "You no longer run the risk of losing your bonded companion",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Special"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Forge Bond"
+      },
+      {
+        "key": "DESC",
+        "value": "You no longer run the risk of losing your bonded companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.34"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_feats.lst",
+    "sha256": "e594d9658068b41b0f72fac7e10a291443cceae436074ee6cbd365b8d7d83cdb",
+    "line": 6,
+    "record_key": "Animal Totem"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

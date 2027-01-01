@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Devoted Muse ~ Artistic Flourish",
+    "name": "Artistic Flourish",
+    "class": "Devoted Muse",
+    "description": "When a devoted muse has at least 1 panache point and successfully feints against an opponent in combat, instead of denying the opponent its Dexterity bonus, she can instead create one of the following effects (all of which are mind-affecting effects). A creature can be affected by only one such effect at a time, and imposing a second effect immediately ends the first. The DC of any saving throws to resist these effects is %1. &nl; [Distracted] The target treats all other creatures as though they had concealment, suffering a 20%% miss chance on all attack rolls (even if the creature has blindsight). This effect lasts for %2 rounds, though a successful Will save reduces the duration to 1 round.|10+DevotedMuseLVL+CHA|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Devoted Muse ~ Artistic Flourish"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Devoted Muse Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.14"
+      },
+      {
+        "key": "DESC",
+        "value": "When a devoted muse has at least 1 panache point and successfully feints against an opponent in combat, instead of denying the opponent its Dexterity bonus, she can instead create one of the following effects (all of which are mind-affecting effects). A creature can be affected by only one such effect at a time, and imposing a second effect immediately ends the first. The DC of any saving throws to resist these effects is %1. &nl; [Distracted] The target treats all other creatures as though they had concealment, suffering a 20%% miss chance on all attack rolls (even if the creature has blindsight). This effect lasts for %2 rounds, though a successful Will save reduces the duration to 1 round.|10+DevotedMuseLVL+CHA|CHA"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Confused] The devoted muse can cause the target to be confused for 1 round (Will negates). Whether or not the save is successful, a creature cannot be the target of this artistic flourish again for 1 day. &nl; [Staggered] The devoted muse can cause the target to be staggered for 1 round (Will negates). Whether or not the save is successful, a creature cannot be the target of this artistic flourish again for 1 day.|PREVARGTEQ:DevotedMuseLVL,5"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl; [Dazed] The devoted muse can spend 1 panache point to cause the target to be dazed for 1 round (Will negates). Whether or not the save is successful, a creature cannot be the target of this artistic flourish again for 1 day.|PREVARGTEQ:DevotedMuseLVL,8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 69,
+    "record_key": "Devoted Muse ~ Artistic Flourish"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

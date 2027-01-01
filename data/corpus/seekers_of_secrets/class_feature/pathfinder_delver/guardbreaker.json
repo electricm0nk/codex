@@ -1,0 +1,67 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Delver ~ Guardbreaker",
+    "name": "Guardbreaker",
+    "class": "Pathfinder Delver",
+    "description": "Your familiarity with the strange guardians often left in tombs allows you to attack them more effectively. You may treat your trap sense bonus as if it were a favored enemy bonus against constructs, oozes, and undead.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Delver ~ Guardbreaker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Your familiarity with the strange guardians often left in tombs allows you to attack them more effectively. You may treat your trap sense bonus as if it were a favored enemy bonus against constructs, oozes, and undead."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|PaDFE Construct|!PREABILITY:1,CATEGORY=Special Ability,Favored Enemy (Construct)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|PaDFE Ooze|!PREABILITY:1,CATEGORY=Special Ability,Favored Enemy (Ooze)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|PaDFE Undead|!PREABILITY:1,CATEGORY=Special Ability,Favored Enemy (Undead)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredConstruct,FavoredOoze,FavoredUndead|TrapSenseBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 10,
+    "record_key": "Pathfinder Delver ~ Guardbreaker"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

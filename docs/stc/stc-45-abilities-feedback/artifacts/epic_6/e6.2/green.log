@@ -1,0 +1,11 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 57.42s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-346c12b7d701f02b)
+
+running 2 tests
+test abilities::tests::abilities_class_features_a_starfinder_operative_2_reads_one_exploit_through_the_same_command ... ok
+test abilities::tests::abilities_class_features_a_starfinder_character_made_by_creation_has_its_choices_charged_to_their_pools ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 1542 filtered out; finished in 2.19s
+

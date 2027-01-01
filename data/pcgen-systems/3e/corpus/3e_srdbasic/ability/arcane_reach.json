@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Arcane Reach",
+    "name": "Arcane Reach",
+    "description": "You can use spells with a range of touch on a target up to %1 feet away.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.HighArcana.Supernatural.SpecialAttack"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Archmage=1"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Arcane=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcaneReach|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use spells with a range of touch on a target up to %1 feet away.|ArcaneReach"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=2|CLASS|PC[SpellType=Arcane]"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=%LIST;LEVEL=7|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcaneReach|30*count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"NAME=Arcane Reach\")|TYPE=ArcaneReach"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "PrestigeClasses"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "The archmage can use spells with a range of touch on a target up to 30 feet away. The archmage must make a ranged touch attack. Arcane reach can be selected a second time as a special ability, in which case the range increases to 60 feet. This ability costs one 7th-level spell slot."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_prestige.lst",
+    "sha256": "b24e5c067992b2d339c8400118ed382a8ad84a8e25f44f5ce986a0b66baf2a93",
+    "line": 31,
+    "record_key": "Arcane Reach"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

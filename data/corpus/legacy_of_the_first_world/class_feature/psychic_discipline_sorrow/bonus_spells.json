@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Psychic Discipline Sorrow ~ Bonus Spells",
+    "name": "Bonus Spells",
+    "class": "Psychic Discipline Sorrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Sorrow ~ Bonus Spells"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=1|Sanctuary|PRECLASS:1,Psychic=1|PREVAREQ:Psychic_CF_DisciplineSpell1,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=2|Silence|PRECLASS:1,Psychic=4|PREVAREQ:Psychic_CF_DisciplineSpell2,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=3|Nondetection|PRECLASS:1,Psychic=6|PREVAREQ:Psychic_CF_DisciplineSpell3,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=4|Crushing Despair|PRECLASS:1,Psychic=8|PREVAREQ:Psychic_CF_DisciplineSpell4,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=5|Mind Fog|PRECLASS:1,Psychic=10|PREVAREQ:Psychic_CF_DisciplineSpell5,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=6|Eyebite|PRECLASS:1,Psychic=12|PREVAREQ:Psychic_CF_DisciplineSpell6,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=7|Sequester|PRECLASS:1,Psychic=14|PREVAREQ:Psychic_CF_DisciplineSpell7,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=8|Maze|PRECLASS:1,Psychic=16|PREVAREQ:Psychic_CF_DisciplineSpell8,0"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Psychic=9|Imprisonment|PRECLASS:1,Psychic=18|PREVAREQ:Psychic_CF_DisciplineSpell9,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_oa.lst",
+    "sha256": "1b5b5ad6b52d2c6f15b3cba669f70feb8813018189d3b0ed07a91f6f035d29ce",
+    "line": 9,
+    "record_key": "Psychic Discipline Sorrow ~ Bonus Spells"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -2151,29 +2151,7 @@ pub(super) fn explain_sorcerer_level1_spell_baseline(
     // levels ("—" columns) get no record at all. Only the base counts are
     // grounded: bonus spells per day from a high Charisma are never
     // computed, and spells KNOWN (a separate table) stays untouched.
-    let sorcerer_base_spells_per_day: [Option<i16>; 9] = match level {
-        1 => [Some(3), None, None, None, None, None, None, None, None],
-        2 => [Some(4), None, None, None, None, None, None, None, None],
-        3 => [Some(5), None, None, None, None, None, None, None, None],
-        4 => [Some(6), Some(3), None, None, None, None, None, None, None],
-        5 => [Some(6), Some(4), None, None, None, None, None, None, None],
-        6 => [Some(6), Some(5), Some(3), None, None, None, None, None, None],
-        7 => [Some(6), Some(6), Some(4), None, None, None, None, None, None],
-        8 => [Some(6), Some(6), Some(5), Some(3), None, None, None, None, None],
-        9 => [Some(6), Some(6), Some(6), Some(4), None, None, None, None, None],
-        10 => [Some(6), Some(6), Some(6), Some(5), Some(3), None, None, None, None],
-        11 => [Some(6), Some(6), Some(6), Some(6), Some(4), None, None, None, None],
-        12 => [Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None, None, None],
-        13 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None, None, None],
-        14 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None, None],
-        15 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None, None],
-        16 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None],
-        17 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None],
-        18 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3)],
-        19 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4)],
-        20 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6)],
-        _ => [None, None, None, None, None, None, None, None, None],
-    };
+    let sorcerer_base_spells_per_day = sorcerer_base_spells_per_day_table(level);
     for (index, base_count) in sorcerer_base_spells_per_day.iter().enumerate() {
         let Some(base_count) = base_count else {
             continue;
@@ -3069,6 +3047,26 @@ pub(super) fn sorcerer_spells_known_table(level: u8) -> [Option<i16>; 10] {
     }
 }
 
+/// The choice set the Custom tab's "+N spells known at level L" grants are saved under: one choice
+/// per class and spell level, its selection `<class id>:<spell level>:<N>`. The hub writes it from
+/// the grants, so a grant raises the count the known-spell rule polices, and nothing else does.
+pub const GRANTED_SPELLS_KNOWN_CHOICE_ID: &str = "choice:spells_known_granted";
+
+/// How many more spells `class_id` may know at `spell_level` by the GM's grants.
+pub fn granted_spells_known(input: &CharacterInput, class_id: &str, spell_level: usize) -> i16 {
+    input
+        .chosen
+        .selected_choices
+        .iter()
+        .filter(|choice| choice.choice_set_id == GRANTED_SPELLS_KNOWN_CHOICE_ID)
+        .filter_map(|choice| {
+            let (head, amount) = choice.selection_id.rsplit_once(':')?;
+            let (class, level) = head.rsplit_once(':')?;
+            (class == class_id && level.parse::<usize>().ok()? == spell_level).then(|| amount.parse::<i16>().ok()).flatten()
+        })
+        .sum()
+}
+
 /// Return the list of unmet conditions for Sorcerer's real known-spell
 /// posture. An empty list means the posture is fully valid: every
 /// `AcquisitionMode::Known` selection with `source_class_id ==
@@ -3098,7 +3096,7 @@ pub(super) fn unmet_sorcerer_known_spell_conditions(input: &CharacterInput, sorc
 
     let mut known_per_level: [i16; 10] = [0; 10];
     for spell_id in &known {
-        let Some(spell_level) = sorcerer_spell_list::sorcerer_spell_level(spell_id) else {
+        let Some(spell_level) = crate::rules_core::rules_catalog::class_spell_levels::class_spell_level("class:sorcerer", spell_id) else {
             unmet.push(format!(
                 "known spell '{spell_id}' is not on the real PF1 sorcerer spell list"
             ));
@@ -3118,7 +3116,7 @@ pub(super) fn unmet_sorcerer_known_spell_conditions(input: &CharacterInput, sorc
         if *count == 0 {
             continue;
         }
-        let cap = known_table[index].unwrap_or(0);
+        let cap = known_table[index].unwrap_or(0) + granted_spells_known(input, SORCERER_CLASS_ID, index);
         if *count > cap {
             unmet.push(format!(
                 "spell level {index} over-known: {count} distinct spells known but only {cap} \
@@ -3348,3 +3346,31 @@ pub(super) fn wizard_has_canonical_universal_selection(input: &CharacterInput) -
         .any(|c| c.choice_set_id == WIZARD_OPPOSED_SCHOOLS_CHOICE_ID)
 }
 
+/// The Sorcerer's base spells per day at `level` (index 0 = spell level 1); `None` in a column
+/// the class does not cast at that level. Read by the Sorcerer's own rows and by
+/// `class_casting_tables::base_spells_per_day_table`.
+pub(super) fn sorcerer_base_spells_per_day_table(level: u8) -> [Option<i16>; 9] {
+    match level {
+        1 => [Some(3), None, None, None, None, None, None, None, None],
+        2 => [Some(4), None, None, None, None, None, None, None, None],
+        3 => [Some(5), None, None, None, None, None, None, None, None],
+        4 => [Some(6), Some(3), None, None, None, None, None, None, None],
+        5 => [Some(6), Some(4), None, None, None, None, None, None, None],
+        6 => [Some(6), Some(5), Some(3), None, None, None, None, None, None],
+        7 => [Some(6), Some(6), Some(4), None, None, None, None, None, None],
+        8 => [Some(6), Some(6), Some(5), Some(3), None, None, None, None, None],
+        9 => [Some(6), Some(6), Some(6), Some(4), None, None, None, None, None],
+        10 => [Some(6), Some(6), Some(6), Some(5), Some(3), None, None, None, None],
+        11 => [Some(6), Some(6), Some(6), Some(6), Some(4), None, None, None, None],
+        12 => [Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None, None, None],
+        13 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None, None, None],
+        14 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None, None],
+        15 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None, None],
+        16 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3), None],
+        17 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4), None],
+        18 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(5), Some(3)],
+        19 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(4)],
+        20 => [Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6), Some(6)],
+        _ => [None, None, None, None, None, None, None, None, None],
+    }
+}

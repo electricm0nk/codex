@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "Close Quarters Combat",
+    "name": "Close Quarters Combat",
+    "description": "You have become adapt at fighting within confine spaces.",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Close-Quarters Combat"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Escape Artist=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You have become adapt at fighting within confine spaces."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_feats.lst",
+    "sha256": "6cbbfd2e372deae3ce199ab328700ebfffa30b8274d65a4ca5461c46a40aea37",
+    "line": 15,
+    "record_key": "Close Quarters Combat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Prowler at World's End ~ Tiger Spirit Bonus",
+    "name": "Spirit Bonus",
+    "class": "Bloodrager",
+    "description": "When you channel a tiger, you gain a +%1 bonus on attack rolls, non-spell damage rolls, Strength checks, Strength-based skill checks, and Fortitude saves.|ProwlerSpiritBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Prowler at World's End ~ Tiger Spirit Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bloodrager Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When you channel a tiger, you gain a +%1 bonus on attack rolls, non-spell damage rolls, Strength checks, Strength-based skill checks, and Fortitude saves.|ProwlerSpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|ProwlerSpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|DAMAGE.Melee,DAMAGE.Ranged|ProwlerSpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude|ProwlerSpiritBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Strength|ProwlerSpiritBonus"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 203,
+    "record_key": "Prowler at World's End ~ Tiger Spirit Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

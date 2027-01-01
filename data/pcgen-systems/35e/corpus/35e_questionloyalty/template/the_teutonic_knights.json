@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "The Teutonic Knights",
+    "name": "The Teutonic Knights",
+    "raw_tokens": [
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.16"
+      },
+      {
+        "key": "!PREALIGN",
+        "value": "CG,CN,CE"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Survival=2"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Knight of St. John of the Hospital,[redacted PI],Brotherhood of the Temple of Solomon"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teutonic Knight Combat|1|PREPCLEVEL:MIN=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teutonic Knight Combat|1|PREPCLEVEL:MIN=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teutonic Knight Combat|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Teutonic Knight Combat|1|PREPCLEVEL:MIN=15"
+      },
+      {
+        "key": "FAVOREDCLASS",
+        "value": "Ranger"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenTeutonicKnight-3|PREPCLEVEL:MIN=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenTeutonicKnight-4|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenTeutonicKnight-7|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Teutonic|PREPCLEVEL:MIN=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|hiddenTeutonicKnight"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_templates.lst",
+    "sha256": "98fc0458e43384f83a455bd9dc0461f2dd139edf6b5732a839cc98ffa85f10f2",
+    "line": 10,
+    "record_key": "The Teutonic Knights"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

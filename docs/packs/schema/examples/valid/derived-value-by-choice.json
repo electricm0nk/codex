@@ -1,0 +1,15 @@
+{
+  "schema": "kinds/derived_value.schema.json",
+  "instance": {
+    "kind": "derived_value",
+    "name": "Reach",
+    "stacking": "highest",
+    "by_choice": {
+      "step": "Calling",
+      "formulas": {
+        "Ferryman": "GRT + 2",
+        "Lamplighter": "WIT + 1"
+      }
+    }
+  }
+}

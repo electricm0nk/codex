@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "10 hp/inch, hardness 8. Immune to rust effects. In bright light, wearer may reflect light at nearby foes as a move action; DC 12 Fort save or target is dazzled for 1 round.",
+    "key": "Material ~ Sunsilver ~ Armor",
+    "name": "Sunsilver",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Material ~ Sunsilver ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.MasterworkQuality.Armor.Shield"
+      },
+      {
+        "key": "COST",
+        "value": "WT*25"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Metal.Sunsilver"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Metal,Masterwork"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor,Shield"
+      },
+      {
+        "key": "SPROP",
+        "value": "10 hp/inch, hardness 8. Immune to rust effects. In bright light, wearer may reflect light at nearby foes as a move action; DC 12 Fort save or target is dazzled for 1 round."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-11T22:10:55Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 34,
+    "path": "pathfinder/paizo/player_companion/adventurers_armory_2/aa2_equipmods.lst",
+    "record_key": "Material ~ Sunsilver ~ Armor",
+    "sha256": "994aac3d25e9c3cd0c0e351237f31a16226d25cd035fa734da4f77925d1a0f47"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:cost"
+  ]
+}

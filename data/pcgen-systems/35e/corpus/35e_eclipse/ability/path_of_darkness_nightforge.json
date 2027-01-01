@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Darkness ~ Nightforge",
+    "name": "Path of Darkness / Nightforge",
+    "description": "Witches with this ability may create solid darkness for 1 Power per hour per 20 lbs. of material. It is treated as being Adamantine for the duration. This can be used as an attack, to trap someone in manacles or a cage, in which case the victim receives a Reflex save.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Darkness ~ Nightforge"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4u"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Witches with this ability may create solid darkness for 1 Power per hour per 20 lbs. of material. It is treated as being Adamantine for the duration. This can be used as an attack, to trap someone in manacles or a cage, in which case the victim receives a Reflex save."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.118"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 676,
+    "record_key": "The Path of Darkness ~ Nightforge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

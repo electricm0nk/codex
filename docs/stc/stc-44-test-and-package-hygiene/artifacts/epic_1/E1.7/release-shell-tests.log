@@ -1,0 +1,7 @@
+scripts/release/__tests__/test-channel-index-tranche-lookup.test.sh rc=0
+scripts/release/__tests__/test-finalize-optional-artifact-glob.test.sh rc=0
+scripts/release/__tests__/test-promotion-gates-release-tags.test.sh rc=0
+scripts/release/__tests__/test-resolve-channel.test.sh rc=0
+scripts/release/__tests__/test-sign-manifest.test.sh rc=0
+scripts/release/__tests__/test-windows-nsis-only.test.sh rc=0
+scripts/release/__tests__/test-write-release-manifest.test.sh rc=0

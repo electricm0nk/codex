@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_book_of_the_damned_volume_2_botd2_abilities_classes_lst_85)"
       },
       {
         "key": "CATEGORY",
@@ -26,11 +26,11 @@
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_book_of_the_damned_volume_2_botd2_abilities_classes_lst_85) Type ~ Codex-Named Unit (class_feature_book_of_the_damned_volume_2_botd2_abilities_classes_lst_85)|1"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_book_of_the_damned_volume_2_botd2_abilities_classes_lst_85) Ability ~ Codex-Named Unit (class_feature_book_of_the_damned_volume_2_botd2_abilities_classes_lst_85)|1"
       },
       {
         "key": "SOURCEPAGE",

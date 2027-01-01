@@ -1,0 +1,26 @@
+{
+  "schema": "kinds/rules_table.schema.json",
+  "instance": {
+    "kind": "rules_table",
+    "name": "Road Length",
+    "title": "Road Length",
+    "columns": [
+      "Days",
+      "Oil used"
+    ],
+    "rows": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        "3+",
+        null
+      ]
+    ]
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Concentrated Splash",
+    "category": "Combat",
+    "name": "Concentrated Splash",
+    "description": "You can limit the splatter of your splash weapons to increase damage against your target. When you deal a direct hit to a creature with a weapon that normally deals splash damage, you can choose to forgo dealing splash damage. If you do, the damage dealt to the target of the direct hit increases by 50%. This damage is multiplied on a critical hit.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Precise Shot,Throw Anything",
+      "PRETEXT:Precise Shot or Throw Anything."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/ranged_tactics_toolbox/rtt_feats.lst",
+    "sha256": "1a928e2bb49f1720fb7a60c5615dde5f2e822d82959ab1d882026e0b6f6b9b6d",
+    "line": 15,
+    "record_key": "Concentrated Splash"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

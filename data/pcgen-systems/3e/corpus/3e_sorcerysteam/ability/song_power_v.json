@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Song Power V",
+    "name": "Song Power V",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SongPower"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SongOfPowerCount,4"
+      },
+      {
+        "key": "SAB",
+        "value": "Song Power V (Sp) (%CHOICE)"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Control Water|Dream|Greater Dispelling|Mind Fog|Nightmare|Summon Monster V"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SongOfPowerCount|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/ss_abilities.lst",
+    "sha256": "c135e7fd352b24eb85a1866edc04969d769ace2007182ae74ae0a41ae7a92256",
+    "line": 24,
+    "record_key": "Song Power V"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

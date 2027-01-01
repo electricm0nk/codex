@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Darkness ~ Web of Shadows",
+    "name": "Path of Darkness / Web of Shadows",
+    "description": "Some Witches devote their magic to gaining mundane influence, spinning a Web of Shadows. This allows the character to gain influence in a region or city and support a network of minions or like-minded individuals. Normally evil, subversive, or criminal, these groups always have something to hide and something to hide from. The Witch has general connections with the underworld and may specify 2d4 + ~ Cha Mod specific contacts, though the GM can veto any with unbalancing power or utility. Theoretically there's no reason why a good or neutral Witch can't take this to set up an \"underground railroad\" or group of revolutionaries, found a secretive church or guild, or otherwise put together a conspiracy. It's just that darkness magic always seems to work better for the bad guys.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Darkness ~ Web of Shadows"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4p"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Some Witches devote their magic to gaining mundane influence, spinning a Web of Shadows. This allows the character to gain influence in a region or city and support a network of minions or like-minded individuals. Normally evil, subversive, or criminal, these groups always have something to hide and something to hide from. The Witch has general connections with the underworld and may specify 2d4 + ~ Cha Mod specific contacts, though the GM can veto any with unbalancing power or utility. Theoretically there's no reason why a good or neutral Witch can't take this to set up an \"underground railroad\" or group of revolutionaries, found a secretive church or guild, or otherwise put together a conspiracy. It's just that darkness magic always seems to work better for the bad guys."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 671,
+    "record_key": "The Path of Darkness ~ Web of Shadows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

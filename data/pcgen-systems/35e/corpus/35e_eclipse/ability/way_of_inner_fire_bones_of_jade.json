@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of Inner Fire ~ Bones of Jade",
+    "name": "Way of Inner Fire / Bones of Jade",
+    "description": "(+6 CP, requires Venom of the Dragon). This allows a character's Venom of the Dragon ability to absorb hostile spells as well as friendly ones, allowing the user to \"catch\" incoming spells and throw them back. The Eye of the Dragon limit still applies.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of Inner Fire ~ Bones of Jade"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_1l"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofInnerFire"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of Inner Fire ~ Venom of the Dragon"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Venom of the Dragon). This allows a character's Venom of the Dragon ability to absorb hostile spells as well as friendly ones, allowing the user to \"catch\" incoming spells and throw them back. The Eye of the Dragon limit still applies."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.93"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 457,
+    "record_key": "Way of Inner Fire ~ Bones of Jade"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

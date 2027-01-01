@@ -1,0 +1,24 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc45-editor
+logs:  /tmp/codex-verify-ojof1V
+---------------------------------------------------------------
+==> package-name-guard-selftest — python3 -m unittest scripts/tests/test_package_name_guard.py
+    PASS  package-name-guard-selftest  (29 cases passed)
+---------------------------------------------------------------
+==> package-name-guard — python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json
+    PASS  package-name-guard  (no class rose above the baseline)
+---------------------------------------------------------------
+==> test-inventory — scripts/test_inventory.py selftest, then check
+    PASS  test-inventory  (8 selftest cases; ok: 1347 units = 1347 inventory rows)
+---------------------------------------------------------------
+==> frontend-typecheck — npm run typecheck  (apps/desktop)
+    PASS  frontend-typecheck  (tsc --noEmit clean)
+---------------------------------------------------------------
+==> frontend-test — npm test  (apps/desktop)
+    FAIL  frontend-test  (npm test exit 1; 229/231 files passed — /tmp/codex-verify-ojof1V/frontend-test.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  4  package-name-guard-selftest package-name-guard test-inventory frontend-typecheck
+  FAILED:  1  frontend-test
+
+RESULT: FAIL — logs in /tmp/codex-verify-ojof1V

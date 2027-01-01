@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:07Z",
+  "data": {
+    "key": "AACELESTIALBONEW",
+    "name": "Bone (Celestial)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "AACELESTIALBONEW"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.BaseMaterial"
+      },
+      {
+        "key": "PLUS",
+        "value": "3"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,Weapon,Enhancement"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Ammunition"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LE,NE,CE,TN"
+      },
+      {
+        "key": "SPROP",
+        "value": "Clerics and Paladins possesing this item gain a bonus equal to the armor's enhancement bonus to their turn undead checks."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Celestial Bone Armor|TIMES=1|CASTERLEVEL=12|Bless|Holy Smite|Shield of Faith"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/arms_and_armor/arms_equipmod.lst",
+    "sha256": "91ae3ba47af265c9a8131d9324c6f4ec63a1f7ed48ee2b97ae9a337d66aa924b",
+    "line": 147,
+    "record_key": "AACELESTIALBONEW"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

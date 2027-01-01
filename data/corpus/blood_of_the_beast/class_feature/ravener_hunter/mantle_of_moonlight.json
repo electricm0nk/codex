@@ -1,0 +1,73 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Heavens Mystery ~ Mantle of Moonlight",
+    "name": "Mantle of Moonlight",
+    "class": "Inquisitor",
+    "description": "Your innate understanding of the moon renders you immune to lycanthropy. Additionally, you may disrupt a lycanthropeUs connection to the moon with a successful touch attack. This action automatically forces the lycanthrope into its humanoid form, which it must remain in for %1 round(s).|RavenerHunterMantleofMoonlightDuration You can use this ability to force others into a rage, as per the spell. Using this ability is a melee touch attack. You can use this ability %1 times per day.|RavenerHunterMantleofMoonlightTimes|PRECLASS:1,Inquisitor=5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Heavens Mystery ~ Mantle of Moonlight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterHeavensRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterMantleofMoonlightDuration|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterMantleofMoonlightTimes|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your innate understanding of the moon renders you immune to lycanthropy. Additionally, you may disrupt a lycanthropeUs connection to the moon with a successful touch attack. This action automatically forces the lycanthrope into its humanoid form, which it must remain in for %1 round(s).|RavenerHunterMantleofMoonlightDuration"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability to force others into a rage, as per the spell. Using this ability is a melee touch attack. You can use this ability %1 times per day.|RavenerHunterMantleofMoonlightTimes|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterMantleofMoonlightDuration|InquisitorLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterMantleofMoonlightTimes|InquisitorLVL/5"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 461,
+    "record_key": "Ravener Hunter ~ Heavens Mystery ~ Mantle of Moonlight"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,303 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/DUNGEONEERS_HANDBOOK_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "DH",
+      "key": "Jetcaster",
+      "name": "Jetcaster",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 6.0,
+      "description": "Sprays ammunition in a 10 ft cone.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Key-Wound Rattler",
+      "name": "Key-Wound Rattler",
+      "category": "General",
+      "cost_gp": 350.0,
+      "weight_lbs": 25.0,
+      "description": "Moves in a straight line up to 10 rounds, turning to avoid hard objects and attacking (+5 attack, ld3 nonlethal damage) anything that moves.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Metal Glove",
+      "name": "Metal Glove",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": 10.0,
+      "description": "Hardness 10 and 15 hp",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Pomander (Merchant's)",
+      "name": "Pomander (Merchant's)",
+      "category": "General",
+      "cost_gp": 12.0,
+      "weight_lbs": 0.5,
+      "description": "Overwhelms any other scents in its vicinity.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Pomander (Noble's)",
+      "name": "Pomander (Noble's)",
+      "category": "General",
+      "cost_gp": 225.0,
+      "weight_lbs": 0.5,
+      "description": "Overwhelms any other scents in its vicinity",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Thieves' Ring",
+      "name": "Thieves' Ring",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": null,
+      "description": "Contains tools sufficient to attempt Disable Device checks without penalty",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Thieves' Tool Extenders (Common)",
+      "name": "Thieves' Tool Extenders (Common)",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 3.0,
+      "description": "-4 penalty on Disable Device checks when working on a device more than 5 feet away.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Thieves' Tool Extenders (Mithral)",
+      "name": "Thieves' Tool Extenders (Mithral)",
+      "category": "General",
+      "cost_gp": 820.0,
+      "weight_lbs": 1.5,
+      "description": "-4 penalty on Disable Device checks when working on a device more than 5 feet away.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Tinker's Cap",
+      "name": "Tinker's Cap",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 4.0,
+      "description": "+2 on Craft, Appraise or Perceptions checks involving items that are small or highly detailed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Vigil Cap",
+      "name": "Vigil Cap",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Bone Paste (Container)",
+      "name": "Bone Paste (Container)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 1.0,
+      "description": "Quickly hardens, deals 1d4 damage each round for 1d6+1 rounds after 1 hour to any organic object to which it is applied.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Cardice Oil",
+      "name": "Cardice Oil",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "Poured over water, spreads out to a 20 ft radius and flash freezes in one round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Coral Boulder",
+      "name": "Coral Boulder",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.0,
+      "description": "Expands to a full-sized boulder within 1 min when exposed to at least 1 gallon of water.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Insomnia Powder",
+      "name": "Insomnia Powder",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 2.0,
+      "description": "Prevents sleep for 24 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Litmus Strip",
+      "name": "Litmus Strip",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.0,
+      "description": "Can be used to test if a water source is tainted.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Petrified Ooze",
+      "name": "Petrified Ooze",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 0.5,
+      "description": "Deals ld6 points of acid damage to anything it comes in contact with.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Phosphorescent Gel",
+      "name": "Phosphorescent Gel",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 0.5,
+      "description": "Glows like a candle for 1 hour then deals 3d6 fire to anything in contact with it.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Shrieking Paste",
+      "name": "Shrieking Paste",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": 2.0,
+      "description": "Any light source or movement within 10 feet of the paste causes it to shriek for ld3 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Specialty Smoke Pellet (Pepper)",
+      "name": "Specialty Smoke Pellet (Pepper)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 0.0,
+      "description": "Creatures that are hit by a pepper pellet or pass through the smoke must succeed at a DC 12 Fortitude save or be sickened for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Specialty Smoke Pellet (Smog)",
+      "name": "Specialty Smoke Pellet (Smog)",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.0,
+      "description": "Residue makes invisible creatures visible for ld4 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Ioun Stone (Dark Green Rhomboid)",
+      "name": "Ioun Stone (Dark Green Rhomboid)",
+      "category": "MagicItems",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.0,
+      "description": "Immediately notice any poison within 5 feet of you.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Ioun Stone (Deep Brown Sphere)",
+      "name": "Ioun Stone (Deep Brown Sphere)",
+      "category": "MagicItems",
+      "cost_gp": 10000.0,
+      "weight_lbs": 0.0,
+      "description": "Know at all times exactly how many feet you are under or above sea level.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Discerning Goggles",
+      "name": "Discerning Goggles",
+      "category": "MagicItems",
+      "cost_gp": 13500.0,
+      "weight_lbs": 0.0,
+      "description": "Allows wearer to determine creature's alignment.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Evidentiary Dust",
+      "name": "Evidentiary Dust",
+      "category": "MagicItems",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.0,
+      "description": "When thrown on the floor, illuminates all footprints made in the last 24 hours",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Lantern of Concealment",
+      "name": "Lantern of Concealment",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 2.0,
+      "description": "Creates a Hide Campsite effect in a 20-ft cube centered on the lantern",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Luminous Facet",
+      "name": "Luminous Facet",
+      "category": "MagicItems",
+      "cost_gp": 850.0,
+      "weight_lbs": 3.0,
+      "description": "Speaking command word within 60 ft activates or deactivates.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Smear of Seeing",
+      "name": "Smear of Seeing",
+      "category": "MagicItems",
+      "cost_gp": 4000.0,
+      "weight_lbs": 1.0,
+      "description": "Allows user to see through plaster, stone, wood or similar surfaces up to 10 ft thick",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Teleporting Climbing Rig",
+      "name": "Teleporting Climbing Rig",
+      "category": "MagicItems",
+      "cost_gp": 7600.0,
+      "weight_lbs": 7.0,
+      "description": "Grappling hook teleports to any designated location within 50 feet to which the user has both line of sight and line of effect.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "DH",
+      "key": "Toxin Sponge",
+      "name": "Toxin Sponge",
+      "category": "MagicItems",
+      "cost_gp": 1125.0,
+      "weight_lbs": 0.0,
+      "description": "When the command word is spoken, a toxin sponge can absorb a 10-foot cube of inhaled poison, removing the gas from that area and concentrating it in the sponge",
+      "name_pi_citation": null
+    }
+  ]
+}

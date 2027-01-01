@@ -2,7 +2,7 @@
 
 **Status:** gate document, operator-authorized 2026-08-10, ahead of the move from
 book-scoped to kind-scoped ingestion packages. Territory: `docs/governance/` only —
-does not touch `docs/release/SD-29-*`/`SD-30-*` or `corpus-work-channels.md`.
+does not touch `docs/stc/stc-29-*`/`SD-30-*` or `corpus-work-channels.md`.
 
 **This matrix inherits `docs/governance/ogl-pi-blacklist.md`'s own stated limit and
 must not be read past it.** That module's 54-term blacklist (`pi_screening.rs`) is
@@ -128,9 +128,21 @@ patched).
 | ultimate_magic | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt | n/a | **unscreened**, and the false-positive example (`Geb`/"Gebr") lives here |
 | ultimate_psionics | Dreamscarred Press | yes | yes | YES | recoverable from OGL.txt (real, 90-line file, third-party publisher not Paizo — the one non-Paizo book in this matrix) | n/a | **unscreened** |
 | ultimate_wilderness | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt | n/a | **unscreened** |
+| adventurers_armory_2 | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt (the `.pcc` COPYRIGHT block also carries one third-party line for a creature entry; 0 records written come from it) | **screened** (the equipment gap, feat gap and spell lane generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap and spell list tables **unscreened** |
+| melee_tactics_toolbox | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap and spell list tables **unscreened** |
+| adventurers_armory | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt (the `.pcc` COPYRIGHT block carries no third-party publisher line) | **screened** (the equipment gap and feat gap generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| technology_guide | Paizo Inc. | **no** | yes | YES | **recoverable from the `.pcc` COPYRIGHT block only** — `#EXTRAFILE:OGL.txt` is declared but no such file exists in the book's directory (`ls $PCGEN_CORPUS_ROOT/pathfinder/paizo/campaign_setting/technology_guide/OGL.txt`: no such file); the block carries no third-party publisher line | **screened** (the equipment gap, feat gap, spell lane, class and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN); spell list table **unscreened** |
+| monster_hunters_handbook | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries four third-party lines (Necromancer Games' Tome of Horrors Complete: Froghemoth, Quickling, Slithering Tracker, Yeti), and no record of the book is one of those four creatures or names them (`grep -il 'froghemoth\|quickling\|slithering tracker\|yeti' $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/monster_hunters_handbook/*.lst` prints nothing), so no record is left out | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN); spell list table **unscreened** |
+| animal_archive | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries one third-party line (Necromancer Games' Tome of Horrors Complete: Axe Beak), and no record of the book is that creature or names it (`grep -il 'axe beak' $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/animal_archive/*.lst` prints nothing), so no record is left out | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN); spell list table **unscreened** |
+| martial_arts_handbook | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries no third-party publisher line (`grep -n COPYRIGHT $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/martial_arts_handbook/*.pcc`: the Wizards OGL, the SRD, the book's own Paizo line, the PCGen data team's conversion credit), so no record is left out | **screened** (the equipment gap, feat gap and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| advanced_class_origins | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries one third-party line (Necromancer Games' Tome of Horrors Complete: the demon lord Baphomet). No record of this book is that creature or names it: the one row that names it, `support/aco_spells_isg.lst:31` `Baphomet's Blessing.MOD`, is a `.MOD` row that adds the Bloodrager list to Inner Sea Gods' own spell, a record of that book (`grep -rn -i baphomet $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/advanced_class_origins/*.lst $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/advanced_class_origins/support/*.lst`), so no record is left out | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| occult_origins | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries no third-party publisher line (`grep -n COPYRIGHT $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/occult_origins/*.pcc`: the Wizards OGL, the SRD, the book's own Paizo line, the PCGen data team's conversion credit), so no record is left out | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| haunted_heroes_handbook | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries one third-party line (another publisher's monster-book entry for the shadow demon). No record of this book is that creature: two records name it in passing in the book's own Paizo text (the feat Haunt Scavenger, `hhh_feats.lst:11`, and the slayer archetype Spiritslayer, `hhh_abilities_class.lst:142`; `grep -il 'shadow demon' $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/haunted_heroes_handbook/*.lst`), as held records of other books already do (`grep -rli 'shadow demon' data/corpus` lists core_rulebook and ultimate_intrigue records); both are kept, so no record is left out | **screened** (the equipment gap, feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| heroes_of_golarion | Paizo Inc. | yes | yes | **absent** (no `ISOGL:` line; operator ruling 2026-12-09: keep the book, do not check its OGL page) | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries two third-party lines, both another publisher's monster-book entries (`grep -n COPYRIGHT $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/heroes_of_golarion/_heroes_of_golarion.pcc`): the death worm and the grippli. Three units of the book **are** the death worm and are left out (`THIRD_PARTY_LEFT_OUT` in `scripts/book_inventory_producer.py`, listed in the added inventory's `third_party_left_out`): the companion `Companion (Death Worm)`, its `Beast Speaker Mastery ~ Death Worm` and the chooser `Beast Speaker Companion ~ Death Worm`; none is a census kind, so no corpus record is lost. No record of the book is or names the grippli (`grep -il grippli $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/heroes_of_golarion/*.lst` prints nothing) | **screened** (the equipment gap, feat gap and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
+| blood_of_the_beast | Paizo Inc. | yes | yes | YES | recoverable from OGL.txt; the `.pcc` COPYRIGHT block carries one third-party line (another publisher's monster-book entry for the grippli; `grep -n COPYRIGHT $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_beast/_blood_of_the_beast.pcc`). No record of the book **is** that creature (the book declares no race row for it). 22 rows name it in the book's own Paizo text (`grep -ic grippli $PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/blood_of_the_beast/*.lst`: `botb_abilities_race.lst` 19, of them 9 comment lines and the grippli favored-class options; `botb_abilities_class.lst` 2; `botb_abilities.lst` 1, the trait Jungle Native), as held records of other books already do (`grep -rli grippli data/corpus | awk -F/ '{print $3}' | sort | uniq -c` lists advanced_race_guide, bestiary_2, inner_sea_races and others); they are kept, so no record is left out (decided without the operator, card E1.10) | **screened** (the feat gap, spell lane and class feature generators' term and declared-PI screens; `LICENSE.json` beside the corpus) | feat gap table screened (`gen_feat_gap_tables`: CLEAN); equipment gap table screened (`gen_equipment_gap_tables`: CLEAN) |
 | **core_essentials** | Paizo Inc. | **no** | **commented out in its own file** | **commented out (`#ISOGL:YES`)** | **UNESTABLISHED from this book's own file** — see below | n/a | **unscreened** |
 
-## Unestablished: 1 of 37
+## Unestablished: 1 of 49
 
 **`core_essentials`.** Its own `.pcc` (`paizo/roleplaying_game/core_essentials/_core_essentials.pcc`)
 carries `PUBNAMELONG:Paizo Inc.` active, but every `#ISOGL:YES` and every
@@ -187,7 +199,7 @@ passed through it."*
   stop for that record per `SD-29 decisions.md §37.3` / `AT-29-003a`.
 - `src/bin/pi_sweep_rules_tables.rs` is the standing sweep, wired as the `pi-sweep` stage of
   `scripts/verify.sh` (in **both** the full and `--quick` sets) and asserted by
-  `tests/pi_table_sweep.rs` on every `cargo test`.
+  `tests/corpus_catalogs/pi_table_sweep.rs` on every `cargo test`.
 - `docs/governance/pi-sweep-baseline.tsv` carries the pre-existing hits with an explicit
   `real-leak`/`false-positive` disposition. The gate fails on any hit the baseline does not
   account for **and** on any baseline row the tree no longer carries, so the file cannot decay
@@ -224,11 +236,11 @@ The twelfth, `starfinder/paizo/master_loader.pcc` (`BOOKTYPE:MultiSet`, the only
 **Nothing below is legal clearance.** The same limit as the Pathfinder table above applies. Every
 row's `operator_sign_off` is **false**: only the operator signs. A book is ingested only if its row
 says `include`. Where E0.2 could not settle a book's licence or PI status, it is excluded under the
-safe default (`docs/release/SD-37-starfinder-1e/decisions.md §6`, §12.1 SD-a).
+safe default (`docs/stc/stc-37-starfinder-1e/decisions.md §6`, §12.1 SD-a).
 
 **Evidence command** (every column except the last three is printed by it):
-`python3 docs/release/SD-37-starfinder-1e/artifacts/epic_0/sf_licence_evidence.py` → output committed
-at `docs/release/SD-37-starfinder-1e/artifacts/epic_0/E0.2_licence_evidence.tsv`. Rows = the F-6
+`python3 docs/stc/stc-37-starfinder-1e/artifacts/epic_0/sf_licence_evidence.py` → output committed
+at `docs/stc/stc-37-starfinder-1e/artifacts/epic_0/E0.2_licence_evidence.tsv`. Rows = the F-6
 predicate (`content-unit-inventory.md §1`); the 11 rows sum to 12,947 = F-6 total (the script
 prints `TOTAL_ROWS 12947`), in-scope 12,718 + excluded 229.
 
@@ -277,7 +289,7 @@ cycle for its 37 rows (`decisions.md §6`). SSRGG and `_society` stay out unless
 ## Cyberpunk RED (SD-38 E0.2, 2026-10-13)
 
 **Scope.** One row: the Cyberpunk RED Core Rulebook, the only book SD-38 ingests. It is not a PCGen
-dataset (no PCGen data exists for this system, `docs/release/SD-38-cyberpunk-red/decisions.md §23`),
+dataset (no PCGen data exists for this system, `docs/stc/stc-38-cyberpunk-red/decisions.md §23`),
 so the PCC, `ISOGL`, `INFOTEXT` and `COPYRIGHT:` columns read from the book itself, not from a `.pcc`.
 The per-book licence file is `data/cyberpunk-red/corpus/LICENSE.json`.
 
@@ -286,7 +298,7 @@ Cyberpunk RED is not OGL; R. Talsorian's Homebrew Content Policy applies. On the
 of 2026-10-13 (verbatim: *"license - do the whole thing for now. We can back stuff out or reword it
 later if need be. For now, i'm the only person even using the app."*), the whole book text — names,
 tables, rule text, descriptions — ships in a private single-user build, unredacted and unscreened
-(`docs/release/SD-38-cyberpunk-red/decisions.md §3`, §4). **Nothing below is legal clearance.**
+(`docs/stc/stc-38-cyberpunk-red/decisions.md §3`, §4). **Nothing below is legal clearance.**
 
 **Evidence commands:** `sha256sum cpr-corebook-v122.pdf` → `7ca9058f8eb1…e240ea`;
 `sed -n 31,33p $P/p003.txt` (the book's own copyright block; `$P` = the SD-38 source pages directory,
@@ -299,4 +311,23 @@ never committed).
 **Revisit:** if the operator backs the ruling out ("we can back stuff out or reword it later"), a
 later bundle rewrites `text` fields page by page (every record carries `source_page`), keeps names
 and numbers, and flips `operator_sign_off` in both this row and `LICENSE.json`
-(`docs/release/SD-38-cyberpunk-red/decisions.md §4`; `forward-scope-register.md`).
+(`docs/stc/stc-38-cyberpunk-red/decisions.md §4`; `forward-scope-register.md`).
+
+## Addendum: the Player Companion line (STC-47 E4.10, 2026-12-07)
+
+**This is one row for a product line, not a 38th book.** The per-book table above and its "of 37"
+figures stand. No book of the line is held, and this row establishes none: each book of the line gets
+its own per-book row, with its own section-15 reading, when it comes in. The row records what the
+line's files declare, by count, at the oracle pin of `scripts/pcgen-oracle-pin.env`
+(`7f818006e3`). The folder is `$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion`.
+
+| line | folders | with a `.pcc` | `OGL.txt` present | `.pcc` COPYRIGHT block | ISOGL | section-15 attribution | Pipeline A screening | Pipeline B (`rules_tables/`) screening |
+|---|---|---|---|---|---|---|---|---|
+| Player Companion line | 82 | 82 of 82 | 76 of 82 | 81 of 82 | `ISOGL:YES` in 81 of 82 | per book, when it comes in | none (nothing held) | none (nothing held) |
+
+**Evidence commands** (each over the line's folders; denominator: the 82 immediate subfolders):
+folders: `find "$L" -mindepth 1 -maxdepth 1 -type d | awk 'END{print NR}'` with
+`L=$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion`; the other four counts, per folder (a folder
+counts once): a `.pcc` anywhere under it; an `OGL.txt` anywhere under it; a `.pcc` line starting
+`ISOGL:YES`; a `.pcc` line starting `COPYRIGHT:` — `python3 -I` over `os.walk`, the script kept in
+`docs/stc/stc-47-pcgen-import/artifacts/epic_4/e4.10/line-licence-evidence.py`.

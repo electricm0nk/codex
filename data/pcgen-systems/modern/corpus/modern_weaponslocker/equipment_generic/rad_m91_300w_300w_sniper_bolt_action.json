@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:40Z",
+  "data": {
+    "key": "RAD M91 .300W (.300W Sniper Bolt-Action)",
+    "name": "RAD M91 .300W (.300W Sniper Bolt-Action)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "RAD M91 (.300W Sniper Bolt-Action)"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|RAD M91"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Standard.Firearm.Sniper.Container.Ballistic.Military.SpecialOperations.BoltAction.Projectile.Personal.Longarm"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "1|Bullet=4"
+      },
+      {
+        "key": "COST",
+        "value": "21"
+      },
+      {
+        "key": "WT",
+        "value": "14"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SCP_STD"
+      },
+      {
+        "key": "RANGE",
+        "value": "100"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.100"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 4,Lic(+1)"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|Single"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/d20_modern_weapons_locker/weaponslocker_equip_weap_sniper.lst",
+    "sha256": "a10529e068d5ac15c7135974e6995c6f906f50a406e65e3529076258942271ff",
+    "line": 84,
+    "record_key": "RAD M91 .300W (.300W Sniper Bolt-Action)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,116 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Weretiger",
+    "name": "Weretiger",
+    "raw_tokens": [
+      {
+        "key": "CR",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Hide,Move Silently|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=1|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=2|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=3|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=4|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=5|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|CLASS.Animal;LEVEL=6|-1|PRERACE:1,Human"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalSize|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalHD|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalMove|40"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalAC|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalStr|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalDex|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCon|4"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Balance|Hide|Listen|Move Silently|Spot|Swim"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Tiger Empathy"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|VIRTUAL|Improved Grab|Pounce|Rake|PRETEMPLATE:1,Lycanthrope (Animal Form)"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Alertness"
+      },
+      {
+        "key": "TYPE",
+        "value": "Lycanthrope"
+      },
+      {
+        "key": "ADDLEVEL",
+        "value": "Animal|6"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 729,
+    "record_key": "Weretiger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

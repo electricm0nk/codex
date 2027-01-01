@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Manifestation Power ~ High Psionia",
+    "name": "Manifestation Power",
+    "description": "This special ability increases a mastermind's effective manifester level by 1 for purposes of determining level-dependent power variables (including how many points you can spend on a power) and for manifester level checks. This ability costs you a permanent 9 power points. This ability can be selected more than once, and changes to effective manifester level are cumulative.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manifestation Power ~ High Psionia"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.HighPsionia.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "This special ability increases a mastermind's effective manifester level by 1 for purposes of determining level-dependent power variables (including how many points you can spend on a power) and for manifester level checks. This ability costs you a permanent 9 power points. This ability can be selected more than once, and changes to effective manifester level are cumulative."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.120"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 232,
+    "record_key": "Manifestation Power ~ High Psionia"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

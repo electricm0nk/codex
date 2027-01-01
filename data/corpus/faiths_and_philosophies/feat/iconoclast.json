@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Iconoclast",
+    "category": "Combat",
+    "name": "Iconoclast",
+    "description": "You know how to turn a holy symbol into a weapon against her followers. When you succeed at a sunder combat maneuver against a holy or unholy symbol, you can attempt an Intimidate check to demoralize as a free action. This demoralization affects all followers of the deity or philosophy whose symbol you sundered who saw you sunder it and are within 30 feet. If you destroyed the symbol, you gain a +5 bonus on your Intimidate check. You can use this feat when sundering any physical holy symbol-it doesn't have to be the hand-held variety commonly used by clerics and other divine spellcasters.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Divine Defiance,Improved Sunder,Power Attack",
+      "PRESKILL:1,Intimidate=3",
+      "PRETEXT:Divine Defiance, Improved Sunder, Power Attack, Intimidate 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_and_philosophies/fap_feats.lst",
+    "sha256": "b961fea1c827f2c38ab1b1820b746b0d8f54d1676503e9d0f11e812c1fde1a4c",
+    "line": 23,
+    "record_key": "Iconoclast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

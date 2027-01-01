@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Gnome ~ Use Role Skill",
+    "name": "Use Role Skill",
+    "description": "&nl;+2 racial bonus on Use Rope checks: Jungle gnomes consider rope the most useful tool on their boats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Gnome ~ Use Role Skill"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GnomeRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Use Rope checks: Jungle gnomes consider rope the most useful tool on their boats."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Use Rope|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 114,
+    "record_key": "Jungle Gnome ~ Use Role Skill"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

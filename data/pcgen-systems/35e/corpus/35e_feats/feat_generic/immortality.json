@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:49Z",
+  "data": {
+    "key": "Immortality",
+    "name": "Immortality",
+    "description": "You stop aging and will never die. Only acts of violence against you can end your eternal existence.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Infernal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Infernal Pact,Immunity,Unholy Blessing"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "5,000XP cost."
+      },
+      {
+        "key": "DESC",
+        "value": "You stop aging and will never die. Only acts of violence against you can end your eternal existence."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.92"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/feats/35e/aeg_feats_35e_feats_infernal.lst",
+    "sha256": "1f09050db50bc2d7dc1bac3749324263bdf2b6d8d0bb39389bd64da3baeaf949",
+    "line": 15,
+    "record_key": "Immortality"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:25:07Z",
+  "data": {
+    "key": "Commanding Voice",
+    "name": "Commanding Voice",
+    "description": "Your voice carries with it some subtle enchantment magic of its own.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Enchantment"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Enchantment),Iron Will"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Any=0"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=16"
+      },
+      {
+        "key": "DESC",
+        "value": "Your voice carries with it some subtle enchantment magic of its own."
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_feats.lst",
+    "sha256": "425d88c6879632521c1fe9b413cba034406586ba24b5c4e024f1350f9b649fec",
+    "line": 8,
+    "record_key": "Commanding Voice"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

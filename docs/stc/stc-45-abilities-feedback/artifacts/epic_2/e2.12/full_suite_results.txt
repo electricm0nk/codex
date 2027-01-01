@@ -1,0 +1,6 @@
+status: ran
+host: guest test-01 (run_tests.sh)
+sha: de48cb1b1a
+root: cargo test --locked --workspace -> 8786 passed, 0 failed (194 result lines), ROOT_EXIT=0
+desktop: cd apps/desktop/src-tauri && cargo test --locked -> 1548 passed, 0 failed (6 result lines), DESKTOP_EXIT=0
+log: full_suite.log (Running and test result lines)

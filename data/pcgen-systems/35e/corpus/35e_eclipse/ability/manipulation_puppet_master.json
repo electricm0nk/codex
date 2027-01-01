@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Manipulation ~ Puppet Master",
+    "name": "Manipulation / Puppet Master",
+    "description": "Target up to %1 (Level/3 + Cha Mod) individuals. Any target that fails to save comes under your control, and may be directed to any nonsuicidal action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Manipulation ~ Puppet Master"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_2i"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Manipulation Skill 60 ~ Puppet Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Manipulation"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ManipulationSkillLvl,7"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,60"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PuppetMasterTargets|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Target up to %1 (Level/3 + Cha Mod) individuals. Any target that fails to save comes under your control, and may be directed to any nonsuicidal action.|PuppetMasterTargets"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PuppetMasterTargets|CHA+(floor((EclipseHD/3)+(0.500001)))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManipulationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 356,
+    "record_key": "Manipulation ~ Puppet Master"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

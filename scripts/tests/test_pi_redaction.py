@@ -278,7 +278,7 @@ class LeakScanTests(unittest.TestCase):
         patterns = pi_redaction.compile_name_patterns(["Aldori Swordlord", "Otyugh Hide"])
         doc = {
             "manifests": {
-                "sd30_book_pre_build": {
+                "adventure_book_pre_build": {
                     "items": [
                         {"id": "aldori_swordlord", "name": "Aldori Swordlord", "book": "Adventurer's Guide"},
                         {"id": "safe_item", "name": "Ordinary Fighter", "book": "Adventurer's Guide"},

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Opportunist ~ Exceptionally Lucky",
+    "name": "Exceptionally Lucky",
+    "class": "Opportunist",
+    "description": "You have learned how to squeeze even more from her innate luck. Your halfling racial bonus on saving throws increases by +%1.|ExceptionallyLuckyBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Opportunist ~ Exceptionally Lucky"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OpportunistClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ExceptionallyLuckyBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned how to squeeze even more from her innate luck. Your halfling racial bonus on saving throws increases by +%1.|ExceptionallyLuckyBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|ExceptionallyLuckyBonus|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ExceptionallyLuckyBonus|floor(OpportunistLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/halflings_of_golarion/haog_abilities_classes.lst",
+    "sha256": "90f93852b083ded03a12aba480d8c15381edd2256cfb2f71fa9e15cb8b8a8d09",
+    "line": 15,
+    "record_key": "Opportunist ~ Exceptionally Lucky"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

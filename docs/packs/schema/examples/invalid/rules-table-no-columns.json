@@ -1,0 +1,13 @@
+{
+  "schema": "kinds/rules_table.schema.json",
+  "fails_because": {
+    "keyword": "required",
+    "at": "",
+    "reason": "a rules table names its columns"
+  },
+  "instance": {
+    "kind": "rules_table",
+    "name": "Road Length",
+    "rows": []
+  }
+}

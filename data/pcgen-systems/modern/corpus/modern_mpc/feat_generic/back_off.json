@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Back Off",
+    "name": "Back Off",
+    "description": "If an opponent's actions allow you to perform an attack of opportunity, instead of attacking, you may take a single 5-foot step. Your 5-foot step may not take you into any square that is threatened by one or more of your opponents. Using this feat counts as one of your attacks of opportunity for this round. After your 5-foot step, your opponent may continue his or her action normally.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Dodge,Mobility,Sidestep"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "If an opponent's actions allow you to perform an attack of opportunity, instead of attacking, you may take a single 5-foot step. Your 5-foot step may not take you into any square that is threatened by one or more of your opponents. Using this feat counts as one of your attacks of opportunity for this round. After your 5-foot step, your opponent may continue his or her action normally."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 8,
+    "record_key": "Back Off"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

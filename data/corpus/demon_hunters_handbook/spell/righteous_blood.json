@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Righteous Blood",
+    "school": "Abjuration",
+    "level": 2,
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_spells.lst",
+    "sha256": "f1a650468cb3289a188b9490bfe0ab02c0834862c7462b16c886f7dbce610545",
+    "line": 10,
+    "record_key": "Righteous Blood"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

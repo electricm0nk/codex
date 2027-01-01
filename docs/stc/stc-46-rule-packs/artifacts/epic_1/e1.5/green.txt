@@ -1,0 +1,33 @@
+run_tests.sh: running on guest test-01 at 71d3617b9c577068b406a4e3cbbe395afdf4415a plus the uncommitted tree
+test_every_record_passes_its_kind_schema (scripts.tests.test_pack_example.PackExample.test_every_record_passes_its_kind_schema) ... ok
+test_the_manifest_counts_equal_the_members (scripts.tests.test_pack_example.PackExample.test_the_manifest_counts_equal_the_members) ... ok
+test_the_manifest_passes_its_schema_and_names_maker_and_licence (scripts.tests.test_pack_example.PackExample.test_the_manifest_passes_its_schema_and_names_maker_and_licence) ... ok
+test_the_name_guard_passes_on_the_pack (scripts.tests.test_pack_example.PackExample.test_the_name_guard_passes_on_the_pack) ... ok
+test_the_pack_shows_every_shape_the_example_must (scripts.tests.test_pack_example.PackExample.test_the_pack_shows_every_shape_the_example_must) ... ok
+test_the_sheet_layout_passes_its_schema (scripts.tests.test_pack_example.PackExample.test_the_sheet_layout_passes_its_schema) ... ok
+test_each_kind_schema_is_the_record_envelope_plus_its_kind (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_each_kind_schema_is_the_record_envelope_plus_its_kind) ... ok
+test_every_schema_has_a_valid_and_an_invalid_example (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_every_schema_has_a_valid_and_an_invalid_example) ... ok
+test_invalid_examples_fail_for_their_stated_reason (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_invalid_examples_fail_for_their_stated_reason) ... ok
+test_the_manifest_schema_carries_the_limits (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_the_manifest_schema_carries_the_limits) ... ok
+test_the_rules_files_exist_and_are_valid_2020_12_schemas (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_the_rules_files_exist_and_are_valid_2020_12_schemas) ... ok
+test_valid_examples_pass (scripts.tests.test_pack_schema_examples.PackSchemaExamples.test_valid_examples_pass) ... ok
+test_a_layout_cannot_set_the_foot_line (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_a_layout_cannot_set_the_foot_line) ... ok
+test_a_layout_naming_an_unknown_piece_is_refused_at_that_piece (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_a_layout_naming_an_unknown_piece_is_refused_at_that_piece) ... ok
+test_a_piece_past_the_grid_is_refused_at_its_span (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_a_piece_past_the_grid_is_refused_at_its_span) ... ok
+test_the_doc_and_the_schema_list_the_same_seven_pieces (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_the_doc_and_the_schema_list_the_same_seven_pieces) ... ok
+test_the_doc_example_layout_passes (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_the_doc_example_layout_passes) ... ok
+test_the_schema_grid_is_the_print_grid (scripts.tests.test_pack_sheet_layout.PackSheetLayout.test_the_schema_grid_is_the_print_grid) ... ok
+test_a_step_naming_an_unknown_piece_is_refused_at_that_piece (scripts.tests.test_pack_build_steps.PackBuildSteps.test_a_step_naming_an_unknown_piece_is_refused_at_that_piece) ... ok
+test_a_step_with_no_piece_is_refused_unless_text_only (scripts.tests.test_pack_build_steps.PackBuildSteps.test_a_step_with_no_piece_is_refused_unless_text_only) ... ok
+test_every_pack_a_creation_step_maps_to_pieces_the_schema_accepts (scripts.tests.test_pack_build_steps.PackBuildSteps.test_every_pack_a_creation_step_maps_to_pieces_the_schema_accepts) ... skipped 'CODEX_PACK_A_DIR is not set (Pack A runs local only)'
+test_the_doc_and_the_schema_list_the_same_six_pieces (scripts.tests.test_pack_build_steps.PackBuildSteps.test_the_doc_and_the_schema_list_the_same_six_pieces) ... ok
+test_every_accepted_example_parses_and_passes_the_schema_pattern (scripts.tests.test_pack_formula_grammar.PackFormulaGrammar.test_every_accepted_example_parses_and_passes_the_schema_pattern) ... ok
+test_every_formula_in_the_schema_example_pieces_parses (scripts.tests.test_pack_formula_grammar.PackFormulaGrammar.test_every_formula_in_the_schema_example_pieces_parses) ... ok
+test_every_pack_a_derived_value_formula_parses (scripts.tests.test_pack_formula_grammar.PackFormulaGrammar.test_every_pack_a_derived_value_formula_parses) ... skipped 'CODEX_PACK_A_DIR is not set (Pack A runs local only)'
+test_every_rejected_example_fails_to_parse (scripts.tests.test_pack_formula_grammar.PackFormulaGrammar.test_every_rejected_example_fails_to_parse) ... ok
+test_the_grammar_doc_lists_accepted_and_rejected_examples (scripts.tests.test_pack_formula_grammar.PackFormulaGrammar.test_the_grammar_doc_lists_accepted_and_rejected_examples) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.117s
+
+OK (skipped=2)

@@ -1,14 +1,14 @@
 //! The Pathfinder 1e layout file (operator ruling R2; SD-40 `decisions.md §4`): which blocks the
 //! sheet prints, in which order, and where on the 12-column page grid. Page 1 (`technical-design.md
 //! §4`, Letter first) is the operator's round-2 grid (`decisions.md §24.3.1`, E2.18): the portrait box,
-//! two rows tall with the Languages under it, beside the Character Name and Campaign fields (one
+//! two rows tall, beside the Character Name and Campaign fields (one
 //! row, no title above them), then the Armor Class boxes (no heading) and the Speed (Land, Fly, Swim, Climb, 2×2;
 //! SD-41 `decisions.md §34` (6)) beside it; then a left column of the square block (Hit Points, Initiative, Encumbrance,
 //! Conditions, E2.9), the Weapons, the Attack, the Saving Throws, the Resistances (E2.22) and the
 //! Conditional Bonuses box (E2.20; the two swapped by SD-41 `decisions.md §34` (2)), and a right column of one width
 //! holding the Abilities over the Skills (one column, name + total, E2.11). Then the sections
 //! (`decisions.md §24.3.7`, E2.23), each from a new page under its title: Abilities and Feats,
-//! Inventory (Defense, Gear, Money, E3.2), Spellbook, Bio (the details, then the Biography and campaign notes, then
+//! Inventory (Defense, Gear, Money), Spellbook, Bio (the Languages, the details, then the Biography and campaign notes, then
 //! ruled lines, E3.4), Progression (the Show Progression drawer level by level, E3.7), Math (the breakdowns page 1 leaves out, then the derivation lines, E3.5), Notes (the Notes tab, E4.1); each prints when its box is ticked (`SECTIONS`, E4.1). The blocks
 //! themselves (`print/blocks/`) read what the Character Sheet reads; nothing here computes a
 //! number (NR-2).
@@ -16,15 +16,14 @@
 use crate::character_ledger::ProgressionLedgerDto;
 use crate::print::blocks::{self, SheetSources};
 use crate::print::layout::Placed;
-use crate::print::model::{Look, SheetBlock, SheetDocument};
+use crate::print::model::{Look, Place, SheetBlock, SheetDocument};
 use crate::print::Section;
 
 /// Primary (page 1): its blocks, in print order, each under its vocabulary id (`golden/block_vocabulary.json`).
 const SHEET: &[Placed] = &[
     // Row 1 and row 2 (`decisions.md §24.3.1`): the portrait's cell is two rows tall, so the name
-    // row and the AC row sit beside it; the Languages line is stacked in its cell under the box.
+    // row and the AC row sit beside it.
     Placed::at("portrait", blocks::portrait, 0, 3).spanning_rows(2),
-    Placed::under("languages", blocks::languages, 0, 3),
     Placed::at("nameCampaign", blocks::name_campaign, 3, 9),
     Placed::at("armorClass", blocks::armor_class, 3, 6),
     Placed::at("speed", blocks::speed, 9, 3),
@@ -46,6 +45,8 @@ const SHEET: &[Placed] = &[
 /// E3.4), Progression (the Show Progression drawer level by level, E3.7), Notes (§24.9, E4.1).
 const ABILITIES_AND_FEATS: &[Placed] = &[
     Placed::full("feats", blocks::feats),
+    // SD-43 E3.11 (`decisions.md §20`): the Abilities tab's other sub-tabs' picks, after the feats.
+    Placed::full("chosenAbilities", blocks::chosen_abilities),
     Placed::full("classFeatures", blocks::class_features),
     Placed::full("actions", blocks::actions),
     Placed::full("spells", blocks::spells),
@@ -58,7 +59,8 @@ const INVENTORY: &[Placed] = &[
     Placed::full("money", blocks::money),
 ];
 const SPELLBOOK: &[Placed] = &[Placed::full("spellbook", blocks::spellbook)];
-const BIO: &[Placed] = &[Placed::full("characterDetails", blocks::character_details)];
+// SD-43 E2.4 (`decisions.md §8`): the Rest and Recovery block follows the details page.
+const BIO: &[Placed] = &[Placed::full("languages", blocks::languages), Placed::full("characterDetails", blocks::character_details), Placed::full("restAndRecovery", blocks::rest)];
 const PROGRESSION: &[Placed] = &[Placed::full("showProgression", progression)];
 const NOTES: &[Placed] = &[Placed::full("notes", blocks::notes)];
 
@@ -107,14 +109,25 @@ pub fn layout(sources: &SheetSources) -> SheetDocument {
         let Some((id, words)) = title.filter(|_| ticked.has(*box_)) else { continue };
         let blocks = if *box_ == Section::Math {
             // The breakdowns (E3.5) are built from the sources, not from page 1's printed blocks; the
-            // derivation lines then follow, in two columns (the `math` look).
+            // derivation lines then follow, in two columns (the `math` look), with the Abilities
+            // sub-tabs' pick counts, which print here only (E2.7).
             let mut math = blocks::breakdowns(sources);
-            math.push(blocks::math(&sheet).in_look(Look::Math).with_id("math"));
+            let lines: Vec<SheetBlock> = sheet.iter().cloned().chain([blocks::pick_counts(sources)]).collect();
+            math.push(blocks::math(&lines).in_look(Look::Math).with_id("math"));
             math
         } else {
             placed(list)
         };
         section(&mut sheet, id, words, blocks);
+    }
+    // The other weapons (equipped or in a pack, not in hand): the top of the page after page 1. With
+    // Abilities and Feats ticked that is its page, under its title; otherwise a page of their own.
+    if let Some(other) = blocks::other_weapons(sources) {
+        let other = other.with_id("otherWeapons").at(Place::FULL);
+        match sheet.iter().position(|block| block.id == "abilitiesAndFeatsTitle") {
+            Some(title) => sheet.insert(title + 1, other),
+            None => sheet.insert(page_one, SheetBlock { new_page: true, ..other }),
+        }
     }
     if !ticked.main {
         sheet.drain(..page_one);

@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Nexus Fuel",
+    "name": "Nexus Fuel",
+    "description": "Boost power nexus recovery rate by sacrificing",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane.Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Legate=4|Channeler=5"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Necromancy"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 hour"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One power nexus"
+      },
+      {
+        "key": "DURATION",
+        "value": "72 hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=FEAT,Spellcasting (Necromancy)],[PRECLASS:1,Legate=1],[PREVARGT:UnlimitedSpells,0]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREMULT:2,[PRECLASS:1,Channeler=1],[PREVARGTEQ:MaximumSpellLevel,5]],[PREMULT:2,[PRECLASS:1,Legate=1],[PREVARGTEQ:MaximumSpellLevel,4]]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.80"
+      },
+      {
+        "key": "DESC",
+        "value": "Boost power nexus recovery rate by sacrificing"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_spells.lst",
+    "sha256": "bbb5e081877837a4641a9ef92e0f499e3701d4b2521c893d8d33db02a9957dfb",
+    "line": 17,
+    "record_key": "Nexus Fuel"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Step of the Flighty Fey",
+    "category": "General",
+    "name": "Step of the Flighty Fey",
+    "description": "Your spell-like ability taps the magic and resilience of the First World. A creature under the effect of your feather step spell-like ability gains DR /cold iron for the duration of the effect.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Spell-Like Abilities],[!PREABILITY:1,CATEGORY=Special Ability,Gathlain ~ Titled]",
+      "PREFACT:1,TEMPLATES,IsGathlain=true"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_feats.lst",
+    "sha256": "3941700591b4e2e0d560465f334a95eb0c677db42a8cd913d54255984b09549f",
+    "line": 14,
+    "record_key": "Step of the Flighty Fey"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

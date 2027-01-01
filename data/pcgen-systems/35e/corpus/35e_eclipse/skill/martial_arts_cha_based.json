@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts ~ Cha Based",
+    "name": "Martial Arts ~ Cha Based",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_1f"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "z_m"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Martial Arts (Charisma Based)"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CHA"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charisma.AdeptChoice.NormalSkill.MartialArtsStyle.MartialArts"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Martial Arts Cha Style|(1+skillinfo(\"TOTAL\", \"Martial Arts ~ Cha Based\"))/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsSkillCounter|(1+skillinfo(\"TOTAL\", \"Martial Arts ~ Cha Based\"))/2|TYPE=MartialArts"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MartialArtsSkillTotal|skillinfo(\"TOTAL\",\"Martial Arts ~ Cha Based\")|TYPE=MartialArts"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_skills.lst",
+    "sha256": "ed4096f6b34752f9dda099425ebbe2bc09d51fbe948150dcee9b6ba97c6a2483",
+    "line": 33,
+    "record_key": "Martial Arts ~ Cha Based"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

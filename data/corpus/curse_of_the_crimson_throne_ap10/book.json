@@ -1,0 +1,167 @@
+{
+  "campaign": "Curse of the Crimson Throne, Chapter 4 - A History of Ashes (Conversion)",
+  "generated_by": "scripts/book_lane.py",
+  "id": "curse_of_the_crimson_throne_ap10",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "ap10_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "ap10_equip_arms_armor.lst",
+        "ap10_equip_general.lst",
+        "ap10_equip_magic_items.lst"
+      ],
+      "held": 13,
+      "pcgen": 13
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap10:equipment_modifier:guided",
+          "curse_of_the_crimson_throne_ap10:equipment_modifier:special_ability_guided_weapon"
+        ]
+      },
+      "files": [
+        "ap10_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    },
+    "monster": {
+      "excluded": {},
+      "files": [
+        "ap10_races.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "template": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "curse_of_the_crimson_throne_ap10:template:elemental_body",
+          "curse_of_the_crimson_throne_ap10:template:fire_infused"
+        ]
+      },
+      "files": [
+        "ap10_templates.lst"
+      ],
+      "held": 0,
+      "pcgen": 2
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 39,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 62,
+        "date": "2008-07"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 44,
+        "code": "AP10"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 54,
+        "code": "AP10"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 54
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 50
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 2
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 2
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 24,
+        "monster_name": "Curse of the Crimson Throne, Chapter 4 - A History of Ashes"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 24,
+        "code": "AP10",
+        "label": "Curse of the Crimson Throne, Chapter 4 - A History of Ashes"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 24,
+        "code": "AP10"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",
+      "what": "equipment_modifier: 2 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap10/equipment_modifier/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id curse_of_the_crimson_throne_ap10 --pcgen-path pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10 (after the join's generators), then check",
+      "what": "template: 2 unit(s) not made in the lane",
+      "where": "data/corpus/curse_of_the_crimson_throne_ap10/template/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap10/*.pcc"
+    }
+  ]
+}

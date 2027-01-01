@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Mind Sword ~ Touch Treatment",
+    "name": "Touch Treatment",
+    "class": "Paladin",
+    "description": "A mind sword can expend one use of her mind arsenal ability to remove minor (fascinated, shaken)|!PRECLASS:1,Paladin=15 or moderate (confused, dazed, frightened, sickened)|PRECLASS:1,Paladin=9|!PRECLASS:1,Paladin=15 minor (fascinated, shaken), moderate(confused, dazed, frightened, sickened), or major (cowering, nauseated, panicked, stunned)|PRECLASS:1,Paladin=15 harmful mental conditions, as per the mesmerist touch treatment class feature (Occult Adventures 43).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mind Sword ~ Touch Treatment"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.MindSwordClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "A mind sword can expend one use of her mind arsenal ability to remove"
+      },
+      {
+        "key": "DESC",
+        "value": "minor (fascinated, shaken)|!PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "DESC",
+        "value": "or moderate (confused, dazed, frightened, sickened)|PRECLASS:1,Paladin=9|!PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "DESC",
+        "value": "minor (fascinated, shaken), moderate(confused, dazed, frightened, sickened), or major (cowering, nauseated, panicked, stunned)|PRECLASS:1,Paladin=15"
+      },
+      {
+        "key": "DESC",
+        "value": "harmful mental conditions, as per the mesmerist touch treatment class feature (Occult Adventures 43)."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 229,
+    "record_key": "Mind Sword ~ Touch Treatment"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

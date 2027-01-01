@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Too Tough to Die",
+    "name": "Too Tough to Die",
+    "description": "When reduced to less than 0 hit points, you have a 20%% chance per round of stabilizing.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Toughness"
+      },
+      {
+        "key": "DESC",
+        "value": " When reduced to less than 0 hit points, you have a 20%% chance per round of stabilizing."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.49"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warfeats.lst",
+    "sha256": "880a4e210ff1bdd6bfa027f09a41614dcbaf9174046bf01eadf4fa13f39eadb5",
+    "line": 22,
+    "record_key": "Too Tough to Die"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

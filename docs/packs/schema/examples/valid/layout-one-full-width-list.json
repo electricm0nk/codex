@@ -1,0 +1,23 @@
+{
+  "schema": "layout.schema.json",
+  "instance": {
+    "pages": [
+      {
+        "pieces": [
+          {
+            "piece": "list",
+            "place": {
+              "x": 0,
+              "span": 12,
+              "row_span": 2
+            },
+            "kinds": [
+              "item",
+              "ability"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

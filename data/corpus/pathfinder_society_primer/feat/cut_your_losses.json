@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Cut Your Losses",
+    "category": "General",
+    "name": "Cut Your Losses",
+    "description": "You realize that sometimes it’s a safer bet to simply get out of danger’s way as fast as possible. You are able to summon a surge of adrenaline when you grab what is most dear to you and run. Whenever you withdraw as a full-round action and have at least one free hand, you can pick up one unattended object or unconscious ally of your size or smaller at any point during your movement without provoking attacks of opportunity. Any additional movement performed on your turn still provokes attacks of opportunity as normal. In addition, you treat your Strength score as 2 higher for the purpose of determining your carrying capacity.",
+    "prerequisites": [
+      "PRETEXT:Prerequisites: Str 13, Acrobatics 1 rank.",
+      "PRESTAT:1,STR=13",
+      "PRESKILL:1,Acrobatics=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 21,
+    "record_key": "Cut Your Losses"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

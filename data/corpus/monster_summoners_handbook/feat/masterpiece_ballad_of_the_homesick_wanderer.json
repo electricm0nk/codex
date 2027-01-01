@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Masterpiece (Ballad of the Homesick Wanderer)",
+    "category": "Masterpiece",
+    "name": "Masterpiece (Ballad of the Homesick Wanderer)",
+    "description": "You learn the masterpiece Ballad of the Homesick Wanderer",
+    "prerequisites": [
+      "PRELANG:1,Abyssal,Aquan,Auran,Celestial,Ignan,Infernal,Terran",
+      "PRESKILL:1,Perform (Oratory)=5,Perform (Sing)=5",
+      "PRETEXT:Perform (oratory) or Perform (sing) 5 ranks; ability to speak Abyssal, Aquan, Auran, Celestial, Ignan, Infernal, or Terran.",
+      "PREVARGTEQ:MasterpieceLVL,1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_feats.lst",
+    "sha256": "77b4e48802e1a9ecb930ccc06118b6e7324c2fbcdf23f40e9d86289d452a09f4",
+    "line": 28,
+    "record_key": "Masterpiece (Ballad of the Homesick Wanderer)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

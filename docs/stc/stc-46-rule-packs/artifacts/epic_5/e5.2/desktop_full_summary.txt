@@ -1,0 +1,17 @@
+run_tests.sh: running on guest test-02 at 3a396562142b17bdc5e786d92e3d913acb7e72f0 plus the uncommitted tree
+clippy_exit=0
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/codex_desktop-a87d26ab16f67047)
+test result: ok. 1343 passed; 0 failed; 230 ignored; 0 measured; 0 filtered out; finished in 228.50s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/build_script_git_head-5a2f8ed52dcadd75)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/every_character_root_writer_mirrors-578031912dd488e6)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_counts-ffa2322a3b4116aa)
+test result: ok. 118 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 17.34s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/market_price_census-b079a07c30f61a18)
+test result: ok. 120 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 17.26s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/old_save_loads_unchanged-a736c5953801bd39)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc46-import/debug/deps/packaged_resources-58d2bcfece8320aa)
+door result 20261207T140002Z-338782: host guest test-02, exit 0, 341 s
+packaged_resources result line not streamed back by the door; re-run in packaged_resources.txt

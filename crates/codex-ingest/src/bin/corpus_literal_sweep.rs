@@ -29,7 +29,7 @@
 //! absolute other-user path is not).
 
 use codex_ingest::pcgen_import::corpus_literal_sweep::{
-    compare_digest, compare_tokens, cost_needs_rederivation, parse_document, tab_tokens, token_closure,
+    compare_digest, compare_tokens, cost_needs_rederivation, parse_document, weight_needs_rederivation, tab_tokens, token_closure,
     Finding,
     ProvenanceClaim, ShippedRecord, SweepTally, SYNTHESIZED_TOKEN_KEYS,
 };
@@ -217,9 +217,17 @@ fn main() -> ExitCode {
             // SD-41 E1.9 settles formula and eqmod-sum prices into `cost_gp`; one with no flat
             // `COST:` token in the closure is proven by re-running the converter's derivation.
             let mut record = record.clone();
+            record.source_row_name = base_row.split('\t').next().map(|name| name.trim().to_string());
             if cost_needs_rederivation(&record, &closure) {
                 record.settled_cost_gp = match rederived_cost(&mut pricing, &repo_root, &corpus_root, &record) {
                     Ok(price) => price,
+                    Err(e) => return fatal(&e),
+                };
+            }
+            // A weight settled from a held book's `.MOD` `WT` or an eqmod's divisor is proven the same way.
+            if weight_needs_rederivation(&record, &closure) {
+                record.settled_weight_lbs = match rederived_weight(&mut pricing, &repo_root, &corpus_root, &record) {
+                    Ok(weight) => weight,
                     Err(e) => return fatal(&e),
                 };
             }
@@ -260,6 +268,10 @@ fn main() -> ExitCode {
             "{LABEL}: {} tokens exempted under decisions.md §24 redaction across {} codex_generated_name records",
             tally.codex_generated_name_tokens_exempted,
             tally.codex_generated_name_records_exempted.len(),
+        );
+        println!(
+            "{LABEL}: {} tokens matched their corpus line with Product Identity parts redacted",
+            tally.part_redacted_tokens_exempted,
         );
     }
 
@@ -652,7 +664,7 @@ fn find_json_files(dir: &Path) -> Vec<PathBuf> {
             if path.is_dir() {
                 stack.push(path);
             } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-                && path.file_name().and_then(|f| f.to_str()) != Some("LICENSE.json")
+                && !matches!(path.file_name().and_then(|f| f.to_str()), Some("LICENSE.json" | "book.json"))
             {
                 out.push(path);
             }
@@ -671,15 +683,8 @@ struct Pricing {
     cited: BTreeMap<String, f64>,
 }
 
-/// The price `settle_equipment_prices` would have written for `record`: the converter's positive
-/// price for its cited row, else the cited d20pfsrd list's, else the converter's zero (an
-/// eqmod-offset literal settles at 0). `None` when neither states one.
-fn rederived_cost(
-    pricing: &mut Option<Pricing>,
-    repo_root: &Path,
-    corpus_root: &Path,
-    record: &ShippedRecord,
-) -> Result<Option<f64>, String> {
+/// Builds the converter's derivation on first use.
+fn pricing_for(pricing: &mut Option<Pricing>, repo_root: &Path, corpus_root: &Path) -> Result<(), String> {
     if pricing.is_none() {
         let records_dir = repo_root.join(CORPUS_RECORDS_REL);
         let equipment = load_kind(&records_dir, "equipment")?;
@@ -692,6 +697,19 @@ fn rederived_cost(
             cited: parse_d20pfsrd_prices(&text).map_err(|e| format!("{}: {e}", list.display()))?,
         });
     }
+    Ok(())
+}
+
+/// The price `settle_equipment_prices` would have written for `record`: the converter's positive
+/// price for its cited row, else the cited d20pfsrd list's, else the converter's zero (an
+/// eqmod-offset literal settles at 0). `None` when neither states one.
+fn rederived_cost(
+    pricing: &mut Option<Pricing>,
+    repo_root: &Path,
+    corpus_root: &Path,
+    record: &ShippedRecord,
+) -> Result<Option<f64>, String> {
+    pricing_for(pricing, repo_root, corpus_root)?;
     let p = pricing.as_mut().expect("just built");
     // `data/corpus/<book>/equipment/...`: the book directory name keys the eqmod lookup.
     let book = record.record_path.strip_prefix("data/corpus/").and_then(|r| r.split('/').next()).unwrap_or("");
@@ -710,6 +728,22 @@ fn rederived_cost(
             .or(if let ConverterPrice::Priced(zero) = other { Some(zero) } else { None }),
     };
     Ok(derived)
+}
+
+/// The weight `settle_equipment_prices` would have written for `record`: the converter's settled
+/// weight for its cited row.
+fn rederived_weight(
+    pricing: &mut Option<Pricing>,
+    repo_root: &Path,
+    corpus_root: &Path,
+    record: &ShippedRecord,
+) -> Result<Option<f64>, String> {
+    pricing_for(pricing, repo_root, corpus_root)?;
+    let p = pricing.as_mut().expect("just built");
+    let identities: Vec<&str> = record.identities.iter().map(String::as_str).collect();
+    Ok(p.context
+        .converter_weight(&mut p.oracle, &record.source_path, record.source_line as u64, &identities)
+        .and_then(|weight| weight.settled))
 }
 
 struct Sweep {
@@ -1094,7 +1128,7 @@ mod short_book_of_tests {
                     if path.extension().and_then(|e| e.to_str()) != Some("json") {
                         continue;
                     }
-                    if path.file_name().and_then(|f| f.to_str()) == Some("LICENSE.json") {
+                    if matches!(path.file_name().and_then(|f| f.to_str()), Some("LICENSE.json" | "book.json")) {
                         continue;
                     }
                     let rel =

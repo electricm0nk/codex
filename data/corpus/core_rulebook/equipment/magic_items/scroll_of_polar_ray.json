@@ -5,7 +5,7 @@
     "cost_gp": 3000.0,
     "description": "Ranged touch attack deals 1d6/level cold damage and 1d4 points of Dexterity drain.",
     "key": "Scroll of Polar Ray",
-    "name": "Scroll",
+    "name": "Scroll of Polar Ray",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

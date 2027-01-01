@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Unarmed Lethal Strike",
+    "name": "Unarmed Lethal Strike",
+    "raw_tokens": [],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_templates.lst",
+    "sha256": "e5f528eab61a73aa98f3326ad23b830f65bdb9af1911ee72be82662d7ae75bc8",
+    "line": 47,
+    "record_key": "Unarmed Lethal Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

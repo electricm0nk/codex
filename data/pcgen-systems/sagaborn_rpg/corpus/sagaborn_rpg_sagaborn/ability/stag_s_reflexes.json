@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Ranger ~ Stag's Reflexes",
+    "name": "Stag's Reflexes",
+    "description": "Grants +2 enhancement to AC as a Dexterity bonus. Ranger must focus for one round. Lasts 30 minutes. Can be used once per day.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ranger ~ Stag's Reflexes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Ranger Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants +2 enhancement to AC as a Dexterity bonus. Ranger must focus for one round. Lasts 30 minutes. Can be used once per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 210,
+    "record_key": "Ranger ~ Stag's Reflexes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

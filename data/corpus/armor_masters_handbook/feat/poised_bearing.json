@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Poised Bearing",
+    "category": "ArmorMastery",
+    "name": "Poised Bearing",
+    "description": "Your armor's weight gives you stable footing. You treat your size as one category larger for the purposes of determining the size of creatures against which you can attempt bull rush, drag, overrun, and trip combat maneuvers.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fighter ~ Armor Training",
+      "PREMULT:1,[PRETOTALAB:6],[PRECLASS:1,Fighter=4]",
+      "PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium),Armor Proficiency (Heavy)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 24,
+    "record_key": "Poised Bearing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

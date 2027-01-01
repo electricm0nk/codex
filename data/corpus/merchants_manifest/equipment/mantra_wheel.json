@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 450.0,
+    "description": "This handheld metal cylinder is embossed with traditional symbols tied to protectiveness and has a handle that can be used to spin it. Mantra wheels are often used by divine spellcasters who are blind or have difficulty with fine gestures, or who simply enjoy using this traditional device. As a move action, a scroll of a divine spell can be placed inside the wheel. The handle is then spun, activating the scroll without the use of verbal or somatic components. If the wheel's user would need to attempt a caster level check to activate the scroll successfully, the wheel provides a +3 bonus on that check. Spinning the wheel is part of the normal action required to activate the scroll (usually a standard action or the spell's casting time, whichever is longer). Using the wheel to activate a scroll provokes attacks of opportunity exactly as activating a scroll (or casting the spell) normally would. The wheel can hold only one divine scroll at a time. Removing an expended scroll from a mantra wheel is a swift action.",
+    "key": "Mantra Wheel",
+    "name": "Mantra Wheel",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.General"
+      },
+      {
+        "key": "COST",
+        "value": "450"
+      },
+      {
+        "key": "WT",
+        "value": ".5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "This handheld metal cylinder is embossed with traditional symbols tied to protectiveness and has a handle that can be used to spin it. Mantra wheels are often used by divine spellcasters who are blind or have difficulty with fine gestures, or who simply enjoy using this traditional device. As a move action, a scroll of a divine spell can be placed inside the wheel. The handle is then spun, activating the scroll without the use of verbal or somatic components. If the wheel's user would need to attempt a caster level check to activate the scroll successfully, the wheel provides a +3 bonus on that check. Spinning the wheel is part of the normal action required to activate the scroll (usually a standard action or the spell's casting time, whichever is longer). Using the wheel to activate a scroll provokes attacks of opportunity exactly as activating a scroll (or casting the spell) normally would. The wheel can hold only one divine scroll at a time. Removing an expended scroll from a mantra wheel is a swift action."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 62,
+    "path": "pathfinder/paizo/player_companion/merchants_manifest/mmf_equip_general.lst",
+    "record_key": "Mantra Wheel",
+    "sha256": "f3e90d75e53dc1b5667b24071dddef0bf0ff3b2f6504ddbcdd17900a8f3448aa"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Ovinnik ~ Luck Touch",
+    "name": "Luck Touch",
+    "description": "With a claw attack or touch attack, an ovinnik can alter a creature's luck. If the target fails a DC %1 Will save, it either gains a +4 bonus or takes a -4 penalty (ovinnik's choice) on its next three d20 rolls. The target can choose to automatically fail the saving throw, but must choose before it knows whether the touch will be beneficial or harmful. The save DC is Charisma-based.|LuckTouchDC",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ovinnik ~ Luck Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LuckTouchDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "With a claw attack or touch attack, an ovinnik can alter a creature's luck. If the target fails a DC %1 Will save, it either gains a +4 bonus or takes a -4 penalty (ovinnik's choice) on its next three d20 rolls. The target can choose to automatically fail the saving throw, but must choose before it knows whether the touch will be beneficial or harmful. The save DC is Charisma-based.|LuckTouchDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LuckTouchDC|10+(HD/2)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.87"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/reign_of_winter/ap67/ap67_abilities.lst",
+    "sha256": "adc2a10f7a1bfd14832fb00d0504da97e631c0f4d241bda4c35367333440c2f3",
+    "line": 58,
+    "record_key": "Ovinnik ~ Luck Touch"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

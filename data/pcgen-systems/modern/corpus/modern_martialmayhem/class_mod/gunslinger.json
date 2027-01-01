@@ -1,0 +1,134 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Gunslinger",
+    "name": "Gunslinger",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Gunslinger",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 7,
+        "head": "SUBSTITUTIONCLASS:Gunslinger (Ballistic Fist Option)",
+        "raw_tokens": []
+      },
+      {
+        "line": 8,
+        "head": "SUBSTITUTIONLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 9,
+        "head": "SUBSTITUTIONLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 10,
+        "head": "SUBSTITUTIONLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 11,
+        "head": "SUBSTITUTIONLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "SUBSTITUTIONLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "SUBSTITUTIONLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 14,
+        "head": "SUBSTITUTIONLEVEL:7",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "SUBSTITUTIONLEVEL:8",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 16,
+        "head": "SUBSTITUTIONLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "SUBSTITUTIONLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=BallisticFist,TYPE=BallisticFistPre"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_classes_mods.lst",
+    "sha256": "9b242416086a826b42e55a29b5a9b4428cb5a59b678b628a92e6b5edee520608",
+    "line": 6,
+    "record_key": "CLASS:Gunslinger.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

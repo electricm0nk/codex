@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:32:47Z",
+  "data": {
+    "key": "Malaria (Jungle Fever)",
+    "name": "Malaria (Jungle Fever)",
+    "description": "Disease, injury; Fort DC 18; Onset 1d3 days; Frequency 1/day; Effect 1d3 Str damage and 1d3 Con damage and target is fatigued; Cure 2 consecutive saves",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Afflictions"
+      },
+      {
+        "key": "TYPE",
+        "value": "Disease.Affliction"
+      },
+      {
+        "key": "DESC",
+        "value": "Disease, injury; Fort DC 18; Onset 1d3 days; Frequency 1/day; Effect 1d3 Str damage and 1d3 Con damage and target is fatigued; Cure 2 consecutive saves"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities.lst",
+    "sha256": "0b2e30542a21088e48218e8f7cc182f9e52a07d3c37c34b01b71901307fbfe29",
+    "line": 14,
+    "record_key": "Malaria (Jungle Fever)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

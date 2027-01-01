@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Longbow (Icewood)",
+    "name": "Longbow (Icewood)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Icewood Longbow"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Longbow (Icewood)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Masterwork.Piercing.Container.Restricted.Bow.Longbow.Composite"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Arrow|SpecificArrow"
+      },
+      {
+        "key": "COST",
+        "value": "500"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "SLOTS",
+        "value": "2"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x3"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d8"
+      },
+      {
+        "key": "EQMOD",
+        "value": "ICEWD"
+      },
+      {
+        "key": "RANGE",
+        "value": "120"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE|max(min(STR,0)*2,6)"
+      },
+      {
+        "key": "SPROP",
+        "value": "Anyone with 16 or greater strength that is not proficient will cause the bow to shatter."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_equip_weap_melee.lst",
+    "sha256": "93cc25cd85ca0265cc6d17c18f4edc5a9132ea76c560fd0fe51024cc9f16a8d2",
+    "line": 27,
+    "record_key": "Longbow (Icewood)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

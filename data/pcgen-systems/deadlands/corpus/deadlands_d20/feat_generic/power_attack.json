@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Power Attack",
+    "name": "Power Attack",
+    "description": "On the character's action, before making attack rolls for a round, the character may choose to subtract up to %1 from all melee attack rolls and add the same number to all melee damage rolls.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DESC",
+        "value": "See Text"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+        "line": 109,
+        "raw_tokens": [
+          {
+            "key": "DEFINE",
+            "value": "PowerAttackMax|0"
+          },
+          {
+            "key": "DESC",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "DESC",
+            "value": "On the character's action, before making attack rolls for a round, the character may choose to subtract up to %1 from all melee attack rolls and add the same number to all melee damage rolls.|PowerAttackMax"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PowerAttackMax|max(BAB,0)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PowerAttackMax|0"
+      },
+      {
+        "key": "DESC",
+        "value": "On the character's action, before making attack rolls for a round, the character may choose to subtract up to %1 from all melee attack rolls and add the same number to all melee damage rolls.|PowerAttackMax"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PowerAttackMax|max(BAB,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_feats.lst",
+    "sha256": "d76c055150ef67d196cde60cfc76ac48206b802eae5717603b86103cc0b6138d",
+    "line": 76,
+    "record_key": "Power Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

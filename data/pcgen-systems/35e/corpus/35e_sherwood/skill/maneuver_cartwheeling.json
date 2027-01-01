@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "key": "Maneuver (Cartwheeling)",
+    "name": "Maneuver (Cartwheeling)",
+    "raw_tokens": [
+      {
+        "key": "KEYSTAT",
+        "value": "DEX"
+      },
+      {
+        "key": "USEUNTRAINED",
+        "value": "NO"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Maneuver (Cartwheeling)|skillinfo(\"MODIFIER\", \"Tumble\")-DEX"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Maneuver (Cartwheeling)|2|PRESKILL:1,Jump=5"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_skills.lst",
+    "sha256": "efba0149e72ff0cb578230963bbcbc61effc1225052ccfa62872df625c0f35fd",
+    "line": 13,
+    "record_key": "Maneuver (Cartwheeling)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

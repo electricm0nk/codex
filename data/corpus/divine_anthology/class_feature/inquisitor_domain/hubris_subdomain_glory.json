@@ -1,0 +1,93 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Hubris Subdomain (Glory)",
+    "name": "Hubris Subdomain (Glory)",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Hubris Subdomain (Glory)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREMULT",
+        "value": "2,[PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Hubris Subdomain (Glory)],[PREABILITY:1,CATEGORY=Special Ability,Core Domain ~ Hubris Subdomain (Glory)],[PREVARLT:GloryDomain,1]],[!PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Hubris Subdomain (Nobility)]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorSubdomainHubrisGlory,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainGloryTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GloryDomain|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Touch of Glory"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Divine Demand Glory|PREVARGTEQ:DomainGloryLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryDC|10+(DomainGloryLVL/2)+CHA|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainGloryTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GloryDomain|1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Intimidate"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/divine_anthology/support/da_abilities_class_ui.lst",
+    "sha256": "60d2add9e7c3db50da62b2f70ac028cc4c35762ba23c8ca3d667f30081d25edf",
+    "line": 19,
+    "record_key": "Inquisitor Domain ~ Hubris Subdomain (Glory)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

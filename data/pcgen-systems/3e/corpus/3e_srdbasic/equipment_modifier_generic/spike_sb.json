@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "SPIKE_SB",
+    "name": "Shield Spikes",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SPIKE_SB"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shieldbash"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Spiked.Piercing"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMWEAPON|DAMAGESIZE|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "Spiked"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_mundane.lst",
+    "sha256": "f1ce8f01b4c21a5346a618c06f6fba11b8082ab620e2ed77952e63fad971477e",
+    "line": 41,
+    "record_key": "SPIKE_SB"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -42,7 +42,7 @@ redesign the ingestion producer:
 - `crates/codex-ingest/src/pcgen_import/formula_interpreter_corpus_wide.rs` (multiple call sites;
   moved from `src/pcgen_import/`, same Epic A move)
 - Root tests: `equipment_gap_tables`, `feat_gap_tables`,
-  `sd35_class_feature_catalogs_read_converted_prose`,
+  `class_feature_catalogs_serve_converted_prose`,
   `sheet_rule_convert_gate`, and others (`git grep -l work-inventory.json --
   tests`)
 - ~60 `scripts/*.py` census/ingest/classification tools

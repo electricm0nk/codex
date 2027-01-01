@@ -1,0 +1,1 @@
+{"var":"v8dd8ce01fc40d5b2","label":"Halfling Halfling Jinx Range","declared_by":["halflings_of_golarion:ability:halfling_halfling_jinx"],"contributions":[{"rule_id":"halflings_of_golarion:feat:distant_jinx","expr":{"Const":30},"when":"Always"},{"rule_id":"halflings_of_golarion:ability:halfling_halfling_jinx","expr":{"Const":30},"when":"Always"}],"provenance":{}}

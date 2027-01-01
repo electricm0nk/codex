@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Ambush",
+    "name": "Ambush",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAbility.Extraordinary"
+      },
+      {
+        "key": "SAB",
+        "value": "Ambush [+% Hide] (Ex)|AmbushHide|PREVARLT:AmbushLvl,7"
+      },
+      {
+        "key": "SAB",
+        "value": "Ambush [+% Hide,+% attack] (Ex)|AmbushHide|AmbushAttack|PREMULT:2,[PREVARGTEQ:AmbushLvl,7],[PREVARLT:AmbushLvl,18]"
+      },
+      {
+        "key": "SAB",
+        "value": "Ambush [+% Hide,+% attack,attack while hidden] (Ex)|AmbushHide|AmbushAttack|PREVARGTEQ:AmbushLvl,18"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AmbushLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AmbushHide|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AmbushAttack|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AmbushAttack|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AmbushHide|4+(floor(TL/13)*6)"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|COMBAT|TOHIT|AmbushAttack|PREPCLEVEL:MIN=7"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|Hide|AmbushHide"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 205,
+    "record_key": "Ambush"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

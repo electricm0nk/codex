@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Crisis of Breath",
+    "name": "Crisis of Breath",
+    "description": "You compel the subject to purge its store of air",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature of Huge size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(2*CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You compel the subject to purge its store of air|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 395,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester compels the subject to purge its entire store of air in one explosive exhalation, and thereby disrupt the subject's autonomic breathing cycle. The subject's lungs do not automatically breathe in again while the power's duration lasts. Those who choose to consciously control their breathing each round (in an attempt to regain some air) are limited only to partial actions during that round as they gasp for breath. Affected creatures can choose to take action normally, but each round they do so they risk blacking out from lack of oxygen. They must succeed at a Constitution check (DC 10) every round that passes without a breath to remain conscious. Every round that goes by without a breath, the DC increases by 1, but the DC drops back to 10 if a normal breath is taken. If a subject fails a Constitution check, it is staggered (0 hp). The following round it drops to -1 hit points and is dying, unless the duration lapses first. Failing a lapse in the power's duration, the subject dies on the third round.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=3"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Compulsion|Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One creature of Huge size or smaller"
+      },
+      {
+        "key": "DURATION",
+        "value": "(2*CASTERLEVEL) rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "You compel the subject to purge its store of air|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester compels the subject to purge its entire store of air in one explosive exhalation, and thereby disrupt the subject's autonomic breathing cycle. The subject's lungs do not automatically breathe in again while the power's duration lasts. Those who choose to consciously control their breathing each round (in an attempt to regain some air) are limited only to partial actions during that round as they gasp for breath. Affected creatures can choose to take action normally, but each round they do so they risk blacking out from lack of oxygen. They must succeed at a Constitution check (DC 10) every round that passes without a breath to remain conscious. Every round that goes by without a breath, the DC increases by 1, but the DC drops back to 10 if a normal breath is taken. If a subject fails a Constitution check, it is staggered (0 hp). The following round it drops to -1 hit points and is dying, unless the duration lapses first. Failing a lapse in the power's duration, the subject dies on the third round.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 78,
+    "record_key": "Crisis of Breath"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

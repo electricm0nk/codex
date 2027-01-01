@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Goliath Druid ~ Wild Shape",
+    "name": "Wild Shape",
+    "class": "Druid",
+    "description": "Druids' ability to wild shape into a creature of the animal type allows a goliath druid to assume only the form of a dinosaur or megafauna. She doesn't gain the ability to become an elemental or plant.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Goliath Druid ~ Wild Shape"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Goliath Druid Class Feature.Druid Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Druids' ability to wild shape into a creature of the animal type allows a goliath druid to assume only the form of a dinosaur or megafauna. She doesn't gain the ability to become an elemental or plant."
+      },
+      {
+        "key": "DESC",
+        "value": "The goliath druid can use wild shape to become a Large humanoid of the giant subtype. This functions as the alter self spell, except the goliath druid gains a +4 size bonus to Strength, a -2 penalty to Dexterity, and a +1 natural armor bonus. If the Large humanoid form she takes has rock throwing, she gains rock throwing (range 40 feet, 1d8 damage). If the form has the aquatic subtype, she gains the aquatic and amphibious subtypes.|PREMULT:2,[PREVARGTEQ:DruidLVL,6],[PREVARLT:DruidLVL,12]"
+      },
+      {
+        "key": "DESC",
+        "value": "When taking the form of a giant, the goliath druid's wild shape functions as Giant Form I.|PREMULT:2,[PREVARGTEQ:DruidLVL,12],[PREVARLT:DruidLVL,14]"
+      },
+      {
+        "key": "DESC",
+        "value": "The goliath druid can also use wild shape to change into a Huge giant. When taking the form of a giant, the goliath druid's wild shape functions as Giant Form II.|PREVARGTEQ:DruidLVL,14"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_abilities_class.lst",
+    "sha256": "c56ba23ca80b782d52b1e7dd4e5572662bbbbce990a4dc8ab19c97edcf7e3c68",
+    "line": 20,
+    "record_key": "Goliath Druid ~ Wild Shape"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

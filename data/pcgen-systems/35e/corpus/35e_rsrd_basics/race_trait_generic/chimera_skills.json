@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Chimera ~ Skills",
+    "name": "Skills",
+    "description": "A chimera's three heads give it a +2 racial bonus on Spot and Listen checks. *In areas of scrubland or brush, a chimera gains a +4 racial bonus on Hide checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chimera ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ChimeraRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "A chimera's three heads give it a +2 racial bonus on Spot and Listen checks. *In areas of scrubland or brush, a chimera gains a +4 racial bonus on Hide checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 1278,
+    "record_key": "Chimera ~ Skills"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

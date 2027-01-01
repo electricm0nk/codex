@@ -1,0 +1,233 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PEOPLE_OF_THE_STARS_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PotS",
+      "key": "Kasatha Spinal Sword",
+      "name": "Kasatha Spinal Sword",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 3.0,
+      "description": "The save DC of a nonmagical injury poison applied to a kasatha spinal sword increases by 2. Kasathas treat kasatha spinal swords as martial weapons.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Anchoring Balloon",
+      "name": "Anchoring Balloon",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Compressed Air",
+      "name": "Compressed Air",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Leg Stabilizers",
+      "name": "Leg Stabilizers",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Rations (Space/Day)",
+      "name": "Rations, Space (per day)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Traveler's Pocket Watch",
+      "name": "Traveler's Pocket Watch",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Cosmogram",
+      "name": "Cosmogram",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Tellurium)",
+      "name": "Orrery (Tellurium)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Calculating Tellurium)",
+      "name": "Orrery (Calculating Tellurium)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Standard)",
+      "name": "Orrery (Standard)",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Grand)",
+      "name": "Orrery (Grand)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Calculating Standard)",
+      "name": "Orrery (Calculating Standard)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Orrery (Calculating Grand)",
+      "name": "Orrery (Calculating Grand)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Telescope (x10)",
+      "name": "Telescope (x10)",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 12.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Telescope (x50)",
+      "name": "Telescope (x50)",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": 23.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Telescope (x250)",
+      "name": "Telescope (x250)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 44.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Astrologer's Telescope",
+      "name": "Astrologer's Telescope",
+      "category": "General",
+      "cost_gp": 54000.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Harvesting Lens",
+      "name": "Harvesting Lens",
+      "category": "General",
+      "cost_gp": 5400.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Lens of Starsight",
+      "name": "Lens of Starsight",
+      "category": "General",
+      "cost_gp": 2600.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Ointment of Void Sealing",
+      "name": "Ointment of Void Sealing",
+      "category": "General",
+      "cost_gp": 3000.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Traveler's Translator",
+      "name": "Traveler's Translator",
+      "category": "General",
+      "cost_gp": 1550.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "PotS",
+      "key": "Wayfinder of the Stars",
+      "name": "Wayfinder of the Stars",
+      "category": "General",
+      "cost_gp": 70200.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

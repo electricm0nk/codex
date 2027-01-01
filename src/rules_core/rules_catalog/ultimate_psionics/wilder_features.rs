@@ -65,10 +65,8 @@ pub fn wilder_power_points_total(level: u8, cha_mod: i16) -> Option<i16> {
     let ladder = crate::rules_core::rules_catalog::rows::<
         crate::rules_core::rules_data_package::PowerPointsBaseRow,
     >("ultimate_psionics/wilder_features/wilder_power_points_total");
-    let base = ladder
-        .iter()
-        .find(|row| row.level == level.min(20))?
-        .base_power_points;
+    // Each row is the points one level adds: PCGen sums every `BasePowerPoints` row whose level is reached.
+    let base: i16 = ladder.iter().filter(|row| row.level <= level.min(20)).map(|row| row.base_power_points).sum();
     Some(base + (cha_mod * i16::from(level)) / 2)
 }
 pub fn wilder_max_power_level(level: u8, cha_score: i16) -> Option<i16> {
@@ -127,7 +125,7 @@ mod tests {
     #[test]
     fn wilder_power_points_total_matches_psion_s_full_manifester_ladder() {
         assert_eq!(wilder_power_points_total(1, 0), Some(2));
-        assert_eq!(wilder_power_points_total(20, 0), Some(32));
+        assert_eq!(wilder_power_points_total(20, 0), Some(343));
         assert_eq!(wilder_power_points_total(0, 0), None);
     }
 

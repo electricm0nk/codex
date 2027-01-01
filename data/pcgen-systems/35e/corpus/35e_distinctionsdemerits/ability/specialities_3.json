@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:05Z",
+  "data": {
+    "key": "Dist_Specialties_3",
+    "name": "Specialities / 3",
+    "description": "are skill bonuses which apply to very limited situations... For example, an avid birdwatcher might have \"wilderness lore\" - with a +8 bonus on identifying small birds. Speciality bonuses generally range from +2 to +8, at a cost of 1-4 points, depending on how narrow the speciality is and on how useful it is. Birdwatching would only cost a point or two... Similar specialities may apply to particular spells and other effects; you're just very good with one specific, or very small group, of effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dist_Specialties_3"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Distinctions"
+      },
+      {
+        "key": "DESC",
+        "value": "are skill bonuses which apply to very limited situations... For example, an avid birdwatcher might have \"wilderness lore\" - with a +8 bonus on identifying small birds. Speciality bonuses generally range from +2 to +8, at a cost of 1-4 points, depending on how narrow the speciality is and on how useful it is. Birdwatching would only cost a point or two... Similar specialities may apply to particular spells and other effects; you're just very good with one specific, or very small group, of effects."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Write-in your Selection"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      },
+      {
+        "key": "BENEFIT",
+        "value": "See Text."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/distinctions_and_demerits/distinctionsdemerits_abilities.lst",
+    "sha256": "2b2281d1a89ef593915f82fd044eb1af804ab9cc7aff7dbe84cf692cb3b98b4a",
+    "line": 179,
+    "record_key": "Dist_Specialties_3"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

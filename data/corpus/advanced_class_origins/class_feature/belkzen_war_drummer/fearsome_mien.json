@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Belkzen War Drummer ~ Fearsome Mien",
+    "name": "Fearsome Mien",
+    "class": "Skald",
+    "description": "A war drummer adds %1 to all Intimidate and Bluff skill checks.|max(1,SkaldLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Belkzen War Drummer ~ Fearsome Mien"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Skald Class Features.BelkzenWarDrummerClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A war drummer adds %1 to all Intimidate and Bluff skill checks.|max(1,SkaldLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate,Bluff|max(1,SkaldLVL/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 323,
+    "record_key": "Belkzen War Drummer ~ Fearsome Mien"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Starting Wealth",
+    "name": "Starting Wealth",
+    "description": "Wealth Bonus %1 (Current) %2 (Starting)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Wealth"
+      },
+      {
+        "key": "TYPE",
+        "value": "StartingWealth"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "WealthBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Wealth Bonus %1 (Current) %2 (Starting)|Wealth|WealthBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wealth Roll|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Wealth|WealthBonus"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdbasicclasses"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_occupations.lst",
+    "sha256": "cdb59e072e6b59ebc80a967f97b0e1ea22dd5e3762fd554ae76e0036d6033d5e",
+    "line": 6,
+    "record_key": "Starting Wealth"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

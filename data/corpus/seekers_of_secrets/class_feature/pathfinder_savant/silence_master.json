@@ -1,0 +1,55 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "member_types": [
+      "ClassFeatures"
+    ],
+    "key": "Pathfinder Savant ~ Silence Master",
+    "name": "Silence Master",
+    "class": "Pathfinder Savant",
+    "description": "You are able to activate spell trigger, spell completion, and command word items silently, substituting a magical gesture for the necessary words. You must be able to make somatic gestures, and know how to activate the item normally. 3/day, you may also cast a spell of 6th level or lower as if using a silent metamagic rod.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pathfinder Savant ~ Silence Master"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You are able to activate spell trigger, spell completion, and command word items silently, substituting a magical gesture for the necessary words. You must be able to make somatic gestures, and know how to activate the item normally. 3/day, you may also cast a spell of 6th level or lower as if using a silent metamagic rod."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Pathfinder Savant ~ Silence Master Metamagic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.60"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_abilities_class.lst",
+    "sha256": "d90675e84213530db91416393815972a2a7aa60969584556b43add8202431fcc",
+    "line": 33,
+    "record_key": "Pathfinder Savant ~ Silence Master"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

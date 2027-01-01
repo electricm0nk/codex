@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Ice Mephit ~ Fast Healing",
+    "name": "Fast Healing",
+    "description": "An ice mephit heals only if it is touching a piece of ice of at least Tiny size or if the ambient temperature is 32?F. or below.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ice Mephit ~ Fast Healing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ice MephitRaceTrait.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "An ice mephit heals only if it is touching a piece of ice of at least Tiny size or if the ambient temperature is 32?F. or below."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2079,
+    "record_key": "Ice Mephit ~ Fast Healing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

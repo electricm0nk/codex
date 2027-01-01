@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Dragon Magic ~ Wyrmfoe",
+    "name": "Dragon Magic",
+    "description": "(-%1 metamagic or +%2 casterlevel)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragon Magic ~ Wyrmfoe"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonMagicProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (-%1 metamagic or +%2 casterlevel)|DragonMagicProgression|DragonMagicProgression"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragons_ability_class.lst",
+    "sha256": "acece36a1296ca37b6763e48a7d3a7b5fc09512f3a6c40f665e1bf7ac1b91763",
+    "line": 43,
+    "record_key": "Dragon Magic ~ Wyrmfoe"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

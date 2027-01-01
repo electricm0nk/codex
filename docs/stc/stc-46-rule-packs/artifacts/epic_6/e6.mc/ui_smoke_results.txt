@@ -1,0 +1,31 @@
+## run 1: the 5 pack rows (local, tree d4face9b3e plus evidence files)
+PASS  settings-tab-packs-add-example-pack-from-file
+PASS  landing-lists-pack-added-in-settings
+PASS  pack-build-example-character-through-every-step
+PASS  pack-sheet-tab-shows-example-character-rows-and-parts
+PASS  landing-drops-pack-removed-in-settings
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+5/5 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 5 rows)
+## run 2: 10 rows that load and print each of the three systems, in one app session, the third system's open row before the Pathfinder print rows
+PASS  landing-render
+PASS  landing-ruleset-chips
+PASS  create-starfinder-soldier
+PASS  open-<third system>-seed-solo
+FAIL  sheet-print-dialog-opens  -- target not found: 'Aldric Ironhand (no element named 'Aldric Ironhand')' at row step 2/7 (click "Aldric Ironhand")
+FAIL  sheet-print-save-pdf  -- marker not found on screen: 'Saved /tmp/codex-ui-smoke-print-aldric.pdf ('
+PASS  sheet-print-starfinder-dialog-opens
+PASS  sheet-print-starfinder-four-boxes
+PASS  sheet-print-<third system>-save-pdf
+PASS  sheet-print-restore-pathfinder
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+8/10 green, 2 red, 0 blocked, 0 manual, 0 not-run (M = 10 rows)
+## run 3: the 2 red rows alone, fresh app
+PASS  sheet-print-dialog-opens
+FAIL  sheet-print-save-pdf  -- marker not found on screen: 'Saved /tmp/codex-ui-smoke-print-aldric.pdf ('
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+1/2 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows)
+## run 4: the same 2 rows with CODEX_REPO_ROOT set to the tree
+PASS  sheet-print-dialog-opens
+PASS  sheet-print-save-pdf
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+2/2 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 2 rows)

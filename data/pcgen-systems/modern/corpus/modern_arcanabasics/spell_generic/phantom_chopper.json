@@ -1,0 +1,156 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Phantom Chopper",
+    "name": "Phantom Chopper",
+    "description": "Conjures a quasi-real motorcycle that seats one creature.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One quasi-real motorcycle"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      }
+    ],
+    "mods": [
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 111,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "Conjures a quasi-real motorcycle that seats one creature.|!PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      },
+      {
+        "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+        "line": 173,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "You conjure a quasi-real motorcycle. The motorcycle can be ridden only by you or the one person for whom you specifically create the cycle. A phantom chopper looks like a heavily customized motorcycle of indeterminate make and model. It has realistic-looking license plates, and you decide what the license plate says when you cast the spell. The phantom chopper has a Defense of 10, hardness of 5, and 20 hit points +1 hit point per caster level. If it loses all its hit points, the phantom chopper disappears. A phantom chopper has a top speed of 40 feet per caster level, an initiative modifier of +0, and a maneuver modifier of +1. The phantom choppers gains certain powers according to caster level. A motorcycle's abilities include those of motorcycles of lower caster levels. 7th Level: The motorcycle can ride over sandy, muddy, or even swampy ground without difficulty or decrease in speed. 8th Level: The motorcycle can ride over water as if it were firm, dry ground. 9th Level: The motorcycle can ride in the air as if it were firm land, so chasms and the like can be crossed without benefit of a bridge. The phantom chopper cannot take off and fly. It can only ride horizontally across the air. After 1 round in the air, the motorcycle falls.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Arcane"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Mage,Techno Mage=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Creation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "0 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One quasi-real motorcycle"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "Conjures a quasi-real motorcycle that seats one creature.|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "You conjure a quasi-real motorcycle. The motorcycle can be ridden only by you or the one person for whom you specifically create the cycle. A phantom chopper looks like a heavily customized motorcycle of indeterminate make and model. It has realistic-looking license plates, and you decide what the license plate says when you cast the spell. The phantom chopper has a Defense of 10, hardness of 5, and 20 hit points +1 hit point per caster level. If it loses all its hit points, the phantom chopper disappears. A phantom chopper has a top speed of 40 feet per caster level, an initiative modifier of +0, and a maneuver modifier of +1. The phantom choppers gains certain powers according to caster level. A motorcycle's abilities include those of motorcycles of lower caster levels. 7th Level: The motorcycle can ride over sandy, muddy, or even swampy ground without difficulty or decrease in speed. 8th Level: The motorcycle can ride over water as if it were firm, dry ground. 9th Level: The motorcycle can ride in the air as if it were firm land, so chasms and the like can be crossed without benefit of a bridge. The phantom chopper cannot take off and fly. It can only ride horizontally across the air. After 1 round in the air, the motorcycle falls.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_spells.lst",
+    "sha256": "6da7840976d79a5d33ec3dc062ad67c46e55fa3861e685c59abe0f4cf5f22075",
+    "line": 34,
+    "record_key": "Phantom Chopper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

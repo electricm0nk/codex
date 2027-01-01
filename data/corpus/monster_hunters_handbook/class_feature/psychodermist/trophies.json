@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T01:31:58Z",
+  "data": {
+    "key": "Psychodermist ~ Trophies",
+    "name": "Trophies",
+    "class": "Psychodermist",
+    "description": "A psychodermist learns how to siphon power from pieces of creatures he has slain. The psychodermist gains Harvest Parts as a bonus feat, and he can select one monster part per implement school he knows to become a permanently preserved trophy so long as it remains in his possession. Each trophy functions as the psychodermist's implement for its associated implement school. A trophy that fits multiple implement categories, such as a hand with clawed fingers, can function for only one implement school at a time. A trophy can be integrated into another item, such as an ornament or a magic item, but otherwise does not take up a magic item slot, even when worn. A psychodermist can replace trophies with new ones harvested from slain foes, although doing so causes the old trophies to rot at their normal rate. In order to craft a trophy, the psychodermist must have been present during the creature's death. This ability alters implements.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychodermist ~ Trophies"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occultist Class Feature.PsychodermistClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "DESC",
+        "value": "A psychodermist learns how to siphon power from pieces of creatures he has slain. The psychodermist gains Harvest Parts as a bonus feat, and he can select one monster part per implement school he knows to become a permanently preserved trophy so long as it remains in his possession. Each trophy functions as the psychodermist's implement for its associated implement school. A trophy that fits multiple implement categories, such as a hand with clawed fingers, can function for only one implement school at a time. A trophy can be integrated into another item, such as an ornament or a magic item, but otherwise does not take up a magic item slot, even when worn. A psychodermist can replace trophies with new ones harvested from slain foes, although doing so causes the old trophies to rot at their normal rate. In order to craft a trophy, the psychodermist must have been present during the creature's death. This ability alters implements."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Harvest Parts"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_hunters_handbook/support/mhh_abilities_class_oa.lst",
+    "sha256": "0e6d6f3f80b090f5bc09c021604390270bc2c5daea648c769f8f936fbd6525bb",
+    "line": 10,
+    "record_key": "Psychodermist ~ Trophies"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

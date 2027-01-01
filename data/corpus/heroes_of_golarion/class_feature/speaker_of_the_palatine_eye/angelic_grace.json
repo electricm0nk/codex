@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Speaker of the Palatine Eye ~ Angelic Grace",
+    "name": "Angelic Grace",
+    "class": "Bard",
+    "description": "Members of the Order of the Palatine Eye carry themselves with the austerity and import their heavenly aspirations demand. A speaker of the Palatine Eye does not have Acrobatics or Escape Artist as class skills, but he gains Celestial as a bonus language. This does not count toward the number of languages he is otherwise able to learn. This alters the bardâ€™s class skills.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Speaker of the Palatine Eye ~ Angelic Grace"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Members of the Order of the Palatine Eye carry themselves with the austerity and import their heavenly aspirations demand. A speaker of the Palatine Eye does not have Acrobatics or Escape Artist as class skills, but he gains Celestial as a bonus language. This does not count toward the number of languages he is otherwise able to learn."
+      },
+      {
+        "key": "DESC",
+        "value": "This alters the bardâ€™s class skills.|!PREABILITY:1,CATEGORY=Archetype,Bard Archetype ~ Speaker of the Palatine Eye"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Celestial"
+      },
+      {
+        "key": "CSKILL",
+        "value": ".CLEAR.Acrobatics|.CLEAR.Escape Artist"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_abilities_class.lst",
+    "sha256": "dd1cf1089516e3f51a57c06da70954c3cf2a4c255ab95ce00245c90d81d0aeac",
+    "line": 24,
+    "record_key": "Speaker of the Palatine Eye ~ Angelic Grace"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,59 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 75.0,
+    "description": "Lighting the fuse is a move action; 1d3 rounds later, the grenade explodes, spewing sparks and gases that fill a 10-foot-radius area. Creatures in the area are dazzled and take a -2 penalty on saving throws against illusion (pattern) spells for 3 rounds (DC 15 Will negates).",
+    "key": "Chroma Grenade",
+    "name": "Chroma Grenade",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable.Weapon.Ranged.Thrown.Splash"
+      },
+      {
+        "key": "COST",
+        "value": "75"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lighting the fuse is a move action; 1d3 rounds later, the grenade explodes, spewing sparks and gases that fill a 10-foot-radius area. Creatures in the area are dazzled and take a -2 penalty on saving throws against illusion (pattern) spells for 3 rounds (DC 15 Will negates)."
+      }
+    ],
+    "weight_lbs": 2.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_equip_general.lst",
+    "record_key": "Chroma Grenade",
+    "sha256": "1fae8990756128b00a8e58eb17467dd9401dd6661c23350c2d07025d6ff35f34"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

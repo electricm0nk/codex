@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Blunt Blade",
+    "category": "Blood Hex",
+    "name": "Blunt Blade",
+    "description": "With a single curse, you make your rival less fearsome in combat. As a standard action, you can curse the accuracy of an enemy you have dealt damage to in the last minute. The target must succeed at a Fortitude save (DC) or it automatically fails to confirm all critical threats. This effect lasts for 1 round. You can target a creature with the same blood hex at most once every 24 hours, whether it is affected by the blood hex or not. You can use blood hexes per day. You can use the same blood hex multiple times, as long as you don't exceed your total uses of blood hexes for the day. [Special] If a shaman or witch uses this blood hex, the target is unable to deal precision damage or sneak attack damage for the hex's duration. A shaman or witch can use blood hexes an unlimited number of times per day, but still cannot target the same creature with the same blood hex more than once every 24 hours. This hex can be extended normally using the cackle hex or the chant hex.",
+    "prerequisites": [
+      "PRETOTALAB:6",
+      "PREVARGTEQ:PreStatScore_INT,13",
+      "PRESKILL:1,Use Magic Device=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 13,
+    "record_key": "Blunt Blade"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

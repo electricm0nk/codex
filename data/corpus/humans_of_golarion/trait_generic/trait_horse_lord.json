@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:03:03Z",
+  "data": {
+    "key": "Trait ~ Horse Lord",
+    "name": "Horse Lord (Keleshite)",
+    "description": "You grew up racing along the plains of Paresh, hoping to one day compete in the Histaqen. You gain a +2 trait bonus on Handle Animal checks, and a +1 trait bonus on Ride checks. This trait applies only to horses.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Horse Lord"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Human Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Horse Lord],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You grew up racing along the plains of Paresh, hoping to one day compete in the Histaqen. You gain a +2 trait bonus on Handle Animal checks, and a +1 trait bonus on Ride checks. This trait applies only to horses."
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Handle Animal=Horse|2|TYPE=Trait"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Ride=Horse|1|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_abilities.lst",
+    "sha256": "607f81e30d5d54cea006212c8bfb1562a720c82cf20bdf37e15f4b854b21671e",
+    "line": 14,
+    "record_key": "Trait ~ Horse Lord"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T12:44:46Z",
+  "data": {
+    "key": "Subtle Poisoner",
+    "category": "General",
+    "name": "Subtle Poisoner",
+    "description": "You have mastered the art of stealthily and quickly preparing a poisoned weapon. Whenever you draw a weapon, you can apply poison to the weapon as part of the same action. To do so, you must already have the poison in hand and must succeed at a DC 20 Sleight of Hand check.",
+    "prerequisites": [
+      "PRESKILL:1,Slight of Hand=5",
+      "PRETEXT:Slight of Hand 9 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_feats.lst",
+    "sha256": "5e4af5b4894781559e38893e404f8d6edc1312891de3fc110e18106496b74077",
+    "line": 14,
+    "record_key": "Subtle Poisoner"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

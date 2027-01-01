@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Medium ~ Shared Subconscious",
+    "name": "Shared Subconscious",
+    "class": "Witch",
+    "description": "A medium can temporarily link her subconscious to that of an undead creature in order to gain preternatural knowledge. As long as the medium is within 100 feet of an intelligent undead creature, as a swift action she can target said creature and attempt any trained Knowledge check. If the target has ranks in the same Knowledge skill, it also attempts the Knowledge check (if it doesn't have ranks, this effect fails). If the target's result is higher than the medium's, the medium may choose to use the undead creature's Knowledge result instead of her own, learning any information the undead creature has about the subject in question. This ability does not allow a medium to attempt a previously failed Knowledge check again.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium ~ Shared Subconscious"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A medium can temporarily link her subconscious to that of an undead creature in order to gain preternatural knowledge. As long as the medium is within 100 feet of an intelligent undead creature, as a swift action she can target said creature and attempt any trained Knowledge check. If the target has ranks in the same Knowledge skill, it also attempts the Knowledge check (if it doesn't have ranks, this effect fails). If the target's result is higher than the medium's, the medium may choose to use the undead creature's Knowledge result instead of her own, learning any information the undead creature has about the subject in question. This ability does not allow a medium to attempt a previously failed Knowledge check again."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 69,
+    "record_key": "Medium ~ Shared Subconscious"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

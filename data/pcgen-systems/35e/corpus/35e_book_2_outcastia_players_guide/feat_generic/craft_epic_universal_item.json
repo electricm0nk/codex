@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Craft Epic Universal Item",
+    "name": "Craft Epic Universal Item",
+    "description": "The character can craft universal items that exceed the normal limits for such items.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Epic.Item Creation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Craft Universal Item"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Knowledge (Psionics)=26,Psicraft=26"
+      },
+      {
+        "key": "DESC",
+        "value": "The character can craft universal items that exceed the normal limits for such items."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.165"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_feats_epic.lst",
+    "sha256": "d3935ef7809d5bed5ee0314fde1292a7e8e4414e6cafb446e20287799a9d3e9a",
+    "line": 11,
+    "record_key": "Craft Epic Universal Item"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

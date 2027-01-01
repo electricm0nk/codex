@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Octopus Style",
+    "category": "Combat",
+    "name": "Octopus Style",
+    "description": "You anticipate the attacks of more than one enemy at once. As a move action when using this style, you can select up to creatures you are aware of. You can't be flanked by the selected creatures until the start of your next turn.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Dodge,Improved Unarmed Strike",
+      "PRETEXT:Dex 13",
+      "PREVARGTEQ:PreStatScore_Dex,13",
+      "PRESKILL:2,Acrobatics=1,Perception=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 28,
+    "record_key": "Octopus Style"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

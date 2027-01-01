@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Wildlander ~ Slippery Mind",
+    "name": "Slippery Mind",
+    "description": "The wildlander knows that to be ensnared by the dark god's magic is to die, and her force of will and survival instinct allow her to avoid such situations.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wildlander ~ Slippery Mind"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_Wildlander"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ClassFeatures.Wildlander.WildlanderTrait"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wildlander ~ Hunted by the Shadow"
+      },
+      {
+        "key": "DESC",
+        "value": "The wildlander knows that to be ensnared by the dark god's magic is to die, and her force of will and survival instinct allow her to avoid such situations."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "91"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 116,
+    "record_key": "Wildlander ~ Slippery Mind"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

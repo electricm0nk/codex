@@ -400,6 +400,10 @@ pub struct SheetRow {
     pub label: String,
     pub values: Vec<String>,
     pub notes: Vec<String>,
+    /// The player's own Markdown text under the line (the Biography, the Notes, a campaign's
+    /// description), as the lines it prints. Empty: none, left out of the sheet's JSON.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub markdown: Vec<crate::print::blocks::markdown::MarkdownLine>,
     /// What kind of line it is, for a look that prints its kinds apart (SD-40 E3.1: `class`, a held
     /// class's line; `budget`, the feat budget; an Actions line's kind as its table prints it). Empty:
     /// a plain row, left out of the sheet's JSON.
@@ -414,7 +418,13 @@ pub struct SheetRow {
 
 impl SheetRow {
     pub fn new(label: impl Into<String>, values: impl IntoIterator<Item = String>) -> Self {
-        Self { label: label.into(), values: values.into_iter().collect(), notes: Vec::new(), kind: "", derivation: None }
+        Self { label: label.into(), values: values.into_iter().collect(), notes: Vec::new(), markdown: Vec::new(), kind: "", derivation: None }
+    }
+
+    /// The same line, with the Markdown `text` printed under it.
+    pub fn with_markdown(mut self, text: &str) -> Self {
+        self.markdown.extend(crate::print::blocks::markdown::markdown_lines(text));
+        self
     }
 
     /// The same line, with `notes` printed under it.

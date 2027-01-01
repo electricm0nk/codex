@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Reincarnation ~ Half-Orc",
+    "name": "Half-Orc",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Reincarnation ~ Half-Orc"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Half-Orc"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT,CHA|-2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReincarnateRaceMove|30"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Orc Race Trait|AUTOMATIC|Half-Orc ~ Darkvision"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Half-Orc Race Trait|AUTOMATIC|Half-Orc ~ Orc Blood"
+      },
+      {
+        "key": "TYPE",
+        "value": "Reincarnation"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 855,
+    "record_key": "Reincarnation ~ Half-Orc"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

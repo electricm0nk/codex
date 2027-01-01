@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:37Z",
+  "data": {
+    "key": "hiddensolomonbrotherhood",
+    "name": "Knightly Order",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "hiddensolomonbrotherhood"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BrotherhoodSolomonSecretEnlightenment|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrotherhoodSolomonSecretEnlightenment|var(\"CL=Monk\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrotherhoodSolomonSecretEnlightenment|WIS"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Concentration|Diplomacy|Knowledge (arcana)|Knowledge (arcana)|Profession (Soldier)|Ride"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/question_of_loyalty/questionloyalty_abilities.lst",
+    "sha256": "ce9d08a2c45667a70fbc4ad7768edb3fc56d0fcf8971fca294234ea44a96e36e",
+    "line": 9,
+    "record_key": "hiddensolomonbrotherhood"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

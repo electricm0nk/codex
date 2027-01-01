@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 11000.0,
+    "description": "Immunity to magical effects that detect lies; +2 on Will saves vs. magic that would compel wearer to tell the truth, +5 bonus on Bluff checks made to deceive (but not create a diversion or feint).",
+    "key": "Beguiling Bangles",
+    "name": "Beguiling Bangles",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SITUATION",
+          "Bluff=Lie",
+          "5"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Amulet"
+      },
+      {
+        "key": "COST",
+        "value": "11000"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.58"
+      },
+      {
+        "key": "SPROP",
+        "value": "Immunity to magical effects that detect lies; +2 on Will saves vs. magic that would compel wearer to tell the truth, +5 bonus on Bluff checks made to deceive (but not create a diversion or feint)."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 24,
+    "path": "pathfinder/paizo/campaign_setting/faction_guide/pcfg_equip_general.lst",
+    "record_key": "Beguiling Bangles",
+    "sha256": "5bfb0c4810dda96ca975c5c4a5698c783101b2cbf1c8e2fa96ea091b0b90013e"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

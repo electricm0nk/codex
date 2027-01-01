@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:45:42Z",
+  "data": {
+    "key": "Guardian Spirit ~ Spell-Like Abilities",
+    "name": "Spell-Like Abilities",
+    "description": "A guardian spirit's caster level for its spell-like abilities is equal to its Challenge Rating + 1, or to the base creature's caster level, whichever is higher. It can cast guidance at will. For every spell level of the conjuration spell used to call or summon it (such as planar ally, planar binding, or summon monster if the summoner has the Summon Guardian Spirit feat), the guardian spirit gains access to one additional spell-like ability of the ward's choice from the following list:&nl;Spell Level 3: Chill touch, ill omenAPG, protection from chaos/ evil/good/law (choose one; its alignment descriptor must oppose the guardian spirit's alignment).&nl;Spell Level 4: Call lightning, detect thoughts, invisibility.&nl;Spell Level 5: Cure serious wounds, dispel magic, shout.&nl;Spell Level 6: Call lightning storm, death ward, freedom of movement.&nl;Spell Level 7: Break enchantment, breath of life, contagious flameAPG.&nl;Spell Level 8: Cloak of dreamsAPG, greater heroism, sunbeam.&nl;Spell Level 9: Greater shout, power word blind, regenerate.&nl;Each chosen spell-like ability is available once per day.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Guardian Spirit 03"
+      },
+      {
+        "key": "KEY",
+        "value": "Guardian Spirit ~ Spell-Like Abilities"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A guardian spirit's caster level for its spell-like abilities is equal to its Challenge Rating + 1, or to the base creature's caster level, whichever is higher. It can cast guidance at will. For every spell level of the conjuration spell used to call or summon it (such as planar ally, planar binding, or summon monster if the summoner has the Summon Guardian Spirit feat), the guardian spirit gains access to one additional spell-like ability of the ward's choice from the following list:&nl;Spell Level 3: Chill touch, ill omenAPG, protection from chaos/ evil/good/law (choose one; its alignment descriptor must oppose the guardian spirit's alignment).&nl;Spell Level 4: Call lightning, detect thoughts, invisibility.&nl;Spell Level 5: Cure serious wounds, dispel magic, shout.&nl;Spell Level 6: Call lightning storm, death ward, freedom of movement.&nl;Spell Level 7: Break enchantment, breath of life, contagious flameAPG.&nl;Spell Level 8: Cloak of dreamsAPG, greater heroism, sunbeam.&nl;Spell Level 9: Greater shout, power word blind, regenerate.&nl;Each chosen spell-like ability is available once per day."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/monster_summoners_handbook/msh_abilities.lst",
+    "sha256": "b26069be94fd180b83ca234c629b709000d74e24f26bc6727f453a667f71586c",
+    "line": 28,
+    "record_key": "Guardian Spirit ~ Spell-Like Abilities"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

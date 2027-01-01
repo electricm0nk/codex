@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Portable Cover ~ Soldier",
+    "name": "Portable Cover",
+    "description": "(1/%1 cover)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Portable Cover ~ Soldier"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PortableCover|0"
+      },
+      {
+        "key": "DESC",
+        "value": " (1/%1 cover)|PortableCover"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_abilities_class.lst",
+    "sha256": "9a1726b10ad96717eb28eb3f26558efbeaa20163a371898b2802537e7e000d11",
+    "line": 38,
+    "record_key": "Portable Cover ~ Soldier"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

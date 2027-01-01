@@ -1,0 +1,152 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)",
+    "name": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)",
+    "class": null,
+    "description": "These professional killers are trained and used almost exclusively by the various Sczarni crime families. Streetwise and ruthless, they operate independently, often making their talents available to the highest bidder. Though a few unscrupulous Sczarni executioners exploit this arrangement and force families to pay higher rates for their services, most of these assassins follow a strict personal code and maintain absolute transparency with their employers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SlayerArchetype"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LE,NE,CE"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Slayer=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_ClassSkills=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_StudiedTarget=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_Talent4=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_SwiftTracker=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_Talent10=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_Quarry=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)_ImprovedQuarry=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "These professional killers are trained and used almost exclusively by the various Sczarni crime families. Streetwise and ruthless, they operate independently, often making their talents available to the highest bidder. Though a few unscrupulous Sczarni executioners exploit this arrangement and force families to pay higher rates for their services, most of these assassins follow a strict personal code and maintain absolute transparency with their employers."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355) ~ Class Skills|PRECLASS:1,Slayer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355) ~ Focused Killer|PRECLASS:1,Slayer=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355) ~ Painful Strike|PRECLASS:1,Slayer=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355) ~ Assassinate|PRECLASS:1,Slayer=10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355) ~ Swift Death|PRECLASS:1,Slayer=14"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_StudiedTarget|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Talent4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Talent10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_Quarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_Archetype_ImprovedQuarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_ClassSkills|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Talent4|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_SwiftTracker|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Talent10|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_Quarry|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Slayer_CF_ImprovedQuarry|true"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "!PRECHARACTERTYPE",
+        "value": "1,PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 355,
+    "record_key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_355)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_abilities_class.lst:355"
+  }
+}

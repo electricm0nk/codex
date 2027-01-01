@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Control Junction",
+    "name": "Control Junction",
+    "description": "You have learned to link your psychokinetic and telekinetic powers together to create a union of strength and grace. This provides you with unusual control over your psionic attacks",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "MentalPsion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Psychokinetic Mastery,Telekinetic Mastery"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Mentalist=1"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "You have learned to link your psychokinetic and telekinetic powers together to create a union of strength and grace. This provides you with unusual control over your psionic attacks"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Psychokinetic,TYPE.Telekinetic|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=TYPE.Psionic|TOHIT|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 23,
+    "record_key": "Control Junction"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

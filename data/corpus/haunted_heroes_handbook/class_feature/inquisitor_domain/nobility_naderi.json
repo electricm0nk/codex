@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Inquisitor Domain ~ Nobility ~ Naderi",
+    "name": "Nobility (Naderi)",
+    "class": "Inquisitor Domain",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inquisitor Domain ~ Nobility ~ Naderi"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InquisitorDomain"
+      },
+      {
+        "key": "PREDEITY",
+        "value": "1,Naderi"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Inquisitor Domain ~ Nobility ~ Naderi],[PREVARLT:NobilityDomain,1]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:BypassInquisititorDomain,1],[PREVARGTEQ:InquisitorDomainNobility,1]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainNobilityTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NobilityDomain|0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Nobility Domain ~ Inspiring Word"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Romance Beyond Death|PREVARGTEQ:DomainNobilityLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityDC|10+(DomainNobilityLVL/2)+CHA|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainNobilityTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NobilityDomain|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 38,
+    "record_key": "Inquisitor Domain ~ Nobility ~ Naderi"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

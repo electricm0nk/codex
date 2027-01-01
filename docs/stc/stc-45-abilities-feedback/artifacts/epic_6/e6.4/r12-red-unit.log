@@ -1,0 +1,23 @@
+run_tests.sh: running here (test-01 held, test-02 held)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/apps/desktop/src-tauri)
+    Finished `test` profile [optimized] target(s) in 1m 02s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/codex_desktop-346c12b7d701f02b)
+
+running 1 test
+test sf_creation::tests::a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced ... FAILED
+
+failures:
+
+---- sf_creation::tests::a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced stdout ----
+
+thread 'sf_creation::tests::a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced' (2023055) panicked at src/sf_creation.rs:1119:84:
+the human's bonus-language slot
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    sf_creation::tests::a_races_bonus_languages_are_picked_and_changed_with_their_count_and_tag_enforced
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1548 filtered out; finished in 0.53s
+
+error: test failed, to rerun pass `--bin codex-desktop`

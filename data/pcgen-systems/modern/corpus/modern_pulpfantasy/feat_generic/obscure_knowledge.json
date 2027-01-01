@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:58:56Z",
+  "data": {
+    "key": "Obscure Knowledge",
+    "name": "Obscure Knowledge",
+    "description": "You know and remember unusual bits of knowledge on a wide variety of topics. Your command of trivia sometimes comes in handy when other sources of information fail",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Smart.Explorer"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Gather Information=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You know and remember unusual bits of knowledge on a wide variety of topics. Your command of trivia sometimes comes in handy when other sources of information fail"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.55"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/battlefield_press/pulp_fantasy/pulp_fantasy_rpg/pulpfantasy_feats.lst",
+    "sha256": "1b32cb0f9c50653c3ad96e273c8e1589198ea4b0ddbdaadbe2c16a38c75c5485",
+    "line": 75,
+    "record_key": "Obscure Knowledge"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

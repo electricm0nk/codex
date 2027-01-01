@@ -428,7 +428,7 @@ assertEqual(
 assertEqual(
   describeAdoptedRaceGrants(adoptedRaceOption({ key: 'Adopted Race ~ Rougarou', name: 'Rougarou', adoptedRace: 'Rougarou', grants: [] })),
   'No ingested Trait pool for Rougarou — this selector offers nothing to pick from today.',
-  "Rougarou's genuinely empty pool (SD-34 wave 33 lane B receipt: the sole honest zero among the 21 real selectors)",
+  "Rougarou's genuinely empty pool (lane B receipt: the sole honest zero among the 21 real selectors)",
 );
 assertEqual(
   describeAdoptedRaceGrants(adoptedRaceOption({ malformedChooseToken: true, grants: [] })),

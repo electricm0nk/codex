@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:21Z",
+  "data": {
+    "key": "Calaam",
+    "name": "Calaam",
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Endings,Good,Law|PREALIGN:LG,LN,NG"
+      },
+      {
+        "key": "DESC",
+        "value": "Lord of Endings, Gatekeeper of the Netherworld"
+      },
+      {
+        "key": "FACT",
+        "value": "Symbol|A person inside of an angel"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Penumbra"
+      },
+      {
+        "key": "DEITYWEAP",
+        "value": "Club|Handaxe|Hammer (Light)|Pick|Scythe|Net"
+      },
+      {
+        "key": "ALIGN",
+        "value": "LG"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ],
+    "description": "Lord of Endings, Gatekeeper of the Netherworld"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/atlas_games/penumbra/touched_by_the_gods/touchedgodsdeities.lst",
+    "sha256": "cdcc35a964dd6c2baba282c7c8e20bb3ea07ac4711506836b93e4724a730608e",
+    "line": 6,
+    "record_key": "Calaam"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

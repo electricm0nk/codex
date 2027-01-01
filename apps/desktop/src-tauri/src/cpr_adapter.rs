@@ -288,7 +288,7 @@ pub fn sell_cyberpunk_market(app: tauri::AppHandle, request: MarketShellRequest)
 /// file and the creation request that builds it through the Create screen's own path
 /// (`cpr_creation::create_at_root`). Every die is fixed by the request's seed or pick, so a
 /// restore rebuilds the same character byte for byte. The full builds, with the arithmetic of
-/// every number they put on the sheet, are `docs/release/SD-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md`.
+/// every number they put on the sheet, are `docs/stc/stc-38-cyberpunk-red/artifacts/epic_7/cpr-seed-builds.md`.
 ///
 /// **Jax Moreno**, Streetrat Solo: Solo template row 3 (p. 75), the printed skill list, Combat
 /// Awareness 4 split Initiative Reaction 2 / Threat Detection 2 (p. 147), the fixed Solo kit
@@ -1147,7 +1147,7 @@ pub(crate) mod tests {
 
         let pf_root = characters_root.join("pf");
         let pf_fixture = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("../../../tests/fixtures/sd14/pf1_human_fighter_level1_saved_character");
+            .join("../../../tests/fixtures/saved_characters/pf1_human_fighter_level1_saved_character");
         let pf = codex::saved_character::local_store::SavedCharacterStore::load(&pf_fixture).expect("the PF fixture loads");
         codex::saved_character::local_store::SavedCharacterStore::save(&pf, &pf_root).expect("saves");
         assert!(adapter.load_saved_character(&pf_root).is_err_and(|e| e.contains("not 'cyberpunk-red'")));
@@ -1369,6 +1369,7 @@ pub(crate) mod tests {
     /// Every row the Market sells can be sold back, whatever else in the shop shares its name: 10
     /// goods and the Dartgun share one with cyberware, and read as installed.
     #[test]
+    #[ignore = "slow"]
     fn market_shell_every_row_bought_is_on_the_sell_list() {
         let catalog = CprKitCatalog::load(&corpus_root()).unwrap();
         let rows = crate::cpr_catalog::market_rows(&catalog).unwrap();

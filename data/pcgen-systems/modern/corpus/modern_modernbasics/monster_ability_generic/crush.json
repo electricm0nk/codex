@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Crush",
+    "name": "Crush",
+    "description": "Crush %1d%2+%3 (Ex) (Ref save DC %4)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Crush %1d%2+%3 (Ex) (Ref save DC %4)|CrushDice|CrushDamageDie|CrushBonusDamage|CrushDC"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDamageDie|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushBonusDamage|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CrushDC|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 401,
+    "record_key": "Crush"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

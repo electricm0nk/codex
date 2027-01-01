@@ -9,7 +9,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (trait_inner_sea_races_isr_abilities_lst_80)"
       },
       {
         "key": "NAMEISPI",
@@ -25,11 +25,11 @@
       },
       {
         "key": "PREABILITY",
-        "value": "[redacted PI]"
+        "value": "1,CATEGORY=TYPE.codex_named_unit_term_pi_blacklist_pi_screening_rs_31Ethnicity"
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RaceTrait],[PREABILITY:1,CATEGORY=Special Ability,Codex-Named Unit (trait_inner_sea_races_isr_abilities_lst_80)]"
       },
       {
         "key": "DESC",

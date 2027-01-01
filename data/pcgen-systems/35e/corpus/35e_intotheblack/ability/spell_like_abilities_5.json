@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Spell-like Abilities ~ Orvender",
+    "name": "Spell Like Abilities",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell-like Abilities ~ Orvender"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=7|Meld into Stone|Spike Stones|Stone Shape"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_abilities.lst",
+    "sha256": "6bb23eb887cfa1e442a8f5787c65e6a401a503dad318a2cc713f1dd110ad0a7e",
+    "line": 89,
+    "record_key": "Spell-like Abilities ~ Orvender"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

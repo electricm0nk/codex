@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "All-Consuming Swing",
+    "category": "Combat",
+    "name": "All-Consuming Swing",
+    "description": "You deliver unchecked destruction when you stand against multiple foes, sometimes to your own detriment. Whenever you use Cleave or Great Cleave, you can apply the additional damage you would gain from Vital Strike, Improved Vital Strike, or Greater Vital Strike to the initial target of your attack. When you do so, the strain on your body causes you to take an amount of damage equal to the extra damage dealt by your Vital Strike feat. This self-inflicted damage is not reduced by damage reduction.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Power Attack,Cleave,Vital Strike",
+      "PRETOTALAB:8",
+      "PREVARGTEQ:PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/harrow_handbook/hh_feats.lst",
+    "sha256": "da55454ebfd59e3998bb4713064b52b26dc080aab9d73754daaca36ac30268d6",
+    "line": 7,
+    "record_key": "All-Consuming Swing"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

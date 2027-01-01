@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "You summon a light horse or a pony (your choice) to serve you as a mount.",
     "key": "Wand of Mount",
-    "name": "Wand",
+    "name": "Wand of Mount",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

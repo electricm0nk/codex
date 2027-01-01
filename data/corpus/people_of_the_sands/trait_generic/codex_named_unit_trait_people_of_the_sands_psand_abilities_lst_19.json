@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:44Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_19)",
+    "name": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_19)",
+    "description": "Gain a +1 bonus on Appraise and Knowledge (history) checks made to examine ruined buildings more than 1,000 years old and objects found in them. If such an item is magical, gain a +1 bonus on Spellcraft checks to identify its properties and Use Magical Device checks to activate it.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.RaceTrait.Human Race Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREFACT:1,TEMPLATES,IsHuman=true],[PREABILITY:1,CATEGORY=Special Ability,Adoptive Race ~ Human]"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Gain a +1 bonus on Appraise and Knowledge (history) checks made to examine ruined buildings more than 1,000 years old and objects found in them. If such an item is magical, gain a +1 bonus on Spellcraft checks to identify its properties and Use Magical Device checks to activate it."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_abilities.lst",
+    "sha256": "50cbba18dffb66d208142aece1ad42ac23cee1670e1f7b3f64fcf803792cdfbf",
+    "line": 19,
+    "record_key": "Codex-Named Unit (trait_people_of_the_sands_psand_abilities_lst_19)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_sands:psand_abilities.lst:19"
+  }
+}

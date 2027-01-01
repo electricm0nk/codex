@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Hide",
+    "name": "Hide",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Hide",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "In Dark Areas|Against a minion of the Shadow|Tall Grass or Heavy Undergrowth|while attempting to reach a target|In natural settings"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-2|PRERACE:1,Human%"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-4|PRERACE:1,Elf%,Halfling%"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-8|PRERACE:1,Dwarf%,Dworg,Orc%"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-4|PREEQUIPPRIMARY:1,TYPE=Weapon|!PREEQUIPPRIMARY:1,TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-4|PREEQUIPSECONDARY:1,TYPE=Weapon|!PREEQUIPSECONDARY:1,TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-10|PREEQUIPTWOWEAPON:1,TYPE=Weapon|!PREEQUIPTWOWEAPON:1,TYPE=Natural"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|-10|PREEQUIPBOTH:1,TYPE=Weapon|!PREEQUIPBOTH:1,TYPE=Natural"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 52,
+    "record_key": "Hide.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

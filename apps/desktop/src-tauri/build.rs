@@ -1,9 +1,14 @@
+mod build_git_head;
+
 fn main() {
     // Without this, cargo only reruns build.rs when a file inside this crate
     // changes — a commit elsewhere in the repo wouldn't refresh the embedded
-    // hash. .git/HEAD changes on every commit/checkout, so watching it keeps
-    // the embedded commit accurate.
-    println!("cargo:rerun-if-changed=../../../.git/HEAD");
+    // hash. Watching HEAD re-runs it whenever HEAD moves (checkout, switch,
+    // detached commit). The path must exist: a missing one re-runs build.rs,
+    // and recompiles this crate, on every cargo build.
+    if let Some(head) = build_git_head::git_head_path() {
+        println!("cargo:rerun-if-changed={}", head.display());
+    }
     println!("cargo:rustc-env=CODEX_GIT_SHA={}", git_short_sha());
     tauri_build::build()
 }

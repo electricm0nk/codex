@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Outer Planes Traveler",
+    "category": "General",
+    "name": "Outer Planes Traveler",
+    "description": "You have seen the outer reaches of the multiverse, and have gleaned knowledge from these alien realms. You have a special affinity for one of these realms in particular, and carry some of that plane's power within you. Choose one of the planes below. The alignment of the plane must be within one step of your alignment. You gain a +2 bonus on saves against spells and spelllike abilities with the associated descriptor, and you cast spells with that descriptor at +i caster level.; Heaven LG Light; Nirvana NG Good; Elysium CG Emotion; Axis LN Lawful; The Boneyard N Death; The Maelstrom CN Chaotic; Hell LE Pain; Abaddon NE Evil; The Abyss CE Fear",
+    "prerequisites": [
+      "PRESKILL:1,Knowledge (planes)=11",
+      "PRETEXT:Prerequisites: Knowledge (planes) 11 ranks, ability to cast plane shift or Gate as a spell or spell-like ability."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/demon_hunters_handbook/dhh_feats.lst",
+    "sha256": "282b6828a48bdc8af4535a2dfe5510c6263ee2c061dc58a38dbbc2a610162141",
+    "line": 6,
+    "record_key": "Outer Planes Traveler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

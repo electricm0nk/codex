@@ -1,0 +1,63 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/IRONFANG_INVASION_AP115_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP115",
+      "key": "Loping Ointment",
+      "name": "Loping Ointment",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "Grants a +10 alchemical bonus to a hobgoblin's speed when he uses the charge, run or withdraw actions.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP115",
+      "key": "Incendiary Catalyst",
+      "name": "Incendiary Catalyst",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 1.0,
+      "description": "When this incendiary catalyst hits a target he is doused with accelerants that gives him vulnerability to fire (Pathfinder RPG Bestiary 305) for 1 round. Incendiary catalyst does not affect creatures that are already vulnerable to fire, and the target's fire immunity and resistances apply as normal.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP115",
+      "key": "Stench-Gas Bladder",
+      "name": "Stench-Gas Bladder",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 0.5,
+      "description": "This thin bladder splits when it hits a target. Any creature struck by a gas bladder must succeed at a DC 14 Fortitude save or be sickened for 1d6 rounds.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP115",
+      "key": "Sting Grenade",
+      "name": "Sting Grenade",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 1.0,
+      "description": "This hollow clay container holds black powder, a slow-burning fuse, and rock salt or hard beads of resin or rubber. Lighting the fuse is a move action; 1d3 rounds later, the sting grenade explodes, dealing 2d6 points of nonlethal damage and 1d6 points of fire damage in a 10-foot-radius burst (Reflex DC 15 half).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP115",
+      "key": "Cloak of Woodland Creatures",
+      "name": "Cloak of Woodland Creatures",
+      "category": "General",
+      "cost_gp": 3500.0,
+      "weight_lbs": 1.0,
+      "description": "The wearer can remove the cloak at any time and lay it on the ground outdoors. This ends the resistance bonus but summons a number of animals from the cloak. The animals serve the character who summoned them for 10 minutes (or until slain or returned to the cloak's folds). A summoned creature can follow any of the commands described in the Handle Animal skill.",
+      "name_pi_citation": null
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bard ~ Hymn of Horror",
+    "name": "Hymn of Horror",
+    "description": "A bard can use his performance to foster a sense of growing dread in his enemies, causing them to become shaken. To be affected, an enemy must be within 30' and able to see and hear the bard's performance. The effect persists for as long as the enemy is within 30' and the bard continues his performance. This performance cannot cause a creature to become frightened or panicked, even if the targets are already shaken from another effect. Hymn of Horror is a mind-affecting fear effect, and it relies on audible and visual components.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bard ~ Hymn of Horror"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Class Feature.Bard Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "A bard can use his performance to foster a sense of growing dread in his enemies, causing them to become shaken. To be affected, an enemy must be within 30' and able to see and hear the bard's performance. The effect persists for as long as the enemy is within 30' and the bard continues his performance. This performance cannot cause a creature to become frightened or panicked, even if the targets are already shaken from another effect. Hymn of Horror is a mind-affecting fear effect, and it relies on audible and visual components."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 194,
+    "record_key": "Bard ~ Hymn of Horror"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

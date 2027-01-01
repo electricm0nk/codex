@@ -5,7 +5,7 @@
     "cost_gp": 375.0,
     "description": "Allies get +1 bonus on most rolls, enemies -1 penalty.",
     "key": "Scroll of Prayer",
-    "name": "Scroll",
+    "name": "Scroll of Prayer",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

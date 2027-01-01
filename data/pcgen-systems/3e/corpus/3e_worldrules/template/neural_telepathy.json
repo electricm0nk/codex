@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Neural Telepathy",
+    "name": "Neural Telepathy",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "SAB",
+        "value": "Telepathy"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,1st Generation Mutant,2nd Generation Mutant,3rd Generation Mutant"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MPoints,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MPoints|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MPointsSpent|2"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/worldrulestemplatesmutations.lst",
+    "sha256": "f523d1aa931b353e3e5c4afa2c6752f59a2eeae01fe6190681743c4c50bdce9a",
+    "line": 73,
+    "record_key": "Neural Telepathy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

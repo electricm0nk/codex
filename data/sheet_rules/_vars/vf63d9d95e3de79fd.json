@@ -1,0 +1,1 @@
+{"var":"vf63d9d95e3de79fd","label":"Razor Sharp Drawback","declared_by":["adventurers_armory_2:feat:weapon_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:razor_sharp_weapon_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

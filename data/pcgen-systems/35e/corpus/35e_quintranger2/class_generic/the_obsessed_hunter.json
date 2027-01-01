@@ -1,0 +1,172 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:37Z",
+  "data": {
+    "key": "The Obsessed Hunter",
+    "name": "The Obsessed Hunter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.65"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnimalCompanionLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|TMH"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 94,
+        "head": "CLASS:The Obsessed Hunter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Endurance,Iron Will,Track"
+          },
+          {
+            "key": "PRECLASS",
+            "value": "1,Ranger=4"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Listen=7,Search=7,Survival=7"
+          }
+        ]
+      },
+      {
+        "line": 96,
+        "head": "CLASS:The Obsessed Hunter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|Concentration|Handle Animal|Hide|Intimidate|Jump|Knowledge (Nature)|Listen|Move Silently|Ride|Search|Spot|Survival|Swim|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 98,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Obsessed|Reckless Vengeance"
+          }
+        ]
+      },
+      {
+        "line": 99,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NemesisBonus|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nemesis|Speed of the Wildfire"
+          }
+        ]
+      },
+      {
+        "line": 100,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Dogged Pursuit|Sense Enemy"
+          }
+        ]
+      },
+      {
+        "line": 101,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|NemesisBonus|2"
+          },
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fearful Foe"
+          }
+        ]
+      },
+      {
+        "line": 102,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Ranger"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Come to Terms|Killing Stroke"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_ranger_2/quintranger2_classes_prestige.lst",
+    "sha256": "dbba42ff7f8ef7c4f5b04321b1a32d00c00e124ee895490e9d70b18da89c7ebe",
+    "line": 92,
+    "record_key": "The Obsessed Hunter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

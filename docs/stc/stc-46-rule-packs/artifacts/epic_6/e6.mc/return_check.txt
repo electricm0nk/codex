@@ -1,0 +1,235 @@
+# python3 scripts/receipt_return_check.py on 20 Run C receipts and E5.6, at d4face9b3e (before this card's commit)
+# run 1: <receipt> <the receipt's own Base SHA> <the commit that added the receipt>; the range holds other lanes' commits wherever lanes interleaved
+# 'lines' counts REFUSED lines; the first 12 are shown
+E6.1	base=0004e3b8e0 sha=9b992de906 (last edit b59cc8206a) commits=5 fyo=True exit=1 lines=4
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/decisions.md
+E6.2	base=ca26b47234 sha=9d7a0b7c01 (last edit 9d7a0b7c01) commits=6 fyo=True exit=1 lines=5
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pack-key-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/tests/packaged_resources.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.11_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.11/ci_result_lines.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.11/files_you_own.txt
+E6.3	base=b59cc8206a sha=29c911edd3 (last edit 29c911edd3) commits=6 fyo=True exit=1 lines=8
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pack-key-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/key.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/engine_row_probe/Cargo.toml
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/engine_row_probe/src/main.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/engine_row_rC2.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/files_you_own_rC2.txt
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/verify-baselines.env
+E6.4	base=29c911edd3 sha=e189cd4a17 (last edit e189cd4a17) commits=6 fyo=True exit=1 lines=12
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pack-key-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.7_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/ci_result_lines.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/clippy_desktop.log
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/desktop_suite_rebased_results.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/desktop_suite_results.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/mutation_hang.log
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/packs_tests_first.log
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.7/verify_quick.log
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/verify-baselines.env
+E6.5	base=bab4555779 sha=d4face9b3e (last edit d4face9b3e) commits=4 fyo=True exit=1 lines=5
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/e0.10/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/files_you_own.py
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/tests/test_files_you_own.py
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/tests/test_receipt_return_check.py
+E6.6	base=9d7a0b7c01 sha=bab4555779 (last edit bab4555779) commits=2 fyo=True exit=0 lines=1
+    OK
+E5.7	base=c5a5e54526 sha=fd78410630 (last edit fd78410630) commits=25 fyo=True exit=1 lines=54
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/Cargo.lock
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/Cargo.toml
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/character.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/mod.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/store.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/packs/PackSheetTab.test.ts
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/packs/PackSheetTab.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/tests/doc_rules.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/src/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/tests/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    ... 42 more
+E5.8	base=fd78410630 sha=78888fc488 (last edit 78888fc488) commits=5 fyo=True exit=1 lines=16
+    REFUSED: board row of E5.8 carries no resolvable commit SHA
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/resources/print/frame.typ
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/character.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/print/layout/mod.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/print/layout/pack.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/print/mod.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/print/typst.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_6/E6.4_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.4/audits.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.4/desktop_full.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.4/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_6/e6.4/green_test.txt
+    ... 4 more
+E5.9	base=4de248149f sha=80d3fd4df7 (last edit da223f9c89) commits=1 fyo=True exit=0 lines=1
+    OK
+E5.10	base=6083cf889a sha=ca26b47234 (last edit ca26b47234) commits=11 fyo=True exit=1 lines=14
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/tests/doc_rules.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/tests/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.11/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.6_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.7_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/e3.7/files_you_own.txt
+    ... 2 more
+E5.11	base=ca26b47234 sha=68c7fc85d6 (last edit a487c7e7e2) commits=2 fyo=True exit=0 lines=1
+    OK
+E0.7	base=2baad11501 sha=08557cc842 (last edit 44f382c5bb) commits=8 fyo=True exit=1 lines=18
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/tests/doc_rules.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/src/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/tests/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/die_probe.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/die_probe_red.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.6_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/e3.6/cap_probe_green.tsv
+    ... 6 more
+E0.8	base=44f382c5bb sha=429a3faf19 (last edit 429a3faf19) commits=1 fyo=True exit=1 lines=5
+    REFUSED: Does-not-cover item 1 names no card and no 'needs no card' reason: `command cargo`, `exec cargo`, a full path, or a shell that did not source the file (all b
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/workflow-instruction.md
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/compile-cache.sh
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/run_tests.sh
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/tests/test_cargo_slot_gate.py
+E0.9	base=429a3faf19 sha=0004e3b8e0 (last edit 0004e3b8e0) commits=1 fyo=True exit=1 lines=1
+    REFUSED: Does-not-cover item 1 names no card and no 'needs no card' reason: the real reset webhook and real guests (stand-ins only); a guest short of disk whose `df`
+E0.10	base=1bd6ace0be sha=858191937e (last edit 858191937e) commits=13 fyo=True exit=1 lines=54
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pack-a-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pack-key-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: .github/workflows/pr-tests.yml
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/.claude/skills/run-desktop/driver.sh
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/scripts/ui-smoke/lib/launchWindowWait.test.mjs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/scripts/ui-smoke/spec.json
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/main.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/packs/character.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/src/print/layout/pack.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src-tauri/tests/packaged_resources.rs
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/CharacterHubPage.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/LandingScreen.tsx
+    ... 42 more
+E2.10	base=2baad11501 sha=c57dc1c56c (last edit da223f9c89) commits=3 fyo=True exit=1 lines=7
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/sort_text_kept.py
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/sort_text_kept.txt
+E2.11	base=e68fb70c0a sha=abc1687dc0 (last edit abc1687dc0) commits=2 fyo=True exit=0 lines=1
+    OK
+E3.6	base=2baad11501 sha=ed0d969f50 (last edit da223f9c89) commits=5 fyo=True exit=1 lines=11
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/die_probe.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/die_probe_red.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.10/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/E4.4_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/sort_text_kept.py
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_4/e4.4/sort_text_kept.txt
+E3.7	base=e68fb70c0a sha=dd5248cbac (last edit df71864592) commits=4 fyo=True exit=1 lines=2
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.11_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/e2.11/files_you_own.txt
+E4.4	base=7ce8ae1022 sha=c5a5e54526 (last edit e64774312b) commits=0 fyo=True exit=1 lines=26
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/tests/doc_rules.rs
+    REFUSED: file outside the closure list and not named as a fence exit: crates/formula-sheet/src/rows.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.7_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.8_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/E0.9_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/e0.7/e5.6_output.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/e0.7/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/e0.8/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_0/e0.9/files_you_own.txt
+    ... 14 more
+E5.6	base=49d5440d76 sha=af90d55f98 (last edit af90d55f98) commits=1 fyo=False exit=1 lines=12
+    REFUSED: Does-not-cover item 2 names no card and no 'needs no card' reason: A saved campaign that names the removed rule-set id: campaign screens fall back to `RULE_S
+    REFUSED: Does-not-cover item 3 names no card and no 'needs no card' reason: Selecting a pack to start a character: not in this card's scope; E6 holds character creati
+    REFUSED: Does-not-cover item 4 names no card and no 'needs no card' reason: The `RuleSetId` union still names the removed tile's id: that line also holds other system
+    REFUSED: Does-not-cover item 5 names no card and no 'needs no card' reason: `files_you_own.py` output was not saved to `e5.6/`.
+    REFUSED: board row of E5.6 carries no resolvable commit SHA
+    REFUSED: no files_you_own.txt at docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.6/files_you_own.txt
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/scripts/ui-smoke/spec.json
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/CharacterHubPage.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/LandingScreen.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/landingScreenPacks.test.ts
+    REFUSED: file outside the closure list and not named as a fence exit: <a system catalog test path, not copied>
+    REFUSED: file outside the closure list and not named as a fence exit: <a system catalog test path, not copied>
+
+# run 2: the same check once per commit of the card's own (the SHAs in its board row and the commits that touch its receipt), <sha>~1 <sha>, refusals merged
+E6.1	own commits 4 (7db4d2359a 14acf52d88 b59cc8206a 9b992de906) -> OK
+E6.2	own commits 3 (b73ddbec8f e6a860a8b3 9d7a0b7c01) -> OK
+E6.3	own commits 2 (0cc8031435 29c911edd3) -> OK
+E6.4	own commits 3 (69a429ae15 e0ad9f9e18 e189cd4a17) -> OK
+E6.5	own commits 2 (d1d312f143 d4face9b3e) -> OK
+E6.6	own commits 2 (b9f49ef1b0 bab4555779) -> OK
+E5.7	own commits 3 (6a0c49dafb f4fb68c591 fd78410630) -> OK
+E5.8	own commits 1 (78888fc488) -> 1 REFUSED
+    REFUSED: board row of E5.8 carries no resolvable commit SHA
+E5.9	own commits 2 (80d3fd4df7 da223f9c89) -> 3 REFUSED
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.6_cycle_receipt.md
+E5.10	own commits 2 (86c0d7c8ee ca26b47234) -> OK
+E5.11	own commits 3 (35cb05fa2f a487c7e7e2 68c7fc85d6) -> OK
+E0.7	own commits 3 (5fb77daf97 44f382c5bb 08557cc842) -> OK
+E0.8	own commits 1 (429a3faf19) -> 5 REFUSED
+    REFUSED: Does-not-cover item 1 names no card and no 'needs no card' reason: `command cargo`, `exec cargo`, a full path, or a shell that did not source the file (all b
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/workflow-instruction.md
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/compile-cache.sh
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/run_tests.sh
+    REFUSED: file outside the closure list and not named as a fence exit: scripts/tests/test_cargo_slot_gate.py
+E0.9	own commits 1 (0004e3b8e0) -> 1 REFUSED
+    REFUSED: Does-not-cover item 1 names no card and no 'needs no card' reason: the real reset webhook and real guests (stand-ins only); a guest short of disk whose `df`
+E0.10	own commits 2 (ef03eb864b 858191937e) -> OK
+E2.10	own commits 3 (071495d4b4 da223f9c89 c57dc1c56c) -> 10 REFUSED
+    REFUSED: file outside the closure list and not named as a fence exit: crates/codex-pack/src/lib.rs
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/formulas.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/packs/safety.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/acceptance-and-verification.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/red_checks.tsv
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/reds.json
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/cycle_0/workflow.js
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_3/E3.6_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.9_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/epic-breakdown.md
+E2.11	own commits 2 (1b4cb77262 abc1687dc0) -> OK
+E3.6	own commits 3 (55962d2133 da223f9c89 ed0d969f50) -> 2 REFUSED
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_2/E2.10_cycle_receipt.md
+    REFUSED: file outside the closure list and not named as a fence exit: docs/stc/stc-46-rule-packs/artifacts/epic_5/E5.9_cycle_receipt.md
+E3.7	own commits 3 (1b96d935ad df71864592 dd5248cbac) -> OK
+E4.4	own commits 3 (802e56cbcf e64774312b c5a5e54526) -> OK
+E5.6	own commits 1 (af90d55f98) -> 12 REFUSED
+    REFUSED: Does-not-cover item 2 names no card and no 'needs no card' reason: A saved campaign that names the removed rule-set id: campaign screens fall back to `RULE_S
+    REFUSED: Does-not-cover item 3 names no card and no 'needs no card' reason: Selecting a pack to start a character: not in this card's scope; E6 holds character creati
+    REFUSED: Does-not-cover item 4 names no card and no 'needs no card' reason: The `RuleSetId` union still names the removed tile's id: that line also holds other system
+    REFUSED: Does-not-cover item 5 names no card and no 'needs no card' reason: `files_you_own.py` output was not saved to `e5.6/`.
+    REFUSED: board row of E5.6 carries no resolvable commit SHA
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/scripts/ui-smoke/spec.json
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/CharacterHubPage.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/LandingScreen.tsx
+    REFUSED: file outside the closure list and not named as a fence exit: apps/desktop/src/characterHub/landingScreenPacks.test.ts
+    REFUSED: file outside the closure list and not named as a fence exit: <a system catalog test path, not copied>
+    REFUSED: file outside the closure list and not named as a fence exit: <a system catalog test path, not copied>
+    REFUSED: no files_you_own.txt at docs/stc/stc-46-rule-packs/artifacts/epic_5/e5.6/files_you_own.txt

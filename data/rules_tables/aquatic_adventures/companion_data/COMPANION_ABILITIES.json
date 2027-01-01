@@ -1,0 +1,129 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "aquatic_adventures/companion_data/COMPANION_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "aquatic_adventures",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Companion Advancement ~ Dolphin (Oceanrider Orca)",
+      "name": "Companion Advancement (Dolphin (Oceanrider Orca))",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Dolphin (Oceanrider Orca))"
+      ],
+      "cross_book_owners": [],
+      "source_file": "aqua_abilities_companion",
+      "source_line": 7
+    },
+    {
+      "key": "Companion Advancement ~ Seahorse",
+      "name": "Companion Advancement (Seahorse)",
+      "facet": "CompanionAdvancement",
+      "delivery": null,
+      "type_segments": [
+        "CompanionAdvancement"
+      ],
+      "description": null,
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 2
+        }
+      ],
+      "source_page": null,
+      "owners": [
+        "Companion (Seahorse)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "aqua_abilities_companion",
+      "source_line": 8
+    },
+    {
+      "key": "Hippocampus ~ Water Dependency",
+      "name": "Water Dependency",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SpecialQuality",
+        "Extraordinary"
+      ],
+      "description": "A hippocampus can survive out of the water for %1 minutes.  Beyond this limit, a hippocampus runs the risk of suffocation, as if it were drowning.",
+      "description_variables": [
+        "CONSCORE"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Hippocampus (Divine))"
+      ],
+      "cross_book_owners": [],
+      "source_file": "aqua_abilities_companion",
+      "source_line": 11
+    },
+    {
+      "key": "Companion (Seahorse) ~ Anchor",
+      "name": "Anchor",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SpecialQuality",
+        "Extraordinary"
+      ],
+      "description": "As a move action, a seahorse can wrap its tail around a stationary object. The seahorse remains anchored to the object until it releases its grip (a free action) or is forcibly moved. An anchored seahorse gains a +4 bonus to its combat maneuver defense and on checks and saving throws against effects that would move it against its will.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": null,
+      "owners": [
+        "Companion (Seahorse)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "aqua_abilities_companion",
+      "source_line": 14
+    },
+    {
+      "key": "Dolphin (Oceanrider Orca) ~ Hold Breath",
+      "name": "Hold Breath",
+      "facet": "SpecialQuality",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SpecialQuality",
+        "Extraordinary"
+      ],
+      "description": "You can hold your breath for %1 rounds before it risks drowning.",
+      "description_variables": [
+        "HoldBreathDuration"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.88",
+      "owners": [
+        "Companion (Dolphin (Oceanrider Orca))"
+      ],
+      "cross_book_owners": [],
+      "source_file": "aqua_abilities_companion",
+      "source_line": 17
+    }
+  ]
+}

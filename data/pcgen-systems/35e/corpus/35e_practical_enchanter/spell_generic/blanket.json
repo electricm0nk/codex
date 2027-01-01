@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Blanket",
+    "name": "Blanket",
+    "description": "Blanket inhibits heat transfer, whether in or out of the area it's applied to. It will keep you warm on a cold night - or it can be cast around hot food to keep it that way, spread over an area of hot coals to allow a quick passage, wrapped around a fragile creature or object that you need to carry out of a burning building, or used to keep a small tree or garden plot from getting nipped by a late frost. If it's used in situations of serious danger - such as to try and keep a the hut you're hiding in from catching when a brushfire sweeps thorough - it reduces the first die of heat or cold damage to stun damage [which won't affect inanimate objects of course].",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "up to a 100 square feet"
+      },
+      {
+        "key": "DURATION",
+        "value": "12 Hours."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Blanket inhibits heat transfer, whether in or out of the area it's applied to. It will keep you warm on a cold night - or it can be cast around hot food to keep it that way, spread over an area of hot coals to allow a quick passage, wrapped around a fragile creature or object that you need to carry out of a burning building, or used to keep a small tree or garden plot from getting nipped by a late frost. If it's used in situations of serious danger - such as to try and keep a the hut you're hiding in from catching when a brushfire sweeps thorough - it reduces the first die of heat or cold damage to stun damage [which won't affect inanimate objects of course]."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 621,
+    "record_key": "Blanket"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

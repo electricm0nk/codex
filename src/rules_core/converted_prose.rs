@@ -102,7 +102,24 @@ pub fn converted_id(book_dir: &str, kind: &str, key: &str) -> String {
 /// when that book holds no such record, or holds it with no descriptive prose.
 pub fn description_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let id = id_in_book(book_dir, kind, key)?;
-    catalog_description(package()?, package()?.rule(&id)?)
+    record_description(package()?, &id)
+}
+
+/// A record's own words; for a record that states none, the words of its `#spell` lines, each
+/// named by its spell (`"Blur: At will; Ghost Sound: At will"`). The converter moves a record's
+/// leading spell-like ability onto such a line, so the principal alone can hold no prose.
+fn record_description(package: &SheetRulePackage, id: &str) -> Option<String> {
+    if let Some(text) = catalog_description(package, package.rule(id)?) {
+        return Some(text);
+    }
+    let prefix = format!("{id}#spell");
+    let lines: Vec<String> = package
+        .rules
+        .range(prefix.clone()..)
+        .take_while(|(sibling, _)| sibling.starts_with(&prefix))
+        .filter_map(|(_, rule)| Some(format!("{}: {}", rule.label, catalog_description(package, rule)?)))
+        .collect();
+    (!lines.is_empty()).then(|| lines.join("; "))
 }
 
 /// [`description_in_book`]'s own answer, as the rule id it resolved rather than the words.
@@ -115,8 +132,7 @@ pub fn description_in_book(book_dir: &str, kind: &str, key: &str) -> Option<Stri
 fn id_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let package = package()?;
     let id = converted_id(book_dir, kind, key);
-    let rule = package.rule(&id)?;
-    catalog_description(package, rule)?;
+    record_description(package, &id)?;
     Some(id)
 }
 
@@ -230,16 +246,23 @@ pub fn description_by_source_row(book_dir: &str, kind: &str, key: &str) -> Optio
 
 /// [`description_by_source_row`]'s own answer, as the rule id it resolved.
 fn id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
+    let package = package()?;
+    let id = rule_id_by_source_row(book_dir, kind, key)?;
+    catalog_description(package, package.rule(&id)?)?;
+    Some(id)
+}
+
+/// The rule a neutral-name key's source row names, **whether or not it states prose** — for a
+/// caller that reads a stat-block line (a spell's `Components`) off a record whose words the
+/// package withholds. `None` exactly where [`id_by_source_row`] finds no row.
+pub fn rule_id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let token = source_row_suffix(key)?;
     let book = if book_dir == "beastiary" { "bestiary" } else { book_dir };
-    let package = package()?;
     let suffixes = source_row_index().get(&(book.to_string(), kind.to_string()))?;
-    let id = suffixes
+    suffixes
         .iter()
         .find(|(suffix, _)| token.ends_with(suffix.as_str()))
-        .map(|(_, id)| id)?;
-    catalog_description(package, package.rule(id)?)?;
-    Some(id.clone())
+        .map(|(_, id)| id.clone())
 }
 
 /// The description a catalog row serves, through the join in the module doc.
@@ -249,10 +272,11 @@ fn id_by_source_row(book_dir: &str, kind: &str, key: &str) -> Option<String> {
 pub fn description_for(book_dir: &str, kind: &str, key: &str) -> Option<String> {
     let package = package()?;
     let id = rule_id_for(book_dir, kind, key)?;
-    catalog_description(package, package.rule(&id)?)
+    record_description(package, &id)
 }
 
-/// The whole join, as the rule id it resolves — the five steps of the module doc, in order.
+/// The whole join, as the rule id it resolves — the steps of the module doc, in order, then the
+/// label within the book.
 ///
 /// A step that resolves a rule stating **no** prose is not an answer; the walk continues, which
 /// is exactly what the description form did when `catalog_description` returned `None` at a
@@ -275,7 +299,43 @@ pub fn rule_id_for(book_dir: &str, kind: &str, key: &str) -> Option<String> {
             return Some(id);
         }
     }
-    id_of_the_one_disambiguated_variant(book_dir, kind, key)
+    if let Some(id) = id_of_the_one_disambiguated_variant(book_dir, kind, key) {
+        return Some(id);
+    }
+    id_by_label_in_book(book_dir, kind, key)
+}
+
+/// Step 6 of the join: the one rule of the row's own book and kind whose label is the key.
+///
+/// The converter writes a record under a neutral id when another book prints the same item under a
+/// product-identity name; its label keeps the book's own name, so the row still finds it here. A
+/// label two rules of the book share resolves to neither, the refusal [`source_row_index`] makes.
+fn id_by_label_in_book(book_dir: &str, kind: &str, key: &str) -> Option<String> {
+    static INDEX: std::sync::OnceLock<BTreeMap<(String, String, String), Option<String>>> =
+        std::sync::OnceLock::new();
+    let package = package()?;
+    let index = INDEX.get_or_init(|| {
+        let mut index: BTreeMap<(String, String, String), Option<String>> = BTreeMap::new();
+        for (id, rule) in &package.rules {
+            if id.contains('#') {
+                continue;
+            }
+            let slot = (rule.provenance.book.clone(), rule.provenance.kind.clone(), rule.label.clone());
+            index
+                .entry(slot)
+                .and_modify(|held| {
+                    if held.as_deref() != Some(id.as_str()) {
+                        *held = None;
+                    }
+                })
+                .or_insert_with(|| Some(id.clone()));
+        }
+        index
+    });
+    let book = if book_dir == "beastiary" { "bestiary" } else { book_dir };
+    let id = index.get(&(book.to_string(), kind.to_string(), key.to_string()))?.clone()?;
+    record_description(package, &id)?;
+    Some(id)
 }
 
 /// The record's words **only when the converter settled every term in them** with no character
@@ -324,10 +384,8 @@ fn id_of_the_one_disambiguated_variant(book_dir: &str, kind: &str, key: &str) ->
     }
     let prefix = format!("{bare}__");
     let mut found: Option<String> = None;
-    for (id, rule) in &package.rules {
-        if !id.starts_with(&prefix) {
-            continue;
-        }
+    // The ids under the prefix sit together in the ordered map: read only them, not every rule of the package.
+    for (id, rule) in package.rules.range(prefix.clone()..).take_while(|(id, _)| id.starts_with(&prefix)) {
         if catalog_description(package, rule).is_none() {
             continue;
         }
@@ -358,6 +416,30 @@ fn id_by_name(kind: &str, key: &str) -> Option<String> {
 mod tests {
     use super::*;
 
+    /// The disambiguated-variant step reads only the ids under its `<bare>__` prefix (a range of the
+    /// ordered map); for every such prefix the package holds, that range is exactly the ids a walk of
+    /// every rule finds, so the step answers as the walk did.
+    #[test]
+    fn the_variant_range_holds_every_id_under_its_prefix() {
+        let package = package().expect("the converted package loads");
+        let prefixes: std::collections::BTreeSet<String> =
+            package.rules.keys().filter_map(|id| id.find("__").map(|at| id[..at + 2].to_string())).collect();
+        assert!(!prefixes.is_empty(), "the package holds disambiguated variants");
+        // The walk: every id, filed under each of its own `..__` heads the package holds as a prefix.
+        let mut walk: BTreeMap<&str, Vec<&String>> = BTreeMap::new();
+        for id in package.rules.keys() {
+            for (at, _) in id.match_indices("__") {
+                if let Some(prefix) = prefixes.get(&id[..at + 2]) {
+                    walk.entry(prefix.as_str()).or_default().push(id);
+                }
+            }
+        }
+        for prefix in &prefixes {
+            let range: Vec<&String> = package.rules.range(prefix.clone()..).take_while(|(id, _)| id.starts_with(prefix.as_str())).map(|(id, _)| id).collect();
+            assert_eq!(range, walk[prefix.as_str()], "{prefix}: the range and the walk differ");
+        }
+    }
+
     /// The package has to be loadable at all, or every catalog in this crate serves `None` and
     /// every population ratchet below reads zero for a reason that has nothing to do with the
     /// records. Fail loudly here rather than silently everywhere else.
@@ -382,6 +464,32 @@ mod tests {
         let id = converted_id("core_rulebook", "spell", "Wall of Thorns");
         assert_eq!(id, "core_rulebook:spell:wall_of_thorns");
         assert!(package.rule(&id).is_some(), "{id} is not in the package");
+    }
+
+    /// A record whose spell-like abilities sit on `#spell` lines states no prose of its own; it is
+    /// served its spells' words, each named, rather than nothing.
+    #[test]
+    fn a_record_whose_words_sit_on_its_spell_lines_is_served_those_lines() {
+        let text = description_for("horror_adventures", "monster_ability", "unknown_spell_like_abilities")
+            .expect("the spell-like abilities record is served a description");
+        assert!(text.starts_with("Blur: At will"), "{text}");
+        assert!(text.contains("Vocal Alteration (self only): At will"), "{text}");
+        let one = description_for("bestiary_6", "monster_ability", "mockingfey_sla");
+        assert_eq!(one.as_deref(), Some("Daze: At will"));
+    }
+
+    /// A record the converter wrote under a neutral id (another book prints the same item under a
+    /// product-identity name) is still found by its label within its own book.
+    #[test]
+    fn a_record_under_a_neutral_id_is_found_by_its_label_in_the_book() {
+        let id = rule_id_for("ultimate_equipment", "equipment", "Horns of Naraga");
+        assert_eq!(
+            id.as_deref(),
+            Some(
+                "ultimate_equipment:equipment:codex_named_unit_equipment_dungeons_of_pi_dung_equip_magic_items_lst_4"
+            )
+        );
+        assert!(description_for("ultimate_equipment", "equipment", "Horns of Naraga").is_some());
     }
 
     /// `beastiary` is folded; nothing else is rewritten.

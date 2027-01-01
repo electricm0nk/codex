@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Armor ~ Banded mail",
+    "name": "Banded mail",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Armor ~ Banded mail"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Banded mail"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy Armor"
+      },
+      {
+        "key": "COST",
+        "value": "250"
+      },
+      {
+        "key": "WT",
+        "value": "35"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|6|TYPE=Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equip.lst",
+    "sha256": "43bfd898f2148029550c3c0204500ab69efd843c3abcdaeb39451608736cce8d",
+    "line": 83,
+    "record_key": "Armor ~ Banded mail"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Freerider",
+    "name": "Freerider",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FreeriderLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")+1)/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FreeriderLvl|CL"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Arcane"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 172,
+        "head": "CLASS:Freerider",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Mounted Combat,Ride-By Attack,Spirited Charge"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human (Sarcosan),Human (Erenlander)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Handle Animal=4,Ride=8,Survival=4"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BAB,6"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "CLASS:Freerider",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|TYPE=Craft|Diplomacy|Handle Animal|Jump|TYPE=Profession|Ride|Speak Language|Spot|Survival|Swim"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "CLASS:Freerider",
+        "raw_tokens": [
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "SPELLBOOK",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Freerider|TL"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Channeler"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "SpellCast0,SpellCast1,SpellCast2,SpellCast3,SpellCast4,SpellCast5,SpellCast6,SpellCast7,SpellCast8,SpellCast9"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freerider ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "SITUATION|Handle Animal=Horse|1|TYPE=Circumstance"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freerider ~ Special Mount"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Freerider Mounted Maneuver|(CL+1)/3"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Mounted Archery,[redacted PI],Skill Focus (Ride),Trample,Weapon Focus (Lance (Sarcosan)),Weapon Focus (Longbow),Weapon Focus (Scimitar),Weapon Specialization (Lance (Sarcosan)),Weapon Specialization (Longbow),Weapon Specialization (Scimitar)"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freerider ~ Spur On"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Mounted Archery,[redacted PI],Skill Focus (Ride),Trample,Weapon Focus (Lance (Sarcosan)),Weapon Focus (Longbow),Weapon Focus (Scimitar),Weapon Specialization (Lance (Sarcosan)),Weapon Specialization (Longbow),Weapon Specialization (Scimitar)"
+          }
+        ]
+      },
+      {
+        "line": 186,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Freerider Devastating Attack|1"
+          }
+        ]
+      },
+      {
+        "line": 187,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Mounted Archery,[redacted PI],Skill Focus (Ride),Trample,Weapon Focus (Lance (Sarcosan)),Weapon Focus (Longbow),Weapon Focus (Scimitar),Weapon Specialization (Lance (Sarcosan)),Weapon Specialization (Longbow),Weapon Specialization (Scimitar)"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Freerider ~ Sweeping Strike"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes_prestige.lst",
+    "sha256": "24450fcb6414b737a3fd1f69b5e32f3da07739554b7b24dce0e7427fc37a5b91",
+    "line": 170,
+    "record_key": "Freerider"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "class_lines",
+  "pi_marker": "redacted",
+  "codex_generated_name": false,
+  "rename": null
+}

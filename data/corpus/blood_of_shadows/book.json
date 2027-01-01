@@ -1,0 +1,363 @@
+{
+  "campaign": "Blood of Shadows",
+  "generated_by": "scripts/book_lane.py",
+  "id": "blood_of_shadows",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "bos_abilities_builder.lst"
+      ],
+      "held": 10,
+      "pcgen": 10
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "_pfs/pfs_bos_abilities_class.lst",
+        "bos_abilities_class.lst"
+      ],
+      "held": 109,
+      "pcgen": 109
+    },
+    "domain": {
+      "excluded": {},
+      "files": [
+        "bos_domains.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "bos_equip_arms_armor.lst",
+        "bos_equip_general.lst"
+      ],
+      "held": 24,
+      "pcgen": 24
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "files": [
+        "bos_equipmods.lst"
+      ],
+      "held": 12,
+      "pcgen": 12
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "bos_feats.lst"
+      ],
+      "held": 20,
+      "pcgen": 20
+    },
+    "monster_ability": {
+      "excluded": {},
+      "files": [
+        "support/bos_abilities_race_pu.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "race_trait": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_shadows:race_trait:bound_to_golarion_skilled",
+          "blood_of_shadows:race_trait:fetchling_bound_to_golarion"
+        ]
+      },
+      "files": [
+        "_pfs/pfs_bos_abilities_race.lst",
+        "bos_abilities_race.lst",
+        "support/bos_abilities_race_pu.lst"
+      ],
+      "held": 48,
+      "pcgen": 50
+    },
+    "spell": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "blood_of_shadows:spell:alter_self_flexible_half_breed"
+        ]
+      },
+      "files": [
+        "bos_spells.lst"
+      ],
+      "held": 23,
+      "pcgen": 24
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "bos_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 255,
+    "records_redacted": 6,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Bestiary ~ Player Options Only",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    },
+    {
+      "campaign": "Advanced Race Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_race_guide",
+      "status": "held:advanced_race_guide"
+    },
+    {
+      "campaign": "Advanced Class Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_class_guide",
+      "status": "held:advanced_class_guide"
+    },
+    {
+      "campaign": "Occult Adventures",
+      "path": "pathfinder/paizo/roleplaying_game/occult_adventures",
+      "status": "held:occult_adventures"
+    },
+    {
+      "campaign": "Pathfinder Unchained",
+      "path": "pathfinder/paizo/roleplaying_game/pathfinder_unchained",
+      "status": "held:pathfinder_unchained"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/blood_of_shadows",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 70,
+        "date": "2016-02"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 111,
+        "module": "blood_of_shadows"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 46,
+        "file": "bos_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 51,
+        "code": "BOS"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 61,
+        "code": "BOS"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 61
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 58
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 52,
+        "variant": "BloodOfShadows"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 52
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 52
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 66
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 66
+      }
+    ],
+    "monster_data_package": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_data_replaced": [
+      {
+        "at": 27
+      }
+    ],
+    "monster_display_name": [
+      {
+        "at": 48,
+        "monster_name": "Blood of Shadows"
+      }
+    ],
+    "monster_screen_label": [
+      {
+        "at": 48,
+        "code": "BOS",
+        "label": "Blood of Shadows"
+      }
+    ],
+    "monster_wire_code": [
+      {
+        "at": 48,
+        "code": "BOS"
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 70,
+        "variant": "BloodOfShadows"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 70,
+        "variant": "BloodOfShadows"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 70,
+        "variant": "BloodOfShadows"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 102,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 96,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Blood of Shadows",
+        "lst_rel": "pathfinder/paizo/player_companion/blood_of_shadows/bos_spells.lst",
+        "spell_id": "blood_of_shadows",
+        "table_id": "blood_of_shadows/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 66,
+        "spell_id": "blood_of_shadows"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 66,
+        "spell_file": "bos_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 66
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 66,
+        "code": "BOS"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
+      "what": "race_trait: 2 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_shadows/race_trait/"
+    },
+    {
+      "command": "python3 scripts/book_lane.py run --id blood_of_shadows --pcgen-path pathfinder/paizo/player_companion/blood_of_shadows (after the join's generators), then check",
+      "what": "spell: 1 unit(s) not made in the lane",
+      "where": "data/corpus/blood_of_shadows/spell/"
+    }
+  ]
+}

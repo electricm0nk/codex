@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)"
       },
       {
         "key": "CATEGORY",
@@ -42,23 +42,23 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)_ArmorTraining=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)_BonusFeat6=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)_BonusFeat8=True,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834)_BonusFeat10=True]"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834) ~ Defensive Parry|PRECLASS:1,Fighter=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834) ~ Disarming Strike|PRECLASS:1,Fighter=6"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834) ~ Steel Net|PRECLASS:1,Fighter=8"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_834) ~ Counterattack|PRECLASS:1,Fighter=10"
       },
       {
         "key": "FACT",

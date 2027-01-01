@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Jejune",
+    "name": "Jejune",
+    "description": "You are far from outstanding, by any stretch of the imagination. However, your banal and mediocre nature helps to keep you from being noticed.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=10,DEX=10,CON=10,INT=10,WIS=10,CHA=10"
+      },
+      {
+        "key": "!PRESTAT",
+        "value": "1,STR=16,DEX=16,CON=16,INT=16,WIS=16,CHA=16"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "No ability score above 15 or below 10."
+      },
+      {
+        "key": "DESC",
+        "value": "You are far from outstanding, by any stretch of the imagination. However, your banal and mediocre nature helps to keep you from being noticed."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_general.lst",
+    "sha256": "a4b83e5a1709de2f6c8815ee96c45fbf278f6042e262e57d60afd90179b2a27e",
+    "line": 320,
+    "record_key": "Jejune"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

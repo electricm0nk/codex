@@ -1,0 +1,1 @@
+{"var":"v1d5e3b03d81813c9","label":"Pesh Expert Bonus","declared_by":["black_markets:class_feature:sorcerer_of_sleep_pesh_expert"],"contributions":[{"rule_id":"black_markets:class_feature:sorcerer_of_sleep_pesh_expert","expr":{"Max":[{"Const":1},{"Div":[{"Var":"v61d994cd95065059"},{"Const":2}]}]},"when":"Always"}],"provenance":{}}

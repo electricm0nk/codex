@@ -1,0 +1,32 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine)
+    Finished `test` profile [optimized] target(s) in 1m 34s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card has been running for over 60 seconds
+PROBE "data/corpus/adventurers_guide/class_feature/pentamic_faith/pentamic_faith.json" reachable 
+choice-site census (1326 sites): mechanism | state | cause | sites | card
+| abilitypool | data gap | Canny Foe | 1 | - |
+| abilitypool | data gap | Swift Powder Choice | 1 | - |
+| abilitypool | own sub-tab | Favored Class | 36 | - |
+| abilitypool | own sub-tab | Feats | 188 | - |
+| abilitypool | reachable |  | 734 | - |
+| abilitypool | removes picks | an archetype's negative pool line takes the class's pick away | 30 | - |
+| abilitypool | unreachable | engine gate: the gate is not met with every rule raising its variables held (an oracle gate its own data cannot meet) | 1 | E3.34 |
+| abilitypool | unreachable | engine gate: the gate names a record the converter did not convert ({"name":"Allow Vows","pool":"internal"}) | 1 | E3.34 |
+| abilitypool | unreachable | engine gate: the gate reads a fact the character record does not carry (DeityAlignment) | 1 | E3.34 |
+| abilitypool | unreachable | engine gate: the gate reads a fact the character record does not carry (Race) | 1 | E3.34 |
+| abilitypool | unreachable | engine gate: the record's own once-only prerequisite (`!PREABILITY:<itself>`) gates its pool line | 2 | E3.34 |
+| abilityselection | reachable |  | 31 | - |
+| add_token | granted (one option) | the one ability is held with the record | 5 | - |
+| add_token | granted (one option) | the one item prints as granted | 5 | - |
+| add_token | granted (one option) | the one language is granted | 1 | - |
+| add_token | granted (one option) | the one spellcasting class prints | 13 | - |
+| add_token | reachable |  | 6 | - |
+| domain_count | granted (its class's domains) | the class's own DOMAIN: rows fill the count | 1 | - |
+| domain_count | reachable |  | 44 | - |
+| parameter_choose | reachable |  | 224 | - |
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3285 filtered out; finished in 765.81s
+

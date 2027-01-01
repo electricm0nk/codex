@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Cleric ~ Destroy Undead",
+    "name": "Destroy Undead",
+    "description": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cleric ~ Destroy Undead"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Features.Cleric Class Feature.Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DestroyUndeadCR|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Starting at 5th level, when an undead fails its saving throw against your Turn Undead feature, the creature is instantly destroyed if its challenge rating is at or below a certain threshold, as shown in the Destroy Undead table."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DestroyUndeadCR|(ClericLVL-5)/3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Destroy Undead (CR 1/2)|PREVAREQ:DestroyUndeadCR,0"
+      },
+      {
+        "key": "ASPECT",
+        "value": "NAME|Destroy Undead (CR %1)|DestroyUndeadCR|PREVARGT:DestroyUndeadCR,0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_class.lst",
+    "sha256": "615449ff06930c4c5adb0c0600296050aff7bb25b56d0a2e6c59674d7e603876",
+    "line": 462,
+    "record_key": "Cleric ~ Destroy Undead"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

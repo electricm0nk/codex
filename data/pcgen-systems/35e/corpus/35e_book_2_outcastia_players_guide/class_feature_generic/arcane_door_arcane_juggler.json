@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Arcane Door ~ Arcane Juggler",
+    "name": "Arcane Door",
+    "description": "While using the arcane juggle, the arcane juggler is able to step into the loop of juggled items and enter a dimension door. All the juggled items remain where he was, and do not teleport to his new location. An arcane door can only be created while an arcane juggle is in effect. The items may be anything-even as mundane an item as pebbles- but they must number 6 items total. An arcane juggler may call up a number of arcane doors per day equal to his Charisma modifier, and may not take anyone with him unless they are actually attached to his body. The effects of the arcane door is similar to that of a dimension door spell, except that the distance available to the arcane juggler is less; only 200 ft. + 20 ft. per arcane juggler level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Door ~ Arcane Juggler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.SpellLike"
+      },
+      {
+        "key": "DESC",
+        "value": "While using the arcane juggle, the arcane juggler is able to step into the loop of juggled items and enter a dimension door. All the juggled items remain where he was, and do not teleport to his new location. An arcane door can only be created while an arcane juggle is in effect. The items may be anything-even as mundane an item as pebbles- but they must number 6 items total. An arcane juggler may call up a number of arcane doors per day equal to his Charisma modifier, and may not take anyone with him unless they are actually attached to his body. The effects of the arcane door is similar to that of a dimension door spell, except that the distance available to the arcane juggler is less; only 200 ft. + 20 ft. per arcane juggler level."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 24,
+    "record_key": "Arcane Door ~ Arcane Juggler"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

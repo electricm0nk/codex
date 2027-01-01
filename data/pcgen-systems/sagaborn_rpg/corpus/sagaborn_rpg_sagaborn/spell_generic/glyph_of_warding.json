@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Glyph of Warding",
+    "name": "Glyph of Warding",
+    "description": "This powerful inscription harms those who enter, pass, or open the warded area or object. A Glyph of Warding can guard a bridge or passage, ward a portal, trap a chest or box, and so on. You set the conditions of the Ward. Typically, any creature entering the warded area or opening the warded object without speaking a password (which you set when casting the spell) is subject to the magic it stores. Alternatively, or in addition to a password trigger, Glyphs can be set according to physical characteristics (such as height or weight) or creature type, subtype, or kind. Glyphs can also be set with respect to good, evil, law, or chaos, or to pass those of your religion. They cannot be set according to class, Hit Dice, or level. Glyphs respond to invisible creatures normally but are not triggered by those who travel past them ethereally. Multiple Glyphs cannot be cast on the same area. However, if a cabinet has three drawers, each can be separately Warded. When casting the spell, you weave a tracery of faintly-glowing lines around the warding sigil. A Glyph can be placed to conform to any shape up to the limitations of your total square footage. When the spell is completed, the Glyph and tracery become nearly invisible. Glyphs cannot be affected or bypassed by such means as physical or magical probing, though they can be dispelled. Mislead, Polymorph, and Nondetection (and similar magical effects) can fool a Glyph, though non-magical disguises and the like can't. Read Magic allows you to identify a Glyph of Warding with a DC 13 Spellcraft check. Identifying the Glyph does not discharge it and allows you to know the basic nature of the Glyph (version, type of damage caused, what spell is stored). Note:Magic traps such as Glyph of Warding are hard to detect and disable. A rogue (only) can use the Search skill to find the Glyph and Disable Device to thwart it. The DC in each case is 25 + spell level, or 28 for Glyph of Warding. Depending on the version selected, a Glyph either blasts the intruder or activates a spell. Blast Glyph A Blast Glyph deals 1d8 points of damage per two caster levels (maximum 5d8) to the intruder and to all within 5' of him or her. The damage type is chosen by the caster upon casting (fire, ice, acid, electricity or sonic) Each creature affected can attempt a Reflex save to take half damage. Spell resistance applies against this effect. Spell Glyph You can store any harmful spell of 3rd level or lower that you know. All level-dependent features of the spell are based on your caster level at the time of casting the Glyph. If the spell has a target, it targets the intruder. If the spell has an area or an amorphous effect it is centered on the intruder. If the spell summons creatures, they appear as close as possible to the intruder and attack. Saving throws and spell resistance operate as normal, except that the DC is based on the level of the spell stored in the Glyph.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Mana=5"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Object touched or up to 5' square per level"
+      },
+      {
+        "key": "DURATION",
+        "value": "Permanent until discharged"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "See text"
+      },
+      {
+        "key": "DESC",
+        "value": "This powerful inscription harms those who enter, pass, or open the warded area or object. A Glyph of Warding can guard a bridge or passage, ward a portal, trap a chest or box, and so on. You set the conditions of the Ward. Typically, any creature entering the warded area or opening the warded object without speaking a password (which you set when casting the spell) is subject to the magic it stores. Alternatively, or in addition to a password trigger, Glyphs can be set according to physical characteristics (such as height or weight) or creature type, subtype, or kind. Glyphs can also be set with respect to good, evil, law, or chaos, or to pass those of your religion. They cannot be set according to class, Hit Dice, or level. Glyphs respond to invisible creatures normally but are not triggered by those who travel past them ethereally. Multiple Glyphs cannot be cast on the same area. However, if a cabinet has three drawers, each can be separately Warded. When casting the spell, you weave a tracery of faintly-glowing lines around the warding sigil. A Glyph can be placed to conform to any shape up to the limitations of your total square footage. When the spell is completed, the Glyph and tracery become nearly invisible. Glyphs cannot be affected or bypassed by such means as physical or magical probing, though they can be dispelled. Mislead, Polymorph, and Nondetection (and similar magical effects) can fool a Glyph, though non-magical disguises and the like can't. Read Magic allows you to identify a Glyph of Warding with a DC 13 Spellcraft check. Identifying the Glyph does not discharge it and allows you to know the basic nature of the Glyph (version, type of damage caused, what spell is stored). Note:Magic traps such as Glyph of Warding are hard to detect and disable. A rogue (only) can use the Search skill to find the Glyph and Disable Device to thwart it. The DC in each case is 25 + spell level, or 28 for Glyph of Warding. Depending on the version selected, a Glyph either blasts the intruder or activates a spell. Blast Glyph A Blast Glyph deals 1d8 points of damage per two caster levels (maximum 5d8) to the intruder and to all within 5' of him or her. The damage type is chosen by the caster upon casting (fire, ice, acid, electricity or sonic) Each creature affected can attempt a Reflex save to take half damage. Spell resistance applies against this effect. Spell Glyph You can store any harmful spell of 3rd level or lower that you know. All level-dependent features of the spell are based on your caster level at the time of casting the Glyph. If the spell has a target, it targets the intruder. If the spell has an area or an amorphous effect it is centered on the intruder. If the spell summons creatures, they appear as close as possible to the intruder and attack. Saving throws and spell resistance operate as normal, except that the DC is based on the level of the spell stored in the Glyph."
+      },
+      {
+        "key": "FACT",
+        "value": "MANA|5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_spells.lst",
+    "sha256": "930a4475adeca2e0da1245f1cb5f70b29a74ae6e76149e08134a73feff9f1a39",
+    "line": 85,
+    "record_key": "Glyph of Warding"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

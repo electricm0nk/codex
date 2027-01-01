@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 170.0,
+    "description": "This large satchel contains a shovel, two flasks of oil, a bullseye lantern, a flask of alchemist's fire, two flasks of holy water, 50 feet of hemp rope, a crowbar, a hammer and 10 nails, two vials of antiplague, and a wooden holy symbol.",
+    "key": "Zombie Slayer's Kit",
+    "name": "Zombie Slayer's Kit",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Kit"
+      },
+      {
+        "key": "COST",
+        "value": "170"
+      },
+      {
+        "key": "WT",
+        "value": "31"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "SPROP",
+        "value": "This large satchel contains a shovel, two flasks of oil, a bullseye lantern, a flask of alchemist's fire, two flasks of holy water, 50 feet of hemp rope, a crowbar, a hammer and 10 nails, two vials of antiplague, and a wooden holy symbol."
+      }
+    ],
+    "weight_lbs": 31.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 28,
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_equip_general.lst",
+    "record_key": "Zombie Slayer's Kit",
+    "sha256": "d73384e8548168ceffd65276b5f594333cf4bb9970d45e16a158f7080f01c346"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

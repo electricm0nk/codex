@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Wyrm Sniper ~ Skeleton Crew",
+    "name": "Skeleton Crew",
+    "class": "Gunslinger",
+    "description": "As long as a wyrm sniper has at least 1 grit point, she treats all light siege engines as requiring a crew of one fewer than normal to operate (minimum 1).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Wyrm Sniper ~ Skeleton Crew"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Wyrm Sniper Class Feature.Gunslinger Class Feature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As long as a wyrm sniper has at least 1 grit point, she treats all light siege engines as requiring a crew of one fewer than normal to operate (minimum 1)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Deeds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragonslayers_handbook/dsh_abilities_class.lst",
+    "sha256": "4b5cd150429a76968d453ae2cc570c187ea47f5b00c33b26f2af530f791eaf07",
+    "line": 17,
+    "record_key": "Wyrm Sniper ~ Skeleton Crew"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

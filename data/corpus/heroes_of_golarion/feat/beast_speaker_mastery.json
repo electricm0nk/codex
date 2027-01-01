@@ -1,0 +1,26 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Beast Speaker Mastery",
+    "category": "General",
+    "name": "Beast Speaker Mastery",
+    "description": "Your magical beast has developed abilities that only its wild kin would normally have. Your beast companion gains the abilities and bonuses listed in the mastery entry in its stat block. You must be of at least the indicated level for the companion to use these abilities, so if you dismiss a companion and gain a new beast companion of a different type, you retain the feat but might not yet be of sufficient level for the new companion to gain its mastery benefits.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 8,
+    "record_key": "Beast Speaker Mastery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

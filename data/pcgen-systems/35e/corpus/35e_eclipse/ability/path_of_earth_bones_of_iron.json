@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ Bones of Iron",
+    "name": "Path of Earth / Bones of Iron",
+    "description": "Some Witches call the strength of the Earth into their bodies, enhancing them in a wide variety of ways. The simplest technique knits bone and sinew together more strongly, adding 6d4 temporary hit points for 4 Power. Unfortunately, these may not be renewed until the duration runs out. The Iron Fist variant allows the user to treat his or her fists as maces, through which he or she may also channel Infliction as a Free Action when he or she strikes an enemy once per round. This costs 2 Power. The Iron Skin variant allows the user to gain +4 Natural Armor for 1 Power. The Iron Lung variant suspends the user's metabolism, briefly eliminating the user's need to breathe, stopping any poisons or bleeding, and making the Witch impervious to pain. This increases Fort saves by +4. The Iron Flesh technique provides a +2 enhancement bonus to the users Str and Con for 2 Power. All these effects last for 10 minutes and are notcumulative with themselves. The Witch may activate one per round as a Free Action.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ Bones of Iron"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5k"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "Some Witches call the strength of the Earth into their bodies, enhancing them in a wide variety of ways. The simplest technique knits bone and sinew together more strongly, adding 6d4 temporary hit points for 4 Power. Unfortunately, these may not be renewed until the duration runs out. The Iron Fist variant allows the user to treat his or her fists as maces, through which he or she may also channel Infliction as a Free Action when he or she strikes an enemy once per round. This costs 2 Power. The Iron Skin variant allows the user to gain +4 Natural Armor for 1 Power. The Iron Lung variant suspends the user's metabolism, briefly eliminating the user's need to breathe, stopping any poisons or bleeding, and making the Witch impervious to pain. This increases Fort saves by +4. The Iron Flesh technique provides a +2 enhancement bonus to the users Str and Con for 2 Power. All these effects last for 10 minutes and are notcumulative with themselves. The Witch may activate one per round as a Free Action."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 692,
+    "record_key": "The Path of Earth ~ Bones of Iron"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

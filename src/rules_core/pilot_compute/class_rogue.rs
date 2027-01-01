@@ -231,7 +231,7 @@ pub(super) const ROGUE_SECOND_TALENT_CHOICE_ID: &str = "choice:rogue_talent_2";
 // at levels 2/4/6/8 (the advanced-talent unlock is a list expansion of that
 // feature, not a new pillar), so no new pillar is grounded at level 10
 // either.
-// SD18 widening (cycle-2026-07-14T2000, tests/sd18_rogue_level11_sneak_attack.rs):
+// SD18 widening (cycle-2026-07-14T2000, tests/class_features/rogue_level11_sneak_attack.rs):
 // widens the gate to level 11, verified independently against d20pfsrd and
 // the Archives of Nethys aonprd.com mirror (both agree byte-for-byte): base
 // attack genuinely rises to +8 (11 * 3 / 4) while all three base saves stay

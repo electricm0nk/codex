@@ -1,0 +1,200 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Artificer",
+    "name": "Artificer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Art"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 45,
+        "head": "CLASS:Artificer",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Diplomacy|Disable Device|Drive|Heal|Intimidate|Listen|Munitions|Open Lock|TYPE=Profession|Ride|Search|TYPE=Tech|Use Rope|Use Steamcraft Device"
+          }
+        ]
+      },
+      {
+        "line": 46,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Sabotage (Ex)"
+          },
+          {
+            "key": "SAB",
+            "value": "Steamcraft Creations (Ex)"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Feral Child"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Master Craftsman +%|MasterCraftsman"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Steamcraft Focus|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MasterCraftsman|(CL-2)/3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "MasterCraftsman|0"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Steamcraft Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Skill Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Steamcraft Focus|1"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Artificer Skill Focus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_classes_base.lst",
+    "sha256": "614023b1cc898aedacc60e6f1771ecf628e45caa209b11c429e5cf2c40b2495b",
+    "line": 43,
+    "record_key": "Artificer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

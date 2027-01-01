@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Monkey",
+    "name": "Form of the Monkey",
+    "class": "Style Shifter",
+    "description": "You gain a +%1 bonus on damage rolls while prone.|max(0,WIS)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Monkey"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 bonus on damage rolls while prone.|max(0,WIS)"
+      },
+      {
+        "key": "DESC",
+        "value": "You can craw up to half your speed as a move action.|PREVARLT:ShifterLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a creature provokes an attack of opportunity from you, that creature is considered flat-footed against your attack.|PREVARGTEQ:ShifterLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you take a 5-foot step, you are treated as if you were still in your original space for the purposes of flanking others until the start of your next turn (though you can't use this aspect to provide flanking for yourself), and you can crawl up to your full speed as a move action.|PREVARGTEQ:ShifterLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 23,
+    "record_key": "Style Shifter ~ Form of the Monkey"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

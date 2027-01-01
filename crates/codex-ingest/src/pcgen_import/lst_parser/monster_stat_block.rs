@@ -12,7 +12,7 @@
 //! tokens — there is no `RACE:` (or any other) key prefixing the record
 //! itself. `race_ability.rs`'s parser extracts zero records from this file
 //! shape (confirmed: `grep -c "RACE:" b1_races.lst` → 0), which blocked
-//! Epic 5's first cycle (`docs/release/SD-22/progress.md`, the
+//! Epic 5's first cycle (`docs/stc/stc-22/progress.md`, the
 //! `E3.6-9 / E4.10-13 / E5.14-17` "new parsing code required" blocker
 //! entry). This module is the new, bounded parser that gap calls for —
 //! kept as a sibling module to `race_ability.rs` rather than folded into
@@ -264,7 +264,7 @@ fn parse_natural_attacks(value: &str) -> Vec<NaturalAttack> {
 mod tests {
     //! Internal smoke checks against small synthetic rows. The
     //! authoritative real-corpus acceptance surface lives in
-    //! `tests/sd17_b_monster_stat_block.rs`.
+    //! `tests/lst_monster_stat_block_parser.rs`.
     use super::*;
 
     #[test]

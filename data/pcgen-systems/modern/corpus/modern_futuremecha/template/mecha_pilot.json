@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Mecha Pilot",
+    "name": "Mecha Pilot",
+    "raw_tokens": [
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Piloting Large Mecha|Piloting Huge Mecha|Piloting Gargantuan Mecha|Piloting Colossal Mecha"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SzMdfr|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_Slots|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_hp|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_BaseSpeed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_Height|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_Weight|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FightingSpace|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_Reach|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_BasePurchaseDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "M_Hard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ShieldBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MchArmrPnlt|0"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_templates.lst",
+    "sha256": "dfdd92ac0ffd13b75ded0a6387462a69f6102c058679957fb3e00c4f64264e0d",
+    "line": 5,
+    "record_key": "Mecha Pilot"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

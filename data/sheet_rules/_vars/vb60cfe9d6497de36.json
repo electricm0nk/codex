@@ -1,0 +1,1 @@
+{"var":"vb60cfe9d6497de36","label":"Sorcerer Bloodline Feat Animal Affinity","declared_by":["heroes_of_golarion:class_feature:bloodline_tracker"],"contributions":[{"rule_id":"heroes_of_golarion:class_feature:unicorn_bloodline_feat_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

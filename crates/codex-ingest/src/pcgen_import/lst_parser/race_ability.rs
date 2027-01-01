@@ -195,7 +195,7 @@ impl LstDiagnostic {
             line_number,
             raw_line: raw_line.to_string(),
             kind,
-            slice: "SD17-B-3",
+            slice: "lst-race-ability",
             message: message.into(),
         }
     }
@@ -204,7 +204,7 @@ impl LstDiagnostic {
     /// All LST parser diagnostics carry the SD17-B-3 tag, so this is a
     /// structural assertion used by the acceptance tests.
     pub fn kind_is_malformed_race_or_ability(&self) -> bool {
-        self.slice == "SD17-B-3"
+        self.slice == "lst-race-ability"
             && matches!(
                 self.kind,
                 LstDiagnosticKind::MalformedRacePointer
@@ -313,7 +313,7 @@ fn handle_race_directive(
             raw_line,
             LstDiagnosticKind::MalformedRacePointer,
             format!(
-                "{} include directive has no target [SD17-B-3]",
+                "{} include directive has no target [lst-race-ability]",
                 directive_name
             ),
         ));
@@ -350,7 +350,7 @@ fn handle_ability_directive(
                 line_number,
                 raw_line,
                 LstDiagnosticKind::MalformedAbilityDeclaration,
-                "ABILITY directive has no target [SD17-B-3]",
+                "ABILITY directive has no target [lst-race-ability]",
             ));
             return;
         }
@@ -377,7 +377,7 @@ fn handle_ability_directive(
             line_number,
             raw_line,
             LstDiagnosticKind::MalformedAbilityDeclaration,
-            "ABILITY declaration has no parseable fields [SD17-B-3]",
+            "ABILITY declaration has no parseable fields [lst-race-ability]",
         ));
         return;
     }
@@ -550,7 +550,7 @@ fn split_trailing_modifiers(input: &str) -> (String, Vec<String>) {
 #[cfg(test)]
 mod tests {
     //! Internal smoke checks. The authoritative acceptance surface lives
-    //! in `tests/sd17_b_races_and_abilities.rs`; these are quick guard
+    //! in `tests/lst_race_and_ability_parser.rs`; these are quick guard
     //! tests for the helper functions themselves.
     use super::*;
 
@@ -584,7 +584,7 @@ mod tests {
             LstDiagnosticKind::MalformedRacePointer,
             "no target",
         );
-        assert_eq!(d.slice, "SD17-B-3");
+        assert_eq!(d.slice, "lst-race-ability");
         assert!(d.kind_is_malformed_race_or_ability());
     }
 }

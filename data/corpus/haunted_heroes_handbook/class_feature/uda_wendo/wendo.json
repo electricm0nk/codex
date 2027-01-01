@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Uda Wendo ~ Wendo",
+    "name": "Wendo",
+    "class": "Uda Wendo",
+    "description": "Rather than channeling spirits, an uda wendo channels the wendo, otherworldly entities that walk among mortals. This functions like channeling a spirit, except instead of requiring a favored location to channel a wendo, an uda wendo must offer the wendo a sacrifice worth at least %1 gp. Alternatively, the uda wendo can instead accept 1 point of burn, as per the kineticist class ability (Occult Adventures 11), instead of sacrificing material wealth. While channeling a wendo, the uda wendo gains the 1st-level domain power of one druid animal or terrain domain (Ultimate Magic 33), or the 1st-level domain power of one of the following cleric domains: Air, Animal, Community, Darkness, Death, Destruction, Earth, Fire, Healing, Knowledge, Protection, Rune, Strength, Sun, Trickery, War, Water, or Weather. The uda wendo has an effective cleric or druid level equal to 1/2 his medium level (minimum 1st) for the purpose of this ability. In addition, he adds all spells from his chosen domain that are of a spell level he can cast (including modifications to the uda wendo’s spellcasting from the archmage arcana or divine surge lesser spirit powers) to his medium spell list and medium spells known as medium spells of their domain spell level. An uda wendo cannot invite allies to a seance to summon a wendo, and by channeling a wendo, the uda wendo allows the entity to gain 2 points of influence over him. If any sentient creature that doesn’t practice juju witnesses the uda wendo’s seance, both creatures become permanently cursed with a –2 penalty on all d20 rolls and checks (as per bestow curse) and the attempt fails. This ability alters spirit.|50*TL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Uda Wendo ~ Wendo"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Medium Class Feature.UdaWendoClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainPowerTimes|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "Rather than channeling spirits, an uda wendo channels the wendo, otherworldly entities that walk among mortals. This functions like channeling a spirit, except instead of requiring a favored location to channel a wendo, an uda wendo must offer the wendo a sacrifice worth at least %1 gp. Alternatively, the uda wendo can instead accept 1 point of burn, as per the kineticist class ability (Occult Adventures 11), instead of sacrificing material wealth. While channeling a wendo, the uda wendo gains the 1st-level domain power of one druid animal or terrain domain (Ultimate Magic 33), or the 1st-level domain power of one of the following cleric domains: Air, Animal, Community, Darkness, Death, Destruction, Earth, Fire, Healing, Knowledge, Protection, Rune, Strength, Sun, Trickery, War, Water, or Weather. The uda wendo has an effective cleric or druid level equal to 1/2 his medium level (minimum 1st) for the purpose of this ability. In addition, he adds all spells from his chosen domain that are of a spell level he can cast (including modifications to the uda wendo’s spellcasting from the archmage arcana or divine surge lesser spirit powers) to his medium spell list and medium spells known as medium spells of their domain spell level. An uda wendo cannot invite allies to a seance to summon a wendo, and by channeling a wendo, the uda wendo allows the entity to gain 2 points of influence over him. If any sentient creature that doesn’t practice juju witnesses the uda wendo’s seance, both creatures become permanently cursed with a –2 penalty on all d20 rolls and checks (as per bestow curse) and the attempt fails. This ability alters spirit.|50*TL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Wendo Domain Choice|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainPowerTimes|3+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainLVL|max(1,MediumLVL/2)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 90,
+    "record_key": "Uda Wendo ~ Wendo"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

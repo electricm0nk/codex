@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Soul Warden ~ Bonus Feat ~ Threnodic Spell",
+    "name": "Threnodic Spell",
+    "class": "Soul Warden",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Bonus Feat ~ Threnodic Spell"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Bonus Feat"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Spell Focus (Necromancy)"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Religion)=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Threnodic Spell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 98,
+    "record_key": "Soul Warden ~ Bonus Feat ~ Threnodic Spell"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

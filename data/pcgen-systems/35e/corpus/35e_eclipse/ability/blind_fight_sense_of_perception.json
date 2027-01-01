@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blind Fight ~ Sense of Perception",
+    "name": "Blind Fight / Sense of Perception",
+    "description": "(+6 CP) requires Darksense and allows the character to sense the structure of matter within the Darksense radius. The character can now feel matter, its divisions, and any empty spaces (or spaces filled with air or water). He or she can sense the internal mechanism of a lock and the heartbeats of living creatures. Creatures can still Hide from users, but the user gains a +10 bonus to find hidden doors and spaces.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blind Fight ~ Sense of Perception"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Blind Fight_1d / Sense of Perception"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Blind Fight"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) requires Darksense and allows the character to sense the structure of matter within the Darksense radius. The character can now feel matter, its divisions, and any empty spaces (or spaces filled with air or water). He or she can sense the internal mechanism of a lock and the heartbeats of living creatures. Creatures can still Hide from users, but the user gains a +10 bonus to find hidden doors and spaces."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 34,
+    "record_key": "Blind Fight ~ Sense of Perception"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

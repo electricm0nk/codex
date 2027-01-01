@@ -1,10 +1,10 @@
 //! The game system a package, a book list or a converter run belongs to.
 //!
-//! SD-37 Epic 1 (`docs/release/SD-37-starfinder-1e/decisions.md §7`): Pathfinder 1e and
+//! SD-37 Epic 1 (`docs/stc/stc-37-starfinder-1e/decisions.md §7`): Pathfinder 1e and
 //! Starfinder 1e share one engine, so every place that names a data root or a book list is
 //! keyed by a [`GameSystem`]. Pathfinder's paths are unchanged (`data/sheet_rules/`,
 //! `data/corpus/`); Starfinder's live under `data/starfinder-1e/`. Cyberpunk RED (SD-38,
-//! `docs/release/SD-38-cyberpunk-red/decisions.md §8`) has a corpus under
+//! `docs/stc/stc-38-cyberpunk-red/decisions.md §8`) has a corpus under
 //! `data/cyberpunk-red/corpus` and no sheet-rule package. The id strings are the
 //! desktop's `RuleSetId` literals (`apps/desktop/src/characterHub/LandingScreen.tsx`) and the
 //! save envelope's `game_system` field (`src/saved_character/mod.rs`).
@@ -281,7 +281,7 @@ mod tests {
         assert!(std::ptr::eq(keyed.unwrap(), default.unwrap()));
     }
 
-    /// SD-38 E0.1 (`docs/release/SD-38-cyberpunk-red/decisions.md §8`): Cyberpunk RED is the
+    /// SD-38 E0.1 (`docs/stc/stc-38-cyberpunk-red/decisions.md §8`): Cyberpunk RED is the
     /// third system. Its id is the desktop's `RuleSetId` literal, its corpus lives under
     /// `data/cyberpunk-red/corpus`, and it has **no** sheet-rule package (`None`, never a path to
     /// an empty directory). Pathfinder's and Starfinder's strings are unchanged.

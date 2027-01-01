@@ -1,0 +1,21 @@
+.F......
+======================================================================
+FAIL: test_the_committed_list_and_marks_agree (scripts.tests.test_slow_tier.Check.test_the_committed_list_and_marks_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-engine/scripts/tests/test_slow_tier.py", line 80, in test_the_committed_list_and_marks_agree
+    self.assertEqual(slow_tier.check(slow_tier.rows()), [])
+AssertionError: Lists differ: ['marked slow but not in slow-tier.tsv: ab[66 chars]lls'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'marked slow but not in slow-tier.tsv: ability_budget_class_features_minor_magic_taken_twice_holds_both_spells'
+
++ []
+- ['marked slow but not in slow-tier.tsv: '
+-  'ability_budget_class_features_minor_magic_taken_twice_holds_both_spells']
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.282s
+
+FAILED (failures=1)

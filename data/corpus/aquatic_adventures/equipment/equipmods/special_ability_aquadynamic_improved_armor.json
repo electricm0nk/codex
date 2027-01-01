@@ -1,0 +1,63 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": 15000.0,
+    "description": "This sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +10 competence bonus on Swim checks.",
+    "key": "Special Ability ~ Aquadynamic / Improved ~ Armor",
+    "name": "Aquadynamic (Improved)",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Aquadynamic / Improved ~ Armor"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "COST",
+        "value": "15000"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "Special Ability ~ Aquadynamic ~ Armor,Special Ability ~ Aquadynamic / Greater ~ Armor"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.62"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "2,ArmorEnhancement,Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": "This sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +10 competence bonus on Swim checks."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T10:32:24Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 10,
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_equipmods.lst",
+    "record_key": "Special Ability ~ Aquadynamic / Improved ~ Armor",
+    "sha256": "c761a185d2d67bed88d204d4983526f059ae9bdaa89dfd7f015d9de9ee43d152"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ]
+}

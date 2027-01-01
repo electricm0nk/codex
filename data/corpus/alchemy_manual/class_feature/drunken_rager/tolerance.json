@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Drunken Rager ~ Tolerance",
+    "name": "Tolerance",
+    "class": "Barbarian",
+    "description": "As long as she has at least 1 drunken rage point, a drunken rager gains a +1 bonus on saves against effects that would nauseate, poison , or sicken her, as well as saves to avoid addiction or other ill effects associated with consuming alcohol.|floor(BarbarianLVL/3)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Drunken Rager ~ Tolerance"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.SpecialQuality.Extraordinary.ArchetypeAbility.BarbarianTrapSense"
+      },
+      {
+        "key": "DESC",
+        "value": "As long as she has at least 1 drunken rage point, a drunken rager gains a +1 bonus on saves against effects that would nauseate, poison , or sicken her, as well as saves to avoid addiction or other ill effects associated with consuming alcohol.|floor(BarbarianLVL/3)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/alchemy_manual/am_abilities_class.lst",
+    "sha256": "2d8c5d7c2ae919a1697aa50f8db6fcf81506b9e54c27d9c81aab1e6e7a55aff2",
+    "line": 14,
+    "record_key": "Drunken Rager ~ Tolerance"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

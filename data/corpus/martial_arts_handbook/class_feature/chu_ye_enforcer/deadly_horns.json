@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Chu Ye Enforcer ~ Deadly Horns",
+    "name": "Deadly Horns",
+    "class": "Chu Ye Enforcer",
+    "description": "While in his vigilante identity, a Chu Ye enforcer gains a gore attack. This is a primary natural attack that deals 1d6 points of piercing damage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chu Ye Enforcer ~ Deadly Horns"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VigilanteClassFeatures.ChuYeEnforcerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "While in his vigilante identity, a Chu Ye enforcer gains a gore attack. This is a primary natural attack that deals 1d6 points of piercing damage."
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Gore,Weapon.Natural.Weapon Group Natural.Melee.Finesseable.Bludgeoning.Piercing,*1,1d6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_ui.lst",
+    "sha256": "f330d0828a61dd0b1e40ab7b138dcff6cead5090e3d1d950a0f64fd3c137e40a",
+    "line": 16,
+    "record_key": "Chu Ye Enforcer ~ Deadly Horns"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

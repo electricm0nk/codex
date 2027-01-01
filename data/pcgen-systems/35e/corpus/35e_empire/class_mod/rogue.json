@@ -1,0 +1,69 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Rogue",
+    "name": "Rogue",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Rogue",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 166,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Black Marketeer"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Friends in Low Places"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Criminal Mastermind"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Kingpin"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/empire/empire_classes.lst",
+    "sha256": "50552686bd29ac603cd1aaa33111fbb416e7b78d0706941cb918c3d493d91f4b",
+    "line": 165,
+    "record_key": "CLASS:Rogue.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

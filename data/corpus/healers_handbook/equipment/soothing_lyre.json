@@ -1,0 +1,80 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "MagicItems",
+    "cost_gp": 45000.0,
+    "description": "This ornate string instrument looks as if it were crafted from gold and silver but is as light as hollow wood. When the proper chords are struck (a standard action), the bearer can target all creatures within a 30-foot-radius burst with a lullaby spell (DC 13) that lasts as long as the bearer concentrates plus up to 13 rounds. Additionally, once per day as a standard action, she can strum the lyre to affect up to nine creatures with mass cure light wounds, as per the spell. If the character has the bardic performance class feature, instead of this effect, she can perform a soothing performance once per day, even if she is not of sufficient level to normally have access to that ability (this still requires 4 rounds of continuous performance and still uses her bard level as the caster level). A bard who can use soothing performance and who plays the lyre as part of her performance increases her effective caster level for that ability by 1.",
+    "key": "Soothing Lyre",
+    "name": "Soothing Lyre",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "Perform (String Instruments)",
+          "2",
+          "TYPE=Circumstance"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Wondrous.Instrument.String.LesserMajor"
+      },
+      {
+        "key": "COST",
+        "value": "45000"
+      },
+      {
+        "key": "WT",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      },
+      {
+        "key": "DESC",
+        "value": "This ornate string instrument looks as if it were crafted from gold and silver but is as light as hollow wood. When the proper chords are struck (a standard action), the bearer can target all creatures within a 30-foot-radius burst with a lullaby spell (DC 13) that lasts as long as the bearer concentrates plus up to 13 rounds. Additionally, once per day as a standard action, she can strum the lyre to affect up to nine creatures with mass cure light wounds, as per the spell. If the character has the bardic performance class feature, instead of this effect, she can perform a soothing performance once per day, even if she is not of sufficient level to normally have access to that ability (this still requires 4 rounds of continuous performance and still uses her bard level as the caster level). A bard who can use soothing performance and who plays the lyre as part of her performance increases her effective caster level for that ability by 1. "
+      },
+      {
+        "key": "QUALITY",
+        "value": "Aura|strong conjuration and enchantment"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Caster Level|13th"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Slot|none"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Cost|22,500 gp"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Construction Requirements|Craft Wondrous Item, lullaby, mass cure light wounds, creator must be a bard of at least 12th level with the bardic performance class ability"
+      }
+    ],
+    "weight_lbs": 3.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 21,
+    "path": "pathfinder/paizo/player_companion/healers_handbook/hhb_equip_magic_items.lst",
+    "record_key": "Soothing Lyre",
+    "sha256": "871cb5f271363cc5bddd0774df39b22e736155eab012cfc0f6e6bd8699cae556"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -5,7 +5,7 @@
     "cost_gp": 11250.0,
     "description": "Infects subject with chosen disease.",
     "key": "Wand of Contagion",
-    "name": "Wand",
+    "name": "Wand of Contagion",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

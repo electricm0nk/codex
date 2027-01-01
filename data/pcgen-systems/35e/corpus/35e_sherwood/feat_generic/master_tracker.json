@@ -1,0 +1,97 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:25Z",
+  "data": {
+    "member_types": [
+      "Noble"
+    ],
+    "key": "Master Tracker",
+    "name": "Master Tracker",
+    "description": "You have mastered the ways of the hunter, allowing you to follow enemies through even the most",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Track"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the ways of the hunter, allowing you to follow enemies through even the most"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/battlefield_press/sherwood/sherwood_feats_mods.lst",
+        "line": 53,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "Noble"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Track"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You have mastered the ways of the hunter, allowing you to follow enemies through even the most"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "TYPE",
+        "value": "Noble"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/battlefield_press/sherwood/sherwood_feats.lst",
+    "sha256": "2759d0eba0f0dee2b0af890c5b771d2ba66becc1b112f1e6ae3c139fcee23880",
+    "line": 27,
+    "record_key": "Master Tracker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

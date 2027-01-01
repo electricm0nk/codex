@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Spell Points ~ Ranger",
+    "name": "Spell Points ~ Ranger",
+    "description": "Spell points %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Spell_Points_Ranger|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Spell points %1|Spell_Points_Ranger"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|AUTOMATIC|Bonus Spell Points (Ranger)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|1|TYPE=Base|PRECLASS:1,Ranger=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|4|TYPE=Base|PRECLASS:1,Ranger=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|9|TYPE=Base|PRECLASS:1,Ranger=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|10|TYPE=Base|PRECLASS:1,Ranger=14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|17|TYPE=Base|PRECLASS:1,Ranger=15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|20|TYPE=Base|PRECLASS:1,Ranger=16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|25|TYPE=Base|PRECLASS:1,Ranger=17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|26|TYPE=Base|PRECLASS:1,Ranger=18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|41|TYPE=Base|PRECLASS:1,Ranger=19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger|48|TYPE=Base|PRECLASS:1,Ranger=20"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 99,
+    "record_key": "Spell Points ~ Ranger"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

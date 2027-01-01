@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn Ancestry ~ Bronze",
+    "name": "Bronze",
+    "description": "You have Bronze Brass Dragonborn Ancestry",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn Ancestry ~ Bronze"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Ancestry"
+      },
+      {
+        "key": "DESC",
+        "value": "You have Bronze Brass Dragonborn Ancestry"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Subrace ~ Bronze"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbornBreathWeaponDexSave,DragonbornBreathWeaponLine,DragonbornBreathWeapon_Lightning|1|TYPE=Base"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 91,
+    "record_key": "Dragonborn Ancestry ~ Bronze"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

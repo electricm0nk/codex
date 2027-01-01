@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:55:15Z",
+  "data": {
+    "key": "Bolas (3 Ball)",
+    "name": "Bolas (3 Ball)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Bolas (3 Ball)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Exotic.Ranged.Thrown.Bludgeoning"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "RANGE",
+        "value": "10"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      },
+      {
+        "key": "SPROP",
+        "value": "Trips target on a successful ranged touch attack. Target must then make a grapple check to avoid being grappled as well."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/gladiator_sands_of_death/gladiatorequipweapranged.lst",
+    "sha256": "f1f9fda180c99d0f2ce403acd00a8d894943f98e0b55414671b242b9b0838402",
+    "line": 5,
+    "record_key": "Bolas (3 Ball)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,2 @@
+root-test: 8710 passed 1 failed 166 ignored; failed test restored and re-run ok (root-rerun.log)
+desktop-test: 1522 passed 0 failed 271 ignored

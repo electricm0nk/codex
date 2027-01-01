@@ -1,0 +1,114 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "GC_Arcane Spellcaster",
+    "name": "Spellcaster",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "GC_Arcane Spellcaster"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Arcane Spellcaster"
+      },
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "GenericClass.PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCELONG",
+        "value": "UA"
+      },
+      {
+        "key": "SOURCESHORT",
+        "value": "UA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.77"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcane Spellcaster Good Save|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*1/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:ArcaneSpellCasterFortitudeSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:ArcaneSpellCasterReflexSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3|PREVAREQ:ArcaneSpellCasterWillSaveGood,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:ArcaneSpellCasterFortitudeSaveGood,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:ArcaneSpellCasterReflexSaveGood,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2|PREVAREQ:ArcaneSpellCasterWillSaveGood,1"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 1172,
+        "head": "CLASS:Spellcaster",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "1,[!PRECLASS:1,%=1],[PRECLASS:1,TYPE.GenericClass=1]"
+          }
+        ]
+      },
+      {
+        "line": 1174,
+        "head": "CLASS:Spellcaster",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_classes.lst",
+    "sha256": "d1336b89b8176a02ef798f7a9babe19ad501844f34f8b96f2e3d10a0845d995c",
+    "line": 1170,
+    "record_key": "GC_Arcane Spellcaster"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

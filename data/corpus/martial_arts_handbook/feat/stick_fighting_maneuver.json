@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:00:48Z",
+  "data": {
+    "key": "Stick-Fighting Maneuver",
+    "category": "Combat",
+    "name": "Stick-Fighting Maneuver",
+    "description": "Your attacks with sticks have become blindingly fast, and you can throw in a combat maneuver between your attacks. When making a full attack using only clubs, a quarterstaff, dan bongs, saps, or tonfas, you can perform a combat maneuver as an extra attack using your full base attack bonus.",
+    "prerequisites": [
+      "PREABILITY:2,CATEGORY=FEAT,Stick-Fighting Counter,Stick-Fighting Style",
+      "PRETOTALAB:6"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_feats.lst",
+    "sha256": "327d88e8a1264556afc8f72d08d8a4ee8b243c1897b46752abc9d77ca765f51d",
+    "line": 40,
+    "record_key": "Stick-Fighting Maneuver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,548 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Pyrokineticist",
+    "name": "Pyrokineticist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Psionic.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicclasses"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|Prestige"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Psionic"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 152,
+        "head": "CLASS:Pyrokineticist",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "CG,CN,CE"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Alchemy=1,Knowledge (Psionics)=1"
+          },
+          {
+            "key": "PRESPELL",
+            "value": "1,Control Flames"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must have set fire to a structure of any size just to watch it burn"
+          },
+          {
+            "key": "PREVARGTEQ",
+            "value": "BasePowerPoints,10"
+          }
+        ]
+      },
+      {
+        "line": 154,
+        "head": "CLASS:Pyrokineticist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|Knowledge (Psionics)|Psicraft"
+          }
+        ]
+      },
+      {
+        "line": 156,
+        "head": "CLASS:Pyrokineticist",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "SPELL"
+          },
+          {
+            "key": "MEMORIZE",
+            "value": "NO"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Pyrokineticist|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Psion"
+          }
+        ]
+      },
+      {
+        "line": 157,
+        "head": "SUBCLASS:Pyrokineticist(Wis)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Clairsentience"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Seer],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 158,
+        "head": "SUBCLASS:Pyrokineticist(Int)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Metacreativity"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Shaper],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 159,
+        "head": "SUBCLASS:Pyrokineticist(Con)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychokinesis"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CON"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Savant],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 160,
+        "head": "SUBCLASS:Pyrokineticist(Str)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychometabolism"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "STR"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Egoist],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 161,
+        "head": "SUBCLASS:Pyrokineticist(Dex)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Psychoportation"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "DEX"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Nomad],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 162,
+        "head": "SUBCLASS:Pyrokineticist(Cha)",
+        "raw_tokens": [
+          {
+            "key": "CHOICE",
+            "value": "SCHOOL|Telepathy"
+          },
+          {
+            "key": "SPELLSTAT",
+            "value": "CHA"
+          },
+          {
+            "key": "PREMULT",
+            "value": "1,[PRESUBCLASS:1,Telepath],[!PRECLASS:1,Psion=1]"
+          }
+        ]
+      },
+      {
+        "line": 164,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|PsionicClass"
+          }
+        ]
+      },
+      {
+        "line": 166,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|PyrokineticistML|classlevel(\"APPLIEDAS=NONEPIC\")"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|PyrokineticistML|var(\"BL=Pyrokineticist\")"
+          },
+          {
+            "key": "DEFINE",
+            "value": "PyrokineticistML|0"
+          }
+        ]
+      },
+      {
+        "line": 167,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PyrokineticistML,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PyrokineticistML,3"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|5|PREVARGTEQ:PyrokineticistML,4"
+          }
+        ]
+      },
+      {
+        "line": 168,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PyrokineticistML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PyrokineticistML,6"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|7|PREVARGTEQ:PyrokineticistML,7"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PyrokineticistML,8"
+          }
+        ]
+      },
+      {
+        "line": 169,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PyrokineticistML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BasePowerPoints|9|PREVARGTEQ:PyrokineticistML,10"
+          }
+        ]
+      },
+      {
+        "line": 170,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-1)/4))*2+1|PREVARGTEQ:PyrokineticistML,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-2)/4))*2+3|PREVARGTEQ:PyrokineticistML,3"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-3)/4))*2+5|PREVARGTEQ:PyrokineticistML,5"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-4)/4))*2+7|PREVARGTEQ:PyrokineticistML,7"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-5)/4))*2+9|PREVARGTEQ:PyrokineticistML,9"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-6)/4))*2+11|PREVARGTEQ:PyrokineticistML,11"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-7)/4))*2+13|PREVARGTEQ:PyrokineticistML,13"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-8)/4))*2+15|PREVARGTEQ:PyrokineticistML,15"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-9)/4))*2+17|PREVARGTEQ:PyrokineticistML,17"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BonusPowerPoints|(floor((BASESPELLSTAT-10)/4))*2+19|PREVARGTEQ:PsionML,19"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fire Lash|Touch Aflame"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fire Adaptation|Hand Afire"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Bolt of Fire"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Weapon Afire"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Breath of the Dragon"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Nimbus"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Firewalk"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fear no Fire"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Heat Death"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "KNOWN",
+            "value": "2,2,2,1"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Psionic Combat Mode|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Fire Lord"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+    "sha256": "ebb1823e3d44c2385abc734612c6c3c62bbfb3135eb9c1991ef9187bb3931e48",
+    "line": 150,
+    "record_key": "Pyrokineticist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

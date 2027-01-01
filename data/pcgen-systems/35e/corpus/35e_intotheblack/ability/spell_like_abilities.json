@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:00Z",
+  "data": {
+    "key": "Spell Like Abilities ~ Mal'Orm",
+    "name": "Spell-like Abilities",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spell Like Abilities ~ Mal'Orm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.SpellLike"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=5|Magic Stone,10+WIS|Soften Earth and Stone|Stone Shape"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=5|Stone Tell|Stoneskin"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/dragonwing_games/bastion_press/into_the_black/intotheblack_abilities.lst",
+    "sha256": "6bb23eb887cfa1e442a8f5787c65e6a401a503dad318a2cc713f1dd110ad0a7e",
+    "line": 21,
+    "record_key": "Spell Like Abilities ~ Mal'Orm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

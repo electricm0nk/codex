@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Arcane Arranger ~ Word on the Street",
+    "name": "Word on the Street",
+    "description": "You filter information constantly and remember everything. Through regular contacts, gossip, internet chats, and other situations, you have a deep knowledge of everyday things. You can make a Gather Information check on general or specific information instantaneously, and spend only an hour making a Gather Information check for restricted information. Retries may be made under normal rules.  Protected information still requires 1d4+1 hours for a check.  The purchase DC for using Gather Information is reduced by 10.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcane Arranger ~ Word on the Street"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Arcane Arranger Class Feature"
+      },
+      {
+        "key": "DESC",
+        "value": "You filter information constantly and remember everything. Through regular contacts, gossip, internet chats, and other situations, you have a deep knowledge of everyday things. You can make a Gather Information check on general or specific information instantaneously, and spend only an hour making a Gather Information check for restricted information. Retries may be made under normal rules.  Protected information still requires 1d4+1 hours for a check.  The purchase DC for using Gather Information is reduced by 10."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_abilities_class.lst",
+    "sha256": "bf90a117d3063f6bb8dda416fcf3f504096a42902a118eae0e4f3a97ebdbed0b",
+    "line": 25,
+    "record_key": "Arcane Arranger ~ Word on the Street"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

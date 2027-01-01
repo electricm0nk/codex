@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Madness",
+    "name": "Madness",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "DC|TYPE.Divine|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Will|-Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Wisdom|-Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|BASESPELLSTAT|Insanity"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Insanity|(var(\"CL=Cleric\")+var(\"BL=Cleric\"))/2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineDomainsandSpells"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain an Insanity score equal to half your class level. For spellcasting (determining bonus spells and DCs), you use your Wisdom score plus your Insanity score in place of Wisdom alone."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Madness=1|Confusion (Lesser)|Madness=2|Touch of Madness|Madness=3|Rage|Madness=4|Confusion|Madness=5|Bolts of Bedevilment|Madness=6|Phantasmal Killer|Madness=7|Insanity|Madness=8|Maddening Scream|Madness=9|Weird"
+      }
+    ],
+    "description": "You gain an Insanity score equal to half your class level. For spellcasting (determining bonus spells and DCs), you use your Wisdom score plus your Insanity score in place of Wisdom alone."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_domains.lst",
+    "sha256": "bea45d888b7da2c0e09c5354984eb82c910bcbbb29df053adbeb9b63fa8c1711",
+    "line": 38,
+    "record_key": "Madness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

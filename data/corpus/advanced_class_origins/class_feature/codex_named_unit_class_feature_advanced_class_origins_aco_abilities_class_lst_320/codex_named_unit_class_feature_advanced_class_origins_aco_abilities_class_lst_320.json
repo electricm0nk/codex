@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)",
+    "name": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)",
+    "class": null,
+    "description": "These fierce drummers are equally adept at tapping out a driving rhythm and rapping enemies upside the head with the same massive clubs they use to beat the crude hide-covered drums they carry into battle.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)"
+      },
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SkaldArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Skald=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)_WeaponProficiencies=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)_ScribeScroll=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)_LoreMaster=True,Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)_VersatilePerformance7=True,Skald_CF_RagingSong=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "These fierce drummers are equally adept at tapping out a driving rhythm and rapping enemies upside the head with the same massive clubs they use to beat the crude hide-covered drums they carry into battle."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Weapon Proficiency|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Fearsome Mien|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Deadly Rhythm|PRECLASS:1,Skald=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Weapon Master|PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Siege Drums|PRECLASS:1,Skald=7"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_LoreMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_Archetype_VersatilePerformance7|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_WeaponProficiencies|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_ScribeScroll|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_LoreMaster|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Skald_CF_VersatilePerformance7|true"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320) ~ Bonus Feat"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 320,
+    "record_key": "Codex-Named Unit (class_feature_advanced_class_origins_aco_abilities_class_lst_320)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "advanced_class_origins:aco_abilities_class.lst:320"
+  }
+}

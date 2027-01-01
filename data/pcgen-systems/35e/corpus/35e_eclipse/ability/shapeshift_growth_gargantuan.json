@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shapeshift ~ Growth ~ Gargantuan",
+    "name": "Shapeshift / Growth / Gargantuan",
+    "description": "(+6 CP) this can be extended to Gargantuan forms.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shapeshift ~ Growth ~ Gargantuan"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Shapeshift_2b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Shapeshift,Shapeshift ~ Growth"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) this can be extended to Gargantuan forms."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShapeshiftGrowth|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 724,
+    "record_key": "Shapeshift ~ Growth ~ Gargantuan"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

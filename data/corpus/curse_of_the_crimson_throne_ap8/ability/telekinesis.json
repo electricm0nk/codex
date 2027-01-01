@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Telekinesis",
+    "name": "Telekinesis",
+    "description": "As a standard action, a nosferatu can use telekinesis (caster level 12th).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Telekinesis"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a nosferatu can use telekinesis (caster level 12th)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 19,
+    "record_key": "Nosferatu Telekinesis"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

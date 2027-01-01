@@ -11,6 +11,6 @@ and `oracle_export.py` for parsing PCGen BatchExporter output
 oracle, verdict)` shape `scripts/box_ledger.py::load_oracle_results` reads
 (`AT-33-E1-002` condition 3) -- this package is what will eventually
 populate
-`docs/release/SD-33-computed-value-verification/artifacts/epic-2-oracle-harness/oracle-results.json`
+`docs/stc/stc-33-computed-value-verification/artifacts/epic-2-oracle-harness/oracle-results.json`
 for Epic 5's re-verification.
 """

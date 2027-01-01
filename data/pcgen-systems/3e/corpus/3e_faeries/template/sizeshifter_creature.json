@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Sizeshifter Creature",
+    "name": "Sizeshifter Creature",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.38"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=7"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,Flexable Creature"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|2|TYPE=Enhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2|TYPE=Inherent"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=max(TL,1)|Enlarge,11+CHA|Reduce,11+CHA"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates_focus.lst",
+    "sha256": "099987e605b63a314afd6fcf1b8a6f1f87e36647afd52712ebe6251a5aa4cbb9",
+    "line": 53,
+    "record_key": "Sizeshifter Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

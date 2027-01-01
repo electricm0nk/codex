@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Earth ~ Mouth of the Earth",
+    "name": "Path of Earth / Mouth of the Earth",
+    "description": "A vicious assault discipline, this calls upon the dark side of the earth - the grave mother, the mouth of the tomb - to cause severe disruption in the target's life. With this ability the Witch can upgrade the Affliction ability to cause d8's of damage instead of d4's, for +1 Power. An enemy killed by this dies in a spectacular fashion, such as rotting instantly, burning away into ash, or melting into goo. The Witch may also use a Paralyze attack ~ target must save or be Paralyzed for 1d4 rounds/hours/days/decades for 3/6/9/12 Power, instantly rot away or render useless inanimate organic material ~ 10 cubic feet per point of power, often used to dispose of bodies or sabotage food supplies, and inflict horrific diseases ~ as per Contagion, for 3 power. While tales persist of Witches with the power to kill with a glance, most Witches regard them as mere legend. What price the Dark Mother would demand for such a talent ~ essentially Finger of Death, and how much Power it would take, are matters of speculation.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Earth ~ Mouth of the Earth"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_5n"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "A vicious assault discipline, this calls upon the dark side of the earth - the grave mother, the mouth of the tomb - to cause severe disruption in the target's life. With this ability the Witch can upgrade the Affliction ability to cause d8's of damage instead of d4's, for +1 Power. An enemy killed by this dies in a spectacular fashion, such as rotting instantly, burning away into ash, or melting into goo. The Witch may also use a Paralyze attack ~ target must save or be Paralyzed for 1d4 rounds/hours/days/decades for 3/6/9/12 Power, instantly rot away or render useless inanimate organic material ~ 10 cubic feet per point of power, often used to dispose of bodies or sabotage food supplies, and inflict horrific diseases ~ as per Contagion, for 3 power. While tales persist of Witches with the power to kill with a glance, most Witches regard them as mere legend. What price the Dark Mother would demand for such a talent ~ essentially Finger of Death, and how much Power it would take, are matters of speculation."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.119"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 696,
+    "record_key": "The Path of Earth ~ Mouth of the Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

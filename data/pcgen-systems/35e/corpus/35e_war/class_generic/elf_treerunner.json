@@ -1,0 +1,326 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:20:58Z",
+  "data": {
+    "key": "Elf Treerunner",
+    "name": "Elf Treerunner",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ETr"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/war/war_35e/warclasses_35e.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Lightning Reflexes,Track"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%,Half-Elf"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Climb=8,Survival=4,Jump=6,Balance=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/war/war_35e/warclasses_35e.lst",
+        "line": 11,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Handle Animal|Hide|Jump|Knowledge (Nature)|Listen|Move Silently|Spot|Survival|Swim"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.53"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ETr"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Lightning Reflexes,Track"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Elf%,Half-Elf"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "4,Climb=8,Survival=4,Jump=6,Balance=6"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "5"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Balance|Climb|Handle Animal|Hide|Jump|Knowledge (Nature)|Listen|Move Silently|Spot|Survival|Swim"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 51,
+        "head": "CLASS:Elf Treerunner",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Lightning Reflexes,Track"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Elf%,Half-Elf"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Climb=8,Wilderness Lore=4,Jump=6,Balance=6"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "CLASS:Elf Treerunner",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Handle Animal|Hide|Intuit Direction|Jump|Knowledge (Nature)|Listen|Move Silently|Spot|Swim|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Internal|AUTOMATIC|TYPE=WeaponProfMartial"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|ElfTreerunnerLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ElfTreerunnerLVL|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Treewalking ~ Elf Treerunner|PREVARLT:ElfTreerunnerLvl,3"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Druid ~ Trackless Step"
+          }
+        ]
+      },
+      {
+        "line": 59,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Treewalking (Su) ~ Elf Treerunner|PREVARGTEQ:ElfTreerunnerLvl,3"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SpeakPlants|WIS+3"
+          },
+          {
+            "key": "DEFINE",
+            "value": "SpeakPlants|0"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Speak with Plants ~ Elf Treerunner"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arboreal Ally ~ Elf Treerunner"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arboreal Ambush ~ Elf Treerunner"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "VISION",
+            "value": "Darkvision (60')"
+          }
+        ]
+      },
+      {
+        "line": 64,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Arboreal Gate ~ Elf Treerunner"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "9",
+        "raw_tokens": []
+      },
+      {
+        "line": 66,
+        "head": "10",
+        "raw_tokens": []
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/war/warclasses.lst",
+    "sha256": "95dbf6ba5a9632648561f740f1fbff439e07bf7df59538afae87fe9fc01263a8",
+    "line": 49,
+    "record_key": "Elf Treerunner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

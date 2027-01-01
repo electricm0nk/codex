@@ -1,0 +1,19 @@
+{
+  "schema": "manifest.schema.json",
+  "instance": {
+    "pack_id": "lantern-road",
+    "name": "Lantern Road",
+    "version": "0.1.0",
+    "rules_version": "1.0",
+    "engine": "formula-sheet",
+    "maker": "Example Maker",
+    "license": {
+      "spdx": "CC0-1.0",
+      "text": "No rights reserved."
+    },
+    "kinds": {
+      "ability": 3,
+      "derived_value": 2
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Halfling Thrown Attacks",
+    "name": "+1 racial bonus on attack rolls with thrown weapons and slings.",
+    "description": "+1 racial bonus on attack rolls with thrown weapons and slings.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Halfling Thrown Attacks"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HalflingRacialTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "+1 racial bonus on attack rolls with thrown weapons and slings."
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT.Thrown,TOHIT.Sling|1|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 227,
+    "record_key": "Halfling Thrown Attacks"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

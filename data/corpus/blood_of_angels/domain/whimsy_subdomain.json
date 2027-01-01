@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Whimsy Subdomain",
+    "name": "Whimsy Subdomain",
+    "raw_tokens": [
+      {
+        "key": "PREALIGN",
+        "value": "CG,CN,CE"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREDOMAIN:1,Whimsy Subdomain],[PREVARLT:ChaosDomain,1]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Whimsical Channel|PREVARGTEQ:DomainChaosAbilityTriggerLVL,1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Domain Power ~ Chaos Blade|PREVARGTEQ:DomainChaosAbilityTriggerLVL,8"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ChaosDomain|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DomainChaosAbilityTriggerLVL|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosDomain|1|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosLVL|DomainLVL|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosDC|10+(DomainChaosLVL/2)+WIS|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosTimes|DomainPowerTimes|TYPE=Domain"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DomainChaosAbilityTriggerLVL|DomainAbilityTriggerLVL|TYPE=Domain"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Whimsy Subdomain=1|Protection From Law|Whimsy Subdomain=2|Align Weapon (Chaos Only)|Whimsy Subdomain=3|Magic Circle against Law|Whimsy Subdomain=4|Chaos Hammer|Whimsy Subdomain=5|Dispel Law|Whimsy Subdomain=6|Animate Objects|Whimsy Subdomain=7|Word of Chaos|Whimsy Subdomain=8|Cloak of Chaos|Whimsy Subdomain=9|Summon Monster IX (Chaos Spell Only)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_domains.lst",
+    "sha256": "c5169a8f0056ed5c80ef73d099928180dc9f0c40b313c02e37a25fba546df57a",
+    "line": 11,
+    "record_key": "Whimsy Subdomain"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)"
       },
       {
         "key": "NAMEISPI",
@@ -30,7 +30,7 @@
       },
       {
         "key": "PREMULT",
-        "value": "[redacted PI]"
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)],[!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)_Trapfinding=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)_TrapSense=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)_RogueTalent4=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)_RogueTalent8=True,Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242)_RogueTalent12=True]"
       },
       {
         "key": "DESCISPI",
@@ -42,23 +42,23 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242) ~ Reputation|PRECLASS:1,Rogue=1"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242) ~ Ready for Betrayal|PRECLASS:1,Rogue=3"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242) ~ Enthralling Agitation|PRECLASS:1,Rogue=4"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242) ~ Revolutionary's Cause|PRECLASS:1,Rogue=8"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_intrigue_isi_abilities_class_lst_242) ~ Leadership|PRECLASS:1,Rogue=12"
       },
       {
         "key": "COST",

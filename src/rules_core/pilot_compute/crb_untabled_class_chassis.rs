@@ -9,7 +9,7 @@
 //! them, so `modelled_class_books()` never learned their names and every
 //! `Kind::Class` unit for them reported `engine-does-not-hold` with the
 //! `class_absent_from_ClassId_ALL_and_book_class_id_enums` evidence
-//! (`docs/release/SD-34-book-completion/decisions.md §14`) regardless of
+//! (`docs/stc/stc-34-book-completion/decisions.md §14`) regardless of
 //! what the engine could otherwise do with them.
 //!
 //! # Scope: these 7, not CRB's ten prestige classes

@@ -1,0 +1,9 @@
+run_tests.sh: running here (no guest configured)
+
+> codex@0.46.0 test
+> node scripts/run-tests.mjs launchWindowWait
+
+launchWindowWait.test.mjs: all assertions passed
+PASS scripts/ui-smoke/lib/launchWindowWait.test.mjs
+
+1/1 test files passed.

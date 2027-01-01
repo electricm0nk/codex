@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Insightful Interaction",
+    "name": "Insightful Interaction",
+    "description": "Add +%1 to Wisdom-based skill checks in which you are trained. Additionally, by expending one use of mythic power, you can use +%2 in place of your Charisma modifier for Bluff, Diplomacy, and Intimidate checks for 1 hour.|MythicLevel/2|(MythicLevel/2)+WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Insightful Interaction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Hierophant"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Add +%1 to Wisdom-based skill checks in which you are trained. Additionally, by expending one use of mythic power, you can use +%2 in place of your Charisma modifier for Bluff, Diplomacy, and Intimidate checks for 1 hour.|MythicLevel/2|(MythicLevel/2)+WIS"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|STAT.WIS|(MythicLevel/2)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 67,
+    "record_key": "Mythic Path Ability ~ Insightful Interaction"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

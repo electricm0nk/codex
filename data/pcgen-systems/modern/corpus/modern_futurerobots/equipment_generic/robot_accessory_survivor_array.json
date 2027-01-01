@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot Accessory (Survivor Array)",
+    "name": "Robot Accessory (Survivor Array)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Robotic.PL6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureRobots"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Resistance To Fire|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Walk|10|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus,FireResistanceBonus|10|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "BONUS",
+        "value": "VISION|DarkVision|60|PRERACE:1,TYPE=Robot"
+      },
+      {
+        "key": "SPROP",
+        "value": "Purchase DC: %|15+(RobotPurchaseDC/5)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_equip_robotics.lst",
+    "sha256": "24511e52774725053bbe98bd85e32bcefa8bf0b140a089160c84ef75864e0e75",
+    "line": 323,
+    "record_key": "Robot Accessory (Survivor Array)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

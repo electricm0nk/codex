@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:25:30Z",
+  "data": {
+    "key": "Lethal Sideswipe ~ Charioteer",
+    "name": "Lethal Sideswipe",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Lethal Sideswipe ~ Charioteer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/gladiator_sands_of_death/gsd_abilities.lst",
+    "sha256": "452219d140d77812bcd7921e53540b4477817216650a1b8c3dc6e9644127f20b",
+    "line": 24,
+    "record_key": "Lethal Sideswipe ~ Charioteer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

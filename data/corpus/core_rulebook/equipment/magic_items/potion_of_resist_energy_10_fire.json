@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "Grants fire resistance 10 for 30 minutes.",
     "key": "Potion of Resist Energy 10 (Fire)",
-    "name": "Potion",
+    "name": "Potion of Resist Fire",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

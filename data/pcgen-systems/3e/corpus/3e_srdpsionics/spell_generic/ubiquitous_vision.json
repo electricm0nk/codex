@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Ubiquitous Vision",
+    "name": "Ubiquitous Vision",
+    "description": "You have all around vision",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(2*CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You have all around vision|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Applies bonuses to Search and Spot"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Search|1|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Spot|3|TYPE=Enhancement"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 601,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "This power grants the manifester reduced penalties and bonuses in specific situations. In effect, the manifester has a 360-degree sphere of sight, allowing him or her perfect view of creatures that might otherwise flank the manifester. Thus, flanking opponents gain no bonus on their attack rolls instead of +2, and rogues are denied their sneak attack because the character does not lose his or her bonus to Dexterity (but they may still sneak attack if the character is caught flat-footed). The character's Spot checks gain a +3 enhancement bonus, and his or her Search checks gain a +1 enhancement bonus. Concurrently, the character suffers a -4 enhancement penalty on saves against all gaze attacks during the power's duration.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=3"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(2*CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersqrstuvw"
+      },
+      {
+        "key": "DESC",
+        "value": "You have all around vision|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Applies bonuses to Search and Spot"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Search|1|TYPE=Enhancement"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|SKILL|Spot|3|TYPE=Enhancement"
+      },
+      {
+        "key": "DESC",
+        "value": "This power grants the manifester reduced penalties and bonuses in specific situations. In effect, the manifester has a 360-degree sphere of sight, allowing him or her perfect view of creatures that might otherwise flank the manifester. Thus, flanking opponents gain no bonus on their attack rolls instead of +2, and rogues are denied their sneak attack because the character does not lose his or her bonus to Dexterity (but they may still sneak attack if the character is caught flat-footed). The character's Spot checks gain a +3 enhancement bonus, and his or her Search checks gain a +1 enhancement bonus. Concurrently, the character suffers a -4 enhancement penalty on saves against all gaze attacks during the power's duration.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 300,
+    "record_key": "Ubiquitous Vision"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

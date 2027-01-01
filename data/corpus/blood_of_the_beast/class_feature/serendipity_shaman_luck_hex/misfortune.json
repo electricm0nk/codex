@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Serendipity Shaman Luck Hex ~ Misfortune",
+    "name": "Misfortune",
+    "class": "Serendipity Shaman Luck Hex",
+    "description": "As a standard action, a serendipity shaman can afflict one target within 30 feet with misfortune, causing it to take a -2 penalty on all saving throws against the shaman's spells. The effect lasts for 1 minute or until the target hits the shaman with an attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serendipity Shaman Luck Hex ~ Misfortune"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanHex.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Serendipity Shaman ~ Luck Hexes"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a serendipity shaman can afflict one target within 30 feet with misfortune, causing it to take a -2 penalty on all saving throws against the shaman's spells. The effect lasts for 1 minute or until the target hits the shaman with an attack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSNotLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanBattleHex.ShamanBonesHex.ShamanFlameHex.ShamanHeavensHex.ShamanLifeHex.ShamanLoreHex.ShamanNatureHex.ShamanStoneHex.ShamanWavesHex.ShamanWindHex.ShamanWoodHex"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 742,
+    "record_key": "Serendipity Shaman Luck Hex ~ Misfortune"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

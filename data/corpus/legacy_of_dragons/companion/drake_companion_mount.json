@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:11Z",
+  "data": {
+    "corpus_key": "Drake Companion ~ Mount",
+    "delivery": null,
+    "description": "The drake deigns to allow its charge to ride it, as long as she is at least one size category smaller than the drake. While carrying a rider, the drake can't burrow and it loses the benefits of the highest-level drake power it has from the following list (ordered from highest-level to lowest-level): greater flight, improved flight, flight, or glide.",
+    "description_variables": [],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "legacy_of_dragons:companion:drake_companion_mount",
+    "name": "Mount",
+    "owners": [
+      "legacy_of_dragons:companion:companion_aether_drake",
+      "legacy_of_dragons:companion:companion_air_drake",
+      "legacy_of_dragons:companion:companion_cold_drake",
+      "legacy_of_dragons:companion:companion_earth_drake",
+      "legacy_of_dragons:companion:companion_fire_drake",
+      "legacy_of_dragons:companion:companion_water_drake"
+    ],
+    "record_type": "ability",
+    "source_page": "p.24",
+    "stat_adjustments": [],
+    "type_segments": [
+      "DrakeCompanionPower",
+      "SpecialQuality"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_companion.lst",
+    "sha256": "96568643f02b9f109e3b4e85e3eeb9b5630a3e0b085dea88325dfbcfcfb6c7fc",
+    "line": 41,
+    "record_key": "Drake Companion ~ Mount"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

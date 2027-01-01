@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Damage Reduction I",
+    "name": "Damage Reduction I",
+    "description": null,
+    "mod_of": {
+      "kind": "ability",
+      "key": "Damage Reduction I",
+      "category": "Talent"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "CombatHeroTalent"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/swords_edge_publishing/roles_and_classes/combat_hero/combathero_abilities_talents.lst",
+    "sha256": "022568fec85672e3fc70be58e39f4de59a2022c5cf7a7c9ad281569f84fba028",
+    "line": 30,
+    "record_key": "CATEGORY=Talent|Damage Reduction I.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

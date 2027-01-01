@@ -1,0 +1,88 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:13Z",
+  "data": {
+    "key": "PLUS4A",
+    "name": "+4 (Enhancement to Armor)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "PLUS4A"
+      },
+      {
+        "key": "FORMATCAT",
+        "value": "MIDDLE"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=+4"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor"
+      },
+      {
+        "key": "PLUS",
+        "value": "4"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Masterwork.Enhancement.Magic.Plus4"
+      },
+      {
+        "key": "REPLACES",
+        "value": "PLUS1A,PLUS2A,PLUS3A,PLUS5A,MWORKA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdmagicitemsarmor"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|TYPE=ArmorEnhancement"
+      },
+      {
+        "key": "BONUS",
+        "value": "EQMARMOR|ACCHECK|1|TYPE=Enhancement|!PRETYPE:1,EQMODTYPE=MasterworkQuality"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Armor|1000*PLUSTOTAL*PLUSTOTAL"
+      },
+      {
+        "key": "BONUS",
+        "value": "ITEMCOST|TYPE=Armor|150|!PRETYPE:1,EQMODTYPE=MasterworkQuality"
+      },
+      {
+        "key": "ASSIGNTOALL",
+        "value": "NO"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_equipmods_magic.lst",
+    "sha256": "b1a72cafe1c52d61f1568f91d39f7f6fe1aa079f95a133241ef565795cd624d2",
+    "line": 48,
+    "record_key": "PLUS4A"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

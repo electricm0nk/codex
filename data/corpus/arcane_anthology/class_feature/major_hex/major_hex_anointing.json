@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Major Hex ~ Anointing",
+    "name": "Major Hex - Anointing",
+    "class": "Major Hex",
+    "description": "Witches with transformation patrons can gain a single anointing in place of a major hex. A witch can use any of the anointings she knows a total number of times per day equal to 3 + her witch level (%1). Unless an anointing specifies otherwise, all anointings require a standard action to apply (this provokes attacks of opportunity) and last for 1 minute per witch level (%2).|AnointingTimes|classlevel(\"Witch\")",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Major Hex ~ Anointing"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "WitchClassFeatures.ClassFeatures.WitchHex.MajorHex"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVARGTEQ:WitchMajorHexQualify,1],[PREVARGTEQ:WitchHexAbilityLVL,10]"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnointingTimes|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AnointingLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Witches with transformation patrons can gain a single anointing in place of a major hex. A witch can use any of the anointings she knows a total number of times per day equal to 3 + her witch level (%1). Unless an anointing specifies otherwise, all anointings require a standard action to apply (this provokes attacks of opportunity) and last for 1 minute per witch level (%2).|AnointingTimes|classlevel(\"Witch\")"
+      },
+      {
+        "key": "MULT",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Anointing|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnointingTimes|3+classlevel(\"Witch\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnointingLVL|classlevel(\"Witch\")"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|AnointingTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/arcane_anthology/arca_abilities_class.lst",
+    "sha256": "88a20b18985fc8d38bfc04decd2d23343b430f4a588e1232d9c87589153062db",
+    "line": 143,
+    "record_key": "Major Hex ~ Anointing"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

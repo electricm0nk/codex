@@ -10,7 +10,7 @@
 # --receipts-md, so the ledger must live inside the repo.
 #
 # Usage:
-#   bash scripts/graphify-update.sh                # SD-27 defaults
+#   BUNDLE_DIR=<package folder> bash scripts/graphify-update.sh
 #   bash scripts/graphify-update.sh --dry-run      # no graphify run
 #   bash scripts/graphify-update.sh --graphify-cli /path/to/graphify
 #
@@ -25,9 +25,9 @@ set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-BUNDLE="${BUNDLE:-SD-27}"
-BUNDLE_DIR="${BUNDLE_DIR:-docs/release/SD-27-future-state-book-content-ingestion}"
-RECEIPTS_MD="${RECEIPTS_MD:-${REPO_ROOT}/${BUNDLE_DIR}/artifacts/receipts.md}"
+BUNDLE="${BUNDLE:-$(basename "${BUNDLE_DIR:-unnamed}")}"
+# The ledger lives in a package folder the caller names (BUNDLE_DIR or RECEIPTS_MD); no package path is hardcoded.
+RECEIPTS_MD="${RECEIPTS_MD:-${REPO_ROOT}/${BUNDLE_DIR:?set BUNDLE_DIR (the package folder) or RECEIPTS_MD}/artifacts/receipts.md}"
 INTEGRATION_TARGET="${INTEGRATION_TARGET:-develop}"
 
 if [[ ! -f "$RECEIPTS_MD" ]]; then

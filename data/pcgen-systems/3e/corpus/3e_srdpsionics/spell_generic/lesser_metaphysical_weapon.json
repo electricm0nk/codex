@@ -1,0 +1,166 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Lesser Metaphysical Weapon",
+    "name": "Lesser Metaphysical Weapon",
+    "description": "Weapon gains a +1 enhancement bonus",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or fifty projectiles (all of which must be in contact with each other at the time of manifestation)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negate (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Weapon gains a +1 enhancement bonus|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus to simple, martial, or exotic weapon"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Simple;Martial;Exotic|WEAPON|DAMAGE,TOHIT|1|TYPE=Enhancement"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 498,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "A weapon gains a +1 enhancement bonus on attack and damage rolls. The enhanced weapon glows with pale radiance (not sufficient to provide illumination). An enhancement bonus does not stack with a masterwork weapon's +1 bonus on attacks. Alternatively, the power can affect up to fifty arrows, bolts, or bullets. The projectiles must all be of the same type, and they have to be together in one group. Projectiles (but not thrown weapons) lose their enhancement when used.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion,Psychic Warrior=1"
+      },
+      {
+        "key": "STAT",
+        "value": "INT"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Metacreativity"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One weapon or fifty projectiles (all of which must be in contact with each other at the time of manifestation)"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negate (harmless, object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (harmless, object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Weapon gains a +1 enhancement bonus|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Grants bonus to simple, martial, or exotic weapon"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "EQ|Simple;Martial;Exotic|WEAPON|DAMAGE,TOHIT|1|TYPE=Enhancement"
+      },
+      {
+        "key": "DESC",
+        "value": "A weapon gains a +1 enhancement bonus on attack and damage rolls. The enhanced weapon glows with pale radiance (not sufficient to provide illumination). An enhancement bonus does not stack with a masterwork weapon's +1 bonus on attacks. Alternatively, the power can affect up to fifty arrows, bolts, or bullets. The projectiles must all be of the same type, and they have to be together in one group. Projectiles (but not thrown weapons) lose their enhancement when used.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 189,
+    "record_key": "Lesser Metaphysical Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

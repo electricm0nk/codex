@@ -1,0 +1,23 @@
+{
+  "schema": "kinds/creation_step.schema.json",
+  "instance": {
+    "kind": "creation_step",
+    "name": "Who You Are",
+    "order": 1,
+    "text": "Name your wayfarer and pick a calling.",
+    "pieces": [
+      { "piece": "text_box", "name": "Name" },
+      { "piece": "text_box", "name": "Oath", "lines": 3, "text": "One sentence you would die for." },
+      {
+        "piece": "pick_list",
+        "name": "Calling",
+        "from": [
+          { "kind": "calling", "name": "Ferryman" },
+          { "kind": "calling", "name": "Lamplighter" }
+        ]
+      },
+      { "piece": "pick_list", "name": "Knack", "count": 2, "from": { "kind": "knack" }, "where": "knacks of your calling" },
+      { "piece": "pick_list", "name": "Spare Charm", "from": { "kind": "charm" }, "optional": true }
+    ]
+  }
+}

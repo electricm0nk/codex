@@ -273,7 +273,13 @@
       "school": "Evocation",
       "level": 6,
       "description": "You open a link between your mind and the subject's mind, giving advice and encouragement for as long as the spell is in effect. Each time the subject of the spell makes an attack roll, ability check, or skill check, it rolls two d20s and takes the better result. If any roll is a natural 20, the spell's effect ends-your brilliant advice is spent.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Leadership Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Bristle",
@@ -378,14 +384,26 @@
       "school": "Evocation",
       "level": 5,
       "description": "Positive energy infuses and cleanses your body. This spell cures 4d8 points of damage + 1 point per caster level (maximum +25) and ends any and all of the following adverse conditions affecting you: ability damage, blinded, confused, dazzled, deafened, diseased, exhausted, fatigued, nauseated, poisoned, and sickened. In addition, cleanse functions as break enchantment upon a single additional effect of your choice that is affecting you and that can be legally affected by this effect.  If used by undead or other creatures healed by negative energy, the spell cleanses with negative energy rather than positive.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Divine Subdomain",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Cloak of Dreams",
       "school": "Enchantment",
       "level": 5,
       "description": "You are surrounded by a soporific aroma that causes living creatures that begin their turn or end their movement within 5 feet of you to fall asleep for 1 minute. Creatures must save each time they begin their turn or end their movement within the cloak of dreams, even if they have previously saved against the effect. Sleeping creatures are helpless but can be awakened with a standard action or after being wounded.  Creatures with the scent special quality have a -4 penalty on their saves.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Nightmare Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Cloak of Shade",
@@ -448,7 +466,13 @@
       "school": "Conjuration",
       "level": 2,
       "description": "You create a 10-foot-by-10-foot extradimensional hole with a depth of 10 feet per two caster levels (maximum 30 feet).  You must create the pit on a horizontal surface of sufficient size. Since it extends into another dimension, the pit has no weight and does not otherwise displace the original underlying material. You can create the pit in the deck of a ship as easily as in a dungeon floor or the ground of a forest. Any creature standing in the area where you first conjured the pit must make a Reflex saving throw to jump to safety in the nearest open space. In addition, the edges of the pit are sloped, and any creature ending its turn on a square adjacent to the pit must make a Reflex saving throw with a +2 bonus to avoid falling into it. Creatures subjected to an effect intended to push them into the pit (such as bull rush) do not get a saving throw to avoid falling in if they are affected by the pushing effect.  Creatures who fall into the pit take falling damage as normal.  The pit's coarse stone walls have a Climb DC of 25. When the duration of the spell ends, creatures within the hole rise up with the bottom of the pit until they are standing on the surface over the course of a single round.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Caves Subdomain",
+          "level": 2
+        }
+      ]
     },
     {
       "key": "Create Treasure Map",
@@ -490,7 +514,13 @@
       "school": "Abjuration",
       "level": 7,
       "description": "You surround yourself in a whirling barrier of force that sends any attack that misses you hurling back toward its source.  This applies to any melee or ranged attack directed against you so long as it uses an attack roll to determine whether or not it strikes you. If an attack misses you, the attacker must make a second attack roll against its own Armor Class, using all of the applicable modifiers of the original attack and if it hits, the attacker takes the attack's damage and suffers all the other consequences of getting struck with that attack. You cannot deflect attacks that miss you for any reason besides a failed attack roll (such as concealment). Similarly, you cannot deflect attacks that actually do strike you but simply fail to do any harm.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Defense Subdomain",
+          "level": 7
+        }
+      ]
     },
     {
       "key": "Delayed Consumption",
@@ -616,7 +646,13 @@
       "school": "Enchantment",
       "level": 6,
       "description": "A creature under the effect of this enchantment enters a state of euphoria. The target treats all creatures as dear friends and abhors violence, but may rise up to protect itself if violence is perpetrated against it. Until the end of the spell's duration, the creature's speed is halved, and it cannot make attacks or cast spells. If the creature is attacked, it gets a Will saving throw. If the saving throw succeeds, the creature can make act normally for 1 round. If the saving throw fails, the creature moves half its speed away from the attacker as its next action.  Furthermore, if the creature is interacted with, or questioned while under the effects of this spell, it is considered to have an attitude of Helpful (see the Diplomacy skill, Core Rulebook 94), though any advice or answers it gives may be disjointed or stream of consciousness due to its euphoric state.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Love Subdomain",
+          "level": 8
+        }
+      ]
     },
     {
       "key": "Evolution Surge",
@@ -693,7 +729,13 @@
       "school": "Transmutation",
       "level": 9,
       "description": "This spell transforms your body into living flame. You and your equipment are immune to fire damage. In fact, every time you would normally take damage from fire, you are instead healed of damage at a rate of 1 point per 3 points of damage the fire attack would have normally inflicted. You are immune to blindness, critical hits, ability score damage, deafness, disease, drowning, electricity, poison, stunning, and all spells that affect your physiology or respiration. You take only half damage from acid or electricity. You take 150%% as much damage from cold than normal.  You gain a +6 enhancement bonus to your Dexterity score and a fly speed of 40 ft. (perfect maneuverability). Your unarmed attack deals an additional 3d6 points of fire damage, and you are considered armed when making unarmed attacks. Your body burns so brightly that creatures who do not avert their gaze from you are dazzled. Fire spells you cast have their save DCs increased by +1. If you enter water, you are surrounded by a 5-foot radius of steam and bubbles that grant you concealment (50%% miss chance) but you take 2d6 points of damage each round you remain in water.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Ash Subdomain",
+          "level": 9
+        }
+      ]
     },
     {
       "key": "Fire Breath",
@@ -770,7 +812,13 @@
       "school": "Transmutation",
       "level": 7,
       "description": "This spell functions as fly (Core Rulebook 284), save that it can target numerous creatures and lasts longer.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Feather Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Foe to Friend",
@@ -847,7 +895,13 @@
       "school": "Transmutation",
       "level": 1,
       "description": "You take no damage from falls (as if from feather fall). In addition, you can move up to 5 feet in any horizontal direction for every 1 foot you fall, at a speed of 60 feet per round. You cannot use this spell to actually gain height, merely coast in other directions as you fall. If subjected to a strong wind or any other effect that causes you to rise you can take advantage of it in order to increase the distance you can glide. The spell ends as soon as your feet touch the ground regardless of its remaining duration. If the spell expires while you are still in the air you fall the remaining distance as normal.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Jungle",
+          "level": 1
+        }
+      ]
     },
     {
       "key": "Grace",
@@ -924,7 +978,13 @@
       "school": "Conjuration",
       "level": 5,
       "description": "This spell functions as create pit, except that the pit has the ability to squeeze and crush any creature trapped within it and has a maximum depth of 100 feet. Creatures who fall into the hole take falling damage as normal. In addition, anyone within the pit, not just those on the bottom, takes 4d6 points of bludgeoning damage each round as the pit contracts and then returns to its normal size (a successful Reflex save halves this damage). The ever-shifting walls of the pit are quite difficult to scale and have a Climb DC of 35.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Caves Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Hunter's Eye",
@@ -945,7 +1005,13 @@
       "school": "Evocation",
       "level": 1,
       "description": "You call forth a quick blast of water that knocks over and soaks one creature or square. You can use this blast of water to make a bull rush against any one creature or object. Your CMB for this bull rush is equal to your caster level plus your Intelligence, Wisdom, or Charisma modifier, whichever is highest. This bull rush does not provoke an attack of opportunity. Hydraulic push extinguishes any normal fires on a creature, object, or in a single 5-foot square which it is targeted against. Magical fires are unaffected.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Swamp",
+          "level": 1
+        }
+      ]
     },
     {
       "key": "Hydraulic Torrent",
@@ -1078,14 +1144,30 @@
       "school": "Enchantment",
       "level": 1,
       "description": "You cause the target to forget what happened from the casting of the spell back to the beginning of its last turn. This may allow a retry on a Diplomacy, Intimidate, or opposed skill check, though only with respect to the target, not other creatures that may be present.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Memory Subdomain",
+          "level": 2
+        }
+      ]
     },
     {
       "key": "Moonstruck",
       "school": "Enchantment",
       "level": 4,
       "description": "You invoke the mystical power of the moon to drive the target into a mad, bestial frenzy. If the target fails its save, it is dazed for 1 round, dropping held items as its nails and teeth elongate and sharpen. The target gains a bite attack and two claw attacks that deal damage appropriate for the creature's size, and for the remainder of the spell's duration the target behaves as if under simultaneous rage and confusion spells, attacking with its natural weapons in preference to other actions. During the final round of the spell's duration, the target is again dazed as it returns to its normal state.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Rage Subdomain",
+          "level": 6
+        },
+        {
+          "domain": "Insanity Subdomain",
+          "level": 4
+        }
+      ]
     },
     {
       "key": "Nap Stack",
@@ -1162,7 +1244,13 @@
       "school": "Illusion",
       "level": 5,
       "description": "You implant within the minds of your targets the illusion that they are engulfed in tangled webs teeming with swarms of tiny spiders. Those who fail to disbelieve the phantasmal web are treated as if in a web spell, but must also make a Fortitude save at the beginning of each turn or become nauseated for that round by the phantasmal spiders.  As the phantasmal web exists only in the minds of the targets, it cannot be burned or destroyed, and it provides no cover (though it does provide concealment) against attacks made by the targets. Targets cannot escape the phantasmal web by moving, even by teleportation. Freedom of movement allows unobstructed movement but does not negate the concealment or nausea effects.  Targets of the spell perceive everyone else around them to be engulfed in webs and swarming spiders, but the spell has no visible effect to other creatures (who may assist allies to disbelieve the effect).",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Insanity Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Pied Piping",
@@ -1281,7 +1369,13 @@
       "school": "Necromancy",
       "level": 4,
       "description": "You place a curse upon a dead creature that bars its spirit from returning. Anyone casting a spell that would communicate with the dead creature, return it to life, or turn it into an undead creature must succeed on a caster level check with a DC of 11 plus your caster level. Rest eternal cannot be dispelled, but it can be negated with remove curse or break enchantment.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Ancestors Subdomain",
+          "level": 4
+        }
+      ]
     },
     {
       "key": "Restful Sleep",
@@ -1337,7 +1431,13 @@
       "school": "Abjuration",
       "level": 4,
       "description": "You create a powerful bond between yourself and a single creature. Until the end of the spell's duration, each time the target is hit with an attack or fails a saving throw, you can take the full damage of that attack and any other effects that creature suffers. If you choose not to take on the damage and effects, you instead take a number of points of damage equal to your Constitution score as backlash. Any resistances or immunities you have are applied normally, but you cannot otherwise reduce or negate the damage or effects of either the transfer or the backlash. If you or the subject of the spell move out of line of sight, the spell ends.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Martyr Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Saddle Surge",
@@ -1393,7 +1493,13 @@
       "school": "Divination",
       "level": 3,
       "description": "Similar to detect thoughts, seek thoughts allows you to sift through the surface thoughts of those around you. You may scan for either the answer to a simple question (such as \"Where is the hidden lair of the wererats?\") or for information on a general topic (such as the beliefs of an evil cult). You detect the number of creatures who are thinking about this question or topic within range, as well as their location if they are visible to you. Seek thoughts does not let you read actual surface thoughts, only if a given creature is thinking about the topic you are concentrating on. A successful Will save prevents you from sensing a creature's thoughts for the duration of the spell.  You can maintain concentration on seek thoughts while you engage in normal conversation, allowing you to ask leading questions about topics of interest. A creature conversing with you while you concentrate can notice that you are distracted with a successful DC 25 Sense Motive check.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Thought Subdomain",
+          "level": 3
+        }
+      ]
     },
     {
       "key": "Shadow Projection",
@@ -1407,7 +1513,13 @@
       "school": "Divination",
       "level": 1,
       "description": "You can share your facility for one particular language with another creature. For 24 hours the target can read, understand, and communicate to the best of its ability in any one language which you already know. For every 5 levels you possess, you can grant the use of another language you know, to a maximum of 5 languages at 20th level. The target must have the physical capacity to articulate sounds, make gestures, or engage in whatever other method speakers of the language use to communicate with each other in order to actually converse. If the target lacks the mental capacity to grasp an actual language it still gains enough knowledge to respond to and carry out even extremely complex commands or suggestions coached in the language (whether written or spoken). However, since this spell does not endow the target with greater reasoning capacity, merely a temporarily enhanced vocabulary, the person offering up instructions to non-sentient creatures must take care to remove any ambiguity or guesswork.  Similarly, this spell does not affect the basic nature of the target, or its disposition toward you or anyone else, so convincing it to actually carry out these instructions could require negotiation, threats, or outright bribery.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Language Subdomain",
+          "level": 2
+        }
+      ]
     },
     {
       "key": "Share Senses",
@@ -1442,7 +1554,13 @@
       "school": "Evocation",
       "level": 6,
       "description": "A blast of furnace-hot wind blasts downward, inflicting 4d6 fire damage +1 point per caster level to all creatures in the area and knocking them prone. A successful Fortitude save halves the fire damage and negates being knocked prone.  Flying creatures forced into the ground by the powerful downdraft take damage as if they fell unless they make a DC 15 Fly check, in which case they remain at their original altitude.  Any creature that takes damage from a sirocco becomes fatigued (or exhausted, if already fatigued, such as from a previous round of exposure to a sirocco spell). Creatures with the water subtype take a -4 penalty on all saving throws against this spell and take double normal damage.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Storms Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Sleepwalk",
@@ -1456,7 +1574,13 @@
       "school": "Conjuration",
       "level": 2,
       "description": "You create a low-cresting wave of water that carries the target along the surface of water or the ground. When moving across level ground, the target's speed increases by 10 feet.  If going downhill, speed increases by 20 feet instead, but slipstream provides no movement bonus when going uphill.  While swimming, the slipstream increases the target's swim speed by 20 feet-if the target does not have a swim speed, this spell grants a swim speed of 20 ft.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Oceans Subdomain",
+          "level": 2
+        }
+      ]
     },
     {
       "key": "Snake Staff",
@@ -1484,7 +1608,13 @@
       "school": "Conjuration",
       "level": 3,
       "description": "This spell functions as create pit, except that the pit is lined with wickedly sharp spikes along its bottom and walls and has a maximum depth of 50 feet. Creatures who fall into the pit take falling damage as normal, plus 2d6 points of piercing damage from the spikes. Any creature or object coming into contact with the spikes along the walls, such as a creature trying to climb out, or rope or other typical aids to climbing, takes 1d6 points of piercing damage each round they are in contact with the walls. For those willing to accept the damage incurred while climbing, the pit's walls have a Climb DC of 20.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Caves Subdomain",
+          "level": 3
+        }
+      ]
     },
     {
       "key": "Spiritual Ally",
@@ -1519,7 +1649,13 @@
       "school": "Transmutation",
       "level": 1,
       "description": "This spell transforms your hands into living stone. While this spell is in effect, your unarmed strikes do not provoke attacks of opportunity and deal 1d6 points of lethal bludgeoning damage (1d4 if you are Small). In addition, your unarmed strikes ignore the hardness of any object with a hardness less than 8.  Stone to flesh immediately dispels stone fist. Should you be the target of transmute rock to mud, this spell immediately ends and you take 4d6 points of damage.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Mountain",
+          "level": 1
+        }
+      ]
     },
     {
       "key": "Stormbolts",
@@ -1554,14 +1690,26 @@
       "school": "Necromancy",
       "level": 5,
       "description": "This spell extracts the air from the target's lungs, causing swift suffocation. The target can attempt to resist this spell's effects with a Fortitude save-if he succeeds, he is merely staggered for 1 round as he gasps for breath. If the target fails, he immediately begins to suffocate. On the target's next turn, he falls unconscious and is reduced to 0 hit points. One round later, the target drops to -1 hit points and is dying. One round after that, the target dies. Each round, the target can delay that round's effects from occurring by making a successful Fortitude save, but the spell effect continues for 3 rounds, and each time a target fails his Fortitude save, he moves one step further along the track to suffocation. This spell only affects living creatures that must breathe. It is impossible to defeat the effects of this spell by simply holding one's breath-if the victim fails the initial saving throw, the air in his lungs is extracted.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Murder Subdomain",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Suffocation (Mass)",
       "school": "Necromancy",
       "level": 9,
       "description": "This spell functions as suffocation except as noted above. Note that the duration of this spell is much longer, forcing those suffering from the effect to make far more Fortitude saves to stave off eventual suffocation.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Murder Subdomain",
+          "level": 9
+        }
+      ]
     },
     {
       "key": "Summon Eidolon",
@@ -1666,7 +1814,13 @@
       "school": "Conjuration",
       "level": 9,
       "description": "You create a massive wave of water that then moves in a straight line across water or land-you select the direction the wave travels (which must be perpendicular to its width), but once set in motion, the wave cannot change course. Over the surface of open water, the wave travels at a speed of 60 feet per round-on land or underwater, the wave travels at a speed of 30 feet per round.  Creatures struck by a tsunami take 8d6 points of bludgeoning damage (a Fortitude save halves this damage).  In addition, the tsunami makes a special CMB check against any creature it strikes-the wave's CMB is equal to your caster level + your relevant spellcasting ability score modifier (whichever is highest) + 8 (for the wave's size). If this CMB check defeats a creature's CMD, the creature is knocked prone and carried along by the wave. A creature carried along by a tsunami can attempt to escape the wave on its turn as a standard action by making a CMB or Swim check opposed by the wave's CMB check-if a creature fails to escape, it takes another 6d6 points of bludgeoning damage (Fortitude save for half ) and continues being carried along by the wave.  Objects struck by a tsunami are swept up if they are Huge or smaller and are carried along by the wave, deposited in a pile at the end of the wave's journey. Gargantuan or larger objects, as well as structures or objects firmly attached to the ground, take 8d6 points of bludgeoning damage when a tsunami passes through its space-if this is enough to destroy the object or structure, the remains are carried along by the wave. Hardness does not reduce this damage, nor is it halved as damage dealt to objects normally is. Freedom of movement prevents a creature from being carried along by a tsunami but does not prevent damage caused by it hitting a creature.  A solid barrier that is taller than the tsunami that is not destroyed by the wave stops that portion of the wave from continuing onward, leaving a gap in the wave as the rest of it continues forward.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Oceans Subdomain",
+          "level": 9
+        }
+      ]
     },
     {
       "key": "Twilight Knife",
@@ -1799,14 +1953,26 @@
       "school": "Evocation",
       "level": 9,
       "description": "You surround yourself with a buffeting shroud of supernatural, tornado-force winds. These winds grant you a fly speed of 60 feet with perfect maneuverability. Neither your armor nor your load affects this fly speed. The winds shield you from any other wind effects, and form a shell of breathable air around you, allowing you to fly and breathe underwater or in outer space.  Ranged weapons (including giant-thrown boulders, siege weapon projectiles, and other massive ranged weapons) passing through the winds are deflected by the winds and automatically miss you. Gases and most gaseous breath weapons cannot pass though the winds.  In addition, when a creature hits you with a melee attack, you can shape your winds so they lash out at that creature as an immediate action. The creature must make a Fortitude saving throw or take 5d8 points of bludgeoning damage and be knocked prone (if on the ground). On a failed save, Huge flying creatures are checked and Large-sized or smaller flying creatures are blown away instead of knocked prone (see page 439 of the Pathfinder RPG Core Rulebook for more information).  On a successful save, the damage is halved and the creature is not knocked prone (or checked or blown away).",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Wind Subdomain",
+          "level": 9
+        }
+      ]
     },
     {
       "key": "World Wave",
       "school": "Transmutation",
       "level": 9,
       "description": "You cause any sort of natural terrain (including water, forest, desert, tundra, and so on) to surge beneath your feet and safely propel you with devastating force over great distances. This wave of terrain undulates as it passes over the world, harmlessly lifting or stretching objects, creatures, and phenomena with a connection to nature but tearing through and damaging anything else it encounters. When you cast the spell you must choose the wave's type, either a tsunami or a swell. If you choose a tsunami, you create a 30-foot-high tidal wave of earth or water hurtling across the landscape that lasts for 1 round per level. If you choose a swell, you create a more controlled and gentle 5-foot-high wave that lasts for 1 hour per level. Regardless of its form or composition, the crest of the wave extends 10 feet in front of and behind you, and 5 feet per level to both your left and right. You can stand or sit on the crest of this wave without any fear of falling off it and can even lie down and sleep (or take any other actions you could take if standing on solid ground) as it travels. You can grant up to one additional creature per level the ability to safely accompany you on this wave.  When you first create the wave, you must choose its path by facing the direction you wish it to travel. Once you make this decision, you cannot change it. The wave, in either version, moves at eight times your base land speed. Any object, creature, or phenomena strongly connected to, or a part of, the natural world simply rises up and down with the wave as it passes, taking no damage or injury. However, anything else coming into contact with the wave takes either 6d6 points of bludgeoning damage (if the tsunami) or 1d6 points of bludgeoning damage (if the swell).  The wave damages any manufactured object or structure. On the Material Plane, it also damages any creature of the aberration, construct, outsider, or undead type, or with the extraplanar subtype. Creatures with the construct or undead type take double damage from the wave. Other creatures, or creatures with even one druid class level (regardless of their type), are considered a part of the natural world and are unaffected by the wave. Note that on other planes of existence, what is considered to be a part of the natural world may vary at the GM's discretion.  The wave can travel up or down the sides of natural features so long as it does not exceed a 45-degree angle. You cannot alter the dimensions of the wave as it travels. If the wave encounters terrain that it cannot incorporate into itself, the wave simply flows over or around the obstacle (creatures riding the wave are harmlessly displaced to the side to avoid the obstacle) unless the terrain occupies one-half or more of the area of the wave's crest. In such cases the spell ends in 1d6 rounds as the wave falters and collapses, unless its duration would normally cause it to expire prior to that.  The momentum of the wave carries you forward through this new terrain without any injury until it collapses, at which point you suffer the normal effects of the terrain in which you are deposited. Terrain the wave cannot incorporate includes anything primarily made from fire (such as lava), air (such as an open cliff face), or something man-made (such as a city).  You can only create the wave if standing on the ground. You cannot create it when underground or on terrain that it cannot incorporate.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Exploration Subdomain",
+          "level": 9
+        }
+      ]
     },
     {
       "key": "Wrath",
@@ -1827,7 +1993,13 @@
       "school": "Evocation",
       "level": 3,
       "description": "When you make a d20 roll, you may choose to immediately cast this spell to reroll that die before success or failure is known, keeping the more favorable result. For the next two rounds following your casting of the spell, you must roll two dice each time a d20 roll is called for, keeping the less favorable result.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Fate Subdomain",
+          "level": 3
+        }
+      ]
     },
     {
       "key": "Divine Vessel",
@@ -1932,77 +2104,159 @@
       "school": "Necromancy",
       "level": 2,
       "description": "You call upon the powers of unlife to render the subject blinded or deafened, as you choose.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Loss Subdomain",
+          "level": 2
+        },
+        {
+          "domain": "Night Subdomain",
+          "level": 2
+        }
+      ]
     },
     {
       "key": "Summon Monster V (Summons 1d3 Shadows)",
       "school": "Conjuration",
       "level": 5,
       "description": "This spell functions like summon monster I, except that you can summon one creature from the 5th-level list, 1d3 creatures of the same kind from the 4th-level list, or 1d4+1 creatures of the same kind from a lower-level list.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Night Subdomain",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Planar Binding (Demons Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar binding, except that you may call a single creature of 12 HD or less, or up to three creatures of the same kind whose Hit Dice total no more than 12. Each creature gets a saving throw, makes an independent attempt to escape, and must be individually persuaded to aid you.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Demon Subdomain (Chaos)",
+          "level": 6
+        },
+        {
+          "domain": "Demon Subdomain (Evil)",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Binding (Devils Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar binding, except that you may call a single creature of 12 HD or less, or up to three creatures of the same kind whose Hit Dice total no more than 12. Each creature gets a saving throw, makes an independent attempt to escape, and must be individually persuaded to aid you.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Devil Subdomain (Evil)",
+          "level": 6
+        },
+        {
+          "domain": "Devil Subdomain (Law)",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Ally (Agathions Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar ally, except you may call a single creature of 12 HD or less, or two creatures of the same kind whose HD total no more than 12. The creatures agree to help you and request your return payment together.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Agathion Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Ally (Archon Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar ally, except you may call a single creature of 12 HD or less, or two creatures of the same kind whose HD total no more than 12. The creatures agree to help you and request your return payment together.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Archon Subdomain (Good)",
+          "level": 6
+        },
+        {
+          "domain": "Archon Subdomain (Law)",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Ally (Azata Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar ally, except you may call a single creature of 12 HD or less, or two creatures of the same kind whose HD total no more than 12. The creatures agree to help you and request your return payment together.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Azata Subdomain (Chaos)",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Beast Shape I (Animals Only)",
       "school": "Transmutation",
       "level": 3,
       "description": "When you cast this spell, you can assume the form of any Small or Medium creature of the animal type. If the form you assume has any of the following abilities, you gain the listed ability: climb 30 feet, fly 30 feet [average maneuverability], swim 30 feet, darkvision 60 feet, low-light vision, and scent. Small animal: If the form you take is that of a Small animal, you gain a +2 size bonus to your Dexterity and a +1 natural armor bonus. Medium animal: If the form you take is that of a Medium animal, you gain a +2 size bonus to your Strength and a +2 natural armor bonus.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Fur Subdomain",
+          "level": 3
+        }
+      ]
     },
     {
       "key": "Planar Binding (Daemons Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar binding, except that you may call a single creature of 12 HD or less, or up to three creatures of the same kind whose Hit Dice total no more than 12. Each creature gets a saving throw, makes an independent attempt to escape, and must be individually persuaded to aid you.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Daemon Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Binding (Inevitables Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar binding, except that you may call a single creature of 12 HD or less, or up to three creatures of the same kind whose Hit Dice total no more than 12. Each creature gets a saving throw, makes an independent attempt to escape, and must be individually persuaded to aid you.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Inevitable Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Planar Binding (Proteans Only)",
       "school": "Conjuration",
       "level": 6,
       "description": "This spell functions like lesser planar binding, except that you may call a single creature of 12 HD or less, or up to three creatures of the same kind whose Hit Dice total no more than 12. Each creature gets a saving throw, makes an independent attempt to escape, and must be individually persuaded to aid you.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Protean Subdomain",
+          "level": 6
+        }
+      ]
     },
     {
       "key": "Elemental Aura (Cold Only)",
@@ -2044,7 +2298,13 @@
       "school": "Conjuration",
       "level": 5,
       "description": "A wall of thorns spell creates a barrier of very tough, pliable, tangled brush bearing needle-sharp thorns as long as a human's finger. Any creature forced into or attempting to move through a wall of thorns takes piercing damage per round of movement equal to 25 minus the creature's AC. Dexterity and dodge bonuses to AC do not count for this calculation. [Creatures with an AC of 25 or higher, without considering Dexterity and dodge bonuses, take no damage from contact with the wall.] You can make the wall as thin as 5 feet thick, which allows you to shape the wall as a number of 10-by-10-by-5-foot blocks equal to twice your caster level. This has no effect on the damage dealt by the thorns, but any creature attempting to break through takes that much less time to force its way through the barrier. Creatures can force their way slowly through the wall by making a Strength check as a full-round action. For every 5 points by which the check exceeds 20, a creature moves 5 feet [up to a maximum distance equal to its normal land speed]. Of course, moving or attempting to move through the thorns incurs damage as described above. A creature trapped in the thorns can choose to remain motionless in order to avoid taking any more damage. Any creature within the area of the spell when it is cast takes damage as if it had moved into the wall and is caught inside. In order to escape, it must attempt to push its way free, or it can wait until the spell ends. Creatures with the ability to pass through overgrown areas unhindered can pass through a wall of thorns at normal speed without taking damage. A wall of thorns can be breached by slow work with edged weapons. Chopping away at the wall creates a safe passage 1 foot deep for every 10 minutes of work. Normal fire cannot harm the barrier, but magical fire burns it away in 10 minutes.",
-      "full_text": true
+      "full_text": true,
+      "domains": [
+        {
+          "domain": "Blood Subdomain",
+          "level": 5
+        }
+      ]
     },
     {
       "key": "Heroic Fortune",

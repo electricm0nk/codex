@@ -1,0 +1,121 @@
+{
+  "campaign": "Arcana - Psionics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "arcanapsionics_ability_categories.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_ability_categories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_abilities_class.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_abilities.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_ability_categories.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_classes_advanced.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_feats.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_powers.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_arcanapsionics",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 40,
+      "pcgen": 40
+    },
+    "class": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "feat": {
+      "excluded": {},
+      "held": 21,
+      "pcgen": 21
+    },
+    "spell": {
+      "excluded": {},
+      "held": 37,
+      "pcgen": 37
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 105,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Arcana - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics.pcc",
+      "status": "held:modern_arcanabasics"
+    },
+    {
+      "campaign": "MSRD - Arcana",
+      "path": "modern/wizards_of_the_coast/msrd/arcana/msrd_arcana.pcc",
+      "status": "campaign:modern_msrd_arcana"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "arcanapsionics_classes_advanced.lst:14",
+        "arcanapsionics_classes_advanced.lst:15",
+        "arcanapsionics_classes_advanced.lst:16",
+        "arcanapsionics_classes_advanced.lst:17",
+        "arcanapsionics_classes_advanced.lst:19",
+        "arcanapsionics_classes_advanced.lst:20",
+        "arcanapsionics_classes_advanced.lst:21",
+        "arcanapsionics_classes_advanced.lst:22",
+        "arcanapsionics_classes_advanced.lst:23",
+        "arcanapsionics_classes_advanced.lst:24",
+        "arcanapsionics_classes_advanced.lst:25",
+        "arcanapsionics_classes_advanced.lst:26",
+        "arcanapsionics_classes_advanced.lst:27",
+        "arcanapsionics_classes_advanced.lst:28"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "arcanapsionics_classes_advanced.lst:10",
+        "arcanapsionics_classes_advanced.lst:12",
+        "arcanapsionics_classes_advanced.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 122
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_ability_categories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics_ability_categories.lst"
+    }
+  ]
+}

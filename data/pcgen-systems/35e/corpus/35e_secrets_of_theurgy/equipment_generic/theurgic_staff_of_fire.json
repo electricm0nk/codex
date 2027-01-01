@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Theurgic Staff of Fire",
+    "name": "Theurgic Staff of Fire",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "72300"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "EQMOD",
+        "value": "SPL_CHRG|CHARGES[50]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "14"
+      },
+      {
+        "key": "SPROP",
+        "value": "Fire Seeds (2 charges) ~ Fire Shield (1 charge) ~ Fireball (1 charge) ~ Burning Hands (1 charge)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_equipment_staves.lst",
+    "sha256": "1d3d1cc04d876edd7a5812bad94b2df47174a8fd551dbbbbf243e43495d8588a",
+    "line": 8,
+    "record_key": "Theurgic Staff of Fire"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

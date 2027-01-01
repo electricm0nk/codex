@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Avatar of the Witch Queen",
+    "name": "Avatar of the Witch Queen",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex,BASE.Will|2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|AotWQ"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 10,
+        "head": "CLASS:Avatar of the Witch Queen",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,TYPE.Magecraft"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Will=6"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,TYPE.Strength=15,TYPE.Intelligence=15,TYPE.Wisdom=15,TYPE.Dexterity=15,TYPE.Constitution=15,TYPE.Charisma=15"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=15"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Any 1 feat of the DM's choice, Must be judged a loyal follower of the Witch Queen and must have done many services for the elves and against the Night Kings."
+          }
+        ]
+      },
+      {
+        "line": 12,
+        "head": "CLASS:Avatar of the Witch Queen",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Diplomacy|Disguise|Escape Artist|Gather Information|Hide|Intimidate|Intuit Direction|Jump|Listen|Move Silently|TYPE=Profession|Search|Sense Motive|Spot|Swim|Tumble|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 13,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Avatar of the Witch Queen|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_legendary.lst",
+    "sha256": "cb3f3d88330bd3134a56f4e3aa8ca2d84e764049b0f85e7f0cda2f3fe49a2ecc",
+    "line": 8,
+    "record_key": "Avatar of the Witch Queen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

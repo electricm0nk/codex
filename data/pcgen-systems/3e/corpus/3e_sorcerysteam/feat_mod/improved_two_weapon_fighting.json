@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Improved Two-Weapon Fighting",
+    "name": "Improved Two-Weapon Fighting",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Improved Two-Weapon Fighting",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Brawler"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats_mods.lst",
+    "sha256": "43214ebd213ab2280095423cf4a26eac681e67493ccdba00dcdd518dfa48326c",
+    "line": 29,
+    "record_key": "CATEGORY=FEAT|Improved Two-Weapon Fighting.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

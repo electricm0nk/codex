@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Halfling (Wild)",
+    "name": "Halfling (Wild)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME] Halfling"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Barbarian"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Common,Dwarven,Elven,Gnome,Goblin,Orc"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|RacialStatStr"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|RacialStatDex"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|RacialStatCon"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|RacialStatInt"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|RacialStatWis"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|RacialStatCha"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RacialStatStr|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Halfling"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|TYPE=RacialTraitWildHalfling"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Halfling"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_races.lst",
+    "sha256": "cd7b7f55cd2d86ab0bea59c95e3c3e9b8da62071d9ea63bdcc116066dbf35b82",
+    "line": 73,
+    "record_key": "Halfling (Wild)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

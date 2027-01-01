@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:51Z",
+  "data": {
+    "key": "Siphon Demonic Energy ~ Demonologist",
+    "name": "Siphon Demonic Energy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Siphon Demonic Energy ~ Demonologist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/demonology/demonology_abilities_class.lst",
+    "sha256": "59ea8d1eec307d5e577ae3da6d7ede3a92f81f5317bb47950343e52461935135",
+    "line": 6,
+    "record_key": "Siphon Demonic Energy ~ Demonologist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

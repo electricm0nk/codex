@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Specialist ~ Disarm",
+    "name": "Specialist / Disarm",
+    "description": "(3 CP). Grants a +4 bonus on Disarm checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Specialist ~ Disarm"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Specialist ~ 4 Disarm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.SpecialistSelection"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Grants a +4 bonus on Disarm checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 242,
+    "record_key": "Specialist ~ Disarm"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

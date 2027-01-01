@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Flame Mystery ~ Gaze of Flames",
+    "name": "Gaze of Flames",
+    "class": "Inquisitor",
+    "description": "You can see through fire, fog, and smoke without penalty as long as the light is sufficient to allow you to see normally. You can gaze through any source of flame within %1 feet, as if using clairvoyance.|CASTERLEVEL*10|PRECLASS:1,Inquisitor=7 You can use this ability for %1 rounds per day, but these rounds do not need to be consecutive.|InquisitorLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Flame Mystery ~ Gaze of Flames"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterFlameRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "You can see through fire, fog, and smoke without penalty as long as the light is sufficient to allow you to see normally."
+      },
+      {
+        "key": "DESC",
+        "value": "You can gaze through any source of flame within %1 feet, as if using clairvoyance.|CASTERLEVEL*10|PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability for %1 rounds per day, but these rounds do not need to be consecutive.|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 444,
+    "record_key": "Ravener Hunter ~ Flame Mystery ~ Gaze of Flames"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

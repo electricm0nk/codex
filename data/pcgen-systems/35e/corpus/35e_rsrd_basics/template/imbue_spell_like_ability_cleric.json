@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Imbue Spell Like Ability ~ Cleric",
+    "name": "Imbue Spell Like Ability ~ Cleric",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ADD",
+        "value": "SPELLCASTER|Cleric"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|CASTERLEVEL|Cleric|%CHOICE"
+      },
+      {
+        "key": "TEMPVALUE",
+        "value": "MIN=7|MAX=20|TITLE=Select Cleric Imbuing Spells upon you level"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 265,
+    "record_key": "Imbue Spell Like Ability ~ Cleric"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

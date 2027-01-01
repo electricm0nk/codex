@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:03:36Z",
+  "data": {
+    "key": "Serpent Runner TWF Bonus",
+    "name": "Two-Weapon Fighting",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent Runner TWF Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Serpent Runner Choice"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT-PRIMARY|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SerpentRunnerChoiceMade|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/shattered_star/shattered_star_players_guide/sspg_abilities_traits.lst",
+    "sha256": "925fdd54d85b0b8c2b1ab3eca51c4d37e2db2f650658a7034cc52e50dc3b27df",
+    "line": 22,
+    "record_key": "Serpent Runner TWF Bonus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

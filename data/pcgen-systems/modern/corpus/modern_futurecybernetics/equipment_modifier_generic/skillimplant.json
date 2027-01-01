@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:52Z",
+  "data": {
+    "key": "SKILLIMPLANT",
+    "name": "Skill Implant",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "SKILLIMPLANT"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NONAME"
+      },
+      {
+        "key": "TYPE",
+        "value": "SkillImplant"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|%CHOICE|2|TYPE=Competence"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SkillImplantTotal|1"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TITLE=Skill Bonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_cybernetics/futurecybernetics_equipmods.lst",
+    "sha256": "1441204bb176f9d6b44a42ee053afaf21399e9b6abfcd955faead2e36e2a683d",
+    "line": 6,
+    "record_key": "SKILLIMPLANT"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

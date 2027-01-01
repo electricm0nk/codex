@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Jungle Gnome ~ Boat Skills",
+    "name": "Boat Skills",
+    "description": "&nl;+2 racial bonus on Climb and Swim checks: Jungle gnomes live their lives clambering in and out of boats, and in and out of the water.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jungle Gnome ~ Boat Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GnomeRaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Climb and Swim checks: Jungle gnomes live their lives clambering in and out of boats, and in and out of the water."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Climb,Swim|2|TYPE=Racial"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 112,
+    "record_key": "Jungle Gnome ~ Boat Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

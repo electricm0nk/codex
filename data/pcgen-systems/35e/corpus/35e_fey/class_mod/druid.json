@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Druid",
+    "name": "Druid",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Druid",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 78,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "CLASSSKILLS|Knowledge (Reverie)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_divine/fey_magic/fey_classes.lst",
+    "sha256": "7f6b2332f07a001345de5c26a77885bac6bc5d772c526ae7b0c9fe28b37f1457",
+    "line": 77,
+    "record_key": "CLASS:Druid.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

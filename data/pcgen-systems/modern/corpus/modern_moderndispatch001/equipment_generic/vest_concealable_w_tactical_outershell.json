@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:00:04Z",
+  "data": {
+    "key": "Vest (Concealable/w.Tactical Outershell)",
+    "name": "Vest (Concealable/w.Tactical Outershell)",
+    "description": null,
+    "raw_tokens": [],
+    "copy_of": {
+      "key": "Tactical Vest",
+      "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_armor.lst",
+      "line": 18
+    },
+    "effective_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Tactical Vest"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Medium.Suit.Tactical"
+      },
+      {
+        "key": "COST",
+        "value": "17"
+      },
+      {
+        "key": "WT",
+        "value": "10"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-5"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "SOURCEPAGE:msrdequipmentweaponsandarmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=Armor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Medium)|TYPE=Armor.STACK"
+      },
+      {
+        "key": "SPROP",
+        "value": "Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/modern_dispatch/001_alternate_armors/moderndispatch001_equip_armor.lst",
+    "sha256": "d74815ae70d417d0bf5007378da1d4d75abcd1da45f6de1969e080d0e38a358c",
+    "line": 23,
+    "record_key": "Vest (Concealable/w.Tactical Outershell)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

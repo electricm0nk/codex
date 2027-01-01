@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:35:17Z",
+  "data": {
+    "key": "Banishment Domain ~ Righteous Awe",
+    "name": "Righteous Awe",
+    "description": "Whenever you make an unarmed touch attack against an evil creature, it must succeed at a Will save (DC %1) or become shaken for 1d4 rounds. If the creature touched is an evil outsider, it becomes frightened instead of shaken.  You can use this ability %2 times per day.|DomainBanishmentDC|DomainBanishmentTimes",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Banishment Domain ~ Righteous Awe"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you make an unarmed touch attack against an evil creature, it must succeed at a Will save (DC %1) or become shaken for 1d4 rounds. If the creature touched is an evil outsider, it becomes frightened instead of shaken.  You can use this ability %2 times per day.|DomainBanishmentDC|DomainBanishmentTimes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|DomainBanishmentTimes"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Uses per Day"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_angels/boa_abilities.lst",
+    "sha256": "afff69d81c3cc28e56cc123168c660c11b6ff88421e51e4c143308aa6a2c7f65",
+    "line": 138,
+    "record_key": "Banishment Domain ~ Righteous Awe"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

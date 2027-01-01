@@ -155,7 +155,7 @@ export const SHARED_EVIDENCE_FIELDS: EvidenceFieldDescriptor[] = [
     requirement: 'required',
     appliesTo: BOTH,
     redactable: false,
-    note: 'The SD-12 control-plane posture consumed by the SD-11 surface.',
+    note: 'The release control-plane posture consumed by the feedback surface.',
   },
   {
     key: 'trustGateStatus',

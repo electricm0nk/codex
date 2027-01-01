@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Iron-Ring Striker ~ Reflexive Spell Maneuver",
+    "name": "Reflexive Spell Maneuver",
+    "class": "Magus",
+    "description": "At 16th level, when an iron-ring striker is the target of a combat maneuver check to bull rush, disarm, sunder, or trip, as an immediate action he can target his attacker with a magus spell he has prepared with a range of touch. If the spell would normally require a touch attack, an iron-ring striker can attempt a combat maneuver check for this attack instead. The iron-ring striker must be wearing light armor or no armor to use reflexive spell maneuver.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron-Ring Striker ~ Reflexive Spell Maneuver"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MagusClassFeatures.IronRingStrikerClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 16th level, when an iron-ring striker is the target of a combat maneuver check to bull rush, disarm, sunder, or trip, as an immediate action he can target his attacker with a magus spell he has prepared with a range of touch. If the spell would normally require a touch attack, an iron-ring striker can attempt a combat maneuver check for this attack instead. The iron-ring striker must be wearing light armor or no armor to use reflexive spell maneuver."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 35,
+    "record_key": "Iron-Ring Striker ~ Reflexive Spell Maneuver"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

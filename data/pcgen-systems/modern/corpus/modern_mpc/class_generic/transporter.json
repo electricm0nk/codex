@@ -1,0 +1,214 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Transporter",
+    "name": "Transporter",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Advanced"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.40"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|(classlevel(\"APPLIEDAS=NONEPIC\")+3)*2/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ClassDefense|(CL+1)/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Reputation|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Action|CL*6"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Trnsp"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 236,
+        "head": "CLASS:Transporter",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Vehicle Expert"
+          },
+          {
+            "key": "PRECHECKBASE",
+            "value": "1,Reflex=2"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Drive=6"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "CLASS:Transporter",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "5"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Concentration|Craft (Electronic)|Craft (Mechanical)|Disable Device|Drive|Knowledge (Current Events)|Knowledge (Popular Culture)|Knowledge (Streetwise)|Knowledge (Technology)|Listen|Navigate|Profession|Pilot|READ/WRITE LANGUAGE|Repair|SPEAK LANGUAGE|Tumble"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|Uncanny Dodge X1,Uncanny Dodge X2"
+          }
+        ]
+      },
+      {
+        "line": 240,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Leadfoot"
+          },
+          {
+            "key": "SAB",
+            "value": "Sense of Direction"
+          }
+        ]
+      },
+      {
+        "line": 241,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Transporter"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Born to Drive"
+          }
+        ]
+      },
+      {
+        "line": 243,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Need for Speed"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Transporter"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Nursing the Turns"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Redlining the Needle"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "ABILITY|FEAT|NORMAL|TYPE=Transporter"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "On a Dime"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_classes.lst",
+    "sha256": "0075a025beb2eb545ed8ec67c8ed9da097ad410e1ea9631083ddcbd8ae50c5eb",
+    "line": 234,
+    "record_key": "Transporter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:05:14Z",
+  "data": {
+    "key": "Abyssal Resistance",
+    "name": "Abyssal Resistance",
+    "description": "You gain a +%1 profane bonus on saves made to resist effects that employ a written medium.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Abraxas",
+    "raw_tokens": [
+      {
+        "key": "DESC",
+        "value": "You gain a +%1 profane bonus on saves made to resist effects that employ a written medium.|classlevel(\"Demonic Initiate\")|PREDEITY:1,Abraxas"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_race.lst",
+    "sha256": "dc3f7647931797c6a66d1584b0d45bc25a4a1eca44bbfe13ca7832120c31fb48",
+    "line": 38,
+    "record_key": "Abyssal Resistance"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

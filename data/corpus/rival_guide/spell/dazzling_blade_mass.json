@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:45:11Z",
+  "data": {
+    "key": "Dazzling Blade (Mass)",
+    "school": "Illusion",
+    "level": 3,
+    "description": "Dazzling blade makes the target weapons appear dazzlingly shiny, as if crafted from pure silver and heavily polished. In combat, the flashing movements of a dazzling blade become almost hypnotic. The wielder of a weapon under the effects of dazzling blade gains a +min(5,(1+CASTERLEVEL/3)) competence bonus on all Bluff checks made to feint in combat. The wielder also gains a +min(5,(1+CASTERLEVEL/3)) competence bonus on all CMB checks made to disarm a foe, and a +min(5,(1+CASTERLEVEL/3)) competence bonus to his CMD against disarm attempts made against the weapon bearing the dazzling blade effect. The wielder of a dazzling blade can discharge the spell into a blinding burst of silvery light as a free action. The wielder selects an adjacent opponent as the focal point of this burst of light-that creature must make a Will save to avoid being blinded for 1 round (with a successful save, the creature is instead dazzled for 1 round). Each wielder of a dazzling blade can discharge the weapon's effect to attempt to blind a foe independently of the others. Despite its shiny appearance, a dazzling blade grants no extra benefit against creatures that are vulnerable to silver."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/rival_guide/rg_spells.lst",
+    "sha256": "cf0dbf96a9217212613ee8170d4c42e7809073cac5c071750144c8d6a2396d07",
+    "line": 4,
+    "record_key": "Dazzling Blade (Mass)"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

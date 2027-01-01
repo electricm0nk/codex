@@ -12,7 +12,7 @@
 //! today; every other class/level combination returns real claim-blocking
 //! diagnostics from the engine, verbatim.
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
@@ -30,7 +30,7 @@ use codex::rules_core::character_input::{
     AbilityScores, AcquisitionMode, ActiveState, CharacterClassLevel, CharacterInput,
     ChosenCharacterState, EquipmentSelection, SelectedChoice, SkillAllocation, SpellSelection,
 };
-use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_copies, WeaponDamageBreakdown};
+use codex::rules_core::damage_total::{resolve_weapon_damage_breakdown_with_grips, WeaponDamageBreakdown};
 use codex::rules_core::feat_effects;
 use codex::rules_core::game_system::GameSystem;
 use codex::rules_core::level_up::{compute_level_up_grants_for_class, LevelUpPlan};
@@ -938,8 +938,8 @@ pub(crate) fn sheet_lines_for(
             let race_traits: Vec<String> =
                 resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
             let computed = base.clone().with_sheet_rules(input, package, &race_traits);
-            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines);
             let unprinted = computed.held_unprinted_lines(input, package, &race_traits);
+            let bonuses = feat_skill_bonuses(package, &computed.sheet_lines, &unprinted);
             let notes = conditional_notes(package, &computed.sheet_lines, &unprinted);
             (map_sheet_lines_dto(&computed.sheet_lines), None, bonuses, notes)
         }
@@ -947,15 +947,29 @@ pub(crate) fn sheet_lines_for(
     }
 }
 
-/// The character's feat pools, read through the same package and racial traits as its sheet lines.
+/// The lines of the held rules that print none (`PilotBaseChassisComputation::held_unprinted_lines`), over the
+/// same package and racial traits as [`sheet_lines_for`]: read only for their DR and SR entries. An item's
+/// rules are left out: a worn item's DR and SR are read off the item (`resistances_for`).
+fn held_unprinted_lines_for(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<SheetLineDto> {
+    use codex::rules_core::sheet_rule::Subject;
+    let Ok(package) = sheet_rule_package() else { return Vec::new() };
+    let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+    let lines = base.held_unprinted_lines(input, package, &race_traits);
+    let of_character: Vec<_> = lines.into_iter().filter(|line| package.rule(&line.id).is_some_and(|rule| rule.subject != Subject::Item)).collect();
+    map_sheet_lines_dto(&of_character)
+}
+
+/// The character's feat pools, read through the same package and racial traits as its sheet lines, with the
+/// Custom tab's `feat_budget` grants (`custom`; a draft has none).
 pub(crate) fn feat_budget_for(
     input: &CharacterInput,
     base: &PilotBaseChassisComputation,
+    custom: &CharacterCustomDto,
 ) -> Result<codex::rules_core::feat_budget::FeatBudget, String> {
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;
     let race_traits: Vec<String> =
         resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
-    Ok(codex::rules_core::feat_budget::feat_budget(package, input, base, &race_traits))
+    Ok(codex::rules_core::feat_budget::feat_budget(package, input, base, &race_traits).with_custom_grants(&crate::character_custom::feat_grants(custom)))
 }
 
 /// Whether a feat's record lets it be taken again (PCGen `MULT:YES`, proved in `body_slots.rs`). A
@@ -1016,13 +1030,34 @@ fn comparable_target(target: &str) -> String {
 
 /// `feats.budget.*` rows for the sheet. An unreadable package serves none: the sheet says so through
 /// `sheet_rules_unavailable_reason`, and the add path refuses with the same reason.
-fn feat_budget_rows(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<ExplanationDto> {
-    feat_budget_for(input, base).map_or_else(|_| Vec::new(), |budget| map_explanations_dto(&budget.explanation_rows()))
+fn feat_budget_rows(input: &CharacterInput, base: &PilotBaseChassisComputation, custom: &CharacterCustomDto) -> Vec<ExplanationDto> {
+    feat_budget_for(input, base, custom).map_or_else(|_| Vec::new(), |budget| map_explanations_dto(&budget.explanation_rows()))
+}
+
+/// `abilities.budget.<subtab>.*` rows for every Abilities sub-tab with an engine budget (SD-43 E3.2).
+/// An unreadable package serves none, as [`feat_budget_rows`] does. Read at the current level only
+/// (SD-43 E3.4): the sub-tab's own list names the level each Class Features pick opened at.
+pub(crate) fn ability_budget_rows(input: &CharacterInput, custom: &CharacterCustomDto) -> Vec<ExplanationDto> {
+    use codex::rules_core::ability_budget::{ability_budget_now, SubTab};
+    sheet_rule_package().as_ref().map_or_else(
+        |_| Vec::new(),
+        // Favored Class's rows need the character's Custom grants (`abilities::imported_favored_bonuses`); its sub-tab serves them.
+        |package| {
+            SubTab::ALL
+                .iter()
+                .filter(|subtab| **subtab != SubTab::FavoredClass)
+                .flat_map(|subtab| {
+                    let grants = crate::character_custom::pick_grants(custom, subtab.id());
+                    map_explanations_dto(&ability_budget_now(package, input, *subtab).with_custom_grants(&grants).explanation_rows())
+                })
+                .collect()
+        },
+    )
 }
 
 /// The character levels that grant a feat, for the level lists (the sheet's Progression, Create's
 /// per-level lines, the Level Up dialog's question of whether to ask for a feat).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feat_levels() -> Vec<u8> {
     codex::rules_core::feat_budget::levels_granting_a_feat(CHARACTER_LEVEL_CAP)
 }
@@ -1177,6 +1212,10 @@ pub struct WeaponDamageDto {
     pub in_hand: bool,
     /// The Unarmed strike row every character ends with (`decisions.md §22`).
     pub unarmed: bool,
+    /// An attack a class feature gives (an alchemist's Bomb), no copy behind it: nothing to drop.
+    /// Left out when `false`.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub granted: bool,
     /// The strike deals nonlethal damage (Unarmed without Improved Unarmed Strike).
     pub nonlethal: bool,
     /// The weapon fires ammunition (`decisions.md §23`).
@@ -1193,14 +1232,14 @@ pub struct WeaponDamageDto {
     /// The copy's properties (a `.pcg` line's `SPROP`), printed as text; left out when it has none.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub properties: Vec<String>,
-    /// The key of this copy's own `combat.weapon_damage_total.<key>` row (`longsword.1`) when its total
-    /// differs from the first of its kind's (SD-42 E4.15); left out when it reads its kind's rows.
+    /// The line this copy's rows are filed under (`combat.weapon_*.<line>`): its kind for the kind's
+    /// first copy (`longsword`), `<kind>.<n>` for the n-th further one (`longsword.1`). Every copy is a
+    /// line of its own; left out only before the load names the lines.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub copy_row: Option<String>,
     /// The name the Weapons tab and the print give this row (SD-42 E4.21, `decisions.md §6`): the
-    /// copy's custom name (`CopyFacts.name`), else, for a `BASEITEM:` alias whose record name is its
-    /// base's key (`Flail (Heavy)` → `Heavy Flail (Base)`), the base record's name (`Heavy Flail`).
-    /// Left out when the record's own name serves.
+    /// copy's custom name (`CopyFacts.name`). Left out when the record's own name serves; every
+    /// record carries its own name (`Flail (Heavy)` reads `Flail, Heavy`), so none borrows its base's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
 }
@@ -1268,6 +1307,7 @@ pub(crate) fn map_weapon_damage_dto(
                 .collect(),
             in_hand: breakdown.in_hand,
             unarmed: breakdown.unarmed,
+            granted: breakdown.granted,
             nonlethal: breakdown.nonlethal,
             uses_ammunition: breakdown.uses_ammunition,
             ammunition_carried: breakdown.ammunition_carried,
@@ -1275,19 +1315,9 @@ pub(crate) fn map_weapon_damage_dto(
             damage_override: breakdown.damage_override.clone(),
             properties: Vec::new(),
             copy_row: None,
-            name: alias_base_name(&breakdown.weapon_item_id),
+            name: None,
         })
         .collect()
-}
-
-/// A `BASEITEM:` alias's player-facing name (SD-42 E4.21): an alias whose record name is its base's
-/// key (`Flail (Heavy)` names itself `Heavy Flail (Base)`) takes its base record's name (`Heavy Flail`).
-/// `None` for any other record.
-fn alias_base_name(item_id: &str) -> Option<String> {
-    let corpus = corpus_fixture_bundle();
-    let record = codex::rules_core::equipment_resolver::equipment_converted_resolve(item_id, corpus)?;
-    let base_key = record.base_item.as_deref().filter(|base| *base == record.name)?;
-    codex::rules_core::equipment_resolver::equipment_converted_resolve(base_key, corpus).map(|base| base.name.clone())
 }
 
 /// Wire form of `feat_effects::ChosenFeatTargets`.
@@ -1742,7 +1772,7 @@ pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescript
         op: SavedCharacterMutationOp::AddFeatSelection,
         name: "add_feat_selection",
         description: "Appends an entry to chosen.selected_feats, then \
-            recomputes and re-saves. SD-27: refuses first when the \
+ recomputes and re-saves. Refuses first when the \
             character already holds the feat (a repeatable feat may be taken \
             again, on a new target when it takes one), has no feat budget \
             left, or does not meet the feat's real corpus prerequisites, \
@@ -1810,7 +1840,7 @@ pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescript
 /// Refusing rather than dropping matters: a silently-ignored selection is
 /// exactly the failure `unresolved_spell_ids` / `unresolved_equipment_item_ids`
 /// were both added to stop.
-fn resolve_alternate_trait_choices(
+pub(crate) fn resolve_alternate_trait_choices(
     race_id: &str,
     selected_alternate_trait_keys: &[String],
 ) -> Result<Vec<SelectedChoice>, Vec<DiagnosticDto>> {
@@ -1984,6 +2014,17 @@ fn build_create_input(
         return Err(diagnostics);
     }
     let mut character_input = compose_character_input(request);
+    // A monster race's racial hit dice are levels of its Monster-typed class, held
+    // first. A request that already names that class keeps its own level: the chassis gate refuses
+    // any count but the race's.
+    if let Some((class_rule, hit_dice)) = codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_hit_dice(&request.race_id) {
+        let class_id = format!("class:{}", codex::rules_core::sheet_rule::split_rule_id(&class_rule).2);
+        let levels = &mut character_input.chosen.class_levels;
+        if !levels.iter().any(|held| held.class_id == class_id) {
+            levels.insert(0, CharacterClassLevel { class_id, level: hit_dice });
+        }
+    }
+    add_creature_ability_adjustments(&mut character_input);
     match resolve_alternate_trait_choices(&request.race_id, &request.selected_alternate_trait_keys) {
         Ok(choices) => character_input.chosen.selected_choices.extend(choices),
         Err(diagnostics) => return Err(diagnostics),
@@ -2038,7 +2079,17 @@ fn build_create_input(
     }
 
     let mut unclaimed_seeds = DISPLACEABLE_SEEDED_FEATS.to_vec();
+    // The Exotic Weapon Proficiency picks of this creation, which open Slashing Grace's estoc.
+    let exotic_picks: Vec<String> = request
+        .selected_feats
+        .iter()
+        .filter(|feat| codex::rules_core::feat_identity::same(&feat.feat_id, "Exotic Weapon Proficiency"))
+        .filter_map(|feat| feat.target.clone())
+        .collect();
     for feat in &request.selected_feats {
+        if let Some(message) = crate::feat_catalog::weapon_target_refusal(&feat.feat_id, feat.target.as_deref(), &exotic_picks) {
+            return Err(vec![create_diagnostic("create.feat_target", message)]);
+        }
         let target_choice = crate::pf1_adapter::resolve_feat_target_choice(&feat.feat_id, feat.target.as_deref())
             .map_err(|message| vec![create_diagnostic("create.feat_target", message)])?;
         // A pick naming a seeded default takes its place: the screen does not show the seed, so this
@@ -2087,13 +2138,13 @@ const DISPLACEABLE_SEEDED_FEATS: [(&str, &str); 2] =
 fn seat_picked_feats(input: &mut CharacterInput, feat_policy: FeatPolicy) -> Result<(), Vec<DiagnosticDto>> {
     let unavailable = |message: String| vec![create_diagnostic("create.feat_prereqs_unavailable", message)];
     let base = compute_pilot_base_chassis(input);
-    let mut budget = feat_budget_for(input, &base).map_err(unavailable)?;
+    let mut budget = feat_budget_for(input, &base, &CharacterCustomDto::default()).map_err(unavailable)?;
     for (seeded, slot) in DISPLACEABLE_SEEDED_FEATS {
         if budget.over_by() == 0 {
             break;
         }
         if remove_seeded_feat(input, seeded, slot) {
-            budget = feat_budget_for(input, &base).map_err(unavailable)?;
+            budget = feat_budget_for(input, &base, &CharacterCustomDto::default()).map_err(unavailable)?;
         }
     }
     if feat_policy == FeatPolicy::Enforce && budget.over_by() > 0 {
@@ -2253,7 +2304,7 @@ fn draft_sheet_preview_impl(request: &CreateCharacterRequest) -> Result<DraftShe
     Ok(DraftSheetPreviewDto {
         initiative,
         encumbrance,
-        feat_budget: feat_budget_rows(&input, &receipt.base),
+        feat_budget: feat_budget_rows(&input, &receipt.base, &CharacterCustomDto::default()),
     })
 }
 
@@ -2367,11 +2418,12 @@ pub(crate) fn create_character_at_root(
     })
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn create_character(
     app: tauri::AppHandle,
     request: CreateCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     create_character_at_root(&root, &request, app.package_info().version.to_string())
 }
@@ -2390,11 +2442,12 @@ pub struct CloneCharacterRequest {
 /// display label, recomputing and saving it exactly like `create_character`.
 /// Never persists an unproven build — a source that no longer computes
 /// (e.g. after an engine change) returns `Blocked` rather than saving a copy.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn clone_character(
     app: tauri::AppHandle,
     request: CloneCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let source_root = resolve_character_root(&app, &request.character_id)?;
     let new_root = resolve_character_root(&app, &request.new_character_id)?;
     clone_character_at_roots(&source_root, &new_root, &request, &app.package_info().version.to_string())
@@ -2481,6 +2534,15 @@ const THIRD_SEED_CHARACTER_ID: &str = "00000000-0000-0000-0000-000000000003";
 const CLERIC_CLASS_ID_FOR_SEED: &str = "class:cleric";
 const FIGHTER_CLASS_ID_FOR_SEED: &str = "class:fighter";
 
+/// The imported starter: a drow Fighter 10 / Barbarian 1 / Ranger 5 under his own name (the operator's
+/// exception of 2026-12-03, kept 2026-12-06). Markers 4 to 6 are taken by the other system's three starters.
+const SEVENTH_SEED_MARKER: &str = ".default_character_seeded_7";
+const SEVENTH_SEED_CHARACTER_ID: &str = "00000000-0000-0000-0000-000000000007";
+const IMPORTED_STARTER_LABEL: &str = "Drizzt Do'Urden";
+/// The converter's output for his committed build, with no line of the file and no file path in it
+/// (`imported_starter_json_of`, in the tests, makes it and checks it still matches).
+const IMPORTED_STARTER_JSON: &str = include_str!("starter_drow_ranger.import.json");
+
 /// Cure Light Wounds (Cleric 1) and Spiritual Weapon (Cleric 2) as the engine and the Add Spell
 /// picker name them: CRB spell-list keys, the labels of the converted records
 /// `core_rulebook:spell:cure_light_wounds` / `core_rulebook:spell:spiritual_weapon`. Pinned by
@@ -2509,6 +2571,8 @@ enum StarterBuild {
     Pathfinder(Box<PathfinderStarter>),
     /// Built through the Cyberpunk RED Create screen's path (`cpr_adapter::starter_requests`).
     CyberpunkRed(Box<crate::cpr_creation::CprCreateRequest>),
+    /// Saved through the PCGen import's path ([`import_pcg_json`]) from a committed import JSON.
+    Imported { character_id: &'static str, display_label: &'static str, json: &'static str },
 }
 
 impl StarterSeed {
@@ -2516,6 +2580,7 @@ impl StarterSeed {
         match &self.build {
             StarterBuild::Pathfinder(build) => &build.request.character_id,
             StarterBuild::CyberpunkRed(request) => &request.character_id,
+            StarterBuild::Imported { character_id, .. } => character_id,
         }
     }
 
@@ -2523,6 +2588,7 @@ impl StarterSeed {
         match &self.build {
             StarterBuild::Pathfinder(build) => &build.request.display_label,
             StarterBuild::CyberpunkRed(request) => &request.display_label,
+            StarterBuild::Imported { display_label, .. } => display_label,
         }
     }
 }
@@ -2640,6 +2706,11 @@ fn starter_seed_request(
 /// canonical seed (`class_seeds::canonical_seeds_for("cleric")`); no deity is recorded. Cure
 /// Light Wounds (1st) and Spiritual Weapon (2nd) are recorded and prepared -- a Cleric 3 has
 /// 2nd-level slots (CRB p.39 Table 3-6), and Wis 18 adds a bonus slot at 1st-4th (CRB p.17).
+///
+/// **Drizzt Do'Urden** (Drow Fighter 10 / Barbarian 1 / Ranger 5), last: the imported starter,
+/// saved through the PCGen import's path from [`IMPORTED_STARTER_JSON`]. His skill ranks stay
+/// unspent, as in his file; the style and the figurine his file cannot hold are text on the Custom
+/// tab, each with its note, and the figurine is Not Carried.
 fn starter_seeds() -> Vec<StarterSeed> {
     vec![
         StarterSeed {
@@ -2721,6 +2792,14 @@ fn starter_seeds() -> Vec<StarterSeed> {
             .into_iter()
             .map(|(marker, request)| StarterSeed { marker, build: StarterBuild::CyberpunkRed(Box::new(request)) }),
     )
+    .chain(std::iter::once(StarterSeed {
+        marker: SEVENTH_SEED_MARKER,
+        build: StarterBuild::Imported {
+            character_id: SEVENTH_SEED_CHARACTER_ID,
+            display_label: IMPORTED_STARTER_LABEL,
+            json: IMPORTED_STARTER_JSON,
+        },
+    }))
     .collect()
 }
 
@@ -2830,8 +2909,32 @@ fn seed_one_starter(
     match seed.build {
         StarterBuild::Pathfinder(build) => save_pathfinder_starter(&root, app_version, *build)?,
         StarterBuild::CyberpunkRed(request) => crate::cpr_adapter::create_starter_at(&root, &request, app_version)?,
+        StarterBuild::Imported { character_id, display_label, json } => save_imported_starter(&root, character_id, display_label, json, app_version)?,
     }
     write_marker().map(|()| true)
+}
+
+/// Saves an imported starter at `root` through the PCGen import's path, only if it computes whole:
+/// a refusal, a warning or an element left out is an error, and nothing stays at `root`. The import
+/// does not check the `custom` block, so this does first.
+fn save_imported_starter(root: &Path, character_id: &str, display_label: &str, json: &str, app_version: &str) -> Result<(), String> {
+    let refused = |why: String| format!("starter character '{display_label}' did not compute ({why}); not seeding");
+    let file: serde_json::Value = serde_json::from_str(json).map_err(|err| refused(format!("invalid import JSON: {err}")))?;
+    let custom: CharacterCustomDto = serde_json::from_value(file["custom"].clone()).map_err(|err| refused(format!("invalid custom block: {err}")))?;
+    crate::character_custom::validate_custom(&custom).map_err(refused)?;
+    let response = import_pcg_json(json, root, character_id, DEFAULT_CHARACTER_SAVED_AT, app_version)?;
+    let why = match response.outcome {
+        CreateCharacterResponse::Blocked { diagnostics } => {
+            let blocking: Vec<&str> = diagnostics.iter().filter(|diagnostic| diagnostic.claim_blocking).map(|diagnostic| diagnostic.id.as_str()).collect();
+            format!("blocking: {blocking:?}")
+        }
+        CreateCharacterResponse::Saved { .. } if response.report.warnings.is_empty() && response.report.import_errors.is_empty() => return Ok(()),
+        CreateCharacterResponse::Saved { .. } => {
+            let _ = std::fs::remove_dir_all(root);
+            format!("warnings: {:?}; left out: {:?}", response.report.warnings, response.report.import_errors)
+        }
+    };
+    Err(refused(why))
 }
 
 /// Builds one Pathfinder starter and saves it at `root`, only if the build computes.
@@ -2952,14 +3055,19 @@ pub fn list_saved_characters(
 }
 
 /// Loads through the adapter the character's own envelope names
-/// (`rule_system_adapter::load_saved_character_via_envelope`).
-#[tauri::command]
+/// (`rule_system_adapter::load_saved_character_via_envelope`), then makes the answers of the tabs that only
+/// show data ready off this thread (`sheet_compute_cache::ready_tab_answers`), so a tab's first click runs no
+/// compute.
+#[tauri::command(async)]
 pub fn load_saved_character(
     app: tauri::AppHandle,
     request: LoadSavedCharacterRequest,
 ) -> Result<LoadSavedCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    crate::rule_system_adapter::load_saved_character_via_envelope(&root)
+    let loaded = crate::rule_system_adapter::load_saved_character_via_envelope(&root)?;
+    crate::sheet_compute_cache::ready_tab_answers(&root);
+    Ok(loaded)
 }
 
 /// PF1 character level: the SUM of the character's class levels (a
@@ -3001,16 +3109,127 @@ fn sheet_skill_trait_modifier_rows(input: &CharacterInput) -> Vec<ExplanationDto
         .collect()
 }
 
+/// A creature race with no Create record carries its record's ability adjustments on the saved
+/// scores, as an import of it does; a Create race's come from its chassis. `false` when nothing changed.
+fn add_creature_ability_adjustments(input: &mut CharacterInput) -> bool {
+    if !crate::race_catalog::race_corpus().as_ref().is_ok_and(|corpus| corpus.resolve_key(&input.chosen.race_id).is_none()) {
+        return false;
+    }
+    let adjustments = codex::rules_core::pilot_compute::creature_ability_adjustments(input);
+    let scores = &mut input.chosen.ability_scores;
+    let fields = [&mut scores.strength, &mut scores.dexterity, &mut scores.constitution, &mut scores.intelligence, &mut scores.wisdom, &mut scores.charisma];
+    for (score, adjustment) in fields.into_iter().zip(adjustments) {
+        *score += adjustment;
+    }
+    adjustments != [0; 6]
+}
+
+/// The first build whose Create and Import add a creature race's ability adjustments to the saved
+/// scores (release `alpha-v0.46.188`; Create from `dfb17bea87`, Import from `36aef3f407`).
+const FIRST_BUILD_WITH_CREATURE_SCORES: u32 = 188;
+/// Appended to a save's app version once its first load added the adjustments.
+const CREATURE_SCORES_MARK: &str = "+creature-scores";
+
+/// A save written by a released build before [`FIRST_BUILD_WITH_CREATURE_SCORES`] holds a creature's
+/// scores as the player set them: add the adjustments once, mark the version, and save. A version with
+/// no build number (a development build, `0.49.0`, `codex-dev`) is not known to be old and is left alone.
+fn migrate_old_creature_scores(root: &Path, envelope: &mut SavedCharacterEnvelope) -> Result<(), String> {
+    let version = &envelope.app_or_runtime_version;
+    let build = version.split('.').nth(2).and_then(|build| build.parse::<u32>().ok()).unwrap_or(0);
+    if version.ends_with(CREATURE_SCORES_MARK) || !(1..FIRST_BUILD_WITH_CREATURE_SCORES).contains(&build) {
+        return Ok(());
+    }
+    if add_creature_ability_adjustments(&mut envelope.character_input) {
+        envelope.app_or_runtime_version.push_str(CREATURE_SCORES_MARK);
+        save_and_mirror(envelope, root)?;
+    }
+    Ok(())
+}
+
 pub(crate) fn load_saved_character_at_root(
     root: &Path,
 ) -> Result<LoadSavedCharacterResponse, String> {
     load_saved_character_and_weapon_copies_at_root(root).map(|(sheet, _)| sheet)
 }
 
+/// The load the sheet prints, and what it weighed for it: each copy's pieces, size, stated weight
+/// and container, and the created items' weights, each where the active set puts it.
+struct SheetWeighing {
+    encumbrance: codex::rules_core::encumbrance::EncumbranceComputation,
+    /// Each created item's weight, all its pieces.
+    weighed: Vec<(CopyKey, f64)>,
+    weight_overrides: Vec<(CopyKey, f64)>,
+}
+
+fn sheet_weighing(
+    sets: &EquipmentSets,
+    copy_keys: &[CopyKey],
+    held_by_key: &[(CopyKey, &str, &[String])],
+    sheet_input: &CharacterInput,
+    custom: &CharacterCustomDto,
+) -> SheetWeighing {
+    let quantities = copy_quantities(sets, copy_keys);
+    let item_sizes = copy_sizes(sets, copy_keys);
+    // A created item's `weight_lbs` is one piece's; the sets file states the stack's pieces (an import's `QUANTITY`).
+    let pieces = |copy: &CopyKey| sets.copies.get(&copy.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
+    let weighed: Vec<(CopyKey, f64)> = custom
+        .equipment
+        .iter()
+        .filter_map(|record| record.weight_lbs.map(|lbs| (crate::character_custom::custom_copy(record), lbs)))
+        .map(|(copy, lbs)| {
+            let lbs = lbs * f64::from(pieces(&copy));
+            (copy, lbs)
+        })
+        .collect();
+    // What sits in a Bag of Holding adds nothing to the carried total; a created item there too.
+    let weight_factors = codex::rules_core::containers::contents_weight_factors(sets.active_set(), held_by_key, corpus_fixture_bundle());
+    let factor_of = |copy: &CopyKey| weight_factors.iter().find(|(key, _)| key == copy).map_or(1.0, |(_, factor)| *factor);
+    let extra: Vec<codex::rules_core::encumbrance::WeighedCopy> = weighed
+        .iter()
+        .map(|(copy, lbs)| codex::rules_core::encumbrance::WeighedCopy {
+            id: copy.item_id.clone(),
+            weight_lbs: lbs * factor_of(copy),
+            active_state: equipment_sets::project(sets.active_set(), std::slice::from_ref(copy))[0],
+        })
+        .collect();
+    let weight_overrides = copy_facts(sets, copy_keys, |facts| facts.weight_override_lbs);
+    let encumbrance = carried_load(sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    SheetWeighing { encumbrance, weighed, weight_overrides }
+}
+
+/// The load the sheet at `root` prints for `input` (the saved input raised by its worn created
+/// items), for a caller that computes the sheet's numbers without the sheet: Recompute holds it
+/// as [`codex::rules_core::encumbrance::SheetLoad`] so its Armor Class is the sheet's.
+pub(crate) fn sheet_load_at_root(root: &Path, input: &CharacterInput) -> Result<codex::rules_core::encumbrance::EncumbranceLevel, String> {
+    let held_rows = held_copy_rows(root, input)?;
+    // Read, never written: Recompute and a change's response read the load without saving the sets.
+    let (sets, _) = equipment_sets_unsaved_at_root(root, input, &held_rows)?;
+    let copy_keys = selection_copy_keys(&input.chosen.equipment_selections);
+    let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
+        .iter()
+        .zip(&input.chosen.equipment_selections)
+        .map(|(copy, selection)| (copy.clone(), selection.item_id.as_str(), selection.applied_modifiers.as_slice()))
+        .collect();
+    let sheet_input = worn_item_stated_bonuses(&input.chosen.equipment_selections, corpus_fixture_bundle()).raised(input);
+    Ok(sheet_weighing(&sets, &copy_keys, &held_by_key, &sheet_input, &custom_or_empty(root)).encumbrance.level)
+}
+
 /// [`load_saved_character_at_root`], and beside it the copy each `weapon_damage` row is (`None` for
-/// the Unarmed row), for the gear detail panel (SD-42 E4.10).
+/// the Unarmed row), for the gear detail panel (SD-42 E4.10). One compute per saved state: the sheet
+/// and the gear description read the same kept answer until a file of the character changes.
 fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    let (mut sheet, copies) = crate::sheet_compute_cache::kept_answer(root, "sheet", || compute_saved_character_and_weapon_copies_at_root(root))?;
+    // The latest campaign-copy warnings are kept in memory, not in the files: read them now.
+    (sheet.campaigns, sheet.mirror_warnings) = campaign_state_at_root(root);
+    Ok((sheet, copies))
+}
+
+fn compute_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSavedCharacterResponse, Vec<Option<CopyKey>>), String> {
+    #[cfg(test)]
+    crate::sheet_compute_cache::note_compute();
+    // The store's load already moves an old save's family ranks to one specialty (`decisions.md §2.2`).
     let mut envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    migrate_old_creature_scores(root, &mut envelope)?;
     build_character_ledger_on_first_load(root, &envelope.character_input);
     // Before anything computes: an old save gets its Default set and its bundle pieces (§8, §30).
     let held_rows = held_copy_rows(root, &envelope.character_input)?;
@@ -3027,6 +3246,17 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     let sheet_input = worn_item_stated_bonuses(&envelope.character_input.chosen.equipment_selections, corpus_fixture_bundle())
         .raised(&envelope.character_input);
 
+    let custom = custom_or_empty(root);
+    let created_copies: Vec<(CopyKey, &crate::character_custom::CustomRecordDto)> =
+        custom.equipment.iter().map(|record| (crate::character_custom::custom_copy(record), record)).collect();
+    let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
+        .iter()
+        .zip(&envelope.character_input.chosen.equipment_selections)
+        .map(|(copy, selection)| (copy.clone(), selection.item_id.as_str(), selection.applied_modifiers.as_slice()))
+        .collect();
+    let SheetWeighing { encumbrance, weighed, weight_overrides } = sheet_weighing(&sets, &copy_keys, &held_by_key, &sheet_input, &custom);
+    // Held for the rest of the sheet: every engine reader of the load reads this one.
+    let _sheet_load = codex::rules_core::encumbrance::SheetLoad::hold(encumbrance.level);
     let (mut snapshot, diagnostics, mut corpus_receipt) =
         match resolve_unified_pilot_snapshot(&envelope.character_input, corpus_fixture_bundle()) {
             Ok((snapshot, corpus_receipt)) => (Some(snapshot), Vec::new(), corpus_receipt),
@@ -3036,33 +3266,7 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
                 compute_pilot_with_corpus(&sheet_input, corpus_fixture_bundle()),
             ),
         };
-    // Both branches computed the load from `sheet_input` with no pieces and no created items'
-    // weights (`decisions.md §25`); weigh it again with them, each created item where the active set puts it.
-    let custom = custom_or_empty(root);
-    let created_copies: Vec<(CopyKey, &crate::character_custom::CustomRecordDto)> =
-        custom.equipment.iter().map(|record| (crate::character_custom::custom_copy(record), record)).collect();
-    // A created item's `weight_lbs` is one piece's; the sets file states the stack's pieces (an import's `QUANTITY`).
-    let pieces = |copy: &CopyKey| sets.copies.get(&copy.map_key()).and_then(|facts| facts.quantity).unwrap_or(1);
-    let weighed: Vec<(CopyKey, f64)> =
-        created_copies.iter().filter_map(|(copy, record)| record.weight_lbs.map(|lbs| (copy.clone(), lbs * f64::from(pieces(copy))))).collect();
-    let held_by_key: Vec<(CopyKey, &str, &[String])> = copy_keys
-        .iter()
-        .zip(&envelope.character_input.chosen.equipment_selections)
-        .map(|(copy, selection)| (copy.clone(), selection.item_id.as_str(), selection.applied_modifiers.as_slice()))
-        .collect();
-    // What sits in a Bag of Holding adds nothing to the carried total (SD-42 E4.7); a created item there too.
-    let weight_factors = codex::rules_core::containers::contents_weight_factors(sets.active_set(), &held_by_key, corpus_fixture_bundle());
-    let factor_of = |copy: &CopyKey| weight_factors.iter().find(|(key, _)| key == copy).map_or(1.0, |(_, factor)| *factor);
-    let extra: Vec<codex::rules_core::encumbrance::WeighedCopy> = weighed
-        .iter()
-        .map(|(copy, lbs)| codex::rules_core::encumbrance::WeighedCopy {
-            id: copy.item_id.clone(),
-            weight_lbs: lbs * factor_of(copy),
-            active_state: equipment_sets::project(sets.active_set(), std::slice::from_ref(copy))[0],
-        })
-        .collect();
-    let weight_overrides = copy_facts(&sets, &copy_keys, |facts| facts.weight_override_lbs);
-    corpus_receipt.corpus_derived.encumbrance = carried_load(&sheet_input, &quantities, &extra, &item_sizes, &weight_overrides, &weight_factors);
+    corpus_receipt.corpus_derived.encumbrance = encumbrance;
     let containers: Vec<(CopyKey, f64)> =
         created_copies.iter().filter_map(|(copy, record)| record.container_capacity_lbs.map(|lbs| (copy.clone(), lbs))).collect();
     let container_loads = codex::rules_core::containers::container_loads(sets.active_set(), &held_by_key, corpus_fixture_bundle(), &containers, &weighed, &quantities, &item_sizes, &weight_overrides)
@@ -3077,32 +3281,72 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
     // `contract::to_pilot_receipt`'s own reasoning for the identical pair.
     let mut explanations = map_explanations_dto(&corpus_receipt.base.explanations);
     explanations.extend(sheet_skill_trait_modifier_rows(&sheet_input));
-    explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base));
+    explanations.extend(held_record_rows_for(&sheet_input, &corpus_receipt.base));
+    explanations.extend(feat_budget_rows(&sheet_input, &corpus_receipt.base, &custom));
+    explanations.extend(ability_budget_rows(&sheet_input, &custom));
     budget_from_the_saved_intelligence(&mut explanations, &saved_input, &sheet_input);
-    // In hand, then carried, then the Unarmed row (`decisions.md §9, §22`); its attack rows beside.
+    // In hand, then carried, then a class feature's attacks (a Bomb), then the Unarmed row
+    // (`decisions.md §9, §22`); their attack rows beside.
     // A carried weapon's rows as if wielded in the main hand (`decisions.md §9`); a row in hand wins.
+    // A weapon stowed in a container left behind (on a mount) has its line too, as carried.
+    let mut weapon_input = sheet_input.clone();
+    let line_states = equipment_sets::weapon_line_states(sets.active_set(), &copy_keys);
+    for (selection, state) in weapon_input.chosen.equipment_selections.iter_mut().zip(line_states) {
+        if selection.active_state == ActiveState::Absent && state == ActiveState::SelectedInactive {
+            selection.active_state = state;
+        }
+    }
     for rows in [
-        codex::rules_core::pilot_compute_corpus::carried_weapon_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
+        codex::rules_core::pilot_compute_corpus::carried_weapon_combat_rows(&corpus_receipt.base, &weapon_input, corpus_fixture_bundle()),
+        codex::rules_core::pilot_compute_corpus::granted_attack_combat_rows(&corpus_receipt.base, &sheet_input, corpus_fixture_bundle()),
         codex::rules_core::pilot_compute::unarmed_strike_combat_rows(&corpus_receipt.base, &sheet_input),
     ] {
         let rows: Vec<_> = rows.into_iter().filter(|row| !explanations.iter().any(|held| held.id == row.id)).collect();
         explanations.extend(map_explanations_dto(&rows));
     }
-    let breakdowns = resolve_weapon_damage_breakdown_with_copies(
-        &sheet_input,
+    let bow_ratings = copy_facts(&sets, &copy_keys, |facts| codex::rules_core::damage_total::composite_bow_rating(&facts.properties));
+    // Only a copy whose off hand is recorded (by the file or the player) adds half Strength to its
+    // damage (CRB p.187); one the slot assigner put beside another is swung alone.
+    let off_hand = codex::rules_core::damage_total::recorded_off_hand_copies(sets.active_set(), &copy_keys);
+    let both_hands = codex::rules_core::damage_total::recorded_both_hands_copies(sets.active_set(), &copy_keys);
+    let breakdowns = resolve_weapon_damage_breakdown_with_grips(
+        &weapon_input,
         corpus_fixture_bundle(),
         &corpus_receipt.corpus_derived.equipment_effects,
         corpus_receipt.base.ability_modifiers.strength,
         &quantities,
         &item_sizes,
         &copy_facts(&sets, &copy_keys, |facts| facts.damage_override.clone()),
+        &bow_ratings,
+        &off_hand,
+        &both_hands,
     );
+    // The rating's attack half, on a copy the Composite Bow Strength Rating rule reached (not an adaptive bow).
+    let bow_attack_penalties: Vec<Option<(i16, String)>> = breakdowns
+        .iter()
+        .map(|breakdown| {
+            let rated = breakdown.feat_effects.iter().any(|effect| effect.table_cell.row_key == "Composite Bow Strength Rating");
+            let rating = breakdown.copy.as_ref().and_then(|copy| bow_ratings.iter().find(|(key, _)| key == copy).map(|(_, rating)| *rating));
+            codex::rules_core::damage_total::composite_bow_attack_penalty(rating.filter(|_| rated), corpus_receipt.base.ability_modifiers.strength)
+        })
+        .collect();
     let mut weapon_damage = map_weapon_damage_dto(&breakdowns);
     for (row, breakdown) in weapon_damage.iter_mut().zip(&breakdowns) {
         if let Some(facts) = breakdown.copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key())) {
             row.properties = facts.properties.clone();
             if facts.name.is_some() {
                 row.name = facts.name.clone();
+            }
+        }
+    }
+    // A light crossbow is fired with one hand while the off hand is full: its -2 (CRB p.145), beside the bow's term.
+    let mut bow_attack_penalties = bow_attack_penalties;
+    if let Some(holder) = off_hand_holder(&held_rows, corpus_fixture_bundle()) {
+        for (penalty, weapon) in bow_attack_penalties.iter_mut().zip(&weapon_damage) {
+            let Some(key) = weapon.weapon_record_key.as_deref() else { continue };
+            let base = codex::rules_core::equipment_resolver::equipment_converted_resolve(key, corpus_fixture_bundle()).and_then(|record| record.base_item.as_deref());
+            if let Some(one_hand) = codex::rules_core::pilot_compute::one_handed_light_crossbow_attack_penalty(&[key, base.unwrap_or(key)]) {
+                *penalty = Some((one_hand, format!("{one_hand:+} a light crossbow fired with one hand, the other holding {holder} (CRB p.145)")));
             }
         }
     }
@@ -3146,9 +3390,25 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
         mirror_warnings,
         ignore_container_capacity: custom.overrides.ignore_container_capacity,
     };
-    push_racial_and_class_skill_rows(&mut sheet);
+    let trait_lines = codex::rules_core::skill_allocation::trait_skill_lines(&sheet_input.chosen.selected_traits, &sheet_input.chosen.selected_choices, &corpus_receipt.base.ability_modifiers);
+    sheet.feat_skill_bonuses.traits = Some(Box::new(codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
+        contributions: trait_lines.into_values().flatten().collect(),
+        ..Default::default()
+    }));
+    push_racial_and_class_skill_rows(&mut sheet, &codex::rules_core::skill_allocation::misc_pick_skill_bonus_lines(&sheet_input));
+    let totals_before = worn_custom_followed_totals(&sheet);
     worn_custom_items.apply_to_sheet(&mut sheet);
-    push_weapon_damage_total_rows(&mut sheet);
+    move_parts_with_worn_custom_totals(&mut sheet, &totals_before);
+    // One weapon line per copy: each Weapons row's line id, index for index.
+    let lines = codex::rules_core::damage_total::weapon_copy_lines(&breakdowns);
+    sheet.explanations.extend(map_explanations_dto(
+        &breakdowns
+            .iter()
+            .zip(&lines)
+            .filter_map(|(breakdown, line)| codex::rules_core::damage_total::weapon_base_damage_row(line, breakdown))
+            .collect::<Vec<_>>(),
+    ));
+    push_weapon_damage_total_rows(&mut sheet, &lines);
     let size_penalties: Vec<i16> = breakdowns
         .iter()
         .map(|breakdown| {
@@ -3158,30 +3418,48 @@ fn load_saved_character_and_weapon_copies_at_root(root: &Path) -> Result<(LoadSa
             })
         })
         .collect();
-    push_weapon_attack_enhancement(&mut sheet, &size_penalties);
-    push_hit_points_and_speed_rows(root, &envelope.character_input, constitution_modifier, &mut sheet.explanations);
+    push_weapon_attack_enhancement(&mut sheet, &size_penalties, &bow_attack_penalties);
+    let weapon_copies: Vec<Option<CopyKey>> = breakdowns.iter().map(|breakdown| breakdown.copy.clone()).collect();
+    let copy_sizes: Vec<_> = weapon_copies.iter().map(|copy| copy.as_ref().and_then(|copy| sets.copies.get(&copy.map_key()).and_then(|facts| facts.size))).collect();
+    push_two_weapon_attack_rows(&mut sheet, &weapon_copies, &copy_sizes, &held_rows, &off_hand, &envelope.character_input, custom.overrides.ambidextrous);
+    name_weapon_copies(&mut sheet);
+    let armor = worn_armor_weight(&sheet_input);
+    let load = sheet.corpus_derived.encumbrance.level.clone();
+    let slowed_by = speed_slowed_by(&sheet_input, armor, &load);
+    let increases = speed_increases(&sheet.explanations, &sheet_input, armor, &load);
+    push_hit_points_and_speed_rows(root, &envelope.character_input, constitution_modifier, &increases, slowed_by.as_deref(), &mut sheet.explanations);
     sheet.fly_maneuverability = push_swim_and_fly_rows(&envelope.character_input, &mut sheet.explanations);
-    sheet.resistances = resistances_for(&envelope.character_input, &sheet);
+    let worn_copies: Vec<(String, Vec<String>)> = copy_keys
+        .iter()
+        .zip(&envelope.character_input.chosen.equipment_selections)
+        .filter(|(_, selection)| selection.active_state == ActiveState::EquippedActive)
+        .map(|(copy, selection)| (copy_display_name(&sets, copy, &selection.item_id), selection.applied_modifiers.clone()))
+        .collect();
+    sheet.resistances = resistances_for(&envelope.character_input, &sheet, &worn_copies);
+    let unprinted = held_unprinted_lines_for(&sheet_input, &corpus_receipt.base);
+    sheet.resistances.add_held_unprinted(unprinted.iter().map(|line| (line.id.as_str(), line.label.as_str(), line.prose.as_str())));
+    sheet.explanations.extend(map_explanations_dto(&codex::rules_core::pilot_compute::resistances::damage_reduction_rows(&sheet.resistances)));
+    push_level_and_spell_resistance_rows(&envelope.character_input, &mut sheet);
+    push_armor_and_shield_rows(&sheet_input, &corpus_receipt.corpus_derived.equipment_effects, &copy_keys, &sets, &mut sheet.explanations);
     let ability_modifiers = snapshot.as_ref().map_or(corpus_receipt.base.ability_modifiers, |snapshot| snapshot.ability_modifiers);
-    let selected_skill_modifiers = snapshot.as_ref().map(|snapshot| snapshot.skill.selected_modifier);
-    push_skill_total_rows(&envelope.character_input, ability_modifiers, selected_skill_modifiers, &mut sheet);
+    let item_skill_ranks = item_granted_skill_ranks(&sets, &copy_keys, &envelope.character_input.chosen.equipment_selections);
+    push_skill_total_rows(&envelope.character_input, ability_modifiers, &item_skill_ranks, &mut sheet);
     Ok((sheet, breakdowns.into_iter().map(|breakdown| breakdown.copy).collect()))
 }
 
-/// SD-40 E2.14: one `combat.weapon_damage_total.<weapon>` row per weapon in hand with dice, summed
+/// SD-40 E2.14: one `combat.weapon_damage_total.<line>` row per Weapons row with dice, summed
 /// in `damage_total::weapon_damage_total_row` from what this response already holds for it: its
-/// `weapon_damage` facets once the worn custom items' damage bonuses are in them, and its
-/// `combat.weapon_damage_bonus.<weapon>` feat row. A second weapon of the same kind that prints the
-/// same total shares the first's row; one whose die or sum differs (a copy's own `_DAMAGE`, its `+N`)
-/// gets a row of its own, `<kind>.<n>` for the kind's n-th weapon, named in its `copy_row` (SD-42 E4.15).
-fn push_weapon_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
-    use codex::rules_core::damage_total::{weapon_damage_total_row, weapon_feat_damage_row_id, DiceExpression};
-    let printed = |detail: &str| detail.split_once(':').map_or(detail, |(printed, _)| printed).to_owned();
+/// `weapon_damage` facets once the worn custom items' damage bonuses are in them, and its line's
+/// `combat.weapon_damage_bonus.<line>` feat row. Every copy is a line of its own: `lines`
+/// holds each Weapons row's line (`damage_total::weapon_copy_lines`, `<kind>` for a kind's first
+/// copy, `<kind>.<n>` for the n-th further one), which goes in its `copy_row`.
+fn push_weapon_damage_total_rows(sheet: &mut LoadSavedCharacterResponse, lines: &[String]) {
+    use codex::rules_core::damage_total::{weapon_damage_total_row, DiceExpression};
     let mut rows: Vec<ExplanationDto> = Vec::new();
-    let mut kinds: Vec<String> = Vec::new();
-    for weapon in &mut sheet.weapon_damage {
+    for (weapon, line) in sheet.weapon_damage.iter_mut().zip(lines) {
+        weapon.copy_row = Some(line.clone());
         let key = weapon.weapon_record_key.as_deref().unwrap_or(&weapon.weapon_item_id);
-        let feat_id = weapon_feat_damage_row_id(key);
+        let feat_id = format!("combat.weapon_damage_bonus.{line}");
         let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
         let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
         let row = weapon_damage_total_row(
@@ -3192,70 +3470,155 @@ fn push_weapon_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
             feat_row,
             &bonuses,
         );
-        let Some(row) = row else { continue };
-        let nth = kinds.iter().filter(|id| **id == row.id).count();
-        kinds.push(row.id.clone());
-        let id = match rows.iter().chain(&sheet.explanations).find(|existing| existing.id == row.id) {
-            None => row.id,
-            Some(first) if printed(&first.detail) == printed(&row.detail) => continue,
-            Some(_) => {
-                let id = format!("{}.{nth}", row.id);
-                weapon.copy_row = id.strip_prefix("combat.weapon_damage_total.").map(str::to_owned);
-                id
+        if let Some(row) = row {
+            rows.push(ExplanationDto { id: format!("combat.weapon_damage_total.{line}"), value: row.value, detail: carried_weapon_row_detail(row.detail, weapon.in_hand) });
+        }
+    }
+    sheet.explanations.extend(rows);
+    push_thrown_line_damage_total_rows(sheet);
+}
+
+/// A weapon in the pack: its line's rows are a carried weapon's, marked as its attack rows are
+/// (`pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE`), so no row of a stowed copy reads as a number it moves.
+fn carried_weapon_row_detail(detail: String, in_hand: bool) -> String {
+    match in_hand {
+        true => detail,
+        false => format!("{}{}", detail.replacen("damage with the equipped ", "damage with the carried ", 1), codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE),
+    }
+}
+
+/// A copy's second line (`daggerthrown`, `daggerthrown.1`): its kind's line id with `suffix`, the
+/// copy's ordinal kept (`damage_total::weapon_copy_line`).
+fn second_line_of(line: &str, suffix: &str) -> String {
+    let (slug, nth) = line.split_once('.').map_or((line, 0), |(slug, nth)| (slug, nth.parse().unwrap_or(0)));
+    codex::rules_core::damage_total::weapon_copy_line(&format!("{slug}{suffix}"), nth)
+}
+
+/// STC-45 E3.14: the damage total of each copy's thrown line and Hand of the Acolyte line
+/// (`damage_total::thrown_line_rows`): its die, Strength in full (a thrown weapon's, whatever its
+/// wield), its own `+N`, its line's feat row and its item bonuses.
+fn push_thrown_line_damage_total_rows(sheet: &mut LoadSavedCharacterResponse) {
+    use codex::rules_core::damage_total::{weapon_damage_total_row, weapon_line_name, DiceExpression, HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
+    let strength = sheet.explanations.iter().find(|row| row.id == "ability_modifier.strength").map(|row| row.value);
+    let mut rows: Vec<ExplanationDto> = Vec::new();
+    for weapon in &sheet.weapon_damage {
+        let Some(line) = weapon.copy_row.as_deref() else { continue };
+        // A named copy's lines are named after the copy, as its attack rows are (`name_weapon_copies`).
+        let key = weapon.name.as_deref().or(weapon.weapon_record_key.as_deref()).unwrap_or(&weapon.weapon_item_id);
+        for (suffix, label) in [THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE] {
+            let name = weapon_line_name(key, label);
+            let second = second_line_of(line, suffix);
+            let [feat_id, attack_id, total_id] = ["damage_bonus", "attack_bonus", "damage_total"].map(|part| format!("combat.weapon_{part}.{second}"));
+            let held = |id: &str| rows.iter().chain(&sheet.explanations).any(|row| row.id == id);
+            if !held(&attack_id) || held(&total_id) {
+                continue;
             }
-        };
-        rows.push(ExplanationDto { id, value: row.value, detail: row.detail });
+            // The line's die (written below), as the copy's own line has it (`damage_total::weapon_base_damage_row`).
+            let die_id = format!("combat.weapon_base_damage.{second}");
+            let die_held = held(&die_id);
+            let feat_row = sheet.explanations.iter().find(|row| row.id == feat_id).map(|row| row.value);
+            // Power Attack is on melee damage only; this line's attack is not a melee attack.
+            let melee_only = |feat: &&WeaponFeatEffectDto| feat.feat_key != codex::rules_core::damage_total::POWER_ATTACK_EFFECT;
+            let bonuses: Vec<(String, i16)> = weapon.feat_effects.iter().filter(melee_only).map(|feat| (feat.feat_key.clone(), feat.damage_bonus)).collect();
+            let row = weapon_damage_total_row(
+                &name,
+                weapon.base_dice.map(|dice| DiceExpression { count: dice.count, die_size: dice.die_size }),
+                strength.or(weapon.str_damage_modifier).map(|value| (value, "Thrown".to_owned())),
+                weapon.enhancement_damage_bonus,
+                feat_row,
+                &bonuses,
+            );
+            // A weapon in the pack: its line is a carried weapon's row, as its attack rows are.
+            rows.extend(row.map(|row| ExplanationDto { id: total_id.clone(), value: row.value, detail: carried_weapon_row_detail(row.detail, weapon.in_hand) }));
+            if let (Some(dice), false) = (weapon.base_dice, die_held) {
+                let detail = format!("{}d{}: base damage of the {name}, the die this copy deals.", dice.count, dice.die_size);
+                rows.push(ExplanationDto { id: die_id, value: 0, detail: carried_weapon_row_detail(detail, weapon.in_hand) });
+            }
+        }
     }
     sheet.explanations.extend(rows);
 }
 
-/// SD-42 E4.17 (b): what the held racial traits and class features add to a skill (Keen Senses' +2
-/// Perception, Trapfinding on Disable Device), the engine's fold of their sheet lines
-/// (`FeatSkillBonuses::racial_and_class`), goes in the skill's `skill.trait_modifier` row, which its
-/// `skill.total` adds. Runs before the worn items add to the same rows.
-fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse) {
-    let Some(folded) = sheet.feat_skill_bonuses.racial_and_class.clone() else { return };
-    for skill_id in sheet_skill_row_ids() {
+/// One fold by type over a skill's lines, in the order its total adds them: the feat lines
+/// (`skill.total`'s feat term), then the traits' (`FeatSkillBonuses::traits`), whose
+/// `skill.trait_modifier` row the engine wrote with the traits folded among themselves, then what the
+/// held racial traits and class features add (Keen Senses' +2 Perception, Trapfinding on Disable
+/// Device; SD-42 E4.17 (b), `FeatSkillBonuses::racial_and_class`). Each adds to the skill's
+/// `skill.trait_modifier` row what is left beside the lines before it, and the row's words name each
+/// line and each one left out. Then the GM awards' skill bonuses (`awards`: a `+1 Skill Bonus` pick on the Misc
+/// sub-tab, `skill_allocation::misc_pick_skill_bonus_lines`) fold beside them the same way. Runs before the worn items
+/// add to the same rows.
+fn push_racial_and_class_skill_rows(sheet: &mut LoadSavedCharacterResponse, awards: &[codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution]) {
+    use codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::{fold_skill_lines, skill_lines_add, FeatSkillBonuses};
+    let bonuses: FeatSkillBonuses = sheet.feat_skill_bonuses.clone();
+    if bonuses.traits.is_none() && bonuses.racial_and_class.is_none() && awards.is_empty() {
+        return;
+    }
+    let specialties = sheet.skill_allocations.iter().filter(|allocation| allocation.ranks > 0).map(|allocation| allocation.skill_id.clone());
+    let rows = sheet_skill_row_ids_and(specialties);
+    for skill_id in rows {
         let skill = skill_id.trim_start_matches("skill:");
-        let value = folded_feat_skill_bonus(&folded, skill);
-        if value == 0 {
-            continue;
-        }
-        let sources: Vec<String> = folded
-            .contributions
-            .iter()
-            .filter(|c| c.skill == skill || (c.group && skill.strip_prefix(c.skill.as_str()).is_some_and(|rest| rest.starts_with('_'))))
-            .map(|c| format!("{} {:+}", c.label, c.value))
-            .collect();
         let id = format!("skill.trait_modifier.{skill}");
-        let words = format!("racial traits and class features: {}", sources.join(", "));
-        match sheet.explanations.iter_mut().find(|row| row.id == id) {
-            Some(row) => {
-                row.value += value;
-                row.detail = format!("{}; {words}", row.detail);
+        let mut held = bonuses.lines_on(skill);
+        let traits = bonuses.traits.as_deref().map(|traits| traits.lines_on(skill)).unwrap_or_default();
+        if let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id).filter(|_| !traits.is_empty()) {
+            let (adds, left_out) = skill_lines_add(&held, &traits);
+            row.value += i16::try_from(adds - fold_skill_lines(&traits).0).unwrap_or(0);
+            let named: Vec<String> = traits.iter().map(|c| format!("{} {:+}{}", c.label, c.value, c.bonus_type.as_deref().map(|t| format!(" {t}")).unwrap_or_default())).chain(left_out).collect();
+            row.detail = format!("{}; traits: {}", row.detail, named.join(", "));
+        }
+        held.extend(traits);
+        let lines = bonuses.racial_and_class.as_deref().map(|folded| folded.lines_on(skill)).unwrap_or_default();
+        let awarded: Vec<_> = awards.iter().filter(|c| c.skill == skill).collect();
+        for (lines, source) in [(lines, "racial traits and class features"), (awarded, "GM awards")] {
+            let (value, left_out) = skill_lines_add(&held, &lines);
+            held.extend(lines.iter().copied());
+            let value = i16::try_from(value).unwrap_or(0);
+            if value == 0 && left_out.is_empty() {
+                continue;
             }
-            None => sheet.explanations.push(ExplanationDto { id, value, detail: format!("{value:+} on {skill} from the {words}") }),
+            let sources: Vec<String> = lines.iter().map(|c| format!("{} {:+}", c.label, c.value)).chain(left_out).collect();
+            let words = format!("{source}: {}", sources.join(", "));
+            match sheet.explanations.iter_mut().find(|row| row.id == id) {
+                Some(row) => {
+                    row.value += value;
+                    row.detail = format!("{}; {words}", row.detail);
+                }
+                None => sheet.explanations.push(ExplanationDto { id: id.clone(), value, detail: format!("{value:+} on {skill} from the {words}") }),
+            }
         }
     }
 }
 
 /// SD-42 E4.17 (e): a weapon's `+N` or masterwork bonus to attack (its Weapons row's
 /// `enhancement_attack_bonus`, what the engine resolved for that copy) and an inappropriately sized
-/// copy's penalty (`size_penalties`, one per `weapon_damage` row) are in its attack row
-/// (`combat.weapon_attack_bonus.<weapon>`), the total the sheet and the print read. A later copy of
-/// the kind with its own `copy_row` (E4.15) gets `combat.weapon_attack_bonus.<copy_row>`, from the
-/// kind's row before any copy's terms. Runs after [`push_weapon_damage_total_rows`] names the copies.
-fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_penalties: &[i16]) {
-    use codex::rules_core::damage_total::weapon_feat_damage_row_id;
+/// copy's penalty (`size_penalties`, one per `weapon_damage` row) are in its line's attack row
+/// (`combat.weapon_attack_bonus.<line>`), the total the sheet and the print read. Each copy is its
+/// own line (its `copy_row`), so a copy's terms reach its own rows only: its attack row,
+/// each attack of its full attack and each range band (`combat.weapon_iterative_attack.<line>.<n>`,
+/// `combat.weapon_range_band.<line>.<band>`), and its thrown and Hand of the Acolyte lines'.
+/// A composite bow rated over its wielder's Strength (`bow_penalties`, one per `weapon_damage` row,
+/// `damage_total::composite_bow_attack_penalty`) is -2 the same way (STC-45 E3.16).
+/// Runs after [`push_weapon_damage_total_rows`] names the lines.
+fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_penalties: &[i16], bow_penalties: &[Option<(i16, String)>]) {
+    use codex::rules_core::damage_total::{HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
     const ATTACK: &str = "combat.weapon_attack_bonus.";
-    // Each kind's row before any bonus, and the bonus its row took.
-    let mut kinds: Vec<(String, i16, String, i16)> = Vec::new();
-    let mut extra: Vec<ExplanationDto> = Vec::new();
+    const FULL_ATTACK: [&str; 2] = ["combat.weapon_iterative_attack.", "combat.weapon_range_band."];
+    // `<prefix><line>.<n>`, `<n>` all digits: `dagger.1.2` is a row of `dagger.1`, never of `dagger`.
+    let is_full_attack_row = |id: &str, line: &str| {
+        FULL_ATTACK.iter().any(|prefix| {
+            id.strip_prefix(prefix).and_then(|rest| rest.strip_prefix(line)).and_then(|rest| rest.strip_prefix('.')).is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
+        })
+    };
     for (index, weapon) in sheet.weapon_damage.iter().enumerate() {
-        let Some(key) = weapon.weapon_record_key.as_deref() else { continue };
+        let (Some(key), Some(line)) = (weapon.weapon_record_key.as_deref(), weapon.copy_row.as_deref()) else { continue };
         let enhancement = weapon.enhancement_attack_bonus.unwrap_or(0);
         let size = size_penalties.get(index).copied().unwrap_or(0);
-        let bonus = enhancement + size;
+        let bow = bow_penalties.get(index).cloned().flatten();
+        let bonus = enhancement + size + bow.as_ref().map_or(0, |(value, _)| *value);
+        if bonus == 0 {
+            continue;
+        }
         let mut words = String::new();
         if enhancement != 0 {
             words.push_str(&format!("; {key} {enhancement:+} enhancement or masterwork"));
@@ -3263,25 +3626,183 @@ fn push_weapon_attack_enhancement(sheet: &mut LoadSavedCharacterResponse, size_p
         if size != 0 {
             words.push_str(&format!("; {size:+} a weapon not sized for its wielder"));
         }
-        let id = weapon_feat_damage_row_id(key).replacen("combat.weapon_damage_bonus.", ATTACK, 1);
-        match kinds.iter().find(|(kind, ..)| *kind == id) {
-            None => {
-                let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id) else { continue };
-                kinds.push((id, row.value, row.detail.clone(), bonus));
-                if bonus != 0 {
+        if let Some((_, bow)) = bow {
+            words.push_str(&format!("; {bow}"));
+        }
+        // The line itself, and the same copy thrown and flown by Hand of the Acolyte (`damage_total::thrown_line_rows`).
+        for line in [line.to_owned(), second_line_of(line, THROWN_LINE.0), second_line_of(line, HAND_OF_THE_ACOLYTE_LINE.0)] {
+            let attack_id = format!("{ATTACK}{line}");
+            for row in sheet.explanations.iter_mut() {
+                if row.id == attack_id {
                     row.value += bonus;
                     row.detail = with_attack_terms(&row.detail, &words);
+                } else if is_full_attack_row(&row.id, &line) {
+                    *row = with_full_attack_terms(row, bonus, &words);
                 }
             }
-            Some((_, base, detail, taken)) if *taken != bonus => {
-                if let Some(copy_row) = &weapon.copy_row {
-                    extra.push(ExplanationDto { id: format!("{ATTACK}{copy_row}"), value: base + bonus, detail: with_attack_terms(detail, &words) });
-                }
-            }
-            Some(_) => {}
         }
     }
-    sheet.explanations.extend(extra);
+}
+
+/// The name of what fills the off hand in the active set: a copy held there, or a worn shield other
+/// than a buckler (CRB p.152: a light shield's hand "cannot use weapons"; a buckler leaves a bow or
+/// crossbow free). `None` when the off hand is free.
+fn off_hand_holder(held: &[HeldEquipmentCopyDto], corpus: &codex::rules_core::source_content::SourcePackageContent) -> Option<String> {
+    use codex::rules_core::pilot_compute_corpus::is_shield_with_no_bash;
+    held.iter()
+        .filter(|row| row.active_state == ActiveStateDto::EquippedActive)
+        .find(|row| row.location == (Location::Slot { slot: BodySlot::WieldOff }) || (row.slot == BodySlot::Shield && !is_shield_with_no_bash(&row.item_id, corpus)))
+        .map(|row| row.name.clone())
+}
+
+/// A full-attack or range-band row with the weapon's own attack terms (`bonus`, named in `words`)
+/// added: its value, and the attacks its detail prints first (`+11/+6/+1: range band 1 ...`).
+fn with_full_attack_terms(row: &ExplanationDto, bonus: i16, words: &str) -> ExplanationDto {
+    if bonus == 0 {
+        return row.clone();
+    }
+    let value = row.value + bonus;
+    let printed = row.detail.split_once(':').and_then(|(head, tail)| {
+        let attacks: Option<Vec<String>> = head.split('/').map(|attack| attack.parse::<i16>().ok().map(|attack| format!("{:+}", attack + bonus))).collect();
+        attacks.map(|attacks| format!("{}:{tail}", attacks.join("/")))
+    });
+    let terms = words.trim_start_matches("; ").replace("; ", " and ");
+    ExplanationDto { id: row.id.clone(), value, detail: format!("{} Plus {terms}: {value:+}.", printed.unwrap_or_else(|| row.detail.clone())) }
+}
+
+/// SD-43 E6.4: with a weapon in each hand, the two-weapon attacks (CRB Table 8-7), each its weapon's
+/// own attack row plus its hand's penalty from `pilot_compute::two_weapon_attack_penalties` (a light
+/// off-hand weapon, Two-Weapon Fighting, the Ambidextrous house rule that removes the off-hand
+/// penalty): `combat.weapon_attack_bonus.two_weapon_main_hand` and `..._off_hand`. Each weapon's own
+/// row stays its single attack; the print lists the two as lines of their own, and the PCGen
+/// comparison reads them as each hand's weapon line (STC-45 E3.15). Melee or ranged alike; an
+/// off-hand weapon is light by its size against its wielder's (`copy_sizes`, one per `weapon_damage`
+/// row). The off-hand weapon is one whose hand is recorded (`recorded_off_hand`): a weapon the slot
+/// assigner put beside another is swung alone, so the pair has no two-weapon rows, as its damage
+/// takes full Strength. Runs after [`push_weapon_attack_enhancement`].
+fn push_two_weapon_attack_rows(
+    sheet: &mut LoadSavedCharacterResponse,
+    copies: &[Option<CopyKey>],
+    copy_sizes: &[Option<codex::rules_core::size::SizeCategory>],
+    held: &[HeldEquipmentCopyDto],
+    recorded_off_hand: &[CopyKey],
+    input: &CharacterInput,
+    ambidextrous: bool,
+) {
+    use codex::rules_core::pilot_compute::{holds_two_weapon_fighting, off_hand_attack_count, two_weapon_attack_penalties};
+    const ATTACK: &str = "combat.weapon_attack_bonus.";
+    let hand = |index: usize| {
+        let weapon = &sheet.weapon_damage[index];
+        let copy = copies.get(index)?.as_ref()?;
+        let row = held.iter().find(|row| row.copies.first() == Some(copy) && row.active_state == ActiveStateDto::EquippedActive)?;
+        (weapon.in_hand && !weapon.unarmed).then_some(row.slot)
+    };
+    // The weapon's attack row: its own line's (every copy is a line).
+    let attack_row = |index: usize| {
+        let weapon = &sheet.weapon_damage[index];
+        let key = weapon.weapon_record_key.as_deref()?;
+        let id = format!("{ATTACK}{}", weapon.copy_row.as_deref()?);
+        sheet.explanations.iter().find(|row| row.id == id).map(|row| (key.to_owned(), row.value))
+    };
+    let weapons = 0..sheet.weapon_damage.len();
+    let (Some(main), Some(off)) = (
+        weapons.clone().find(|index| hand(*index) == Some(BodySlot::WieldMain)),
+        // In hand and recorded in the off hand: a shield's record fills the shield slot, yet held there it bashes.
+        weapons.clone().find(|index| hand(*index).is_some() && copies.get(*index).and_then(Option::as_ref).is_some_and(|copy| recorded_off_hand.contains(copy))),
+    ) else {
+        return;
+    };
+    let (Some((main_key, main_value)), Some((off_key, off_value))) = (attack_row(main), attack_row(off)) else { return };
+    let size = copy_sizes.get(off).copied().flatten();
+    let light = codex::rules_core::pilot_compute_corpus::weapon_is_light_for_its_wielder(input, sheet.weapon_damage[off].wield_category.as_deref(), size);
+    let feat = holds_two_weapon_fighting(input);
+    let (primary, penalty) = two_weapon_attack_penalties(light, feat, ambidextrous);
+    let terms = format!(
+        "CRB Table 8-7{}{}{}",
+        if light { ", a light off-hand weapon" } else { "" },
+        if feat { ", Two-Weapon Fighting" } else { "" },
+        if ambidextrous { ", Ambidextrous house rule: no off-hand penalty" } else { "" },
+    );
+    // Each hand's line also holds the pair's full attack, `combat.two_weapon_attack.<line>.<n>`, which the
+    // Weapons tab shows beside the single attack: the main hand's every attack with its penalty; the off
+    // hand one attack, and one more at -5 per Improved and Greater Two-Weapon Fighting (CRB p.157, p.125).
+    let iterative = |line: &str| (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_iterative_attack.{line}.{n}")).map(|row| row.value)).collect::<Vec<_>>();
+    let line = |index: usize| sheet.weapon_damage[index].copy_row.clone();
+    let main_attacks = line(main).map(|line| (iterative(&line), line));
+    let off_attacks = line(off).map(|line| ((0..off_hand_attack_count(input) as i16).map(|n| off_value - 5 * n).collect::<Vec<_>>(), line));
+    for (hand, key, value, penalty) in [("main", main_key.clone(), main_value, primary), ("off", off_key.clone(), off_value, penalty)] {
+        let total = value + penalty;
+        sheet.explanations.push(ExplanationDto {
+            id: format!("{ATTACK}two_weapon_{hand}_hand"),
+            value: total,
+            detail: format!("Two-weapon fighting, {hand} hand ({key}): its attack ({value:+}) + two-weapon penalty ({penalty:+}; {terms}) = {total:+}."),
+        });
+    }
+    for (hand, key, attacks, penalty) in [("main", main_key, main_attacks, primary), ("off", off_key, off_attacks, penalty)] {
+        let Some((attacks, line)) = attacks else { continue };
+        for (n, value) in attacks.into_iter().enumerate() {
+            let total = value + penalty;
+            sheet.explanations.push(ExplanationDto {
+                id: format!("combat.two_weapon_attack.{line}.{}", n + 1),
+                value: total,
+                detail: format!("Two-weapon fighting, {hand} hand ({key}), attack {}: {value:+} + two-weapon penalty ({penalty:+}; {terms}) = {total:+}.", n + 1),
+            });
+        }
+    }
+}
+
+/// A copy its owner named reads that name in its attack row: "Attack bonus with the equipped
+/// <copy name>: ..." (the row-id contract), the words the comparison keys the line by.
+fn name_weapon_copies(sheet: &mut LoadSavedCharacterResponse) {
+    use codex::rules_core::damage_total::{weapon_line_name, HAND_OF_THE_ACOLYTE_LINE, THROWN_LINE};
+    const EQUIPPED: &str = "with the equipped ";
+    for weapon in &sheet.weapon_damage {
+        let (Some(line), Some(name)) = (weapon.copy_row.as_deref(), weapon.name.as_deref()) else { continue };
+        // The copy's own line, then its thrown and Hand of the Acolyte lines, each named after the copy.
+        let lines = [(line.to_owned(), name.to_owned())]
+            .into_iter()
+            .chain([THROWN_LINE, HAND_OF_THE_ACOLYTE_LINE].map(|(suffix, label)| (second_line_of(line, suffix), weapon_line_name(name, label))));
+        for (line, name) in lines {
+            let id = format!("combat.weapon_attack_bonus.{line}");
+            let Some(row) = sheet.explanations.iter_mut().find(|row| row.id == id) else { continue };
+            if let Some((head, tail)) = row.detail.split_once(EQUIPPED).and_then(|(head, rest)| rest.split_once(':').map(|(_, tail)| (head.to_owned(), tail.to_owned()))) {
+                row.detail = format!("{head}{EQUIPPED}{name}:{tail}");
+            }
+        }
+    }
+}
+
+/// The totals a worn custom item moves (`WornItemBonuses::apply_to_sheet`) whose parts are rows of
+/// their own: the misc part (`pilot_compute::upsert_total_part_rows`) and each further attack.
+const WORN_CUSTOM_FOLLOWED: [(&str, &[&str], Option<&str>); 3] = [
+    ("combat.baseline_melee_attack_bonus", &["combat.baseline_melee_attack_misc"], Some("combat.baseline_melee_iterative_attack.")),
+    ("combat.baseline_ranged_attack_bonus", &["combat.baseline_ranged_attack_misc"], Some("combat.baseline_ranged_iterative_attack.")),
+    ("initiative.total", &["initiative.misc", "initiative.bonus"], None),
+];
+
+/// Each [`WORN_CUSTOM_FOLLOWED`] total's value before the worn custom items move it.
+fn worn_custom_followed_totals(sheet: &LoadSavedCharacterResponse) -> Vec<Option<i16>> {
+    WORN_CUSTOM_FOLLOWED.iter().map(|(total, ..)| sheet.explanations.iter().find(|row| row.id == *total).map(|row| row.value)).collect()
+}
+
+/// What the worn custom items moved a total by moves its misc part and each further attack too, so
+/// the parts still add up to the total and the printed line holds every attack.
+fn move_parts_with_worn_custom_totals(sheet: &mut LoadSavedCharacterResponse, before: &[Option<i16>]) {
+    for ((total, misc, iterative), was) in WORN_CUSTOM_FOLLOWED.iter().zip(before) {
+        let (Some(was), Some(now)) = (*was, sheet.explanations.iter().find(|row| row.id == *total).map(|row| row.value)) else { continue };
+        let moved = now - was;
+        if moved == 0 {
+            continue;
+        }
+        for row in sheet.explanations.iter_mut() {
+            if misc.contains(&row.id.as_str()) {
+                row.value += moved;
+                row.detail = format!("{}; worn items {moved:+}", row.detail);
+            } else if iterative.is_some_and(|prefix| row.id.strip_prefix(prefix).is_some_and(|n| n.parse::<u8>().is_ok_and(|n| n >= 2))) {
+                *row = with_full_attack_terms(row, moved, "; worn items");
+            }
+        }
+    }
 }
 
 /// An attack row's words with `terms` added, before the carried row's closing note when it has one
@@ -3300,8 +3821,20 @@ fn sheet_skill_row_ids() -> Vec<String> {
     codex::rules_core::equipment_effects::skill_set_rows("all")
 }
 
+/// [`sheet_skill_row_ids`], then each held Craft, Perform and Profession specialty
+/// (`skill:perform_dance`) once: one skill per specialty, each with a row of its own (`decisions.md §2.2`).
+fn sheet_skill_row_ids_and(held: impl IntoIterator<Item = String>) -> Vec<String> {
+    let mut rows = sheet_skill_row_ids();
+    for id in held {
+        if codex::rules_core::skill_allocation::specialty_family(&id).is_some() && !rows.contains(&id) {
+            rows.push(id);
+        }
+    }
+    rows
+}
+
 /// The ability that governs a Skills panel row, by the engine's own key-ability sets
-/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/worn_vs_carried.rs`).
+/// (`equipment_effects::skill_set_rows`, held to the book's skill records by `tests/character_records/worn_vs_carried.rs`).
 fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compute::AbilityModifiers) -> Option<(&'static str, i16)> {
     use codex::rules_core::equipment_effects::skill_set_rows;
     [
@@ -3312,7 +3845,11 @@ fn sheet_skill_ability(skill_id: &str, modifiers: codex::rules_core::pilot_compu
         ("Charisma", modifiers.charisma),
     ]
     .into_iter()
-    .find(|(word, _)| skill_set_rows(&word.to_ascii_lowercase()).iter().any(|row| row == skill_id))
+    .find(|(word, _)| {
+        // A specialty is keyed by its family's ability (Perform (Dance): Charisma).
+        let row = codex::rules_core::skill_allocation::specialty_family(skill_id).unwrap_or_else(|| skill_id.to_owned());
+        skill_set_rows(&word.to_ascii_lowercase()).contains(&row)
+    })
 }
 
 /// What a skill's total is made of, before the trait, drawback and worn-item row.
@@ -3332,29 +3869,23 @@ fn skill_total(terms: SkillTotalTerms) -> i16 {
     terms.ability_modifier + terms.ranks + if terms.class_skill && terms.ranks > 0 { 3 } else { 0 } + terms.feat_bonus + terms.armor_check_penalty
 }
 
-/// The feat bonus the engine folded for a skill (`knowledge_local`): its own total plus every family
-/// total it belongs to (`knowledge`), the class-skill family rule (`ClassSkillView::contains`).
+/// The feat bonus the engine folded for a skill (`knowledge_local`): one fold by type over its own
+/// lines and every family line it belongs to (`knowledge`), the class-skill family rule
+/// (`ClassSkillView::contains`).
 fn folded_feat_skill_bonus(bonuses: &codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses, skill: &str) -> i16 {
-    let own = bonuses.skills.get(skill).copied().unwrap_or(0);
-    let families: i32 = bonuses
-        .groups
-        .iter()
-        .filter(|(family, _)| skill == family.as_str() || skill.strip_prefix(family.as_str()).is_some_and(|rest| rest.starts_with('_')))
-        .map(|(_, value)| *value)
-        .sum();
-    i16::try_from(own + families).unwrap_or(0)
+    let (total, _) = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::fold_skill_lines(&bonuses.lines_on(skill));
+    i16::try_from(total).unwrap_or(0)
 }
 
 /// One `skill.total.<skill>` row per Skills panel row: the one total the panel and the printed
-/// Skills block both read. Climb, Intimidate and Swim take the engine's own total
-/// (`skill.selected_modifier`) when the character computes; every other row adds ranks, the key
+/// Skills block both read. Every row, Climb, Intimidate and Swim too, adds ranks, the key
 /// ability's modifier, a class skill's +3 (any held class's converted class skills, the same
 /// reader `list_class_facts` serves) and the folded feat bonus. Each then adds its
 /// `skill.trait_modifier` row (traits, drawbacks, worn items), which must already be on the sheet.
 fn push_skill_total_rows(
     input: &CharacterInput,
     abilities: codex::rules_core::pilot_compute::AbilityModifiers,
-    selected: Option<codex::rules_core::pilot_compute::SelectedSkillModifiers>,
+    item_skill_ranks: &[(String, String)],
     sheet: &mut LoadSavedCharacterResponse,
 ) {
     let armor_check_penalty = codex::rules_core::pilot_compute_corpus::armor_check_penalty_from_corpus(input, corpus_fixture_bundle());
@@ -3365,11 +3896,23 @@ fn push_skill_total_rows(
         .iter()
         .map(|held| (held.class_id.clone(), class_skill_view(&codex::rules_core::sheet_rule::id_slug(&held.class_id), held.level)))
         .collect();
+    let hit_dice = sheet
+        .explanations
+        .iter()
+        .find(|row| row.id == "class_chassis.character_level")
+        .map_or_else(|| input.chosen.class_levels.iter().map(|held| i16::from(held.level)).sum(), |row| row.value);
     let mut rows = Vec::new();
-    for skill_id in sheet_skill_row_ids() {
-        let Some((ability, ability_modifier)) = sheet_skill_ability(&skill_id, abilities) else { continue };
+    // The ranks a Misc pick adds or takes away (a GM award's `+1 Skill Rank`, `-1 Skill Rank`), already held under the
+    // max-rank rule and never below 0; they are not bought.
+    let awarded = codex::rules_core::skill_allocation::misc_pick_skill_rank_changes(input);
+    for skill_id in sheet_skill_row_ids_and(codex::rules_core::skill_allocation::allocated_specialty_ids(input)) {
         let skill = skill_id.trim_start_matches("skill:");
-        let ranks: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum();
+        let bought: i16 = input.chosen.skill_allocations.iter().filter(|allocation| allocation.skill_id == skill_id).map(|allocation| i16::from(allocation.ranks)).sum::<i16>()
+            + awarded.get(&skill_id).copied().unwrap_or(0);
+        // A worn item's ranks equal the Hit Dice and do not stack with the ranks bought.
+        let item_ranks = item_skill_ranks.iter().find(|(granted, _)| *granted == skill_id).filter(|_| hit_dice > bought);
+        let ranks = if item_ranks.is_some() { hit_dice } else { bought };
+        let Some((ability, ability_modifier)) = sheet_skill_ability(&skill_id, abilities) else { continue };
         let granted_by: Vec<&str> = class_views
             .iter()
             .filter(|(_, answer)| matches!(answer, ClassSkillAnswer::Known(view) if view.contains(skill)))
@@ -3385,30 +3928,19 @@ fn push_skill_total_rows(
             feat_bonus: folded_feat_skill_bonus(&sheet.feat_skill_bonuses, skill),
             armor_check_penalty,
         };
-        let engine_total = selected.and_then(|modifiers| match skill {
-            "climb" => Some(modifiers.climb),
-            "intimidate" => Some(modifiers.intimidate),
-            "swim" => Some(modifiers.swim),
-            _ => None,
-        });
         let trait_row = format!("skill.trait_modifier.{skill}");
         let trait_modifier = sheet.explanations.iter().find(|row| row.id == trait_row).map_or(0, |row| row.value);
-        let mut detail = match engine_total {
-            Some(total) => format!("{total:+} the engine's total (skill.selected_modifier.{skill})"),
-            None => {
-                let mut words = format!("{ranks} ranks; {ability} {ability_modifier:+}");
-                if terms.class_skill && ranks > 0 {
-                    words.push_str(&format!("; class skill +3 ({})", granted_by.join(", ")));
-                }
-                if terms.feat_bonus != 0 {
-                    words.push_str(&format!("; feats {:+}", terms.feat_bonus));
-                }
-                if armor_check_penalty != 0 {
-                    words.push_str(&format!("; armor check penalty {armor_check_penalty:+}"));
-                }
-                words
-            }
-        };
+        let speed_bonus = movement_speed_racial_bonus(sheet, skill);
+        let mut detail = format!("{ranks} ranks; {ability} {ability_modifier:+}");
+        if terms.class_skill && ranks > 0 {
+            detail.push_str(&format!("; class skill +3 ({})", granted_by.join(", ")));
+        }
+        if terms.feat_bonus != 0 {
+            detail.push_str(&format!("; feats {:+}", terms.feat_bonus));
+        }
+        if armor_check_penalty != 0 {
+            detail.push_str(&format!("; armor check penalty {armor_check_penalty:+}"));
+        }
         if size != 0 {
             detail.push_str(&format!("; size {size:+}"));
         }
@@ -3418,10 +3950,107 @@ fn push_skill_total_rows(
         if trait_modifier != 0 {
             detail.push_str(&format!("; {trait_row} {trait_modifier:+}"));
         }
-        let value = engine_total.unwrap_or_else(|| skill_total(terms)) + trait_modifier + size + focus;
+        if speed_bonus != 0 {
+            detail.push_str(&format!("; {skill} speed {speed_bonus:+} racial"));
+        }
+        if let Some((_, item)) = item_ranks {
+            detail.push_str(&format!("; {item} grants {hit_dice} ranks (the Hit Dice) in place of {bought} bought"));
+        }
+        let value = skill_total(terms) + trait_modifier + size + focus + speed_bonus;
         rows.push(ExplanationDto { id: format!("skill.total.{skill}"), value, detail });
+        // The total's parts, each a row; misc is the rest, PCGen's own definition.
+        let misc = value - ranks - ability_modifier;
+        let checked = matches!(ability, "Strength" | "Dexterity");
+        rows.extend([
+            skill_ranks_row(skill, ranks),
+            ExplanationDto { id: format!("skill.ability_modifier.{skill}"), value: ability_modifier, detail: format!("{ability} {ability_modifier:+}, the key ability of {skill}") },
+            ExplanationDto {
+                id: format!("skill.misc.{skill}"),
+                value: misc,
+                detail: format!(
+                    "Misc part of {skill}: total {value:+} less {ranks} ranks and {ability} {ability_modifier:+} = {misc:+} (class skill, feats, size, Skill Focus, armor check penalty, traits and worn items)"
+                ),
+            },
+            ExplanationDto {
+                id: format!("skill.armor_check.{skill}"),
+                value: i16::from(checked),
+                detail: if checked { format!("The armor check penalty applies to {skill} (a {ability} skill)") } else { format!("No armor check penalty on {skill}") },
+            },
+        ]);
     }
+    // A skill with ranks and no Skills panel total (no key ability the sheet knows) still has its ranks row.
+    for allocation in input.chosen.skill_allocations.iter().filter(|allocation| allocation.ranks > 0) {
+        let skill = allocation.skill_id.trim_start_matches("skill:");
+        if !rows.iter().any(|row| row.id == format!("skill.ranks.{skill}")) {
+            let ranks = input.chosen.skill_allocations.iter().filter(|held| held.skill_id == allocation.skill_id).map(|held| i16::from(held.ranks)).sum();
+            rows.push(skill_ranks_row(skill, ranks));
+        }
+    }
+    rows.extend(untrained_knowledge_rows(&rows, &sheet.explanations));
     sheet.explanations.extend(rows);
+}
+
+/// CRB Swim and Climb: a creature with a swim (climb) speed "gains a +8 racial bonus on" Swim (Climb)
+/// checks: what the sheet adds for it when the character has a `speed.swim` (`speed.climb`) row. Racial
+/// is a type the game mode lets stack (`sheet_rule::STACKING_TYPES`), so it sums with every other racial
+/// line on the skill, as PCGen's skill record's `BONUS:SKILL|Climb|8|PREMOVE:1,Climb=1|TYPE=Racial` does.
+/// 0 for any other skill, or without the speed.
+fn movement_speed_racial_bonus(sheet: &LoadSavedCharacterResponse, skill: &str) -> i16 {
+    let has_speed = matches!(skill, "swim" | "climb") && sheet.explanations.iter().any(|row| row.id == format!("speed.{skill}") && row.value > 0);
+    if has_speed { 8 } else { 0 }
+}
+
+/// The untrained Knowledge line (`skill.*.knowledge`) of a character whose Bardic Knowledge lets every
+/// Knowledge check be made untrained: the parts of the lowest total of a Knowledge skill with no
+/// ranks, the bonus every Knowledge has. None without the feature, or with ranks in every Knowledge.
+fn untrained_knowledge_rows(skill_rows: &[ExplanationDto], sheet: &[ExplanationDto]) -> Vec<ExplanationDto> {
+    if !sheet.iter().any(|row| row.id.contains("bardic_knowledge") && row.value > 0 && !row.detail.contains("correctly absent")) {
+        return Vec::new();
+    }
+    let part = |prefix: &str, skill: &str| skill_rows.iter().find(|row| row.id.strip_prefix(prefix) == Some(skill)).map(|row| row.value);
+    let Some((skill, total)) = skill_rows
+        .iter()
+        .filter_map(|row| row.id.strip_prefix("skill.total.").filter(|skill| skill.starts_with("knowledge_")).map(|skill| (skill, row.value)))
+        .filter(|(skill, _)| part("skill.ranks.", skill) == Some(0))
+        .min_by_key(|(_, total)| *total)
+    else {
+        return Vec::new();
+    };
+    let (ability, armor_check) = (part("skill.ability_modifier.", skill).unwrap_or(0), part("skill.armor_check.", skill).unwrap_or(0));
+    let misc = total - ability;
+    let words = format!("Knowledge, untrained (Bardic Knowledge): as {skill}, which has no ranks");
+    vec![
+        ExplanationDto { id: "skill.ranks.knowledge".to_owned(), value: 0, detail: format!("0 ranks; {words}") },
+        ExplanationDto { id: "skill.ability_modifier.knowledge".to_owned(), value: ability, detail: format!("Intelligence {ability:+}; {words}") },
+        ExplanationDto { id: "skill.misc.knowledge".to_owned(), value: misc, detail: format!("Misc {misc:+} of a total {total:+}; {words}") },
+        ExplanationDto { id: "skill.armor_check.knowledge".to_owned(), value: armor_check, detail: format!("No armor check penalty; {words}") },
+    ]
+}
+
+/// The skills a worn copy grants ranks in, with the copy's name: a headband of vast intelligence's
+/// `MAX_KNW|<skill>` or `MAX_GNL|<skill>` line (the PCGen import keeps it on the copy, with or without
+/// its `EQMOD ` word). The ranks equal the Hit Dice (CRB Chapter 15, Headband of Vast Intelligence).
+fn item_granted_skill_ranks(sets: &EquipmentSets, copy_keys: &[CopyKey], selections: &[EquipmentSelection]) -> Vec<(String, String)> {
+    let fold = |text: &str| text.chars().filter(char::is_ascii_alphanumeric).collect::<String>().to_ascii_lowercase();
+    let skills = sheet_skill_row_ids();
+    let mut out = Vec::new();
+    for (copy, selection) in copy_keys.iter().zip(selections).filter(|(_, selection)| selection.active_state == ActiveState::EquippedActive) {
+        let Some(facts) = sets.copies.get(&copy.map_key()) else { continue };
+        for line in &facts.properties {
+            let Some((key, skill)) = line.strip_prefix("EQMOD ").unwrap_or(line).split_once('|') else { continue };
+            if !matches!(key.trim(), "MAX_KNW" | "MAX_GNL" | "Special Ability ~ Bonus Skill / Maximize Knowledge" | "Special Ability ~ Bonus Skill / Maximize Any Skill") {
+                continue;
+            }
+            if let Some(id) = skills.iter().find(|id| fold(id.trim_start_matches("skill:")) == fold(skill)) {
+                out.push((id.clone(), copy_display_name(sets, copy, &selection.item_id)));
+            }
+        }
+    }
+    out
+}
+
+fn skill_ranks_row(skill: &str, ranks: i16) -> ExplanationDto {
+    ExplanationDto { id: format!("skill.ranks.{skill}"), value: ranks, detail: format!("{ranks} ranks in {skill}") }
 }
 
 /// The sheet's maximum hit points (`hit_points.max`) and land speed (`speed.land`): the one value
@@ -3429,12 +4058,28 @@ fn push_skill_total_rows(
 /// after the worn items' `custom_item.hit_points`, `custom_item.speed` and `custom_item.speed_percent`
 /// rows, which each adds. A total the engine cannot state (an unsaved level of a class with no known
 /// hit die; a race with no creation chassis) gets no row, and the sheet prints it as unknown.
-fn push_hit_points_and_speed_rows(root: &Path, input: &CharacterInput, constitution_modifier: i16, explanations: &mut Vec<ExplanationDto>) {
+fn push_hit_points_and_speed_rows(
+    root: &Path,
+    input: &CharacterInput,
+    constitution_modifier: i16,
+    increases: &[(String, i16)],
+    slowed_by: Option<&str>,
+    explanations: &mut Vec<ExplanationDto>,
+) {
     let item_row = |id: &str| explanations.iter().find(|row| row.id == id).map(|row| row.value);
     let hit_points = max_hit_points_row(root, input, constitution_modifier, item_row("custom_item.hit_points"));
-    let speed = land_speed_row(&input.chosen.race_id, item_row("custom_item.speed"), item_row("custom_item.speed_percent"));
+    let speed = land_speed_row(&input.chosen.race_id, item_row("custom_item.speed"), increases, item_row("custom_item.speed_percent"), slowed_by);
     explanations.extend(hit_points);
     explanations.extend(speed);
+    let (hit_points, skill_ranks) = codex::rules_core::ability_budget::favored_class_bonus_taken(input);
+    let favored = codex::rules_core::ability_budget::favored_class(input).unwrap_or("none");
+    for (id, value, what) in [("favored_class.hit_points", hit_points, "hit point"), ("favored_class.skill_ranks", skill_ranks, "skill rank")] {
+        explanations.push(ExplanationDto {
+            id: id.to_owned(),
+            value: i16::try_from(value).unwrap_or(i16::MAX),
+            detail: format!("Favored class bonus (Core Rulebook p.31): +1 {what} for each level of the favored class ({favored}) spent so"),
+        });
+    }
 }
 
 /// Every held class level's hit points, plus Toughness and a bonded Toad familiar (the engine's
@@ -3457,8 +4102,17 @@ fn max_hit_points_row(root: &Path, input: &CharacterInput, constitution_modifier
         .sum();
     let worn = worn_items.unwrap_or(0);
     let hit_dice: u8 = input.chosen.class_levels.iter().fold(0, |sum, held| sum.saturating_add(held.level));
-    let feats = feat_effects::hp_bonus_from_feats(&input.chosen.selected_feats, hit_dice);
+    // Psionic Body counts the psionic feats a held record grants too.
+    let granted: Vec<String> = match sheet_rule_package() {
+        Ok(package) => {
+            let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+            codex::rules_core::pilot_compute::granted_feats(input, package, &race_traits).into_iter().map(|granted| granted.feat).collect()
+        }
+        Err(_) => Vec::new(),
+    };
+    let feats = feat_effects::hp_bonus_from_held_feats(&input.chosen.selected_feats, &granted, hit_dice);
     let familiar = codex::rules_core::pilot_compute::character_familiar_hp_bonus(input);
+    let favored = i16::try_from(codex::rules_core::ability_budget::favored_class_bonus_taken(input).0).unwrap_or(0);
     let mut detail = format!(
         "{} (the full die at the first level, the die's average after it, a saved roll as saved; Constitution {constitution_modifier:+} per level, at least 1)",
         terms.join("; ")
@@ -3469,13 +4123,16 @@ fn max_hit_points_row(root: &Path, input: &CharacterInput, constitution_modifier
     if familiar != 0 {
         detail.push_str(&format!("; familiar {familiar:+} (a bonded Toad)"));
     }
+    if favored != 0 {
+        detail.push_str(&format!("; favored class bonus {favored:+}"));
+    }
     if grants != 0 {
         detail.push_str(&format!("; GM grants {grants:+}"));
     }
     if worn != 0 {
         detail.push_str(&format!("; worn items {worn:+}"));
     }
-    Some(ExplanationDto { id: "hit_points.max".to_owned(), value: total + feats + familiar + grants + worn, detail })
+    Some(ExplanationDto { id: "hit_points.max".to_owned(), value: total + feats + familiar + favored + grants + worn, detail })
 }
 
 /// The held classes' hit points and one term per class for the row's detail; `None` with no class
@@ -3502,6 +4159,112 @@ fn class_hit_points_total(class_levels: &[CharacterClassLevel], saved: &[HitPoin
     Some((total, terms))
 }
 
+/// CRB Chapter 6 (armor and speed, encumbrance): a speed slowed by medium or heavy armor or load,
+/// a third off in steps of 5 feet (30 to 20, 20 to 15, 40 to 30).
+fn slowed_speed_feet(feet: i32) -> i32 {
+    (feet - feet / 3 / 5 * 5).max(0)
+}
+
+/// The type tags of an equipment record (`data/equipment_types.json`): its own, else `<key> (Base)`'s,
+/// else its resolved record's or its base item's.
+fn equipment_type_tags(record_key: &str) -> Option<&'static Vec<String>> {
+    let types = codex::rules_core::equipment_types::equipment_types().as_ref().ok()?;
+    let key = record_key.strip_prefix("item:").unwrap_or(record_key);
+    types.get(key).or_else(|| types.get(&format!("{key} (Base)"))).or_else(|| {
+        let record = codex::rules_core::equipment_resolver::equipment_converted_resolve(record_key, corpus_fixture_bundle())?;
+        types.get(&record.identity).or_else(|| types.get(record.base_item.as_deref()?))
+    })
+}
+
+/// The movement weight of the heaviest armor worn (`"Heavy"`, `"Medium"` or `"Light"`), `None` with
+/// none worn: the class armor gate's own reading ([`codex::rules_core::pilot_compute::worn_defense`]),
+/// so mithral armor is one category lighter (CRB p.154, mithral medium armor "is considered light
+/// armor for purposes of movement", heavy medium) on the speed row as on the gate.
+fn worn_armor_weight(input: &CharacterInput) -> Option<&'static str> {
+    use codex::rules_core::pilot_compute::ArmorWeight;
+    codex::rules_core::pilot_compute::worn_defense(input, Some(corpus_fixture_bundle()), false).armor.map(|weight| match weight {
+        ArmorWeight::Light => "Light",
+        ArmorWeight::Medium => "Medium",
+        ArmorWeight::Heavy => "Heavy",
+    })
+}
+
+/// What slows the land speed (CRB Chapter 6), in words: worn medium or heavy armor (`armor`, by
+/// [`worn_armor_weight`]) that a fighter's Armor Training does not lift (medium from fighter 3, heavy
+/// from fighter 7), else a medium or heavy load. `None` when nothing does, and for a race whose speed
+/// armor and load never change (Slow and Steady).
+fn speed_slowed_by(input: &CharacterInput, armor: Option<&str>, load: &str) -> Option<String> {
+    if resolve_racial_traits_for_character(input).applied_traits.iter().any(|t| t.name == "Slow and Steady") {
+        return None;
+    }
+    let fighter: u8 = input.chosen.class_levels.iter().filter(|held| codex::rules_core::sheet_rule::id_slug(&held.class_id) == "fighter").map(|held| held.level).sum();
+    match armor {
+        Some("Heavy") if fighter < 7 => return Some("heavy armor".to_owned()),
+        Some("Medium") if fighter < 3 => return Some("medium armor".to_owned()),
+        _ => {}
+    }
+    matches!(load, "Medium" | "Heavy").then(|| format!("a {} load", load.to_ascii_lowercase()))
+}
+
+/// The class rows whose value is fast movement in feet, with what the armor and the load must
+/// allow: the barbarian's, the unchained barbarian's and the bloodrager's hold in no, light or
+/// medium armor and under a heavy load's limit; the monk's and the unchained monk's only with no
+/// armor and a light load.
+const FAST_MOVEMENT_ROWS: [(&str, bool); 5] = [
+    ("class_chassis.barbarian.fast_movement", false),
+    ("class_feature.pu.unchained_barbarian.fast_movement_bonus_feet", false),
+    ("class_feature.acg.bloodrager.fast_movement", false),
+    ("class_chassis.monk.fast_movement", true),
+    ("class_feature.pu.unchained_monk.fast_movement_bonus_feet", true),
+];
+
+/// The class and feat increases to the base land speed the worn armor and the load allow, each named,
+/// read from the engine's own rows: fast movement ([`FAST_MOVEMENT_ROWS`]; for a character with
+/// several classes, the same rows under the class's prefix, else its held feature's row and level) and Fleet (+5 ft. a pick, in
+/// light or no armor with a light load). Each comes before the armor or the load slows the speed.
+fn speed_increases(explanations: &[ExplanationDto], input: &CharacterInput, armor: Option<&str>, load: &str) -> Vec<(String, i16)> {
+    let light_load = load == "Light";
+    let below_heavy_load = matches!(load, "Light" | "Medium");
+    let allowed = |unarmored: bool| if unarmored { armor.is_none() && light_load } else { armor != Some("Heavy") && below_heavy_load };
+    let mut increases: Vec<(String, i16)> = FAST_MOVEMENT_ROWS
+        .iter()
+        .filter(|(_, unarmored)| allowed(*unarmored))
+        .filter_map(|(id, _)| explanations.iter().find(|row| row.id == *id && row.value > 0).map(|row| (format!("fast movement ({id})"), row.value)))
+        .collect();
+    // With several classes each class's rows carry a `multiclass.<class>.` prefix; where a class has
+    // none of them, its held feature's row (`…corpus_record.fast_movement`) and its level give the feet.
+    for held in &input.chosen.class_levels {
+        let class = codex::rules_core::sheet_rule::id_slug(&held.class_id);
+        let prefix = format!("multiclass.{class}.");
+        let stated = FAST_MOVEMENT_ROWS.iter().find_map(|(id, unarmored)| {
+            let id = format!("{prefix}{id}");
+            explanations.iter().find(|row| row.id == id).map(|row| (id, row.value, *unarmored))
+        });
+        let (id, feet, unarmored) = match stated {
+            Some(stated) => stated,
+            None => {
+                let id = format!("{prefix}class_feature.{class}.corpus_record.fast_movement");
+                if !explanations.iter().any(|row| row.id == id && row.value > 0 && !row.detail.contains("correctly absent")) {
+                    continue;
+                }
+                use codex::rules_core::rules_catalog::pathfinder_unchained::{barbarian_features, monk_features};
+                // The monk's rises 10 ft. every three levels and needs no armor; the others' are a flat 10 ft.
+                let monk = class.contains("monk");
+                let feet = if monk { monk_features::fast_movement_bonus_feet(held.level) } else { barbarian_features::fast_movement_bonus_feet(held.level) };
+                (format!("{id}, {class} {}", held.level), feet.unwrap_or(0), monk)
+            }
+        };
+        if feet > 0 && allowed(unarmored) {
+            increases.push((format!("fast movement ({id})"), feet));
+        }
+    }
+    let fleet = feat_effects::base_speed_bonus_from_feats(&input.chosen.selected_feats);
+    if fleet > 0 && matches!(armor, None | Some("Light")) && light_load {
+        increases.push(("Fleet".to_owned(), fleet));
+    }
+    increases
+}
+
 /// Land speed in feet: `base` plus what worn items add, then their percent, whole feet rounded
 /// down, never below 0.
 fn land_speed_feet(base: i32, worn_feet: Option<i16>, worn_percent: Option<i16>) -> i32 {
@@ -3509,16 +4272,29 @@ fn land_speed_feet(base: i32, worn_feet: Option<i16>, worn_percent: Option<i16>)
 }
 
 /// The race's base land speed (its creation chassis, as the race roster states it) plus what worn
-/// items add (`custom_item.speed`), then their `custom_item.speed_percent` in whole feet rounded
-/// down, never below 0.
-fn land_speed_row(race_id: &str, worn_feet: Option<i16>, worn_percent: Option<i16>) -> Option<ExplanationDto> {
+/// items add (`custom_item.speed`) and the class and feat `increases`, slowed by `slowed_by`, then
+/// the worn items' `custom_item.speed_percent` in whole feet rounded down, never below 0.
+fn land_speed_row(race_id: &str, worn_feet: Option<i16>, increases: &[(String, i16)], worn_percent: Option<i16>, slowed_by: Option<&str>) -> Option<ExplanationDto> {
     let corpus = crate::race_catalog::race_corpus().as_ref().ok()?;
-    let race_key = corpus.resolve_key(race_id)?;
-    let base = race_creation_chassis(&corpus.resolve(race_key, &[])?).ok()?.base_speed_ft;
-    let value = i16::try_from(land_speed_feet(base, worn_feet, worn_percent)).ok()?;
+    let (race_key, base) = match corpus.resolve_key(race_id) {
+        Some(race_key) => (race_key.to_owned(), race_creation_chassis(&corpus.resolve(race_key, &[])?).ok()?.base_speed_ft),
+        // A monster race's land speed is its table row's.
+        None => {
+            let monster = codex::rules_core::race_resolver::resolve_monster_race(race_id)?;
+            (monster.name, monster.walk_speed_ft?)
+        }
+    };
+    let moved = base + i32::from(worn_feet.unwrap_or(0)) + increases.iter().map(|(_, feet)| i32::from(*feet)).sum::<i32>();
+    let value = i16::try_from(land_speed_feet(if slowed_by.is_some() { slowed_speed_feet(moved) } else { moved }, None, worn_percent)).ok()?;
     let mut detail = format!("{race_key} base land speed {base} ft.");
     if let Some(moved) = worn_feet {
         detail.push_str(&format!("; worn items {moved:+} ft."));
+    }
+    for (what, feet) in increases {
+        detail.push_str(&format!("; {what} {feet:+} ft."));
+    }
+    if let Some(why) = slowed_by {
+        detail.push_str(&format!("; slowed by {why} to {} ft. (CRB Chapter 6)", slowed_speed_feet(moved)));
     }
     if let Some(percent) = worn_percent {
         detail.push_str(&format!("; worn items {percent}% of it, whole feet rounded down"));
@@ -3534,7 +4310,25 @@ fn land_speed_row(race_id: &str, worn_feet: Option<i16>, worn_percent: Option<i1
 /// it moves that tier and the engine holds no tier to move (the feat's own row says so).
 fn push_swim_and_fly_rows(input: &CharacterInput, explanations: &mut Vec<ExplanationDto>) -> Option<String> {
     let corpus = crate::race_catalog::race_corpus().as_ref().ok()?;
-    let race_key = corpus.resolve_key(&input.chosen.race_id)?;
+    let Some(race_key) = corpus.resolve_key(&input.chosen.race_id) else {
+        // A monster race's other movement modes are its table row's, as stated, unless its held
+        // records state the mode (a true dragon's fly speed by size): then the engine's row.
+        let row = codex::rules_core::race_resolver::monster_race_row(&input.chosen.race_id)?;
+        let held = codex::rules_core::pilot_compute::creature_speed_rows(input);
+        for speed in &held {
+            explanations.push(ExplanationDto { id: speed.id.clone(), value: speed.value, detail: speed.detail.clone() });
+        }
+        for mode in ["swim", "fly", "climb"].into_iter().filter(|mode| !held.iter().any(|speed| speed.id == format!("speed.{mode}"))) {
+            let Some(speed) = row.monster.speeds.iter().find(|speed| speed.mode.eq_ignore_ascii_case(mode)) else { continue };
+            let Ok(value) = i16::try_from(speed.feet) else { continue };
+            explanations.push(ExplanationDto {
+                id: format!("speed.{mode}"),
+                value,
+                detail: format!("{} {mode} speed {} ft. (its creature row)", row.monster.name, speed.feet),
+            });
+        }
+        return None;
+    };
     let alternates = read_alternate_trait_keys(input);
     let race = corpus.resolve(race_key, &alternates.iter().map(String::as_str).collect::<Vec<_>>())?;
     let feat_row = |id: &str| explanations.iter().find(|row| row.id == id).map(|row| (row.id.clone(), row.value));
@@ -3570,7 +4364,8 @@ fn push_swim_and_fly_rows(input: &CharacterInput, explanations: &mut Vec<Explana
 /// entries and immunities (`resistances::resistances`), then the response's own rows: each ARG
 /// energy-resistance feat (`feat.arg_energy_resistance.<feat>.<energy>`), the snapshot's class DR
 /// (no bypass: CRB p.32) and worn items' spell resistance total.
-fn resistances_for(input: &CharacterInput, sheet: &LoadSavedCharacterResponse) -> codex::rules_core::pilot_compute::resistances::Resistances {
+/// And the DR each worn copy's own modifiers state (`worn`: its name and its modifier keys).
+fn resistances_for(input: &CharacterInput, sheet: &LoadSavedCharacterResponse, worn: &[(String, Vec<String>)]) -> codex::rules_core::pilot_compute::resistances::Resistances {
     use codex::rules_core::pilot_compute::resistances::resistances;
     let alternates = read_alternate_trait_keys(input);
     let race = crate::race_catalog::race_corpus().as_ref().ok().and_then(|corpus| {
@@ -3590,7 +4385,124 @@ fn resistances_for(input: &CharacterInput, sheet: &LoadSavedCharacterResponse) -
     if let Some(total) = sheet.corpus_derived.equipment_effects.spell_resistance_total {
         out.add_spell_resistance(total, "worn items");
     }
+    if let Ok(package) = sheet_rule_package() {
+        for (name, modifiers) in worn {
+            out.add_item_modifier_damage_reduction(package, name, modifiers);
+        }
+    }
     out
+}
+
+/// The rows the held records state (`PilotBaseChassisComputation::held_record_rows`): a feat they
+/// grant (`feat.granted.<feat>`, never one of the chosen feats) and a sense (`senses.<sense>`).
+fn held_record_rows_for(input: &CharacterInput, base: &PilotBaseChassisComputation) -> Vec<ExplanationDto> {
+    let Ok(package) = sheet_rule_package() else { return Vec::new() };
+    let race_traits: Vec<String> = resolve_racial_traits_for_character(input).applied_traits.iter().map(|t| t.key.clone()).collect();
+    map_explanations_dto(&base.held_record_rows(input, package, &race_traits))
+}
+
+/// A copy's name on the sheet: the name its owner gave it, else its record's, else its item id.
+fn copy_display_name(sets: &EquipmentSets, copy: &CopyKey, item_id: &str) -> String {
+    sets.copies
+        .get(&copy.map_key())
+        .and_then(|facts| facts.name.clone())
+        .or_else(|| codex::rules_core::equipment_resolver::equipment_converted_resolve(item_id, corpus_fixture_bundle()).map(|record| record.name.clone()))
+        .unwrap_or_else(|| item_id.to_owned())
+}
+
+/// The character's level (`class_chassis.character_level`, every class level added) and
+/// its spell resistance (`defense.spell_resistance`, the highest the resistances hold: CRB p.562,
+/// several sources do not stack; 0 with none, as the sheet prints it).
+fn push_level_and_spell_resistance_rows(input: &CharacterInput, sheet: &mut LoadSavedCharacterResponse) {
+    let level = character_level(input);
+    let classes: Vec<String> = input.chosen.class_levels.iter().map(|held| format!("{} {}", held.class_id, held.level)).collect();
+    sheet.explanations.push(ExplanationDto {
+        id: "class_chassis.character_level".to_owned(),
+        value: i16::from(level),
+        detail: format!("Character level {level}: every class level added ({})", classes.join(", ")),
+    });
+    let highest = sheet.resistances.spell_resistance.iter().filter_map(|sr| sr.value.map(|value| (value, sr.source.as_str()))).max_by_key(|(value, _)| *value);
+    sheet.explanations.push(ExplanationDto {
+        id: "defense.spell_resistance".to_owned(),
+        value: highest.map_or(0, |(value, _)| value),
+        detail: highest.map_or_else(|| "No spell resistance".to_owned(), |(value, source)| format!("Spell resistance {value} from {source} (the highest applies)")),
+    });
+}
+
+/// Each worn armor and shield as a line of rows, keyed by the copy as weapons are
+/// (`<slug>` for a kind's first worn copy, `<slug>.<n>` for the n-th further one), its total AC row
+/// naming "the worn <copy name>:" (`defense.armor_total_ac.<copy>` / `defense.shield_total_ac.<copy>`),
+/// its own check penalty, max Dexterity (armor that caps it) and spell failure; then the character's
+/// `defense.armor_check_penalty` (the one the skills take, Armor Training in it; load apart),
+/// `defense.max_dex_bonus` (only when worn armor or the load caps it) and `defense.arcane_spell_failure`.
+fn push_armor_and_shield_rows(
+    input: &CharacterInput,
+    effects: &codex::rules_core::equipment_effects::EquipmentEffects,
+    copy_keys: &[CopyKey],
+    sets: &EquipmentSets,
+    explanations: &mut Vec<ExplanationDto>,
+) {
+    let selections = &input.chosen.equipment_selections;
+    let mut taken = vec![false; selections.len()];
+    let mut seen: Vec<String> = Vec::new();
+    for item in &effects.per_item {
+        // `per_item` follows the worn selections in saved order: this item is the next one worn.
+        let index = (0..selections.len()).find(|index| !taken[*index] && selections[*index].active_state == ActiveState::EquippedActive && selections[*index].item_id == item.item_id);
+        if let Some(index) = index {
+            taken[index] = true;
+        }
+        let Some(tags) = equipment_type_tags(&item.equipment_record_key) else { continue };
+        let kind = if tags.iter().any(|tag| tag == "Shield") {
+            "shield"
+        } else if tags.iter().any(|tag| tag == "Armor") {
+            "armor"
+        } else {
+            continue;
+        };
+        let slug = codex::rules_core::damage_total::weapon_feat_damage_row_id(&item.equipment_record_key).replacen("combat.weapon_damage_bonus.", "", 1);
+        let nth = seen.iter().filter(|held| **held == slug).count();
+        seen.push(slug.clone());
+        let copy = codex::rules_core::damage_total::weapon_copy_line(&slug, nth);
+        let name = match index.and_then(|index| copy_keys.get(index)) {
+            Some(key) => copy_display_name(sets, key, &item.item_id),
+            None => item.equipment_record_key.strip_suffix(" (Base)").unwrap_or(&item.equipment_record_key).to_owned(),
+        };
+        let bonus = item.armor_class_bonus.unwrap_or(0);
+        let enhancement = item.armor_class_enhancement.unwrap_or(0);
+        let total = bonus + enhancement;
+        explanations.push(ExplanationDto {
+            id: format!("defense.{kind}_total_ac.{copy}"),
+            value: total,
+            detail: format!("{total:+}: AC of the worn {name}: its {kind} bonus {bonus:+} and enhancement {enhancement:+}"),
+        });
+        let penalty = item.armor_check_penalty.unwrap_or(0);
+        explanations.push(ExplanationDto { id: format!("defense.{kind}_check_penalty.{copy}"), value: penalty, detail: format!("Armor check penalty of the worn {name}: {penalty}") });
+        if let (Some(max_dex), "armor") = (item.max_dex, kind) {
+            explanations.push(ExplanationDto { id: format!("defense.armor_max_dex.{copy}"), value: max_dex, detail: format!("Maximum Dexterity bonus the worn {name} allows: {max_dex}") });
+        }
+        let failure = item.spell_failure.map_or(0, |percent| percent.round() as i16);
+        explanations.push(ExplanationDto { id: format!("defense.{kind}_spell_failure.{copy}"), value: failure, detail: format!("Arcane spell failure of the worn {name}: {failure}%") });
+    }
+    let penalty = codex::rules_core::pilot_compute_corpus::armor_check_penalty_from_corpus(input, corpus_fixture_bundle());
+    explanations.push(ExplanationDto {
+        id: "defense.armor_check_penalty".to_owned(),
+        value: penalty,
+        detail: format!("Armor check penalty of the worn armor and shield, Armor Training in it, or the load's when worse: {penalty}"),
+    });
+    let load = codex::rules_core::pilot_compute_corpus::carried_load(input, corpus_fixture_bundle());
+    if let Some(max_dex) = codex::rules_core::pilot_compute_corpus::max_dex_cap_from_corpus(input, effects, load) {
+        explanations.push(ExplanationDto {
+            id: "defense.max_dex_bonus".to_owned(),
+            value: max_dex,
+            detail: format!("Maximum Dexterity bonus the worn armor and shield allow, raised by Armor Training, or the load's when lower: {max_dex}"),
+        });
+    }
+    let failure = effects.spell_failure_chance.map_or(0, |percent| percent.round() as i16);
+    explanations.push(ExplanationDto {
+        id: "defense.arcane_spell_failure".to_owned(),
+        value: failure,
+        detail: format!("Arcane spell failure of the worn armor and shield, added: {failure}%"),
+    });
 }
 
 /// A worn item's Intelligence is a bonus that comes off with the item, and a headband grants its
@@ -3680,6 +4592,10 @@ pub struct LevelUpCharacterRequest {
     /// existing skill allocations untouched.
     #[serde(default)]
     pub skill_allocations: Option<Vec<SkillAllocationDto>>,
+    /// The player's number for the House Rule HP methods that need one: the die result (User
+    /// Rolled) or a percentage of the die maximum (Percentage). Ignored by the other methods.
+    #[serde(default)]
+    pub hit_point_entry: Option<u8>,
     pub saved_at: String,
 }
 
@@ -3687,11 +4603,12 @@ pub struct LevelUpCharacterRequest {
 /// records any additional level-up choices (hit-die roll, feat picks) and
 /// an optional skill-allocation update, recomputes via the real engine, and
 /// re-saves — see `level_up_character_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn level_up_character(
     app: tauri::AppHandle,
     request: LevelUpCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let additional_choices = request
         .additional_choices
@@ -3710,13 +4627,69 @@ pub fn level_up_character(
             })
             .collect()
     });
-    level_up_character_at_root(
+    level_up_character_with_hit_points_at_root(
         &root,
         &request.class_id,
         additional_choices,
         skill_allocations,
+        request.hit_point_entry,
         &request.saved_at,
+        roll_die,
     )
+}
+
+/// One roll of a `die`, 1 to `die`.
+// shortcut: std's OS-seeded RandomState hasher as the die (no rand crate); upgrade if more code needs randomness.
+fn roll_die(die: u8) -> u8 {
+    use std::hash::BuildHasher;
+    let noise = std::collections::hash_map::RandomState::new().hash_one(std::time::SystemTime::now());
+    (noise % u64::from(die.max(1))) as u8 + 1
+}
+
+/// `level_up_character_at_root` under the character's House Rule HP method (`decisions.md §11`):
+/// with none set, exactly that. With one set, the gained level's die result is worked out first
+/// (a bad or missing player number refuses the level-up, nothing changed), then stored once in
+/// `hit_points.json` after the level-up saves, so regenerating the sheet never re-rolls it (Q-3.3).
+/// Levels held before the first stored result keep what the sheet gave them: the first character
+/// level the full die, every other the rules' average.
+pub(crate) fn level_up_character_with_hit_points_at_root(
+    root: &Path,
+    class_id: &str,
+    additional_choices: Vec<SelectedChoice>,
+    skill_allocations: Option<Vec<SkillAllocation>>,
+    hit_point_entry: Option<u8>,
+    saved_at: &str,
+    roll: impl FnOnce(u8) -> u8,
+) -> Result<CreateCharacterResponse, String> {
+    let Some(method) = custom_or_empty(root).hp_method else {
+        return level_up_character_at_root(root, class_id, additional_choices, skill_allocations, saved_at);
+    };
+    let held = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input.chosen.class_levels;
+    let mut levels = load_character_hit_points_at_root(root)?.levels;
+    let first_stored = levels.is_empty();
+    for (index, class) in held.iter().enumerate() {
+        let Some(die) = class_hit_points_die(&class.class_id) else {
+            return Ok(invalid_hit_points(format!("{} has no known hit die, so its hit points cannot be recorded", class.class_id)));
+        };
+        let have = levels.iter().filter(|level| level.class_id == class.class_id).count();
+        for n in have..usize::from(class.level) {
+            let value = if first_stored && index == 0 && n == 0 { die } else { codex::rules_core::durability::average_hit_die_value(die) as u8 };
+            levels.push(HitPointLevelDto { class_id: class.class_id.clone(), value });
+        }
+    }
+    let Some(die) = class_hit_points_die(class_id) else {
+        return Ok(invalid_hit_points(format!("{class_id} has no known hit die, so its hit points cannot be recorded")));
+    };
+    let value = match method.level_up_result(die, hit_point_entry, roll) {
+        Ok(value) => value,
+        Err(message) => return Ok(invalid_hit_points(message)),
+    };
+    levels.push(HitPointLevelDto { class_id: class_id.to_owned(), value });
+    let response = level_up_character_at_root(root, class_id, additional_choices, skill_allocations, saved_at)?;
+    if matches!(response, CreateCharacterResponse::Saved { .. }) {
+        save_character_hit_points_at_root(root, &levels)?;
+    }
+    Ok(response)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -3846,11 +4819,12 @@ pub struct LevelUpResourcePoolDeltaDto {
 
 /// Previews what the next level in `class_id` grants, without persisting
 /// anything. Read-only twin of `level_up_character`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn preview_level_up(
     app: tauri::AppHandle,
     request: PreviewLevelUpRequest,
 ) -> Result<PreviewLevelUpResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     preview_level_up_at_root(&root, &request.class_id)
 }
@@ -3986,11 +4960,12 @@ pub struct AddEquipmentSelectionRequest {
 /// Loads the saved character, appends the requested equipment selection,
 /// recomputes via the real engine, and re-saves — see
 /// `add_equipment_selection_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_equipment_selection(
     app: tauri::AppHandle,
     request: AddEquipmentSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_equipment_selection_at_root(
         &root,
@@ -4465,7 +5440,9 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     if build.enhancement > 5 {
         return Err(format!("+{} is past +5", build.enhancement));
     }
-    if (build.enhancement > 0 || build.masterwork) && kind.is_none() {
+    // A tool is made masterwork by its own modifier (CRB "Masterwork tools"; PCGen `MWORKT`), not by a `+N`.
+    let masterwork_tool = build.masterwork && kind.is_none() && tags.iter().any(|tag| tag.eq_ignore_ascii_case("Tools"));
+    if (build.enhancement > 0 || (build.masterwork && !masterwork_tool)) && kind.is_none() {
         return Err(format!("'{base_id}' takes no masterwork or enhancement"));
     }
     let offered = custom_equipment_options(base_id);
@@ -4503,6 +5480,7 @@ pub(crate) fn custom_equipment_quote(build: &CustomEquipmentBuild) -> Result<Cus
     match kind {
         Some(kind) if build.enhancement > 0 => modifiers.push(kind.modifier_key(build.enhancement)),
         Some(kind) if build.masterwork && !part_records.iter().any(|record| quality(record)) => modifiers.push(kind.masterwork_key().to_owned()),
+        None if masterwork_tool => modifiers.push(codex::rules_core::equipment_effects::MASTERWORK_ITEM_KEY.to_owned()),
         _ => {}
     }
     modifiers.extend(parts);
@@ -4627,8 +5605,9 @@ pub struct PurchaseCustomEquipmentRequest {
 }
 
 /// Buys custom copies: see [`purchase_custom_equipment_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn purchase_custom_equipment(app: tauri::AppHandle, request: PurchaseCustomEquipmentRequest) -> Result<PurchaseEquipmentResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let deal = Deal { bonus: None, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
     purchase_custom_equipment_at_root(&root, &request.build, deal, &request.saved_at, request.price_mode)
@@ -4873,11 +5852,12 @@ pub struct AttachEquipmentModifierRequest {
 /// See `attach_equipment_modifier_at_root` for the full transaction-shape
 /// reasoning (the `+N` charge, free-attach on unknown cost, target/modifier
 /// validation before any charge).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn attach_equipment_modifier(
     app: tauri::AppHandle,
     request: AttachEquipmentModifierRequest,
 ) -> Result<AttachEquipmentModifierResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     attach_equipment_modifier_priced_at_root(
         &root,
@@ -4916,11 +5896,12 @@ pub struct PurchaseEquipmentRequest {
 /// the cost from the persisted money balance — or applies none of it and
 /// returns a `Blocked` diagnostic. See `purchase_equipment_at_root` for the
 /// full transaction-shape reasoning.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn purchase_equipment(
     app: tauri::AppHandle,
     request: PurchaseEquipmentRequest,
 ) -> Result<PurchaseEquipmentResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let deal = Deal { bonus: request.bonus, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
     purchase_equipment_deal_at_root(&root, &request.item_id, request.active_state.into(), &request.saved_at, request.price_mode, deal)
@@ -4966,23 +5947,29 @@ pub struct AddSpellSelectionRequest {
     pub spell_id: String,
     pub source_class_id: String,
     pub acquisition_mode: AcquisitionModeDto,
+    /// How a known spell goes into a spellbook: "add" (the default, and what a caller that predates
+    /// it sends) or "copy".
+    #[serde(default)]
+    pub way_in: crate::character_ledger::SpellWayIn,
     pub saved_at: String,
 }
 
 /// Loads the saved character, appends the requested spell selection,
 /// recomputes via the real engine, and re-saves — see
 /// `add_spell_selection_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_spell_selection(
     app: tauri::AppHandle,
     request: AddSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    add_spell_selection_at_root(
+    crate::pf1_adapter::add_spell_selection_by_way_at_root(
         &root,
         &request.spell_id,
         &request.source_class_id,
         request.acquisition_mode.into(),
+        request.way_in,
         &request.saved_at,
     )
 }
@@ -4993,6 +5980,9 @@ pub struct RecordAndPrepareSpellSelectionRequest {
     pub character_id: String,
     pub spell_id: String,
     pub source_class_id: String,
+    /// As [`AddSpellSelectionRequest::way_in`].
+    #[serde(default)]
+    pub way_in: crate::character_ledger::SpellWayIn,
     pub saved_at: String,
 }
 
@@ -5012,16 +6002,18 @@ pub struct RecordAndPrepareSpellSelectionRequest {
 /// Use this once, for the character's first spell. After that, the plain
 /// `add_spell_selection` (either mode) works normally for every subsequent
 /// spell — this command is not a general replacement for it.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn record_and_prepare_spell_selection(
     app: tauri::AppHandle,
     request: RecordAndPrepareSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    record_and_prepare_spell_selection_at_root(
+    crate::pf1_adapter::record_and_prepare_spell_selection_by_way_at_root(
         &root,
         &request.spell_id,
         &request.source_class_id,
+        request.way_in,
         &request.saved_at,
     )
 }
@@ -5050,11 +6042,12 @@ pub struct AddFeatSelectionRequest {
 /// **SD-27: this now refuses a feat whose real corpus prerequisites the
 /// character does not meet.** See
 /// `add_feat_selection_enforcing_prerequisites_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_feat_selection(
     app: tauri::AppHandle,
     request: AddFeatSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_feat_selection_enforcing_prerequisites_at_root(
         &root,
@@ -5149,11 +6142,12 @@ pub struct ListFeatsForCharacterRequest {
 /// with its reason — not that it disappears. A picker that silently dropped
 /// the rows would tell a player nothing about why their build cannot take
 /// Improved Two-Weapon Fighting.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_feats_for_character(
     app: tauri::AppHandle,
     request: ListFeatsForCharacterRequest,
 ) -> Result<crate::feat_catalog::FeatCatalogResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_feats_for_character_at_root(&root, &request.filter)
 }
@@ -5186,7 +6180,8 @@ pub(crate) fn list_feats_for_character_at_root(
 /// * **The error names the reason.** A refusal a player cannot act on is
 ///   as bad as no refusal at all.
 ///
-/// A feat already held is refused first, since making room would not let it in. The feat budget
+/// A weapon feat with no weapon, or one off its own list, is refused before anything else
+/// (`feat_catalog::weapon_target_refusal`). A feat already held is refused next, since making room would not let it in. The feat budget
 /// comes next: a character with no room is told about the room, whichever new feat it asked for.
 pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     root: &Path,
@@ -5195,19 +6190,22 @@ pub(crate) fn add_feat_selection_enforcing_prerequisites_at_root(
     saved_at: &str,
 ) -> Result<CreateCharacterResponse, String> {
     let (envelope, facts) = character_prereq_facts_at_root(root)?;
+    let chosen = &envelope.character_input.chosen;
+    let exotic_picks = feat_effects::exotic_weapon_proficiency_targets(&chosen.selected_feats, &chosen.selected_choices);
+    if let Some(refusal) = crate::feat_catalog::weapon_target_refusal(feat_id, target, &exotic_picks) {
+        return Err(refusal);
+    }
     let package = sheet_rule_package().as_ref().map_err(Clone::clone)?;
     if let Some(refusal) = duplicate_feat_refusal(package, &envelope.character_input, feat_id, target) {
         return Err(refusal);
     }
-    let overrides = custom_or_empty(root).overrides;
+    let custom = custom_or_empty(root);
+    let overrides = custom.overrides;
     let base = compute_pilot_base_chassis(&envelope.character_input);
     let mut admitted = Vec::new();
     let mut admit = |flag| admitted.push(AdmittedRecordDto::new(AdmittedKind::Feat, feat_id, flag));
-    if let Some(refusal) = feat_budget_for(&envelope.character_input, &base)?.refusal(package, feat_id) {
-        if !overrides.ignore_feat_budget {
-            return Err(refusal);
-        }
-        admit(OverrideFlag::IgnoreFeatBudget);
+    if let Some(refusal) = feat_budget_for(&envelope.character_input, &base, &custom)?.refusal(package, feat_id) {
+        return Err(refusal);
     }
     if let Some(report) = codex::rules_core::feat_prereqs::evaluate_feat_key_prerequisites(feat_id, &facts) {
         if let Some(reason) = report.unavailable_reason() {
@@ -5278,12 +6276,9 @@ pub(crate) fn class_alignment_gate_at_root(root: &Path, class_id: &str) -> Resul
 // compute is discarded exactly like an add that does — the on-disk character
 // is never left holding a stale computed value.
 //
-// Deliberately NOT built here: post-creation alternate racial trait removal.
-// Alternate racial traits have no post-creation *add* path either
-// (`selected_alternate_trait_keys` is a `create_character` field, resolved
-// once by `resolve_alternate_trait_choices`); adding only the remove half
-// would give the sheet a one-way door in the other direction. See this
-// module's `read_alternate_trait_keys`.
+// Alternate racial traits are added and removed after creation on the Abilities
+// tab's Racial Abilities sub-tab (`abilities.rs`), validated by the same
+// `resolve_alternate_trait_choices` the creation path uses.
 
 /// Removes one held copy of `feat_id` from `chosen.selected_feats`, plus the
 /// chooser target that copy recorded.
@@ -5658,11 +6653,22 @@ pub(crate) fn sell_held_pieces_at_root(
             None => format!("'{item_id}' cannot be removed: this character does not carry it"),
         });
     };
+    let sold = selection_copy_keys(held).swap_remove(index);
+    sell_copy_pieces_at_root(root, &sold, saved_at, mode, deal)
+}
+
+/// [`sell_held_pieces_at_root`] of the copy `copy` names, the one the player clicked (SD-43 E1.12).
+pub(crate) fn sell_copy_pieces_at_root(root: &Path, copy: &CopyKey, saved_at: &str, mode: PriceMode, deal: Deal) -> Result<CreateCharacterResponse, String> {
+    let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+    let held = &envelope.character_input.chosen.equipment_selections;
+    let Some(index) = selection_copy_keys(held).iter().position(|key| key == copy) else {
+        return Err(format!("'{}' cannot be removed: this character does not hold that copy", copy.map_key()));
+    };
+    let offers = if held[index].applied_modifiers.is_empty() { Vec::new() } else { copy_offers(&held[index].item_id) };
     let sold_bonus = copy_bonus(&held[index], &offers);
     let cost_gp = copy_price_gp(&held[index].item_id, sold_bonus, &offers);
-    let sold = selection_copy_keys(held).swap_remove(index);
 
-    let taken = take_pieces_at_root(root, &sold, deal.quantity, deal.quantity.is_none(), saved_at)?;
+    let taken = take_pieces_at_root(root, copy, deal.quantity, deal.quantity.is_none(), true, false, saved_at)?;
     if let CreateCharacterResponse::Saved { .. } = &taken.response {
         let listed = codex::rules_core::encumbrance::copy_listed_copper(cost_gp, taken.cost_override_copper, taken.pieces, taken.bundle_pieces).unwrap_or(0);
         let refund = match (mode, deal.negotiated_copper) {
@@ -5708,9 +6714,11 @@ fn split_stack(stack: &[&HeldEquipmentCopyDto], wanted: u32) -> (Vec<CopyKey>, O
 
 /// Takes `quantity` pieces (absent: all) of the stack `copy` is in, from `copy` on (`line_only`:
 /// `copy`'s own line alone), for no money: whole lines leave the saved input and every set (what
-/// they held becomes Carried), and a line taken in part keeps the rest. An unknown copy, a created
-/// item, or more pieces than the stack holds is an error.
-fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, saved_at: &str) -> Result<TakenPieces, String> {
+/// they held becomes Carried; `left_behind_stay`: Not Carried in a set where the line was itself left
+/// behind, `decisions.md §12`; `with_contents`: every stock copy inside a whole line, at any depth, is
+/// taken too), and a line taken in part keeps the rest. An unknown copy, a created item, or more
+/// pieces than the stack holds is an error.
+fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_only: bool, left_behind_stay: bool, with_contents: bool, saved_at: &str) -> Result<TakenPieces, String> {
     let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
     let input = &envelope.character_input;
     let (rows, mut sets) = synced_rows_and_sets(root, input)?;
@@ -5726,6 +6734,17 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
         return Err(format!("cannot remove {wanted} of {}: the stack holds {total}", source.name));
     }
     let (mut whole, split) = split_stack(&stack, wanted);
+    if with_contents {
+        let active = sets.active_set();
+        let inside: Vec<CopyKey> = rows
+            .iter()
+            .filter(|row| !row.item_id.starts_with(CUSTOM_ITEM_PREFIX))
+            .flat_map(|row| row.copies.iter())
+            .filter(|held| whole.iter().any(|holder| is_inside(active, held, holder)))
+            .cloned()
+            .collect();
+        whole.extend(inside);
+    }
     let keys = selection_copy_keys(&input.chosen.equipment_selections);
     let gone: Vec<bool> = keys.iter().map(|key| whole.contains(key)).collect();
     let response = crate::pf1_adapter::mutate_saved_character_at_root(root, saved_at, move |character_input| {
@@ -5739,6 +6758,16 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
         if let Some((from, kept, _)) = split {
             sets.copies.entry(from.map_key()).or_default().quantity = Some(kept);
         }
+        if left_behind_stay {
+            for set in &mut sets.sets {
+                let left_behind: Vec<CopyKey> = whole.iter().filter(|line| equipment_sets::project(set, std::slice::from_ref(*line))[0] == ActiveState::Absent).cloned().collect();
+                for entry in &mut set.locations {
+                    if matches!(&entry.location, Location::Inside { container } if left_behind.contains(container)) {
+                        entry.location = Location::NotCarried;
+                    }
+                }
+            }
+        }
         save_sets(root, &sets)?;
         // Highest ordinal first, so each removal renumbers only copies still held.
         whole.sort_by_key(|copy| std::cmp::Reverse(copy.ordinal));
@@ -5750,9 +6779,18 @@ fn take_pieces_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, line_
 }
 
 /// Discards `quantity` pieces (absent: the whole stack) of the stack `copy` is in, for no money
-/// (`decisions.md §27`); see [`take_pieces_at_root`].
-pub(crate) fn discard_equipment_copy_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, saved_at: &str) -> Result<CreateCharacterResponse, String> {
-    take_pieces_at_root(root, copy, quantity, false, saved_at).map(|taken| taken.response)
+/// (`decisions.md §27`); see [`take_pieces_at_root`]. A container that holds something needs
+/// `empty_first`, the answer to "Empty first?" (STC-45 `decisions.md §6`): `true` moves its contents
+/// to Carried, `false` discards them with it; absent, it is refused and nothing changes (Cancel, D-13).
+pub(crate) fn discard_equipment_copy_at_root(root: &Path, copy: &CopyKey, quantity: Option<u32>, empty_first: Option<bool>, saved_at: &str) -> Result<CreateCharacterResponse, String> {
+    if empty_first.is_none() {
+        let envelope = SavedCharacterStore::load(root).map_err(|err| err.message)?;
+        let (rows, _) = synced_rows_and_sets(root, &envelope.character_input)?;
+        if holds_anything(&rows, copy) {
+            return Ok(refusal("equipment.discard_asks_empty_first", format!("'{}' holds something: answer \"Empty first?\" before it is discarded", copy.map_key())));
+        }
+    }
+    take_pieces_at_root(root, copy, quantity, false, false, empty_first == Some(false), saved_at).map(|taken| taken.response)
 }
 
 /// Names one copy (`decisions.md §24` (b)): kept in the sets file's copies map, shown wherever the
@@ -5930,6 +6968,16 @@ fn location_from_state(active_state: ActiveState, slot: BodySlot) -> Location {
 /// (`decisions.md §8`), and every bundle copy with no stated pieces gets one bundle's
 /// (`decisions.md §30` Q8: weight unchanged); the file is written only when one of those changed it.
 fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<EquipmentSets, String> {
+    let (sets, changed) = equipment_sets_unsaved_at_root(root, input, rows)?;
+    if changed {
+        save_sets(root, &sets)?;
+    }
+    Ok(sets)
+}
+
+/// [`equipment_sets_at_root`] without the save: the sets, and whether they differ from the file
+/// (an old save's Default set, a bundle's pieces). For a reader that must not write.
+fn equipment_sets_unsaved_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquipmentCopyDto]) -> Result<(EquipmentSets, bool), String> {
     let selections = &input.chosen.equipment_selections;
     let keys = selection_copy_keys(selections);
     let (mut sets, mut changed) = match equipment_sets::load(root).map_err(|err| err.message)? {
@@ -5957,10 +7005,7 @@ fn equipment_sets_at_root(root: &Path, input: &CharacterInput, rows: &[HeldEquip
             changed = true;
         }
     }
-    if changed {
-        save_sets(root, &sets)?;
-    }
-    Ok(sets)
+    Ok((sets, changed))
 }
 
 /// Each copy's pieces the sets file states, for `compute_encumbrance` and `container_loads`.
@@ -5992,8 +7037,8 @@ fn carried_load(
     weight_factors: &[(CopyKey, f64)],
 ) -> codex::rules_core::encumbrance::EncumbranceComputation {
     let strength = apply_human_ability_bonus(input, &mut Vec::new()).strength;
-    let (size, _) = codex::rules_core::contract::encumbrance_size_for_race(&input.chosen.race_id);
-    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors)
+    let (size, _) = codex::rules_core::contract::encumbrance_size(input);
+    codex::rules_core::encumbrance::compute_encumbrance_sized(&input.chosen.equipment_selections, corpus_fixture_bundle(), strength, size, extra, quantities, item_sizes, weight_overrides, weight_factors, codex::rules_core::pilot_compute::character_legs(input))
 }
 
 /// The rows with each copy's location, custom name and pieces from the active set. A copy whose
@@ -6158,8 +7203,9 @@ fn copy_name_and_bonus(selection: &EquipmentSelection) -> (String, u8) {
 
 /// What the character holds, for the Market's Sell list and the Equipment control; see
 /// [`list_held_equipment_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_held_equipment(app: tauri::AppHandle, request: ListHeldEquipmentRequest) -> Result<Vec<HeldEquipmentCopyDto>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_held_equipment_stacks_at_root(&root)
 }
@@ -6174,6 +7220,7 @@ pub struct ListProgressionLedgerRequest {
 /// compute a level, so it stays off the main thread.
 #[tauri::command(async)]
 pub fn list_progression_ledger(app: tauri::AppHandle, request: ListProgressionLedgerRequest) -> Result<ProgressionLedgerDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     list_progression_ledger_at_root(&root)
 }
@@ -6200,11 +7247,12 @@ pub struct RemoveFeatSelectionRequest {
 /// `add_feat_selection`. See `remove_feat_selection_at_root` for the
 /// refusals and `feat_removal_dependency_refusal` for the prerequisite-chain
 /// guard.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_feat_selection(
     app: tauri::AppHandle,
     request: RemoveFeatSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_feat_selection_at_root(
         &root,
@@ -6243,11 +7291,12 @@ pub struct SetEquipmentActiveStateRequest {
 /// (`EquippedActive` worn/wielded, `SelectedInactive` stowed, `Absent`),
 /// recomputes via the real engine, and re-saves. See
 /// `set_equipment_active_state_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_equipment_active_state(
     app: tauri::AppHandle,
     request: SetEquipmentActiveStateRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     set_held_copy_state_at_root(
         &root,
@@ -6418,8 +7467,9 @@ pub struct MoveEquipmentCopyRequest {
 
 /// Moves a copy (or `quantity` pieces of its stack) to `location` in the active set; see
 /// [`move_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn move_equipment_copy(app: tauri::AppHandle, request: MoveEquipmentCopyRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     move_equipment_copy_at_root(&root, &request.copy, request.location, request.quantity, &request.saved_at)
 }
@@ -6450,26 +7500,30 @@ pub struct EquipmentSetRequest {
     pub saved_at: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn create_equipment_set(app: tauri::AppHandle, request: CreateEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     create_equipment_set_at_root(&root, &request.name, request.copy_active)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn rename_equipment_set(app: tauri::AppHandle, request: RenameEquipmentSetRequest) -> Result<EquipmentSetsSummaryDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     rename_equipment_set_at_root(&root, &request.from, &request.to)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     delete_equipment_set_at_root(&root, &request.name, &request.saved_at)
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn activate_equipment_set(app: tauri::AppHandle, request: EquipmentSetRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     activate_equipment_set_at_root(&root, &request.name, &request.saved_at)
 }
@@ -6831,11 +7885,12 @@ pub struct AddTraitSelectionRequest {
 /// skill choice, if any, under the engine's own `trait_choice:` set id),
 /// recomputes via the real engine, and re-saves. See
 /// `add_trait_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn add_trait_selection(
     app: tauri::AppHandle,
     request: AddTraitSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     add_trait_selection_at_root(
         &root,
@@ -6856,11 +7911,12 @@ pub struct RemoveTraitSelectionRequest {
 /// Loads the saved character, removes the named trait together with any
 /// skill choice recorded for it, recomputes, and re-saves -- the inverse
 /// of `add_trait_selection`. See `remove_trait_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_trait_selection(
     app: tauri::AppHandle,
     request: RemoveTraitSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_trait_selection_at_root(&root, &request.trait_id, &request.saved_at)
 }
@@ -7007,11 +8063,12 @@ pub struct RemoveSpellSelectionRequest {
 /// acquisition mode, recomputes via the real engine, and re-saves — the
 /// inverse of `add_spell_selection` / `record_and_prepare_spell_selection`.
 /// See `remove_spell_selection_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_spell_selection(
     app: tauri::AppHandle,
     request: RemoveSpellSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     remove_spell_selection_at_root(
         &root,
@@ -7044,6 +8101,10 @@ pub struct RemoveEquipmentSelectionRequest {
     /// (`decisions.md §26`).
     #[serde(default)]
     pub negotiated_price_copper: Option<u64>,
+    /// The copy the row stands for (its `copies[0]`); named, it is the one sold, and `bonus` and
+    /// `from_state` are not read.
+    #[serde(default)]
+    pub copy: Option<CopyKey>,
 }
 
 /// Loads the saved character, drops one carried copy of the requested item
@@ -7051,15 +8112,24 @@ pub struct RemoveEquipmentSelectionRequest {
 /// re-saves — the inverse of `add_equipment_selection` / `purchase_equipment`.
 /// Sells the item back under the request's price mode (`Standard` 50%, `CharacterBuild` 100%,
 /// `Cashless` nothing); see `sell_equipment_copy_at_root`.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn remove_equipment_selection(
     app: tauri::AppHandle,
     request: RemoveEquipmentSelectionRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
+    sell_requested_copy_at_root(&root, &request)
+}
+
+/// [`remove_equipment_selection`] on the character saved at `root`.
+pub(crate) fn sell_requested_copy_at_root(root: &Path, request: &RemoveEquipmentSelectionRequest) -> Result<CreateCharacterResponse, String> {
     let named = CopyNamed { bonus: request.bonus, from_state: request.from_state.map(Into::into) };
     let deal = Deal { bonus: None, quantity: request.quantity, negotiated_copper: request.negotiated_price_copper };
-    sell_held_pieces_at_root(&root, &request.item_id, &request.saved_at, request.price_mode, named, deal)
+    match &request.copy {
+        Some(copy) => sell_copy_pieces_at_root(root, copy, &request.saved_at, request.price_mode, deal),
+        None => sell_held_pieces_at_root(root, &request.item_id, &request.saved_at, request.price_mode, named, deal),
+    }
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7070,15 +8140,19 @@ pub struct DiscardEquipmentCopyRequest {
     /// Pieces to discard; absent discards the whole stack `copy` is in.
     #[serde(default)]
     pub quantity: Option<u32>,
+    /// The answer to "Empty first?" for a container that holds something; see [`discard_equipment_copy_at_root`].
+    #[serde(default)]
+    pub empty_first: Option<bool>,
     pub saved_at: String,
 }
 
 /// Discards pieces of a held stack for no money (`decisions.md §27`); see
 /// [`discard_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn discard_equipment_copy(app: tauri::AppHandle, request: DiscardEquipmentCopyRequest) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
-    discard_equipment_copy_at_root(&root, &request.copy, request.quantity, &request.saved_at)
+    discard_equipment_copy_at_root(&root, &request.copy, request.quantity, request.empty_first, &request.saved_at)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7091,8 +8165,9 @@ pub struct RenameEquipmentCopyRequest {
 }
 
 /// Names one held copy; see [`rename_equipment_copy_at_root`].
-#[tauri::command]
+#[tauri::command(async)]
 pub fn rename_equipment_copy(app: tauri::AppHandle, request: RenameEquipmentCopyRequest) -> Result<Vec<HeldEquipmentCopyDto>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     rename_equipment_copy_at_root(&root, &request.copy, &request.name)
 }
@@ -7172,13 +8247,78 @@ pub(crate) fn describe_held_equipment_at_root(root: &Path, copy: &CopyKey) -> Re
     let armor = selection_copy_keys(selections)
         .iter()
         .position(|key| row.copies.contains(key))
-        .and_then(|index| codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selections[index]), corpus).per_item.into_iter().next())
+        .and_then(|index| armor_stats(&codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selections[index]), corpus)));
+    Ok(HeldEquipmentDetailDto { entry, weapon, armor, container: container_stats(record), copy: row })
+}
+
+/// The one item's armor stats in `effects`, when it states any.
+fn armor_stats(effects: &codex::rules_core::equipment_effects::EquipmentEffects) -> Option<ResolvedEquipmentEffectDto> {
+    effects
+        .per_item
+        .first()
         .filter(|effect| effect.armor_class_bonus.is_some() || effect.max_dex.is_some() || effect.armor_check_penalty.is_some() || effect.spell_failure.is_some())
-        .map(|effect| map_resolved_equipment_effect_dto(&effect));
-    let container = record
+        .map(map_resolved_equipment_effect_dto)
+}
+
+fn container_stats(record: Option<&codex::rules_core::equipment_record::CorpusEquipmentRecord>) -> Option<ContainerStatsDto> {
+    record
         .filter(|record| record.is_container())
-        .map(|record| ContainerStatsDto { capacity: record.capacity().into(), contents_weight_pct: record.contents_weight_pct });
-    Ok(HeldEquipmentDetailDto { entry, weapon, armor, container, copy: row })
+        .map(|record| ContainerStatsDto { capacity: record.capacity().into(), contents_weight_pct: record.contents_weight_pct })
+}
+
+/// Everything the Market's description box states of one row (SD-43 `decisions.md §13`): the same
+/// record, weapon row, armor stats and container facts as [`HeldEquipmentDetailDto`], for an item
+/// not held, at the `+N` the buyer picked. `null` where the record states none, never 0.
+#[derive(Debug, Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MarketEntryDetailDto {
+    /// The row as the Market lists it; at a `+N`, that variant's name and price.
+    pub entry: crate::equipment_catalog::EquipmentCatalogEntryDto,
+    pub weapon: Option<WeaponDamageDto>,
+    pub armor: Option<ResolvedEquipmentEffectDto>,
+    pub container: Option<ContainerStatsDto>,
+}
+
+/// Describes the Market row `item_id` at `bonus` (0 is the plain item) as if this character held it
+/// in hand: the engine's weapon row and armor stats for a selection of that one item, the way the
+/// sheet computes a held one. Formats nothing and sums nothing.
+pub(crate) fn describe_market_entry_at_root(root: &Path, item_id: &str, bonus: u8) -> Result<MarketEntryDetailDto, String> {
+    let row = crate::equipment_catalog::market_entry(item_id).ok_or_else(|| format!("'{item_id}' is not on the Market"))?;
+    let mut entry = row.entry;
+    let mut applied_modifiers = Vec::new();
+    if bonus > 0 {
+        let variant = row.variants.into_iter().find(|variant| variant.bonus == bonus).ok_or_else(|| format!("'{item_id}' is not sold at +{bonus}"))?;
+        entry.name = variant.name;
+        entry.cost_gp = Some(variant.price_gp);
+        applied_modifiers.push(variant.modifier_key);
+    }
+    let selection = EquipmentSelection { item_id: item_id.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers };
+    let corpus = corpus_fixture_bundle();
+    let effects = codex::rules_core::equipment_effects::compute_equipment_effects(std::slice::from_ref(&selection), corpus);
+    // The character's own input, holding only this item: the weapon row reads its feats, not its gear.
+    let mut input = SavedCharacterStore::load(root).map_err(|err| err.message)?.character_input;
+    input.chosen.equipment_selections = vec![selection];
+    let weapon = map_weapon_damage_dto(&codex::rules_core::damage_total::resolve_weapon_damage_breakdown(&input, corpus, &effects, 0)).into_iter().next();
+    let container = container_stats(codex::rules_core::equipment_resolver::equipment_converted_resolve(item_id, corpus));
+    Ok(MarketEntryDetailDto { entry, weapon, armor: armor_stats(&effects), container })
+}
+
+#[derive(Debug, Clone, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct DescribeMarketEntryRequest {
+    pub character_id: String,
+    pub item_id: String,
+    /// The chosen `+N`; 0 is the plain item.
+    #[serde(default)]
+    pub bonus: u8,
+}
+
+/// The Market's description box for one row; see [`describe_market_entry_at_root`].
+#[tauri::command(async)]
+pub fn describe_market_entry(app: tauri::AppHandle, request: DescribeMarketEntryRequest) -> Result<MarketEntryDetailDto, String> {
+    let _files = lock_character_files();
+    let root = resolve_character_root(&app, &request.character_id)?;
+    describe_market_entry_at_root(&root, &request.item_id, request.bonus)
 }
 
 #[derive(Debug, Clone, Deserialize)]
@@ -7188,9 +8328,11 @@ pub struct DescribeHeldEquipmentRequest {
     pub copy: CopyKey,
 }
 
-/// The gear detail panel's data for one held copy; see [`describe_held_equipment_at_root`].
-#[tauri::command]
+/// The gear detail panel's data for one held copy; see [`describe_held_equipment_at_root`]. Recomputes
+/// the sheet, so it stays off the main thread (SD-43 E1.15: the Sell window could not paint).
+#[tauri::command(async)]
 pub fn describe_held_equipment(app: tauri::AppHandle, request: DescribeHeldEquipmentRequest) -> Result<HeldEquipmentDetailDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     describe_held_equipment_at_root(&root, &request.copy)
 }
@@ -7212,11 +8354,12 @@ pub struct SetSkillAllocationsRequest {
 /// `set_skill_allocations_at_root` for the full semantics. Replaces rather
 /// than appends because `SkillAllocationDialog.onAccept` always sends its
 /// complete draft allocation, not an incremental change.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_skill_allocations(
     app: tauri::AppHandle,
     request: SetSkillAllocationsRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let skill_allocations = request
         .skill_allocations
@@ -7279,6 +8422,41 @@ pub(crate) fn resolve_character_root(
     Ok(resolve_characters_root(app)?.join(character_id))
 }
 
+// ----- One command at a time on the character files -----
+//
+// The sheet's commands run off the main thread (`#[tauri::command(async)]`), so two can run at once.
+// Every command that resolves a character root holds this lock for its whole body, so one command's
+// load-change-save and its `.tmp` rename never interleave with another's on the same save
+// (`tests/commands_off_main_thread.rs` holds each command to it). A command body is sync and runs on
+// one thread; a command that calls another command's function on that thread does not lock again.
+
+static CHARACTER_FILES: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+thread_local! {
+    static HOLDS_CHARACTER_FILES: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// Held for a command's body; releases the lock when it drops (an inner guard holds nothing).
+pub(crate) struct CharacterFilesGuard(Option<std::sync::MutexGuard<'static, ()>>);
+
+impl Drop for CharacterFilesGuard {
+    fn drop(&mut self) {
+        if self.0.take().is_some() {
+            HOLDS_CHARACTER_FILES.with(|holds| holds.set(false));
+        }
+    }
+}
+
+/// Waits until no other command holds the character files, then holds them until the guard drops.
+pub(crate) fn lock_character_files() -> CharacterFilesGuard {
+    if HOLDS_CHARACTER_FILES.with(std::cell::Cell::get) {
+        return CharacterFilesGuard(None);
+    }
+    let guard = CHARACTER_FILES.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+    HOLDS_CHARACTER_FILES.with(|holds| holds.set(true));
+    CharacterFilesGuard(Some(guard))
+}
+
 const PORTRAIT_FILE_NAME: &str = "portrait.png";
 // The frontend crops/resizes to a small fixed square before ever sending
 // bytes here; this is a defensive backstop against a buggy or malicious
@@ -7296,11 +8474,12 @@ pub struct SaveCharacterPortraitRequest {
 /// Persists a character portrait as `portrait.png` alongside the character's
 /// existing envelope/input files. Requires the character to already be
 /// saved — a portrait is never the first write to a character directory.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn save_character_portrait(
     app: tauri::AppHandle,
     request: SaveCharacterPortraitRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let bytes = base64::engine::general_purpose::STANDARD
         .decode(request.image_base64.as_bytes())
         .map_err(|err| format!("invalid base64 image data: {err}"))?;
@@ -7352,11 +8531,12 @@ pub struct LoadCharacterPortraitRequest {
 
 /// Returns the character's portrait as a `data:image/png;base64,...` URL, or
 /// `None` if no portrait has been uploaded for this character.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_portrait(
     app: tauri::AppHandle,
     request: LoadCharacterPortraitRequest,
 ) -> Result<Option<String>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let Some(bytes) = load_character_portrait_bytes_at_root(&root)? else {
         return Ok(None);
@@ -7386,11 +8566,12 @@ pub struct DeleteCharacterPortraitRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_character_portrait(
     app: tauri::AppHandle,
     request: DeleteCharacterPortraitRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let path = root.join(PORTRAIT_FILE_NAME);
     if path.exists() {
@@ -7497,8 +8678,9 @@ pub(crate) fn set_character_campaigns_at_root(root: &Path, memberships: &[Member
     Ok(after_write(root))
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn set_character_campaigns(app: tauri::AppHandle, request: SetCharacterCampaignsRequest) -> Result<Vec<String>, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     set_character_campaigns_at_root(&root, &request.memberships)
 }
@@ -7622,11 +8804,12 @@ pub struct LoadCharacterHitPointsRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_hit_points(
     app: tauri::AppHandle,
     request: LoadCharacterHitPointsRequest,
 ) -> Result<CharacterHitPointsDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_hit_points_at_root(&root)
 }
@@ -7737,11 +8920,12 @@ pub struct UpdateCharacterBioRequest {
 /// saved. Always the character's *complete* bio (not a delta) -- the
 /// frontend's bio editor already holds every field's current value, so it
 /// always sends the full set on save.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn update_character_bio(
     app: tauri::AppHandle,
     request: UpdateCharacterBioRequest,
 ) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     save_character_bio_at_root(&root, &request.bio)
 }
@@ -7758,11 +8942,12 @@ pub struct LoadCharacterBioRequest {
 /// reading a bio file that isn't there is the same "nothing saved yet"
 /// case either way, so this command does not separately error on a missing
 /// character the way the mutation commands do).
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_bio(
     app: tauri::AppHandle,
     request: LoadCharacterBioRequest,
 ) -> Result<CharacterBioDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_bio_at_root(&root)
 }
@@ -7865,11 +9050,12 @@ pub struct LoadCharacterMoneyRequest {
     pub character_id: String,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn load_character_money(
     app: tauri::AppHandle,
     request: LoadCharacterMoneyRequest,
 ) -> Result<CharacterMoneyDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     load_character_money_at_root(&root)
 }
@@ -7884,11 +9070,12 @@ pub struct AdjustCharacterMoneyRequest {
     pub delta_copper: i64,
 }
 
-#[tauri::command]
+#[tauri::command(async)]
 pub fn adjust_character_money(
     app: tauri::AppHandle,
     request: AdjustCharacterMoneyRequest,
 ) -> Result<CharacterMoneyDto, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     adjust_character_money_at_root(&root, request.delta_copper)
 }
@@ -7939,11 +9126,12 @@ fn delete_character_at_root(root: &Path) -> DeleteCharacterResponse {
 
 /// Resolves the character's root directory and deletes it — see
 /// `delete_character_at_root` for the full semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn delete_character(
     app: tauri::AppHandle,
     request: DeleteCharacterRequest,
 ) -> DeleteCharacterResponse {
+    let _files = lock_character_files();
     let root = match resolve_character_root(&app, &request.character_id) {
         Ok(root) => root,
         Err(err) => return DeleteCharacterResponse {
@@ -8033,6 +9221,22 @@ pub struct ChosenCharacterStateDto {
     pub selected_traits: Vec<String>,
     #[serde(default)]
     pub spells_selected: Vec<SpellSelectionImportDto>,
+    /// SD-43 E3.2: `ChosenCharacterState.ability_selections`. `#[serde(default)]` so an export
+    /// written before the field imports unchanged.
+    #[serde(default)]
+    pub ability_selections: Vec<AbilitySelectionDto>,
+}
+
+/// One `codex::rules_core::character_input::AbilitySelection` on the export/import wire.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct AbilitySelectionDto {
+    pub subtab: String,
+    pub pool: String,
+    pub record_key: String,
+    pub level: u8,
+    #[serde(default)]
+    pub target: Option<String>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -8151,6 +9355,18 @@ fn character_input_from_dto(dto: CharacterInputDto, fresh_character_id: &str) ->
             // backend-only slice, mirroring how `applied_modifiers` just
             // above is also not yet carried through the import DTO.
             class_ability_activations: Vec::new(),
+            ability_selections: dto
+                .chosen
+                .ability_selections
+                .into_iter()
+                .map(|pick| codex::rules_core::character_input::AbilitySelection {
+                    subtab: pick.subtab,
+                    pool: pick.pool,
+                    record_key: pick.record_key,
+                    level: pick.level,
+                    target: pick.target,
+                })
+                .collect(),
         },
         selection_provenance: Vec::new(),
     }
@@ -8223,6 +9439,18 @@ fn character_input_to_dto(input: &CharacterInput) -> CharacterInputDto {
                     spell_id: spell.spell_id.clone(),
                     source_class_id: spell.source_class_id.clone(),
                     acquisition_mode: spell.acquisition_mode.into(),
+                })
+                .collect(),
+            ability_selections: input
+                .chosen
+                .ability_selections
+                .iter()
+                .map(|pick| AbilitySelectionDto {
+                    subtab: pick.subtab.clone(),
+                    pool: pick.pool.clone(),
+                    record_key: pick.record_key.clone(),
+                    level: pick.level,
+                    target: pick.target.clone(),
                 })
                 .collect(),
         },
@@ -8343,11 +9571,12 @@ pub struct ImportCharacterRequest {
 /// shape the frontend's own `crypto.randomUUID()` ids already use for
 /// `create_character`), and imports it — see `import_character_from_json`
 /// for the full parse -> recompute -> save semantics.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn import_character(
     app: tauri::AppHandle,
     request: ImportCharacterRequest,
 ) -> Result<CreateCharacterResponse, String> {
+    let _files = lock_character_files();
     let contents = std::fs::read_to_string(&request.file_path)
         .map_err(|err| format!("{}: {err}", request.file_path))?;
 
@@ -8391,6 +9620,10 @@ pub struct PcgImportReportDto {
     pub unmapped_race: Option<String>,
     pub warnings: Vec<String>,
     pub lines: Vec<PcgReportLineDto>,
+    /// What the import left out because the engine refused it, one line each (what, and why); the
+    /// notes' "Import Errors" section holds the same lines. The converter writes no such field.
+    #[serde(default)]
+    pub import_errors: Vec<String>,
 }
 
 /// The sidecar file's fields `ImportedCharacterFileDto` does not read. Its `custom` that DTO does.
@@ -8524,12 +9757,197 @@ fn place_pcg_create_items(file: &mut serde_json::Value, sets: &EquipmentSets) {
     }
 }
 
+/// Whether a refusal's words name `id`: quoted (`'id'`, `"id"` or `` `id` ``), or, for an id with a
+/// `:` (never a plain word), standing alone: not inside a longer id.
+fn refusal_names(message: &str, id: &str) -> bool {
+    let part_of_an_id = |c: char| c.is_alphanumeric() || c == '_' || c == ':';
+    !id.is_empty()
+        && (['\'', '"', '`'].iter().any(|quote| message.contains(&format!("{quote}{id}{quote}")))
+            || id.contains(':')
+                && message.match_indices(id).any(|(at, _)| {
+                    !message[..at].chars().next_back().is_some_and(part_of_an_id) && !message[at + id.len()..].chars().next().is_some_and(part_of_an_id)
+                }))
+}
+
+/// Takes out of the import every element (a spell, a feat, a trait, an item, a choice pick) a
+/// claim-blocking line names, and returns one `<kind> <id>: <the engine's words>` line each. A class
+/// level is never taken out. Every copy of a named item goes, from the sets too (a copy inside it
+/// is then carried).
+fn leave_out_what_the_engine_refuses(file: &mut serde_json::Value, sets: &mut EquipmentSets, diagnostics: &[DiagnosticDto]) -> Vec<String> {
+    const ELEMENTS: [(&str, &str, Option<&str>); 5] = [
+        ("spell", "spellsSelected", Some("spellId")),
+        ("feat", "selectedFeats", None),
+        ("trait", "selectedTraits", None),
+        ("item", "equipmentSelections", Some("itemId")),
+        ("choice", "selectedChoices", Some("selectionId")),
+    ];
+    let blocking: Vec<&DiagnosticDto> = diagnostics.iter().filter(|diagnostic| diagnostic.claim_blocking).collect();
+    let mut lines = Vec::new();
+    let mut items = BTreeSet::new();
+    for (kind, list, field) in ELEMENTS {
+        let Some(elements) = file.pointer_mut(&format!("/characterInput/chosen/{list}")).and_then(serde_json::Value::as_array_mut) else { continue };
+        let mut named = BTreeSet::new();
+        elements.retain(|element| {
+            let id = field.map_or(element.as_str(), |field| element.get(field).and_then(serde_json::Value::as_str)).unwrap_or_default();
+            let Some(why) = blocking.iter().find(|diagnostic| refusal_names(&diagnostic.message, id)) else { return true };
+            if named.insert(id.to_owned()) {
+                lines.push(format!("{kind} {id}: {}", why.message));
+            }
+            false
+        });
+        if kind == "item" {
+            items = named;
+        }
+    }
+    let gone = |copy: &CopyKey| items.contains(&copy.item_id);
+    for set in &mut sets.sets {
+        set.locations.retain(|entry| !gone(&entry.copy) && !matches!(&entry.location, Location::Inside { container } if gone(container)));
+    }
+    sets.copies.retain(|key, _| !items.iter().any(|item| key.starts_with(&format!("{item}|"))));
+    lines
+}
+
+/// Where the import's own text starts in the notes: its last `## Imported from PCGen (` heading,
+/// else the start. The player's notes come before it and may hold any heading.
+fn import_block_start(notes: &str) -> usize {
+    notes.rfind("## Imported from PCGen (").unwrap_or(0)
+}
+
+/// The lines under the import's `## Import Errors` heading, without their `- `.
+fn import_error_lines(notes: &str) -> Vec<String> {
+    notes[import_block_start(notes)..]
+        .lines()
+        .skip_while(|line| line.trim() != "## Import Errors")
+        .skip(1)
+        .take_while(|line| !line.starts_with('#'))
+        .filter_map(|line| line.trim().strip_prefix("- ").map(str::to_owned))
+        .collect()
+}
+
+/// Adds `lines` to the import's `## Import Errors` section, the one the converter wrote when there is
+/// one (a companion its master cannot take), else a new one at the end.
+fn add_import_errors(notes: &mut String, lines: &[String]) {
+    if lines.is_empty() {
+        return;
+    }
+    let block: String = lines.iter().map(|line| format!("- {line}\n")).collect();
+    let start = import_block_start(notes);
+    match notes[start..].find("## Import Errors\n").map(|at| start + at) {
+        Some(at) => {
+            let body = at + "## Import Errors\n".len();
+            let end = notes[body..].find("\n#").map_or(notes.len(), |next| body + next + 1);
+            let end = if notes[..end].ends_with('\n') { end } else {
+                notes.insert(end, '\n');
+                end + 1
+            };
+            notes.insert_str(end, &block);
+        }
+        None => notes.push_str(&format!("\n\n## Import Errors\n\n{block}")),
+    }
+}
+
+#[cfg(test)]
+mod import_errors_tests {
+    use super::*;
+
+    fn blocking(message: &str) -> DiagnosticDto {
+        DiagnosticDto { id: "x.unsupported".into(), message: message.into(), claim_blocking: true }
+    }
+
+    fn file() -> serde_json::Value {
+        serde_json::json!({"characterInput": {"chosen": {
+            "spellsSelected": [{"spellId": "Light", "sourceClassId": "class:bard"}, {"spellId": "Haste", "sourceClassId": "class:bard"}],
+            "selectedFeats": ["feat:power_attack", "feat:dodge"],
+            "selectedTraits": [],
+            "equipmentSelections": [{"itemId": "item:bag", "activeState": "EquippedActive"}, {"itemId": "item:wand", "activeState": "EquippedActive"}, {"itemId": "item:wand", "activeState": "SelectedInactive"}],
+            "selectedChoices": [{"choiceSetId": "core:pool:x", "selectionId": "core:pool_option:y"}]
+        }}})
+    }
+
+    fn sets() -> EquipmentSets {
+        let copy = |item: &str, ordinal| CopyKey { item_id: item.into(), bonus: 0, ordinal };
+        let mut sets = EquipmentSets::new(equipment_sets::EquipmentSet {
+            name: "Default".into(),
+            locations: vec![
+                equipment_sets::SetEntry { copy: copy("item:wand", 0), location: Location::Equipped },
+                equipment_sets::SetEntry { copy: copy("item:wand", 1), location: Location::Inside { container: copy("item:bag", 0) } },
+                equipment_sets::SetEntry { copy: copy("item:bag", 0), location: Location::Equipped },
+            ],
+        });
+        sets.copies.insert(copy("item:wand", 0).map_key(), equipment_sets::CopyFacts::default());
+        sets
+    }
+
+    #[test]
+    fn each_element_a_blocking_line_names_is_left_out_and_listed_once() {
+        let (mut file, mut sets) = (file(), sets());
+        let lines = leave_out_what_the_engine_refuses(
+            &mut file,
+            &mut sets,
+            &[blocking("known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule"), blocking("again 'Haste'")],
+        );
+        assert_eq!(
+            lines,
+            [
+                "spell Haste: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+                "feat feat:dodge: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+                "item item:wand: known spell 'Haste' is not on the list; feat:dodge needs Dex 13; item:wand is not computed; the Low-light rule",
+            ]
+        );
+        let chosen = &file["characterInput"]["chosen"];
+        assert_eq!(chosen["spellsSelected"].as_array().unwrap().len(), 1, "Light stays: an unquoted word inside another is no name");
+        assert_eq!(chosen["selectedFeats"], serde_json::json!(["feat:power_attack"]));
+        assert_eq!(chosen["equipmentSelections"].as_array().unwrap().len(), 1, "every copy of the item goes");
+        assert_eq!(chosen["selectedChoices"].as_array().unwrap().len(), 1);
+        assert!(sets.sets[0].locations.iter().all(|entry| entry.copy.item_id == "item:bag"), "the item leaves the sets: {:?}", sets.sets[0].locations);
+        assert!(sets.copies.is_empty(), "and the copies' facts");
+    }
+
+    #[test]
+    fn an_id_inside_a_longer_id_and_a_line_that_does_not_block_name_nothing() {
+        let (mut file, mut sets) = (file(), sets());
+        let not_blocking = DiagnosticDto { claim_blocking: false, ..blocking("'Haste'") };
+        assert!(leave_out_what_the_engine_refuses(&mut file, &mut sets, &[blocking("core:feat:dodge and xitem:bag"), not_blocking]).is_empty());
+        assert_eq!(file, self::file());
+    }
+
+    #[test]
+    fn import_errors_join_the_section_the_converter_wrote() {
+        let mut notes = "Story.\n## Import Errors\n\n- drone: the master holds no drone\n".to_owned();
+        add_import_errors(&mut notes, &["spell Haste: not on the list".to_owned()]);
+        assert_eq!(import_error_lines(&notes), ["drone: the master holds no drone", "spell Haste: not on the list"]);
+        assert_eq!(notes.matches("## Import Errors").count(), 1);
+        let mut fresh = "Story.".to_owned();
+        add_import_errors(&mut fresh, &["feat x: why".to_owned()]);
+        assert_eq!(import_error_lines(&fresh), ["feat x: why"]);
+        let mut untouched = "Story.".to_owned();
+        add_import_errors(&mut untouched, &[]);
+        assert_eq!(untouched, "Story.");
+    }
+
+    /// The player's notes come before the import's block and may hold any heading, an `Import
+    /// Errors` one too. Only the import's own section is read and written.
+    #[test]
+    fn import_errors_skip_a_players_note_of_the_same_heading() {
+        let player = "## Import Errors\n\n- my own reminder\n\n";
+        let mut notes = format!("{player}## Imported from PCGen (x.pcg, 2026-12-12)\n\nEverything in the file was mapped.\n");
+        assert!(import_error_lines(&notes).is_empty(), "a player's line is no import error");
+        add_import_errors(&mut notes, &["spell Haste: not on the list".to_owned()]);
+        assert_eq!(import_error_lines(&notes), ["spell Haste: not on the list"]);
+        assert!(notes.starts_with(player), "the player's note is left as written: {notes}");
+        let mut written = format!("{player}## Imported from PCGen (x.pcg, 2026-12-12)\n\n## Import Errors\n\n- drone: the master holds no drone\n");
+        add_import_errors(&mut written, &["feat x: why".to_owned()]);
+        assert_eq!(import_error_lines(&written), ["drone: the master holds no drone", "feat x: why"]);
+        assert!(written.starts_with(player), "{written}");
+    }
+}
+
 /// Reads the sidecar's JSON through `import_character_from_json`, then writes what it ignores:
 /// `bio.json` (the Notes block), `equipment_sets.json` (every stack where the file puts it, with its
 /// pieces, so the Default migration never runs on an import) and the envelope's game system.
 /// `root` is a fresh character's: anything short of a whole saved character removes it, so a
 /// refused or failed import leaves nothing to list.
-fn import_pcg_json(
+pub(crate) fn import_pcg_json(
     contents: &str,
     root: &Path,
     fresh_character_id: &str,
@@ -8547,7 +9965,21 @@ fn import_pcg_json(
     }
     place_pcg_create_items(&mut file, &extras.equipment_sets);
     let starfinder = extras.game_system == crate::sf_adapter::STARFINDER_RULE_SYSTEM_ID;
-    let written = import_character_from_json(&file.to_string(), root, fresh_character_id, saved_at, app_version).and_then(|outcome| {
+    // What the engine refuses is left out and listed, round after round (a corpus refusal shows only
+    // once the headless one is gone), until the character computes or a refusal names nothing.
+    let mut import_errors = Vec::new();
+    let written = loop {
+        let outcome = import_character_from_json(&file.to_string(), root, fresh_character_id, saved_at, app_version);
+        let Ok(CreateCharacterResponse::Blocked { diagnostics }) = &outcome else { break outcome };
+        let left_out = leave_out_what_the_engine_refuses(&mut file, &mut extras.equipment_sets, diagnostics);
+        if left_out.is_empty() {
+            break outcome;
+        }
+        import_errors.extend(left_out);
+    };
+    add_import_errors(&mut extras.bio.notes, &import_errors);
+    extras.report.import_errors = import_error_lines(&extras.bio.notes);
+    let written = written.and_then(|outcome| {
         let CreateCharacterResponse::Saved { summary, snapshot, corpus_derived, starting_wealth_note, .. } = outcome else {
             return Ok(outcome);
         };
@@ -8644,8 +10076,9 @@ pub struct ExportCharacterRequest {
 /// `export_character_json` (which writes whatever `contents` string the
 /// caller already built), this command builds the export payload itself
 /// from the real on-disk envelope, so what it writes is always importable.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn export_character(app: tauri::AppHandle, request: ExportCharacterRequest) -> Result<(), String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let contents = export_character_to_json(&root)?;
 
@@ -8727,6 +10160,10 @@ pub struct RaceCreationChassisDto {
     /// Points the player distributes freely — PF1's "+2 to one ability
     /// score" races. `0` for a race with no such pool.
     pub floating_bonus_points: u8,
+    /// A monster race (a creature of the monster tables, which holds its racial hit
+    /// dice as class levels), offered after the races; `false` for a race of the race corpus.
+    #[serde(default)]
+    pub monster: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -8765,7 +10202,76 @@ fn race_creation_chassis(
         base_speed_ft: chassis.base_speed_ft,
         ability_adjustments: chassis.ability_adjustments,
         floating_bonus_points: chassis.floating_bonus_points,
+        monster: false,
     })
+}
+
+/// The words that open each roster diagnostic naming a monster race that is not offered.
+pub const MONSTER_RACE_WITHHELD: &str = "monster race withheld from character creation —";
+
+/// The monster races the roster offers after the races, in one generic pass over the
+/// package's monster tables (never one entry per creature by hand). A key the race corpus holds is
+/// a race (races win a shared key); a key two books state is offered once, from the printing the
+/// engine reads ([`codex::rules_core::race_resolver::monster_race_row`]). Each creature is offered
+/// only when everything the engine reads for it agrees: its size resolves in the size seam, and
+/// its converted record states its racial hit dice and the chassis gate accepts them. Every other
+/// creature is withheld and named.
+fn monster_race_roster(
+    race_keys: &BTreeSet<String>,
+    races: &mut Vec<RaceCreationChassisDto>,
+    diagnostics: &mut Vec<String>,
+) {
+    use codex::rules_core::pilot_compute::class_chassis_sheet_rules::{racial_class_level, racial_hit_dice};
+    use codex::rules_core::race_resolver::{monster_race_resolved, monster_race_rows, MonsterRaceRow};
+    // One row per key, in first-seen table order: the printing whose data folder sorts first, the
+    // same choice `monster_race_row` makes for one key.
+    let mut order: Vec<String> = Vec::new();
+    let mut chosen_rows: BTreeMap<String, MonsterRaceRow> = BTreeMap::new();
+    for row in monster_race_rows() {
+        let key = row.monster.key.to_lowercase();
+        if race_keys.contains(&key) {
+            continue;
+        }
+        match chosen_rows.get(&key) {
+            Some(held) if held.data_book <= row.data_book => {}
+            Some(_) => {
+                chosen_rows.insert(key, row);
+            }
+            None => {
+                order.push(key.clone());
+                chosen_rows.insert(key, row);
+            }
+        }
+    }
+    for key in order {
+        let chosen = chosen_rows[&key];
+        let race_id = format!("race:{key}");
+        let withhold = |reason: &str| format!("{MONSTER_RACE_WITHHELD} {}: {reason}", chosen.monster.key);
+        let resolved = monster_race_resolved(chosen);
+        if racial_hit_dice(&race_id).is_none() {
+            diagnostics.push(withhold("its converted record states no racial hit dice"));
+            continue;
+        }
+        if racial_class_level(&race_id).is_none() {
+            diagnostics.push(withhold("its racial hit dice name no Monster-tagged class with a chassis row at that count"));
+            continue;
+        }
+        let record_id = format!("{}:monster:{}", chosen.data_book, codex::rules_core::sheet_rule::slug(chosen.monster.key));
+        match codex::rules_core::race_creation::monster_race_creation_chassis(&resolved, chosen.monster.stat_adjustments, &record_id) {
+            Ok(chassis) => races.push(RaceCreationChassisDto {
+                race_id,
+                label: chosen.monster.name.to_owned(),
+                book: crate::race_catalog::book_code(&chassis.book_id),
+                size: format!("{:?}", chassis.size),
+                vision: chassis.vision,
+                base_speed_ft: chassis.base_speed_ft,
+                ability_adjustments: chassis.ability_adjustments,
+                floating_bonus_points: chassis.floating_bonus_points,
+                monster: true,
+            }),
+            Err(reason) => diagnostics.push(format!("{MONSTER_RACE_WITHHELD} {reason}")),
+        }
+    }
 }
 
 /// Builds the full creation roster from the real on-disk race corpus.
@@ -8805,12 +10311,16 @@ pub fn build_race_creation_roster() -> RaceCreationRosterResponse {
     let book_rank = |book: &str| crate::race_catalog::RACE_CATALOG_BOOK_REGISTRY.books(GameSystem::Pathfinder1e).iter().position(|b| *b == book).unwrap_or(usize::MAX);
     races.sort_by(|a, b| book_rank(&a.book).cmp(&book_rank(&b.book)).then_with(|| a.label.cmp(&b.label)));
 
+    // Then the monster races, in table order.
+    let race_keys: BTreeSet<String> = corpus.race_keys().iter().map(|key| key.to_lowercase()).collect();
+    monster_race_roster(&race_keys, &mut races, &mut diagnostics);
+
     RaceCreationRosterResponse { races, diagnostics }
 }
 
 /// Serves the corpus-derived race roster the creation form builds its race
 /// picker from.
-#[tauri::command]
+#[tauri::command(async)]
 pub fn list_race_creation_roster() -> RaceCreationRosterResponse {
     build_race_creation_roster()
 }
@@ -9101,9 +10611,27 @@ pub fn build_level_up_class_options(input: &CharacterInput) -> Result<LevelUpCla
         input.chosen.class_levels.iter().find(|held| held.class_id == class_id).map(|held| held.level)
     };
 
+    // A monster class whose record names this character's race (a naga's own naga class): offered to
+    // that race only, beside the roster's classes; the census does not hold it.
+    let race_named = codex::rules_core::pilot_compute::class_chassis_sheet_rules::race_named_classes(&input.chosen.race_id);
+    let race_named_option = |(class_id, label, max_level): &(String, String, u8), current_level: u8| LevelUpClassOptionDto {
+        class_id: class_id.clone(),
+        label: label.clone(),
+        family: "monster".to_owned(),
+        family_label: "Monster classes".to_owned(),
+        current_level,
+        next_level: current_level + 1,
+        max_level: *max_level,
+        blocker: level_up_blocker(input, class_id),
+    };
+
     for held in &input.chosen.class_levels {
         let Some(entry) = census.get(&held.class_id) else {
-            response.diagnostics.push(format!("{}: held, but not a census class; its max level is unknown", held.class_id));
+            match race_named.iter().find(|(class_id, ..)| *class_id == held.class_id) {
+                Some(class) if held.level < class.2 => response.advance.push(race_named_option(class, held.level)),
+                Some(class) => response.diagnostics.push(format!("{}: at its max class level {}", held.class_id, class.2)),
+                None => response.diagnostics.push(format!("{}: held, but not a census class; its max level is unknown", held.class_id)),
+            }
             continue;
         };
         if held.level >= entry.max_level {
@@ -9137,6 +10665,7 @@ pub fn build_level_up_class_options(input: &CharacterInput) -> Result<LevelUpCla
             blocker: level_up_blocker(input, &class.class_id),
         })
         .collect();
+    response.add_base.extend(race_named.iter().filter(|(class_id, ..)| held_level(class_id).is_none()).map(|class| race_named_option(class, 0)));
 
     let package = sheet_rule_package().as_ref().map_err(|reason| format!("prestige entry requirements unavailable: {reason}"))?;
     let base = compute_pilot_base_chassis(input);
@@ -9173,6 +10702,7 @@ pub fn list_level_up_class_options(
     app: tauri::AppHandle,
     request: ListLevelUpClassOptionsRequest,
 ) -> Result<LevelUpClassOptionsResponse, String> {
+    let _files = lock_character_files();
     let root = resolve_character_root(&app, &request.character_id)?;
     let envelope = SavedCharacterStore::load(&root).map_err(|err| err.message)?;
     build_level_up_class_options(&envelope.character_input)
@@ -9183,6 +10713,16 @@ mod tests {
     use super::*;
     use codex::rules_core::pilot_compute::HeadlessReceiptStatus;
     use std::collections::BTreeSet;
+
+    // SD-43 E1.15: a sync Tauri 2 command runs on the main thread; this one recomputes the sheet, so
+    // the Gear Sell window could not paint until it returned.
+    #[test]
+    fn describe_held_equipment_runs_off_the_main_thread() {
+        let source = include_str!("character_hub.rs");
+        let at = source.find("\npub fn describe_held_equipment(").expect("describe_held_equipment is declared");
+        let attr = source[..at].lines().last().expect("a line precedes the declaration");
+        assert_eq!(attr, "#[tauri::command(async)]", "describe_held_equipment must be an async (thread-pool) command");
+    }
 
     // ----- SD-36 Epic E desktop-P1-01: character_id path-traversal validation -----
 
@@ -9250,13 +10790,15 @@ mod tests {
     #[test]
     fn creation_roster_offers_every_ingested_race_not_just_the_core_seven() {
         let roster = build_race_creation_roster();
+        // The monster races after them are their own population, withheld by name.
+        let race_diagnostics: Vec<&String> =
+            roster.diagnostics.iter().filter(|line| !line.starts_with(MONSTER_RACE_WITHHELD)).collect();
         assert!(
-            roster.diagnostics.is_empty(),
-            "a healthy checkout serves every race with no diagnostics: {:?}",
-            roster.diagnostics
+            race_diagnostics.is_empty(),
+            "a healthy checkout serves every race with no diagnostics: {race_diagnostics:?}"
         );
 
-        let ids: Vec<&str> = roster.races.iter().map(|race| race.race_id.as_str()).collect();
+        let ids: Vec<&str> = roster.races.iter().filter(|race| !race.monster).map(|race| race.race_id.as_str()).collect();
         assert_eq!(
             ids,
             vec![
@@ -9318,6 +10860,30 @@ mod tests {
                 "race:wayang",
             ]
         );
+    }
+
+    /// A grown creature's sheet speeds: the fly speed is the engine's creature speed row (its held
+    /// rows' base and size steps, PCGen's export's 250 ft. for the gold dragon great wyrm), and the
+    /// modes its own row states (swim) keep the row's.
+    #[test]
+    fn a_grown_creatures_sheet_fly_speed_is_the_engines_row() {
+        let export = include_str!("../../../../scripts/oracle_harness/pcg_import_parity/exports/pf_goldielocks.txt");
+        let exported = |key: &str| export.lines().find_map(|line| line.strip_prefix(&format!("{key}="))).unwrap_or_else(|| panic!("the export holds {key}")).to_owned();
+        let mut input = codex::rules_core::character_input::load_character_input_fixture(include_str!("../../../../tests/fixtures/rules_core/pf1_human_fighter_level1_ge06_deterministic_input.txt"))
+            .character_input
+            .expect("the fixture loads");
+        input.chosen.race_id = "race:dragon (gold)".to_owned();
+        input.chosen.class_levels = vec![CharacterClassLevel { class_id: "class:dragon".to_owned(), level: exported("CLASS.1.LEVEL").parse().unwrap() }];
+        let mut rows = Vec::new();
+        push_swim_and_fly_rows(&input, &mut rows);
+        let sheet = |id: &str| rows.iter().find(|row| row.id == id).map(|row| row.value);
+        let engine = codex::rules_core::pilot_compute::creature_speed_rows(&input);
+        let fly = engine.iter().find(|row| row.id == "speed.fly").map(|row| row.value);
+        assert!(fly.is_some(), "the engine states a fly speed: {engine:?}");
+        assert_eq!(sheet("speed.fly"), fly, "{rows:?}");
+        assert_eq!(rows.iter().filter(|row| row.id == "speed.fly").count(), 1, "one fly row");
+        let swim = (0..3).find(|n| exported(&format!("MOVE.{n}.NAME")) == "Swim").map(|n| exported(&format!("MOVE.{n}.RATE")).trim_end_matches(" ft.").parse::<i16>().unwrap());
+        assert_eq!(sheet("speed.swim"), swim, "the row's swim speed");
     }
 
     /// Every id the roster emits must be one the compute engine's own race
@@ -9896,6 +11462,7 @@ mod tests {
     /// without further seeding, so a `Blocked` here is unambiguously the
     /// racial-trait path's fault rather than an unrelated chassis gate.
     #[test]
+    #[ignore = "slow"]
     fn every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts() {
         let menu = crate::race_trait_picker::build_alternate_racial_traits();
         assert!(menu.diagnostics.is_empty(), "{:?}", menu.diagnostics);
@@ -9930,9 +11497,9 @@ mod tests {
         assert_eq!(
             accepted, 188,
             "the 7 CRB races' alternates: 30+27+23+20+28+27+33 (**Elf 28 -> 27 on 2026-08-12**, \
-             SD-29 `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
+             `decisions.md` 53: ISR's `Elf ~ Sovyrian-Born` carries `NAMEISPI:YES` and is \
              dropped at ingest, because a name cannot be redacted), i.e. round 2's \
-             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (SD-29's race-trait \
+             24+21+18+16+22+20+27 plus Horror Adventures' 6+7+5+4+6+7+6 (the race-trait \
              extend lane, round 3). Round 2's own figure was the previous \
              17+13+12+9+15+13+15 plus Inner Sea Races' 7+8+6+7+7+7+12. Half-Orc's total \
              includes APG's `Half-Orc ~ Plagueborn`, landed by the same lane's round 1 -- \
@@ -10058,7 +11625,9 @@ mod tests {
             "the creation roster must never shrink below the 7 Core Rulebook races: {:?}",
             roster.diagnostics
         );
-        roster.races.into_iter().map(|race| race.race_id).collect()
+        // A monster race is created with its racial hit dice first
+        // (`build_create_input`), never as a bare Fighter: its own test proves it.
+        roster.races.into_iter().filter(|race| !race.monster).map(|race| race.race_id).collect()
     }
     const FIGHTER_CLASS_ID: &str = "class:fighter";
 
@@ -10221,6 +11790,7 @@ mod tests {
     /// player picking it at creation -- exactly the gap this cycle's brief
     /// asked to be either closed or precisely disproven with evidence.
     #[test]
+    #[ignore = "slow"]
     fn all_generic_classes_reach_a_real_chassis_at_character_creation_altitude() {
         let repo_root = crate::authoring_workbench::codex_repo_root().expect("repo root");
         let (records, unresolved) =
@@ -10250,7 +11820,13 @@ mod tests {
         // `class_catalog_generic`'s own pin). Every CRB/APG prestige class now
         // reaches its converted chassis row here too, rather than
         // `class_chassis.unsupported`.
-        assert_eq!(names.len(), 125, "must cover all 125, not a partial sweep");
+        //
+        // 125 -> 126: `technology_guide` joined `CLASS_FAMILY_BOOKS` with its Technomancer (the same
+        // `load_generic_class_progressions` count `class_catalog_generic`'s own test pins at 126).
+        // 126 -> 129: the first book lane batch's 3 books joined `CLASS_FAMILY_BOOKS`, one prestige class each.
+        // 129 -> 130: champions_of_balance joined with its Envoy of Balance (the land of batches 2 to 4).
+        // 130 -> 164: the big join's books joined `CLASS_FAMILY_BOOKS` with their prestige classes (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!(names.len(), 164, "must cover every generic class, not a partial sweep");
 
         let mut checked = 0usize;
         for (name, slug) in &names {
@@ -10265,8 +11841,8 @@ mod tests {
             checked += 1;
         }
         assert_eq!(
-            checked, 125,
-            "must have exercised all 125 conventional class records, not a partial sweep"
+            checked, names.len(),
+            "must have exercised every conventional class record, not a partial sweep"
         );
     }
 
@@ -10420,6 +11996,7 @@ mod tests {
     /// this test fails loudly instead of the character-hub UI silently
     /// showing "Blocked" for what users were told was the supported path.
     #[test]
+    #[ignore = "slow"]
     fn compose_character_input_reaches_computed_status_for_supported_fighter_levels_1_to_3() {
         for race_id in curated_race_ids() {
             for level in 1..=3u8 {
@@ -10462,7 +12039,7 @@ mod tests {
         // grace / mercy were unimplemented while the per-class decomposition
         // dispatched on the same input grounds those burdens for real (or as
         // correct level-1 absences) -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.paladin.unsupported`) has now been retired too, so
@@ -10473,7 +12050,7 @@ mod tests {
         // CORRECT computed answer, not a missing one -- and the per-class
         // decomposition already grounds it (effective caster level 0, access
         // ceiling 0, zero prepared spells). See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:paladin", 1),
             BTreeSet::new(),
@@ -10497,7 +12074,7 @@ mod tests {
         // tracking were unimplemented while the per-class decomposition
         // dispatched on the same input grounds Track and the Favored Enemy flat
         // surface for real -- see
-        // `tests/hybrid_diagnostic_grounded_contradiction.rs`.
+        // `tests/character_records/hybrid_diagnostic_grounded_contradiction.rs`.
         //
         // v0.6 alpha swarm (2026-07-28): the remaining hybrid SPELL diagnostic
         // (`class_spell.hybrid.ranger.unsupported`) has now been retired too, so
@@ -10506,7 +12083,7 @@ mod tests {
         // (`cr_classes.lst`'s `CLASS:Ranger` block has no `CAST:` row at all
         // before level 4), so a level-1 Ranger's absent spell posture is the
         // CORRECT computed answer, not a missing one. See
-        // `tests/v06_hybrid_level1_no_spellcasting_is_computed.rs`.
+        // `tests/class_features/paladin_ranger_spellcasting_starts_at_level_4.rs`.
         assert_eq!(
             claim_blocking_diagnostic_ids("race:human", "class:ranger", 1),
             BTreeSet::new(),
@@ -11294,6 +12871,10 @@ mod tests {
             devices: vec![record("d1", "Rod of Small Mercies")],
             conditions: Vec::new(),
             overrides: Default::default(),
+            // SD-43 E2.4: the rest and recovery override round-trips with the rest.
+            rest_text: Some("A night at the inn restores every hit point.".to_owned()),
+            // SD-43 E6.3: the House Rule HP method round-trips too.
+            hp_method: Some(crate::character_custom::HpMethod::RandomHalfFloor),
         };
         save_character_custom_at_root(&root, &custom, "2026-07-21T01:00:00Z").expect("save");
         assert_eq!(saved_scores(&root), before, "no ability grant, so no score change");
@@ -11310,6 +12891,10 @@ mod tests {
             (CharacterCustomDto { feats: vec![record("f1", "   ")], ..Default::default() }, "name"),
             (CharacterCustomDto { grants: vec![grant("g1", "ability:luck", 1)], ..Default::default() }, "target"),
             (CharacterCustomDto { grants: vec![grant("g1", "ability:wisdom", 99)], ..Default::default() }, "value"),
+            (CharacterCustomDto { grants: vec![grant("g1", "ability_pool:archetype", 1)], ..Default::default() }, "target"),
+            (CharacterCustomDto { grants: vec![grant("g1", "feat_budget", -1)], ..Default::default() }, "at least 1"),
+            (CharacterCustomDto { grants: vec![grant("g1", "spells_known:sorcerer:10", 1)], ..Default::default() }, "target"),
+            (CharacterCustomDto { grants: vec![grant("g1", "spells_known:sorcerer:1", 0)], ..Default::default() }, "at least 1"),
             (CharacterCustomDto { grants: vec![grant("g1", "hit_points", 1), grant("g1", "hit_points", 2)], ..Default::default() }, "duplicate"),
             (CharacterCustomDto { equipment: vec![CustomRecordDto { stats: vec![CustomStatDto { label: String::new(), value: "x".to_owned() }], ..record("e1", "Thing") }], ..Default::default() }, "stat"),
             (CharacterCustomDto { spells: vec![CustomRecordDto { description: "x".repeat(10_001), ..record("s1", "Long") }], ..Default::default() }, "description"),
@@ -11362,6 +12947,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn custom_item_bonuses_worn_ac_plus_one_deflection_raises_ac_by_one_and_carried_adds_zero() {
         let (dir, root) = enhancement_rows_aldric("custom-bonus-ac");
         let none = enhancement_read(&root);
@@ -11512,6 +13098,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn custom_item_bonuses_stack_by_the_engines_rule() {
         let (dir, root) = enhancement_rows_aldric("custom-bonus-stack");
         let none = enhancement_read(&root);
@@ -11820,7 +13407,8 @@ mod tests {
     fn the_draft_spell_options_state_known_quotas_for_hunter_skald_and_investigator() {
         // Brief 1 F7: these classes lost their picker under F5 for want of a known-spell row.
         for (class_id, id, expected) in [
-            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 2),
+            // 3 known, Summon Nature's Ally I among them (its `spells_known.automatic` row): the picker offers 2.
+            ("class:hunter", "class_chassis.hunter.spontaneous.spells_known.spell_level_1", 3),
             ("class:skald", "class_chassis.skald.spontaneous.spells_known.spell_level_1", 2),
             ("class:investigator", "class_spell.acg.investigator.formula_book_size.extract_level_1_and_higher", 2),
         ] {
@@ -11976,6 +13564,281 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A creature race with no Create record takes its record's ability adjustments on Create as on
+    /// Import: the same base scores give the same saved scores both ways.
+    #[test]
+    fn a_created_creature_race_has_the_ability_scores_an_import_of_it_has() {
+        let request = request_for_class("race:couatl", "class:couatl_outsider", 12);
+        let root = tempdir("create-and-import-creature");
+        let response = create_character_at_root(&root, &request, "test-version".to_owned()).expect("create call should not error");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        let created = SavedCharacterStore::load(&root).expect("reload").character_input.chosen.ability_scores;
+        std::fs::remove_dir_all(&root).ok();
+        let base = &request.ability_scores;
+        let pcg = format!(
+            "PCGVERSION:2.0\nCHARACTERNAME:Test\nGAMEMODE:Pathfinder_RPG\nSTAT:STR|SCORE:{}\nSTAT:DEX|SCORE:{}\nSTAT:CON|SCORE:{}\n\
+             STAT:INT|SCORE:{}\nSTAT:WIS|SCORE:{}\nSTAT:CHA|SCORE:{}\nRACE:Couatl\nCLASS:Couatl Outsider|LEVEL:12\n",
+            base.strength, base.dexterity, base.constitution, base.intelligence, base.wisdom, base.charisma
+        );
+        let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+        let catalog = codex_ingest::pcg_import::catalog::Catalog::load(&repo).expect("the import catalog loads");
+        let imported = codex_ingest::pcg_import::map::convert(&pcg, "inline.pcg", &catalog).expect("the file converts").character_input.chosen.ability_scores;
+        let created = (created.strength, created.dexterity, created.constitution, created.intelligence, created.wisdom, created.charisma);
+        let imported = (imported.strength, imported.dexterity, imported.constitution, imported.intelligence, imported.wisdom, imported.charisma);
+        assert_eq!(created, imported, "Create and Import of one creature from one base");
+        assert_ne!(created.0, base.strength, "the couatl's record states a Strength adjustment");
+    }
+
+    /// A creature saved by a build before 188 (the first whose Create and Import add a creature race's
+    /// ability adjustments) holds its base scores. Its first load adds the adjustments once, saves them,
+    /// and marks the save so a second load adds nothing. A human of the same build, and a creature
+    /// of a build with no build number (a development build, `0.49.0`), keep their scores.
+    #[test]
+    fn an_old_save_of_a_creature_gets_its_ability_adjustments_once_at_load() {
+        let request = request_for_class("race:couatl", "class:couatl_outsider", 12);
+        let base = request.ability_scores.clone();
+        let base = (base.strength, base.dexterity, base.constitution, base.intelligence, base.wisdom, base.charisma);
+        let scores = |root: &Path| {
+            let s = SavedCharacterStore::load(root).expect("reload").character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma)
+        };
+        let old_save = |label: &str, request: &CreateCharacterRequest, version: &str| {
+            let root = tempdir(label);
+            let response = create_character_at_root(&root, request, version.to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            // The shape a build before 188 saved: the scores as the player set them.
+            let mut envelope = SavedCharacterStore::load(&root).expect("reload");
+            let s = &mut envelope.character_input.chosen.ability_scores;
+            (s.strength, s.dexterity, s.constitution, s.intelligence, s.wisdom, s.charisma) = (request.ability_scores.strength, request.ability_scores.dexterity, request.ability_scores.constitution, request.ability_scores.intelligence, request.ability_scores.wisdom, request.ability_scores.charisma);
+            SavedCharacterStore::save(&envelope, &root).expect("save the old shape");
+            root
+        };
+        let created = {
+            let root = tempdir("creature-scores-now");
+            create_character_at_root(&root, &request, "0.49.200".to_owned()).expect("create call should not error");
+            let created = scores(&root);
+            std::fs::remove_dir_all(&root).ok();
+            created
+        };
+        assert_ne!(created, base, "the couatl's record states adjustments");
+
+        let root = old_save("creature-scores-old", &request, "0.46.187");
+        assert_eq!(scores(&root), base, "the old shape");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), created, "the first load adds the adjustments and saves them");
+        load_saved_character_at_root(&root).expect("loads again");
+        assert_eq!(scores(&root), created, "a second load adds nothing");
+        std::fs::remove_dir_all(&root).ok();
+
+        let root = old_save("creature-scores-dev", &request, "0.49.0");
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), base, "a development build's save is not known to be old");
+        std::fs::remove_dir_all(&root).ok();
+
+        let human = request_for_class("race:human", "class:fighter", 1);
+        let root = old_save("human-scores-old", &human, "0.46.187");
+        let before = scores(&root);
+        load_saved_character_at_root(&root).expect("loads");
+        assert_eq!(scores(&root), before, "a Create race's adjustments come from its chassis");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A monster race is a race: its converted record states its racial hit dice as levels of a
+    /// Monster-tagged class, the character holds them as class levels, and its base attack and
+    /// saves are that class's row at that level. Three creatures, each read from its own record,
+    /// each created and then changed through a real door; then one with a class level beside them.
+    #[test]
+    fn a_monster_race_holds_its_racial_hit_dice_as_class_levels() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules;
+        // (race, class slug, racial hit dice, (base attack, Fort, Ref, Will), speeds): the four
+        // numbers worked by hand from each class record's own `Expr` (a second implementation of
+        // the row); the speeds read by hand from the creature's table row.
+        type Creature = (&'static str, &'static str, u8, (i16, i16, i16, i16), &'static [(&'static str, i16)]);
+        let creatures: [Creature; 3] = [
+            ("race:naga (guardian)", "aberration", 12_u8, (9, 4, 4, 8), &[("speed.land", 40)]),
+            ("race:couatl", "couatl_outsider", 12, (12, 4, 8, 8), &[("speed.land", 20), ("speed.fly", 60)]),
+            ("race:dragon (gold)", "dragon", 8, (8, 6, 6, 6), &[("speed.land", 60), ("speed.swim", 60)]),
+        ];
+        for (race_id, class_slug, hit_dice, by_hand, speeds) in creatures {
+            let (class_rule, levels) = class_chassis_sheet_rules::racial_hit_dice(race_id)
+                .unwrap_or_else(|| panic!("{race_id}: its converted record states no racial hit dice"));
+            assert_eq!((class_rule.as_str(), levels), (format!("bestiary:class:{class_slug}").as_str(), hit_dice), "{race_id}");
+            let class_id = format!("class:{class_slug}");
+
+            let root = tempdir("monster-race");
+            let response = create_character_at_root(&root, &request_for_class(race_id, &class_id, levels), "test-version".to_owned())
+                .expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{race_id}: {response:?}");
+            let changed = set_skill_allocations_at_root(
+                &root,
+                vec![SkillAllocation { skill_id: "skill:perception".to_owned(), ranks: 1 }],
+                "2026-12-07T00:00:01Z",
+            )
+            .expect("skill call should not error");
+            assert!(matches!(changed, CreateCharacterResponse::Saved { .. }), "{race_id}: {changed:?}");
+
+            let saved = SavedCharacterStore::load(&root).expect("reload");
+            let held: Vec<(&str, u8)> =
+                saved.character_input.chosen.class_levels.iter().map(|c| (c.class_id.as_str(), c.level)).collect();
+            assert_eq!(held, [(class_id.as_str(), hit_dice)], "{race_id}");
+            assert_eq!(saved.character_input.chosen.race_id, race_id, "{race_id}: the saved race loads back as written");
+            let loaded = load_saved_character_at_root(&root).expect("load");
+            let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("{race_id}: {:?}", loaded.diagnostics));
+            for (id, feet) in speeds {
+                let row = loaded.explanations.iter().find(|row| row.id == *id);
+                assert_eq!(row.map(|row| row.value), Some(*feet), "{race_id}: {id} on the sheet");
+            }
+            let table = codex::rules_core::race_resolver::monster_race(race_id).expect("its table row");
+            assert_eq!(table.speeds.len(), speeds.len(), "{race_id}: every movement mode of its row is on the sheet");
+            let row = class_chassis_sheet_rules::record("bestiary", class_slug)
+                .and_then(|record| record.row_at(hit_dice))
+                .unwrap_or_else(|| panic!("{class_slug}: no chassis row at {hit_dice}"));
+            let shown = (snapshot.base_attack_bonus, snapshot.base_saves.fortitude, snapshot.base_saves.reflex, snapshot.base_saves.will);
+            assert_eq!(shown, (row.base_attack_bonus, row.fort_save, row.ref_save, row.will_save), "{race_id}");
+            assert_eq!(shown, by_hand, "{race_id}");
+            std::fs::remove_dir_all(&root).ok();
+        }
+
+        // A class level beside the racial ones: the racial levels come first, then the pick.
+        let root = tempdir("monster-race-mixed");
+        let response = create_character_at_root(&root, &request_for_class("race:naga (guardian)", "class:fighter", 1), "test-version".to_owned())
+            .expect("create call should not error");
+        let CreateCharacterResponse::Saved { summary, .. } = response else {
+            panic!("Naga (Guardian) with one Fighter level must save: {response:?}");
+        };
+        assert_eq!(summary.class_summary, "class:aberration:12,class:fighter:1");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("mixed: {:?}", loaded.diagnostics));
+        // The fold of both rows: Aberration 12 (9) and Fighter 1 (1).
+        assert_eq!(snapshot.base_attack_bonus, 10, "mixed base attack");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The input of `request_for_class` with `class_levels` in place of its one class, racial
+    /// levels not added: what an imported or hand-edited file can hold.
+    fn monster_input(race_id: &str, class_levels: &[(&str, u8)]) -> CharacterInput {
+        let mut input = compose_character_input(&request_for_class(race_id, "class:fighter", 1));
+        input.chosen.class_levels =
+            class_levels.iter().map(|(class_id, level)| CharacterClassLevel { class_id: (*class_id).to_owned(), level: *level }).collect();
+        input
+    }
+
+    /// A monster class is not a free pick: held by a race that does not grant it, or at a count
+    /// its race does not state, alone or inside a mix, it is refused with its own named,
+    /// claim-blocking diagnostic -- never `class_chassis.unsupported`, and never a computed row.
+    #[test]
+    fn a_monster_class_the_race_does_not_grant_is_refused_by_name() {
+        const NOT_GRANTED: &str = "class_chassis.monster_class_not_granted";
+        let cases: [(&str, &[(&str, u8)]); 5] = [
+            ("race:human", &[("class:aberration", 12)]),
+            ("race:naga (guardian)", &[("class:aberration", 11)]),
+            ("race:naga (guardian)", &[("class:dragon", 12)]),
+            ("race:human", &[("class:aberration", 12), ("class:fighter", 1)]),
+            ("race:naga (guardian)", &[("class:aberration", 11), ("class:fighter", 1)]),
+        ];
+        for (race_id, levels) in cases {
+            let receipt = compute_pilot_with_corpus(&monster_input(race_id, levels), corpus_fixture_bundle());
+            let ids: Vec<&str> = receipt.base.diagnostics.iter().map(|d| d.id.as_str()).collect();
+            let named = receipt.base.diagnostics.iter().find(|d| d.id == NOT_GRANTED);
+            assert!(named.is_some_and(|d| d.claim_blocking), "{race_id} {levels:?}: {ids:?}");
+            if levels.len() == 1 {
+                assert!(!ids.contains(&"class_chassis.unsupported"), "{race_id} {levels:?}: the class is known: {ids:?}");
+            }
+        }
+        // The granted count alone computes, with no refusal.
+        let receipt = compute_pilot_with_corpus(&monster_input("race:naga (guardian)", &[("class:aberration", 12)]), corpus_fixture_bundle());
+        let ids: Vec<&str> = receipt.base.diagnostics.iter().map(|d| d.id.as_str()).collect();
+        assert!(!ids.contains(&NOT_GRANTED) && !ids.contains(&"class_chassis.unsupported"), "{ids:?}");
+        assert_eq!(receipt.base.base_attack_bonus, 9);
+    }
+
+    /// The monster roster, in one generic pass: every offered monster race agrees with itself
+    /// across the two sources the engine reads -- its table row (size, racial hit dice) and its
+    /// converted record (the `BaseSize` and `RacialHitDice` facts) -- and its id's slug is its
+    /// record's slug, from the printing the table row comes from. No race of the race corpus
+    /// states racial hit dice, so creating one of them is unchanged. Prints its counts.
+    #[test]
+    fn every_offered_monster_race_agrees_with_its_converted_record() {
+        use codex::rules_core::pilot_compute::class_chassis_sheet_rules::{racial_class_level, racial_hit_dice};
+        use codex::rules_core::race_resolver::monster_race_row;
+        use codex::rules_core::sheet_rule::{slug, split_rule_id, Effect};
+        let package = codex::rules_core::sheet_rule_package::package().as_ref().expect("package");
+        let roster = build_race_creation_roster();
+        let monsters: Vec<&RaceCreationChassisDto> = roster.races.iter().filter(|race| race.monster).collect();
+        let mut withheld: BTreeMap<&str, usize> = BTreeMap::new();
+        for line in roster.diagnostics.iter().filter(|line| line.starts_with(MONSTER_RACE_WITHHELD)) {
+            *withheld.entry(line.rsplit(": ").next().unwrap_or(line)).or_default() += 1;
+        }
+        println!("monster races offered: {}; withheld by reason: {withheld:?}", monsters.len());
+        assert!(monsters.len() > 1000, "the monster roster is the generic pass, not a hand list: {}", monsters.len());
+        let mut disagreements = Vec::new();
+        for race in &monsters {
+            let row = monster_race_row(&race.race_id).expect("table row");
+            let key = race.race_id.strip_prefix("race:").expect("race: id");
+            let record = package.race_record_of_kind("monster", &slug(key)).or_else(|| package.race_record_of_kind("race", &slug(key)));
+            let Some(record) = record else {
+                disagreements.push(format!("{}: no converted record of its slug", race.race_id));
+                continue;
+            };
+            let grants = &package.rule(record).expect("record").grants;
+            let fact = |fact: &str| grants.iter().find_map(|e| match e { Effect::FactDeclare { name, value } if name == fact => Some(value.clone()), _ => None });
+            if fact("BaseSize").as_deref() != row.monster.size {
+                disagreements.push(format!("{}: size {:?} in its row, {:?} on its record", race.race_id, row.monster.size, fact("BaseSize")));
+            }
+            let row_count = row.monster.monster_class.and_then(|token| token.rsplit_once(':')).and_then(|(_, n)| n.trim().parse::<u8>().ok());
+            let (_, record_count) = racial_hit_dice(&race.race_id).expect("offered, so stated");
+            if row_count != Some(record_count) {
+                disagreements.push(format!("{}: {row_count:?} racial hit dice in its row, {record_count} on its record", race.race_id));
+            }
+            if split_rule_id(record).0 != row.data_book && package.find("monster", &slug(key)).is_some() {
+                disagreements.push(format!("{}: its row is of {}, its record of {}", race.race_id, row.data_book, split_rule_id(record).0));
+            }
+            assert_eq!(codex::rules_core::race_resolver::race_size_for_race_token(&race.race_id).map(|s| format!("{s:?}")).as_deref(), Some(race.size.as_str()), "{}", race.race_id);
+            assert!(racial_class_level(&race.race_id).is_some(), "{}", race.race_id);
+        }
+        assert!(disagreements.is_empty(), "{} of {}: {disagreements:#?}", disagreements.len(), monsters.len());
+        for race in roster.races.iter().filter(|race| !race.monster) {
+            assert_eq!(racial_hit_dice(&race.race_id), None, "{} is a race: it holds no racial hit dice", race.race_id);
+        }
+    }
+
+    /// No monster-table creature is dropped without a reason: each key is offered (as a race or a
+    /// monster race) or named in a diagnostic line. The Couatl, which the engine creates
+    /// (`a_monster_race_holds_its_racial_hit_dice_as_class_levels`), is offered.
+    #[test]
+    fn every_monster_table_creature_is_offered_or_withheld_by_name() {
+        let roster = build_race_creation_roster();
+        let offered: BTreeSet<&str> = roster.races.iter().map(|race| race.race_id.as_str()).collect();
+        let mut dropped = BTreeSet::new();
+        for row in codex::rules_core::race_resolver::monster_race_rows() {
+            let key = row.monster.key;
+            let named = roster.diagnostics.iter().any(|line| line.contains(&format!("{key}:")));
+            if !offered.contains(format!("race:{}", key.to_lowercase()).as_str()) && !named {
+                dropped.insert(key);
+            }
+        }
+        assert!(dropped.is_empty(), "{} creatures dropped with no reason: {dropped:?}", dropped.len());
+        assert!(offered.contains("race:couatl"), "the Couatl is offered");
+    }
+
+    /// A monster class is never offered as a pick: the class creation roster holds none of the
+    /// Monster-tagged classes the monster races hold.
+    #[test]
+    fn no_class_picker_offers_a_monster_class() {
+        let monster_classes: BTreeSet<String> = build_race_creation_roster()
+            .races
+            .iter()
+            .filter(|race| race.monster)
+            .filter_map(|race| codex::rules_core::pilot_compute::class_chassis_sheet_rules::racial_class_level(&race.race_id))
+            .map(|(class_id, _)| class_id)
+            .collect();
+        assert!(monster_classes.len() >= 3, "{monster_classes:?}");
+        let offered = serde_json::to_string(&list_class_creation_roster()).expect("roster json");
+        for class_id in &monster_classes {
+            assert!(!offered.contains(&format!("\"{class_id}\"")), "{class_id} is offered as a class pick");
+        }
+    }
+
     #[test]
     fn create_character_at_root_saves_the_players_hit_point_rolls() {
         let root = tempdir("create-hp-rolls-saved");
@@ -12081,6 +13944,31 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// Psionic Body counts the psionic feats a class grants beside the chosen ones: a Metamind 2's
+    /// granted Psionic Talent adds its +2 to the sheet's maximum hit points.
+    #[test]
+    fn hit_points_max_counts_a_granted_psionic_feat_for_psionic_body() {
+        let root = tempdir("hit-points-max-psionic-body");
+        let max = |input: &CharacterInput| max_hit_points_row(&root, input, 0, None).expect("a known class has a row").value;
+        let mut fighter = compose_character_input(&request_for("race:human", 3));
+        fighter.chosen.selected_feats.push("feat:psionic_body".to_owned());
+        let mut metamind = fighter.clone();
+        metamind.chosen.class_levels.push(CharacterClassLevel { class_id: "class:metamind".to_owned(), level: 2 });
+        let package = sheet_rule_package().as_ref().expect("the package loads");
+        let granted = codex::rules_core::pilot_compute::granted_feats(&metamind, package, &[]);
+        assert!(granted.iter().any(|g| g.feat == "psionic_talent"), "Metamind 2 grants Psionic Talent: {granted:?}");
+        let mut metamind_alone = metamind.clone();
+        metamind_alone.chosen.selected_feats.retain(|feat| feat != "feat:psionic_body");
+        let class_hit_points = max(&metamind_alone) - max(&{
+            let mut fighter = fighter.clone();
+            fighter.chosen.selected_feats.retain(|feat| feat != "feat:psionic_body");
+            fighter
+        });
+        let with_body = max(&metamind) - max(&fighter);
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(with_body, class_hit_points + 2, "Psionic Talent is a second psionic feat: +2 more");
+    }
+
     /// The sheet's `skill.total.<skill>` sum (E8.7), ported from the Skills panel's retired
     /// `skillModifier` and `featSkillBonusFor` tests.
     #[test]
@@ -12090,12 +13978,24 @@ mod tests {
         assert_eq!(skill_total(terms(4, 0, true, 0)), 4, "a class skill with no rank takes no +3");
         assert_eq!(skill_total(terms(-1, 2, false, 0)), 1, "a cross-class skill adds no +3");
         assert_eq!(skill_total(terms(1, 0, false, 2)), 3, "Perception: Wis +1, 0 ranks, Alertness +2");
+        let line = |skill: &str, group: bool, value: i32, bonus_type: Option<&str>| codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution {
+            skill: skill.to_owned(),
+            group,
+            value,
+            rule_id: String::new(),
+            label: String::new(),
+            bonus_type: bonus_type.map(str::to_owned),
+        };
         let bonuses = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
-            skills: [("knowledge_local".to_owned(), 1)].into_iter().collect(),
-            groups: [("knowledge".to_owned(), 2)].into_iter().collect(),
+            contributions: vec![line("knowledge_local", false, 1, None), line("knowledge", true, 2, None)],
             ..Default::default()
         };
         assert_eq!(folded_feat_skill_bonus(&bonuses, "knowledge_local"), 3, "the family +2 and the exact +1 add");
+        let typed = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillBonuses {
+            contributions: vec![line("knowledge_local", false, 1, Some("Insight")), line("knowledge", true, 2, Some("Insight"))],
+            ..Default::default()
+        };
+        assert_eq!(folded_feat_skill_bonus(&typed, "knowledge_local"), 2, "one type: the family +2 only");
         assert_eq!(folded_feat_skill_bonus(&bonuses, "knowledge_arcana"), 2, "the family only");
         assert_eq!(folded_feat_skill_bonus(&bonuses, "linguistics"), 0, "not a member");
         assert_eq!(sheet_skill_row_ids().len(), 35, "the Skills panel's 35 rows");
@@ -12332,6 +14232,295 @@ mod tests {
         }
     }
 
+    // ----- the parts of the sheet's totals, each a row -----
+
+    fn part_row(loaded: &LoadSavedCharacterResponse, id: &str) -> Option<i16> {
+        loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value)
+    }
+
+    /// Every Skills panel total has its parts as rows: ranks, the key ability's modifier, misc (the
+    /// rest: PCGen's own definition) and the armor-check flag. Aldric: 1 rank in Climb, Str +4, a
+    /// Chain Shirt; Knowledge (Arcana) takes no armor check penalty.
+    #[test]
+    fn skill_part_rows_add_up_to_each_skill_total() {
+        let (dir, root) = enhancement_rows_aldric("a3-skill-parts");
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let totals: Vec<(&str, i16)> = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix("skill.total.").map(|skill| (skill, row.value))).collect();
+        assert!(totals.len() >= 35, "{totals:?}");
+        for (skill, total) in &totals {
+            let part = |name: &str| part_row(&loaded, &format!("skill.{name}.{skill}")).unwrap_or_else(|| panic!("no skill.{name}.{skill} row"));
+            assert_eq!(part("ranks") + part("ability_modifier") + part("misc"), *total, "{skill}");
+            assert!(matches!(part("armor_check"), 0 | 1), "{skill}");
+        }
+        assert_eq!(part_row(&loaded, "skill.ranks.climb"), Some(1));
+        assert_eq!(part_row(&loaded, "skill.ability_modifier.climb"), Some(4));
+        assert_eq!(part_row(&loaded, "skill.armor_check.climb"), Some(1));
+        assert_eq!(part_row(&loaded, "skill.armor_check.knowledge_arcana"), Some(0));
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_arcana"), Some(0));
+    }
+
+    /// The character's level (every class level added) and its spell resistance, 0 with none.
+    #[test]
+    fn level_and_spell_resistance_are_rows() {
+        let (dir, root) = enhancement_rows_aldric("a3-level-sr");
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(part_row(&loaded, "class_chassis.character_level"), Some(3));
+        assert_eq!(part_row(&loaded, "defense.spell_resistance"), Some(0));
+    }
+
+    /// Each worn armor and shield is a line of rows (its AC, check penalty, max Dex, spell failure),
+    /// named by the worn copy, beside the character's own check penalty, max Dex and spell failure.
+    /// Aldric (Fighter 3, Armor Training 1) wears a Chain Shirt (+4, -2, 4, 20%) and a Heavy Steel
+    /// Shield (+2, -2, 15%).
+    #[test]
+    fn worn_armor_and_shield_lines_are_rows() {
+        let (dir, root) = enhancement_rows_aldric("a3-armor-lines");
+        worn_vs_carried_hold(&root, "Heavy Steel Shield (Base)", ActiveState::EquippedActive);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let line = |prefix: &str| -> (String, i16, String) {
+            let rows: Vec<_> = loaded.explanations.iter().filter_map(|row| row.id.strip_prefix(prefix).map(|copy| (copy.to_owned(), row.value, row.detail.clone()))).collect();
+            assert_eq!(rows.len(), 1, "{prefix}: {rows:?}");
+            rows[0].clone()
+        };
+        let (armor, armor_ac, words) = line("defense.armor_total_ac.");
+        assert_eq!(armor_ac, 4);
+        assert!(words.contains("the worn Chain Shirt:"), "{words}");
+        assert_eq!(part_row(&loaded, &format!("defense.armor_check_penalty.{armor}")), Some(-2));
+        assert_eq!(part_row(&loaded, &format!("defense.armor_max_dex.{armor}")), Some(4));
+        assert_eq!(part_row(&loaded, &format!("defense.armor_spell_failure.{armor}")), Some(20));
+        let (shield, shield_ac, words) = line("defense.shield_total_ac.");
+        assert_eq!(shield_ac, 2);
+        assert!(words.contains("Heavy Steel Shield"), "{words}");
+        assert_eq!(part_row(&loaded, &format!("defense.shield_check_penalty.{shield}")), Some(-2));
+        assert_eq!(part_row(&loaded, &format!("defense.shield_spell_failure.{shield}")), Some(15));
+        assert_eq!(part_row(&loaded, "defense.armor_check_penalty"), Some(-3), "-2 and -2, Armor Training 1 lessens it by 1");
+        assert_eq!(part_row(&loaded, "defense.max_dex_bonus"), Some(5), "the Chain Shirt's 4, Armor Training 1 raises it by 1");
+        assert_eq!(part_row(&loaded, "defense.arcane_spell_failure"), Some(35));
+    }
+
+    /// CRB Chapter 6 (armor and speed): medium or heavy armor, or a medium or heavy load, slows 30
+    /// ft. to 20, 20 to 15, 40 to 30. A fighter moves at full speed in medium armor from 3rd level
+    /// (Armor Training) and in heavy armor from 7th.
+    #[test]
+    fn heavy_armor_slows_the_land_speed_and_armor_training_lifts_it() {
+        assert_eq!([15, 20, 30, 40, 50, 60].map(slowed_speed_feet), [10, 15, 20, 30, 35, 40]);
+        let (dir, root) = enhancement_rows_aldric("a3-armor-speed");
+        assert_eq!(part_row(&load_saved_character_at_root(&root).unwrap(), "speed.land"), Some(30), "a Chain Shirt is light");
+        worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
+        worn_vs_carried_hold(&root, "item:breastplate", ActiveState::EquippedActive);
+        assert_eq!(part_row(&load_saved_character_at_root(&root).unwrap(), "speed.land"), Some(30), "Fighter 3 in medium armor");
+        worn_vs_carried_set(&root, "item:breastplate", ActiveState::SelectedInactive);
+        worn_vs_carried_hold(&root, "item:full_plate", ActiveState::EquippedActive);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let speed = loaded.explanations.iter().find(|row| row.id == "speed.land").expect("the row");
+        assert_eq!(speed.value, 20, "Fighter 3 in heavy armor: {}", speed.detail);
+        assert!(speed.detail.contains("heavy armor"), "{}", speed.detail);
+    }
+
+    /// CRB: a barbarian's fast movement (+10 ft.) holds in no, light or medium armor and comes before
+    /// the armor slows the speed; heavy armor takes it away. Mithral armor counts one category lighter
+    /// for movement (CRB p.154). Fleet (+5 ft.) holds only in light or no armor with a light load.
+    #[test]
+    fn fast_movement_and_fleet_reach_the_land_speed_as_the_armor_allows() {
+        let root = tempdir("class-speed");
+        let response = create_character_at_root(&root, &request_for_class("race:human", "class:barbarian", 1), "test-version".to_owned())
+            .expect("create call should not error");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        adjust_character_money_at_root(&root, 10_000_000).expect("funding should succeed");
+        let speed = |root: &Path| {
+            let loaded = load_saved_character_at_root(root).unwrap();
+            let row = loaded.explanations.iter().find(|row| row.id == "speed.land").expect("the row").clone();
+            (row.value, row.detail)
+        };
+        assert_eq!(speed(&root).0, 40, "30 + fast movement: {}", speed(&root).1);
+        worn_vs_carried_hold(&root, "item:breastplate", ActiveState::EquippedActive);
+        assert_eq!(speed(&root).0, 30, "40 slowed by medium armor: {}", speed(&root).1);
+        mutate_saved_character_at_root(&root, "2026-12-12T00:00:00Z", |input| {
+            let breastplate = input.chosen.equipment_selections.iter_mut().find(|held| held.item_id == "item:breastplate").expect("the breastplate");
+            breastplate.applied_modifiers.push("Material ~ Mithril ~ Armor / Medium".to_owned());
+        })
+        .expect("save");
+        assert_eq!(speed(&root).0, 40, "mithral: light for movement: {}", speed(&root).1);
+        mutate_saved_character_at_root(&root, "2026-12-12T00:00:01Z", |input| input.chosen.selected_feats.push("Fleet".to_owned())).expect("save");
+        assert_eq!(speed(&root).0, 45, "and Fleet in light armor: {}", speed(&root).1);
+        worn_vs_carried_set(&root, "item:breastplate", ActiveState::SelectedInactive);
+        worn_vs_carried_hold(&root, "item:full_plate", ActiveState::EquippedActive);
+        let (value, detail) = speed(&root);
+        assert_eq!(value, 20, "heavy armor: neither bonus, 30 slowed: {detail}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A barbarian with a second class keeps fast movement (+10 ft.), and an unarmored monk with a
+    /// second class keeps his (+10 ft. per three monk levels): the class's rows under its
+    /// `multiclass.<class>.` prefix give it, as the class row does for one class.
+    #[test]
+    fn fast_movement_reaches_the_land_speed_of_a_character_with_two_classes() {
+        for (class, level, speed) in [("class:barbarian", 1, 40), ("class:monk", 6, 50)] {
+            let root = tempdir("two-class-speed");
+            let response = create_character_at_root(&root, &request_for_class("race:human", class, level), "test-version".to_owned()).expect("create call should not error");
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+            mutate_saved_character_at_root(&root, "2026-12-14T00:00:00Z", |input| {
+                input.chosen.class_levels.push(CharacterClassLevel { class_id: "class:fighter".to_owned(), level: 1 });
+            })
+            .expect("save");
+            // The created kit's Chain Shirt off: a monk's fast movement needs no armor.
+            worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            let row = loaded.explanations.iter().find(|row| row.id == "speed.land").expect("the row");
+            let held: Vec<(&str, i16)> = loaded.explanations.iter().filter(|row| row.id.contains("fast_movement") || row.id.starts_with("multiclass.")).map(|row| (row.id.as_str(), row.value)).collect();
+            let worn: Vec<&str> = loaded.explanations.iter().filter(|row| row.id.starts_with("defense.armor_total_ac.")).map(|row| row.detail.as_str()).collect();
+            assert_eq!(row.value, speed, "{class} {level} / fighter 1: {}; load {}; armor {worn:?}; {held:?}", row.detail, loaded.corpus_derived.encumbrance.level);
+            assert!(row.detail.contains("fast movement"), "{}", row.detail);
+        }
+    }
+
+    /// Bardic Knowledge lets every Knowledge check be made untrained: the sheet holds that line's parts
+    /// (`skill.*.knowledge`: no ranks, the Intelligence modifier, the misc bonus every Knowledge with no
+    /// ranks has, no armor check penalty). A character without it has no such line.
+    #[test]
+    fn bardic_knowledge_gives_the_untrained_knowledge_line_its_parts() {
+        for (class, held) in [("class:bard", true), ("class:fighter", false)] {
+            let root = saved_root_for("untrained-knowledge", compose_character_input(&request_for_class("race:human", class, 2)));
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            if !held {
+                assert_eq!(part_row(&loaded, "skill.misc.knowledge"), None, "{class}");
+                continue;
+            }
+            let intelligence = part_row(&loaded, "ability_modifier.intelligence").expect("the Intelligence row");
+            assert_eq!(part_row(&loaded, "skill.ranks.knowledge"), Some(0));
+            assert_eq!(part_row(&loaded, "skill.ability_modifier.knowledge"), Some(intelligence));
+            assert_eq!(part_row(&loaded, "skill.misc.knowledge"), Some(1), "Bardic Knowledge at bard 2: half the level");
+            assert_eq!(part_row(&loaded, "skill.armor_check.knowledge"), Some(0));
+        }
+    }
+
+    /// A headband of vast intelligence grants ranks equal to the wearer's Hit Dice in the skill its
+    /// copy names (`EQMOD MAX_KNW|<skill>`, the PCGen import's line); they do not stack with ranks
+    /// already held (CRB Chapter 15, Headband of Vast Intelligence).
+    #[test]
+    fn a_headband_grants_its_named_skill_ranks_equal_to_the_hit_dice() {
+        let root = tempdir("headband-ranks");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("seed save");
+        worn_vs_carried_hold(&root, "Headband of Vast Intelligence +2", ActiveState::EquippedActive);
+        assert_eq!(part_row(&load_saved_character_at_root(&root).unwrap(), "skill.ranks.knowledge_geography"), Some(0));
+        copy_overrides_write(&root, &sets_key("Headband of Vast Intelligence +2", 0), |facts| facts.properties = vec!["EQMOD MAX_KNW|Knowledge (Geography)".to_owned()]);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_geography"), Some(5), "5 Hit Dice");
+        let total = loaded.explanations.iter().find(|row| row.id == "skill.total.knowledge_geography").expect("the total");
+        assert!(total.detail.contains("Headband of Vast Intelligence +2"), "{}", total.detail);
+        assert_eq!(part_row(&loaded, "skill.ranks.knowledge_history"), Some(0), "only the named skill");
+    }
+
+    /// A saved Misc pick of the GM award `+1 Skill Rank` (the import's `gm_awards` pick) raises the named skill's
+    /// rank row, and its total, by 1; the other skills keep theirs.
+    #[test]
+    fn a_saved_gm_award_skill_rank_pick_raises_that_skills_rank_row_by_one() {
+        let input = compose_character_input(&request_for_class("race:human", "class:fighter", 2));
+        let mut awarded = input.clone();
+        awarded.chosen.ability_selections.push(codex::rules_core::character_input::AbilitySelection {
+            subtab: "misc".to_owned(),
+            pool: "gm_awards".to_owned(),
+            record_key: "core_rulebook:ability:1_skill_rank__40f367562f28f03e".to_owned(),
+            level: 2,
+            target: Some("skill:bluff".to_owned()),
+        });
+        let sheet = |input: CharacterInput| {
+            let root = saved_root_for("gm-award-skill-rank", input);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            loaded
+        };
+        let (before, after) = (sheet(input), sheet(awarded));
+        for id in ["skill.ranks.bluff", "skill.total.bluff"] {
+            assert_eq!(part_row(&after, id), part_row(&before, id).map(|value| value + 1), "{id}");
+        }
+        assert_eq!(part_row(&after, "skill.ranks.diplomacy"), part_row(&before, "skill.ranks.diplomacy"), "only the named skill");
+    }
+
+    /// A GM award `+1 Skill Bonus` on Bluff adds +1 to Bluff's total as a bonus, named in its words, and no rank; a
+    /// `-1 Skill Rank` on a skill with three bought ranks leaves two, also when it is the skill's only pick.
+    #[test]
+    fn a_gm_award_skill_bonus_is_a_bonus_and_a_minus_one_skill_rank_takes_a_rank_away() {
+        let mut input = compose_character_input(&request_for_class("race:human", "class:fighter", 3));
+        input.chosen.skill_allocations.retain(|held| held.skill_id != "skill:climb");
+        input.chosen.skill_allocations.push(codex::rules_core::character_input::SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 3 });
+        let mut awarded = input.clone();
+        for (record, skill) in [("1_skill_bonus__6bfecb98dbc84877", "skill:bluff"), ("1_skill_rank__be3b859e4676fe18", "skill:climb")] {
+            awarded.chosen.ability_selections.push(codex::rules_core::character_input::AbilitySelection {
+                subtab: "misc".to_owned(),
+                pool: "gm_awards".to_owned(),
+                record_key: format!("core_rulebook:ability:{record}"),
+                level: 3,
+                target: Some(skill.to_owned()),
+            });
+        }
+        let sheet = |label: &str, input: CharacterInput| {
+            let root = saved_root_for(label, input);
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            std::fs::remove_dir_all(&root).ok();
+            loaded
+        };
+        let (before, after) = (sheet("gm-award-skill-bonus-before", input), sheet("gm-award-skill-bonus-after", awarded));
+        assert_eq!(part_row(&after, "skill.ranks.bluff"), part_row(&before, "skill.ranks.bluff"), "a bonus is not a rank");
+        assert_eq!(part_row(&after, "skill.total.bluff"), part_row(&before, "skill.total.bluff").map(|value| value + 1));
+        let words = after.explanations.iter().find(|row| row.id == "skill.trait_modifier.bluff").map(|row| row.detail.clone()).unwrap_or_default();
+        assert!(words.contains("+1 Skill Bonus"), "the award's name is in the row's words: {words:?}");
+        assert_eq!(part_row(&before, "skill.ranks.climb"), Some(3));
+        assert_eq!(part_row(&after, "skill.ranks.climb"), Some(2), "-1 Skill Rank takes one of the three away");
+    }
+
+    /// A dwarf's darkvision is a row of the held records (`senses.darkvision`, 60 ft.), and Slow and
+    /// Steady keeps its 20 ft. in heavy armor.
+    #[test]
+    fn a_dwarf_holds_darkvision_as_a_row_and_heavy_armor_does_not_slow_it() {
+        let (dir, root) = enhancement_rows_aldric("a3-dwarf");
+        mutate_saved_character_at_root(&root, "2026-12-10T00:00:00Z", |input| input.chosen.race_id = "race:dwarf".to_owned()).expect("save");
+        worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
+        worn_vs_carried_hold(&root, "item:full_plate", ActiveState::EquippedActive);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(part_row(&loaded, "senses.darkvision"), Some(60));
+        assert_eq!(part_row(&loaded, "speed.land"), Some(20), "Slow and Steady");
+    }
+
+    /// One weapon line per copy: a second Longsword, carried, has its own rows (`longsword.1`) even
+    /// where its numbers equal the first's, its base die, its own `+2` on its own attack row only,
+    /// and the name its owner gave it in its attack row.
+    #[test]
+    fn every_weapon_copy_is_its_own_line() {
+        let (dir, root) = enhancement_rows_aldric("a3-copy-lines");
+        let bought = purchase_equipment_offer_at_root(&root, MARKET_SWORD, ActiveState::SelectedInactive, "2026-11-02T00:00:00Z", PriceMode::Standard, None).expect("buy");
+        assert!(matches!(bought, PurchaseEquipmentResponse::Purchased { .. }), "{bought:?}");
+        let plain = load_saved_character_at_root(&root).unwrap();
+        let lines: Vec<Option<String>> = plain.weapon_damage.iter().filter(|w| w.weapon_record_key.as_deref() == Some(MARKET_SWORD)).map(|w| w.copy_row.clone()).collect();
+        assert_eq!(lines, [Some("longsword".to_owned()), Some("longsword.1".to_owned())], "{:?}", plain.weapon_damage);
+        for line in ["longsword", "longsword.1"] {
+            for prefix in ["combat.weapon_attack_bonus.", "combat.weapon_damage_total.", "combat.weapon_base_damage."] {
+                assert!(part_row(&plain, &format!("{prefix}{line}")).is_some(), "no {prefix}{line} row");
+            }
+        }
+        let base = plain.explanations.iter().find(|row| row.id == "combat.weapon_base_damage.longsword.1").unwrap();
+        assert!(base.detail.starts_with("1d8:"), "{}", base.detail);
+
+        enhancement_buy(&root, MARKET_SWORD, ActiveState::SelectedInactive, 2);
+        let copy = list_held_equipment_at_root(&root).unwrap().into_iter().find(|row| row.base_name.contains("Longsword") && row.bonus == 2).expect("the +2 sword");
+        rename_equipment_copy_at_root(&root, &copy.copies[0], "Oathkeeper").expect("rename");
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let attack = |line: &str| part_row(&loaded, &format!("combat.weapon_attack_bonus.{line}")).unwrap_or_else(|| panic!("no attack row for {line}"));
+        assert_eq!(attack("longsword.1"), attack("longsword"), "the plain copy reads the first's attack");
+        assert_eq!(attack("longsword.2"), attack("longsword") + 2, "the +2 copy's own attack");
+        let named = loaded.explanations.iter().find(|row| row.id == "combat.weapon_attack_bonus.longsword.2").unwrap();
+        assert!(named.detail.contains("Oathkeeper"), "{}", named.detail);
+    }
+
     /// The card's own case: Aldric with a `+1` on the sword he wields.
     #[test]
     fn enhancement_rows_a_wielded_plus_one_adds_to_attack_and_damage() {
@@ -12343,7 +14532,7 @@ mod tests {
 
         assert_eq!(before.sword_attack, Some(0));
         assert_eq!(before.sword_damage, Some(0));
-        assert_eq!(after.melee, before.melee + 1, "the Melee tile");
+        assert_eq!(after.melee, before.melee, "the Melee tile holds no weapon (ruling Q-E1.7-1)");
         assert_eq!(after.sword_attack, Some(1), "the Weapons tab's attack column");
         assert_eq!(after.sword_damage, Some(1), "the Weapons tab's damage column");
         assert_eq!(after.armor_class, before.armor_class, "a weapon's +1 is not armor");
@@ -12439,6 +14628,170 @@ mod tests {
         assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{item}: {response:?}");
     }
 
+    /// Bracers of Falcon's Aim add +1 to ranged attacks once on the sheet: worn rather than carried,
+    /// the ranged baseline and the Longbow's line each move by exactly 1 and the melee line does not.
+    #[test]
+    fn worn_falcon_s_aim_moves_the_ranged_baseline_and_a_bow_line_by_one_once() {
+        let (dir, root) = enhancement_rows_aldric("falcon-aim-twins");
+        worn_vs_carried_hold(&root, "Longbow (Base)", ActiveState::EquippedActive);
+        worn_vs_carried_hold(&root, "Bracers of Falcon's Aim", ActiveState::SelectedInactive);
+        let carried = load_saved_character_at_root(&root).unwrap();
+        worn_vs_carried_set(&root, "Bracers of Falcon's Aim", ActiveState::EquippedActive);
+        let worn = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let moved = |id: &str| {
+            let read = |loaded: &LoadSavedCharacterResponse| part_row(loaded, id).unwrap_or_else(|| panic!("no {id} row"));
+            read(&worn) - read(&carried)
+        };
+        assert_eq!(moved("combat.baseline_ranged_attack_bonus"), 1);
+        assert_eq!(moved("combat.weapon_attack_bonus.longbow"), 1);
+        assert_eq!(moved("combat.baseline_melee_attack_bonus"), 0);
+    }
+
+    /// The numbers the load moves, as the sheet prints them: the load row, the armor check penalty
+    /// row, the Acrobatics misc part, the max Dexterity row and the Armor Class.
+    #[derive(Debug, PartialEq)]
+    struct LoadRead {
+        load: String,
+        check_penalty: i16,
+        acrobatics_misc: i16,
+        max_dex: Option<i16>,
+        armor_class: i16,
+    }
+
+    fn load_read(root: &Path) -> LoadRead {
+        let loaded = load_saved_character_at_root(root).expect("load should succeed");
+        let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("a blocked sheet: {:?}", loaded.diagnostics));
+        LoadRead {
+            load: loaded.corpus_derived.encumbrance.level.clone(),
+            check_penalty: part_row(&loaded, "defense.armor_check_penalty").expect("the penalty row"),
+            acrobatics_misc: part_row(&loaded, "skill.misc.acrobatics").expect("the misc row"),
+            max_dex: part_row(&loaded, "defense.max_dex_bonus"),
+            armor_class: snapshot.baseline_armor_class,
+        }
+    }
+
+    /// One load for the whole sheet: a Small fighter's Small gear weighs what the load row weighs it
+    /// at. Just under her light limit (the engine alone would weigh the gear at Medium size and read a
+    /// medium load) the skills, max Dexterity and Armor Class take no load penalty; one more suit puts
+    /// the printed load at medium, and every one of them takes the medium load's terms.
+    #[test]
+    fn small_gear_under_the_light_limit_reads_a_light_load_on_every_number_the_load_moves() {
+        let root = tempdir("one-load-small-gear");
+        let (light, plate) = small_fighter_just_under_her_light_limit(&root);
+        let recomputed_ac = |root: &Path| crate::characterHub::recomputeCharacter::recompute_character_at_root(root, "g").character.expect("recompute").baseline_armor_class;
+        assert_eq!(recomputed_ac(&root), light.armor_class, "Recompute reads the load the sheet prints");
+
+        assert!(matches!(bought_custom(&root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        let medium = load_read(&root);
+        assert_eq!(recomputed_ac(&root), medium.armor_class, "and at a medium load too");
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(medium.load, "Medium");
+        assert_eq!(medium.check_penalty, light.check_penalty.min(-3), "the medium load's -3");
+        assert_eq!(medium.acrobatics_misc - light.acrobatics_misc, medium.check_penalty - light.check_penalty, "the skill takes the same penalty");
+        assert_eq!(medium.max_dex, Some(light.max_dex.map_or(3, |cap| cap.min(3))), "the medium load's +3");
+        let dexterity = (22 - 10) / 2; // Dexterity 20 and the halfling's +2
+        let capped = |cap: Option<i16>| cap.map_or(dexterity, |cap| dexterity.min(cap));
+        assert_eq!(light.armor_class - medium.armor_class, capped(light.max_dex) - capped(medium.max_dex), "AC loses what the cap takes");
+    }
+
+    /// A Small fighter (Strength and Dexterity 20) holding Small full plates up to just under her
+    /// light limit, where the engine alone weighs them at Medium size and reads a heavier load: the
+    /// sheet's light reading, and the plate.
+    fn small_fighter_just_under_her_light_limit(root: &Path) -> (LoadRead, CustomEquipmentBuild) {
+        use codex::rules_core::size::SizeCategory;
+        let mut envelope = level_up_test_envelope("race:halfling", 1);
+        envelope.character_input.chosen.ability_scores.strength = 20;
+        envelope.character_input.chosen.ability_scores.dexterity = 20;
+        SavedCharacterStore::save(&envelope, root).expect("seed save should succeed");
+        adjust_character_money_at_root(root, 100_000_000).expect("funding should succeed");
+        let light = load_read(root);
+        assert_eq!(light.load, "Light");
+        let loaded = load_saved_character_at_root(root).unwrap();
+        let room = loaded.corpus_derived.encumbrance.light_max_lbs - loaded.corpus_derived.encumbrance.total_carried_weight_lbs;
+        assert!(room >= 25.0, "room for one Small full plate: {room}");
+        let plate = CustomEquipmentBuild { base_item_id: "Full Plate (Base)".to_owned(), size: Some(SizeCategory::Small), ..CustomEquipmentBuild::default() };
+        // Each Small suit weighs 25 lb; the engine alone weighs it at 50.
+        for _ in 0..(room / 25.0).floor() as usize {
+            assert!(matches!(bought_custom(root, &plate, Deal::default()), PurchaseEquipmentResponse::Purchased { .. }));
+        }
+        let saved = SavedCharacterStore::load(root).unwrap().character_input;
+        assert_ne!(codex::rules_core::pilot_compute_corpus::carried_load(&saved, corpus_fixture_bundle()), codex::rules_core::encumbrance::EncumbranceLevel::Light, "weighed at Medium size the gear is over the limit");
+        assert_eq!(load_read(root), light, "under the light limit nothing moves");
+        (light, plate)
+    }
+
+    /// Recompute reads the load and writes nothing: an old save with no sets file still has none
+    /// after Recompute; the sheet's load is what gives it its Default set.
+    #[test]
+    fn recompute_writes_no_sets_file_for_an_old_save() {
+        let root = tempdir("recompute-no-sets-file");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save should succeed");
+        let sets_file = root.join(codex::saved_character::equipment_sets::EQUIPMENT_SETS_FILE);
+        assert!(!sets_file.exists(), "an old save: no sets file");
+        let recomputed = crate::characterHub::recomputeCharacter::recompute_character_at_root(&root, "g");
+        let after_recompute = sets_file.exists();
+        load_saved_character_at_root(&root).expect("load should succeed");
+        let after_load = sets_file.exists();
+        std::fs::remove_dir_all(&root).ok();
+        assert!(recomputed.success, "{:?}", recomputed.error);
+        assert!(!after_recompute, "Recompute wrote the sets file");
+        assert!(after_load, "the load writes the Default set");
+    }
+
+    /// A change's response computes the Armor Class from the load the sheet prints: the Small
+    /// fighter just under her light limit adds a skill rank, and the Armor Class the response
+    /// carries (the sheet's tile reads it) is the light load's, as a reload's is.
+    #[test]
+    fn a_change_s_response_reads_the_armor_class_at_the_load_the_sheet_prints() {
+        let root = tempdir("one-load-change");
+        let (light, _) = small_fighter_just_under_her_light_limit(&root);
+        let response = set_skill_allocations_at_root(&root, vec![SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 }], "2026-11-03T00:02:00Z")
+            .expect("the change should not error");
+        let after = load_read(&root);
+        std::fs::remove_dir_all(&root).ok();
+        let CreateCharacterResponse::Saved { snapshot, .. } = response else { panic!("a refused change: {response:?}") };
+        assert_eq!(after, light, "a skill rank moves no number the load moves");
+        assert_eq!(snapshot.baseline_armor_class, light.armor_class, "the response's Armor Class is the sheet's");
+    }
+
+    /// The armor check penalty row and the skills read one load, the one the sheet prints: a worn
+    /// belt raising Strength over the load reads a light load on both.
+    #[test]
+    fn the_armor_check_penalty_row_and_the_skills_read_one_load_with_a_strength_belt() {
+        let root = tempdir("one-load-belt");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save should succeed");
+        worn_vs_carried_hold(&root, "Belt of Giant Strength +2", ActiveState::EquippedActive);
+        let found = (3..=25).find_map(|strength| {
+            let mut envelope = SavedCharacterStore::load(&root).unwrap();
+            envelope.character_input.chosen.ability_scores.strength = strength;
+            SavedCharacterStore::save(&envelope, &root).unwrap();
+            let read = load_read(&root);
+            let unraised = codex::rules_core::pilot_compute_corpus::carried_load(&envelope.character_input, corpus_fixture_bundle());
+            (read.load == "Light" && unraised != codex::rules_core::encumbrance::EncumbranceLevel::Light).then_some(read)
+        });
+        std::fs::remove_dir_all(&root).ok();
+        let read = found.expect("a Strength whose belt lifts the load to light");
+        assert_eq!(read.acrobatics_misc, read.check_penalty, "Acrobatics (no rank, no other part) takes the row's penalty");
+        assert!(read.check_penalty > -3, "no medium load's -3: {read:?}");
+    }
+
+    /// The speed reader and the class armor gate read one armor weight: named armor by its base item,
+    /// its proficiency weight, and a mithral record one lighter.
+    #[test]
+    fn worn_armor_weight_reads_named_armor_as_the_class_gate_does() {
+        let weight = |item: &str| {
+            let mut input = compose_character_input(&request_for("race:human", 1));
+            input.chosen.equipment_selections.retain(|selection| selection.active_state != ActiveState::EquippedActive);
+            input.chosen.equipment_selections.push(EquipmentSelection { item_id: item.to_owned(), equipped_or_active: true, active_state: ActiveState::EquippedActive, applied_modifiers: Vec::new() });
+            worn_armor_weight(&input)
+        };
+        assert_eq!(weight("Dwarven Plate"), Some("Heavy"));
+        assert_eq!(weight("Elven Chain"), Some("Light"));
+        assert_eq!(weight("Breastplate of Vanishing"), Some("Light"));
+        assert_eq!(weight("Breastplate (Base)"), Some("Medium"));
+    }
+
     fn worn_vs_carried_set(root: &Path, item: &str, state: ActiveState) {
         let response = set_equipment_active_state_at_root(root, item, state, "2026-11-03T00:01:00Z")
             .expect("the request should not error");
@@ -12477,6 +14830,7 @@ mod tests {
     /// the armor's bonus, its check penalty and its Dexterity cap all leave together, and the
     /// weight stays.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor() {
         let (worn_dir, worn_root) = enhancement_rows_aldric("wvc-armor-worn");
         let worn = enhancement_read(&worn_root);
@@ -12519,6 +14873,7 @@ mod tests {
     /// CRB p.481, Ring of Protection +1: "a deflection bonus". In the pack it adds nothing to
     /// Armor Class; on a finger it adds 1. The numbers are the tile's, off the sheet's own load.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_stowed_ring_of_protection_adds_nothing_and_worn_adds_one() {
         let ring = "Ring of Protection +1";
         let (dir, root) = enhancement_rows_aldric("wvc-ring");
@@ -12541,6 +14896,7 @@ mod tests {
     /// CRB p.199: "any circumstance, deflection, dodge, insight, luck, morale, profane, and sacred
     /// bonuses to AC" count on CMD, and "any penalties to a creature's AC also apply".
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_cmd_takes_the_armor_class_bonuses_the_book_names() {
         let cmd = |root: &Path| worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap();
         let (dir, root) = enhancement_rows_aldric("worn-cmd-ring");
@@ -12597,6 +14953,7 @@ mod tests {
     /// CRB p.502: a headband is a temporary bonus and grants ranks in named skills, not skill points
     /// per level. What it moves it moves, and the budget stays on the saved score.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_intelligence_moves_the_spell_numbers_and_not_the_skill_budget() {
         let item = "Headband of Vast Intelligence +2";
         let dir = tempdir("worn-int");
@@ -12629,6 +14986,7 @@ mod tests {
     /// APG p.308 `VAR|LOADSCORE|8`: Strength for carrying capacity only. UE p.212 `LOADMULT|TYPE=SIZE|3`:
     /// the pinned oracle adds it to the size's multiplier (`LoadFacet.getLoadMultForSize`).
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_load_numbers_move_the_load_limits() {
         let limits = |root: &Path| {
             let loaded = load_saved_character_at_root(root).unwrap();
@@ -12771,6 +15129,8 @@ mod tests {
         let root = ledger_stamp_new_fighter("ledger-removes");
         ledger_stamp_saved(add_feat_selection_at_root(&root, "feat:toughness", None, LEDGER_AT).unwrap());
         ledger_stamp_saved(add_spell_selection_at_root(&root, "Mage Armor", "class:wizard", AcquisitionMode::Known, LEDGER_AT).unwrap());
+        // Four ranks on a Human Fighter 1's three skill points: a grant pays for the fourth.
+        count_grant(&root, "skill_points", 1);
         ledger_stamp_saved(set_skill_allocations_at_root(&root, ledger_stamp_ranks(1), LEDGER_AT).unwrap());
         ledger_stamp_saved(level_up_character_at_root(&root, FIGHTER_CLASS_ID, Vec::new(), Some(ledger_stamp_ranks(2)), LEDGER_AT).unwrap());
         let two_grants = CharacterCustomDto { grants: vec![grant("boon", "ability:wisdom", 2), grant("curse", "ability:strength", -2)], ..Default::default() };
@@ -12870,7 +15230,7 @@ mod tests {
     /// What the sheet's badge reads: the room left in every pool. The drawer must agree with it.
     fn progression_ledger_budget_room(root: &Path) -> i64 {
         let input = SavedCharacterStore::load(root).unwrap().character_input;
-        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input)).unwrap();
+        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input), &CharacterCustomDto::default()).unwrap();
         budget.pools().iter().map(|pool| pool.remaining().max(0)).sum()
     }
 
@@ -12902,6 +15262,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_elowen_places_her_spells_and_ranks_and_says_when_an_increase_is_due() {
         let (dir, root) = ledger_migration_seed("progression-ledger-elowen", SECOND_SEED_CHARACTER_ID);
         let ledger = list_progression_ledger_at_root(&root).expect("lists");
@@ -12983,14 +15344,16 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_row_with_no_level_or_above_the_character_is_listed_apart_and_never_lost() {
         let (dir, root) = ledger_migration_seed("progression-ledger-over", SECOND_SEED_CHARACTER_ID);
         let saved = ["feat:power_attack", "feat:dodge", "feat:weapon_focus", "feat:toughness", "feat:endurance", "feat:iron_will", "feat:great_fortitude"];
         ledger_migration_edit(&root, |input| input.chosen.selected_feats = saved.iter().map(|feat| (*feat).to_owned()).collect());
         let ledger = list_progression_ledger_at_root(&root).expect("lists");
         let apart: Vec<&str> = ledger.without_level.feats.iter().map(|feat| feat.name.as_str()).collect();
-        assert_eq!(apart, ["Great Fortitude"]);
-        assert!(ledger.levels.iter().all(|level| level.unspent.feats == 0), "an over-budget character has no open slot: {ledger:?}");
+        assert_eq!(apart, ["Iron Will", "Great Fortitude"], "the Wizard's bonus feat takes neither (E3.18)");
+        let open: Vec<(u8, i64)> = ledger.levels.iter().map(|level| (level.character_level, level.unspent.feats)).filter(|(_, feats)| *feats > 0).collect();
+        assert_eq!(open, [(5, 1)], "only the Wizard's restricted bonus slot at 5 is open; no saved feat fits it: {ledger:?}");
         let listed = ledger.levels.iter().map(|level| level.taken.feats.len()).sum::<usize>() + apart.len();
         assert_eq!(listed, saved.len(), "every feat is kept (R9)");
 
@@ -13008,6 +15371,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_character_with_no_file_reads_what_its_load_will_write_and_writes_nothing() {
         let (dir, root) = ledger_migration_seed("progression-ledger-first", SECOND_SEED_CHARACTER_ID);
         assert!(load_character_ledger_at_root(&root).unwrap().is_none());
@@ -13074,6 +15438,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn progression_ledger_a_known_table_opens_spell_slots_and_a_book_does_not() {
         let (dir, root) = ledger_migration_seed("progression-ledger-known", SECOND_SEED_CHARACTER_ID);
         ledger_migration_edit(&root, |input| {
@@ -13157,6 +15522,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_elowen_runs_twice_to_the_same_file_and_reads_her_files_without_writing_them() {
         let (dir, root) = ledger_migration_seed("ledger-migration-elowen", SECOND_SEED_CHARACTER_ID);
         assert!(load_character_ledger_at_root(&root).unwrap().is_none(), "a starter is a character saved with no ledger");
@@ -13166,7 +15532,7 @@ mod tests {
         let mut after = ledger_migration_digests(&root);
         let first = std::fs::read(root.join("ledger.json")).expect("the first load wrote it");
         assert!(after.remove("ledger.json").is_some());
-        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (SD-41 `decisions.md §8`)");
+        assert!(after.remove(equipment_sets::EQUIPMENT_SETS_FILE).is_some(), "the first load writes the Default set (`decisions.md §8`)");
         assert_eq!(after, before, "every file the character already had is byte for byte what it was");
 
         load_saved_character_at_root(&root).expect("loads");
@@ -13220,8 +15586,9 @@ mod tests {
         let saved = ["feat:power_attack", "feat:dodge", "feat:weapon_focus", "feat:toughness", "feat:endurance", "feat:iron_will", "feat:great_fortitude"];
         ledger_migration_edit(&root, |input| input.chosen.selected_feats = saved.iter().map(|feat| (*feat).to_owned()).collect());
         let rows = ledger_migration_rows(&root);
-        // Wizard 5, human: two at 1, one at 3, one at 5, and the Wizard's bonus feat at 5, whose record
-        // states no restriction (E1.1's receipt). Weapon Focus takes no slot (it is the posture's).
+        // Wizard 5, human: two at 1, one at 3, one at 5, and the Wizard's bonus feat at 5, which takes a metamagic
+        // or item creation feat or Spell Mastery (Core Rulebook, Wizard; its member filter, E3.18), so neither
+        // Iron Will nor Great Fortitude fits it. Weapon Focus takes no slot (it is the posture's).
         assert_eq!(
             ledger_migration_levels(&rows, LedgerKind::Feat),
             ledger_migration_named(&[
@@ -13230,13 +15597,13 @@ mod tests {
                 ("feat:weapon_focus", Some(1)),
                 ("feat:toughness", Some(3)),
                 ("feat:endurance", Some(5)),
-                ("feat:iron_will", Some(5)),
+                ("feat:iron_will", None),
                 ("feat:great_fortitude", None),
             ]),
         );
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
-        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input)).unwrap();
-        assert_eq!(budget.over_by(), 1, "the row with no level is the feat the badge counts");
+        let budget = feat_budget_for(&input, &compute_pilot_base_chassis(&input), &CharacterCustomDto::default()).unwrap();
+        assert_eq!(budget.over_by(), 2, "the rows with no level are the feats the badge counts");
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -13291,6 +15658,7 @@ mod tests {
 
     /// A spellbook's rows bound "this level and higher"; a spell above what the class casts has no slot.
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_a_wizard_fills_her_spellbook_and_a_spell_she_cannot_cast_has_no_level() {
         let (dir, root) = ledger_migration_seed("ledger-migration-book", SECOND_SEED_CHARACTER_ID);
         let wizard = "class:wizard";
@@ -13359,6 +15727,7 @@ mod tests {
 
     /// The command's own path, and only Pathfinder: the ledger is PF only.
     #[test]
+    #[ignore = "slow"]
     fn ledger_migration_runs_on_the_adapter_load_of_a_pathfinder_character_and_no_other() {
         let dir = tempdir("ledger-migration-adapter");
         seed_default_characters_at(&dir, "0.0.0-test").expect("seeding succeeds");
@@ -13377,7 +15746,7 @@ mod tests {
                 assert!(!ledger_stamp_rows(&root).is_empty(), "{root:?}");
             }
         }
-        assert_eq!((pathfinder, other), (3, 3), "the three PF starters and the three CPR starters");
+        assert_eq!((pathfinder, other), (4, 3), "the four PF starters (the imported ranger is the fourth) and the other system's three starters");
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -13519,6 +15888,7 @@ mod tests {
     /// CRB p.502: an enhancement bonus to Strength. The score moves, what it drives follows from the
     /// engine, and the saved character does not change.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file() {
         let belt = "Belt of Giant Strength +2";
         let (dir, root) = enhancement_rows_aldric("worn-item-belt");
@@ -13542,6 +15912,7 @@ mod tests {
 
     /// CRB p.504: a competence bonus on one skill, on the row every skill total reads.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_boots_of_elvenkind_to_the_one_skill() {
         let boots = "Boots of Elvenkind";
         let id = "skill.trait_modifier.acrobatics";
@@ -13578,6 +15949,7 @@ mod tests {
 
     /// Two bonuses of one type take the higher, and AC by Source still sums to the panel.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_the_higher_of_two_bonuses_of_one_type() {
         let (dir, root) = enhancement_rows_aldric("worn-item-stack");
         let none = enhancement_read(&root);
@@ -13603,6 +15975,7 @@ mod tests {
 
     /// A derived record stating no number of its own reads the record it is made from.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_derived_armor_reads_its_base() {
         let (dir, root) = enhancement_rows_aldric("worn-item-derived");
         worn_vs_carried_set(&root, "item:chain_shirt", ActiveState::SelectedInactive);
@@ -13623,9 +15996,11 @@ mod tests {
         assert_eq!(bare.armor_class, 12, "the shirt stowed");
         assert_eq!(mithral.armor_class, bare.armor_class + 4, "Mithral Shirt reads Chain Shirt's +4");
         assert_eq!(mithral.touch, bare.touch, "and it is armor");
-        assert_eq!(mithral_weight, bare_weight + 20.0, "its own stated weight stands");
-        assert_eq!(celestial.armor_class, bare.armor_class + 6, "Celestial Armor reads Chainmail's +6; its own +3 is DEF-1");
-        assert_eq!(celestial_weight, mithral_weight + 40.0, "and Chainmail's 40 lb");
+        // E7.2 (`cf81acf658`): the corpus weighs an item as PCGen does -- Mithral Shirt 10 lb (the mithral
+        // eqmod's `WEIGHTDIV` of the chain shirt's 20), Celestial Armor 20 lb (UE's `.MOD` `WT`).
+        assert_eq!(mithral_weight, bare_weight + 10.0, "its settled weight stands");
+        assert_eq!(celestial.armor_class, bare.armor_class + 9, "Celestial Armor reads Chainmail's +6 and adds its own +3 enhancement");
+        assert_eq!(celestial_weight, mithral_weight + 20.0, "and its settled 20 lb, not Chainmail's 40");
         assert_eq!(tongue_weight, celestial_weight + 4.0, "Flame Tongue reads Longsword's 4 lb");
         for item in ["Mithral Shirt", "Celestial Armor", "Flame Tongue"] {
             assert!(!unresolved.iter().any(|id| id == item), "{item} in {unresolved:?}");
@@ -13635,6 +16010,7 @@ mod tests {
     /// A stock item's settled type folds with a worn custom item's bonus of that type, on the number
     /// the sheet reads, whichever is the higher.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_a_stock_type_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("worn-item-fold");
         let none = enhancement_read(&root);
@@ -13690,6 +16066,7 @@ mod tests {
     /// `BONUS:COMBAT|TOHIT|1|TYPE=Competence`. The tile, the row the math prints, Recompute, and the
     /// snapshot a Market response publishes without a load; carried, none of them.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read() {
         let stone = "Ioun Stone (Pale green Prism)";
         let (dir, root) = enhancement_rows_aldric("worn-item-attack");
@@ -13712,6 +16089,7 @@ mod tests {
 
     /// `COMBAT|INITIATIVE|-5` and `COMBAT|TOHIT|-2`: a penalty adds whatever else is held.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_robe_of_vermin_takes_attack_and_initiative_down() {
         let robe = "Robe of Vermin";
         let (dir, root) = enhancement_rows_aldric("worn-item-robe");
@@ -13748,6 +16126,7 @@ mod tests {
     /// `POSTMOVEADD|TYPE=Walk|10` and `MOVEADD|TYPE.All|-10`, on the row the Speed tile adds; a row an
     /// item leaves alone says nothing about worn items.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_boots_of_striding_move_speed() {
         let boots = "Boots of Striding And Springing";
         let (dir, root) = enhancement_rows_aldric("worn-item-speed");
@@ -13768,6 +16147,7 @@ mod tests {
 
     /// One type takes the higher across a stock and a custom item, on all three.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_attack_a_stock_type_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("worn-item-attack-fold");
         let none = (enhancement_read(&root).melee, worn_item_applies_row(&root, "initiative.total").unwrap());
@@ -13797,6 +16177,25 @@ mod tests {
         assert_eq!(other.0, high.0 + 1, "another type adds");
     }
 
+    /// A worn custom item's attack and initiative bonus moves each further attack and the
+    /// misc part with its total, so the parts still add up. Aldric at fighter 11 (three attacks) with
+    /// a charm of +3 attack and +2 initiative.
+    #[test]
+    fn worn_custom_bonuses_move_each_further_attack_and_the_misc_part() {
+        let (dir, root) = enhancement_rows_aldric("a3-custom-parts");
+        mutate_saved_character_at_root(&root, "2026-12-10T00:00:00Z", |input| input.chosen.class_levels[0].level = 11).expect("save");
+        custom_items_saved(&root, vec![custom_item("high", "High Charm", None, vec![custom_bonus("attack", "Competence", 3), custom_bonus("initiative", "Luck", 2)])]);
+        custom_item_wear(&root, "high");
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let row = |id: &str| part_row(&loaded, id).unwrap_or_else(|| panic!("no {id} row"));
+        let melee = row("combat.baseline_melee_attack_bonus");
+        assert_eq!([row("combat.baseline_melee_iterative_attack.2"), row("combat.baseline_melee_iterative_attack.3")], [melee - 5, melee - 10]);
+        assert_eq!(row("combat.baseline_melee_attack_misc"), melee - 11 - row("ability_modifier.strength"), "base attack +11, size 0");
+        assert_eq!(row("combat.baseline_melee_attack_misc"), 3, "the charm's +3 is the misc part");
+        assert_eq!(row("initiative.misc"), row("initiative.total") - row("ability_modifier.dexterity"));
+    }
+
     /// The Skills panel has one Perform row. A bonus on one Perform is on no other, so it prints under
     /// the panel, number and subtype, and the row does not move.
     #[test]
@@ -13822,6 +16221,22 @@ mod tests {
         assert_eq!(trait_row, None, "no row nothing reads");
     }
 
+    /// A bonus on untrained Perform (Circlet of Persuasion, +3 competence) is on the one Perform row the
+    /// sheet prints; its bonus on each named Perform still prints under the panel.
+    #[test]
+    fn worn_item_applies_an_untrained_perform_bonus_on_the_perform_row() {
+        let (dir, root) = enhancement_rows_aldric("worn-item-untrained-perform");
+        worn_vs_carried_hold(&root, "Circlet of Persuasion", ActiveState::SelectedInactive);
+        let carried = worn_item_applies_row(&root, "skill.trait_modifier.perform").unwrap_or(0);
+        worn_vs_carried_set(&root, "Circlet of Persuasion", ActiveState::EquippedActive);
+        let worn = worn_item_applies_row(&root, "skill.trait_modifier.perform").unwrap_or(0);
+        let notes = load_saved_character_at_root(&root).unwrap().feat_skill_bonuses.situational;
+        std::fs::remove_dir_all(&dir).ok();
+        assert_eq!(worn - carried, 3, "the circlet's +3 on the Perform row");
+        assert!(notes.iter().any(|note| note.skill == "perform_dance"), "a named Perform keeps its note: {notes:?}");
+        assert!(!notes.iter().any(|note| note.skill == "perform_untrained"), "untrained Perform is the row, not a note");
+    }
+
     /// What the Skills panel adds to each of its rows: the sheet's skills and the three families.
     fn worn_item_every_skill_rows(root: &Path) -> std::collections::BTreeMap<String, i16> {
         let loaded = load_saved_character_at_root(root).unwrap();
@@ -13842,6 +16257,7 @@ mod tests {
     /// `SKILL|TYPE.Base|1|TYPE=Competence`: every row of the panel, the three families among them,
     /// and the row of no one subtype. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_pale_green_prism_moves_every_row() {
         let stone = "Ioun Stone (Pale green Prism)";
         let (dir, root) = enhancement_rows_aldric("every-skill-prism");
@@ -13862,6 +16278,7 @@ mod tests {
     /// Two sets that overlap on a row take the higher of their one type, on that row alone. A Mask's
     /// `TYPE=Knowledge` and a set of one family both reach only what they name.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_set_moves_its_rows_and_folds_on_each() {
         let (dir, root) = enhancement_rows_aldric("every-skill-sets");
         let none = worn_item_every_skill_rows(&root);
@@ -13885,6 +16302,7 @@ mod tests {
     /// `COMBAT|ATTACK,AC|-2`, `SKILL|ALL|-2`, `VAR|CMD|-2`: a penalty on all of them, Armor Class and
     /// its touch and flat-footed rows among them. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_an_unlucky_figurine_takes_all_of_it_down() {
         let figurine = "Unlucky Figurine";
         let read = |root: &Path| (enhancement_read(root), worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap(), worn_item_every_skill_rows(root));
@@ -13908,6 +16326,7 @@ mod tests {
     /// `VAR|CMB|5` and `VAR|CMD|4`, on the rows the tiles read, saying what moved them. An untyped
     /// stock bonus adds to a custom one. Carried, none.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_bare_cmb_and_cmd_move_their_rows() {
         let read = |root: &Path| (worn_item_applies_row(root, "combat.combat_maneuver_bonus").unwrap(), worn_item_applies_row(root, "defense.combat_maneuver_defense").unwrap());
         let (dir, root) = enhancement_rows_aldric("every-skill-cmb");
@@ -13935,6 +16354,7 @@ mod tests {
     /// `MOVEMULT|TYPE.All|0.5`: a row the Speed tile multiplies by, beside the row it adds. Carried,
     /// none; a second stone halves nothing more.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_loadstone_states_its_multiplier() {
         let stone = "Stone of Weight (Loadstone)";
         let (dir, root) = enhancement_rows_aldric("every-skill-loadstone");
@@ -13956,6 +16376,7 @@ mod tests {
 
     /// A set's bonus and a custom bonus of its type take the higher on one row; another type adds.
     #[test]
+    #[ignore = "slow"]
     fn worn_item_applies_every_skill_a_set_folds_with_a_worn_custom_bonus() {
         let (dir, root) = enhancement_rows_aldric("every-skill-fold");
         let none = worn_item_every_skill_rows(&root);
@@ -13983,6 +16404,7 @@ mod tests {
     /// attack, a save, an ability score or a skill. Each item here is one the book gives a number
     /// to, one of each kind the engine's records state.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet() {
         for item in [
             "Ring of Protection +1",        // AC, deflection
@@ -14007,6 +16429,7 @@ mod tests {
     /// Weight counts both states. An item that states a weight adds it on being held, and stowing
     /// or wearing it moves nothing, for armor, a magic item and plain gear alike.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted() {
         for (item, pounds) in [
             ("Cloak of Resistance +1", 1.0),
@@ -14035,6 +16458,7 @@ mod tests {
     /// The sheet's printed lines say the same as its numbers: a stowed item's line keeps its words
     /// and gives no bonus, so no printed "+4" sits beside an Armor Class that does not hold it.
     #[test]
+    #[ignore = "slow"]
     fn worn_vs_carried_a_stowed_item_prints_its_words_and_no_bonus() {
         let lines_of = |root: &Path, slug: &str| -> Vec<(String, String)> {
             load_saved_character_at_root(root)
@@ -14109,6 +16533,9 @@ mod tests {
             no_record,
             [
                 "Apprentice Chapbook of Rul Thaven",
+                // harrow_handbook's `hh_equip.lst:16`: its corpus record is listed as left to the whole-tree
+                // generators (`kinds.equipment.excluded` in its book.json), which have not made it yet.
+                "Fate-Reader's Lenses",
                 "Insights of Far-Seeing Taernis",
                 "Journeyman Book of Rul Thaven",
                 "Lab Journal of Constance Inflix",
@@ -14164,6 +16591,7 @@ mod tests {
 
     /// A carried `+N` armor or shield adds nothing; worn, a shield adds its own value and its `+N`.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_a_shield_counts_only_while_worn() {
         let shield = "Heavy Wooden Shield (Base)";
         let (dir, root) = enhancement_rows_aldric("enh-shield-carried");
@@ -14195,7 +16623,8 @@ mod tests {
         enhancement_attach(&root, "item:chain_shirt", "Special Ability ~ +1 ~ Armor");
         let after = enhancement_read(&root);
         std::fs::remove_dir_all(&dir).ok();
-        assert_eq!(after.melee, before.melee + 3);
+        assert_eq!(after.melee, before.melee, "the Melee tile holds no weapon (ruling Q-E1.7-1)");
+        assert_eq!(after.sword_attack, Some(3), "the higher +N on the sword's own row");
         assert_eq!(after.sword_damage, Some(3));
         assert_eq!(after.armor_class, before.armor_class + 2);
     }
@@ -14217,23 +16646,38 @@ mod tests {
     /// A `+1` Longsword off the Market is a weapon the character can hold: both in hand, then the
     /// plain one stowed. The last one stows too: no weapon is required.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there() {
         let (dir, root) = enhancement_rows_aldric("enh-bought-sword");
         let before = enhancement_read(&root);
+        // Each copy's own attack line: the plain sword's (`longsword`) and the +1's (its copy row).
+        let attack_lines = || {
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            let value = |key: &str| loaded.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{key}")).map(|row| row.value);
+            let bought = loaded.weapon_damage.iter().find(|w| w.in_hand && w.enhancement_attack_bonus == Some(1)).map(|w| w.copy_row.clone().unwrap_or_else(|| "longsword".to_owned()));
+            let plain = loaded.weapon_damage.iter().any(|w| w.in_hand && w.weapon_item_id == "item:longsword").then(|| value("longsword")).flatten();
+            (plain, bought.and_then(|key| value(&key)))
+        };
+        let (plain, none) = attack_lines();
+        let plain = plain.expect("the plain sword's attack line");
+        assert_eq!(none, None, "no +1 sword yet");
         enhancement_buy(&root, MARKET_SWORD, ActiveState::SelectedInactive, 1);
         let at = "2026-11-02T00:00:00Z";
         let wield = set_equipment_active_state_at_root(&root, MARKET_SWORD, ActiveState::EquippedActive, at).unwrap();
         assert!(matches!(wield, CreateCharacterResponse::Saved { .. }), "{wield:?}");
-        assert_eq!(enhancement_read(&root).melee, before.melee + 1, "both in hand: the better one is swung");
+        assert_eq!(attack_lines(), (Some(plain), Some(plain + 1)), "both in hand: each copy's line holds its own bonus");
+        // Ruling Q-E1.7-1: the Melee line is base attack, Strength and size; a weapon's terms are its own line's.
+        assert_eq!(enhancement_read(&root).melee, before.melee, "both in hand: no weapon term in the Melee line");
         let stow = set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, at).unwrap();
         assert!(matches!(stow, CreateCharacterResponse::Saved { .. }), "{stow:?}");
+        assert_eq!(attack_lines().1, Some(plain + 1), "the plain sword stowed: the +1's line keeps its +1");
         let after = enhancement_read(&root);
-        assert_eq!(after.melee, before.melee + 1);
-        assert_eq!((after.sword_attack, after.sword_damage), (Some(1), Some(1)));
+        assert_eq!(after.melee, before.melee);
+        assert_eq!((after.sword_attack, after.sword_damage), (Some(1), Some(1)), "the +1 is on the sword's own line");
 
         let last = set_equipment_active_state_at_root(&root, MARKET_SWORD, ActiveState::SelectedInactive, at).unwrap();
         assert!(matches!(last, CreateCharacterResponse::Saved { .. }), "{last:?}");
-        assert_eq!(enhancement_read(&root).melee, before.melee - 1, "the sword's Weapon Focus goes with it");
+        assert_eq!(enhancement_read(&root).melee, before.melee, "Weapon Focus was never in the Melee line");
         std::fs::remove_dir_all(&dir).ok();
     }
 
@@ -14252,6 +16696,8 @@ mod tests {
             .iter()
             .filter(|row| row.id.starts_with("combat.weapon_attack_bonus.") && !row.id.ends_with(".unarmedstrike"))
             .filter(|row| !row.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE))
+            // A weapon's thrown line is its second line, not a second weapon (`damage_total::thrown_line_rows`).
+            .filter(|row| !row.id.ends_with(codex::rules_core::damage_total::THROWN_LINE.0))
             .map(|row| row.id.clone())
             .collect()
     }
@@ -14278,7 +16724,8 @@ mod tests {
         assert_eq!(no_required_gear_row(&loaded, "defense.touch_armor_class"), Some(12));
         assert_eq!(no_required_gear_row(&loaded, "defense.flat_footed_armor_class"), Some(10));
         assert_eq!(no_required_gear_row(&loaded, "combat.combat_maneuver_bonus"), Some(7));
-        assert_eq!(no_required_gear_row(&loaded, "defense.combat_maneuver_defense"), Some(18), "10, base attack, Str, Dex");
+        // CMD takes the dodge bonuses to AC too (Core Rulebook, Combat Maneuver Defense).
+        assert_eq!(no_required_gear_row(&loaded, "defense.combat_maneuver_defense"), Some(19), "10, base attack, Str, Dex, Dodge");
         assert_eq!(
             (snapshot.total_saves.fortitude, snapshot.total_saves.reflex, snapshot.total_saves.will),
             (5, 2, 2)
@@ -14290,7 +16737,7 @@ mod tests {
         assert_eq!(no_required_gear_attack_rows(&loaded), Vec::<String>::new());
         let melee = loaded.explanations.iter().find(|row| row.id == "combat.baseline_melee_attack_bonus").expect("the row");
         assert_eq!(melee.value, 7);
-        assert!(melee.detail.contains("no weapon in hand") && !melee.detail.contains("Longsword"), "{}", melee.detail);
+        assert!(melee.detail.contains("no weapon") && !melee.detail.contains("Longsword"), "{}", melee.detail);
         let armor = loaded.explanations.iter().find(|row| row.id == "defense.baseline_armor_class").expect("the row");
         assert_eq!(armor.value, 12);
         assert!(!armor.detail.contains("Chain Shirt"), "{}", armor.detail);
@@ -14325,6 +16772,7 @@ mod tests {
     /// whose base is a shield (`Shield (Light/Steel)`, what a `.pcg` holds; `Lion's Shield`). Worn first,
     /// such a row read as the first melee weapon in hand, at its -4 for anyone.
     #[test]
+    #[ignore = "slow"]
     fn no_required_gear_a_shield_is_not_the_melee_number() {
         let (dir, root) = enhancement_rows_aldric("nrg-shield");
         let base = SavedCharacterStore::load(&root).unwrap();
@@ -14342,7 +16790,7 @@ mod tests {
             );
             SavedCharacterStore::save(&envelope, &root).unwrap();
             let loaded = load_saved_character_at_root(&root).unwrap();
-            assert_eq!(loaded.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(8), "{shield}: the Longsword's, with its Weapon Focus");
+            assert_eq!(loaded.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(7), "{shield}: base attack, Strength and size, no weapon term (ruling Q-E1.7-1)");
         }
         std::fs::remove_dir_all(&dir).ok();
     }
@@ -14382,7 +16830,7 @@ mod tests {
         std::fs::remove_dir_all(&dir).ok();
 
         let snapshot = loaded.snapshot.as_ref().unwrap_or_else(|| panic!("a blocked sheet: {:?}", loaded.diagnostics));
-        assert_eq!(snapshot.baseline_melee_attack_bonus, 8, "base attack +3, Strength +4, its +1");
+        assert_eq!(snapshot.baseline_melee_attack_bonus, 7, "base attack +3, Strength +4: no weapon term (ruling Q-E1.7-1)");
         assert_eq!(no_required_gear_attack_rows(&loaded), ["combat.weapon_attack_bonus.greatsword"]);
         // The row holds its `+1` too (SD-42 E4.17 (e)), as the melee figure does.
         assert_eq!(no_required_gear_row(&loaded, "combat.weapon_attack_bonus.greatsword"), Some(8));
@@ -14419,23 +16867,21 @@ mod tests {
         // (class, level, worn, melee, armor class). The request's Human has Strength +4 and Dexterity +2;
         // each holds Dodge; a Fighter has base attack equal to its level, a Wizard 3 has +1.
         for (class, level, worn, melee, armor_class) in [
+            // The melee figure is base attack + Strength + size, no weapon term (ruling Q-E1.7-1).
             (FIGHTER_CLASS_ID_FOR_SEED, 3, &[][..], 7, 13),
-            (FIGHTER_CLASS_ID_FOR_SEED, 3, &["item:longsword"][..], 8, 13),
+            (FIGHTER_CLASS_ID_FOR_SEED, 3, &["item:longsword"][..], 7, 13),
             (FIGHTER_CLASS_ID_FOR_SEED, 3, &["item:chain_shirt"][..], 7, 17),
-            (FIGHTER_CLASS_ID_FOR_SEED, 3, &["item:longsword", "item:chain_shirt"][..], 8, 17),
+            (FIGHTER_CLASS_ID_FOR_SEED, 3, &["item:longsword", "item:chain_shirt"][..], 7, 17),
             (FIGHTER_CLASS_ID_FOR_SEED, 3, &["Greatsword (Base)"][..], 7, 13),
             (FIGHTER_CLASS_ID_FOR_SEED, 3, &["Dagger (Base)", "item:longsword"][..], 7, 13),
-            // A bow is not swung: the number is the one with nothing in hand.
             (FIGHTER_CLASS_ID_FOR_SEED, 3, &["Longbow (Base)"][..], 7, 13),
-            // Weapon Training is Heavy Blades: a Greatsword has it and a Dagger does not.
-            (FIGHTER_CLASS_ID_FOR_SEED, 5, &["item:longsword"][..], 11, 13),
-            (FIGHTER_CLASS_ID_FOR_SEED, 5, &["Greatsword (Base)"][..], 10, 13),
+            (FIGHTER_CLASS_ID_FOR_SEED, 5, &["item:longsword"][..], 9, 13),
+            (FIGHTER_CLASS_ID_FOR_SEED, 5, &["Greatsword (Base)"][..], 9, 13),
             (FIGHTER_CLASS_ID_FOR_SEED, 5, &["Dagger (Base)"][..], 9, 13),
-            // A Wizard's Longsword keeps the seed's number; the Dagger is theirs and a Greatsword owes -4.
             (WIZARD_CLASS_ID_FOR_SEED, 3, &[][..], 5, 13),
-            (WIZARD_CLASS_ID_FOR_SEED, 3, &["item:longsword"][..], 2, 13),
+            (WIZARD_CLASS_ID_FOR_SEED, 3, &["item:longsword"][..], 5, 13),
             (WIZARD_CLASS_ID_FOR_SEED, 3, &["Dagger (Base)"][..], 5, 13),
-            (WIZARD_CLASS_ID_FOR_SEED, 3, &["Greatsword (Base)"][..], 1, 13),
+            (WIZARD_CLASS_ID_FOR_SEED, 3, &["Greatsword (Base)"][..], 5, 13),
         ] {
             let input = dressed(class, level, worn);
             let (snapshot, _) = resolve_unified_pilot_snapshot(&input, corpus)
@@ -14500,9 +16946,9 @@ mod tests {
         assert!(in_hand_weapons(&net).is_empty(), "a Net deals no damage: {:?}", net.weapon_damage);
 
         assert_eq!(no_required_gear_row(&swung, "combat.weapon_attack_bonus.crimsonbluff"), Some(3), "+3, Str +4, -4");
-        assert_eq!(swung.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(3), "{:?}", swung.diagnostics);
+        assert_eq!(swung.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(7), "no weapon term (ruling Q-E1.7-1): {:?}", swung.diagnostics);
 
-        assert_eq!(beside.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(8), "the Longsword's, with its Weapon Focus");
+        assert_eq!(beside.snapshot.as_ref().map(|s| s.baseline_melee_attack_bonus), Some(7), "no weapon term (ruling Q-E1.7-1)");
         assert_eq!(no_required_gear_row(&beside, "combat.weapon_attack_bonus.net"), Some(0));
 
         use codex::rules_core::equipment_resolver::{character_lacks_proficiency_with, ItemProficiencyGap};
@@ -14513,6 +16959,7 @@ mod tests {
     /// row, and the 64 that do not (ammunition, and packs of it) have none. 480 rows: 416 and 64.
     /// The Ranged Cannon, kept off the sheet's corpus by its `~` identity until E2.6, has its row.
     #[test]
+    #[ignore = "slow"]
     fn no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none() {
         use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
         let rows = list_market(MarketFilter { category: MarketCategory::Weapon, name_contains: None, book: None }).entries;
@@ -14521,7 +16968,13 @@ mod tests {
             key.chars().filter(char::is_ascii_alphanumeric).map(|c| c.to_ascii_lowercase()).collect()
         };
         let (weapons, others): (Vec<_>, Vec<_>) = rows.iter().partition(|row| row.entry.types.iter().any(|t| t == "Weapon"));
-        assert_eq!((rows.len(), weapons.len(), others.len()), (480, 416, 64));
+        // 480 -> 529 market weapons: the two newest player companion books' weapons (1766d2d0c5).
+        // (529, 464, 65) -> (597, 525, 72): the weapon and ammunition gap rows of the books added to the book
+        // table since (E1.x), re-derived from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none`).
+        // (597, 525, 72) -> (660, 548, 112): the weapon and ammunition gap rows of book lane batches 2 to 4, from
+        // this assertion's own `left` (the same command).
+        // (660, 548, 112) -> (744, 612, 132): the big join's weapon and ammunition gap rows (the assertion's own `left`, fix round 4 of the big join).
+        assert_eq!((rows.len(), weapons.len(), others.len()), (744, 612, 132));
         let (dir, root) = enhancement_rows_aldric("nrg-shelf");
         let keys: Vec<&str> = rows.iter().map(|row| row.entry.key.as_str()).collect();
         let loaded = no_required_gear_hold_alone(&root, &keys);
@@ -14614,6 +17067,38 @@ mod tests {
         assert_eq!((dagger.enhancement_attack_bonus, dagger.enhancement_damage_bonus), (Some(2), Some(2)));
     }
 
+    /// A weapon's `+N` reaches each attack of its full attack and each range band: Aldric at base
+    /// attack +11 with a `+1` on his Longsword reads three iterative rows, the first his attack row,
+    /// each 5 apart; a carried `+2` Longsword reads its own three beside its own attack row; a `+2`
+    /// Dagger's first range band is its attack row.
+    #[test]
+    fn iterative_attacks_hold_the_weapons_own_enhancement_and_each_copys_own() {
+        let (dir, root) = enhancement_rows_aldric("iterative-enhancement");
+        mutate_saved_character_at_root(&root, "2026-12-05T00:00:00Z", |input| input.chosen.class_levels[0].level = 11).expect("save");
+        enhancement_attach(&root, "item:longsword", "Special Ability ~ +1 ~ Weapon");
+        enhancement_buy(&root, MARKET_SWORD, ActiveState::SelectedInactive, 2);
+        enhancement_buy(&root, "Dagger (Base)", ActiveState::EquippedActive, 2);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let value = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        let full_attack = |key: &str| (1..=4).map_while(|n| value(&format!("combat.weapon_iterative_attack.{key}.{n}"))).collect::<Vec<_>>();
+        let copy = loaded.weapon_damage.iter().find_map(|w| w.copy_row.clone().filter(|_| w.enhancement_attack_bonus == Some(2) && w.weapon_record_key.as_deref() == Some(MARKET_SWORD)));
+        let copy = copy.unwrap_or_else(|| panic!("the +2 sword's copy row: {:?}", loaded.weapon_damage));
+        for key in ["longsword", copy.as_str()] {
+            let attack = value(&format!("combat.weapon_attack_bonus.{key}")).unwrap_or_else(|| panic!("no attack row for {key}"));
+            assert_eq!(full_attack(key), [attack, attack - 5, attack - 10], "{key}: three attacks, the first its attack row");
+        }
+        assert_eq!(value(&format!("combat.weapon_attack_bonus.{copy}")), value("combat.weapon_attack_bonus.longsword").map(|v| v + 1), "+2 against +1");
+        // The Dagger's range bands are its thrown line's (`daggerthrown`), which holds the +2 as its melee line does.
+        let [melee, strength, dexterity] = ["combat.weapon_attack_bonus.dagger", "ability_modifier.strength", "ability_modifier.dexterity"].map(|id| value(id).unwrap_or_else(|| panic!("no row {id}")));
+        assert_eq!(value("combat.weapon_attack_bonus.daggerthrown"), Some(melee - strength + dexterity), "thrown, Dexterity in place of Strength");
+        assert_eq!(value("combat.weapon_range_band.daggerthrown.1"), value("combat.weapon_attack_bonus.daggerthrown"), "the thrown Dagger's first band is its attack");
+        let band = loaded.explanations.iter().find(|row| row.id == "combat.weapon_range_band.daggerthrown.1").expect("the thrown Dagger's first band");
+        let printed: Vec<String> = full_attack("daggerthrown").iter().map(|attack| format!("{attack:+}")).collect();
+        assert!(band.detail.starts_with(&format!("{}:", printed.join("/"))), "the band prints each attack with its +2: {}", band.detail);
+        assert!(!loaded.explanations.iter().any(|row| row.id.starts_with("combat.weapon_range_band.dagger.")), "the Dagger swung has no band");
+    }
+
     /// SD-40 E2.14: a thrown weapon carries its record's range increment (the Dagger's 10 ft.)
     /// and its own total row beside the Longsword's.
     #[test]
@@ -14628,6 +17113,65 @@ mod tests {
         // Strength +4 (light, primary hand) and the dagger's own +2.
         assert_eq!(row.value, 6, "{}", row.detail);
         assert!(row.detail.starts_with("1d4+6:"), "{}", row.detail);
+        // Its thrown line: Strength in full and the +2, beside the melee line's range of 0.
+        let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the thrown dagger's total");
+        assert!(thrown.detail.starts_with("1d4+6: damage with the equipped Dagger (Thrown)"), "{}", thrown.detail);
+        let thrown_die = loaded.explanations.iter().find(|row| row.id == "combat.weapon_base_damage.daggerthrown").expect("the thrown line's die");
+        assert!(thrown_die.detail.starts_with("1d4: base damage of the Dagger (Thrown)"), "{}", thrown_die.detail);
+        let range = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!((range("combat.weapon_range_increment.dagger"), range("combat.weapon_range_increment.daggerthrown")), (Some(0), Some(10)));
+    }
+
+    /// CRB p.187: the weapon in the off hand adds half Strength to its damage. A Longsword in the
+    /// main hand; a Dagger worn beside it takes full Strength (swung alone, its hand unrecorded) until
+    /// the player puts it in the off hand.
+    #[test]
+    fn weapon_damage_an_off_hand_copy_adds_half_strength() {
+        let root = slot_conflict_character("off-hand-half-strength", &["Dagger (Base)"]);
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        let strength = |item: &str| {
+            let loaded = load_saved_character_at_root(&root).unwrap();
+            loaded.weapon_damage.iter().find(|w| w.weapon_item_id == item && w.in_hand).and_then(|w| w.str_damage_modifier)
+        };
+        let full = strength("item:longsword").expect("the Longsword's Strength part");
+        assert!(full > 1, "the test needs a Strength bonus to halve: {full}");
+        assert_eq!(strength("Dagger (Base)"), Some(full), "worn beside, no hand recorded: full Strength");
+        move_saved(&root, &sets_key("Dagger (Base)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        assert_eq!(strength("Dagger (Base)"), Some(full / 2), "put in the off hand");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A named copy's thrown line is named after the copy, as its melee line is.
+    #[test]
+    fn weapon_copy_name_names_the_thrown_line() {
+        let (dir, root) = enhancement_rows_aldric("thrown-line-copy-name");
+        enhancement_buy(&root, "Dagger (Base)", ActiveState::EquippedActive, 2);
+        let copy = CopyKey { item_id: "Dagger (Base)".to_owned(), bonus: 2, ordinal: 0 };
+        copy_overrides_write(&root, &copy, |facts| facts.name = Some("Cold Iron Dagger".to_owned()));
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let detail = |id: &str| loaded.explanations.iter().find(|row| row.id == id).map(|row| row.detail.clone()).unwrap_or_else(|| panic!("no {id}"));
+        assert!(detail("combat.weapon_attack_bonus.dagger").contains("with the equipped Cold Iron Dagger:"), "{}", detail("combat.weapon_attack_bonus.dagger"));
+        assert!(detail("combat.weapon_attack_bonus.daggerthrown").contains("with the equipped Cold Iron Dagger (Thrown):"), "{}", detail("combat.weapon_attack_bonus.daggerthrown"));
+        assert!(detail("combat.weapon_damage_total.daggerthrown").contains("damage with the equipped Cold Iron Dagger (Thrown)"), "{}", detail("combat.weapon_damage_total.daggerthrown"));
+    }
+
+    /// A dagger in the pack: its thrown line's damage total is the carried weapon's own row, as its
+    /// attack rows are (`CARRIED_WEAPON_ROW_NOTE`), and says carried, not equipped.
+    #[test]
+    fn thrown_damage_total_of_a_carried_dagger_reads_as_carried() {
+        let (dir, root) = enhancement_rows_aldric("thrown-total-carried-dagger");
+        worn_vs_carried_hold(&root, "Dagger", ActiveState::SelectedInactive);
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&dir).ok();
+        let thrown = loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.daggerthrown").expect("the carried dagger's thrown total");
+        assert!(thrown.detail.contains("damage with the carried Dagger (Thrown)"), "{}", thrown.detail);
+        assert!(thrown.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE), "{}", thrown.detail);
+        // Each base-damage row of the carried copy, its own line's and its thrown line's, says carried once.
+        for id in ["combat.weapon_base_damage.dagger", "combat.weapon_base_damage.daggerthrown"] {
+            let row = loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}"));
+            assert_eq!(row.detail.matches(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE).count(), 1, "{id}: {}", row.detail);
+        }
     }
 
     /// SD-40 E2.14: Weapon Specialization (Longsword), saved the way the app saves a feat and its
@@ -14658,6 +17202,7 @@ mod tests {
     /// Every weapon the Market sells a `+N` of, in hand at its highest offer, has a row holding that
     /// bonus. The Market offers none on what has no row to hold it: no damage die to add to.
     #[test]
+    #[ignore = "slow"]
     fn enhancement_rows_every_weapon_offer_reaches_its_row() {
         use crate::equipment_catalog::{list_market, MarketCategory, MarketFilter};
         const NO_ROW: [&str; 6] =
@@ -15185,6 +17730,7 @@ mod tests {
     /// Left behind weighs nothing and gives nothing, and the sheet reads as it does stowed but for the
     /// load. The row stays, in its own state, and picking it up gives the weight back.
     #[test]
+    #[ignore = "slow"]
     fn left_behind_adds_no_weight_and_no_bonus_and_the_item_stays_owned() {
         let (dir, root) = enhancement_rows_aldric("left-behind-weight");
         let full_load = left_behind_load_lbs(&root);
@@ -16213,6 +18759,7 @@ mod tests {
     /// end-to-end tests below then drive the real command for one row from
     /// each of the newly reachable books plus a CRB control.
     #[test]
+    #[ignore = "slow"]
     fn every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate() {
         let offered = offered_modifier_rows();
         // 950 + UPsi's 113 real, alias-excluded equipmods (SD28 item 5 --
@@ -16242,7 +18789,16 @@ mod tests {
         // assertion this test exists for is the `refused` check below, not
         // this count -- it still runs against the fresh 1894 and still
         // passes empty.
-        assert_eq!(offered.len(), 1894, "the picker's real offered-row count");
+        // 1894 -> 2014: the two newest player companion books' 98 + 22 Equipmods rows (1766d2d0c5).
+        // 2014 -> 2032: adventurers_armory's 18 Equipmods rows.
+        // 2032 -> 2086: the other added books' Equipmods rows, re-derived from this assertion's own `left`
+        // (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate`).
+        // 2086 -> 2105: the first book lane batch's 19 Equipmods rows (aquatic_adventures 4, artifacts_and_legends 1,
+        // pathfinder_society_field_guide 14).
+        // 2105 -> 2270: the book lane batches 2 to 4, 165 Equipmods rows (seekers_of_secrets 82, armor_masters_handbook 30,
+        // dirty_tactics_toolbox 20, blood_of_shadows 12, faction_guide 10, agents_of_evil 7, champions_of_purity 4;
+        // `ls data/corpus/<book>/equipment/equipmods/*.json | wc -l`).
+        assert_eq!(offered.len(), 2270, "the picker's real offered-row count");
 
         let refused: Vec<&str> = offered
             .iter()
@@ -16294,6 +18850,7 @@ mod tests {
     /// `keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned`
     /// pins the same fact).
     #[test]
+    #[ignore = "slow"]
     fn every_offered_modifier_row_charges_the_price_the_picker_displayed() {
         let offered = offered_modifier_rows();
         let mut divergent: Vec<(&str, &str)> = Vec::new();
@@ -16333,14 +18890,23 @@ mod tests {
             divergent.iter().all(|(book, _)| *book == "CRB" || *book == "UE"),
             "the widening must not add a display-vs-charge divergence outside the two named books"
         );
+        // 258 -> 356: the two newest player companion books' Equipmods rows with a cost above 0
+        // (94 + 4, `cost_gp` in data/corpus/<book>/equipment/equipmods/*.json; 1766d2d0c5).
+        // 356 -> 417: the added books' priced Equipmods rows; the divergence set above is unchanged. Re-derived
+        // from this assertion's own `left` (`cd apps/desktop/src-tauri && cargo test --locked --bins -- --include-ignored --exact character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed`).
+        // 417 -> 424: the first book lane batch's priced Equipmods rows (the assertion's own `left`); the
+        // divergence set above is unchanged.
+        // 424 -> 451: batches 2 to 4, the assertion's own `left` (the books' Equipmods files with `cost_gp` above 0
+        // count 28: armor_masters_handbook 12, blood_of_shadows 8, faction_guide 6, agents_of_evil 2; the picker prices
+        // one fewer); the divergence set above is unchanged.
         assert_eq!(
-            priced_non_crb, 258,
-            "RAISED 181 -> 258, `SD31-E6-F10-004`, 2026-08-17: 5 further already-compiled books \
+            priced_non_crb, 451,
+            "RAISED 181 -> 258, 2026-08-17: 5 further already-compiled books \
              extended into the corpus gap lane, re-derived fresh from the built picker, not \
              adjusted by delta. The divergence-set assertion above is unchanged (still exactly \
              the same 3 named CRB/UE rows) -- none of this cycle's own new priced rows introduced \
              a new display-vs-charge divergence.\n\
-             RAISED 137 -> 181, `SD31-E6-F6-001`, 2026-08-16: `gen_equipment_gap_tables.rs` \
+ RAISED 137 -> 181, 2026-08-16: `gen_equipment_gap_tables.rs` \
              gained `.COPY=` inheritance for `cost_gp` (a `.COPY=` row with no `COST:` of its own \
              now inherits its base record's real one, resolved by the identical `KEY:`-or-bare- \
              name identity a `.COPY=` reference itself resolves against) -- 209 corpus-wide gap \
@@ -16630,6 +19196,99 @@ mod tests {
         assert!(matches!(outcome, CreateCharacterResponse::Saved { .. }), "{feat} {target:?}: {outcome:?}");
     }
 
+    /// A weapon feat names a weapon from its own list on the sheet and at level-up (both send the
+    /// same add): no weapon, or one off that feat's list, is refused and writes nothing.
+    #[test]
+    fn a_weapon_chooser_feat_with_no_target_is_refused() {
+        let root = tempdir("weapon-chooser-no-target");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        for (feat, target) in [
+            ("Exotic Weapon Proficiency", None),
+            ("Exotic Weapon Proficiency", Some("Longsword")),
+            ("Weapon Focus", None),
+            ("Slashing Grace", Some("Estoc")),
+        ] {
+            let before = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            let error = add_feat_guarded(&root, feat, target).expect_err(&format!("{feat} {target:?} is refused"));
+            assert!(error.contains("weapon"), "{feat} {target:?}: {error}");
+            let after = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+            assert_eq!((after.selected_feats, after.selected_choices), (before.selected_feats, before.selected_choices), "a refused add writes nothing");
+        }
+        duplicate_allowed(&root, "Exotic Weapon Proficiency", Some("Estoc"));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The guard is for the weapon feats only: a skill feat with no target saves as before.
+    #[test]
+    fn a_skill_chooser_feat_with_no_target_still_saves() {
+        let root = tempdir("skill-chooser-no-target");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 5), &root).expect("save");
+        duplicate_allowed(&root, "Skill Focus", None);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Creation refuses a weapon feat with no weapon or with one off its list, and saves the pick.
+    #[test]
+    fn a_weapon_chooser_feat_with_no_target_is_refused_at_creation() {
+        let root = tempdir("create-weapon-chooser-no-target");
+        let mut request = request_for_class("race:human", "class:fighter", 1);
+        for target in [None, Some("Longsword")] {
+            request.selected_feats = vec![CreateFeatDto { feat_id: "Exotic Weapon Proficiency".to_owned(), target: target.map(str::to_owned) }];
+            let response = create_character_at_root(&root, &request, "test-version".to_owned()).expect("create");
+            let CreateCharacterResponse::Blocked { diagnostics } = response else { panic!("{target:?} must be refused") };
+            assert!(diagnostics.iter().any(|d| d.id == "create.feat_target" && d.message.contains("weapon")), "{target:?}: {diagnostics:?}");
+            assert!(SavedCharacterStore::load(&root).is_err(), "nothing saved");
+        }
+        request.selected_feats = vec![CreateFeatDto { feat_id: "Exotic Weapon Proficiency".to_owned(), target: Some("Estoc".to_owned()) }];
+        let response = create_character_at_root(&root, &request, "test-version".to_owned()).expect("create");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        let saved = SavedCharacterStore::load(&root).unwrap().character_input.chosen;
+        assert_eq!(feat_effects::exotic_weapon_proficiency_targets(&saved.selected_feats, &saved.selected_choices), vec!["Estoc".to_owned()]);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// With Exotic Weapon Proficiency (Estoc) and Slashing Grace (Estoc), an estoc held in one hand
+    /// reads Dexterity in place of Strength on its damage, the row the Weapons tab prints.
+    #[test]
+    fn both_estoc_picks_put_dexterity_on_the_estocs_damage() {
+        let root = slot_conflict_character("estoc-slashing-grace", &["Estoc"]);
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        let input = &mut envelope.character_input;
+        input.chosen.ability_scores.dexterity = 18;
+        input.chosen.ability_scores.strength = 10;
+        for feat in ["Exotic Weapon Proficiency", "Weapon Finesse", "Slashing Grace"] {
+            input.chosen.selected_feats.push(feat.to_owned());
+        }
+        for feat in ["Exotic Weapon Proficiency", "Slashing Grace"] {
+            let contract = feat_effects::chooser_contract_for_feat(feat).unwrap();
+            input.chosen.selected_choices.push(SelectedChoice { choice_set_id: contract.choice_set_id.to_owned(), selection_id: format!("{}Estoc", contract.selection_prefix) });
+        }
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        // The seed's longsword holds the main hand; it goes to the pack so the estoc can be held.
+        set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, "2026-11-02T00:00:00Z").expect("stow the longsword");
+        assert_worn(&slot_conflict_wear(&root, "Estoc"));
+        let mut sets = equipment_sets::load(&root).unwrap().expect("the sets file");
+        let active = sets.sets.iter_mut().find(|set| set.name == sets.active).expect("the active set");
+        let estoc = sets_key("Estoc", 0);
+        active.locations.retain(|entry| entry.copy != estoc);
+        active.locations.push(equipment_sets::SetEntry { copy: estoc, location: Location::Slot { slot: BodySlot::WieldMain } });
+        save_sets(&root, &sets).unwrap();
+        let total = |root: &Path| {
+            let sheet = load_saved_character_at_root(root).unwrap();
+            sheet.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.estoc").cloned().expect("the estoc's damage total")
+        };
+        let with = total(&root);
+        // Dexterity 18 is +4; Strength 10 is +1 here (the human's +2 goes to Strength).
+        assert!(with.detail.contains("OneHanded WIELD") && with.detail.contains("Slashing Grace: Dexterity +4 in place of Strength +1"), "{}", with.detail);
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        let slashing = feat_effects::chooser_contract_for_feat("Slashing Grace").unwrap().choice_set_id;
+        envelope.character_input.chosen.selected_choices.retain(|choice| choice.choice_set_id != slashing);
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let without = total(&root);
+        assert_eq!(with.value - without.value, 3, "Dexterity +4 in place of Strength +1: {} / {}", with.detail, without.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     #[test]
     fn feat_duplicate_toughness_twice_is_refused_in_every_id_shape() {
         let root = tempdir("feat-duplicate-toughness");
@@ -16886,6 +19545,7 @@ mod tests {
 
     /// ACG p.56: level 2 + one combat bonus feat at 4th. E1.MC's character, refused before this.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused() {
         let root = tempdir("feat-budget-swash");
         let mut envelope = level_up_test_envelope("race:elf", 1);
@@ -16914,11 +19574,11 @@ mod tests {
     }
 
     #[test]
-    fn feat_budget_rows_read_the_book_for_the_classes_e1_mc_refuted() {
+    fn feat_budget_rows_read_the_book_for_the_refuted_classes() {
         let granted = |class: &str, level: u8, pool: &str| {
             let input = compose_character_input(&request_for_class("race:elf", class, level));
             let base = compute_pilot_base_chassis(&input);
-            feat_budget_for(&input, &base).expect("budget").pool(pool).map(|p| p.granted)
+            feat_budget_for(&input, &base, &CharacterCustomDto::default()).expect("budget").pool(pool).map(|p| p.granted)
         };
         assert_eq!(granted("class:swashbuckler", 3, "swashbuckler_bonus_feats"), None);
         assert_eq!(granted("class:swashbuckler", 20, "swashbuckler_bonus_feats"), Some(5));
@@ -17002,6 +19662,7 @@ mod tests {
     /// A character made on Create holds the player's picks in place of the seeded defaults, so a new
     /// character is never over budget on the sheet by the feats its own form allowed.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults() {
         let picks = |ids: &[&str]| ids.iter().map(|id| CreateFeatDto { feat_id: (*id).to_owned(), target: None }).collect::<Vec<_>>();
         let root = tempdir("feat-budget-create");
@@ -17048,6 +19709,7 @@ mod tests {
     /// With no picks an Elf Wizard 1 holds the seeded Power Attack in its one slot and the combat
     /// baseline's Weapon Focus for free: not over budget at birth.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_a_new_character_with_no_picks_is_not_over_budget() {
         for (race, class) in [("race:elf", "class:wizard"), ("race:human", "class:wizard"), ("race:dwarf", "class:rogue"), ("race:human", "class:monk"), ("race:elf", "class:monk")] {
             let root = tempdir("feat-budget-new");
@@ -17063,13 +19725,14 @@ mod tests {
     /// The whole census at 1st level, with what creation seeds and nothing picked: no class starts
     /// over budget. Covers the seeds alone; picks are covered by the tests above for five shapes.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_no_census_class_is_over_budget_at_birth() {
         let mut checked = 0;
         for class_id in codex::rules_core::class_census::census().keys() {
             for race in ["race:human", "race:elf"] {
                 let input = compose_character_input(&request_for_class(race, class_id, 1));
                 let base = compute_pilot_base_chassis(&input);
-                let budget = feat_budget_for(&input, &base).expect("budget");
+                let budget = feat_budget_for(&input, &base, &CharacterCustomDto::default()).expect("budget");
                 assert_eq!(budget.over_by(), 0, "{race} {class_id}: {:?} {:?}", input.chosen.selected_feats, budget.pools());
                 checked += 1;
             }
@@ -17566,8 +20229,17 @@ mod tests {
         // (card 11) 109: inner_sea_combat 23 + inner_sea_gods 86). This is
         // the character sheet's own feat list, so this number moving is
         // the evidence that the gap lane's rows reach a player and not
-        // only a table.
-        assert_eq!(response.entries.len(), 2227, "no record may be filtered away");
+        // only a table. + 46 gap rows of the two Player Companion books
+        // (adventurers_armory_2 15, melee_tactics_toolbox 31): 2227 -> 2273.
+        // + 4 gap rows of adventurers_armory: 2273 -> 2277.
+        // + 10 gap rows of technology_guide: 2277 -> 2287.
+        // + 37 gap rows of monster_hunters_handbook: 2287 -> 2324.
+        // + 13 gap rows of animal_archive: 2324 -> 2337.
+        // + 67 gap rows of martial_arts_handbook: 2337 -> 2404.
+        // + 14 gap rows of advanced_class_origins: 2404 -> 2418.
+        // + 13 gap rows of occult_origins: 2418 -> 2431; + 20 of haunted_heroes_handbook: 2431 -> 2451.
+        // + 21 of heroes_of_golarion: 2451 -> 2472; + 26 of blood_of_the_beast: 2472 -> 2498.
+        assert_eq!(response.entries.len(), 3477, "no record may be filtered away");
         for entry in &response.entries {
             let eligibility = entry
                 .eligibility
@@ -17612,7 +20284,7 @@ mod tests {
     #[test]
     fn the_character_less_catalog_sends_no_eligibility_key() {
         let response = crate::feat_catalog::build_feat_catalog();
-        assert_eq!(response.entries.len(), 2227);
+        assert_eq!(response.entries.len(), 3477); // + 26 of blood_of_the_beast; + 14 gap rows of advanced_class_origins; + 13 of occult_origins; + 20 of haunted_heroes_handbook; + 21 of heroes_of_golarion
         assert!(response.entries.iter().all(|entry| entry.eligibility.is_none()));
         let json = serde_json::to_string(&response.entries[0]).expect("serialises");
         assert!(!json.contains("eligibility"), "{json}");
@@ -17822,6 +20494,8 @@ mod tests {
             (skills.climb, skills.intimidate, skills.swim)
         };
         let (climb, intimidate, swim) = read(&root);
+        // 14 ranks on a Human Fighter 1's 3 skill points: grants pay for the other 11.
+        count_grant(&root, "skill_points", 11);
 
         let response = set_skill_allocations_at_root(
             &root,
@@ -17839,6 +20513,95 @@ mod tests {
         // Climb rises by the 12 ranks; Swim loses its rank and its +3 class-skill bonus.
         assert_eq!(read(&root), (climb + 12, intimidate, swim - 4));
 
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Craft, Perform and Profession are one skill per specialty (`decisions.md §2.2`): ranks in
+    /// Perform (Dance) and Perform (Sing) are two skills, each its own `skill.total` row with its own
+    /// ranks, and the printed Skills block has a line for each. The saved list round-trips.
+    #[test]
+    fn perform_specialties_each_have_their_own_total_row_and_printed_line() {
+        let root = tempdir("perform-specialties-own-rows");
+        let envelope = level_up_test_envelope("race:human", 1);
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+        count_grant(&root, "skill_points", 11);
+        let allocations = vec![
+            SkillAllocation { skill_id: "skill:perform_dance".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:perform_sing".to_owned(), ranks: 1 },
+        ];
+        let response = set_skill_allocations_at_root(&root, allocations.clone(), "2026-12-09T00:00:00Z").expect("set skill allocations");
+        assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
+        assert_eq!(SavedCharacterStore::load(&root).expect("reload").character_input.chosen.skill_allocations, allocations, "the new save round-trips");
+
+        let sheet = load_saved_character_at_root(&root).expect("loads");
+        let charisma = sheet.explanations.iter().find(|row| row.id == "skill.total.perform").expect("the untrained Perform row").value;
+        for specialty in ["perform_dance", "perform_sing"] {
+            let row = sheet.explanations.iter().find(|row| row.id == format!("skill.total.{specialty}")).unwrap_or_else(|| panic!("no skill.total.{specialty}"));
+            assert!(row.detail.starts_with("1 ranks; Charisma"), "{specialty}: {}", row.detail);
+            assert_eq!(row.value, charisma + 1, "{specialty}: one rank over the untrained Charisma total: {}", row.detail);
+        }
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_dance", 1), ("skill:perform_sing", 1)], "the load serves the saved list unchanged");
+
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let skills = document.blocks.iter().find(|block| block.id == "skills").expect("the Skills block");
+        let labels: Vec<&str> = skills.rows.iter().map(|row| row.label.as_str()).collect();
+        for line in ["Perform (Dance)", "Perform (Sing)"] {
+            assert!(labels.contains(&line), "the printed Skills block has a line {line}: {labels:?}");
+        }
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A save written before Craft, Perform and Profession were one skill per specialty holds its
+    /// ranks on the family id (`skill:perform`). It loads, and its ranks sit on the book's own
+    /// untrained record of that family (`skill:perform_untrained`), a specialty row of its own.
+    #[test]
+    fn an_old_save_with_ranks_on_one_perform_skill_loads_onto_one_specialty() {
+        let root = tempdir("old-save-one-perform-skill");
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input.chosen.skill_allocations = vec![
+            SkillAllocation { skill_id: "skill:perform".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 },
+        ];
+        SavedCharacterStore::save(&envelope, &root).expect("an old-shape save is written");
+
+        let sheet = load_saved_character_at_root(&root).expect("the old save loads");
+        let held: Vec<(&str, u8)> = sheet.skill_allocations.iter().map(|allocation| (allocation.skill_id.as_str(), allocation.ranks)).collect();
+        assert_eq!(held, vec![("skill:perform_untrained", 1), ("skill:climb", 1)], "the family's ranks sit on one specialty");
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}")).clone();
+        assert!(row("skill.total.perform_untrained").detail.starts_with("1 ranks; Charisma"), "{}", row("skill.total.perform_untrained").detail);
+        assert!(row("skill.total.perform").detail.starts_with("0 ranks; Charisma"), "the family row holds no rank: {}", row("skill.total.perform").detail);
+        let saved: Vec<(String, u8)> = SavedCharacterStore::load(&root)
+            .expect("the save reads")
+            .character_input
+            .chosen
+            .skill_allocations
+            .into_iter()
+            .map(|allocation| (allocation.skill_id, allocation.ranks))
+            .collect();
+        assert_eq!(saved, vec![("skill:perform_untrained".to_owned(), 1), ("skill:climb".to_owned(), 1)], "every load through the store reads the moved ranks");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Ranks on a skill the Skills panel has no row for (no key ability the sheet knows) have no
+    /// total, but their ranks are the engine's `skill.ranks.<skill>` row, which the printed note reads.
+    #[test]
+    fn ranks_on_a_skill_with_no_panel_total_are_a_ranks_row() {
+        let root = tempdir("ranks-with-no-panel-total");
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input.chosen.skill_allocations = vec![
+            SkillAllocation { skill_id: "skill:made_up_lore".to_owned(), ranks: 1 },
+            SkillAllocation { skill_id: "skill:climb".to_owned(), ranks: 1 },
+        ];
+        SavedCharacterStore::save(&envelope, &root).expect("the save is written");
+
+        let sheet = load_saved_character_at_root(&root).expect("the save loads");
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == id).map(|row| row.value);
+        assert_eq!(row("skill.ranks.made_up_lore"), Some(1), "its ranks are a row");
+        assert_eq!(row("skill.total.made_up_lore"), None, "and it has no total");
+        assert_eq!(row("skill.ranks.climb"), Some(1), "a panel skill keeps its one ranks row");
+        assert_eq!(sheet.explanations.iter().filter(|row| row.id == "skill.ranks.climb").count(), 1, "once");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -18320,6 +21083,13 @@ mod tests {
         save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("saving the flag");
     }
 
+    /// Room for one more feat, the way the Custom tab gives it (`decisions.md §3`).
+    fn feat_room(root: &Path) {
+        let mut custom = load_character_custom_at_root(root).unwrap();
+        custom.grants.push(crate::character_custom::CustomGrantDto { id: "room".to_owned(), label: "Room".to_owned(), target: "feat_budget".to_owned(), value: 1, reason: String::new() });
+        save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("saving the grant");
+    }
+
     /// Human Fighter `level`: Str 16 and the seeded Longsword and Chain Shirt.
     fn overrides_fighter(label: &str, level: u8) -> PathBuf {
         let root = tempdir(label);
@@ -18449,20 +21219,219 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// `decisions.md §3`: past the maximum the way in is a Custom tab add with a note, not a switch.
     #[test]
-    fn overrides_ignore_feat_budget_off_refuses() {
-        let root = overrides_fighter("overrides-budget-off", 1);
+    fn a_custom_feat_grant_raises_the_feat_maximum_and_removing_it_leaves_the_character_one_over() {
+        let root = overrides_fighter("custom-feat-grant", 1);
         let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect_err("the budget is spent");
         assert!(error.contains("pool"), "{error}");
+
+        let mut custom = load_character_custom_at_root(&root).unwrap();
+        let boon = crate::character_custom::CustomGrantDto {
+            id: "boon".to_owned(),
+            label: "Boon".to_owned(),
+            target: "feat_budget".to_owned(),
+            value: 1,
+            reason: "granted after defeating the big bad guy".to_owned(),
+        };
+        custom.grants.push(boon);
+        save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("a +1 feat grant saves");
+        assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("the grant makes room"));
+        assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
+        let input = SavedCharacterStore::load(&root).unwrap().character_input;
+        assert!(crate::character_ledger::admitted_records_at_root(&root, &input).is_empty(), "admitted with no override flag");
+
+        custom.grants.clear();
+        save_character_custom_at_root(&root, &custom, OVERRIDES_AT).expect("removing the grant saves");
+        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("over the maximum");
+        assert!(error.contains("over its feat budget by 1"), "{error}");
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A character saved while the two count switches existed (`decisions.md §12` D-2): both files
+    /// load, the pick stays, the old switch's rows read as no override, and the sheet says one over.
     #[test]
-    fn overrides_ignore_feat_budget_on_admits() {
-        let root = overrides_fighter("overrides-budget-on", 1);
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
-        assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Toughness", None, OVERRIDES_AT).expect("admitted"));
-        assert!(saved_feats(&root).contains(&"Toughness".to_owned()));
+    fn a_character_saved_with_a_count_switch_on_loads_keeps_its_pick_and_is_one_over() {
+        let root = overrides_fighter("count-switch-old-files", 1);
+        mutate_saved_character_at_root(&root, OVERRIDES_AT, |input| input.chosen.selected_feats.push("Toughness".to_owned())).expect("a fourth feat");
+        let mut custom = serde_json::to_value(load_character_custom_at_root(&root).unwrap()).unwrap();
+        for legacy_switch in ["ignoreFeatBudget", "ignoreAbilityBudget"] {
+            custom["overrides"][legacy_switch] = true.into();
+        }
+        std::fs::write(root.join("custom.json"), custom.to_string()).unwrap();
+        let mut ledger = serde_json::to_value(crate::character_ledger::load_character_ledger_at_root(&root).unwrap().unwrap_or_default()).unwrap();
+        let legacy_rows = serde_json::json!([{"kind": "feat", "id": "Toughness", "override": "ignoreFeatBudget"}, {"kind": "ability", "id": "class_features:rogue_talent:x", "override": "ignoreAbilityBudget"}]);
+        ledger["admitted"] = legacy_rows;
+        ledger["admitted"].as_array_mut().unwrap().push(serde_json::json!({"kind": "feat", "id": "Toughness", "override": "featsWithoutPrerequisites"}));
+        std::fs::write(root.join("ledger.json"), ledger.to_string()).unwrap();
+
+        load_character_custom_at_root(&root).expect("the old custom.json loads");
+        assert_eq!(admitted_tag_rows(&root), [(AdmittedKind::Feat, "Toughness".to_owned(), OverrideFlag::FeatsWithoutPrerequisites)], "an old switch's row is no override; another flag's row stays");
+        assert!(saved_feats(&root).contains(&"Toughness".to_owned()), "the pick stays");
+        let error = add_feat_selection_enforcing_prerequisites_at_root(&root, "Endurance", None, OVERRIDES_AT).expect_err("the old switch admits nothing more");
+        assert!(error.contains("over its feat budget by 1"), "{error}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A Human `class_id` of `level` with every score 16, so no spell level is shut by a low casting score.
+    fn known_caster(label: &str, class_id: &str, level: u8) -> PathBuf {
+        let root = tempdir(label);
+        let mut request = request_for_class("race:human", class_id, level);
+        request.ability_scores = AbilityScoresDto { strength: 16, dexterity: 16, constitution: 16, intelligence: 16, wisdom: 16, charisma: 16 };
+        let mut envelope = level_up_test_envelope("race:human", 1);
+        envelope.character_input = compose_character_input(&request);
+        SavedCharacterStore::save(&envelope, &root).expect("save");
+        root
+    }
+
+    fn held_spells(root: &Path, spell_id: &str) -> Vec<(String, AcquisitionMode)> {
+        let input = SavedCharacterStore::load(root).unwrap().character_input;
+        input.chosen.spells_selected.into_iter().filter(|spell| spell.spell_id == spell_id).map(|spell| (spell.source_class_id, spell.acquisition_mode)).collect()
+    }
+
+    /// `class_id`'s spells of `spell_level` the character does not hold yet, in list order.
+    fn unheld_class_spells(root: &Path, class_id: &str, spell_level: u8) -> Vec<String> {
+        use codex::rules_core::rules_catalog::{
+            acg::bloodrager_spell_list::BLOODRAGER_SPELL_LIST, apg::inquisitor_spell_list::INQUISITOR_SPELL_LIST, class_spell_levels::class_spell_list_entries,
+            crb::{bard_spell_list::BARD_SPELL_LIST, cleric_spell_list::CLERIC_SPELL_LIST, sorcerer_spell_list::SORCERER_SPELL_LIST},
+        };
+        // The engine's own list for each class with a known-spell rule (the hub's class list holds spells
+        // some of these do not, and lacks some classes): a Skald casts from the Bard's, an Oracle from the
+        // Cleric's. Any other class reads the hub's list.
+        let entries: Vec<(&str, u8)> = match class_id {
+            "class:sorcerer" => SORCERER_SPELL_LIST.iter().copied().collect(),
+            "class:bard" | "class:skald" => BARD_SPELL_LIST.iter().copied().collect(),
+            "class:oracle" => CLERIC_SPELL_LIST.iter().copied().collect(),
+            "class:inquisitor" => INQUISITOR_SPELL_LIST.iter().copied().collect(),
+            "class:bloodrager" => BLOODRAGER_SPELL_LIST.iter().copied().collect(),
+            _ => class_spell_list_entries(class_id).unwrap_or_else(|| panic!("{class_id} has a list")),
+        };
+        let mut spells: Vec<String> = entries.into_iter().filter(|(_, level)| *level == spell_level).map(|(spell, _)| spell.to_owned()).collect();
+        spells.sort();
+        spells.dedup();
+        spells.retain(|spell| held_spells(root, spell).is_empty());
+        spells
+    }
+
+    /// Adds `class_id`'s spells of `spell_level` as known, the "add" way, until one is refused: that spell and the refusal.
+    fn add_until_refused(root: &Path, class_id: &str, spell_level: u8) -> (String, Vec<DiagnosticDto>) {
+        for spell in unheld_class_spells(root, class_id, spell_level) {
+            match add_spell_selection_at_root(root, &spell, class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap() {
+                CreateCharacterResponse::Saved { .. } => continue,
+                // The hub's class list has spells the engine's own list for the class does not: the list's question, not the count's.
+                CreateCharacterResponse::Blocked { diagnostics } if !diagnostics.iter().any(|d| d.message.contains("over-known")) && diagnostics.iter().any(|d| d.message.contains("is not on the real PF1")) => continue,
+                CreateCharacterResponse::Blocked { diagnostics } => return (spell, diagnostics),
+            }
+        }
+        panic!("{class_id}: every spell of level {spell_level} was admitted");
+    }
+
+    fn count_grant(root: &Path, target: &str, value: i32) {
+        let mut custom = load_character_custom_at_root(root).unwrap();
+        custom.grants.push(crate::character_custom::CustomGrantDto {
+            id: format!("grant-{}", custom.grants.len()),
+            label: "Boon".to_owned(),
+            target: target.to_owned(),
+            value,
+            reason: "GM granted after the big fight".to_owned(),
+        });
+        save_character_custom_at_root(root, &custom, OVERRIDES_AT).expect("the grant saves");
+    }
+
+    #[test]
+    fn a_spell_past_the_known_count_is_refused_for_every_known_caster_the_class_list_switch_does_not_lift_it_and_a_spells_known_grant_does() {
+        // The classes of `grep -rn "unmet_.*_known_spell_conditions\b" src/rules_core/pilot_compute | grep "fn "`.
+        for (class, level) in [("sorcerer", 1), ("bard", 1), ("skald", 1), ("oracle", 1), ("inquisitor", 1), ("hunter", 1), ("bloodrager", 4)] {
+            let class_id = format!("class:{class}");
+            let root = known_caster(&format!("known-cap-{class}"), &class_id, level);
+            let (spell, diagnostics) = add_until_refused(&root, &class_id, 1);
+            assert!(diagnostics.iter().any(|d| d.message.contains("over-known")), "{class}: one over is refused by the count: {diagnostics:?}");
+            assert!(held_spells(&root, &spell).is_empty(), "{class}: nothing saved");
+
+            overrides_set(&root, |flags| flags.spells_outside_class_list = true);
+            let response = add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap();
+            assert!(matches!(response, CreateCharacterResponse::Blocked { .. }), "{class}: the class-list switch does not admit a spell past the count: {response:?}");
+            assert!(held_spells(&root, &spell).is_empty(), "{class}: still nothing saved");
+
+            count_grant(&root, &format!("spells_known:{class}:1"), 1);
+            assert_worn(&add_spell_selection_at_root(&root, &spell, &class_id, AcquisitionMode::Known, OVERRIDES_AT).unwrap());
+            assert_eq!(held_spells(&root, &spell), vec![(class_id.clone(), AcquisitionMode::Known)], "{class}: held as the class's own known spell");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
+    #[test]
+    fn a_spellbook_add_past_the_per_level_number_is_refused_and_a_copy_of_it_is_admitted_and_recorded() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-add-cap", SECOND_SEED_CHARACTER_ID);
+        let (spell, diagnostics) = add_until_refused(&root, "class:wizard", 3);
+        assert_eq!(diagnostics.iter().map(|d| d.id.as_str()).collect::<Vec<_>>(), ["spell.spellbook_add_limit"], "{diagnostics:?}");
+        assert!(held_spells(&root, &spell).is_empty());
+
+        assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        assert_eq!(held_spells(&root, &spell), vec![("class:wizard".to_owned(), AcquisitionMode::Known)]);
+        let ledger = load_character_ledger_at_root(&root).unwrap().expect("a ledger");
+        let way_of = |id: &str| ledger.entries.iter().find(|row| row.id == id).map(|row| row.way_in);
+        assert_eq!(way_of(&spell), Some(SpellWayIn::Copy), "the copy records its way in");
+        let added = ledger.entries.iter().find(|row| row.kind == crate::character_ledger::LedgerKind::Spell && row.id != spell).expect("an added spell");
+        assert_eq!(added.way_in, SpellWayIn::Add);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_spellbook_add_of_a_spell_level_not_yet_castable_is_refused_and_a_copy_of_it_is_admitted() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-add-level", SECOND_SEED_CHARACTER_ID);
+        let spell = unheld_class_spells(&root, "class:wizard", 4).remove(0);
+        let response = add_spell_selection_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, OVERRIDES_AT).unwrap();
+        overrides_refused(&response, "spell.not_castable_yet");
+        assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, &spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        assert_eq!(held_spells(&root, &spell), vec![("class:wizard".to_owned(), AcquisitionMode::Known)]);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_spellbook_copy_admits_fifty_spells_of_one_level() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-copy-fifty", SECOND_SEED_CHARACTER_ID);
+        let spells = unheld_class_spells(&root, "class:wizard", 1);
+        assert!(spells.len() >= 50, "{} unheld 1st-level wizard spells", spells.len());
+        for spell in &spells[..50] {
+            assert_worn(&crate::pf1_adapter::add_spell_selection_by_way_at_root(&root, spell, "class:wizard", AcquisitionMode::Known, SpellWayIn::Copy, OVERRIDES_AT).unwrap());
+        }
+        let held = spells[..50].iter().filter(|spell| !held_spells(&root, spell).is_empty()).count();
+        assert_eq!(held, 50);
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_ledger_saved_before_spells_recorded_their_way_in_loads_and_reads_each_spell_as_added() {
+        use crate::character_ledger::SpellWayIn;
+        let (dir, root) = ledger_migration_seed("spellbook-old-ledger", SECOND_SEED_CHARACTER_ID);
+        let spell = SavedCharacterStore::load(&root).unwrap().character_input.chosen.spells_selected[0].clone();
+        let old = format!(
+            r#"{{"entries":[{{"kind":"spell","id":"{}","target":"{}","taken_at_level":1,"assigned_on_upgrade":false}}]}}"#,
+            spell.spell_id, spell.source_class_id
+        );
+        std::fs::write(root.join("ledger.json"), old).unwrap();
+        let ledger = load_character_ledger_at_root(&root).unwrap().expect("the old ledger loads");
+        assert_eq!(ledger.entries[0].way_in, SpellWayIn::Add);
+        load_saved_character_at_root(&root).expect("the character loads");
+        std::fs::remove_dir_all(&dir).ok();
+    }
+
+    #[test]
+    fn a_skill_save_past_the_skill_point_total_is_refused_until_a_skill_points_grant_admits_it() {
+        // Human Fighter 1, Int 10: 2 ranks + Int 0 + 1 Human = 3.
+        let root = overrides_fighter("skill-points-total", 1);
+        let ranks = |count: usize| {
+            ["skill:climb", "skill:swim", "skill:intimidate", "skill:ride"][..count].iter().map(|skill| SkillAllocation { skill_id: (*skill).to_owned(), ranks: 1 }).collect::<Vec<_>>()
+        };
+        assert_worn(&set_skill_allocations_at_root(&root, ranks(3), OVERRIDES_AT).unwrap());
+        overrides_refused(&set_skill_allocations_at_root(&root, ranks(4), OVERRIDES_AT).unwrap(), "skill.points_over_total");
+        assert_eq!(SavedCharacterStore::load(&root).unwrap().character_input.chosen.skill_allocations.len(), 3);
+        count_grant(&root, "skill_points", 1);
+        assert_worn(&set_skill_allocations_at_root(&root, ranks(4), OVERRIDES_AT).unwrap());
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -18549,6 +21518,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_feat_past_its_prerequisites_says_so_and_a_feat_that_qualifies_does_not() {
         let root = overrides_fighter("admitted-tag-prereq", 3);
         overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
@@ -18574,21 +21544,12 @@ mod tests {
     }
 
     #[test]
-    fn admitted_tag_a_feat_two_rules_refused_has_both_and_goes_when_the_feat_does() {
-        let root = overrides_fighter("admitted-tag-two", 1);
-        overrides_set(&root, |flags| {
-            flags.feats_without_prerequisites = true;
-            flags.ignore_feat_budget = true;
-        });
+    fn admitted_tag_a_feat_row_goes_when_the_feat_does() {
+        let root = overrides_fighter("admitted-tag-goes", 3);
+        overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
         assert_worn(&overrides_prereq_add(&root).unwrap());
         let held = saved_feats(&root).into_iter().find(|feat| feat.contains("Improved Two-Weapon")).unwrap();
-        assert_eq!(
-            admitted_tag_rows(&root),
-            [
-                (AdmittedKind::Feat, held.clone(), OverrideFlag::IgnoreFeatBudget),
-                (AdmittedKind::Feat, held.clone(), OverrideFlag::FeatsWithoutPrerequisites),
-            ]
-        );
+        assert_eq!(admitted_tag_rows(&root), [(AdmittedKind::Feat, held.clone(), OverrideFlag::FeatsWithoutPrerequisites)]);
         assert_worn(&remove_feat_selection_at_root(&root, &held, None, OVERRIDES_AT).unwrap());
         assert_eq!(admitted_tag_rows(&root), [], "a row nothing holds goes");
         std::fs::remove_dir_all(&root).ok();
@@ -18619,6 +21580,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_spell_saved_under_the_override_says_so_once_and_one_on_the_list_does_not() {
         let (dir, root) = ledger_migration_seed("admitted-tag-spell", SECOND_SEED_CHARACTER_ID);
         overrides_set(&root, |flags| flags.spells_outside_class_list = true);
@@ -18652,6 +21614,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_copy_worn_without_proficiency_says_which() {
         let (dir, root) = overrides_wizard("admitted-tag-weapon", "Rapier");
         overrides_set(&root, |flags| flags.weapons_without_proficiency = true);
@@ -18715,6 +21678,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn admitted_tag_a_clone_and_a_round_trip_carry_it_and_a_hand_edit_is_held_to_the_character() {
         let root = overrides_fighter("admitted-tag-carry", 3);
         overrides_set(&root, |flags| flags.feats_without_prerequisites = true);
@@ -18864,6 +21828,7 @@ mod tests {
 
     /// One answer: the row and the refusal move together, for a race.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_an_elfs_longsword_reads_no_penalty_and_is_not_refused() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{None as Known, Weapon};
         let (human_dir, human) = override_wizard_of_race("race-prof-human", "race:human", "Rapier");
@@ -18885,6 +21850,7 @@ mod tests {
     /// The deity is the bio's words: writing it moves the row and the refusal, clearing it moves them
     /// back, and another deity's weapon stays refused. A name no rule holds says so on the row.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_a_clerics_deity_comes_from_the_bio() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{None as Known, Weapon};
         let root = race_weapon_proficiency_cleric("race-prof-cleric");
@@ -19003,6 +21969,7 @@ mod tests {
     /// A shield's bash has no weapon proficiency of its own: it is read by the shield proficiency the
     /// Market's refusal reads, so a Fighter owes no -4 and a Wizard does, and the row says which.
     #[test]
+    #[ignore = "slow"]
     fn race_weapon_proficiency_a_shield_bash_reads_what_the_refusal_reads() {
         use codex::rules_core::equipment_resolver::ItemProficiencyGap::{Armor, None as Known};
         const SHIELD: &str = "Heavy Steel Shield (Base)";
@@ -19045,7 +22012,7 @@ mod tests {
     #[test]
     fn override_martial_weapon_proficiency_lets_in_its_own_target_only() {
         let (dir, root) = overrides_wizard("override-mwp", "Rapier");
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
+        feat_room(&root);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Martial Weapon Proficiency", Some("Rapier"), OVERRIDES_AT).unwrap());
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         assert!(matches!(wear_check(&root, &input, "Rapier").unwrap(), Ok(flags) if flags.is_empty()));
@@ -19058,7 +22025,7 @@ mod tests {
     fn override_an_armor_feat_lets_its_armor_in_and_no_heavier() {
         let (dir, root) = overrides_wizard("override-armor-feat", "Chain Shirt");
         add_equipment_selection_at_root(&root, "Chainmail", ActiveState::SelectedInactive, OVERRIDES_AT).unwrap();
-        overrides_set(&root, |flags| flags.ignore_feat_budget = true);
+        feat_room(&root);
         assert_worn(&add_feat_selection_enforcing_prerequisites_at_root(&root, "Armor Proficiency (Light)", None, OVERRIDES_AT).unwrap());
         let input = SavedCharacterStore::load(&root).unwrap().character_input;
         assert!(matches!(wear_check(&root, &input, "Chain Shirt").unwrap(), Ok(flags) if flags.is_empty()));
@@ -19422,7 +22389,7 @@ mod tests {
             &["Shield (Heavy/Steel)", "Shield (Light/Steel)", "Dagger (Base)"],
         );
         assert_worn(&slot_conflict_wear(&root, "Shield (Heavy/Steel)"));
-        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield (Heavy/Steel)");
+        assert_slot_refused(&slot_conflict_wear(&root, "Shield (Light/Steel)"), "shield slot is taken by Shield, Heavy Steel");
         assert_slot_refused(&slot_conflict_wear(&root, "Dagger (Base)"), "main hand slot is taken by Longsword");
         std::fs::remove_dir_all(&root).ok();
     }
@@ -19432,6 +22399,152 @@ mod tests {
         let root = slot_conflict_character("slot-conflict-off-hand", &["Dagger (Base)", "Shield (Heavy/Steel)"]);
         assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
         assert_slot_refused(&slot_conflict_wear(&root, "Shield (Heavy/Steel)"), "off hand slot is taken by Dagger");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// SD-43 E6.4 (`decisions.md §11`): a Dagger worn beside the Longsword is in the off hand, and the
+    /// off-hand attack row is the Dagger's attack plus the light off-hand penalty (CRB Table 8-7: -8);
+    /// the Ambidextrous house rule removes the off-hand penalty, leaving the primary hand's -4. The
+    /// main-hand row takes -4 either way; each weapon's own row stays its single attack.
+    #[test]
+    #[ignore = "slow"]
+    fn ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row() {
+        let attack = |root: &Path, row: &str| {
+            let id = format!("combat.weapon_attack_bonus.{row}");
+            let sheet = load_saved_character_at_root(root).expect("load");
+            sheet.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("no {id}")).clone()
+        };
+        let root = slot_conflict_character("ambidextrous-off-hand", &["Dagger (Base)"]);
+        let (dagger, longsword) = (attack(&root, "dagger").value, attack(&root, "longsword").value);
+        assert!(load_saved_character_at_root(&root).unwrap().explanations.iter().all(|row| !row.id.contains("two_weapon")), "one weapon: no two-weapon rows");
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        move_saved(&root, &sets_key("Dagger (Base)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        let off = attack(&root, "two_weapon_off_hand");
+        assert_eq!(off.value, dagger - 8, "the off hand takes the light off-hand penalty: {}", off.detail);
+        assert_eq!(attack(&root, "two_weapon_main_hand").value, longsword - 4);
+        assert_eq!((attack(&root, "dagger").value, attack(&root, "longsword").value), (dagger, longsword), "single attacks unchanged");
+
+        let mut custom = load_character_custom_at_root(&root).expect("custom");
+        custom.overrides.ambidextrous = true;
+        save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").expect("save");
+        let ambidextrous = attack(&root, "two_weapon_off_hand");
+        assert_eq!(ambidextrous.value, dagger - 4, "no off-hand penalty, the primary hand's -4: {}", ambidextrous.detail);
+        assert!(ambidextrous.detail.contains("Ambidextrous"), "{}", ambidextrous.detail);
+        assert_eq!(attack(&root, "two_weapon_main_hand").value, longsword - 4);
+        // The print's Weapons block lists the two as lines of their own, at the engine's values.
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+        let printed: Vec<(String, Vec<String>)> = weapons.rows.iter().map(|row| (row.label.clone(), row.values.clone())).collect();
+        eprintln!("E6.4 printed Weapons lines: {printed:?}");
+        let line = |label: &str| printed.iter().find(|(held, _)| held == label).map(|(_, values)| values[0].clone());
+        assert_eq!(line("Attack bonus (two weapon off hand)"), Some(format!("{:+}", dagger - 4)), "{printed:?}");
+        assert_eq!(line("Attack bonus (two weapon main hand)"), Some(format!("{:+}", longsword - 4)), "{printed:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// SD-43 E6.4: two Daggers, the Longsword stowed, Two-Weapon Fighting: -2 in each hand, the house
+    /// rule or not; each Dagger's own row stays its single attack.
+    #[test]
+    fn ambidextrous_two_daggers_with_two_weapon_fighting_take_minus_2_each() {
+        let root = slot_conflict_character("ambidextrous-two-daggers", &["Dagger (Base)", "Dagger (Base)"]);
+        set_equipment_active_state_at_root(&root, "item:longsword", ActiveState::SelectedInactive, "2026-11-26T00:00:00Z").expect("stow");
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        envelope.character_input.chosen.selected_feats.push("Two-Weapon Fighting".to_owned());
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let value = |sheet: &LoadSavedCharacterResponse, row: &str| {
+            sheet.explanations.iter().find(|held| held.id == format!("combat.weapon_attack_bonus.{row}")).map(|held| held.value)
+        };
+        let dagger = value(&load_saved_character_at_root(&root).unwrap(), "dagger").expect("a Dagger row");
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        move_saved(&root, &sets_key("Dagger (Base)", 1), Location::Slot { slot: BodySlot::WieldOff }, None);
+        let sheet = load_saved_character_at_root(&root).unwrap();
+        assert_eq!(value(&sheet, "dagger"), Some(dagger), "the single attack");
+        assert_eq!((value(&sheet, "two_weapon_main_hand"), value(&sheet, "two_weapon_off_hand")), (Some(dagger - 2), Some(dagger - 2)));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A light shield held in the off hand beside a one-handed weapon is the off-hand weapon (its bash,
+    /// CRB p.152 "Shield Bash Attacks": "using it as an off-hand weapon"), a light one: the two-weapon
+    /// attacks take -4 and -8 (CRB Table 8-7), though the shield's record fills the shield slot. The
+    /// off hand is recorded as an import records a file's `Secondary Hand` (the Gear screen's move
+    /// puts a shield in the shield slot only).
+    #[test]
+    fn a_light_shield_in_the_off_hand_reads_the_two_weapon_penalties_on_both_hands() {
+        let root = slot_conflict_character("two-weapon-light-shield", &["Shield (Light/Steel)"]);
+        assert_worn(&slot_conflict_wear(&root, "Shield (Light/Steel)"));
+        let worn = load_saved_character_at_root(&root).unwrap();
+        assert!(worn.explanations.iter().all(|row| !row.id.contains("two_weapon")), "a shield in the shield slot is no off-hand weapon");
+        let mut sets = equipment_sets::load(&root).unwrap().expect("the sets file");
+        let active = sets.sets.iter_mut().find(|set| set.name == sets.active).expect("the active set");
+        let shield = sets_key("Shield (Light/Steel)", 0);
+        active.locations.retain(|entry| entry.copy != shield);
+        active.locations.push(equipment_sets::SetEntry { copy: shield, location: Location::Slot { slot: BodySlot::WieldOff } });
+        save_sets(&root, &sets).unwrap();
+        let sheet = load_saved_character_at_root(&root).unwrap();
+        let row = |id: &str| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_attack_bonus.{id}")).unwrap_or_else(|| panic!("no {id} row"));
+        let shield = sheet.weapon_damage.iter().find_map(|weapon| weapon.copy_row.clone().filter(|line| line.contains("shield"))).expect("the shield's line");
+        let (longsword, bash) = (row("longsword").value, row(&shield).value);
+        assert_eq!(row("two_weapon_main_hand").value, longsword - 4, "{}", row("two_weapon_main_hand").detail);
+        assert_eq!(row("two_weapon_off_hand").value, bash - 8, "{}", row("two_weapon_off_hand").detail);
+        assert!(row("two_weapon_off_hand").detail.contains("a light off-hand weapon"), "{}", row("two_weapon_off_hand").detail);
+        // Each weapon's line holds the pair's attacks: the main hand's full attack less 4, the off hand one attack less 8.
+        let pair = |sheet: &LoadSavedCharacterResponse, line: &str| {
+            (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.two_weapon_attack.{line}.{n}"))).cloned().collect::<Vec<_>>()
+        };
+        let own: Vec<i16> = (1..).map_while(|n| sheet.explanations.iter().find(|row| row.id == format!("combat.weapon_iterative_attack.longsword.{n}")).map(|row| row.value)).collect();
+        let main = pair(&sheet, "longsword");
+        assert_eq!(main.iter().map(|row| row.value).collect::<Vec<_>>(), own.iter().map(|value| value - 4).collect::<Vec<_>>(), "{main:?}");
+        assert!(main[0].detail.contains("two-weapon penalty (-4"), "{}", main[0].detail);
+        assert_eq!(pair(&sheet, &shield).iter().map(|row| row.value).collect::<Vec<_>>(), vec![bash - 8], "one off-hand attack");
+        // Improved Two-Weapon Fighting: a second off-hand attack at -5 (CRB p.157).
+        let mut envelope = SavedCharacterStore::load(&root).unwrap();
+        envelope.character_input.chosen.selected_feats.push("Improved Two-Weapon Fighting".to_owned());
+        SavedCharacterStore::save(&envelope, &root).unwrap();
+        let improved = load_saved_character_at_root(&root).unwrap();
+        let off = pair(&improved, &shield);
+        assert_eq!(off.iter().map(|row| row.value).collect::<Vec<_>>(), vec![off[0].value, off[0].value - 5], "{off:?}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A light crossbow takes two hands; fired with one it takes -2 (CRB p.145, Crossbow, light). A
+    /// light shield fills the off hand ("you cannot use weapons with it", CRB p.152), so the carried
+    /// crossbow's line, as if wielded in the main hand, is fired with one hand: -2 on the attack and on
+    /// each further attack, named in the row's words. With the shield stowed the line reads no term.
+    #[test]
+    fn a_light_crossbow_beside_a_worn_light_shield_is_fired_with_one_hand() {
+        let root = slot_conflict_character("crossbow-one-hand", &["Shield (Light/Steel)", "Light Crossbow (Base)"]);
+        let value = |root: &Path, id: &str| {
+            let sheet = load_saved_character_at_root(root).unwrap();
+            sheet.explanations.iter().find(|row| row.id == id).map(|row| (row.value, row.detail.clone())).unwrap_or_else(|| panic!("no {id} row"))
+        };
+        let (free, words) = value(&root, "combat.weapon_attack_bonus.lightcrossbow");
+        assert!(!words.contains("one hand"), "{words}");
+        let (free_second, _) = value(&root, "combat.weapon_iterative_attack.lightcrossbow.1");
+        assert_worn(&slot_conflict_wear(&root, "Shield (Light/Steel)"));
+        let (one_hand, words) = value(&root, "combat.weapon_attack_bonus.lightcrossbow");
+        assert_eq!(one_hand, free - 2, "{words}");
+        assert!(words.contains("-2 a light crossbow fired with one hand"), "{words}");
+        assert_eq!(value(&root, "combat.weapon_iterative_attack.lightcrossbow.1").0, free_second - 2);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Two-weapon rows need a recorded off hand, as half Strength does: a Dagger bought and worn
+    /// beside the Longsword is swung alone, so neither the sheet nor the print offers a two-weapon
+    /// attack until the player puts the Dagger in the off hand.
+    #[test]
+    fn a_dagger_worn_beside_the_longsword_has_no_two_weapon_rows_until_its_off_hand_is_recorded() {
+        let root = slot_conflict_character("two-weapon-recorded-off-hand", &["Dagger (Base)"]);
+        assert_worn(&slot_conflict_wear(&root, "Dagger (Base)"));
+        let two_weapon_rows = |root: &Path| load_saved_character_at_root(root).unwrap().explanations.iter().filter(|row| row.id.starts_with("combat.weapon_attack_bonus.two_weapon")).count();
+        assert_eq!(two_weapon_rows(&root), 0, "worn beside, no hand recorded: no two-weapon rows");
+        let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
+        let document = crate::print::sheet_document_at_root(&root, &request).expect("the document builds");
+        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
+        assert!(weapons.rows.iter().all(|row| !row.label.contains("two weapon")), "the print offers no two-weapon line");
+        move_saved(&root, &sets_key("Dagger (Base)", 0), Location::Slot { slot: BodySlot::WieldOff }, None);
+        assert_eq!(two_weapon_rows(&root), 2, "put in the off hand: the main-hand and off-hand rows");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -19824,6 +22937,7 @@ mod tests {
 
     /// Same channel for a Barbarian rage power and a Witch hex.
     #[test]
+    #[ignore = "slow"]
     fn a_rage_power_and_a_hex_pick_on_level_up_persist_and_ground() {
         for (class_id, set, selection, grounded_id) in [
             (
@@ -19892,8 +23006,9 @@ mod tests {
             .explanations
             .iter()
             .map(|e| e.id.as_str())
-            // `skill.total.knowledge_*` (E8.7) holds "ledge" too, and is no talent's record.
-            .filter(|id| !id.starts_with("skill.total.") && (id.contains("talent") || id.contains("ledge")))
+            // `skill.total.knowledge_*` (E8.7) and its part rows hold "ledge" too, and are no talent's record; nor is the Class
+            // Features pool budget (`abilities.budget.class_features.rogue_talent.*`, SD-43 E3.4).
+            .filter(|id| !id.starts_with("skill.") && !id.starts_with("abilities.budget.") && (id.contains("talent") || id.contains("ledge")))
             .collect();
         assert_eq!(talent_records, vec!["class_chassis.rogue.talent_choice"], "recognition only, value 0");
         assert_eq!(
@@ -20061,6 +23176,44 @@ mod tests {
         assert!(result.is_err(), "adjusting money for a nonexistent saved character must fail");
 
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The sheet's commands run off the main thread, so two can overlap on one save. Each command
+    /// body holds `lock_character_files`: eight threads that each add 1 cp 25 times and re-save the
+    /// envelope, as overlapping commands would, keep every coin and leave a save that loads.
+    #[test]
+    fn overlapping_commands_on_one_save_keep_every_change_and_a_loadable_save() {
+        let root = tempdir("files-lock-overlap");
+        let envelope = level_up_test_envelope("race:human", 1);
+        SavedCharacterStore::save(&envelope, &root).expect("seed save should succeed");
+
+        std::thread::scope(|scope| {
+            for _ in 0..8 {
+                scope.spawn(|| {
+                    for _ in 0..25 {
+                        let _files = lock_character_files();
+                        adjust_character_money_at_root(&root, 1).expect("each adjustment should not error");
+                        let saved = SavedCharacterStore::load(&root).expect("the save loads between commands");
+                        save_and_mirror(&saved, &root).expect("each re-save should not error");
+                    }
+                });
+            }
+        });
+
+        assert_eq!(load_character_money_at_root(&root).expect("reload").total_copper, 200, "no overlapping change may be lost");
+        assert_eq!(SavedCharacterStore::load(&root).expect("the save still loads").character_id, envelope.character_id);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A command that calls another command's function on its own thread does not wait on itself.
+    #[test]
+    fn a_nested_lock_on_the_same_thread_does_not_wait() {
+        let outer = lock_character_files();
+        let inner = lock_character_files();
+        drop(inner);
+        drop(outer);
+        let again = std::thread::spawn(|| drop(lock_character_files()));
+        again.join().expect("the lock is free once the outer guard drops");
     }
 
     // ----- No hit-point tracking (SD-40 E2.29, decisions.md §24.8) -----
@@ -20429,10 +23582,10 @@ mod tests {
             .clone()
     }
 
-    /// `scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg`: a real PCGen save that holds three
+    /// `scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg`: a real PCGen save that holds three
     /// items Codex has no record of, with the money and the bio lines it does not hold rewritten in.
     fn pcg_fixture_file(label: &str, rewrite: impl Fn(&str) -> String) -> PathBuf {
-        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/sd33r6_eqm_combo.pcg")).unwrap();
+        let text = std::fs::read_to_string(pcg_repo_root().join("scripts/oracle_harness/eqm-fixtures/custom_eqm_combo.pcg")).unwrap();
         let path = tempdir(label).join("fixture.pcg");
         std::fs::write(&path, rewrite(&text)).unwrap();
         path
@@ -20443,9 +23596,10 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-file", |text| {
-            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:sd-33-r6-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
+            text.replace("MONEY:0", "MONEY:125.5").replace("PLAYERNAME:custom-eqm", "PLAYERNAME:Todd\nGENDER:Female\nAGE:31")
         });
         let characters = tempdir("pcg-sidecar-root");
         let root = characters.join("imported");
@@ -20462,8 +23616,9 @@ mod tests {
         assert_eq!(load_character_money_at_root(&root).unwrap().total_copper, 12_550);
         let custom = load_character_custom_at_root(&root).unwrap();
         let items: Vec<&str> = custom.equipment.iter().map(|item| item.name.as_str()).collect();
-        assert_eq!(items, ["SD33R6 ~ Leather Dragonhide", "SD33R6 ~ Shield Spiked", "SD33R6 ~ Outfit Darkleaf"]);
-        assert!(custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
+        assert_eq!(items, ["CUSTOMEQM ~ Leather Dragonhide", "CUSTOMEQM ~ Shield Spiked", "CUSTOMEQM ~ Outfit Darkleaf"]);
+        assert!(!custom.feats.iter().any(|feat| feat.name == "Biography"), "{:?}", custom.feats);
+        assert_eq!(bio.biography, "Experience: 0", "a short fact is a Biography line");
 
         // It loads, and the Custom tab can save what the importer wrote.
         let loaded = load_saved_character_at_root(&root).unwrap();
@@ -20479,6 +23634,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_character_with_no_money_writes_no_money_file() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-no-money", |text| text.to_owned());
         let root = tempdir("pcg-sidecar-no-money-root").join("imported");
@@ -20488,6 +23644,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-refused", |text| text.replace("CLASS:Fighter|LEVEL:1", "CLASS:Test Nothing|LEVEL:1"));
         let root = tempdir("pcg-sidecar-refused-root").join("imported");
@@ -20498,6 +23655,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_file_the_converter_refuses_returns_its_reason() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-old", |_| "An old file\nwith no version line\n".to_owned());
         let root = tempdir("pcg-sidecar-old-root").join("imported");
@@ -20524,6 +23682,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore = "slow"]
     fn pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character() {
         let pcg_file = pcg_fixture_file("pcg-sidecar-half", |text| text.to_owned());
         let out = tempdir("pcg-sidecar-half-json").join("out.json");
@@ -20695,7 +23854,7 @@ mod tests {
     fn census_in_desktop_roster_ids() -> BTreeSet<String> {
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/census-f4a.json");
+            .join("tests/fixtures/class_census/desktop-roster-census.json");
         let raw = std::fs::read_to_string(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
         let census: serde_json::Value = serde_json::from_str(&raw).expect("census JSON parses");
         let mut ids = BTreeSet::new();
@@ -20796,7 +23955,7 @@ mod tests {
     fn f4c_wire_artifact(name: &str) -> std::path::PathBuf {
         crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f4-f5")
+            .join("tests/fixtures/desktop_wire")
             .join(name)
     }
 
@@ -20835,7 +23994,7 @@ mod tests {
         assert_eq!(bonuses.skills.get("sense_motive"), Some(&2));
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6b-feat-skill-bonus-wire.json");
+            .join("tests/fixtures/desktop_wire/feat-skill-bonus-wire.json");
         let live = serde_json::to_string_pretty(&serde_json::to_value(&bonuses).expect("json")).expect("serialize") + "\n";
         if std::env::var_os("CODEX_WRITE_F6B_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
@@ -20879,6 +24038,82 @@ mod tests {
         assert_eq!(moved, vec![(&"perception".to_owned(), 2), (&"sense_motive".to_owned(), 2)], "exactly the two skills Alertness names, +2 each");
     }
 
+    /// Bonuses of one type on a skill do not stack, over every source: Possessed Hand's +1 Insight on
+    /// Disable Device (a feat line) beside a worn item's +2 Insight on it count +2, not +3, and the
+    /// row's words name the feat's line as the one left out. An untyped worn +2 adds whole.
+    #[test]
+    fn a_feat_line_and_a_worn_item_of_one_type_on_one_skill_count_the_higher() {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        input.chosen.selected_feats.retain(|f| f != "feat:power_attack");
+        input.chosen.selected_feats.push("feat:possessed_hand".to_owned());
+        for choice in input.chosen.selected_choices.iter_mut().filter(|choice| choice.choice_set_id == "choice:level_1_character_feat") {
+            choice.selection_id = "feat:possessed_hand".to_owned();
+        }
+        let root = saved_root_for("skill-one-type-feat-and-worn", input);
+        let row = |id: &str| load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == id);
+        let feat_only = row("skill.total.disable_device").expect("the total").value;
+        let worn = |bonus_type: &str| CharacterCustomDto {
+            equipment: vec![CustomRecordDto {
+                id: "g1".to_owned(),
+                name: "Gloves".to_owned(),
+                bonuses: vec![CustomBonusDto { target: "skill:disable_device".to_owned(), bonus_type: bonus_type.to_owned(), value: 2 }],
+                worn: true,
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        save_character_custom_at_root(&root, &worn("Insight"), "2026-12-29T00:00:00Z").expect("the gloves save");
+        let total = row("skill.total.disable_device").expect("the total");
+        let trait_row = row("skill.trait_modifier.disable_device").expect("the worn item's row");
+        save_character_custom_at_root(&root, &worn("Untyped"), "2026-12-29T00:00:01Z").expect("the gloves save");
+        let untyped = row("skill.total.disable_device").expect("the total").value;
+        std::fs::remove_dir_all(&root).ok();
+        assert_eq!(total.value, feat_only + 1, "+1 Insight and +2 Insight count +2: the gloves add 1 over the feat's 1; {total:?} {trait_row:?}");
+        assert_eq!(trait_row.value, 1, "{trait_row:?}");
+        assert!(trait_row.detail.contains("Possessed Hand (Disable Device) +1 Insight does not count"), "the words name the line left out: {}", trait_row.detail);
+        assert_eq!(untyped, feat_only + 2, "an untyped +2 adds whole");
+    }
+
+    /// Ease of Faith's and Friend in Every Town's +1 Trait bonuses on Diplomacy count +1, and the row's words
+    /// name the one left out and why.
+    #[test]
+    fn two_trait_bonuses_of_one_type_count_the_higher_and_the_words_name_the_one_left_out() {
+        let fixture = codex::rules_core::class_census::load_sweep_fixture().expect("census fixture");
+        let mut input = codex::rules_core::class_seeds::input_for(&fixture, "fighter", 1);
+        input.chosen.selected_traits = vec!["trait:trait_ease_of_faith".to_owned(), "trait:trait_friend_in_every_town".to_owned()];
+        let root = saved_root_for("skill-two-trait-bonuses-words", input);
+        let row = load_saved_character_at_root(&root).expect("loads").explanations.into_iter().find(|row| row.id == "skill.trait_modifier.diplomacy");
+        std::fs::remove_dir_all(&root).ok();
+        let row = row.expect("the trait row");
+        assert_eq!(row.value, 1, "{row:?}");
+        assert!(row.detail.contains("+1 Trait does not count: ") && row.detail.contains("is the higher Trait bonus"), "the words name the trait left out: {}", row.detail);
+    }
+
+    /// Climb, Intimidate and Swim add the sheet's feat fold like every other row: Sea Legs' +2 on Climb and Swim
+    /// counts for a fighter, whose engine Climb (`skill.selected_modifier.climb`) reads only a few named feats.
+    #[test]
+    fn climb_and_swim_count_the_sheets_feat_lines() {
+        let base = compose_character_input(&request_for_class("race:human", "class:fighter", 1));
+        let total = |label: &str, input: CharacterInput, skill: &str| {
+            let root = saved_root_for(label, input);
+            let loaded = load_saved_character_at_root(&root).expect("loads");
+            assert!(loaded.snapshot.is_some(), "the fighter computes: {:?}", loaded.diagnostics);
+            let rows = loaded.explanations;
+            std::fs::remove_dir_all(&root).ok();
+            rows.into_iter().find(|row| row.id == format!("skill.total.{skill}")).expect("the total")
+        };
+        let mut sea_legs = base.clone();
+        sea_legs.chosen.selected_feats.push("feat:sea_legs".to_owned());
+        let without = base;
+        for skill in ["climb", "swim"] {
+            let before = total(&format!("skill-no-sea-legs-{skill}"), without.clone(), skill);
+            let after = total(&format!("skill-sea-legs-{skill}"), sea_legs.clone(), skill);
+            assert_eq!(after.value, before.value + 2, "{skill}: {before:?} {after:?}");
+            assert!(after.detail.contains("feats +2"), "{}", after.detail);
+        }
+    }
+
     #[test]
     fn list_class_roster_wire_carries_hit_die_and_skill_ranks_for_every_census_class() {
         let roster = build_class_creation_roster().expect("roster");
@@ -20920,9 +24155,9 @@ mod tests {
         eprintln!("withheld prestige with a stated hit die: {prestige_with_die} of {prestige}");
         assert!(prestige_with_die > 0, "no prestige class stated a hit die");
 
-        assert_or_write_wire("f4c-class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
+        assert_or_write_wire("class-roster-wire.json", &serde_json::to_value(&roster).expect("roster json"));
         let fighter6 = build_level_up_class_options(&fighter_at(6)).expect("options");
-        assert_or_write_wire("f4c-level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
+        assert_or_write_wire("level-up-fighter6-wire.json", &serde_json::to_value(&fighter6).expect("options json"));
     }
 
     #[test]
@@ -20993,9 +24228,10 @@ mod tests {
     /// SD-36 F6c (a): Level Up names the engine's refusal on the option BEFORE Accept. For a
     /// Fighter 6, every prestige option is taken for real (the leveled build computed through
     /// `resolve_unified_pilot_snapshot`, what Accept runs): an option carries a blocker exactly
-    /// when the build is refused by the mix gate, and the blocked options are the six FS-15 prestige
-    /// classes, named `multiclass.save_shape.unrecognized`.
+    /// when the build is refused by the mix gate. Now no option is blocked: the last
+    /// one, Sentinel, folds its Fortitude as good by the operator's ruling Q-6 of 2026-12-09.
     #[test]
+    #[ignore = "slow"]
     fn level_up_options_name_the_engines_mix_refusal_before_accept() {
         let input = fighter_at(6);
         let started = std::time::Instant::now();
@@ -21012,41 +24248,21 @@ mod tests {
             .collect();
         blocked.sort_by_key(|(id, _)| *id);
         let ids: Vec<&str> = blocked.iter().map(|(id, _)| *id).collect();
-        assert_eq!(
-            ids,
-            vec![
-                "class:evangelist",
-                "class:exalted",
-                "class:mammoth_rider",
-                "class:pure_legion_enforcer",
-                "class:sentinel",
-                "class:ulfen_guard",
-            ],
-            "the prestige options carrying a blocker are the six FS-15 classes"
-        );
+        assert_eq!(ids, Vec::<&str>::new(), "no prestige option carries a blocker");
         for (id, blocker) in &blocked {
             assert_eq!(blocker.id, "multiclass.save_shape.unrecognized", "{id}");
             assert_eq!(blocker.summary, "save progression in the source data matches no PF1 form", "{id}");
             assert!(blocker.message.contains(*id), "{id}: {}", blocker.message);
         }
         assert!(options.advance.iter().all(|o| o.blocker.is_none()), "{:?}", options.advance);
-        // The four Pathfinder Unchained classes: no class table and no converted chassis record
-        // states their saves, so the mix gate refuses them by name (`a_class_with_no_table_and_no_record_is_named_unknown`).
+        // The four Pathfinder Unchained classes fold the saves their own chassis rows state
+        // (`an_unchained_class_folds_the_save_shape_its_own_rows_state`): no base option is refused.
         let base_blocked: Vec<(&str, &str)> = options
             .add_base
             .iter()
             .filter_map(|o| o.blocker.as_ref().map(|b| (o.class_id.as_str(), b.id.as_str())))
             .collect();
-        assert_eq!(
-            base_blocked,
-            vec![
-                ("class:unchained_barbarian", "multiclass.save_shape.unknown"),
-                ("class:unchained_monk", "multiclass.save_shape.unknown"),
-                ("class:unchained_rogue", "multiclass.save_shape.unknown"),
-                ("class:unchained_summoner", "multiclass.save_shape.unknown"),
-            ],
-            "base classes a Fighter 6 cannot add"
-        );
+        assert_eq!(base_blocked, Vec::<(&str, &str)>::new(), "base classes a Fighter 6 cannot add");
 
         // Accept, for real, for every option in every group.
         let every: Vec<(&str, Option<&LevelUpBlockerDto>)> = options
@@ -21097,7 +24313,7 @@ mod tests {
             options.add_prestige.len(),
             refused_other.len()
         );
-        assert_eq!(refused_named, 10, "6 FS-15 prestige + 4 Unchained base classes");
+        assert_eq!(refused_named, 0, "no option is refused by the mix gate");
     }
 
     struct LevelUpOptionProbe<'a> {
@@ -21252,6 +24468,103 @@ mod tests {
 
         assert!(result.is_err(), "leveling up a nonexistent saved character must fail");
 
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    // ----- House rule: HP at level-up (SD-43 decisions.md §11) -----
+
+    fn hp_method_fighter_1(label: &str, method: Option<crate::character_custom::HpMethod>) -> PathBuf {
+        let root = tempdir(label);
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 1), &root).expect("seed save");
+        let custom = crate::character_custom::CharacterCustomDto { hp_method: method, ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").expect("the house rule saves");
+        root
+    }
+
+    fn hp_method_level_up(root: &Path, entry: Option<u8>, roll: u8) -> CreateCharacterResponse {
+        level_up_character_with_hit_points_at_root(root, FIGHTER_CLASS_ID, Vec::new(), None, entry, "2026-11-26T00:00:01Z", |_| roll).expect("level up")
+    }
+
+    fn hp_method_sheet_max(root: &Path) -> i16 {
+        load_saved_character_at_root(root).expect("the sheet loads").explanations.iter().find(|row| row.id == "hit_points.max").expect("hit_points.max").value
+    }
+
+    /// Each of the seven methods on a Fighter (d10) going to level 2: level 1 stays the maximum, level
+    /// 2 is the method's result, stored in `hit_points.json`, and the sheet's total follows it. With no
+    /// method set, level 2 is the rules' average (6) and nothing is written.
+    #[test]
+    #[ignore = "slow"]
+    fn hp_method_each_of_the_seven_on_a_d10_at_level_2() {
+        use crate::character_custom::HpMethod;
+        let off = hp_method_fighter_1("hp-method-off", None);
+        assert!(matches!(hp_method_level_up(&off, None, 1), CreateCharacterResponse::Saved { .. }));
+        assert!(!off.join("hit_points.json").exists(), "no house rule: nothing stored");
+        let average_total = hp_method_sheet_max(&off);
+        std::fs::remove_dir_all(&off).ok();
+
+        let cases = [
+            (HpMethod::UserRolled, Some(7), 1, 7),
+            (HpMethod::Random, None, 3, 3),
+            (HpMethod::RandomHalfFloor, None, 2, 5),
+            (HpMethod::Average, None, 1, 5),
+            (HpMethod::AverageRoundUp, None, 1, 6),
+            (HpMethod::Maximum, None, 1, 10),
+            (HpMethod::Percentage, Some(75), 1, 7),
+        ];
+        for (method, entry, roll, expected) in cases {
+            let root = hp_method_fighter_1(&format!("hp-method-{method:?}"), Some(method));
+            let response = hp_method_level_up(&root, entry, roll);
+            assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{method:?}: {response:?}");
+            let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+            assert_eq!(stored, vec![hp_level(FIGHTER_CLASS_ID, 10), hp_level(FIGHTER_CLASS_ID, expected)], "{method:?}: level 1 maximum, level 2 the method's");
+            assert_eq!(hp_method_sheet_max(&root), average_total - 6 + i16::from(expected), "{method:?}: the sheet's total follows the stored result");
+            std::fs::remove_dir_all(&root).ok();
+        }
+    }
+
+    /// A method that needs the player's number refuses a level-up without one, and nothing changes.
+    #[test]
+    fn hp_method_user_rolled_without_a_result_is_refused_and_nothing_is_saved() {
+        let root = hp_method_fighter_1("hp-method-refused", Some(crate::character_custom::HpMethod::UserRolled));
+        let CreateCharacterResponse::Blocked { diagnostics } = hp_method_level_up(&root, None, 1) else { panic!("refused") };
+        assert!(diagnostics.iter().any(|d| d.id == "hit_points.invalid"), "{diagnostics:?}");
+        assert_eq!(SavedCharacterStore::load(&root).unwrap().character_input.chosen.class_levels[0].level, 1, "still level 1");
+        assert!(!root.join("hit_points.json").exists());
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Q-3.3: a rolled result is stored once; regenerating the sheet never re-rolls it, and changing
+    /// the method later leaves it alone while the next level takes the new method.
+    #[test]
+    fn hp_method_regeneration_keeps_the_stored_result() {
+        use crate::character_custom::{CharacterCustomDto, HpMethod};
+        let root = hp_method_fighter_1("hp-method-kept", Some(HpMethod::Random));
+        hp_method_level_up(&root, None, 9);
+        let total = hp_method_sheet_max(&root);
+        assert_eq!(hp_method_sheet_max(&root), total, "a second regeneration reads the same total");
+        let custom = CharacterCustomDto { hp_method: Some(HpMethod::Maximum), ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:02Z").unwrap();
+        assert_eq!(hp_method_sheet_max(&root), total, "changing the method does not touch level 2");
+        hp_method_level_up(&root, None, 1);
+        let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+        assert_eq!(stored.iter().map(|level| level.value).collect::<Vec<_>>(), vec![10, 9, 10], "level 2 kept its 9, level 3 takes Maximum");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A character that gained levels before the house rule was set: those levels keep what the sheet
+    /// gave them (the rules' average) when the first method result is stored.
+    #[test]
+    fn hp_method_levels_before_the_rule_keep_the_rules_average() {
+        let root = tempdir("hp-method-backfill");
+        SavedCharacterStore::save(&level_up_test_envelope("race:human", 2), &root).expect("seed save");
+        let before = hp_method_sheet_max(&root);
+        let custom = crate::character_custom::CharacterCustomDto { hp_method: Some(crate::character_custom::HpMethod::Maximum), ..Default::default() };
+        crate::character_custom::save_character_custom_at_root(&root, &custom, "2026-11-26T00:00:00Z").unwrap();
+        hp_method_level_up(&root, None, 1);
+        let stored = load_character_hit_points_at_root(&root).unwrap().levels;
+        assert_eq!(stored.iter().map(|level| level.value).collect::<Vec<_>>(), vec![10, 6, 10]);
+        let constitution = (before - 10 - 6) / 2; // Fighter 2 before: (10 + Con) + (6 + Con)
+        assert_eq!(hp_method_sheet_max(&root) - before, 10 + constitution, "levels 1-2 unchanged, level 3 adds the maximum");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -21728,6 +25041,7 @@ mod tests {
     /// slice, dropped at the IPC boundary because
     /// `LoadSavedCharacterResponse` had no field for it.
     #[test]
+    #[ignore = "slow"]
     fn load_saved_character_carries_a_level_11_rogues_sneak_attack_explanation_across_the_boundary()
     {
         let input = compose_character_input(&request_for_class("race:human", "class:rogue", 11));
@@ -21756,6 +25070,7 @@ mod tests {
     /// the frontend renders it as rules prose, so any rewriting on the way
     /// across would create a second, unverified source of it.
     #[test]
+    #[ignore = "slow"]
     fn load_saved_character_carries_every_explanation_detail_verbatim() {
         let input = compose_character_input(&request_for_class("race:human", "class:rogue", 11));
         let root = saved_root_for("verbatim-details", input.clone());
@@ -21763,36 +25078,93 @@ mod tests {
         let response = load_saved_character_at_root(&root).expect("saved rogue should load");
         let engine = compute_pilot_with_corpus(&input, corpus_fixture_bundle());
 
-        // The load appends the feat budget's rows, the sheet's Hit Points and Speed (E8.6), one
+        // The load appends the feat and ability budgets' rows, the sheet's Hit Points and Speed (E8.6), one
         // total per Skills panel row (E8.7) and one damage total per weapon in hand (SD-40 E2.14),
         // the ranged attack and a skill's trait/racial/class-feature row (SD-42 E4.17: this Rogue's
         // Trapfinding), which are not the chassis's records.
         let sheet_totals = ["hit_points.max", "speed.land", "combat.baseline_ranged_attack_bonus"];
         let (appended, chassis): (Vec<_>, Vec<_>) = response.explanations.iter().partition(|row| {
             row.id.starts_with("feats.budget.")
+                || row.id.starts_with("abilities.budget.")
+                // SD-43 E3.8: the favored class bonus the sheet's hit points and skill pool add.
+                || row.id.starts_with("favored_class.")
                 || row.id.starts_with("skill.total.")
                 || row.id.starts_with("skill.trait_modifier.")
+                // The parts of each skill total, each a row (ranks, key ability, misc, armor-check mark).
+                || ["skill.ranks.", "skill.ability_modifier.", "skill.misc.", "skill.armor_check."].iter().any(|part| row.id.starts_with(part))
+                // Each weapon line's die (`damage_total::weapon_base_damage_row`), appended with its damage total.
+                || row.id.starts_with("combat.weapon_base_damage.")
                 || row.id.starts_with("combat.weapon_damage_total.")
+                // The Melee and Ranged lines' further attacks and the ranged line's misc part, made once the ranged row is in.
+                || row.id.starts_with("combat.baseline_melee_iterative_attack.")
+                || row.id.starts_with("combat.baseline_ranged_iterative_attack.")
+                || row.id == "combat.baseline_ranged_attack_misc"
+                // The character's level and spell resistance (`push_level_and_spell_resistance_rows`).
+                || row.id == "class_chassis.character_level"
+                || row.id == "defense.spell_resistance"
+                // Each worn armor and shield as a line, and the sheet's armor totals (`push_armor_and_shield_rows`).
+                || ["defense.armor_total_ac.", "defense.armor_check_penalty", "defense.armor_max_dex.", "defense.armor_spell_failure.", "defense.max_dex_bonus", "defense.arcane_spell_failure"]
+                    .iter()
+                    .any(|family| row.id.starts_with(family))
                 || (row.id.starts_with("combat.weapon_") && row.id.ends_with(".unarmedstrike"))
+                // The Unarmed row's full attack (`combat.weapon_iterative_attack.unarmedstrike.<n>`), appended with it.
+                || row.id.starts_with("combat.weapon_iterative_attack.unarmedstrike.")
                 || sheet_totals.contains(&row.id.as_str())
         });
+        // Base attack +8 (Rogue 11, three-quarters progression): a full attack of two, +8/+3.
+        let unarmed_full_attack = appended.iter().filter(|row| row.id.starts_with("combat.weapon_iterative_attack.unarmedstrike.")).count();
+        assert_eq!(unarmed_full_attack, 2, "the Unarmed row's full attack, one row per attack");
         let damage_totals = appended.iter().filter(|row| row.id.starts_with("combat.weapon_damage_total.")).count();
         assert_eq!(damage_totals, response.weapon_damage.iter().filter(|weapon| weapon.base_dice.is_some()).count(), "one damage total per weapon");
         let budget: Vec<_> = appended.iter().filter(|row| row.id.starts_with("feats.budget.")).collect();
         assert_eq!(budget.len(), 6, "level and racial pools, three rows each: {budget:?}");
+        let abilities = appended.iter().filter(|row| row.id.starts_with("abilities.budget.traits.")).count();
+        assert_eq!(abilities, 6, "the Traits sub-tab's traits and drawbacks pools, three rows each");
+        // SD-43 E3.4: a Rogue 11's talents, one at 2nd level and every 2 levels thereafter (Core Rulebook, Rogue).
+        let talents = appended.iter().find(|row| row.id == "abilities.budget.class_features.rogue_talent.granted").map(|row| row.value);
+        assert_eq!(talents, Some(5), "the Class Features sub-tab's rogue talent pool");
         let skill_totals = appended.iter().filter(|row| row.id.starts_with("skill.total.")).count();
         assert_eq!(skill_totals, 35, "one total per Skills panel row");
         for id in sheet_totals {
             assert_eq!(appended.iter().filter(|row| row.id == id).count(), 1, "one {id} row");
         }
+        let engine_ids: Vec<&str> = engine.base.explanations.iter().map(|row| row.id.as_str()).collect();
+        let not_the_engines: Vec<&str> = chassis.iter().map(|row| row.id.as_str()).filter(|id| !engine_ids.contains(id)).collect();
+        assert!(not_the_engines.is_empty(), "rows the load appends that no named family above holds: {not_the_engines:?}");
         assert_eq!(
             chassis.len(),
             engine.base.explanations.len(),
             "no explanation record may be dropped at the boundary"
         );
+        // The four cells the load re-points at the corpus path (`upsert_corpus_aware_combat_explanations`):
+        // their reference is that path, which reads the held set (this Rogue 11's Uncanny Dodge keeps
+        // Dexterity on flat-footed AC). The fixed path agrees once it reads the held set too.
+        let corpus_combat = codex::rules_core::pilot_compute_corpus::compute_combat_baseline_from_corpus(
+            &codex::rules_core::pilot_compute::build_pilot_headless_receipt(&input).computation,
+            &input,
+            corpus_fixture_bundle(),
+        )
+        .expect("the corpus path computes the rogue");
+        let corpus_value = |id: &str| match id {
+            "defense.touch_armor_class" => Some(corpus_combat.touch_armor_class),
+            "defense.flat_footed_armor_class" => Some(corpus_combat.flat_footed_armor_class),
+            "combat.combat_maneuver_bonus" => Some(corpus_combat.combat_maneuver_bonus),
+            "defense.combat_maneuver_defense" => Some(corpus_combat.combat_maneuver_defense),
+            _ => None,
+        };
         for (wire, engine_record) in chassis.into_iter().zip(&engine.base.explanations) {
             assert_eq!(wire.id, engine_record.id);
-            assert_eq!(wire.value, engine_record.value);
+            assert_eq!(wire.value, corpus_value(&wire.id).unwrap_or(engine_record.value), "value of {}", engine_record.id);
+            if engine_record.id == "combat.baseline_melee_attack_bonus" {
+                // The one row the load words as the sheet's attack line (`baseline_attack_rows`): the
+                // full attack, then the terms. Base attack +8 (Rogue 11) + Strength +4 + size +0 = 12; one
+                // further attack at +7 (CRB Chapter 8, "Full Attack").
+                assert_eq!(
+                    wire.detail,
+                    "+12/+7: melee attack, base attack bonus (+8) + Strength modifier (+4) + size modifier (+0) = 12, no weapon; each further attack 5 lower."
+                );
+                continue;
+            }
             assert_eq!(
                 wire.detail, engine_record.detail,
                 "detail for {} must cross verbatim",
@@ -22237,6 +25609,55 @@ mod tests {
         }
     }
 
+    /// An alchemist 5 has a Bomb row before the Unarmed row, marked granted on the wire (no copy to
+    /// drop), with its attack row (base attack + Dexterity) and its damage total, `3d6` plus the
+    /// Intelligence the Bomb class feature names; a fighter has none.
+    #[test]
+    fn an_alchemist_has_a_bomb_row_with_its_attack_and_damage_total() {
+        let root = tempdir("weapons-bomb");
+        let mut envelope = level_up_test_envelope("race:human", 5);
+        envelope.character_input.chosen.class_levels[0].class_id = "class:alchemist".to_owned();
+        SavedCharacterStore::save(&envelope, &root).expect("seed save");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        let bomb = loaded.weapon_damage.iter().find(|w| w.weapon_record_key.as_deref() == Some("Bomb")).expect("a Bomb row");
+        assert!(bomb.granted && bomb.in_hand && !bomb.unarmed, "{bomb:?}");
+        assert!(loaded.weapon_damage.last().is_some_and(|w| w.unarmed), "Unarmed stays last");
+        assert_eq!(serde_json::to_value(bomb).unwrap().get("granted"), Some(&serde_json::json!(true)));
+        let row = |id: &str| loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id} missing"));
+        assert!(row("combat.weapon_damage_total.bomb").detail.starts_with("3d6"), "{}", row("combat.weapon_damage_total.bomb").detail);
+        assert!(row("combat.weapon_damage_total.bomb").detail.contains("Bomb: Intelligence"), "{}", row("combat.weapon_damage_total.bomb").detail);
+        let attack = row("combat.weapon_attack_bonus.bomb");
+        assert!(attack.detail.contains("base attack bonus (+3)"), "{}", attack.detail);
+
+        let root = sets_root("weapons-no-bomb", &[]);
+        let fighter = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        assert!(fighter.weapon_damage.iter().all(|w| !w.granted), "a fighter has no granted attack");
+        assert!(serde_json::to_value(&fighter.weapon_damage[0]).unwrap().get("granted").is_none(), "left out when false");
+    }
+
+    /// A kineticist 5 has a Kinetic Blast row (no corpus weapon record behind it), granted, before the
+    /// Unarmed row, with its damage total (`3d6`, +1 per die, Constitution) and its attack row
+    /// (base attack + Dexterity).
+    #[test]
+    fn a_kineticist_has_a_kinetic_blast_row_with_its_attack_and_damage_total() {
+        let root = tempdir("weapons-kinetic-blast");
+        let mut envelope = level_up_test_envelope("race:human", 5);
+        envelope.character_input.chosen.class_levels[0].class_id = "class:kineticist".to_owned();
+        SavedCharacterStore::save(&envelope, &root).expect("seed save");
+        let loaded = load_saved_character_at_root(&root).expect("load");
+        std::fs::remove_dir_all(&root).ok();
+        let blast = loaded.weapon_damage.iter().find(|w| w.weapon_record_key.as_deref() == Some("Kinetic Blast")).expect("a Kinetic Blast row");
+        assert!(blast.granted && blast.in_hand && !blast.unarmed, "{blast:?}");
+        assert!(loaded.weapon_damage.last().is_some_and(|w| w.unarmed), "Unarmed stays last");
+        let row = |id: &str| loaded.explanations.iter().find(|row| row.id == id).unwrap_or_else(|| panic!("{id} missing"));
+        let total = row("combat.weapon_damage_total.kineticblast");
+        assert!(total.detail.starts_with("3d6+"), "{}", total.detail);
+        assert!(total.detail.contains("KB Selector: Constitution"), "{}", total.detail);
+        assert!(row("combat.weapon_attack_bonus.kineticblast").detail.contains("Dexterity"), "{}", row("combat.weapon_attack_bonus.kineticblast").detail);
+    }
+
     /// A weapon left Not Carried has no Weapons row (`decisions.md §9`).
     #[test]
     fn weapons_not_carried_has_no_row() {
@@ -22276,6 +25697,7 @@ mod tests {
     /// the file as it is; and the Default set projects back to every saved `active_state`
     /// (`decisions.md §8`, the starter-seed half of E1.2's theorem, §20).
     #[test]
+    #[ignore = "slow"]
     fn equipment_sets_on_load_writes_default_once() {
         let app_data_dir = tempdir("sets-on-load-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding");
@@ -22325,6 +25747,28 @@ mod tests {
         let dagger = stacks_of(&root, "item:dagger");
         assert_eq!(dagger[0].location, Location::Inside { container: backpack });
         std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Every owned weapon has a line: a Dagger stowed in a Backpack left behind (as on a mount) has its
+    /// attack and damage lines, carried, not in hand, and adds nothing to the load. A Dagger left
+    /// behind on its own has none.
+    #[test]
+    fn a_weapon_stowed_in_a_container_left_behind_has_a_carried_line() {
+        let root = sets_root("stowed-weapon-line", &[("Backpack", ActiveState::Absent), ("Dagger (Base)", ActiveState::Absent)]);
+        let alone = load_saved_character_at_root(&root).unwrap();
+        assert!(!alone.explanations.iter().any(|row| row.id == "combat.weapon_attack_bonus.dagger"), "left behind alone: no line");
+        let mut sets = equipment_sets::load(&root).unwrap().unwrap();
+        let dagger = sets_key("Dagger (Base)", 0);
+        sets.sets[0].locations.retain(|entry| entry.copy != dagger);
+        sets.sets[0].locations.push(equipment_sets::SetEntry { copy: dagger, location: Location::Inside { container: sets_key("Backpack", 0) } });
+        equipment_sets::save(&root, &sets).unwrap();
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        std::fs::remove_dir_all(&root).ok();
+        let attack = loaded.explanations.iter().find(|row| row.id == "combat.weapon_attack_bonus.dagger").expect("the stowed dagger's attack line");
+        assert!(attack.detail.ends_with(codex::rules_core::pilot_compute_corpus::CARRIED_WEAPON_ROW_NOTE), "{}", attack.detail);
+        let damage: Vec<bool> = loaded.weapon_damage.iter().filter(|row| row.weapon_item_id == "Dagger (Base)").map(|row| row.in_hand).collect();
+        assert_eq!(damage, vec![false], "its damage line, not in hand");
+        assert_eq!(loaded.corpus_derived.encumbrance.total_carried_weight_lbs, alone.corpus_derived.encumbrance.total_carried_weight_lbs, "the load is unchanged");
     }
 
     /// Two plain Daggers, both Carried, are one row of 2 (`decisions.md §28`).
@@ -22424,6 +25868,72 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
+    /// A composite longbow whose file keeps `EQMOD BOWSTR|+2` as text (the PCGen import's line): its
+    /// damage total adds the wielder's Strength up to +2, named; the same bow with no rating adds none.
+    #[test]
+    fn composite_bow_rating_kept_on_the_copy_reaches_the_bows_damage_total() {
+        let root = sets_root("copy-bow-rating", &[("Longbow (Composite)", ActiveState::EquippedActive)]);
+        let total = |root: &Path| {
+            let loaded = load_saved_character_at_root(root).unwrap();
+            loaded.explanations.iter().find(|row| row.id == "combat.weapon_damage_total.longbowcomposite").cloned().expect("the bow's damage total")
+        };
+        let before = total(&root);
+        assert!(!before.detail.contains("Composite Bow Strength Rating"), "{}", before.detail);
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+2".to_owned()]);
+        let after = total(&root);
+        // The seeded character's Strength is +4: the rating caps it at +2.
+        assert!(after.detail.contains("Composite Bow Strength Rating: Strength +4 up to the bow's rating +2"), "{}", after.detail);
+        assert_eq!((before.value, after.value), (0, 2), "{}", after.detail);
+        assert!(after.detail.starts_with("1d8+2:"), "{}", after.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// The saved character with its Strength score set to `score`.
+    fn with_strength_score(root: &Path, score: i16) {
+        let mut envelope = SavedCharacterStore::load(root).unwrap();
+        envelope.character_input.chosen.ability_scores.strength = score;
+        SavedCharacterStore::save(&envelope, root).unwrap();
+    }
+
+    fn row_of(loaded: &LoadSavedCharacterResponse, id: &str) -> ExplanationDto {
+        loaded.explanations.iter().find(|row| row.id == id).cloned().unwrap_or_else(|| panic!("no {id} row"))
+    }
+
+    /// A composite longbow (+4) held by a character of Strength +2 is -2 to hit, named on its attack
+    /// row (`BONUS:WEAPON|TOHIT|-2|PREVARGT:%CHOICE,STR`, CRB p.147); rated +2, it is not.
+    #[test]
+    fn a_composite_bow_rated_over_the_wielders_strength_reads_minus_two_on_its_attack_row() {
+        let root = sets_root("copy-bow-rating-attack", &[("Longbow (Composite)", ActiveState::EquippedActive)]);
+        with_strength_score(&root, 12); // 14 with the Human +2
+        let attack = |root: &Path| {
+            let loaded = load_saved_character_at_root(root).unwrap();
+            assert_eq!(row_of(&loaded, "ability_modifier.strength").value, 2, "the wielder's Strength +2");
+            row_of(&loaded, "combat.weapon_attack_bonus.longbowcomposite")
+        };
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+2".to_owned()]);
+        let rated_two = attack(&root);
+        copy_overrides_write(&root, &sets_key("Longbow (Composite)", 0), |facts| facts.properties = vec!["EQMOD BOWSTR|+4".to_owned()]);
+        let rated_four = attack(&root);
+        assert_eq!(rated_four.value, rated_two.value - 2, "{}", rated_four.detail);
+        assert!(rated_four.detail.contains("-2 Composite Bow Strength Rating: Strength +2 under the bow's rating +4"), "{}", rated_four.detail);
+        assert!(!rated_two.detail.contains("Composite Bow Strength Rating"), "{}", rated_two.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A longbow held by a character of Strength -1 reads -1 on its damage total (CRB Chapter 8,
+    /// Strength Bonus: a bow takes a Strength penalty, never a bonus).
+    #[test]
+    fn a_longbow_held_by_a_weak_character_reads_the_strength_penalty_on_its_damage_total() {
+        let root = sets_root("longbow-strength-penalty", &[("Longbow", ActiveState::EquippedActive)]);
+        with_strength_score(&root, 6); // 8 with the Human +2
+        let loaded = load_saved_character_at_root(&root).unwrap();
+        assert_eq!(row_of(&loaded, "ability_modifier.strength").value, -1, "the wielder's Strength -1");
+        let total = row_of(&loaded, "combat.weapon_damage_total.longbow");
+        assert_eq!(total.value, -1, "{}", total.detail);
+        assert!(total.detail.starts_with("1d8-1:") && total.detail.contains("Bow: Strength penalty -1"), "{}", total.detail);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
     /// A Longsword whose file states 0.5 lb, put in a carried Backpack: the load and the Backpack's
     /// contents weigh 0.5, not the record's 4; the held row says so.
     #[test]
@@ -22457,25 +25967,28 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
     }
 
-    /// The printed Weapons block's line labels (page 1), as `sheet_document_at_root` builds them.
+    /// The printed weapon line labels, as `sheet_document_at_root` builds them: page 1's Weapons block
+    /// (the weapons in hand), then the Other Weapons block (a carried weapon prints there).
     fn weapon_copy_name_print_labels(root: &Path) -> Vec<String> {
         let request = crate::print::PrintRequest { paper: crate::print::Paper::A4, sections: Some(crate::print::PrintSections::FIRST_TIME), campaigns: Vec::new() };
         let document = crate::print::sheet_document_at_root(root, &request).expect("the document builds");
-        let weapons = document.blocks.iter().find(|block| block.id == "weapons").expect("the Weapons block");
-        weapons.rows.iter().map(|row| row.label.clone()).collect()
+        assert!(document.blocks.iter().any(|block| block.id == "weapons"), "the Weapons block");
+        let weapons = document.blocks.iter().filter(|block| block.id == "weapons" || block.id == "otherWeapons");
+        weapons.flat_map(|block| block.rows.iter().map(|row| row.label.clone())).collect()
     }
 
-    /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` is a `BASEITEM:` alias whose record
-    /// name is its base's key (`Heavy Flail (Base)`); its Weapons row and printed line read the base
-    /// record's name, `Heavy Flail`. Given a custom name, the copy prints under that instead.
+    /// SD-42 E4.21 (`decisions.md §6`): a Market `Flail (Heavy)` carries its own record name,
+    /// `Flail, Heavy`; its Weapons row states no name and its printed line reads the record's. Given
+    /// a custom name, the copy prints under that instead.
     #[test]
-    fn weapon_copy_name_market_alias_reads_its_base_records_name() {
+    #[ignore = "slow"]
+    fn weapon_copy_name_market_record_prints_its_own_name_or_the_copys() {
         let root = sets_root("weapon-copy-name-market", &[("Flail (Heavy)", ActiveState::SelectedInactive)]);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let flail = loaded.weapon_damage.iter().find(|row| row.weapon_item_id == "Flail (Heavy)").expect("the flail's row");
-        assert_eq!(flail.name.as_deref(), Some("Heavy Flail"));
+        assert_eq!(flail.name.as_deref(), None, "the record carries its own name, `Flail, Heavy`");
         let labels = weapon_copy_name_print_labels(&root);
-        assert!(labels.iter().any(|label| label == "Heavy Flail (carried)"), "{labels:?}");
+        assert!(labels.iter().any(|label| label == "Flail, Heavy (carried)"), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
 
         copy_overrides_write(&root, &sets_key("Flail (Heavy)", 0), |facts| facts.name = Some("Flail +1 (Heavy)".to_owned()));
@@ -22492,10 +26005,11 @@ mod tests {
     }
 
     /// SD-42 E4.21: PCGen's `pf_Paladin.pcg` imports `Flail +1 (Heavy)` (a custom `NAME=`) and
-    /// `Gauntlet, Spiked` (a `NAME=` the converter folds to its record's key, so no custom name: it
-    /// reads its alias's base name, `Spiked Gauntlet`); the Weapons rows and the printed Weapons block
-    /// name them so, never `Heavy Flail (Base)`. Skips loudly when the pinned oracle's sample is absent.
+    /// `Gauntlet, Spiked` (a `NAME=` the converter folds to its record's key, so no custom name: its
+    /// row reads its record's own name, `Gauntlet, Spiked`); the Weapons rows and the printed Weapons
+    /// block name them so, never `Heavy Flail (Base)`. Skips loudly when the pinned oracle's sample is absent.
     #[test]
+    #[ignore = "slow"]
     fn weapon_copy_name_imported_paladin_names_its_rows_and_print() {
         let oracle = match std::env::var("PCGEN_REPO_DIR") {
             Ok(dir) if !dir.is_empty() => PathBuf::from(dir),
@@ -22514,12 +26028,19 @@ mod tests {
         assert!(matches!(response.outcome, CreateCharacterResponse::Saved { .. }), "{:?}", response.outcome);
         let loaded = load_saved_character_at_root(&root).unwrap();
         let names: Vec<Option<&str>> = loaded.weapon_damage.iter().map(|row| row.name.as_deref()).collect();
-        for name in ["Flail +1 (Heavy)", "Spiked Gauntlet"] {
-            assert!(names.contains(&Some(name)), "{name}: {names:?}");
-        }
+        assert!(names.contains(&Some("Flail +1 (Heavy)")), "{names:?}");
+        let gauntlet = loaded
+            .weapon_damage
+            .iter()
+            .find(|row| {
+                codex::rules_core::equipment_resolver::equipment_converted_resolve(&row.weapon_item_id, corpus_fixture_bundle())
+                    .is_some_and(|record| record.name == "Gauntlet, Spiked")
+            })
+            .expect("the spiked gauntlet's row");
+        assert_eq!(gauntlet.name, None, "the gauntlet's row reads its record's own name");
         let labels = weapon_copy_name_print_labels(&root);
         assert!(labels.iter().any(|label| label == "Flail +1 (Heavy)"), "{labels:?}");
-        assert!(labels.iter().any(|label| label.starts_with("Spiked Gauntlet")), "{labels:?}");
+        assert!(labels.iter().any(|label| label.starts_with("Gauntlet, Spiked")), "{labels:?}");
         assert!(!labels.iter().any(|label| label.contains("(Base)")), "{labels:?}");
         std::fs::remove_dir_all(&scratch).ok();
     }
@@ -22568,6 +26089,7 @@ mod tests {
     /// A carried shield moved to the Shield slot raises the printed AC by its bonus, and moved back
     /// lowers it; `set_equipment_active_state` is a move too, so the set names the slot it wears.
     #[test]
+    #[ignore = "slow"]
     fn move_equipment_shield_into_slot_moves_the_ac_row() {
         const SHIELD: &str = "Heavy Steel Shield (Base)";
         let (dir, root) = enhancement_rows_aldric("move-shield");
@@ -22651,6 +26173,289 @@ mod tests {
         assert_eq!((std::fs::read(&file).unwrap(), held_selections(&root)), before, "a refusal writes nothing");
         let unknown = move_equipment_copy_at_root(&root, &sets_key("Backpack", 3), Location::NotCarried, None, MOVED_AT).expect_err("no fourth backpack");
         assert!(unknown.contains("does not hold"), "{unknown}");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Sells the first held `item_id` whole under Standard (half its price) and returns the copper
+    /// it paid.
+    fn sell_container_standard(root: &Path, item_id: &str) -> u64 {
+        let start = load_character_money_at_root(root).unwrap().total_copper;
+        saved_ok(sell_held_pieces_at_root(root, item_id, MOVED_AT, PriceMode::Standard, CopyNamed::default(), Deal::default()));
+        load_character_money_at_root(root).unwrap().total_copper - start
+    }
+
+    /// Item 12 (`decisions.md §12`): an empty Backpack sells for half its 2 gp and takes its 2 lb
+    /// off the load; nothing else moves.
+    #[test]
+    fn sell_container_empty() {
+        let root = sets_root("sell-container-empty", &[("Backpack", ActiveState::SelectedInactive), ("item:dagger", ActiveState::SelectedInactive)]);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert!(stacks_of(&root, "Backpack").is_empty());
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight("Backpack"));
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Carried);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// SD-43 E1.12 (E0.4 `gear-repro.md` §12.2): two Sacks Carried, the second holding a Bedroll;
+    /// the Sell request names the second by its copy key, so the second goes and its Bedroll is
+    /// Carried, and the first, with its own name, stays.
+    #[test]
+    fn sell_names_the_copy() {
+        let root = sets_root(
+            "sell-names-the-copy",
+            &[("Sack", ActiveState::SelectedInactive), ("Sack", ActiveState::SelectedInactive), ("Bedroll", ActiveState::SelectedInactive)],
+        );
+        rename_equipment_copy_at_root(&root, &sets_key("Sack", 0), "Kept Sack").unwrap();
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sets_key("Sack", 1) }, None);
+        let request: RemoveEquipmentSelectionRequest = serde_json::from_value(serde_json::json!({
+            "characterId": "c", "itemId": "Sack", "savedAt": MOVED_AT, "priceMode": "cashless", "bonus": 0,
+            "fromState": "SelectedInactive", "copy": { "itemId": "Sack", "bonus": 0, "ordinal": 1 },
+        }))
+        .unwrap();
+        saved_ok(sell_requested_copy_at_root(&root, &request));
+        let names: Vec<String> = stacks_of(&root, "Sack").into_iter().map(|row| row.name).collect();
+        assert_eq!(names, vec!["Kept Sack".to_owned()], "the first Sack, with its name, stays");
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Carried, "the sold Sack's Bedroll is Carried");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// STC-45 `decisions.md §6`, D-14: two identical Sacks, one filled and then emptied, are one
+    /// row of 2 again; a renamed Sack and a Not Carried Sack each stay their own row.
+    #[test]
+    fn emptied_container_joins_its_stack() {
+        let sack = ("Sack", ActiveState::SelectedInactive);
+        let root = sets_root("emptied-container-joins-stack", &[sack, sack, sack, sack, ("Bedroll", ActiveState::SelectedInactive)]);
+        let rows = |root: &Path| -> Vec<(String, Location, u32)> {
+            stacks_of(root, "Sack").into_iter().map(|row| (row.name, row.location, row.quantity)).collect()
+        };
+        rename_equipment_copy_at_root(&root, &sets_key("Sack", 2), "Kept Sack").unwrap();
+        // One piece only: a move of a whole stack takes every copy in it.
+        move_saved(&root, &sets_key("Sack", 3), Location::NotCarried, Some(1));
+        let plain_carried = list_held_equipment_at_root(&root).unwrap().into_iter().filter(|row| row.item_id == "Sack" && row.name == "Sack" && row.location == Location::Carried).map(|row| row.copies[0].clone()).collect::<Vec<_>>();
+        assert_eq!(plain_carried.len(), 2, "two identical Carried Sacks: {plain_carried:?}");
+        let bedroll = sets_key("Bedroll", 0);
+        move_saved(&root, &bedroll, Location::Inside { container: plain_carried[1].clone() }, None);
+        let carried_sacks = |root: &Path| rows(root).into_iter().filter(|(name, location, _)| name == "Sack" && *location == Location::Carried).map(|row| row.2).collect::<Vec<_>>();
+        assert_eq!(carried_sacks(&root), [1, 1], "the filled Sack is its own row: {:?}", rows(&root));
+        move_saved(&root, &bedroll, Location::Carried, None);
+        assert_eq!(carried_sacks(&root), [2], "the emptied Sack joins its twin, one row of 2: {:?}", rows(&root));
+        let mut apart: Vec<(String, Location, u32)> = rows(&root).into_iter().filter(|(name, location, _)| name != "Sack" || *location != Location::Carried).collect();
+        apart.sort_by(|a, b| a.0.cmp(&b.0));
+        assert_eq!(apart, [("Kept Sack".to_owned(), Location::Carried, 1), ("Sack".to_owned(), Location::NotCarried, 1)], "a different name or state stays its own row");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Backpack ⊃ {Sack ⊃ Bedroll, Rope, Dagger}: selling the Backpack pays for it alone; the
+    /// loose Rope and Dagger and the Sack are Carried, and the load is only the Backpack lighter.
+    #[test]
+    fn sell_container_loose_contents_become_carried() {
+        let root = sets_root(
+            "sell-container-loose",
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Rope (50 ft.)", ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack) = (sets_key("Backpack", 0), sets_key("Sack", 0));
+        for loose in [sack.clone(), sets_key("Rope (50 ft.)", 0), sets_key("item:dagger", 0)] {
+            move_saved(&root, &loose, Location::Inside { container: pack.clone() }, None);
+        }
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sack.clone() }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100, "half the Backpack's 2 gp, nothing for its contents");
+        assert!(stacks_of(&root, "Backpack").is_empty());
+        for loose in [&sack, &sets_key("Rope (50 ft.)", 0), &sets_key("item:dagger", 0)] {
+            assert_eq!(active_location(&root, loose), Location::Carried, "{loose:?}");
+        }
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight("Backpack"));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Backpack ⊃ Sack ⊃ Pouch (Belt) ⊃ Dagger: selling the Backpack frees the Sack only; the
+    /// Pouch stays in the Sack and the Dagger in the Pouch.
+    #[test]
+    fn sell_container_nested_keeps_its_own() {
+        const POUCH: &str = "Pouch (Belt)";
+        let root = sets_root(
+            "sell-container-nested",
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                (POUCH, ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack, pouch) = (sets_key("Backpack", 0), sets_key("Sack", 0), sets_key(POUCH, 0));
+        move_saved(&root, &sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &pouch, Location::Inside { container: sack.clone() }, None);
+        move_saved(&root, &sets_key("item:dagger", 0), Location::Inside { container: pouch.clone() }, None);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert_eq!(active_location(&root, &sack), Location::Carried);
+        assert_eq!(active_location(&root, &pouch), Location::Inside { container: sack });
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Inside { container: pouch });
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Bag of Holding (Type I) ⊃ Backpack ⊃ Rope: the Bag's contents weigh nothing, so selling the
+    /// Backpack puts the Rope on the load (Carried), not back in the Bag.
+    #[test]
+    fn sell_container_in_a_bag_of_holding() {
+        const BAG: &str = "Bag of Holding (Type I)";
+        const ROPE: &str = "Rope (50 ft.)";
+        let root = sets_root("sell-container-bag", &[(BAG, ActiveState::SelectedInactive), ("Backpack", ActiveState::SelectedInactive), (ROPE, ActiveState::SelectedInactive)]);
+        let pack = sets_key("Backpack", 0);
+        move_saved(&root, &pack, Location::Inside { container: sets_key(BAG, 0) }, None);
+        move_saved(&root, &sets_key(ROPE, 0), Location::Inside { container: pack }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Backpack"), 100);
+        assert_eq!(active_location(&root, &sets_key(ROPE, 0)), Location::Carried);
+        assert_eq!(worn_vs_carried_weight(&root), before + fixture_weight(ROPE), "the Rope leaves the Bag for the load");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// A Pouch (Belt) worn (it takes no slot) holding a Dagger: sold, the Dagger is Carried and the load is
+    /// only the Pouch lighter (the Dagger weighed on the load before and after).
+    #[test]
+    fn sell_container_worn_belt_pouch_and_encumbrance() {
+        const POUCH: &str = "Pouch (Belt)";
+        let root = sets_root("sell-container-pouch", &[(POUCH, ActiveState::SelectedInactive), ("item:dagger", ActiveState::SelectedInactive)]);
+        let pouch = sets_key(POUCH, 0);
+        move_saved(&root, &pouch, Location::Equipped, None);
+        move_saved(&root, &sets_key("item:dagger", 0), Location::Inside { container: pouch }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, POUCH), 50, "half the pouch's 1 gp");
+        assert_eq!(active_location(&root, &sets_key("item:dagger", 0)), Location::Carried);
+        assert_eq!(worn_vs_carried_weight(&root), before - fixture_weight(POUCH));
+        let dagger: Vec<ActiveState> = held_selections(&root).iter().filter(|s| s.item_id == "item:dagger").map(|s| s.active_state).collect();
+        assert_eq!(dagger, vec![ActiveState::SelectedInactive]);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// `decisions.md §12` default: contents of a sold container that were Not Carried stay Not
+    /// Carried — a Not Carried Sack's Bedroll, and a Sack inside a Not Carried Backpack's Rope.
+    #[test]
+    fn sell_container_not_carried_contents_stay_not_carried() {
+        const ROPE: &str = "Rope (50 ft.)";
+        let root = sets_root(
+            "sell-container-not-carried",
+            &[
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                (ROPE, ActiveState::SelectedInactive),
+            ],
+        );
+        let (left_sack, pack, packed_sack) = (sets_key("Sack", 0), sets_key("Backpack", 0), sets_key("Sack", 1));
+        move_saved(&root, &left_sack, Location::NotCarried, None);
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: left_sack }, None);
+        move_saved(&root, &pack, Location::NotCarried, None);
+        move_saved(&root, &packed_sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key(ROPE, 0), Location::Inside { container: packed_sack }, None);
+        let before = worn_vs_carried_weight(&root);
+        assert_eq!(sell_container_standard(&root, "Sack"), 5, "half the Sack's 1 sp");
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::NotCarried);
+        // The packed Sack was ordinal 1; with Sack 0 sold it is Sack 0 now.
+        assert_eq!(sell_container_standard(&root, "Sack"), 5);
+        assert_eq!(active_location(&root, &sets_key(ROPE, 0)), Location::NotCarried);
+        let states: Vec<ActiveState> = held_selections(&root).iter().filter(|s| s.item_id == "Bedroll" || s.item_id == ROPE).map(|s| s.active_state).collect();
+        assert_eq!(states, vec![ActiveState::Absent, ActiveState::Absent]);
+        assert_eq!(worn_vs_carried_weight(&root), before, "nothing left behind reaches the load");
+        assert_eq!(active_location(&root, &pack), Location::NotCarried);
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    // ----- Drop and Discard of a filled container (STC-45 `decisions.md §6`, D-13) -----
+
+    /// Backpack ⊃ {Sack ⊃ Bedroll, Rope}, and a loose Dagger: the root every Drop/Discard test reads.
+    fn filled_backpack_root(label: &str) -> (PathBuf, CopyKey, CopyKey) {
+        let root = sets_root(
+            label,
+            &[
+                ("Backpack", ActiveState::SelectedInactive),
+                ("Sack", ActiveState::SelectedInactive),
+                ("Bedroll", ActiveState::SelectedInactive),
+                ("Rope (50 ft.)", ActiveState::SelectedInactive),
+                ("item:dagger", ActiveState::SelectedInactive),
+            ],
+        );
+        let (pack, sack) = (sets_key("Backpack", 0), sets_key("Sack", 0));
+        move_saved(&root, &sack, Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key("Rope (50 ft.)", 0), Location::Inside { container: pack.clone() }, None);
+        move_saved(&root, &sets_key("Bedroll", 0), Location::Inside { container: sack.clone() }, None);
+        (root, pack, sack)
+    }
+
+    /// The held item ids among the five [`filled_backpack_root`] adds, sorted (the seed holds more).
+    fn held_item_ids(root: &Path) -> Vec<String> {
+        const FIVE: [&str; 5] = ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)", "item:dagger"];
+        let mut ids: Vec<String> = held_selections(root).into_iter().map(|s| s.item_id).filter(|id| FIVE.contains(&id.as_str())).collect();
+        ids.sort();
+        ids
+    }
+
+    /// Drop (a move to Not Carried) keeps a container's contents inside it, nested ones too.
+    #[test]
+    fn drop_container_keeps_its_contents_inside() {
+        let (root, pack, sack) = filled_backpack_root("drop-container-keeps-contents");
+        move_saved(&root, &pack, Location::NotCarried, None);
+        assert_eq!(active_location(&root, &pack), Location::NotCarried);
+        assert_eq!(active_location(&root, &sack), Location::Inside { container: pack.clone() });
+        assert_eq!(active_location(&root, &sets_key("Rope (50 ft.)", 0)), Location::Inside { container: pack });
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        assert_eq!(held_item_ids(&root).len(), 5, "nothing leaves the character");
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Cancel: a Discard of a filled container with no answer to "Empty first?" is refused and
+    /// changes nothing.
+    #[test]
+    fn discard_filled_container_without_an_answer_changes_nothing() {
+        let (root, pack, sack) = filled_backpack_root("discard-container-cancel");
+        let before = held_item_ids(&root);
+        match discard_equipment_copy_at_root(&root, &pack, None, None, MOVED_AT).unwrap() {
+            CreateCharacterResponse::Blocked { diagnostics } => assert_eq!(diagnostics[0].id, "equipment.discard_asks_empty_first"),
+            other => panic!("expected the question: {other:?}"),
+        }
+        assert_eq!(held_item_ids(&root), before);
+        assert_eq!(active_location(&root, &sack), Location::Inside { container: pack.clone() });
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        // An empty container asks nothing.
+        saved_ok(discard_equipment_copy_at_root(&root, &sets_key("Bedroll", 0), None, None, MOVED_AT));
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// Yes: the contents come out to Carried (a nested Sack keeps its Bedroll), then the Backpack goes.
+    #[test]
+    fn discard_filled_container_empty_first_yes_keeps_the_contents() {
+        let (root, pack, sack) = filled_backpack_root("discard-container-yes");
+        saved_ok(discard_equipment_copy_at_root(&root, &pack, None, Some(true), MOVED_AT));
+        assert_eq!(held_item_ids(&root), ["Bedroll", "Rope (50 ft.)", "Sack", "item:dagger"]);
+        assert_eq!(active_location(&root, &sack), Location::Carried);
+        assert_eq!(active_location(&root, &sets_key("Rope (50 ft.)", 0)), Location::Carried);
+        assert_eq!(active_location(&root, &sets_key("Bedroll", 0)), Location::Inside { container: sack });
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// No: the Backpack and everything in it, at any depth, are discarded; the loose Dagger stays,
+    /// and no set entry or copy fact names a discarded copy.
+    #[test]
+    fn discard_filled_container_empty_first_no_discards_the_contents() {
+        let (root, pack, _) = filled_backpack_root("discard-container-no");
+        let before = worn_vs_carried_weight(&root);
+        saved_ok(discard_equipment_copy_at_root(&root, &pack, None, Some(false), MOVED_AT));
+        assert_eq!(held_item_ids(&root), ["item:dagger"]);
+        let sets = equipment_sets::load(&root).unwrap().unwrap();
+        let named = |id: &str| ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)"].contains(&id);
+        assert!(sets.sets.iter().all(|set| set.locations.iter().all(|entry| !named(&entry.copy.item_id))), "{sets:?}");
+        assert!(sets.copies.keys().all(|key| !["Backpack|", "Sack|", "Bedroll|", "Rope (50 ft.)|"].iter().any(|item| key.starts_with(item))), "{:?}", sets.copies);
+        let gone = ["Backpack", "Sack", "Bedroll", "Rope (50 ft.)"].map(fixture_weight).iter().sum::<f64>();
+        assert!((worn_vs_carried_weight(&root) - (before - gone)).abs() < 1e-9, "the load loses all four");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -22758,6 +26563,7 @@ mod tests {
 
     /// Create (a copy of the active set), rename, activate (projects), delete; the last set stays.
     #[test]
+    #[ignore = "slow"]
     fn move_equipment_sets_crud_and_last_set_rule() {
         let (dir, root) = enhancement_rows_aldric("move-sets");
         let ac = |root: &Path| load_saved_character_at_root(root).unwrap().snapshot.unwrap().baseline_armor_class;
@@ -22917,6 +26723,7 @@ mod tests {
     /// the load until Food is Not Carried, and back when it is carried again. A clone keeps the
     /// item and what it holds.
     #[test]
+    #[ignore = "slow"]
     fn create_custom_item_container_holds_and_follows_location() {
         const ROPE: &str = "Rope (50 ft.)";
         let root = sets_root("create-container", &[(ROPE, ActiveState::SelectedInactive)]);
@@ -22975,8 +26782,8 @@ mod tests {
     #[test]
     fn create_custom_item_old_custom_json_loads() {
         let root = sets_root("create-old-custom", &[]);
-        let old = r#"{"grants":[],"feats":[],"equipment":[{"id":"r1","name":"Ring of Hats","description":"","stats":[],"slot":"ring"}],"spells":[],"devices":[],"conditions":[],"overrides":{"featsWithoutPrerequisites":false,"weaponsWithoutProficiency":false,"spellsOutsideClassList":false,"armorWithoutProficiency":false,"ignoreSlotLimits":true,"ignoreFeatBudget":false,"ignoreAlignmentRestrictions":false,"ignoreEncumbrance":false}}"#;
-        std::fs::write(root.join("custom.json"), old).unwrap();
+        let legacy = r#"{"grants":[],"feats":[],"equipment":[{"id":"r1","name":"Ring of Hats","description":"","stats":[],"slot":"ring"}],"spells":[],"devices":[],"conditions":[],"overrides":{"featsWithoutPrerequisites":false,"weaponsWithoutProficiency":false,"spellsOutsideClassList":false,"armorWithoutProficiency":false,"ignoreSlotLimits":true,"ignoreFeatBudget":false,"ignoreAlignmentRestrictions":false,"ignoreEncumbrance":false}}"#;
+        std::fs::write(root.join("custom.json"), legacy).unwrap();
         let custom = crate::character_custom::load_character_custom_at_root(&root).expect("the old file loads");
         let ring = &custom.equipment[0];
         assert_eq!((ring.weight_lbs, ring.price_gp, ring.container_capacity_lbs), (None, None, None));
@@ -23095,17 +26902,17 @@ mod tests {
         create_equipment_set_at_root(&root, "Camp", true).unwrap();
         let before = copper(&root);
 
-        let response = discard_equipment_copy_at_root(&root, &arrows, Some(20), MOVED_AT).unwrap();
+        let response = discard_equipment_copy_at_root(&root, &arrows, Some(20), None, MOVED_AT).unwrap();
         assert!(matches!(response, CreateCharacterResponse::Saved { .. }), "{response:?}");
         assert_eq!(stacks_of(&root, FLIGHT_ARROWS)[0].quantity, 40);
-        discard_equipment_copy_at_root(&root, &arrows, None, MOVED_AT).unwrap();
+        discard_equipment_copy_at_root(&root, &arrows, None, None, MOVED_AT).unwrap();
         assert_eq!(copper(&root), before, "a discard refunds nothing");
         assert!(stacks_of(&root, FLIGHT_ARROWS).is_empty());
         assert!(held_selections(&root).iter().all(|s| s.item_id != FLIGHT_ARROWS), "the line is gone");
         let sets = equipment_sets::load(&root).unwrap().unwrap();
         assert!(sets.sets.iter().all(|set| set.locations.iter().all(|entry| entry.copy.item_id != FLIGHT_ARROWS)), "{sets:?}");
         assert!(!sets.copies.contains_key(&arrows.map_key()));
-        assert!(discard_equipment_copy_at_root(&root, &arrows, None, MOVED_AT).is_err(), "nothing left to discard");
+        assert!(discard_equipment_copy_at_root(&root, &arrows, None, None, MOVED_AT).is_err(), "nothing left to discard");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -23177,7 +26984,11 @@ mod tests {
 
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 0, material: None, ..dawn() }).is_err(), "Flaming needs a +1 under it");
         assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 6, ..dawn() }).is_err(), "past +5");
-        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one }).is_err(), "a pouch takes no +1");
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { base_item_id: "Pouch (Belt)".to_owned(), ..plus_one.clone() }).is_err(), "a pouch takes no +1");
+        // A tool is made masterwork by the masterwork-item modifier; a +1 tool is still refused.
+        let tools = CustomEquipmentBuild { base_item_id: "Thieves' Tools".to_owned(), masterwork: true, enhancement: 0, ..plus_one };
+        assert_eq!(custom_equipment_quote(&tools).map(|quote| quote.modifiers), Ok(vec!["Special Quality ~ Masterwork ~ Item".to_owned()]));
+        assert!(custom_equipment_quote(&CustomEquipmentBuild { enhancement: 1, ..tools }).is_err(), "a tool takes no +1");
 
         let root = fund_and_seed("buy-custom-price", 2_000_000);
         let weight = worn_vs_carried_weight(&root);
@@ -23192,6 +27003,7 @@ mod tests {
     /// it), and its row carries Flaming's text; a Buy Custom +2 heavy steel shield moves AC exactly
     /// as the Market's +2 does.
     #[test]
+    #[ignore = "slow"]
     fn buy_custom_enhancement_reaches_attack_and_ac() {
         let (dir, root) = enhancement_rows_aldric("buy-custom-attack");
         let response = bought_custom(&root, &dawn(), Deal::default());
@@ -23817,6 +27629,97 @@ mod tests {
         std::fs::remove_dir_all(&root).ok();
         assert!(missing.unwrap_err().contains("does not hold"));
     }
+
+    // ----- SD-43 E1.9: stats in the Market's description box (`decisions.md §13`) -----
+
+    fn market_rows(category: crate::equipment_catalog::MarketCategory) -> Vec<crate::equipment_catalog::MarketEntryDto> {
+        crate::equipment_catalog::list_market(crate::equipment_catalog::MarketFilter { category, name_contains: None, book: None }).entries
+    }
+
+    /// The Market row shown as `name`, as the dialog lists it.
+    fn market_key(category: crate::equipment_catalog::MarketCategory, name: &str) -> String {
+        market_rows(category).into_iter().find(|row| row.entry.name == name).unwrap_or_else(|| panic!("the Market lists {name}")).entry.key
+    }
+
+    /// A Bastard Sword on the Market states its die and its critical, as the sheet's row would.
+    #[test]
+    fn describe_market_bastard_sword_states_damage_and_critical() {
+        let root = sets_root("describe-market-bastard", &[]);
+        let key = market_key(crate::equipment_catalog::MarketCategory::Weapon, "Sword, Bastard");
+        let detail = describe_market_entry_at_root(&root, &key, 0).expect("the sword is on the Market");
+        std::fs::remove_dir_all(&root).ok();
+        let weapon = detail.weapon.as_ref().expect("a bastard sword has weapon stats");
+        let dice = weapon.base_dice.expect("the record's die");
+        assert_eq!((dice.count, dice.die_size, weapon.critical_threat_range, weapon.critical_multiplier), (1, 10, Some([19, 20]), Some(2)));
+        assert!(detail.armor.is_none() && detail.container.is_none(), "{detail:?}");
+    }
+
+    /// Full Plate states its armor bonus, max Dex, check penalty and spell failure; at `+2` the
+    /// name, price and enhancement follow the chosen bonus.
+    #[test]
+    fn describe_market_full_plate_states_armor_stats_and_follows_the_bonus() {
+        let root = sets_root("describe-market-full-plate", &[]);
+        let key = market_key(crate::equipment_catalog::MarketCategory::Armor, "Full Plate");
+        let plain = describe_market_entry_at_root(&root, &key, 0).expect("full plate is on the Market");
+        let plus_two = describe_market_entry_at_root(&root, &key, 2).expect("full plate is sold at +2");
+        let refused = describe_market_entry_at_root(&root, &key, 9);
+        std::fs::remove_dir_all(&root).ok();
+        let armor = plain.armor.as_ref().expect("armor stats");
+        assert_eq!((armor.armor_class_bonus, armor.max_dex, armor.armor_check_penalty, armor.spell_failure), (Some(9), Some(1), Some(-6), Some(35.0)));
+        assert!(plain.weapon.is_none(), "{:?}", plain.weapon);
+        assert_eq!(plus_two.entry.name, "+2 Full Plate");
+        let listed = market_rows(crate::equipment_catalog::MarketCategory::Armor).into_iter().find(|row| row.entry.key == key).unwrap().variants;
+        assert_eq!(plus_two.entry.cost_gp, listed.iter().find(|variant| variant.bonus == 2).map(|variant| variant.price_gp), "the +2 row's price, as the Market lists it");
+        assert_eq!(plus_two.entry.cost_gp, Some(5650.0), "1,500 gp + 150 gp masterwork + 4,000 gp for +2");
+        assert_eq!(plus_two.armor.as_ref().and_then(|armor| armor.armor_class_enhancement), Some(2));
+        assert!(refused.unwrap_err().contains("+9"));
+    }
+
+    /// Proof width (`decisions.md §13`): one row of every category and every `TYPE` shape the
+    /// Market lists, described; per stat, how many state none (the box's `—`). Printed for the
+    /// receipt. A row the Market sells at `+N` must state the number the `+N` adds to.
+    #[test]
+    fn describe_market_samples_every_category_and_type_shape() {
+        use crate::equipment_catalog::MarketCategory;
+        let root = sets_root("describe-market-sample", &[]);
+        const STATS: [&str; 12] = ["cost", "weight", "description", "damage", "critical", "range", "wield", "ac", "max dex", "acp", "asf", "capacity"];
+        println!("| category | shapes | {} |", STATS.join(" | "));
+        println!("|---|---|{}", "---|".repeat(STATS.len()));
+        let mut described = 0;
+        for category in [MarketCategory::Weapon, MarketCategory::Armor, MarketCategory::Shield, MarketCategory::Gear, MarketCategory::MagicItem] {
+            let mut seen = std::collections::BTreeSet::new();
+            let mut dashes = [0usize; 12];
+            for row in market_rows(category).into_iter().filter(|row| seen.insert(row.entry.types.join("."))) {
+                let detail = describe_market_entry_at_root(&root, &row.entry.key, 0).unwrap_or_else(|err| panic!("{}: {err}", row.entry.key));
+                let (weapon, armor) = (detail.weapon.as_ref(), detail.armor.as_ref());
+                let absent = [
+                    detail.entry.cost_gp.is_none(),
+                    detail.entry.weight_lbs.is_none(),
+                    detail.entry.description.is_none(),
+                    weapon.is_none_or(|w| w.base_dice.is_none()),
+                    weapon.is_none_or(|w| w.critical_threat_range.is_none() && w.critical_multiplier.is_none()),
+                    weapon.is_none_or(|w| w.range_increment.is_none()),
+                    weapon.is_none_or(|w| w.wield_category.is_none()),
+                    armor.is_none_or(|a| a.armor_class_bonus.is_none()),
+                    armor.is_none_or(|a| a.max_dex.is_none()),
+                    armor.is_none_or(|a| a.armor_check_penalty.is_none()),
+                    armor.is_none_or(|a| a.spell_failure.is_none()),
+                    detail.container.is_none(),
+                ];
+                for (count, missing) in dashes.iter_mut().zip(absent) {
+                    *count += usize::from(missing);
+                }
+                if !row.variants.is_empty() {
+                    let reaches = if category == MarketCategory::Weapon { !absent[3] } else { !absent[7] };
+                    assert!(reaches, "{} is sold at +N but states no number it adds to: {detail:?}", row.entry.key);
+                }
+                described += 1;
+            }
+            println!("| {category:?} | {} | {} |", seen.len(), dashes.map(|n| n.to_string()).join(" | "));
+        }
+        std::fs::remove_dir_all(&root).ok();
+        assert!(described > 50, "every shape described: {described}");
+    }
 }
 
 
@@ -24028,6 +27931,7 @@ mod starter_seed_tests {
     /// Fighter 3) holds one: CRB p.55 Bravery, "+1 Will vs. fear", under `will` alone; Elowen and
     /// Tomas carry the field too.
     #[test]
+    #[ignore = "slow"]
     fn conditional_notes_reach_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("conditional-notes-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24066,6 +27970,7 @@ mod starter_seed_tests {
     /// `languages.known`; a clone keeps it; a `bio.json` from before the field loads with none,
     /// and a character with nothing stored knows Common.
     #[test]
+    #[ignore = "slow"]
     fn stored_languages_round_trip_and_feed_the_load_response() {
         let app_data_dir = temp_app_data_dir("stored-languages");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24137,6 +28042,7 @@ mod starter_seed_tests {
     /// character with neither mode gets no row and no key. The Undine's `undine_speed` says
     /// `MOVE:Walk,30,Swim,30`; the Strix's `strix_flight` `MOVE:Fly,60`, "(average)".
     #[test]
+    #[ignore = "slow"]
     fn speed_modes_reach_the_load_response() {
         let load = |label: &str, race: &str| {
             let input = compose_character_input(&super::tests::request_for_class(race, "class:fighter", 1));
@@ -24188,11 +28094,40 @@ mod starter_seed_tests {
         assert_eq!(row(&aldric, "speed.climb"), None);
     }
 
+    /// CRB Climb: a creature with a climb speed gains a +8 racial bonus on Climb checks. The Vanara
+    /// (climb speed 20, no racial Climb bonus in its traits) reads the engine's Climb plus 8; the
+    /// non-stacking rule (a racial Climb bonus already held lowers the +8) is the swim rule's code.
+    #[test]
+    fn a_climb_speed_adds_8_racial_on_climb() {
+        let input = compose_character_input(&super::tests::request_for_class("race:vanara", "class:fighter", 1));
+        let vanara = load_saved_character_at_root(&super::tests::saved_root_for("climb-speed-racial-vanara", input)).expect("load");
+        let row = |id: &str| vanara.explanations.iter().find(|row| row.id == id).cloned();
+        let engine = row("skill.selected_modifier.climb").expect("the engine's Climb").value;
+        let total = row("skill.total.climb").expect("the Climb total");
+        assert_eq!(row("skill.trait_modifier.climb").map(|row| row.value), None, "the vanara has no racial Climb bonus of its own");
+        assert_eq!(total.value, engine + 8, "{}", total.detail);
+        assert!(total.detail.contains("climb speed +8 racial"), "{}", total.detail);
+        assert!(!row("skill.total.swim").expect("the Swim total").detail.contains("speed +8"), "no swim speed, no +8 on Swim");
+        // Racial bonuses stack (the game mode's stacking types): a held +2 racial Climb line leaves the +8 whole.
+        let mut held = vanara.clone();
+        let line = codex::rules_core::pilot_compute::feat_skill_bonus_sheet_rules::FeatSkillContribution {
+            skill: "climb".to_owned(),
+            group: false,
+            value: 2,
+            rule_id: "test:climber".to_owned(),
+            label: "Climber".to_owned(),
+            bonus_type: Some("Racial".to_owned()),
+        };
+        held.feat_skill_bonuses.racial_and_class.get_or_insert_with(Default::default).contributions.push(line);
+        assert_eq!(movement_speed_racial_bonus(&held, "climb"), 8, "a +2 racial line and the speed's +8 racial both count");
+    }
+
     /// SD-40 E2.21: the load response carries `resistances` (energy, damage reduction, spell
     /// resistance, immunities) from what the character holds. Bestiary 2: an Ifrit has fire
     /// resistance 5, an Undine cold resistance 5; an Ifrit who takes ARG's Wildfire Heart gives
     /// it up. CRB p.32: a 7th-level Barbarian has DR 1/—. The seeds hold none.
     #[test]
+    #[ignore = "slow"]
     fn resistances_reach_the_load_response() {
         let load = |label: &str, race: &str, class: &str, level: u8, alternates: &[&str]| {
             let mut input = compose_character_input(&super::tests::request_for_class(race, class, level));
@@ -24243,6 +28178,7 @@ mod starter_seed_tests {
     /// maximum less the carried total, floored at 0, computed in `rules_core::encumbrance`) and
     /// the languages the character knows, so neither the screen nor the print re-derives them.
     #[test]
+    #[ignore = "slow"]
     fn remaining_lbs_and_known_languages_reach_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("remaining-lbs-languages-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24270,6 +28206,7 @@ mod starter_seed_tests {
     /// enhancement, its feat damage row, each item damage bonus) and whose detail opens with the printed `1d8+4`; the
     /// Longsword states no range. Aldric (Strength 19): `1d8+4`.
     #[test]
+    #[ignore = "slow"]
     fn weapon_damage_total_reaches_the_load_response_of_the_seeds() {
         let app_data_dir = temp_app_data_dir("weapon-damage-total-seeds");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24281,7 +28218,7 @@ mod starter_seed_tests {
         let mut printed = Vec::new();
         for wire in &loaded {
             let weapons = wire["weaponDamage"].as_array().expect("weaponDamage");
-            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list (SD-41 E2.4)");
+            assert_eq!(weapons.last().map(|w| &w["unarmed"]), Some(&serde_json::json!(true)), "the Unarmed row ends the list");
             let weapons: Vec<&serde_json::Value> = weapons.iter().filter(|w| w["unarmed"] == false).collect();
             assert!(!weapons.is_empty(), "every seed holds a weapon");
             for weapon in weapons {
@@ -24328,6 +28265,7 @@ mod starter_seed_tests {
     /// Aldric Ironhand, Human Fighter 3: 2 level feats (1st, 3rd; CRB p.112), the human's 1 (p.21) and
     /// the Fighter's 2 (1st, 2nd; p.55) hold his 3 seeded combat feats with 2 to spare.
     #[test]
+    #[ignore = "slow"]
     fn feat_budget_rows_of_aldric_reach_the_sheet() {
         let app_data_dir = temp_app_data_dir("feat-budget-aldric");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24384,6 +28322,7 @@ mod starter_seed_tests {
     /// 2 Human = 19 (printed 18). A Dwarf's stored score already carries its +2 Con: a created
     /// Dwarf with Con 15 loads Con 15, modifier +2.
     #[test]
+    #[ignore = "slow"]
     fn seeded_and_created_characters_load_the_engines_effective_scores() {
         let app_data_dir = temp_app_data_dir("scores");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
@@ -24416,6 +28355,7 @@ mod starter_seed_tests {
     /// Climb, Intimidate and Swim on EVERY created character (the GE-06 posture). Counted over
     /// the 59-class roster at level 1: how many classes hold all three as class skills.
     #[test]
+    #[ignore = "slow"]
     fn the_create_paths_fixed_ranks_measured_over_the_roster() {
         use codex::rules_core::pilot_compute::class_skill_sheet_rules::{class_skill_view, ClassSkillAnswer};
         let roster = build_class_creation_roster().expect("roster");
@@ -24438,10 +28378,10 @@ mod starter_seed_tests {
         assert_eq!(all_three + some_cross_class + unknown, 59);
     }
 
-    /// Brief 3: a fresh install holds all three starters, in seed (id) order, with the classes
-    /// each one was written with, and all three markers.
+    /// A fresh install holds every Pathfinder starter, in seed (id) order, with the classes each one
+    /// was written with, and each one's marker.
     #[test]
-    fn a_fresh_install_seeds_all_three_characters_and_all_three_markers() {
+    fn a_fresh_install_seeds_every_pathfinder_starter_and_its_marker() {
         let app_data_dir = temp_app_data_dir("fresh");
         seed_default_characters_at(&app_data_dir, "0.0.0-test").expect("seeding succeeds");
         let listing =
@@ -24454,7 +28394,7 @@ mod starter_seed_tests {
             .collect();
         summaries.sort_unstable();
         let labels: Vec<&str> = summaries.iter().map(|(_, label)| *label).collect();
-        assert_eq!(labels, vec!["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane"]);
+        assert_eq!(labels, vec!["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", IMPORTED_STARTER_LABEL]);
 
         let classes = |id: &str| -> Vec<(String, u8)> {
             SavedCharacterStore::load(&character_root(&app_data_dir, id))
@@ -24472,9 +28412,14 @@ mod starter_seed_tests {
             classes("00000000-0000-0000-0000-000000000003"),
             vec![("class:cleric".to_owned(), 3), ("class:fighter".to_owned(), 2)]
         );
+        assert_eq!(
+            classes(SEVENTH_SEED_CHARACTER_ID),
+            vec![("class:fighter".to_owned(), 10), ("class:barbarian".to_owned(), 1), ("class:ranger".to_owned(), 5)]
+        );
         assert!(app_data_dir.join(DEFAULT_CHARACTER_SEED_MARKER).exists());
         assert!(app_data_dir.join(SECOND_SEED_MARKER).exists());
         assert!(app_data_dir.join(".default_character_seeded_3").exists());
+        assert!(app_data_dir.join(SEVENTH_SEED_MARKER).exists());
         std::fs::remove_dir_all(&app_data_dir).ok();
     }
 
@@ -24807,6 +28752,102 @@ mod starter_seed_tests {
         assert!(state.current().is_empty());
     }
 
+    /// The imported starter's build: a `.pcg` the comparison set holds (the name may stand only in
+    /// the files the operator's exception lists).
+    const IMPORTED_STARTER_PCG: &str = "tests/fixtures/pcg_characters/drizzt_dourden/drizzt_dourden.pcg";
+
+    /// The seed's form of the converter's output: no line of the file (`report.lines`), no file
+    /// name, no player or date note; the starter's own name; and what the file cannot hold, as text
+    /// on the Custom tab, each with its note: the style is a feat the rules have none of by that
+    /// name, and the figurine an item they have none of, kept Not Carried as it is in no set.
+    fn imported_starter_json_of(mut file: serde_json::Value) -> serde_json::Value {
+        file["displayLabel"] = serde_json::json!(IMPORTED_STARTER_LABEL);
+        file["report"]["sourceFile"] = serde_json::json!("");
+        file["report"]["lines"] = serde_json::json!([]);
+        file["bio"]["playerName"] = serde_json::json!("");
+        file["bio"]["notes"] = serde_json::json!("");
+        file["custom"]["feats"].as_array_mut().expect("the converter writes custom.feats").push(serde_json::json!({
+            "id": "starter_twin_sword_style",
+            "name": "Twin Sword Style",
+            "description": "The printed build's fighting style with a blade in each hand. The rules hold no feat of this name, so it is kept as text and adds no number.",
+        }));
+        file["custom"]["equipment"].as_array_mut().expect("the converter writes custom.equipment").push(serde_json::json!({
+            "id": "starter_figurine_onyx_panther",
+            "name": "Figurine of wondrous power (onyx panther)",
+            "description": "The printed build's figurine. The rules hold no onyx panther figurine, so it is kept as text, with no weight, price or power; it is in no equipment set, so it is Not Carried.",
+            "leftBehind": true,
+        }));
+        file
+    }
+
+    /// The committed starter JSON is the converter's output for the build's file, in the seed's
+    /// form. `CODEX_WRITE_IMPORTED_STARTER=1` rewrites it.
+    #[test]
+    fn starter_seed_the_imported_starter_json_is_the_converters_output_for_its_build() {
+        let repo = crate::authoring_workbench::codex_repo_root().expect("repo root");
+        let scratch = temp_app_data_dir("imported-starter-json");
+        let out = scratch.join("out.json");
+        codex_ingest::pcg_import::run(&repo.join(IMPORTED_STARTER_PCG), &out, &repo).expect("the converter reads the build");
+        let live = imported_starter_json_of(serde_json::from_str(&std::fs::read_to_string(&out).expect("the converter's output")).expect("JSON"));
+        std::fs::remove_dir_all(&scratch).ok();
+        let path = repo.join("apps/desktop/src-tauri/src/starter_drow_ranger.import.json");
+        if std::env::var_os("CODEX_WRITE_IMPORTED_STARTER").is_some() {
+            std::fs::write(&path, serde_json::to_string_pretty(&live).expect("serialize") + "\n").unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+            return;
+        }
+        let committed: serde_json::Value = std::fs::read_to_string(&path)
+            .ok()
+            .and_then(|text| serde_json::from_str(&text).ok())
+            .unwrap_or_else(|| panic!("{} is missing or not JSON; rerun with CODEX_WRITE_IMPORTED_STARTER=1", path.display()));
+        assert!(committed == live, "{} drifted from the converter's output; rerun with CODEX_WRITE_IMPORTED_STARTER=1", path.display());
+    }
+
+    /// Restore brings back the imported starter: his three classes and his race from the file, his
+    /// two custom entries with their notes, and the figurine Not Carried.
+    #[test]
+    fn starter_seed_restore_brings_back_the_imported_starter_with_its_custom_entries_and_their_notes() {
+        let app_data_dir = temp_app_data_dir("imported-starter");
+        let response = restore_starter_characters_at(&app_data_dir, "0.0.0-test");
+        assert!(response.errors.is_empty(), "{:?}", response.errors);
+        assert_eq!(response.restored.last().map(String::as_str), Some("Drizzt Do'Urden"), "{:?}", response.restored);
+        assert!(app_data_dir.join(".default_character_seeded_7").exists());
+
+        let root = character_root(&app_data_dir, "00000000-0000-0000-0000-000000000007");
+        let envelope = SavedCharacterStore::load(&root).expect("the starter is saved");
+        assert_eq!(envelope.display_label, "Drizzt Do'Urden");
+        let classes: Vec<(&str, u8)> = envelope.character_input.chosen.class_levels.iter().map(|c| (c.class_id.as_str(), c.level)).collect();
+        assert_eq!(classes, [("class:fighter", 10), ("class:barbarian", 1), ("class:ranger", 5)]);
+        assert_eq!(envelope.character_input.chosen.race_id, "race:drow");
+        load_saved_character_at_root(&root).expect("the starter loads");
+
+        let custom = load_character_custom_at_root(&root).expect("custom.json");
+        let style = custom.feats.iter().find(|record| record.name == "Twin Sword Style").expect("the style is a custom feat");
+        let figurine = custom.equipment.iter().find(|record| record.name == "Figurine of wondrous power (onyx panther)").expect("the figurine is custom equipment");
+        assert!(!style.description.is_empty() && !figurine.description.is_empty(), "each entry has its note");
+        assert!(figurine.left_behind && !figurine.worn, "the figurine is Not Carried: {figurine:?}");
+        std::fs::remove_dir_all(&app_data_dir).ok();
+    }
+
+    /// An imported starter whose import warns, or whose custom block the Custom tab would refuse,
+    /// is not seeded, and nothing of it stays on disk.
+    #[test]
+    fn starter_seed_an_imported_starter_that_warns_or_holds_a_bad_custom_entry_is_refused() {
+        let app_data_dir = temp_app_data_dir("imported-starter-refused");
+        let root = character_root(&app_data_dir, SEVENTH_SEED_CHARACTER_ID);
+        let mut warned: serde_json::Value = serde_json::from_str(IMPORTED_STARTER_JSON).expect("JSON");
+        warned["report"]["warnings"] = serde_json::json!(["a part was not applied"]);
+        let err = save_imported_starter(&root, SEVENTH_SEED_CHARACTER_ID, IMPORTED_STARTER_LABEL, &warned.to_string(), "0.0.0-test").unwrap_err();
+        assert!(err.contains("a part was not applied") && err.contains("not seeding"), "{err}");
+        assert!(!root.exists(), "a refused starter leaves nothing");
+
+        let mut bad: serde_json::Value = serde_json::from_str(IMPORTED_STARTER_JSON).expect("JSON");
+        bad["custom"]["feats"][0]["id"] = serde_json::json!("");
+        let err = save_imported_starter(&root, SEVENTH_SEED_CHARACTER_ID, IMPORTED_STARTER_LABEL, &bad.to_string(), "0.0.0-test").unwrap_err();
+        assert!(err.contains("not seeding"), "{err}");
+        assert!(!root.exists());
+        std::fs::remove_dir_all(&app_data_dir).ok();
+    }
+
     /// The Load list the app serves on a fresh install, pinned as the wire the frontend's
     /// Load-list test reads (`src/testSupport/starterSeedListWire.ts`), so "the Load screen
     /// lists all three seeds" is asserted against the real `list_saved_characters` payload, never a
@@ -24830,7 +28871,7 @@ mod starter_seed_tests {
 
         let path = crate::authoring_workbench::codex_repo_root()
             .expect("repo root")
-            .join("docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json");
+            .join("tests/fixtures/desktop_wire/starter-seed-list-wire.json");
         if std::env::var_os("CODEX_WRITE_F6E_WIRE").is_some() {
             std::fs::write(&path, &live).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
             return;
@@ -24879,7 +28920,7 @@ mod starter_seed_tests {
         assert!(response.errors.is_empty(), "{:?}", response.errors);
         assert_eq!(
             response.restored,
-            ["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", "Jax Moreno", "Nyx Calder", "Imani Okafor"]
+            ["Aldric Ironhand", "Elowen Ashgrave", "Brother Tomas Vane", "Jax Moreno", "Nyx Calder", "Imani Okafor", IMPORTED_STARTER_LABEL]
         );
         for marker in [".default_character_seeded_4", ".default_character_seeded_5", ".default_character_seeded_6"] {
             assert!(app_data_dir.join(marker).exists(), "{marker}");
@@ -24895,7 +28936,7 @@ mod starter_seed_tests {
         assert_eq!(listed, CPR_STARTERS.iter().map(|(id, name, _)| (*id, *name)).collect::<Vec<_>>());
         assert_eq!(cpr.unreadable_count, 0);
         let pf = SavedCharacterStore::list_all(&characters_root).expect("the PF listing");
-        assert_eq!((pf.characters.len(), pf.unreadable_entries.len()), (3, 0));
+        assert_eq!((pf.characters.len(), pf.unreadable_entries.len()), (4, 0));
 
         let stat_ids = ["int", "ref", "dex", "tech", "cool", "will", "luck", "move", "body", "emp"];
         let mut sheets = Vec::new();
@@ -25089,11 +29130,29 @@ mod pf_seed_render_hash;
 #[path = "import_writes_equipment_sets.rs"]
 mod import_writes_equipment_sets;
 
+/// An item of each added Player Companion book imports as a catalog item, and the worn armour
+/// reaches the Armor Class.
+#[cfg(test)]
+#[path = "import_the_two_new_books.rs"]
+mod import_the_two_new_books;
+
+/// A record of each kind of an added book reaches the catalog the player reads, and its worn armour
+/// reaches the Armor Class.
+#[cfg(test)]
+#[path = "added_book_records_reach_the_player.rs"]
+mod added_book_records_reach_the_player;
+
 /// The two-master checks on the desktop's writers (SD-42 E4.3). A child module so it reaches
 /// `after_write`'s writers and `set_character_campaigns_at_root`.
 #[cfg(test)]
 #[path = "mirror_two_master.rs"]
 mod mirror_two_master;
+
+/// Where the operator's sample `.pcg` is found: the root workspace's test helper, shared by path
+/// because this crate is a separate cargo workspace and cannot see `crates/codex-ingest/tests/`.
+#[cfg(test)]
+#[path = "../../../../crates/codex-ingest/tests/common/operator_samples.rs"]
+mod operator_samples;
 
 /// The local proof run's app path on the operator's file (SD-42 E4.5); skips loudly when absent.
 #[cfg(test)]

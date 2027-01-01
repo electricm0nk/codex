@@ -48,7 +48,8 @@
 //! [`SelectedChoice`] with `choice_set_id` = [`trait_skill_choice_id`] of
 //! the trait's own `trait_id`, and `selection_id` = the chosen `skill:`
 //! wire id -- not a new parallel selection mechanism. See
-//! [`SKILL_CHOICE_TRAIT_BONUSES`] for the exact 5-record table and
+//! [`SKILL_CHOICE_TRAIT_BONUSES`] for the exact 6-record table (5 `ultimate_campaign`
+//! records and World Traveler, `advanced_players_guide`) and
 //! [`skill_choice_bonuses_from_traits`] for the compute path. An untrusted
 //! or stale `selection_id` outside the trait's own `skill_options` is
 //! never honored (same "omit rather than fabricate" posture as the flat
@@ -408,6 +409,7 @@ pub fn flat_skill_trait_magnitude_is_grounded_for_corpus_key(corpus_key: &str) -
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -458,7 +460,8 @@ pub struct TraitSkillChoiceBonus {
     pub description: &'static str,
 }
 
-/// The 5-of-59 `ultimate_campaign` `trait_content` records whose corpus
+/// The 5-of-59 `ultimate_campaign` `trait_content` records, and World
+/// Traveler (`advanced_players_guide`), whose corpus
 /// `BONUS` token is a `%LIST` player choice constrained to a fixed,
 /// closed list of concrete named skills (never an open `TYPE=<Family>`
 /// subtype chooser -- see the module doc comment for what that excludes).
@@ -502,6 +505,17 @@ pub static SKILL_CHOICE_TRAIT_BONUSES: &[TraitSkillChoiceBonus] = &[
         skill_options: &["skill:knowledge_history", "skill:knowledge_local"],
         bonus: 1,
         description: "You have a passion for history and news concerning monastic disciplines. You gain a +1 trait bonus on checks with your choice of either Knowledge (local) or Knowledge (history), and the one you choose is always a class skill for you. In addition, you gain a +1 trait bonus on Diplomacy checks made to gather information about any person with levels in monk.",
+    },
+    // `advanced_players_guide`, not `ultimate_campaign`: `data/corpus/advanced_players_guide/ability/world_traveler.json`
+    // (`CHOOSE:NUMCHOICES=1|SKILL|Diplomacy|Knowledge (Local)|Sense Motive`, `BONUS:SKILL|LIST|1|TYPE=Trait`).
+    // Its description names the pick `%1`; the three options are written in its place.
+    TraitSkillChoiceBonus {
+        trait_id: "trait:trait_world_traveler",
+        corpus_key: "Trait ~ World Traveler",
+        name: "World Traveler",
+        skill_options: &["skill:diplomacy", "skill:knowledge_local", "skill:sense_motive"],
+        bonus: 1,
+        description: "Your family has taken the love of travel to an extreme, roaming the world extensively. You've seen dozens of cultures and have learned to appreciate the diversity of what the world has to offer. You gain a +1 trait bonus on Diplomacy, Knowledge (local), or Sense Motive (your choice), and it is always a class skill for you.",
     },
 ];
 
@@ -623,6 +637,7 @@ pub fn skill_choice_trait_magnitude_is_grounded_for_corpus_key(corpus_key: &str)
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -855,6 +870,7 @@ pub fn family_choice_trait_magnitude_is_grounded_for_corpus_key(corpus_key: &str
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -1004,6 +1020,15 @@ pub static INITIATIVE_TRAIT_BONUSES: &[TraitInitiativeBonus] = &[
         name: "Arcane Temper",
         bonus: 1,
         description: "You have quick reactions and fierce concentration. You gain a +1 trait bonus on concentration and initiative checks.",
+    },
+    // STC-47 D-5: a one-record exception for a campaign trait of a book Codex does not hold. Its
+    // key is PCGen's `KEY` (no `Trait ~` prefix); the description is our own words, no source text.
+    TraitInitiativeBonus {
+        trait_id: "trait:trait_chance_savior",
+        corpus_key: "Chance Savior",
+        name: "Chance Savior",
+        bonus: 2,
+        description: "A +2 trait bonus on initiative checks.",
     },
 ];
 
@@ -1156,6 +1181,7 @@ pub fn initiative_or_concentration_trait_magnitude_is_grounded_for_corpus_key(
             selected_traits: vec![trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -1230,6 +1256,7 @@ pub fn save_trait_magnitude_is_grounded_for_corpus_key(corpus_key: &str) -> Opti
                 selected_traits: Vec::new(),
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         }
@@ -1516,6 +1543,7 @@ pub fn ability_diff_skill_trait_magnitude_is_grounded_for_corpus_key(
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -1569,7 +1597,8 @@ pub struct TraitSituationalSkillBonus {
 /// The 3-of-59 `ultimate_campaign` `trait_content` records whose corpus
 /// `BONUS` token set includes a `BONUS:SITUATION` clause -- see the
 /// module doc comment's "Seventh slice" section for the exact filter and
-/// this cycle's re-derivation against the live corpus JSON.
+/// this cycle's re-derivation against the live corpus JSON -- and one
+/// campaign trait (Brigand) whose oracle row states its situational bonus in words.
 pub static SITUATIONAL_SKILL_TRAIT_BONUSES: &[TraitSituationalSkillBonus] = &[
     TraitSituationalSkillBonus {
         trait_id: "trait:trait_almost_human",
@@ -1597,6 +1626,22 @@ pub static SITUATIONAL_SKILL_TRAIT_BONUSES: &[TraitSituationalSkillBonus] = &[
         situational: &[("Bluff", "to fool someone", 1)],
         flat_skill: Some(("skill:diplomacy", 1)),
         description: "People find it easy to put their faith in you. You gain a +1 trait bonus on Bluff checks made to fool someone. You also gain a +1 trait bonus on Diplomacy checks, and Diplomacy is always a class skill for you.",
+    },
+    // A campaign trait of a player's guide the converter does not read (the pinned oracle's
+    // `kmpg_abilities.lst:9`, `TYPE:Trait.CampaignTrait`): its row states the bonus in its words
+    // only, transcribed here; the setting's place names are left out of the description.
+    TraitSituationalSkillBonus {
+        trait_id: "trait:trait_brigand",
+        corpus_key: "Brigand",
+        name: "Brigand",
+        situational: &[
+            ("Bluff", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Diplomacy", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Intimidate", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+            ("Sense Motive", "when dealing with brigands, thieves, bandits, and their ilk", 1),
+        ],
+        flat_skill: None,
+        description: "You know how to ambush travelers, bully traders, avoid the law, and camp where no one might find you. You gain a +1 trait bonus on Bluff, Diplomacy, Intimidate, and Sense Motive checks when dealing with brigands, thieves, bandits, and their ilk.",
     },
 ];
 
@@ -1737,6 +1782,7 @@ pub fn situational_skill_trait_magnitude_is_grounded_for_corpus_key(corpus_key: 
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -1954,6 +2000,7 @@ pub fn caster_level_skill_trait_magnitude_is_grounded_for_corpus_key(
             selected_traits: vec![entry.trait_id.to_owned()],
             spells_selected: Vec::new(),
             class_ability_activations: Vec::new(),
+            ability_selections: Vec::new(),
         },
         selection_provenance: Vec::new(),
     };
@@ -2311,12 +2358,13 @@ mod tests {
         }
     }
 
-    /// The choice table carries exactly 5 entries -- re-derive from the
+    /// The choice table carries exactly 6 entries (5 `ultimate_campaign`
+    /// records and World Traveler) -- re-derive from the
     /// corpus filter in the module doc comment's "Second slice" section if
     /// this ever needs to change.
     #[test]
-    fn choice_table_has_exactly_five_entries() {
-        assert_eq!(SKILL_CHOICE_TRAIT_BONUSES.len(), 5);
+    fn choice_table_has_exactly_six_entries() {
+        assert_eq!(SKILL_CHOICE_TRAIT_BONUSES.len(), 6);
     }
 
     /// No `trait_id` is shared between the flat table and the choice
@@ -2391,7 +2439,7 @@ mod tests {
 
     /// **The choice-slice classifier-facing entry point, executed, not
     /// asserted.** Must genuinely run the fixture and agree with the
-    /// transcribed table for every one of the 5 entries.
+    /// transcribed table for every one of the 6 entries.
     #[test]
     fn every_choice_entry_is_genuinely_grounded_by_fixture_execution() {
         for entry in SKILL_CHOICE_TRAIT_BONUSES {
@@ -2702,6 +2750,16 @@ mod tests {
         );
     }
 
+    /// STC-47 D-5: Chance Savior, a campaign trait of a book Codex does not hold, gives +2
+    /// initiative and nothing to concentration.
+    #[test]
+    fn chance_savior_contributes_two_initiative() {
+        let selected = ["trait:trait_chance_savior".to_string()];
+        assert_eq!(initiative_bonus_from_traits(&selected), 2);
+        assert_eq!(concentration_bonus_from_traits(&selected), 0);
+        assert_eq!(initiative_or_concentration_trait_magnitude_is_grounded_for_corpus_key("Chance Savior"), Some(2));
+    }
+
     /// The core case: Tactician contributes +1 initiative and nothing to
     /// concentration; Desperate Resolve contributes +1 concentration and
     /// nothing to initiative; Arcane Temper contributes +1 to BOTH
@@ -2859,6 +2917,7 @@ mod tests {
                 selected_traits: Vec::new(),
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         };
@@ -3020,9 +3079,10 @@ mod tests {
 
     // -- Seventh slice: BONUS:SITUATION traits ------------------------
 
+    /// The three book records and the campaign trait Brigand.
     #[test]
-    fn situational_table_has_exactly_three_entries() {
-        assert_eq!(SITUATIONAL_SKILL_TRAIT_BONUSES.len(), 3);
+    fn situational_table_has_exactly_four_entries() {
+        assert_eq!(SITUATIONAL_SKILL_TRAIT_BONUSES.len(), 4);
     }
 
     /// No trait id in this table also appears in any earlier skill-shaped
@@ -3162,6 +3222,7 @@ mod tests {
                 selected_traits: vec!["trait:trait_almost_human".to_string()],
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         };
@@ -3202,6 +3263,17 @@ mod tests {
             situational_skill_trait_magnitude_is_grounded_for_corpus_key("Trait ~ Trustworthy"),
             Some(2)
         );
+    }
+
+    /// The campaign trait Brigand (a player's guide the converter does not read; its oracle row
+    /// carries the +1 in its words only) is held: one situational fact per skill it names, +1 each.
+    #[test]
+    fn the_brigand_campaign_trait_holds_its_four_situational_skill_facts() {
+        let facts = situational_skill_facts_from_traits(&["trait:trait_brigand".to_string()]);
+        let skills: Vec<(&str, i16)> = facts.iter().map(|fact| (fact.skill_name, fact.bonus)).collect();
+        assert_eq!(skills, vec![("Bluff", 1), ("Diplomacy", 1), ("Intimidate", 1), ("Sense Motive", 1)]);
+        assert!(facts.iter().all(|fact| fact.circumstance == "when dealing with brigands, thieves, bandits, and their ilk"));
+        assert_eq!(situational_skill_trait_magnitude_is_grounded_for_corpus_key("Brigand"), Some(4));
     }
 
     /// A corpus key outside the table is honestly `None`.
@@ -3311,6 +3383,7 @@ mod tests {
                 selected_traits: vec!["trait:trait_eldritch_delver".to_string()],
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         };

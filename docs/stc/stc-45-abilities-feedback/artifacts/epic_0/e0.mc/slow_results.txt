@@ -1,0 +1,423 @@
+     Running unittests src/lib.rs (debug/deps/codex-2fb0a48022bfc5b5)
+test result: ok. 48 passed; 0 failed; 0 ignored; 0 measured; 3226 filtered out; finished in 681.77s
+     Running unittests src/bin/class_census.rs (debug/deps/class_census-4c90836673048273)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 229.51s
+     Running unittests src/bin/pi_sweep_rules_tables.rs (debug/deps/pi_sweep_rules_tables-b1924d07b192b3f2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/rules_tables_package.rs (debug/deps/rules_tables_package-a9dc331e25e53af8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_class_state_dump.rs (debug/deps/v06_class_state_dump-0ce4b4df593ad9e4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_content_state_dump.rs (debug/deps/v06_content_state_dump-a29c0c7150a3fd7c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/character_records/main.rs (debug/deps/character_records-c49b8623a9868aa1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 189 filtered out; finished in 0.00s
+     Running tests/class_features/main.rs (debug/deps/class_features-3fb87c2824758066)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 595 filtered out; finished in 0.00s
+     Running tests/class_level_progression_11_to_20/main.rs (debug/deps/class_level_progression_11_to_20-151530f20b3dc465)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 891 filtered out; finished in 0.00s
+     Running tests/class_level_progression_2_to_10/main.rs (debug/deps/class_level_progression_2_to_10-73b1c2b350ecfdd9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1136 filtered out; finished in 0.00s
+     Running tests/class_levels/main.rs (debug/deps/class_levels-532bb4d3ca239c6f)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 363 filtered out; finished in 105.89s
+     Running tests/corpus_catalogs/main.rs (debug/deps/corpus_catalogs-1da144e89f430df8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 297 filtered out; finished in 0.00s
+     Running tests/race_rules/main.rs (debug/deps/race_rules-1860b3a42d88f1a3)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 198 filtered out; finished in 43.14s
+     Running tests/rules_catalog_feature_facts_read_the_package.rs (debug/deps/rules_catalog_feature_facts_read_the_package-98a72dfc352cb9e0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/rules_catalog_reads_the_package.rs (debug/deps/rules_catalog_reads_the_package-7294de21ae13d46b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/source_audits/main.rs (debug/deps/source_audits-ab564d0a1a1ba613)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.00s
+     Running unittests src/lib.rs (debug/deps/codex_ingest-fe90b4beb37bfd9e)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 744 filtered out; finished in 58.27s
+     Running unittests src/bin/bonus_stack_reader.rs (debug/deps/bonus_stack_reader-70db87e453605507)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/corpus_literal_sweep.rs (debug/deps/corpus_literal_sweep-04fea4d72d9e5200)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+     Running unittests src/bin/declared_pi_shipping_audit.rs (debug/deps/declared_pi_shipping_audit-1fa39810d0fd5bb0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+     Running unittests src/bin/derived_evaluator_fixture_check.rs (debug/deps/derived_evaluator_fixture_check-d9e626019c979c83)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_class_raw_tokens.rs (debug/deps/enrich_class_raw_tokens-506a1ad1880ffa96)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_companion_raw_tokens.rs (debug/deps/enrich_companion_raw_tokens-1db900825ac4ab25)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_equipment_raw_tokens.rs (debug/deps/enrich_equipment_raw_tokens-158545dce7af32e9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_member_typing.rs (debug/deps/enrich_member_typing-f94ba1b50eeb6556)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_monster_ability_raw_tokens.rs (debug/deps/enrich_monster_ability_raw_tokens-d49d4daa9a5df381)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_monster_raw_tokens.rs (debug/deps/enrich_monster_raw_tokens-63f77e49438471ce)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_pu_class_feature_mod_closure.rs (debug/deps/enrich_pu_class_feature_mod_closure-2ca2d8d160744801)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_spell_raw_tokens.rs (debug/deps/enrich_spell_raw_tokens-3c693ce4dc039b83)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+     Running unittests src/bin/formula_interpreter.rs (debug/deps/formula_interpreter-f77fa7a5da01f098)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_book_cache.rs (debug/deps/gen_book_cache-35482864d398cb54)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_acg.rs (debug/deps/gen_cache_acg-1f312d5e4c8263f5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_apg.rs (debug/deps/gen_cache_apg-a7676438fd741ce0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_beastiary.rs (debug/deps/gen_cache_beastiary-c355792d0550de2c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_class_feature.rs (debug/deps/gen_cache_class_feature-187be5c946b944e1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_equipment_gap.rs (debug/deps/gen_cache_equipment_gap-2934585a02f287b2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_feat_gap.rs (debug/deps/gen_cache_feat_gap-b91010830f33134a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_hand_authored_equipment.rs (debug/deps/gen_cache_hand_authored_equipment-68ea33e4d603369a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_hand_authored_feat_dump.rs (debug/deps/gen_cache_hand_authored_feat_dump-d641e1f0349a40f5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_spell_lane_dump.rs (debug/deps/gen_cache_spell_lane_dump-7a1bd677f1f37615)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_spell_mod_access.rs (debug/deps/gen_cache_spell_mod_access-abc1a78d641923be)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_ultimate_equipment.rs (debug/deps/gen_cache_ultimate_equipment-fc00af2a3e204747)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_class_feature_grants.rs (debug/deps/gen_class_feature_grants-c217c1cf00248d27)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_core_rulebook_cache.rs (debug/deps/gen_core_rulebook_cache-47b9416a1be31886)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_desktop_fixture_corpus.rs (debug/deps/gen_desktop_fixture_corpus-7fd09c00e412a22c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_equipment_gap_tables.rs (debug/deps/gen_equipment_gap_tables-647b740d60c528c9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 31 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_equipment_types.rs (debug/deps/gen_equipment_types-4f5c8c7575c8b90a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_feat_gap_tables.rs (debug/deps/gen_feat_gap_tables-012089a455f65903)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_record_vars.rs (debug/deps/gen_record_vars-a5fa1f80441b41f2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_settled_corpus.rs (debug/deps/gen_settled_corpus-7df29918e56e7c1d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_apg_race_traits.rs (debug/deps/ingest_apg_race_traits-987256a652a61931)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_class_spell_levels_arg.rs (debug/deps/ingest_class_spell_levels_arg-7f19ce7045ca4255)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_pu_classes.rs (debug/deps/ingest_pu_classes-f8f015fb4b2a2e08)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_race_traits.rs (debug/deps/ingest_race_traits-2f6761950aee367f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_races.rs (debug/deps/ingest_races-62ab65f2a470c3f3)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 44 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_spells.rs (debug/deps/ingest_spells-3fc3611365cf1f21)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+     Running unittests src/bin/neutral_name_token_map.rs (debug/deps/neutral_name_token_map-5f2cac1f2889c6f9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running unittests src/bin/pcg_import.rs (debug/deps/pcg_import-b057ec14f3516f6c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/reconcile_description_pi_stamps.rs (debug/deps/reconcile_description_pi_stamps-63934eac78131377)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+     Running unittests src/bin/repair_equipment_copy_citations.rs (debug/deps/repair_equipment_copy_citations-e2609607de732435)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/repair_lst_provenance.rs (debug/deps/repair_lst_provenance-bdb0b90a6f0a1887)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/repair_spell_citations.rs (debug/deps/repair_spell_citations-bf46a1365f6e4b1c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+     Running unittests src/bin/restamp_wiring_class.rs (debug/deps/restamp_wiring_class-7eb2e0a26ccc785f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running unittests src/bin/settle_equipment_prices.rs (debug/deps/settle_equipment_prices-e5dd7d0cbc74cd7f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running unittests src/bin/sf_corpus.rs (debug/deps/sf_corpus-141ea7662baa1d18)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sf_formula_census.rs (debug/deps/sf_formula_census-bc6e3312d1a1f801)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_bucket_v_render.rs (debug/deps/sheet_rule_bucket_v_render-a82e0dabd5a7508e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_convert.rs (debug/deps/sheet_rule_convert-9b4736bb1f8b4e73)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_parity.rs (debug/deps/sheet_rule_parity-9c74ee6ddaf877ee)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_corpus_trap_report.rs (debug/deps/v06_corpus_trap_report-5a934e29b20f50fc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/ability_pool_picks.rs (debug/deps/ability_pool_picks-be8c3ddfb1999942)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 57.89s
+     Running tests/apg_acg_feat_catalog.rs (debug/deps/apg_acg_feat_catalog-b9f9f6b123af07c3)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/class_proficiency_line_gate.rs (debug/deps/class_proficiency_line_gate-92fbde419c894ad6)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 171.35s
+     Running tests/class_records_and_closure_attestation.rs (debug/deps/class_records_and_closure_attestation-fc2f46332983bdbf)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/class_weapon_proficiency_grant_by_type.rs (debug/deps/class_weapon_proficiency_grant_by_type-372057ec703c092a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/class_weapon_proficiency_via_converter.rs (debug/deps/class_weapon_proficiency_via_converter-3ad302615db5b574)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 35.06s
+     Running tests/corpus_cache_advanced_class_guide.rs (debug/deps/corpus_cache_advanced_class_guide-78ec38342828489f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/corpus_cache_advanced_players_guide.rs (debug/deps/corpus_cache_advanced_players_guide-9b272284adf9fb7f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/corpus_cache_bestiary_1.rs (debug/deps/corpus_cache_bestiary_1-3f0225ff3e6861ae)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+     Running tests/corpus_compose_to_pilot_compute.rs (debug/deps/corpus_compose_to_pilot_compute-e56f29b489af9611)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/corpus_trap_report_matches_baseline.rs (debug/deps/corpus_trap_report_matches_baseline-51825aeb56828795)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+     Running tests/crb_abjuration_spells_reach_school_coverage.rs (debug/deps/crb_abjuration_spells_reach_school_coverage-4f1adead23afe047)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/crb_equipment_files_every_item_resolves.rs (debug/deps/crb_equipment_files_every_item_resolves-4aab4542910e2ed5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/crb_equipmods_every_addressable_item_resolves.rs (debug/deps/crb_equipmods_every_addressable_item_resolves-cbde7ec598b6e83e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/derived_evaluator_fixture_check.rs (debug/deps/derived_evaluator_fixture_check-a335932c412810d1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/derived_evaluator_fixture_check_class_feature_description.rs (debug/deps/derived_evaluator_fixture_check_class_feature_description-2275c3d90faa9563)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/derived_evaluator_fixture_check_monster_ability.rs (debug/deps/derived_evaluator_fixture_check_monster_ability-d119648a9d891768)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.00s
+     Running tests/encumbrance.rs (debug/deps/encumbrance-3be77e1f588ea139)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+     Running tests/equipment_effects_arms_armor.rs (debug/deps/equipment_effects_arms_armor-930ced9b8ff64782)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/equipment_effects_equipment_modifiers.rs (debug/deps/equipment_effects_equipment_modifiers-5d9a3fe1ac1ac49c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/equipment_effects_general_gear.rs (debug/deps/equipment_effects_general_gear-17d77dc8d6b5c1ef)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/equipment_effects_golden_fixture.rs (debug/deps/equipment_effects_golden_fixture-6f77a30557986c4f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/equipment_effects_magic_items.rs (debug/deps/equipment_effects_magic_items-cb5c1ac68e3b77a5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/equipment_sets_pcg_population.rs (debug/deps/equipment_sets_pcg_population-f6161f133a3ebcb8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/feat_gap_tables.rs (debug/deps/feat_gap_tables-58e6f8fcf4d2065a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests/feat_prerequisite_enforcement.rs (debug/deps/feat_prerequisite_enforcement-538c4c6af96c2642)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+     Running tests/fighter_level1_printed_sheet_end_to_end.rs (debug/deps/fighter_level1_printed_sheet_end_to_end-488e3d388180956f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/fighter_pilot_pcgen_parity.rs (debug/deps/fighter_pilot_pcgen_parity-3419cfb632b94532)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/formula_interpreter_family_fixture_check.rs (debug/deps/formula_interpreter_family_fixture_check-ad7649dd31754cc2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/golden_case_fixture_schema.rs (debug/deps/golden_case_fixture_schema-c9b64890da082609)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/ir_conversion_per_record_kind.rs (debug/deps/ir_conversion_per_record_kind-1570316b1426951a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 37 filtered out; finished in 0.00s
+     Running tests/lst_equipment_parser.rs (debug/deps/lst_equipment_parser-d9052bdc97dc285a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.00s
+     Running tests/lst_martial_class_parser.rs (debug/deps/lst_martial_class_parser-f962211663f3a67a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+     Running tests/lst_metadata_kind_parser.rs (debug/deps/lst_metadata_kind_parser-84ddad0b81c9e52a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+     Running tests/lst_monster_stat_block_parser.rs (debug/deps/lst_monster_stat_block_parser-0d4a0e5d7f25a3b5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/lst_race_and_ability_parser.rs (debug/deps/lst_race_and_ability_parser-d6cc973100f4a9b5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+     Running tests/lst_spell_parser.rs (debug/deps/lst_spell_parser-0dbedbf3230b4431)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+     Running tests/lst_spellcasting_class_parser.rs (debug/deps/lst_spellcasting_class_parser-3df7ba82e813a1dc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+     Running tests/oracle_dimension_comparator.rs (debug/deps/oracle_dimension_comparator-11b9614ef5aea4a1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/oracle_output_normalization.rs (debug/deps/oracle_output_normalization-47b10c74e70ba773)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/oracle_parity_report_render.rs (debug/deps/oracle_parity_report_render-e5a27e12f1d6d7f0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+     Running tests/parsed_lst_record_aggregate.rs (debug/deps/parsed_lst_record_aggregate-87d97cbd428e40da)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests/pcc_entry_parse.rs (debug/deps/pcc_entry_parse-49f3dab8aebfc9a0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/pcc_include_graph_resolution.rs (debug/deps/pcc_include_graph_resolution-69e5d57defd17cf5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+     Running tests/pcg_import_custom.rs (debug/deps/pcg_import_custom-b357b68614837ec1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/pcg_import_notes.rs (debug/deps/pcg_import_notes-8fb03c2ccc15df86)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/pcg_import_operator_file.rs (debug/deps/pcg_import_operator_file-4fc6ddfb39877898)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/pcg_import_parity.rs (debug/deps/pcg_import_parity-1bdad05d644ba075)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/pcg_import_sf.rs (debug/deps/pcg_import_sf-2b7e817f5276eab8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/pcg_import_stacks.rs (debug/deps/pcg_import_stacks-7fb98b51f3ca1bee)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/pcg_import_unmapped.rs (debug/deps/pcg_import_unmapped-fb353d48c151ef57)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/pcgen_runner_smoke.rs (debug/deps/pcgen_runner_smoke-8f0d2bc8114492ab)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/pcgen_runner_wrapper.rs (debug/deps/pcgen_runner_wrapper-f596237e750d55f1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+     Running tests/pilot_pcg_fixtures_integrity.rs (debug/deps/pilot_pcg_fixtures_integrity-414a5b29a57bb0b4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/pilot_receipt_equipment_effects.rs (debug/deps/pilot_receipt_equipment_effects-0ac198e85d38c7ef)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/pilot_receipt_spellbook.rs (debug/deps/pilot_receipt_spellbook-781fbaba0944e7b8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/pilot_receipt_weapon_damage.rs (debug/deps/pilot_receipt_weapon_damage-147969e7b57429b3)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/racial_trait_description_display_values.rs (debug/deps/racial_trait_description_display_values-4993cfd919162bfa)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/racial_trait_prose_from_converted_package.rs (debug/deps/racial_trait_prose_from_converted_package-3d35e5edf71dfa11)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/rules_core_class_feature_grant_consumer_via_converter.rs (debug/deps/rules_core_class_feature_grant_consumer_via_converter-4074bd741cf903f9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests/rules_core_class_feature_pool_catalog_via_converter.rs (debug/deps/rules_core_class_feature_pool_catalog_via_converter-266ec13a4bffb653)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+     Running tests/rules_core_class_skill_tables_via_converter.rs (debug/deps/rules_core_class_skill_tables_via_converter-b646974f9bdfe427)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/rules_core_companion_chassis_via_converter.rs (debug/deps/rules_core_companion_chassis_via_converter-441c1ab86747b826)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/rules_core_damage_total_via_converter.rs (debug/deps/rules_core_damage_total_via_converter-c540b9b01160eebf)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 26 filtered out; finished in 0.00s
+     Running tests/rules_core_derived_evaluator_fixture_check_via_converter.rs (debug/deps/rules_core_derived_evaluator_fixture_check_via_converter-3ed07de8802192a4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/rules_core_domain_power_via_converter.rs (debug/deps/rules_core_domain_power_via_converter-230fc219124271d8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/rules_core_encumbrance_via_converter.rs (debug/deps/rules_core_encumbrance_via_converter-1a77448ea5f35f9c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_arms_armor_via_converter.rs (debug/deps/rules_core_equipment_effects_arms_armor_via_converter-b3b745239b3ce22c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_equipmods_via_converter.rs (debug/deps/rules_core_equipment_effects_equipmods_via_converter-49b28bfcfea8dcc4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_general_via_converter.rs (debug/deps/rules_core_equipment_effects_general_via_converter-f0f085bd49ef4b84)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_intelligent_item_via_converter.rs (debug/deps/rules_core_equipment_effects_intelligent_item_via_converter-c6f57e89dc9883c5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_magic_items_via_converter.rs (debug/deps/rules_core_equipment_effects_magic_items_via_converter-d40e3f22ff73e990)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_via_converter.rs (debug/deps/rules_core_equipment_effects_via_converter-75d40156850981ad)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 25 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_record_via_converter.rs (debug/deps/rules_core_equipment_record_via_converter-76cee39c5381e88d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_resolver_via_converter.rs (debug/deps/rules_core_equipment_resolver_via_converter-bfacc687f7d8472a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/rules_core_feats_all_via_converter.rs (debug/deps/rules_core_feats_all_via_converter-bdba0ac07ba2b89a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/rules_core_pi_screening_via_converter.rs (debug/deps/rules_core_pi_screening_via_converter-f7a94f4272a7b8c6)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/rules_core_pilot_compute_corpus_via_converter.rs (debug/deps/rules_core_pilot_compute_corpus_via_converter-2291deeba2160fbb)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+     Running tests/rules_core_pu_barbarian_features_via_converter.rs (debug/deps/rules_core_pu_barbarian_features_via_converter-811535ab3704cd8c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/rules_core_pu_monk_features_via_converter.rs (debug/deps/rules_core_pu_monk_features_via_converter-8f484df102ed4e2a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/rules_core_pu_rogue_features_via_converter.rs (debug/deps/rules_core_pu_rogue_features_via_converter-aee07fae2a487c57)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/rules_core_race_creation_via_converter.rs (debug/deps/rules_core_race_creation_via_converter-bb29a921b06043dc)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests/rules_core_race_resolver_via_converter.rs (debug/deps/rules_core_race_resolver_via_converter-a3eae3d93cfe384b)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/rules_core_um_feat_tables_via_converter.rs (debug/deps/rules_core_um_feat_tables_via_converter-bb55d49eccd73041)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/rules_core_weapon_tables_via_converter.rs (debug/deps/rules_core_weapon_tables_via_converter-71c33dd381d10028)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/rules_core_wizard_spell_list_via_converter.rs (debug/deps/rules_core_wizard_spell_list_via_converter-5600e002a8ea588f)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/selected_parity_dimensions.rs (debug/deps/selected_parity_dimensions-cdcf2738f5b7f22c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/sf_core_proof.rs (debug/deps/sf_core_proof-bc0cbadb39ac5a28)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+     Running tests/sf_drone_companion.rs (debug/deps/sf_drone_companion-0f0b59cd67b8ad22)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/sf_formula_system.rs (debug/deps/sf_formula_system-553c916c248a4e19)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests/sf_global_default.rs (debug/deps/sf_global_default-73a44274dbe00039)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/sf_license_registry.rs (debug/deps/sf_license_registry-0d63edb3dd70815a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/sf_mapping_table.rs (debug/deps/sf_mapping_table-d796475f5ea8de75)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/sheet_rule_convert_gate.rs (debug/deps/sheet_rule_convert_gate-d578acbf5f6e283b)
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 158.34s
+     Running tests/sheet_rule_gated_fact_grants.rs (debug/deps/sheet_rule_gated_fact_grants-54ac020ac0024af8)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 56.58s
+     Running tests/sheet_rule_link_repair.rs (debug/deps/sheet_rule_link_repair-248d0d4b3c47d6ad)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 99.97s
+     Running tests/sheet_rule_natural_attack_suffix_collision.rs (debug/deps/sheet_rule_natural_attack_suffix_collision-3ec1d8a41e92d7b9)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 55.86s
+     Running tests/sheet_rule_weapon_selectors.rs (debug/deps/sheet_rule_weapon_selectors-cef1ecc764fc4459)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 54.88s
+     Running tests/source_ir_envelope_shape.rs (debug/deps/source_ir_envelope_shape-792ac44f519961ac)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests/spell_cross_book_identity.rs (debug/deps/spell_cross_book_identity-585c7f949f546a26)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/spell_equipment_resolvers_and_corpus_pilot.rs (debug/deps/spell_equipment_resolvers_and_corpus_pilot-63e4872a9091765d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_abjuration.rs (debug/deps/spellbook_coverage_abjuration-9541f27c3d8e2c91)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_conjuration.rs (debug/deps/spellbook_coverage_conjuration-710701a74eec6674)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_divination.rs (debug/deps/spellbook_coverage_divination-cfda4dc392222556)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_enchantment.rs (debug/deps/spellbook_coverage_enchantment-0d37ec21ba742ed2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_evocation.rs (debug/deps/spellbook_coverage_evocation-e56dc958857fe9e2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_golden_fixture.rs (debug/deps/spellbook_coverage_golden_fixture-fd84d96740ae0490)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_illusion.rs (debug/deps/spellbook_coverage_illusion-3942cf555613c985)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_necromancy.rs (debug/deps/spellbook_coverage_necromancy-0d51cdb5c1fda3a3)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_transmutation.rs (debug/deps/spellbook_coverage_transmutation-5f46aed40bba70de)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/spellbook_coverage_universal.rs (debug/deps/spellbook_coverage_universal-3ccf771d27fb47be)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/table_generators_write_the_data_package.rs (debug/deps/table_generators_write_the_data_package-6c309037fa682584)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+     Running tests/unchained_class_feature_descriptions_carry_numbers.rs (debug/deps/unchained_class_feature_descriptions_carry_numbers-3a84b0af7f55d71e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out; finished in 0.00s
+     Running tests/weapon_base_damage_dice.rs (debug/deps/weapon_base_damage_dice-968197a675d49f8e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/weapon_critical_multiplier.rs (debug/deps/weapon_critical_multiplier-c22ea55ddcf88385)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/weapon_critical_threat_range.rs (debug/deps/weapon_critical_threat_range-2b7df753b6d4e0ab)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+     Running tests/weapon_damage_breakdown.rs (debug/deps/weapon_damage_breakdown-0e24da6f82d58e46)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/weapon_damage_golden_fixture.rs (debug/deps/weapon_damage_golden_fixture-b763f041b06b74d5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/weapon_enhancement_bonus.rs (debug/deps/weapon_enhancement_bonus-4287603c0d5765d1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+     Running tests/weapon_strength_damage_modifier.rs (debug/deps/weapon_strength_damage_modifier-dbf75f2d507c09f5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
+     Running tests/wizard_pilot_pcgen_parity.rs (debug/deps/wizard_pilot_pcgen_parity-9a8c645fc03ce648)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/main.rs (debug/deps/codex_desktop-05e0dcf1c736079a)
+test result: FAILED. 218 passed; 2 failed; 0 ignored; 0 measured; 1297 filtered out; finished in 1649.56s
+     Running tests/build_script_git_head.rs (debug/deps/build_script_git_head-c504556ee1c45fa9)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (debug/deps/every_character_root_writer_mirrors-27d6a0433dd19ae1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/market_counts.rs (debug/deps/market_counts-fe212e320257a53f)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 119.87s
+     Running tests/market_price_census.rs (debug/deps/market_price_census-fe3497fb44f9dc97)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 191.40s
+     Running tests/old_save_loads_unchanged.rs (debug/deps/old_save_loads_unchanged-db6d43537ef2b2a7)
+     Running tests/packaged_resources.rs (debug/deps/packaged_resources-57582b9f9cb8dfdb)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 76.40s
+
+failures:
+
+---- character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim stdout ----
+
+thread 'character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim' (3789439) panicked at src/character_hub.rs:22345:9:
+assertion `left == right` failed: no explanation record may be dropped at the boundary
+  left: 59
+ right: 57
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table stdout ----
+
+thread 'print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table' (3799107) panicked at src/print/blocks/print_pf_blocks.rs:892:9:
+assertion `left == right` failed: weapons-aldric: four engine rows per weapon in hand
+  left: 10
+ right: 8
+
+
+failures:
+    character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim
+    print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table
+
+test result: FAILED. 218 passed; 2 failed; 0 ignored; 0 measured; 1297 filtered out; finished in 1649.56s
+slow tier root: 98 of 98 listed tests passed; cargo exit 0
+slow tier desktop: 267 of 269 listed tests passed; cargo exit 101

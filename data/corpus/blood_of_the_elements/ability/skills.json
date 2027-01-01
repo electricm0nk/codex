@@ -1,0 +1,53 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Order of the Flame ~ Skills",
+    "name": "Skills",
+    "description": "A cavalier of the order of the flame adds Knowledge (local) and Survival to his class skills. Whenever the cavalier's current hit point total matches or exceeds his maximum hit point total, he gains a +%1 bonus on Intimidate checks.|max(1,floor(CavalierLVL/2))",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Order of the Flame ~ Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CavalierOrderAbility.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A cavalier of the order of the flame adds Knowledge (local) and Survival to his class skills. Whenever the cavalier's current hit point total matches or exceeds his maximum hit point total, he gains a +%1 bonus on Intimidate checks.|max(1,floor(CavalierLVL/2))"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (local)|Survival"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 51,
+    "record_key": "Order of the Flame ~ Skills"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

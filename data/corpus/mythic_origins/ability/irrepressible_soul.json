@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Irrepressible Soul",
+    "name": "Irrepressible Soul",
+    "description": "Your true self can't be buried beneath disguises or magical effects. Once per round as a free action, you can expend one use of mythic power to attempt to end one effect that is currently affecting you. When you use this ability, you make an additional saving throw against the effect at its original DC, even if one would not normally be allowed. This ability can end only polymorph effects, charm and compulsion effects, domination effects, illusion effects that change your appearance, and any effects that control or conceal your true identity. If you succeed at this saving throw, the effect immediately ends.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Irrepressible Soul"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Guardian"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Your true self can't be buried beneath disguises or magical effects. Once per round as a free action, you can expend one use of mythic power to attempt to end one effect that is currently affecting you. When you use this ability, you make an additional saving throw against the effect at its original DC, even if one would not normally be allowed. This ability can end only polymorph effects, charm and compulsion effects, domination effects, illusion effects that change your appearance, and any effects that control or conceal your true identity. If you succeed at this saving throw, the effect immediately ends."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 57,
+    "record_key": "Mythic Path Ability ~ Irrepressible Soul"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

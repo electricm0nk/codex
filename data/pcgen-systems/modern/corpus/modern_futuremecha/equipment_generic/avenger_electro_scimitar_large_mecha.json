@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Avenger Electro-Scimitar - Large Mecha",
+    "name": "Avenger Electro-Scimitar - Large Mecha",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Avenger Electro-Scimitar"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.Standard.Mecha.Slashing.Electricity.PL8"
+      },
+      {
+        "key": "COST",
+        "value": "25"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "3"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "4d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKW|+1"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "SPROP",
+        "value": "Half of the damage is slashing damage, and the other half is electricity damage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_weap.lst",
+    "sha256": "67614bc071e25c69fa11a587827c5da96ce6e2df37aa2573c9496f620889762b",
+    "line": 57,
+    "record_key": "Avenger Electro-Scimitar - Large Mecha"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

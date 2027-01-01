@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:21:05Z",
+  "data": {
+    "key": "Legendary Dire White Stag",
+    "name": "Legendary Dire White Stag",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,70"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "VISION",
+        "value": "Blindsense"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|11|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Hide|4|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hoof|DAMAGE|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|DAMAGE|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Slam|TOHIT|5"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Hide|Listen|Spot"
+      },
+      {
+        "key": "LEGS",
+        "value": "4"
+      },
+      {
+        "key": "HANDS",
+        "value": "0"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Gore,Weapon.Melee.Natural.Piercing,*1,3d8|Slam,Weapon.Melee.Natural.Bludgeoning,*1,3d8|Hoof,Weapon.Melee.Natural.Bludgeoning,*2,2d6"
+      },
+      {
+        "key": "SAB",
+        "value": "Fast (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Trample (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "Scent (Ex)"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Animal:16"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TYPE",
+        "value": "Animal"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Animal"
+      },
+      {
+        "key": "CR",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.3"
+      },
+      {
+        "key": "KIT",
+        "value": "1|TN"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alea_publishing_group/game_enhancement/quests/quests_race.lst",
+    "sha256": "713e501046d7d48fdb6ee101dedc36d36c1945f10484ff481fef0d0fedcf829e",
+    "line": 5,
+    "record_key": "Legendary Dire White Stag"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Power of the Witch Queen IV",
+    "name": "Power of the Witch Queen IV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "AvatarOfTheWitchQueenAbility.PowerOfTheWitchQueen"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.PowerOfTheWitchQueen"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "var(\"classlevel()=Avatar of the Witch Queen\"),4"
+      },
+      {
+        "key": "SAB",
+        "value": "Power of the Witch Queen 4/day (Su) Up to 8th level spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_abilities.lst",
+    "sha256": "a6a493173173d278271834a11fdc90cf05298f585a73adbdcd7f4a4c7e3b36e1",
+    "line": 68,
+    "record_key": "Power of the Witch Queen IV"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

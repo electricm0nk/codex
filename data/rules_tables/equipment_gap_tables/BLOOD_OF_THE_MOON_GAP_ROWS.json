@@ -1,0 +1,223 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/BLOOD_OF_THE_MOON_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "BotM",
+      "key": "Animal Disguise Kit",
+      "name": "Animal Disguise Kit",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 8.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Memory Incense",
+      "name": "Memory Incense",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "A creature that sleeps for at least 1 hour within 10 feet of burning memory incense retains any memories accrued within the next 24 hours.  The creature gains a +4 alchemical bonus on saving throws against effects that modify or erase memories. A single stick can burn for 4 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Palm Paws",
+      "name": "Palm Paws",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 2.0,
+      "description": "This set of four pouchlike boots are shaped with human footprints.  It takes a DC 20 Survival or Knowledge (nature) check allows a tracker to recognize the tracks as fake but gives no clue as to the identity of the real perpetrator.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Silver Drops",
+      "name": "Silver Drops",
+      "category": "General",
+      "cost_gp": 180.0,
+      "weight_lbs": 0.0,
+      "description": "Changes DR/silver to DR/- for 2d4 rounds followed by 1 nauseated round.  A creature can only benefit from these once per 24 hours.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Silvercloud Oil",
+      "name": "Silvercloud Oil",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 0.5,
+      "description": "This oil bursts into a pearlescent, silvery mist when exposed to air. It can be thrown as a range increment of 10 feet. A direct hit eats away the target's DR/silver by 1 per round for 1d4+1 rounds to a minimum of 0.  Each creature with DR/silver within 5 feet of the point of impact takes a -1 penalty to its DR/silver for 1 round.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Nose Ring of Unearthly Scent",
+      "name": "Nose Ring of Unearthly Scent",
+      "category": "MagicItems",
+      "cost_gp": 11475.0,
+      "weight_lbs": 0.0,
+      "description": "The wearer can smell curses as if using Detect Magic and once per day smell out danger as if using Augury.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Trident of the Storm Captain",
+      "name": "Trident of the Storm Captain",
+      "category": "MagicItems",
+      "cost_gp": 15.0,
+      "weight_lbs": 4.0,
+      "description": "1/day can use command word to create Vortex or Control Weather effect.  If the wielder uses a polymorph or supernatural effect to assume a form with a bite attack, the Trident vanishes to add a +4 enhancement bonus to bite attacks, but negating the other benefits.  The trident reappears when the shape change ends.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Tiger Hide",
+      "name": "Tiger Hide",
+      "category": "MagicItems",
+      "cost_gp": 15.0,
+      "weight_lbs": 25.0,
+      "description": "Provides damage resistance 5/- against natural weapons only. User can Pounce as special ability during the first round of action in any combat.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Amulet of the True Form",
+      "name": "Amulet of the True Form",
+      "category": "MagicItems",
+      "cost_gp": 6500.0,
+      "weight_lbs": 0.0,
+      "description": "This sapphire amulet set with a pearl wards off unwanted transformations.  It grants a +2 resistance bonus against polymorph effects and a +4 resistance bonus on saving throws against unwilling lycanthropic transformation.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Corpse Puppet",
+      "name": "Corpse Puppet",
+      "category": "MagicItems",
+      "cost_gp": 250.0,
+      "weight_lbs": 0.0,
+      "description": "If bearer dies while in an alternate form (such as from change shape, polymorph effect, etc.), the creature automatically retains the shape it had upon dying instead of reverting to its natural form.  Creatures with reason to suspect deception can attempt a DC 12 Will save to recognize the unnatural state of the corpse.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Globe of Moonlight",
+      "name": "Globe of Moonlight",
+      "category": "MagicItems",
+      "cost_gp": 700.0,
+      "weight_lbs": 1.0,
+      "description": "When shattered with a standard action, this skull-sized globe floods a 30-foot-radius burst in dim moonlight that replaces the current illumination in the area with a 4th level light spell effect. This light affects any creatures or effects that rely on moonlight, causing afflicted lycanthropes to transform for instance.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Moon Clock",
+      "name": "Moon Clock",
+      "category": "MagicItems",
+      "cost_gp": 2650.0,
+      "weight_lbs": 0.0,
+      "description": "This intricate mechanism opens like a pocket watch to reveal dials that indicate the current phases of the moons, as well as nearby phases.  It can be destroyed as a standard action to release a powerful blast of lunar energy in a 30-foot-radius burst.  Lycanthropes in the area of the blast must succeed at DC 20 Will save or revert to their humanoid forms.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Bat)",
+      "name": "Pelt of the Beast (Bat)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a bat as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional werebat bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Bear)",
+      "name": "Pelt of the Beast (Bear)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a bear as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional werebear bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Boar)",
+      "name": "Pelt of the Beast (Boar)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a boar as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional wereboar bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Crocodile)",
+      "name": "Pelt of the Beast (Crocodile)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a crocodile as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional werecrocodile bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Rat)",
+      "name": "Pelt of the Beast (Rat)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a dire rat as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional wererat bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Shark)",
+      "name": "Pelt of the Beast (Shark)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take  form of a shark as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional wereshark bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Tiger)",
+      "name": "Pelt of the Beast (Tiger)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a tiger as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional weretiger bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Pelt of the Beast (Wolf)",
+      "name": "Pelt of the Beast (Wolf)",
+      "category": "MagicItems",
+      "cost_gp": 15600.0,
+      "weight_lbs": 8.0,
+      "description": "Adds bite attack of wearer's size or doubles critical threat range for existing bite.  Grants Speak with Animals 1/day or enhances spell use to at will. Can take form of a wolf as per Beast Shape I 3/day.  Skinwalkers using Change Shape gain an additional werewolf bestial trait.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "BotM",
+      "key": "Spell Totem",
+      "name": "Spell Totem",
+      "category": "MagicItems",
+      "cost_gp": 12000.0,
+      "weight_lbs": 0.0,
+      "description": "This small carving can hold up to 3 levels of spells as a Minor Ring of Spell Storing. When the wearer changes to the animal or magical beast form corresponding to the totem it can cast one of these spells as a swift action.  The spell must be able to affect the wearer at the time of casting and ends when the wearer changes shape again.",
+      "name_pi_citation": null
+    }
+  ]
+}

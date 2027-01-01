@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:50:51Z",
+  "data": {
+    "key": "Exotic Casting Style",
+    "name": "Exotic Casting Style",
+    "description": "You have trained under a great spellcaster, and discovered how to improve your art.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Metamagic.Quest"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER=1"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcana)=10"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=19,WIS=19,CHA=19"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Further, you must use magic to best a character or creature that already has this feat, and spend one year of continuous study under him."
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "BASESPELLSTAT,19"
+      },
+      {
+        "key": "DESC",
+        "value": "You have trained under a great spellcaster, and discovered how to improve your art."
+      },
+      {
+        "key": "STACK",
+        "value": "NO"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "CLASS|SPELLCASTER"
+      },
+      {
+        "key": "BONUS",
+        "value": "CASTERLEVEL|LIST|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.136"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/feats/aeg_feats_feats_quest.lst",
+    "sha256": "8086c14e21b3614ea27da4c0003a71a964fd5d3d1d63ab5c255c03a9fbc9ccd7",
+    "line": 17,
+    "record_key": "Exotic Casting Style"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

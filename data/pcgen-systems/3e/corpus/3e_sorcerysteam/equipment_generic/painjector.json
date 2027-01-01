@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Painjector",
+    "name": "Painjector",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Simple.Melee.Piercing.Metal"
+      },
+      {
+        "key": "COST",
+        "value": "120000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d3"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Negative Levels"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|NegLevels|1|PREALIGN:LG,NG,CG"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|4|TYPE=Enhancement"
+      },
+      {
+        "key": "SPROP",
+        "value": "If damage is inflicted user may inject contents into target as a free action. An injection with the Evil descriptor is Maximized (as the Metamagic Feat). Wounds inflicted bleed for 1 point of damage per round until heal (DC 15) or any cure spell, +2d6 unholy damage vs. good,1 negative level bestowed to good wielder"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_equip_magic.lst",
+    "sha256": "d30d0573c12df9486d2b712a231fb10bb06382f764f9049070e3312a9492e971",
+    "line": 7,
+    "record_key": "Painjector"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

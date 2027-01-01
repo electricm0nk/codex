@@ -295,7 +295,7 @@ A blocker standing between the bundle and 100% of its Definition of Done has exa
 Grep the whole bundle directory for `<...>`-style placeholders and template markers (e.g. `0.5.<current_build>`) before publish:
 
 ```bash
-grep -rn '<[a-z_-]*>' docs/release/SD-N-<slug>/*.md
+grep -rn '<[a-z_-]*>' docs/stc/stc-NN-<description>/*.md
 ```
 
 Every match must be resolved to a real value, or explicitly justified as intentionally deferred (e.g., "filled in by Epic 8's cycle, not at authoring time").
@@ -331,7 +331,8 @@ used (`SD-21-.../decisions.md §189`), extended here to also write the retrospec
    tied to this bundle, report count found vs. removed, and leave anything outside this bundle's
    own lane untouched (out-of-scope cleanup is explicitly not this epic's job, per
    `SD-21-.../decisions.md §195`).
-4. **Architecture-docs refresh, graphify, PR, merge-conflict resolution** — the pipeline in
+4. **Architecture-docs refresh, graphify (optional: only when `decisions.md` records the operator's yes, asked at
+   package build; the default is no), PR, merge-conflict resolution** — the pipeline in
    `docs/release/template/template.md §6`, unchanged by this section; that template covers the
    chassis-level closure steps, this file covers the per-cycle procedure they run inside.
 5. **Release notes and version bump**, per this bundle's own versioning convention.

@@ -1,0 +1,13 @@
+  docs/stc/stc-44-test-and-package-hygiene/acceptance-and-verification.md
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/cycle_0/C2_cycle_receipt.md
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/cycle_0/workflow.js
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.3/hits.tsv
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_0/E0.3_cycle_receipt.md
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.2_cycle_receipt.md
+  docs/stc/stc-44-test-and-package-hygiene/artifacts/epic_4/E4.3/wave2/guard-hits.tsv
+  docs/stc/stc-44-test-and-package-hygiene/decisions.md
+  docs/stc/stc-44-test-and-package-hygiene/epic-breakdown.md
+  docs/stc/stc-44-test-and-package-hygiene/release-notes.md
+  docs/stc/stc-44-test-and-package-hygiene/technical-design.md
+  docs/stc/stc-44-test-and-package-hygiene/workflow-instruction.md
+pointer tokens restored to their HEAD spelling: 28

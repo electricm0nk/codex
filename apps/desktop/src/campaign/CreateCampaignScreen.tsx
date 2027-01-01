@@ -3,8 +3,10 @@ import { open } from '@tauri-apps/plugin-dialog';
 import { RULE_SETS } from '../characterHub/LandingScreen';
 import { hasTauriRuntime } from '../boundary/runtime';
 import { createCampaignFolder } from '../boundary/campaignFolder/knownCampaigns';
+import { NEW_CAMPAIGN_SHOW_DATE, withDateOption } from './campaignFolderModel';
 import { membersForCreate, readYourName, rememberYourName } from './campaignMembersModel';
 import { CampaignHelpButton } from './CampaignHelpScreen';
+import { MarkdownField } from '../editor/MarkdownField';
 
 const LABEL_STYLE: CSSProperties = {
   color: 'var(--color-text-secondary)',
@@ -42,6 +44,7 @@ export function CreateCampaignScreen(props: { onCancel: () => void; onCreated: (
   const [name, setName] = useState('');
   const [ruleSetId, setRuleSetId] = useState(RULE_SETS[0].id);
   const [description, setDescription] = useState('');
+  const [showDate, setShowDate] = useState(NEW_CAMPAIGN_SHOW_DATE);
   const [yourName, setYourName] = useState(() => readYourName());
   const [otherNames, setOtherNames] = useState<string[]>([]);
   const [parentDir, setParentDir] = useState('');
@@ -69,7 +72,7 @@ export function CreateCampaignScreen(props: { onCancel: () => void; onCreated: (
     try {
       const now = new Date().toISOString();
       const members = membersForCreate(yourName, otherNames, now);
-      const opened = await createCampaignFolder(parentDir, {
+      const opened = await createCampaignFolder(parentDir, withDateOption({
         schemaVersion: 2,
         name: name.trim(),
         ruleSetId: selectedRuleSet.id,
@@ -78,7 +81,7 @@ export function CreateCampaignScreen(props: { onCancel: () => void; onCreated: (
         members,
         createdAt: now,
         updatedAt: now,
-      });
+      }, showDate));
       rememberYourName(yourName);
       props.onCreated(opened.campaignDir);
     } catch (cause: unknown) {
@@ -138,16 +141,15 @@ export function CreateCampaignScreen(props: { onCancel: () => void; onCreated: (
         </div>
 
         <div style={FIELD_STYLE}>
-          <label style={LABEL_STYLE} htmlFor="campaign-description">
-            Campaign description
+          <p style={LABEL_STYLE}>Campaign description</p>
+          <MarkdownField label="Campaign description" value={description} onChange={setDescription} />
+        </div>
+
+        <div style={FIELD_STYLE}>
+          <label style={{ ...LABEL_STYLE, alignItems: 'center', display: 'flex', gap: '0.5rem' }} htmlFor="campaign-show-date">
+            <input id="campaign-show-date" type="checkbox" checked={showDate} onChange={(event) => setShowDate(event.target.checked)} />
+            Show the In-game date column in the Adventure Log
           </label>
-          <textarea
-            id="campaign-description"
-            rows={4}
-            style={{ ...INPUT_STYLE, fontFamily: 'inherit', resize: 'vertical' }}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
         </div>
 
         <div style={FIELD_STYLE}>

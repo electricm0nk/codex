@@ -1,0 +1,154 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:40:57Z",
+  "data": {
+    "key": "Ruffian",
+    "name": "Ruffian",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.NPC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.139"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|min(6,max(0,classlevel(\"APPLIEDAS=NONEPIC\")-1))|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|min(6,max(0,classlevel(\"APPLIEDAS=NONEPIC\")-1))+max(0,(classlevel(\"APPLIEDAS=NONEPIC\")-7)*3/4)|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|2+floor(min(4,(classlevel(\"APPLIEDAS=NONEPIC\")-1)/3))+floor(max(0,min(3,(classlevel(\"APPLIEDAS=NONEPIC\")-13)/2)))+floor(min(1,classlevel(\"APPLIEDAS=NONEPIC\")/20))"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|min(3,max(0,(classlevel(\"APPLIEDAS=NONEPIC\")-1)/4))+min(2,max(0,(classlevel(\"APPLIEDAS=NONEPIC\")-13)/3))"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 21,
+        "head": "CLASS:Ruffian",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Bluff|Climb|TYPE=Craft|Gather Information|Hide|Intimidate|Knowledge (local)|Jump|Listen|Sleight of Hand|Spot|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 23,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Automatic Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 24,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 26,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|Reputation|CL/5-1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Reputation"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Toughness"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/adventurers_handbook/ahb_classes_npc.lst",
+    "sha256": "24087d9649cc11d4bf8cdc771d2c1da8189baeb98ef6cfde4f16dbd33239d672",
+    "line": 19,
+    "record_key": "Ruffian"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

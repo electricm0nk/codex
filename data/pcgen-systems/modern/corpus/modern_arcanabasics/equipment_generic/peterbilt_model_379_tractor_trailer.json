@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:03Z",
+  "data": {
+    "key": "Peterbilt Model 379 (tractor trailer)",
+    "name": "Peterbilt Model 379 (tractor trailer)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Civilian.Truck.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*80000"
+      },
+      {
+        "key": "COST",
+        "value": "33"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vpass|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcargo|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vinit|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vmaneuver|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vm_speed|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vacee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhard|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vhpee|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vsize|0"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "ArcanaEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vpass|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcargo|80000"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vinit|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vmaneuver|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vm_speed|50"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vacee|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhard|5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vhpee|85"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vsize|7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip_vehicles.lst",
+    "sha256": "93a0551cc92a0f0e3b485273720d52b474f1595d60433f7e4a3386693719a477",
+    "line": 33,
+    "record_key": "Peterbilt Model 379 (tractor trailer)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

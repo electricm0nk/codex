@@ -1,0 +1,118 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Racial Traits ~ Elf",
+    "name": "Elf Racial Traits",
+    "description": "&nl; Immunity to magic sleep effects",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 178,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; Immunity to magic sleep effects|PREABILITY:1,CATEGORY=Special Ability,Elf Immunity"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 179,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial saving throw bonus against enchantment spells or effects.|PREABILITY:1,CATEGORY=Special Ability,Elf Resistance"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 180,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; Proficient with either longsword or rapier; proficient with shortbow, longbow, composite longbow, and composite shortbow.|PREABILITY:1,CATEGORY=Special Ability,Elf Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+        "line": 181,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl; +2 racial bonus on Listen, Search, and Spot checks. An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check to notice it as if she were actively looking for the door.|PREABILITY:1,CATEGORY=Special Ability,Elf Perception"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Traits ~ Elf"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ElfRacialTrait.SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Immunity to magic sleep effects|PREABILITY:1,CATEGORY=Special Ability,Elf Immunity"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial saving throw bonus against enchantment spells or effects.|PREABILITY:1,CATEGORY=Special Ability,Elf Resistance"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; Proficient with either longsword or rapier; proficient with shortbow, longbow, composite longbow, and composite shortbow.|PREABILITY:1,CATEGORY=Special Ability,Elf Weapon Proficiency"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +2 racial bonus on Listen, Search, and Spot checks. An elf who merely passes within 5 feet of a secret or concealed door is entitled to a Search check to notice it as if she were actively looking for the door.|PREABILITY:1,CATEGORY=Special Ability,Elf Perception"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_abilities_racial.lst",
+    "sha256": "fa5fcdf1a0b86012798192eca7bdfef22f2218ae0ec97dadf792ba86ea840aa5",
+    "line": 176,
+    "record_key": "Racial Traits ~ Elf"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

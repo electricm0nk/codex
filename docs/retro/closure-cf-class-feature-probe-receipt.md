@@ -3,7 +3,7 @@
 Actor `closure-cf`. Card `probe-computed-class-feature`. Branch `tranche/9`, base `e702fa80`
 (rebased onto the sibling `probe-race-and-class` work mid-run).
 
-Filed here rather than in `docs/release/SD-30-class-feature-archetype-bundle/progress.md`
+Filed here rather than in `docs/stc/stc-30-class-feature-archetype-bundle/progress.md`
 because the sibling agent `sd30-refresh` holds that package concurrently. That package's
 docs are untouched by this run.
 

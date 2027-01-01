@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:42Z",
+  "data": {
+    "key": "Horrifying Visage",
+    "school": "Necromancy",
+    "level": 3,
+    "description": "You channel residual feelings of terror into the minds of creatures within the area, causing those fears to manifest when confronted with a specific object. All creatures in the area must succeed at a Will save or acquire a phobia (Pathfinder RPG GameMastery Guide 250) for the spell’s duration. You choose one kind of creature, object, or image within the area of the spell when it is cast that triggers the phobia. The kind of creature, object, or image that triggers the phobia must be named specifically. A creature type or subtype is not specific enough. The phobia can be cured using traditional methods of treating insanity, and spells or effects that prevent possession or mind control suppress the phobia for their duration. Each time the phobia is triggered in an affected creature, the spell’s haunt-like manifestation occurs during that round. [Material Components] a live spider  &nl; HAUNT STATISTICS - Notice Perception DC 25 (to hear a distant cry of fright, or see a horrified ghostly face appear over a victim’s face); (2*CASTERLEVEL) hp; Trigger proximity; Reset none"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_spells.lst",
+    "sha256": "97da1ab4c1cefe11712c149758c538d8d95e0702835b0176e68bd3ce53d23e9b",
+    "line": 7,
+    "record_key": "Horrifying Visage"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:range_keyword"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

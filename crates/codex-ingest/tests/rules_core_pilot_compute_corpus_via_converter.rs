@@ -75,7 +75,7 @@ mod corpus_aware_posture_widening_tests {
 
     /// SD-27 `decisions.md §28` defect 1, pinned on **this** path specifically.
     ///
-    /// `tests/sd27_size_modifiers_to_armor_class.rs` pins the same fix on the
+    /// `tests/character_records/size_modifiers_on_armor_class.rs` pins the same fix on the
     /// hardcoded `pilot_compute::compute_combat_baseline`. This one matters
     /// independently, and arguably more: `compute_combat_baseline_from_corpus`
     /// is what `resolve_unified_pilot_snapshot` / `create_character` gate on,
@@ -155,7 +155,7 @@ mod corpus_aware_posture_widening_tests {
     /// CMB, CMD and the melee attack bonus**, pinned on the path the shipped
     /// sheet reads.
     ///
-    /// `tests/sd27_size_modifiers_to_touch_cmb_cmd_and_attack.rs` pins the same
+    /// `tests/character_records/size_modifiers_on_touch_cmb_cmd_and_attack.rs` pins the same
     /// four on the hardcoded `pilot_compute::compute_combat_baseline`. This one
     /// matters for the same reason its Armor Class sibling above does: this is
     /// the function `resolve_unified_pilot_snapshot` gates on, so it produces
@@ -207,7 +207,7 @@ mod corpus_aware_posture_widening_tests {
         //
         // Values with no size term applied, i.e. what this path produced for
         // every race, Small and Medium alike, before this cycle:
-        const MELEE_BEFORE_SIZE: i16 = 5; // BAB +1 + STR +3 + Weapon Focus +1
+        const MELEE_BEFORE_SIZE: i16 = 4; // BAB +1 + STR +3, no weapon term
         const TOUCH_BEFORE_SIZE: i16 = 13; // 10 + DEX +2 + Dodge +1, armor removed
         // SD-27 `decisions.md §28`, flat-footed defect: 10 + Chain Shirt +4,
         // with the DEX +2 and Dodge's +1 both denied. React's old
@@ -215,7 +215,7 @@ mod corpus_aware_posture_widening_tests {
         // high, because it dropped the Dexterity bonus and kept the dodge one.
         const FLAT_FOOTED_BEFORE_SIZE: i16 = 14;
         const CMB_BEFORE_SIZE: i16 = 4; // BAB +1 + STR +3
-        const CMD_BEFORE_SIZE: i16 = 16; // 10 + BAB +1 + STR +3 + DEX +2
+        const CMD_BEFORE_SIZE: i16 = 17; // 10 + BAB +1 + STR +3 + DEX +2 + Dodge +1 (CRB: CMD adds the bonuses to AC; Dodge is a dodge bonus)
 
         let corpus = corpus_with_fixture();
         for (race, size) in races {
@@ -388,12 +388,11 @@ mod corpus_aware_posture_widening_tests {
         assert_eq!(result.armor_class, 13);
     }
 
-    /// Connects sub-tasks 1/2/6: a real magical enhancement attached to
-    /// the required Longsword now folds into the melee attack bonus --
-    /// today's hardcoded formula has no awareness of equipment modifiers
-    /// at all.
+    /// A +1 attached to the Longsword is a term of the Longsword's own line (its Weapons row's attack
+    /// bonus, which the sheet adds to `combat.weapon_attack_bonus.longsword`), not of the melee line:
+    /// ruling Q-E1.7-1, the melee line is base attack + Strength + size.
     #[test]
-    fn a_real_enhancement_attached_to_the_required_longsword_raises_the_melee_attack_bonus() {
+    fn a_real_enhancement_attached_to_the_longsword_reaches_its_weapon_line_not_the_melee_line() {
         let corpus = corpus_with_fixture();
         let mut input = load(&fixed_posture_fixture("class:fighter", 1));
         let longsword = input
@@ -407,13 +406,23 @@ mod corpus_aware_posture_widening_tests {
 
         let result = compute_combat_baseline_from_corpus(&base, &input, &corpus)
             .expect("an attached real enhancement must still reach Computed");
+        assert_eq!(result.melee_attack_bonus, base.baseline_melee_attack_bonus, "the melee line holds no weapon term");
+        // The third twin: the sheet's own melee row (`baseline_attack_rows`, no worn item here).
+        let sheet_melee = baseline_attack_rows(&base, &input, (0, ""))
+            .into_iter()
+            .find(|row| row.id == "combat.baseline_melee_attack_bonus")
+            .map(|row| row.value);
+        assert_eq!(sheet_melee, Some(result.melee_attack_bonus), "the sheet row and the corpus path read one number");
 
-        assert_eq!(
-            result.melee_attack_bonus,
-            base.baseline_melee_attack_bonus + 1,
-            "the attached +1 enhancement must raise the melee attack bonus by exactly 1 over \
-             today's hardcoded (enhancement-blind) value"
+        let receipt = compute_pilot_with_corpus(&input, &corpus);
+        let rows = codex::rules_core::damage_total::resolve_weapon_damage_breakdown(
+            &input,
+            &corpus,
+            &receipt.corpus_derived.equipment_effects,
+            base.ability_modifiers.strength,
         );
+        let longsword = rows.iter().find(|row| row.weapon_item_id == "item:longsword").expect("the Longsword's row");
+        assert_eq!(longsword.weapon_enhancement.as_ref().map(|enhancement| enhancement.attack_bonus), Some(1));
     }
 
     /// A second real weapon in hand beside the required Longsword has its own damage row, and the
@@ -1049,7 +1058,7 @@ Longsword\tKEY:Longsword (Base)\tTYPE:Weapon.Melee.Martial\tCOST:15\tWT:4\tCRITM
     }
 
     /// Real verbatim tokens for a Chain Shirt, matching
-    /// `tests/sd20_contract_equipment_wiring.rs`'s own fixture exactly
+    /// `tests/pilot_receipt_equipment_effects.rs`'s own fixture exactly
     /// (`ACCHECK:-2`) -- same real corpus record, reused rather than
     /// re-derived.
     const CHAIN_SHIRT_FIXTURE_TEXT: &str = "Chain Shirt\tKEY:Chain Shirt (Base)\tTYPE:Armor.Light\tCOST:100\tWT:25\tACCHECK:-2\tMAXDEX:4\tSPELLFAILURE:20\tBONUS:COMBAT|AC|4|TYPE=Armor|PREVAREQ:DisableArmorBonus,0\n";
@@ -1076,6 +1085,7 @@ Longsword\tKEY:Longsword (Base)\tTYPE:Weapon.Melee.Martial\tCOST:15\tWT:4\tCRITM
                 selected_traits: Vec::new(),
                 spells_selected: Vec::new(),
                 class_ability_activations: Vec::new(),
+                ability_selections: Vec::new(),
             },
             selection_provenance: Vec::new(),
         }

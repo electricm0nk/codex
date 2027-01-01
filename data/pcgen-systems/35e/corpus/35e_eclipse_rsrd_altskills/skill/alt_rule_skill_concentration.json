@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Concentration",
+    "name": "Concentration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Concentration"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CON"
+      },
+      {
+        "key": "TYPE",
+        "value": "Constitution.CON.Base.Eclipse.Concentration"
+      },
+      {
+        "key": "DESC",
+        "value": " Covers Autohypnosis, Concentration, and Control Shape. May also be used to briefly withstand dangerous forces given a few moments to prepare - for example, performing classical firewalking (DC 14), reaching into a furnace to pull out that magical blade without hurting yourself (DC 18), pulling free a high-voltage line without injury (DC 24)."
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 14,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Concentration|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Concentration),Full Skill Buy (Alt Rule Skill ~ Concentration)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Concentration"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "CON"
+      },
+      {
+        "key": "TYPE",
+        "value": "Constitution.CON.Base.Eclipse.Concentration"
+      },
+      {
+        "key": "DESC",
+        "value": " Covers Autohypnosis, Concentration, and Control Shape. May also be used to briefly withstand dangerous forces given a few moments to prepare - for example, performing classical firewalking (DC 14), reaching into a furnace to pull out that magical blade without hurting yourself (DC 18), pulling free a high-voltage line without injury (DC 24)."
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Concentration|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Concentration),Full Skill Buy (Alt Rule Skill ~ Concentration)"
+      }
+    ],
+    "description": "Covers Autohypnosis, Concentration, and Control Shape. May also be used to briefly withstand dangerous forces given a few moments to prepare - for example, performing classical firewalking (DC 14), reaching into a furnace to pull out that magical blade without hurting yourself (DC 18), pulling free a high-voltage line without injury (DC 24)."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 9,
+    "record_key": "Alt Rule Skill ~ Concentration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

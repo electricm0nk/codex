@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Dragon's Speech ~ Mindspeech",
+    "name": "Way of the Dragon's Speech / Mindspeech",
+    "description": "(+6 CP, requires Shaping). This is identical to the Mindspeech ability on page 37 but, with a bit of shaping, the base range can be extended to line of sight rather than 60 feet.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Dragon's Speech ~ Mindspeech"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2g"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofDragonsSpeech"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Shaping"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Shaping). This is identical to the Mindspeech ability on page 37 but, with a bit of shaping, the base range can be extended to line of sight rather than 60 feet."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 478,
+    "record_key": "Way of the Dragon's Speech ~ Mindspeech"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

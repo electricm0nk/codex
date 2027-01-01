@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:51:44Z",
+  "data": {
+    "key": "Superior Two-Weapon Fighting",
+    "name": "Superior Two-Weapon Fighting",
+    "description": "Suffers only -2 penalty when fighting with two non-light weapons",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Two-Weapon Fighting,Improved Two-Weapon Fighting"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=15"
+      },
+      {
+        "key": "DESC",
+        "value": "Suffers only -2 penalty when fighting with two non-light weapons"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/jade_and_steel/jadesteelfeats.lst",
+    "sha256": "59a40a26d6c75bd4d2148e54102b70c13a7804b241e40473b99b836769452463",
+    "line": 11,
+    "record_key": "Superior Two-Weapon Fighting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

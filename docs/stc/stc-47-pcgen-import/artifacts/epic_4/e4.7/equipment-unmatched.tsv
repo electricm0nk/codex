@@ -1,0 +1,49 @@
+# count: 55 lines not matched of 234 EQUIPNAME lines (oracle 234, sample not read; files read 46, refused 2) in 47 rows: in our data, not matched=1 in PCGen, not in our data=28 natural attack=18 not in PCGen=8; matched=153 in our data, matched to its base=0 matched to a base record=0 0 copies: not looked up=0 Starfinder: another catalog=26
+status	item	catalog_key	pcgen_book	pcgen_lst	oracle_lines	sample_lines
+in our data, not matched	Heavy Steel Shield (Base)	Heavy Steel Shield (Base)			1	not read
+in PCGen, not in our data	Aluminum Travel Case (75 lb)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:9	1	not read
+in PCGen, not in our data	Beretta 92F (9mm autoloader)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst:7	1	not read
+in PCGen, not in our data	Binoculars (Standard)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:105	1	not read
+in PCGen, not in our data	Bullet (.357)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ammo.lst:37	1	not read
+in PCGen, not in our data	Bullet (.357/50)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ammo.lst:16	1	not read
+in PCGen, not in our data	Bullet (9mm/50)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ammo.lst:11	1	not read
+in PCGen, not in our data	Camera (Digital)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:38	1	not read
+in PCGen, not in our data	Clothing Outfit (Casual)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:22	1	not read
+in PCGen, not in our data	Clothing Outfit (Formal)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:23	1	not read
+in PCGen, not in our data	Clothing Outfit (Normal Everday)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:20	1	not read
+in PCGen, not in our data	Clothing Outfit (Stealth)		Arcana - Basics	modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics_equip.lst:7	1	not read
+in PCGen, not in our data	Coin (Gold)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_general.lst:58	2	not read
+in PCGen, not in our data	Colt Python (.357 revolver)		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_weap_ranged_firearms.lst:11	1	not read
+in PCGen, not in our data	Ioun Stone (Pink and Green)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:1415	1	not read
+in PCGen, not in our data	Mercedes E55 AMG		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip_vehicles.lst:23	1	not read
+in PCGen, not in our data	Oil (1 Pt. Flask)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_general.lst:375	2	not read
+in PCGen, not in our data	PDA		Modern - Basics	modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_equip.lst:48	1	not read
+in PCGen, not in our data	Potion (Eagle's Splendor)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:43	1	not read
+in PCGen, not in our data	Potion (Gaseous Form)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:74	1	not read
+in PCGen, not in our data	Potion (Protection from Energy/Electricity)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:89	1	not read
+in PCGen, not in our data	Scroll (Bless)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:845	1	not read
+in PCGen, not in our data	Scroll (Neutralize Poison/Arcane)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:598	1	not read
+in PCGen, not in our data	Scroll (Remove Curse/Arcane)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_magic_items.lst:605	1	not read
+in PCGen, not in our data	Shield (Light/Metal)		3.5 RSRD Basics	35e/wizards_of_the_coast/rsrd/basics/rsrd_equip_arms_and_armor.lst:31	1	not read
+in PCGen, not in our data	Shield (Small/Wood)		RPGObjects - Darwin's World - World Rules	3e/rpg_objects/darwins_world/world_rules/wr_equip_srd.lst:21	1	not read
+in PCGen, not in our data	Suns Weapon Of Choice		PCGen Advanced Testing Set - Dragon Test Case	zen_test/pcgen_test_advanced/pcgen_test_advanced_equip.lst:29	1	not read
+natural attack	Bite (Natural/Primary)				1	not read
+natural attack	Bite (Natural/Secondary)				2	not read
+natural attack	Brawl (Natural/Primary)				2	not read
+natural attack	Claw (Natural/Primary)				2	not read
+natural attack	Claw (Natural/Secondary)				2	not read
+natural attack	Claws (Natural/Primary)				1	not read
+natural attack	Slam (Natural/Primary)				2	not read
+natural attack	Tail Slap (Natural/Primary)				1	not read
+natural attack	Tentacles of the Fey (Natural/Primary)				2	not read
+natural attack	Thrown Rock (Natural/Primary)				1	not read
+natural attack	Unarmed Lethal Strike (Natural/Primary)				1	not read
+natural attack	Wing (Natural/Primary)				1	not read
+not in PCGen	Cool Sword				1	not read
+not in PCGen	Heavy Armor				1	not read
+not in PCGen	Light Shield				1	not read
+not in PCGen	Ring (Elemental Command)				1	not read
+not in PCGen	Ring (Freedom of Movement)				1	not read
+not in PCGen	Ring (Spell Turning)				1	not read
+not in PCGen	Suns Weapon Of Choice				1	not read
+not in PCGen	Uber Sword				1	not read

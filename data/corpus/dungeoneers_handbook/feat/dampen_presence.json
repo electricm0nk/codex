@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Dampen Presence",
+    "category": "General",
+    "name": "Dampen Presence",
+    "description": "Your habitual stillness makes you difficult to perceive for creatures that use blindsight or blindsense. You may use the Stealth skill to hide from any creature attempting to perceive you using blindsight or blindsense, even if you are clearly in that creature's perceptual field. This feat does not confer any advantages against other forms of perception, such as scent, vision, or tremorsense.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Skill Focus (Stealth)",
+      "PRESKILL:1,Stealth=5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dungeoneers_handbook/dh_feats.lst",
+    "sha256": "add9466074d26d1f4c2b6dfbf38d0f11a34ed10e78f9c351a6e83acefa5e351e",
+    "line": 13,
+    "record_key": "Dampen Presence"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

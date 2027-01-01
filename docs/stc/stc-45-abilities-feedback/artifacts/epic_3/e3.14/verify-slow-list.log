@@ -1,0 +1,13 @@
+run_tests.sh: running on guest test-01 at f30ea0e4ccc29e3c2153d788e855e4ccaa3ec3e0 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-gear
+logs:  /tmp/codex-verify-IomqqP
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 372 listed tests, every one marked)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  slow-list-check
+
+RESULT: PASS
+logs in /tmp/codex-verify-IomqqP

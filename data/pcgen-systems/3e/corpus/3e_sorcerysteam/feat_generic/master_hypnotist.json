@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Master Hypnotist",
+    "name": "Master Hypnotist",
+    "description": "Your ability to hypnotize a subject is enhanced",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Hypnotist"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Bluff=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,CHA=15"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=2|CASTERLEVEL=TL|Charm Monster,14+CHA"
+      },
+      {
+        "key": "DESC",
+        "value": "Your ability to hypnotize a subject is enhanced"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.104"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_feats.lst",
+    "sha256": "3443861c8806365883103062070aaf3eb921be4aaac19e16cdf1cd7c2f52dbf3",
+    "line": 22,
+    "record_key": "Master Hypnotist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

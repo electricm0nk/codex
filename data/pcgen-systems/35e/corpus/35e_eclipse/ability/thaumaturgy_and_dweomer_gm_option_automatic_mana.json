@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "TaD ~ GMO Auto Mana",
+    "name": "Thaumaturgy and Dweomer / GM Option / Automatic Mana",
+    "description": "Each time a character takes a Thaumaturgy or Dweomer feat, they gain 1d3 Mana. [%1d3 granted]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "TaD ~ GMO Auto Mana"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Thaumaturgy_1h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Dweomer"
+      },
+      {
+        "key": "DESC",
+        "value": "Each time a character takes a Thaumaturgy or Dweomer feat, they gain 1d3 Mana. [%1d3 granted]|count(\"ABILITIES\",\"CATEGORY=Special Ability\",\"TYPE=ThaumaturgyField\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 816,
+    "record_key": "TaD ~ GMO Auto Mana"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

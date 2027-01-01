@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Noble Stipend",
+    "category": "General",
+    "name": "Noble Stipend",
+    "description": "You receive a small allowance from your noble family or inheritance. You receive 100 gp at the beginning of every week that you can spend only on services and nonmaterial goods. Services and nonmaterial goods include the following: Hiring entertainers, messengers, mounts, servants, transport, workers, and so on; Improving your lifestyle quality (see Cost of Living on page 405 of the Pathfinder RPG Core Rulebook); Obtaining invitations to exclusive events or entry into privileged locations; Paying for lodgings, stabling, taxes, and tolls.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Noble Scion",
+      "PREVARGTEQ:PreStatScore_CHA,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 15,
+    "record_key": "Noble Stipend"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

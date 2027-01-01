@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Invested Regent ~ Investiture",
+    "name": "Investiture",
+    "class": "Monk",
+    "description": "An invested regent gains a pool of investiture points, supernatural energy he can use to call upon amazing abilities and divine protection. The number of points in the invested regent’s investiture pool is %1. As long as he has at least 1 point in his investiture pool, the invested regent can select one of his saving throws as a swift action and gain a +1 sacred bonus on saving throws of that type for 1 round. If he spends 1 point from his investiture pool during this swift action, he instead gains a +%2 sacred bonus on the saving throw selected. A character with this feature and the ki pool class feature tracks investiture points and ki points separately.|InvestiturePoints|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Invested Regent ~ Investiture"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Feature.InvestedRegentClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "InvestiturePoints|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "An invested regent gains a pool of investiture points, supernatural energy he can use to call upon amazing abilities and divine protection. The number of points in the invested regent’s investiture pool is %1. As long as he has at least 1 point in his investiture pool, the invested regent can select one of his saving throws as a swift action and gain a +1 sacred bonus on saving throws of that type for 1 round. If he spends 1 point from his investiture pool during this swift action, he instead gains a +%2 sacred bonus on the saving throw selected. A character with this feature and the ki pool class feature tracks investiture points and ki points separately.|InvestiturePoints|CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InvestiturePoints|MonkLVL/2+CHA"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckType|Points"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CheckCount|%1|InvestiturePoints"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_abilities_class.lst",
+    "sha256": "1fee1fd3dc165fdd06fa0e69d721d93eacffa0a6e0a06682ddc8285252b5034b",
+    "line": 76,
+    "record_key": "Invested Regent ~ Investiture"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

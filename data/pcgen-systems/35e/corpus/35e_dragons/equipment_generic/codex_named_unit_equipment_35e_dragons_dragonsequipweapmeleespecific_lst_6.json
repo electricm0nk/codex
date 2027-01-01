@@ -1,0 +1,141 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:37:19Z",
+  "data": {
+    "key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmeleespecific_lst_6)",
+    "name": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmeleespecific_lst_6)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Gauntlet (Spiked)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Simple.Melee.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "32000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/dragons/dragons_35e/dragonsequipweapons_35e.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "WIELD",
+            "value": "Light"
+          },
+          {
+            "key": "SIZE",
+            "value": "M"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Gauntlet (Spiked)"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Weapon.Simple.Melee.Piercing"
+      },
+      {
+        "key": "COST",
+        "value": "32000"
+      },
+      {
+        "key": "WT",
+        "value": "4"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.63"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPON|DAMAGE,TOHIT|3"
+      },
+      {
+        "key": "WIELD",
+        "value": "Light"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/dragons/dragonsequipweapmeleespecific.lst",
+    "sha256": "2005098ab488d5512e9ead3514d5ceddcb35426d8f92904c1a4faf47d840c4f8",
+    "line": 6,
+    "record_key": "Codex-Named Unit (equipment_35e_dragons_dragonsequipweapmeleespecific_lst_6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_dragons:dragonsequipweapmeleespecific.lst:6"
+  }
+}

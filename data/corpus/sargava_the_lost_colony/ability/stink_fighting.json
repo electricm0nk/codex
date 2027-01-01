@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:48:51Z",
+  "data": {
+    "key": "Kaava Musk Trick ~ Stink-Fighting",
+    "name": "Stink-Fighting",
+    "description": "Your familiarity with Kaava musk allows you to pinpoint an invisible musk-marked creature with a Perception check at only a -10 penalty rather than the normal -20 penalty.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Kaava Musk Trick ~ Stink-Fighting"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "Your familiarity with Kaava musk allows you to pinpoint an invisible musk-marked creature with a Perception check at only a -10 penalty rather than the normal -20 penalty."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/sargava_the_lost_colony/stlc_abilities.lst",
+    "sha256": "bd5e2e27981c7ab0acad61d0e5a7f28bd11616a02e2f79e7a91295b0c7c1b3d2",
+    "line": 23,
+    "record_key": "Kaava Musk Trick ~ Stink-Fighting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,55 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "demon_hunters_handbook/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "demon_hunters_handbook",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Anti-Summoning Shield",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Burst With Light",
+      "name_pi_line": null,
+      "school": "Evocation",
+      "level": 4,
+      "description": null
+    },
+    {
+      "key": "Detect Demon",
+      "name_pi_line": null,
+      "school": "Divination",
+      "level": 1,
+      "description": null
+    },
+    {
+      "key": "Protection From Outsiders",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Righteous Blood",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Telepathic Censure",
+      "name_pi_line": null,
+      "school": "Abjuration",
+      "level": 2,
+      "description": null
+    }
+  ]
+}

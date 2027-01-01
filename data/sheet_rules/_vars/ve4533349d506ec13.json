@@ -1,0 +1,1 @@
+{"var":"ve4533349d506ec13","label":"Pack Member11 LVL","declared_by":["ultimate_magic:class_feature:pack_lord_pack_member_11_display"],"contributions":[{"rule_id":"ultimate_magic:class_feature:pack_lord_pack_member_11_display","expr":{"HeldCount":{"pool":"special_ability","filter":{"Rule":"pack_member_11"}}},"when":"Always"}],"provenance":{}}

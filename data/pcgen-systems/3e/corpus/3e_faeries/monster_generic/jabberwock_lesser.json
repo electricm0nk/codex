@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Jabberwock (Lesser)",
+    "name": "Jabberwock (Lesser)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Lesser Jabberwock"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "10"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Intimidate|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acid Spray ~ Jabberwock|Frightful Presence|Improved Grab|Scent|Snatch"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*2,2d6|Bite,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*1,2d8|Tail Slam,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*1,2d8"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*2,2d6|Wing Slaps,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*2,2d8"
+      },
+      {
+        "key": "SR",
+        "value": "18"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon:7"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "10,21"
+      },
+      {
+        "key": "CR",
+        "value": "7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_races.lst",
+    "sha256": "341d3086aa7acb71c4e9cbbfa0e42d6910d8fe9faae0945a642617c0b62472c2",
+    "line": 25,
+    "record_key": "Jabberwock (Lesser)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

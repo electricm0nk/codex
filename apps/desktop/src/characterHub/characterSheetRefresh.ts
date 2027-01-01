@@ -130,3 +130,55 @@ export function toCharacterMutationRefresh(
     },
   };
 }
+
+/**
+ * Reads the character once and hands the read to the sheet's detail and to its engine records. The Weapons table
+ * (each weapon's attack line) reads the engine records, not the detail, so a re-read that reaches only the detail
+ * leaves those lines as they were: a Cleric's deity, set in the Bio, kept the favored weapon's -4 on screen.
+ */
+export async function publishOneRead(
+  load: () => Promise<LoadSavedCharacterResponse>,
+  toDetail: (loaded: LoadSavedCharacterResponse) => void,
+  toEngineRecords: (loaded: LoadSavedCharacterResponse) => void,
+): Promise<void> {
+  const loaded = await load();
+  toDetail(loaded);
+  toEngineRecords(loaded);
+}
+
+/** The engine records the sheet's panels read, from one loaded detail; a field a read left out takes its empty value. */
+export function toEngineRecords(loaded: LoadSavedCharacterResponse | null | undefined) {
+  return {
+    explanations: loaded?.explanations ?? [],
+    weaponDamage: loaded?.weaponDamage ?? [],
+    resolvedRacialTraits: loaded?.resolvedRacialTraits ?? null,
+    sheetLines: loaded?.sheetLines ?? [],
+    sheetRulesUnavailableReason: loaded?.sheetRulesUnavailableReason ?? null,
+    featSkillBonuses: loaded?.featSkillBonuses ?? NO_FEAT_SKILL_BONUSES,
+    abilityScores: loaded?.abilityScores ?? null,
+    skillAllocations: loaded?.skillAllocations ?? null,
+    admittedUnderOverride: loaded?.admittedUnderOverride ?? [],
+    knownLanguages: loaded?.languages?.known ?? [],
+    flyManeuverability: loaded?.flyManeuverability ?? null,
+    conditionalNotes: loaded?.conditionalNotes,
+    resistances: loaded?.resistances,
+  };
+}
+
+export type EngineRecords = ReturnType<typeof toEngineRecords>;
+
+/**
+ * True when the detail the sheet was handed is a read of this character that carries engine records, so the
+ * mount need not read it again. A mutation's response (empty records), another character's detail and no detail
+ * (the browser preview) all read.
+ */
+export function detailHoldsEngineRecordsFor(
+  detail: LoadSavedCharacterResponse | null | undefined,
+  characterId: string,
+): detail is LoadSavedCharacterResponse {
+  return (
+    !!detail &&
+    detail.summary.characterId === characterId &&
+    (detail.explanations.length > 0 || detail.sheetLines.length > 0 || detail.sheetRulesUnavailableReason != null)
+  );
+}

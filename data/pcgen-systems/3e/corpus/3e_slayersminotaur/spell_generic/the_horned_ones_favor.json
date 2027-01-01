@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:55:50Z",
+  "data": {
+    "key": "The Horned Ones Favor",
+    "name": "The Horned Ones Favor",
+    "description": "This spell has the potential to produce a variety of effects, though different effects require additional castings of the spell.",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Divine"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Adept,Cleric=3"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S, M"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Area"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "(CASTERLEVEL) creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": "10 rounds"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "This spell has the potential to produce a variety of effects, though different effects require additional castings of the spell."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/slayers_guides/minotaurs/slayersminotaurspells.lst",
+    "sha256": "4b9e050a84159a987ba53ffd6ddd7ec8ce76f52161ca5b1d581cea5289dcf0ca",
+    "line": 6,
+    "record_key": "The Horned Ones Favor"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

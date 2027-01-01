@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Air Gnome ~ Racial Dodge Bonus",
+    "name": "+4 dodge bonus to Armor Class",
+    "description": "+4 dodge bonus to Armor Class against Large or larger creatures of the earth subtype: This bonus replaces the gnome's racial bonus to AC against giants.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Air Gnome ~ Racial Dodge Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "GnomeRaceTrait.RaceTrait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "+4 dodge bonus to Armor Class against Large or larger creatures of the earth subtype: This bonus replaces the gnome's racial bonus to AC against giants."
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|+4 dodge bonus to Armor Class against Large or larger creatures of the earth subtype"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 130,
+    "record_key": "Air Gnome ~ Racial Dodge Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

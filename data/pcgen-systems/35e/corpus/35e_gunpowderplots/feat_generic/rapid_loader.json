@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:37Z",
+  "data": {
+    "key": "Rapid Loader",
+    "name": "Rapid Loader",
+    "description": "The character has trained long or has had extensive experience loading gunpowder weapons. The character is capable of loading a weapon with speed but without .",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=13"
+      },
+      {
+        "key": "DESC",
+        "value": "The character has trained long or has had extensive experience loading gunpowder weapons. The character is capable of loading a weapon with speed but without ."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "WEAPONPROFICIENCY|EQUIPMENT[TYPE=Gunpowder]"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/gunpowder_plots/gunpowderplots_feat.lst",
+    "sha256": "c071322308ba72b357dd5dcdb9b435a0ba04073d510a66ec1b5d19118b8e3891",
+    "line": 12,
+    "record_key": "Rapid Loader"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

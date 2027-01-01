@@ -1,0 +1,408 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Medicine Man",
+    "name": "Medicine Man",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")/3)+(classlevel(\"APPLIEDAS=NONEPIC\")/4)-(classlevel(\"APPLIEDAS=NONEPIC\")/7)+(classlevel(\"APPLIEDAS=NONEPIC\")/10)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MedMn"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 5,
+        "raw_tokens": [
+          {
+            "key": "PRE",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Great Fortitude,Toughness,Track"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Heal=6,Knowledge (Nature)=6,Survival=6"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=17"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ],
+        "class_lines": []
+      },
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_classes_prestige_35e.lst",
+        "line": 7,
+        "raw_tokens": [
+          {
+            "key": "CSKILL",
+            "value": ".CLEAR"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Jump|Knowledge (religion)|Listen|Move Silently|TYPE=Perform|Ride|Search|Sense Motive|Spellcraft|Spot|Survival|Swim|Tumble|Use Rope"
+          }
+        ],
+        "class_lines": []
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|(classlevel(\"APPLIEDAS=NONEPIC\")/3)+(classlevel(\"APPLIEDAS=NONEPIC\")/4)-(classlevel(\"APPLIEDAS=NONEPIC\")/7)+(classlevel(\"APPLIEDAS=NONEPIC\")/10)+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Will|(classlevel(\"APPLIEDAS=NONEPIC\")/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|MedMn"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "3,CATEGORY=FEAT,Great Fortitude,Toughness,Track"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,NG,CG"
+      },
+      {
+        "key": "PRERACE",
+        "value": "1,Human"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "3,Heal=6,Knowledge (Nature)=6,Survival=6"
+      },
+      {
+        "key": "PRESPELLTYPE",
+        "value": "1,Divine=3"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=17"
+      },
+      {
+        "key": "PRETOTALAB",
+        "value": "4"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Jump|Knowledge (religion)|Listen|Move Silently|TYPE=Perform|Ride|Search|Sense Motive|Spellcraft|Spot|Survival|Swim|Tumble|Use Rope"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 13,
+        "head": "CLASS:Medicine Man",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,Great Fortitude,Toughness,Track"
+          },
+          {
+            "key": "PREALIGN",
+            "value": "LG,NG,CG"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Heal=6,Knowledge (Nature)=6,Wilderness Lore=6"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "1,Divine=3"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,WIS=17"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          }
+        ]
+      },
+      {
+        "line": 15,
+        "head": "CLASS:Medicine Man",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Diplomacy|Balance|Climb|Concentration|TYPE=Craft|Diplomacy|Handle Animal|Heal|Intuit Direction|Jump|Knowledge (religion)|Listen|Move Silently|Perform|Ride|Scry|Search|Sense Motive|Spellcraft|Spot|Swim|Tumble|Use Rope|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 17,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 18,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 20,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BarbRageTimesLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BarbRageTimesLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 21,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BarbRagePowerLVL|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "BarbRagePowerLVL|0"
+          }
+        ]
+      },
+      {
+        "line": 22,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|RageTimes|(BarbRageTimesLVL)/4+1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "RageTimes|0"
+          }
+        ]
+      },
+      {
+        "line": 25,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Barbarian Totem Selection|1"
+          }
+        ]
+      },
+      {
+        "line": 27,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|TYPE.Divine|CL"
+          }
+        ]
+      },
+      {
+        "line": 28,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Read Spirit"
+          }
+        ]
+      },
+      {
+        "line": 29,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shared Life"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Improved Augury"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Metamagic Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Rain Dance"
+          }
+        ]
+      },
+      {
+        "line": 33,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Become Totem"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BecomeTotemTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Metamagic Choice|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|BecomeTotemTimes|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shape of the Beast"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_classes_prestige.lst",
+    "sha256": "e02b9231594a0e07cde4e510fbda1370e9a4b3b1ab09136810022f8484e5e5d0",
+    "line": 11,
+    "record_key": "Medicine Man"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

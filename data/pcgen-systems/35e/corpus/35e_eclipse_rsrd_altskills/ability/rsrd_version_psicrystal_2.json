@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "RSRD Master ~ Psicrystal",
+    "name": "RSRD version Psicrystal",
+    "description": "You have a Psicrystal companion",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "RSRD Master ~ Psicrystal"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Companion_6g_Psicrystal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput"
+      },
+      {
+        "key": "DEFINE",
+        "value": "PsiCrystalLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a Psicrystal companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|PsiCrystalLVL|var(\"EclipseClassLvl\")|TYPE=Companion"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 188,
+    "record_key": "RSRD Master ~ Psicrystal"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

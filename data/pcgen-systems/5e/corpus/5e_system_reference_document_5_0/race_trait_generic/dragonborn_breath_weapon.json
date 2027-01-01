@@ -1,0 +1,126 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Dragonborn ~ Breath Weapon",
+    "name": "Breath Weapon",
+    "description": "You can use your action to exhale destructive energy. When you use your breath weapon, each creature in the area of the exhalation must make a saving throw. The DC for this saving throw equals %1. A creature takes %2d6 damage on a failed save, and half as much damage on a successful one. After you use your breath weapon, you can't use it again until you complete a short or long rest.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonborn ~ Breath Weapon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "1_Race"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Dragonborn Trait.Base Dragonborn Trait.SpecialQuality.Race Trait"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeaponDice|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeapon_Acid|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeapon_Lightning|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeapon_Fire|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeapon_Poison|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeapon_Cold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeaponDexSave|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonbornBreathWeaponConSave|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use your action to exhale destructive energy."
+      },
+      {
+        "key": "DESC",
+        "value": " 5 by 30 ft. line|PREVAREQ:DragonbornBreathWeaponLine,1"
+      },
+      {
+        "key": "DESC",
+        "value": " 15 ft. cone|PREVAREQ:DragonbornBreathWeaponCone,1"
+      },
+      {
+        "key": "DESC",
+        "value": " (Dex. save)|PREVAREQ:DragonbornBreathWeaponDexSave,1"
+      },
+      {
+        "key": "DESC",
+        "value": " (Con. save)|PREVAREQ:DragonbornBreathWeaponConSave,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Acid. |PREVAREQ:DragonbornBreathWeapon_Acid,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Lightning. |PREVAREQ:DragonbornBreathWeapon_Lightning,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Poison. |PREVAREQ:DragonbornBreathWeapon_Poison,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Fire. |PREVAREQ:DragonbornBreathWeapon_Fire,1"
+      },
+      {
+        "key": "DESC",
+        "value": " Cold. |PREVAREQ:DragonbornBreathWeapon_Cold,1"
+      },
+      {
+        "key": "DESC",
+        "value": "When you use your breath weapon, each creature in the area of the exhalation must make a saving throw. The DC for this saving throw equals %1. A creature takes %2d6 damage on a failed save, and half as much damage on a successful one. After you use your breath weapon, you can't use it again until you complete a short or long rest.|8+Proficiency_Bonus+CON|DragonbornBreathWeaponDice"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonbornBreathWeaponDice|2+(TL>5)+(TL>10)+(TL>15)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 101,
+    "record_key": "Dragonborn ~ Breath Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

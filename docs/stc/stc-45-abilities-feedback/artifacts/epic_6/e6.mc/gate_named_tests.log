@@ -1,0 +1,26 @@
+run_tests.sh: running on guest test-02 at 4568fd029b2ed9d723f5cf651b7e85c8ed16b9be plus the uncommitted tree
+test-02
+65
+===FAILED_LINES
+===OK_LINES
+403
+===CENSUS
+open v5.4.0
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card ... ignored, slow
+test sf_creation::tests::the_battleflower_training_is_one_more_feat_in_the_feats_count ... ok
+test sf_creation::tests::the_cache_capacitor_opens_one_slot_at_6th_12th_and_18th_level_and_each_is_typed ... ok
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card has been running for over 60 seconds
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card ... ok
+===SLOW
+test result: ok. 228 passed; 0 failed; 0 ignored; 0 measured; 1337 filtered out; finished in 1586.47s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/build_script_git_head-f5a79cdd1aa35f75)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/every_character_root_writer_mirrors-91bb8caa6e875123)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_counts-b66954326ec08046)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 119 filtered out; finished in 33.23s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/market_price_census-d4bf13c15d44be21)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 121 filtered out; finished in 31.53s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/old_save_loads_unchanged-fa07eacd4f800754)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-systems/debug/deps/packaged_resources-e65a6288d879ed83)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 33.19s

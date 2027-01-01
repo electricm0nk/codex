@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Skill Mastery II",
+    "name": "Skill Mastery II",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendarySkillMastery.IconLPL2"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendarySkillMastery"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Icon=2"
+      },
+      {
+        "key": "SAB",
+        "value": "Skill Mastery II"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Diplomacy,Intimidate,Sense Motive|10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p81"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary.lst",
+    "sha256": "e5521efd1bc9776093e608b39f26a2d6f7217b14319dfbe7546c3b1c0e6ff609",
+    "line": 200,
+    "record_key": "Skill Mastery II"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,464 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Legate",
+    "name": "Legate",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "Base.NPC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "279"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Abyssal,Celestial,Infernal"
+      },
+      {
+        "key": "PROHIBITSPELL",
+        "value": "ALIGNMENT.Evil|PREALIGN:LN,TN"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LegateLvl|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|CL*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "DOMAIN|NUMBER|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|CL/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|CL/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILLPOOL|NUMBER|-3|PRERACE:1,Elf (Wood/Midnight)|PREPCLEVEL:MAX=1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LegateLvl|CL"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "RighteousMightDR"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Unlock Midnight Spell Prerequisites"
+      },
+      {
+        "key": "FACT",
+        "value": "ClassType|NPC"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 184,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "1,LN,TN,LE,NE,CE"
+          },
+          {
+            "key": "PRERACE",
+            "value": "1,Human%,Orc (Midnight),Dworg"
+          }
+        ]
+      },
+      {
+        "line": 186,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Heal|Knowledge (arcana)|Knowledge (Shadow)|Knowledge (Spirits)|Spellcraft|Speak Language"
+          }
+        ]
+      },
+      {
+        "line": 188,
+        "head": "CLASS:Legate",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "KNOWNSPELLS",
+            "value": "LEVEL=0|LEVEL=1|LEVEL=2|LEVEL=3|LEVEL=4|LEVEL=5|LEVEL=6|LEVEL=7|LEVEL=8|LEVEL=9"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Cleric|CL"
+          }
+        ]
+      },
+      {
+        "line": 190,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Weapon and Armor Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 191,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Spells"
+          }
+        ]
+      },
+      {
+        "line": 192,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Spontaneous Casting"
+          }
+        ]
+      },
+      {
+        "line": 193,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Alignment Spells"
+          }
+        ]
+      },
+      {
+        "line": 194,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Turn or Rebuke Undead"
+          }
+        ]
+      },
+      {
+        "line": 195,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Temple Dependency"
+          }
+        ]
+      },
+      {
+        "line": 196,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Legate ~ Animal Companion"
+          }
+        ]
+      },
+      {
+        "line": 198,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "3,1"
+          }
+        ]
+      },
+      {
+        "line": 199,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2"
+          }
+        ]
+      },
+      {
+        "line": 200,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "4,2,1"
+          }
+        ]
+      },
+      {
+        "line": 201,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2"
+          }
+        ]
+      },
+      {
+        "line": 202,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 203,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "5,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 204,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 205,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 206,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 207,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 208,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 209,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 210,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 211,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 212,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 213,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 214,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,2,1"
+          }
+        ]
+      },
+      {
+        "line": 215,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,4,4,3,3,2"
+          }
+        ]
+      },
+      {
+        "line": 216,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,3,3"
+          }
+        ]
+      },
+      {
+        "line": 217,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "CAST",
+            "value": "6,5,5,5,5,5,4,4,4,4"
+          }
+        ]
+      },
+      {
+        "line": 219,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Death"
+          }
+        ]
+      },
+      {
+        "line": 220,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Destruction"
+          }
+        ]
+      },
+      {
+        "line": 221,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Evil"
+          }
+        ]
+      },
+      {
+        "line": 222,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "Magic"
+          }
+        ]
+      },
+      {
+        "line": 223,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ADDDOMAINS",
+            "value": "War"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "c0a7503fc0de64383f383704625ac45a179e85de8b8b7b37d8c2224e0364199c",
+    "line": 182,
+    "record_key": "Legate"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

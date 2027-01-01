@@ -1,0 +1,158 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Aura Alteration",
+    "name": "Aura Alteration",
+    "description": "Disguise the subject's aura level or remove compulsions",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous or (10*CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Disguise the subject's aura level or remove compulsions|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 351,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester can disguise the subject's aura (alignment), level, or remove compulsions such as crisis of breath, fatal attraction, curses, geases, and quests. Aura alteration can also sever all charm and compulsion powers of 6th level or lower that might affect a target. If disguising the subject's alignment or level, the power has a duration of 10 minutes/level. The manifester may change the subject's alignment by only one degree. The manifester may adjust the subject's apparent level by a number equal to one-half the manifester's own level (rounded down). If attempting to cleanse the subject's aura, the duration is instantaneous. When aura alteration is manifested, the subject gains another saving throw against the affliction at the original DC, but with a +2 bonus on his or her roll. The manifester can remove the afflictions noted above, and may be able to remove others at the DM's discretion.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "DESCRIPTOR",
+        "value": "Mind-Affecting"
+      },
+      {
+        "key": "COMPS",
+        "value": "Ma"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One living creature"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous or (10*CASTERLEVEL) minutes"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersabc"
+      },
+      {
+        "key": "DESC",
+        "value": "Disguise the subject's aura level or remove compulsions|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester can disguise the subject's aura (alignment), level, or remove compulsions such as crisis of breath, fatal attraction, curses, geases, and quests. Aura alteration can also sever all charm and compulsion powers of 6th level or lower that might affect a target. If disguising the subject's alignment or level, the power has a duration of 10 minutes/level. The manifester may change the subject's alignment by only one degree. The manifester may adjust the subject's apparent level by a number equal to one-half the manifester's own level (rounded down). If attempting to cleanse the subject's aura, the duration is instantaneous. When aura alteration is manifested, the subject gains another saving throw against the affliction at the original DC, but with a +2 bonus on his or her roll. The manifester can remove the afflictions noted above, and may be able to remove others at the DM's discretion.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 31,
+    "record_key": "Aura Alteration"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

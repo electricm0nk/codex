@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rune Magic ~ Runic Ritual",
+    "name": "Rune Magic / Runic Ritual",
+    "description": "(+6 CP). You may reduce the effective level of a spell (for casting purposes) by 1 using a dramatic invocation, an extra round, and relevant physical components, by 2 using a multi-hour ritual with assistants, mystic diagrams, and suitably expensive props, and by 3 for enacting the ritual at an appropriate time and place of power. The player must supply the necessary details for this to work. This is the runic version of the Compact metamagic (Page 57).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rune Magic ~ Runic Ritual"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.EclipseAbilityOutput.Rune Magic"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP). You may reduce the effective level of a spell (for casting purposes) by 1 using a dramatic invocation, an extra round, and relevant physical components, by 2 using a multi-hour ritual with assistants, mystic diagrams, and suitably expensive props, and by 3 for enacting the ritual at an appropriate time and place of power. The player must supply the necessary details for this to work. This is the runic version of the Compact metamagic (Page 57)."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.97"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 506,
+    "record_key": "Rune Magic ~ Runic Ritual"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

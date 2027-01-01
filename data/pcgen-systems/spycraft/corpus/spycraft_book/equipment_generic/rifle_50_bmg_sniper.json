@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Rifle (.50 BMG Sniper)",
+    "name": "Rifle (.50 BMG Sniper)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "50 BMG Sniper Rifle"
+      },
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Rifle"
+      },
+      {
+        "key": "TYPE",
+        "value": "Gear.Standard.Weapon.Ranged.Piercing.Firearm.Rifle"
+      },
+      {
+        "key": "COST",
+        "value": "45"
+      },
+      {
+        "key": "WT",
+        "value": "20"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "4"
+      },
+      {
+        "key": "FUMBLERANGE",
+        "value": "1-2"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d10+4"
+      },
+      {
+        "key": "RANGE",
+        "value": "300"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.114"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_gear_firearms.lst",
+    "sha256": "d37503ff7e725b68c2b2d45935f173a8eb9c84c5af133163b1b7507d57497a61",
+    "line": 60,
+    "record_key": "Rifle (.50 BMG Sniper)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

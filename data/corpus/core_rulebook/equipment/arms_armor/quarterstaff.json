@@ -5,10 +5,16 @@
   "data": {
     "key": "Quarterstaff",
     "category": "arms_armor",
-    "name": "Quarterstaff (Base)",
+    "name": "Quarterstaff",
     "cost_gp": null,
     "weight_lbs": null,
-    "description": "A quarterstaff is a simple piece of wood, about 5 feet in length."
+    "description": "A quarterstaff is a simple piece of wood, about 5 feet in length.",
+    "raw_tokens": [
+      {
+        "key": "BASEITEM",
+        "value": "Quarterstaff (Base)"
+      }
+    ]
   },
   "source": {
     "kind": "lst_inherited_copy",

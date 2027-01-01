@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Invoke Primal Instinct",
+    "category": "General",
+    "name": "Invoke Primal Instinct",
+    "description": "You can use your ability to take the shape of an animal to enhance your Bluff skill, giving yourself an aura of danger or meekness that influences nearby creatures into doing what you want. As a standard action, you can pantomime or describe predator or prey-like behavior, expend one of your uses of wild shape, and make a Bluff check. All creatures within 30 feet that fail a Will save against your Bluff check DC regard you as a figure of either fear or contempt (your choice applies to all affected creatures). If you choose fear, the targets are frightened for 1 round per druid level. If you choose contempt, the targets consider you harmless for 1 minute, ignoring you unless you attack them or take a threatening action.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Wild Shape",
+      "PRERACE:1,Gnome,RACESUBTYPE=Gnome",
+      "PRESKILL:1,Bluff=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/gnomes_of_golarion/gnog_feats.lst",
+    "sha256": "f8915e5d2d1599f1328d715946079b485759ee8a0d7ddf5eeac908b44a0b8095",
+    "line": 16,
+    "record_key": "Invoke Primal Instinct"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

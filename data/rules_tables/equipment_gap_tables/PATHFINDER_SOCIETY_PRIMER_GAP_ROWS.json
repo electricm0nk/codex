@@ -1,0 +1,83 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/PATHFINDER_SOCIETY_PRIMER_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Agate Ellipsoid)",
+      "name": "Ioun Stone (Agate Ellipsoid)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.0,
+      "description": "100% success one-use augury",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Amethyst Pyramid)",
+      "name": "Ioun Stone (Amethyst Pyramid)",
+      "category": "General",
+      "cost_gp": 8000.0,
+      "weight_lbs": 0.0,
+      "description": "Pass undetected from undead",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Magenta Prism)",
+      "name": "Ioun Stone (Magenta Prism)",
+      "category": "General",
+      "cost_gp": 16000.0,
+      "weight_lbs": 0.0,
+      "description": "+2 enhancement to an ability, ability can be changed at fixed day point only.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Pale orange Rhomboid)",
+      "name": "Ioun Stone (Pale orange Rhomboid)",
+      "category": "General",
+      "cost_gp": 200000.0,
+      "weight_lbs": 0.0,
+      "description": "Store your soul prior to death",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Silver Spindle)",
+      "name": "Ioun Stone (Silver Spindle)",
+      "category": "General",
+      "cost_gp": 24000.0,
+      "weight_lbs": 0.0,
+      "description": "Gain the use of a 1st-level spell-like ability",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Tourmaline Sphere)",
+      "name": "Ioun Stone (Tourmaline Sphere)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 0.0,
+      "description": "Take a bit longer to die from negative hit points",
+      "name_pi_citation": null
+    },
+    {
+      "book": "PFSP",
+      "key": "Ioun Stone (Magenta Prism - Cracked)",
+      "name": "Ioun Stone (Magenta Prism - Cracked)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": 0.0,
+      "description": "+2 competence to a skill, skill can be changed at fixed day point only.",
+      "name_pi_citation": null
+    }
+  ]
+}

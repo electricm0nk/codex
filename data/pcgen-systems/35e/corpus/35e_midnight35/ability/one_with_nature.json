@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Naturefriend ~ One With Nature",
+    "name": "One With Nature",
+    "description": "the naturefriend becomes intrinsically tied with nature",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Naturefriend ~ One With Nature"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Naturefriend"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.SpecialQuality.HeroicPathAbilities.NaturefriendPathAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=TL|Commune with Nature"
+      },
+      {
+        "key": "DESC",
+        "value": "the naturefriend becomes intrinsically tied with nature"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "63"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 473,
+    "record_key": "Naturefriend ~ One With Nature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

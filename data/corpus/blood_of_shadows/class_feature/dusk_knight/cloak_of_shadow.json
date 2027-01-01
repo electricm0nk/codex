@@ -1,0 +1,45 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dusk Knight ~ Cloak of Shadow",
+    "name": "Cloak of Shadow",
+    "class": "Paladin",
+    "description": "A dusk knight becomes adept at moving through darkness. She ignores her armor penalty when attempting Stealth checks and gains a +%1 bonus on Stealth checks while in areas of dim light or darkness.|PaladinLVL/2",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dusk Knight ~ Cloak of Shadow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Feature.Dusk Knight Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A dusk knight becomes adept at moving through darkness. She ignores her armor penalty when attempting Stealth checks and gains a +%1 bonus on Stealth checks while in areas of dim light or darkness.|PaladinLVL/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 112,
+    "record_key": "Dusk Knight ~ Cloak of Shadow"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

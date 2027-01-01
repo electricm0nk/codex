@@ -5,7 +5,7 @@
     "cost_gp": 500.0,
     "description": "+4 to AC, +4 resistance, and SR 25 against evil spells.",
     "key": "Scroll of Holy Aura",
-    "name": "Scroll",
+    "name": "Scroll of Holy Aura",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Untrained (-6)",
+    "name": "Character Creation Untrained",
+    "description": "(-6) This character has not been trained as an \"adventurer,\" is hopelessly untalented, or simply isn't interested. This modifier goes away - and the character gets to spend those CP - when he or she gets trained, starts to take an interest, or finds a talent (if any). &nl;You lack training for whatever reason. -6 CP per level. [+%1 total CP].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Untrained (-6)"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Untrained"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General"
+      },
+      {
+        "key": "DESC",
+        "value": "(-6) This character has not been trained as an \"adventurer,\" is hopelessly untalented, or simply isn't interested. This modifier goes away - and the character gets to spend those CP - when he or she gets trained, starts to take an interest, or finds a talent (if any)."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;You lack training for whatever reason. -6 CP per level. [+%1 total CP].|-EclipseClassLvl*6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterPoints,CharacterPointsTotal|-6*var(\"EclipseClassLvl\")"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 56,
+    "record_key": "Untrained (-6)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

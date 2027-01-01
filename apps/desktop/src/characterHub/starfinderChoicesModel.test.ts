@@ -12,8 +12,13 @@ import {
   removeGearAt,
   removeModifierAt,
   removeSpell,
+  setClassPick,
   setFeatPick,
   setGearEquipped,
+  increaseShown,
+  setIncreaseAbility,
+  setSkillRanks,
+  skillRanksShown,
   spellPicksAt,
 } from './starfinderChoicesModel';
 import type { SfChoicesDto, SfChoicesPreviewDto } from '../boundary/starfinderChoices';
@@ -35,10 +40,15 @@ function preview(partial: Partial<SfChoicesPreviewDto> = {}): SfChoicesPreviewDt
     feats: [],
     featOptions: [],
     featSlots: [],
+    classSlots: [],
     spellLevels: [],
     gear: [],
     totals: [],
     problems: [],
+    skills: [],
+    skillLines: [],
+    increases: [],
+    abilityScores: [],
     ...partial,
   };
 }
@@ -132,7 +142,68 @@ function testLabelsAndTheTotalsLineAreTheEngines() {
   assertEqual(blocking.map((p) => p.id).join(','), 'sf_loadout.over_budget', 'only the blocking problems block');
 }
 
+function testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends() {
+  const style: SfCreationSlotDto = {
+    slotId: 'core:ability:soldier_class_feature_primary_fighting_style',
+    label: 'Primary Fighting Style',
+    kind: 'option',
+    count: 1,
+    repeatable: false,
+    options: [],
+    defaultOptionId: null,
+    required: false,
+  };
+  const saved: SfChoicesDto = {
+    ...EMPTY_STARFINDER_CHOICES,
+    classPicks: [
+      { slotId: 'core:class:soldier_key', optionId: 'core:ability:str' },
+      { slotId: style.slotId, optionId: 'core:ability:armor_storm' },
+    ],
+  };
+  const changed = setClassPick(saved, style, 0, 'core:ability:blitz');
+  assertEqual(
+    (changed.classPicks ?? []).map((p) => `${p.slotId}=${p.optionId}`).join(','),
+    'core:class:soldier_key=core:ability:str,core:ability:soldier_class_feature_primary_fighting_style=core:ability:blitz',
+    'the slot is replaced; every other saved pick is sent back with it',
+  );
+  assertEqual((setClassPick(saved, style, 0, '').classPicks ?? []).length, 1, 'clearing the slot drops its pick');
+  assertEqual(EMPTY_STARFINDER_CHOICES.classPicks, undefined, 'the creation form and the level-up send none: the saved picks are kept');
+}
+
+function testSkillRanksAreSentAsTheWholeSetFromTheEnginesRows() {
+  const rows = [
+    { skill: 'bluff', label: 'Bluff', ranks: 1, maxRanks: 2, classSkill: true },
+    { skill: 'diplomacy', label: 'Diplomacy', ranks: 0, maxRanks: 2, classSkill: true },
+  ];
+  assertEqual(EMPTY_STARFINDER_CHOICES.skillRanks, undefined, 'no edit: the saved ranks are kept');
+  assertEqual(skillRanksShown(EMPTY_STARFINDER_CHOICES, rows[0]), 1, 'unedited, the row shows the saved ranks');
+  const edited = setSkillRanks(EMPTY_STARFINDER_CHOICES, rows, 'diplomacy', 2);
+  assertEqual(
+    (edited.skillRanks ?? []).map((r) => `${r.skill}=${r.ranks}`).join(','),
+    'bluff=1,diplomacy=2',
+    'the first edit sends every saved rank with the changed one',
+  );
+  assertEqual(skillRanksShown(edited, rows[1]), 2, 'the edit is shown');
+  const over = setSkillRanks(edited, rows, 'bluff', 5);
+  assertEqual((over.skillRanks ?? []).find((r) => r.skill === 'bluff')?.ranks, 5, 'over the maximum is sent: the backend refuses it');
+  const cleared = setSkillRanks(over, rows, 'bluff', Number.NaN);
+  assert(!(cleared.skillRanks ?? []).some((r) => r.skill === 'bluff'), 'a blank field is 0 ranks: the skill is dropped');
+}
+
+function testAnAbilityIncreaseIsSentAsTheWholeSetOfFour() {
+  const saved: SfChoicesDto = { ...EMPTY_STARFINDER_CHOICES, abilityIncreases: [{ level: 5, abilities: ['STR', 'DEX', 'CON', 'INT'] }] };
+  assertEqual(increaseShown(EMPTY_STARFINDER_CHOICES, 5).join(','), ',,,', 'not recorded: four empty slots');
+  const edited = setIncreaseAbility(saved, 5, 3, 'WIS');
+  assertEqual((edited.abilityIncreases ?? []).map((i) => `${i.level}:${i.abilities.join('/')}`).join(','), '5:STR/DEX/CON/WIS', 'one slot changed, the set sent');
+  const stated = setIncreaseAbility(edited, 10, 0, 'CHA');
+  assertEqual((stated.abilityIncreases ?? []).length, 2, 'a level stated for the first time is added beside the others');
+  assertEqual(increaseShown(stated, 10).join('/'), 'CHA///', 'the rest of the four is blank until chosen: the backend refuses it');
+}
+
+testAnAbilityIncreaseIsSentAsTheWholeSetOfFour();
 testFeatsAreAddedAndRemovedWithTheirOwnPicks();
+testAClassRaceOrThemePickIsChangedInTheWholeSetTheDialogSends();
 testSpellsKnownAreKeptPerClass();
 testGearIsAddedEquippedOrCarriedWithUpgrades();
 testLabelsAndTheTotalsLineAreTheEngines();
+testSkillRanksAreSentAsTheWholeSetFromTheEnginesRows();

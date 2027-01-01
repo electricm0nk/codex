@@ -23,7 +23,7 @@ use codex_ingest::pcgen_import::sheet_rule::sf_mapping::{
     SF_MAPPING_TABLE, SfBuild, SfSheet, Stat, evaluate, load_table, parse_key_ability_fact,
 };
 
-const PACKAGE: &str = "docs/release/SD-37-starfinder-1e";
+const FIXTURES: &str = "tests/fixtures/starfinder";
 
 fn repo_root() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
@@ -40,7 +40,7 @@ fn sf_root() -> Option<PathBuf> {
 }
 
 fn oracle_builds_dir() -> PathBuf {
-    repo_root().join(PACKAGE).join("artifacts/epic_3/token-mapping/oracle-builds")
+    repo_root().join(FIXTURES).join("oracle-builds")
 }
 
 /// `key=value` lines of one committed PCGen run (`<build>.oracle.txt`).
@@ -60,7 +60,7 @@ fn oracle_int(run: &BTreeMap<String, String>, key: &str) -> i64 {
 
 /// The SRD hand values, `| SF-<seed> | <field> | <value> | ... |` rows of `seed-hand-values.md`.
 fn hand_values() -> BTreeMap<(String, String), i64> {
-    let path = repo_root().join(PACKAGE).join("artifacts/epic_0/seed-hand-values.md");
+    let path = repo_root().join(FIXTURES).join("seed-hand-values.md");
     let text = std::fs::read_to_string(&path).unwrap();
     let mut out = BTreeMap::new();
     for line in text.lines() {

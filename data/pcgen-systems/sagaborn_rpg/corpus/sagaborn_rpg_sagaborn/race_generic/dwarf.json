@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Dwarf",
+    "name": "Dwarf",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "MOVE",
+        "value": "Walk,0"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "TYPE=Spoken"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RaceBaseSpeed_Walk|30"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LowlightVisionRange|60"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Common"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Race Features ~ Dwarf"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_races.lst",
+    "sha256": "7943b3f0b253590b2d506eb34ad6fa3283edd40cfd87336c1eb1e65b3aea561a",
+    "line": 5,
+    "record_key": "Dwarf"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

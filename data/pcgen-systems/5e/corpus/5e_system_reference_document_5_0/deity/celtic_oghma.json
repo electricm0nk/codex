@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:02Z",
+  "data": {
+    "key": "Celtic ~ Oghma",
+    "name": "Oghma",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "04_Celtic"
+      },
+      {
+        "key": "KEY",
+        "value": "Celtic ~ Oghma"
+      },
+      {
+        "key": "DESC",
+        "value": "Knowledge Unfurled scroll"
+      },
+      {
+        "key": "FACT",
+        "value": "Title|Oghma, god of speech and writing"
+      },
+      {
+        "key": "FACTSET",
+        "value": "Pantheon|Celtic"
+      },
+      {
+        "key": "ALIGN",
+        "value": "NG"
+      }
+    ],
+    "description": "Knowledge Unfurled scroll"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_deities.lst",
+    "sha256": "17cedf57f15caf2fdbd6b0211ec8e34248be85e9a8a2b6a6aafe60c64228dc01",
+    "line": 21,
+    "record_key": "Celtic ~ Oghma"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Vanguard Hustle",
+    "category": "Combat",
+    "name": "Vanguard Hustle",
+    "description": "You are able to protect allies from a distance. Add half of your shield's enhancement bonus to the shield bonus to AC that you grant to an ally using the Saving Shield feat. While using Vanguard Style, whenever you increase your threatened area with Combat Patrol, your ward retains the bonuses of Vanguard Style as long as he remains within your threatened area, and you can use Bodyguard, Saving Shield, and Vanguard Style whenever an ally that is within this threatened area is the target of an attack.",
+    "prerequisites": [
+      "PREABILITY:7,CATEGORY=FEAT,Bodyguard,Combat Patrol,Combat Reflexes,Mobility,Saving Shield,Vanguard Style,Vanguard Ward",
+      "PREABILITY:1,CATEGORY=FEAT,Shield Proficiency",
+      "PREVARGTEQ:PreStatScore_DEX,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 39,
+    "record_key": "Vanguard Hustle"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

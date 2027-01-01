@@ -1,0 +1,144 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Jabberwock (Greater)",
+    "name": "Jabberwock (Greater)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Greater Jabberwock"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20,Fly,60"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "15"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')|Low-Light Vision"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|18|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|16"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JabberwockBWDie|12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JabberwockBWSize|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|JabberwockBWDC|10+(HD/2)+CON"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Intimidate|Listen|Move Silently|Spot"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Acidic Bite|Breath Weapon ~ Jabberwock|Frightful Presence|Improved Grab|Snatch"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*2,2d6|Bite,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*1,4d6|Tail Slam,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*1,2d8"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Claws,Weapon.Melee.Natural.Slashing.Bludgeoning.Piercing,*4,2d6"
+      },
+      {
+        "key": "SR",
+        "value": "21"
+      },
+      {
+        "key": "DR",
+        "value": "15/+1"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Dragon:19"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Dragon"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Fire"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Dragon"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "22,26"
+      },
+      {
+        "key": "CR",
+        "value": "15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_races.lst",
+    "sha256": "341d3086aa7acb71c4e9cbbfa0e42d6910d8fe9faae0945a642617c0b62472c2",
+    "line": 24,
+    "record_key": "Jabberwock (Greater)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:47Z",
+  "data": {
+    "key": "Trait ~ Gifted Satirist",
+    "name": "Gifted Satirist",
+    "description": "You grew up among Kintargo's performers and entertainers. Perhaps your parents or older siblings were singers at the Kintargo Opera House, or maybe you simply had to make ends meet as an orphan of the streets by busking. Whatever the case, you've long been exposed to the practice of cloaking scathing political commentaries in the form of harmless entertainment. Whether you conceal your satire in the form of novels, plays, screeds, or public letters, you've yet to make a name for yourself as a political presence in Kintargo-but in time, you hope to change that! You gain a +1 trait bonus on Linguistics checks, and Linguistics is always a class skill for you. In addition, your irreverent attitude grants you a +2 trait bonus on all saving throws against fear effects.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Gifted Satirist"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.BasicTrait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Ex-Asmodean],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "You grew up among Kintargo's performers and entertainers. Perhaps your parents or older siblings were singers at the Kintargo Opera House, or maybe you simply had to make ends meet as an orphan of the streets by busking. Whatever the case, you've long been exposed to the practice of cloaking scathing political commentaries in the form of harmless entertainment. Whether you conceal your satire in the form of novels, plays, screeds, or public letters, you've yet to make a name for yourself as a political presence in Kintargo-but in time, you hope to change that! You gain a +1 trait bonus on Linguistics checks, and Linguistics is always a class skill for you. In addition, your irreverent attitude grants you a +2 trait bonus on all saving throws against fear effects."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+2 trait bonus on all saving throws against fear effects."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/hells_rebels/players_guide/hrpg_abilities.lst",
+    "sha256": "a36a42d37325d7bf422d14361c088c0c575739aacd8b982dc3b871b400955dc9",
+    "line": 12,
+    "record_key": "Trait ~ Gifted Satirist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

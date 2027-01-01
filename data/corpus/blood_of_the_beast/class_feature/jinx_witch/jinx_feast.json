@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Jinx Witch ~ Jinx-Feast",
+    "name": "Jinx-Feast",
+    "class": "Witch",
+    "description": "When the jinx witch uses her jinx-eating ability, she also gains the ability to cast the eaten spell as a spell-like ability, using her witch level as her caster level and her Intelligence modifier to determine the spell-like ability's saving throw DC. If the eaten spell is not on her spell list or is of a spell level higher than the witch is capable of casting herself, she must succeed at a concentration check (DC = 20 + the spell's level) in order to cast it; failing this check results in the loss of the spell-like ability with no effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Jinx Witch ~ Jinx-Feast"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Feature.Jinx Witch Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "When the jinx witch uses her jinx-eating ability, she also gains the ability to cast the eaten spell as a spell-like ability, using her witch level as her caster level and her Intelligence modifier to determine the spell-like ability's saving throw DC. If the eaten spell is not on her spell list or is of a spell level higher than the witch is capable of casting herself, she must succeed at a concentration check (DC = 20 + the spell's level) in order to cast it; failing this check results in the loss of the spell-like ability with no effect."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 887,
+    "record_key": "Jinx Witch ~ Jinx-Feast"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

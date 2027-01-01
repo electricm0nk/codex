@@ -1,0 +1,1 @@
+{"var":"v3cea31b938d8e5ef","label":"Smart Armor AC","declared_by":["technology_guide:class_feature:equipment_smart_armor","technology_guide:equipment:smart_armor"],"contributions":[{"rule_id":"technology_guide:class_feature:equipment_smart_armor","expr":{"Const":4},"when":{"Compare":{"lhs":{"Var":"vb622738630f2ec26"},"op":"Gte","rhs":{"Const":1}}}}],"provenance":{}}

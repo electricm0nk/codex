@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Soul Warden ~ Focus Item",
+    "name": "Focus Item",
+    "class": "Soul Warden",
+    "description": "A soul warden focuses his powers through an object called a focus item. A soul warden must be able to present his focus item to channel damage or to cast spells that require a divine focus. Common focus items include amulets, bells, holy symbols, and staves.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Soul Warden ~ Focus Item"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Soul Warden Class Features.ClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A soul warden focuses his powers through an object called a focus item. A soul warden must be able to present his focus item to channel damage or to cast spells that require a divine focus. Common focus items include amulets, bells, holy symbols, and staves."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/undead_slayers_handbook/ush_abilities_class.lst",
+    "sha256": "0bdb4a98e733797fc91d13c8149710951eb368f6b51661b4a83a925a99fdf412",
+    "line": 84,
+    "record_key": "Soul Warden ~ Focus Item"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

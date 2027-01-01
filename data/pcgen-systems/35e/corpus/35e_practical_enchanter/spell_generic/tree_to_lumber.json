@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Tree to Lumber",
+    "name": "Tree to Lumber",
+    "description": "Tree to Lumber neatly breaks a dead tree down into a caster-specified collection of smooth, well-cut boards, shingles, sheets, pulp, stakes, reasonably-sized chunks for firewood, and other bits and pieces - saving a great deal of labor, avoiding waste, and avoiding the need for a sawmill. For the common folk, this is a tremendous timesaver. It's pretty much the same for adventurers when they need to build a raft, boat, ladder, or what-have-you on the spot.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Evocation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One cut down or otherwise deceased tree"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Tree to Lumber neatly breaks a dead tree down into a caster-specified collection of smooth, well-cut boards, shingles, sheets, pulp, stakes, reasonably-sized chunks for firewood, and other bits and pieces - saving a great deal of labor, avoiding waste, and avoiding the need for a sawmill. For the common folk, this is a tremendous timesaver. It's pretty much the same for adventurers when they need to build a raft, boat, ladder, or what-have-you on the spot."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 675,
+    "record_key": "Tree to Lumber"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

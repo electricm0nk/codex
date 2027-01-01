@@ -4,10 +4,12 @@ import type { BodySlotDto, CopyKeyDto, LocationDto, PlacedEquipmentCopyDto } fro
 import type { ContainerLoadDto } from '../boundary/loadSavedCharacterDetail';
 import { assert, assertEqual } from '../testSupport/asserts';
 import { GearPanels } from './GearScreen';
+import { mostRoom } from './gearMoves';
 import {
-  containerTables,
   copyId,
   DRAG_FORMAT,
+  boxZoneId,
+  doubleClickTarget,
   dropTarget,
   filterGearRows,
   gearScreenModel,
@@ -16,6 +18,7 @@ import {
   parseQuantity,
   slotKindsAllowed,
   quantityPrompt,
+  rowActivates,
   stackLabel,
   type GearRow,
   type GearTreeItem,
@@ -72,6 +75,19 @@ const model = gearScreenModel(HELD, { perItem: PER_ITEM, containerLoads: LOADS, 
 const row = (name: string): GearRow => model.rows.find((candidate) => candidate.held.name === name)!;
 const section = (id: string) => model.tree.find((candidate) => candidate.id === id)!;
 const names = (items: GearTreeItem[]): string => items.map((item) => item.row.label).join(', ');
+// The container boxes in screen order, each with its direct contents (SD-43 E1.2's boxes replace SD-41 §38's tables).
+const boxes = (of: typeof model) => {
+  const found: { copy: CopyKeyDto; title: string; loadLabel: string | null; rows: GearRow[] }[] = [];
+  const walk = (items: GearTreeItem[]): void =>
+    items.forEach((item) => {
+      if (item.row.isContainer) {
+        found.push({ copy: item.copy, title: item.row.label, loadLabel: item.capacityLabel, rows: item.children.map((child) => child.row) });
+      }
+      walk(item.children);
+    });
+  of.tree.forEach((place) => walk(place.items));
+  return found;
+};
 
 // 1. The filter: Equipped = in a slot or Equipped; Not equipped = the rest.
 assertEqual(filterGearRows(model.rows, 'all').length, HELD.length, 'filter: All shows every row');
@@ -84,10 +100,10 @@ assertEqual(filterGearRows(model.rows, 'notEquipped').length, 6, 'filter: Not eq
 
 // 2. Tree nesting: Carried holds the backpack, the backpack the pouch and the arrows, the pouch the rations.
 assertEqual(model.tree.length, 17 + 3, 'tree: 17 slots, then Equipped, Carried, Not Carried');
-assertEqual(names(section('carried').items), 'Backpack, Dagger', 'tree: Carried lists only what is not inside something');
-const pack = section('carried').items[0];
-assertEqual(names(pack.children), 'Belt Pouch, Arrows ×40', 'tree: the backpack holds the pouch and the arrows');
-assertEqual(names(pack.children[0].children), 'Trail Rations ×2', 'tree: nested recursively, the pouch holds the rations');
+assertEqual(names(section('carried').items), 'Dagger, Backpack', 'tree: Carried lists only what is not inside something, loose rows first (E1.2)');
+const pack = section('carried').items[1];
+assertEqual(names(pack.children), 'Arrows ×40, Belt Pouch', 'tree: the backpack holds the arrows and the pouch');
+assertEqual(names(pack.children[1].children), 'Trail Rations ×2', 'tree: nested recursively, the pouch holds the rations');
 assertEqual(names(section('notCarried').items), 'Shield', 'tree: Not Carried');
 assertEqual(names(section('equipped').items), 'Cloak of Resistance +1', 'tree: Equipped (no slot)');
 assertEqual(names(section('slot-wield_main').items), 'Longsword', 'tree: a slot row holds its copy');
@@ -102,7 +118,12 @@ const daggerTargets = moveTargets(model, row('Dagger')).map((target) => target.i
 assert(daggerTargets.includes('inside-item:backpack-0-0') && daggerTargets.includes('inside-item:belt_pouch-0-0'), 'targets: every container copy for a row outside them');
 const pouchTargets = moveTargets(model, row('Belt Pouch')).map((target) => target.id);
 assert(!pouchTargets.includes('inside-item:backpack-0-0'), 'targets: not the container the row is already in');
-assert(pouchTargets.includes('carried'), 'targets: out of the container to Carried');
+assert(!pouchTargets.includes('carried'), 'targets: no "Carried" without the slotless-wearable rule: nothing is carried in no container (D-4)');
+const wearableRule = (candidate: GearRow) => candidate.held.name === 'Belt Pouch';
+assert(moveTargets(model, row('Belt Pouch'), wearableRule).map((target) => target.id).includes('carried'), 'targets: a slotless wearable goes out of the container to Carried, worn (D-10)');
+assert(!moveTargets(model, row('Longsword'), wearableRule).some((target) => target.id === 'carried'), 'targets: a worn sword is offered no "Carried" (D-4, D-9)');
+assert(!moveTargets(model, row('Shield'), wearableRule).some((target) => target.id === 'carried'), 'targets: a stashed shield is offered no "Carried" (D-4)');
+assertEqual(dropTarget({ getData: () => row('Longsword').id }, 'carried', model, wearableRule), null, 'drop: a worn sword dropped on Carried moves nowhere (D-4)');
 
 // 4. Full slots are not offered; the Ring holds two.
 assert(!daggerTargets.includes('slot-wield_main'), 'targets: a full slot is not offered');
@@ -137,7 +158,7 @@ assertEqual(pack.overrideTag, false, 'no override, no tag on the container');
 const ignored = gearScreenModel(HELD, { perItem: PER_ITEM, containerLoads: LOADS, ignoreContainerCapacity: true });
 assertEqual(ignored.warnings.length, 0, 'override: the warning is suppressed');
 assertEqual(ignored.capacityOverride, true, 'override: the screen tags it');
-const ignoredPack = ignored.tree.find((candidate) => candidate.id === 'carried')!.items[0];
+const ignoredPack = ignored.tree.find((candidate) => candidate.id === 'carried')!.items[1];
 assertEqual(ignoredPack.overrideTag, true, 'override: the over container carries the tag');
 assertEqual(ignoredPack.capacityLabel, '61 of 60 lb', 'override: "x of y lb" stays');
 
@@ -186,51 +207,50 @@ assertEqual(menuKeyStep(1, 'x', 3), null, 'menu: other keys pass');
 
 // 12. The screen: rows, tree, filter, set picker, caption, buttons, warning.
 const noop = () => undefined;
-const html = renderToStaticMarkup(
-  createElement(GearPanels, {
+// The screen is three tabs (Loadout, Pack, Stash) and renders one at a time; a view test reads all three, in order.
+const allTabs = (props: Omit<Parameters<typeof GearPanels>[0], 'tab' | 'onTab'>) =>
+  (['loadout', 'pack', 'stash'] as const).map((tab) => renderToStaticMarkup(createElement(GearPanels, { ...props, tab, onTab: noop }))).join('');
+const html = allTabs({
     model,
     armorClass: 17,
     carriedLbs: 40.5,
     sets: { active: 'Default', names: ['Default', 'Travel'] },
     busy: false,
     refusal: 'equipment.slot_taken: Main hand is full',
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
-    onSell: noop,
+    onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
     onSets: { activate: noop, create: noop, rename: noop, remove: noop },
     onCustomizeName: noop,
     onCustomizeModifier: noop,
-  }),
-);
+});
 assert(html.includes('data-testid="gear-row-item:longsword-0-0"'), 'view: row testid');
 assert(html.includes('data-testid="gear-move-to"'), 'view: Move to button');
 assert(html.includes('data-testid="gear-row-customize-item:longsword-0-0"'), 'view: a Customize button on the row (E4.9)');
-assert(html.includes('data-testid="gear-location-slot-ring"') && html.includes('data-testid="gear-location-notCarried"'), 'view: tree location testids');
+assert(html.includes('data-testid="loadout-slot-table"') && html.includes('data-testid="gear-location-notCarried"'), 'view: the slot table on Loadout, location testids on the other tabs');
 assert(html.includes('data-testid="gear-set-select"') && html.includes('>Travel<'), 'view: the set picker lists the sets');
 assert(html.includes('data-testid="gear-filter"'), 'view: filter');
-assert(html.includes('Drop keeps the item and marks it Not Carried; Sell returns money under the pricing above; Discard removes it for nothing.'), 'view: caption');
+assert(html.includes('Drop keeps the item and marks it Not Carried; Sell opens the sell window (Market Rate, Build or Negotiate); Discard removes it for nothing.'), 'view: caption');
 assert(html.includes('>Drop<') && html.includes('>Sell<') && html.includes('>Discard<'), 'view: Drop / Sell / Discard');
 assert(html.includes('Backpack holds 61 lb, over its 60 lb.'), 'view: the warning row');
 assert(html.includes('equipment.slot_taken: Main hand is full'), 'view: a refusal word for word');
 assert(html.includes('AC 17') && html.includes('40.5 lb carried'), 'view: the engine headline');
 assert(html.includes('aria-haspopup="menu"'), 'view: Move to opens a menu');
-const tagged = renderToStaticMarkup(
-  createElement(GearPanels, {
+const tagged = allTabs({
     model: ignored,
     armorClass: 17,
     carriedLbs: 40.5,
     busy: false,
     refusal: null,
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
-    onSell: noop,
+    onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
     onSets: { activate: noop, create: noop, rename: noop, remove: noop },
     onCustomizeName: noop,
     onCustomizeModifier: noop,
-  }),
-);
+});
 assert(tagged.includes('Override: Ignore container capacity limits'), 'view: the override tag');
 assert(!tagged.includes('over its 60 lb'), 'view: no warning under the override');
 assert(!tagged.includes('gear-set-select'), 'view: no set picker without sets');
@@ -248,6 +268,16 @@ assertEqual(dropTarget(dragging('item:dagger-0-0'), 'slot-wield_main', model), n
 assertEqual(dropTarget(dragging('item:backpack-0-0'), 'inside-item:dagger-0-0', model), null, 'drop: null onto a non-container');
 assertEqual(dropTarget(dragging('item:dagger-0-0'), 'carried', model), null, 'drop: null onto its own place');
 assertEqual(dropTarget(dragging(''), 'carried', model), null, 'drop: null without a gear row in the drag');
+
+// 13b. A child row of a container box targets that container (nearest when nested); the box's own zone is the container's.
+assertEqual(boxZoneId(model, 'item:trail_rations-0-0'), 'inside-item:belt_pouch-0-0', 'child row: a row in a pouch in the backpack targets the pouch, the nearest');
+assertEqual(boxZoneId(model, 'item:belt_pouch-0-0'), 'inside-item:belt_pouch-0-0', 'child row: a nested container row is its own box');
+assertEqual(boxZoneId(model, 'item:backpack-0-0'), 'inside-item:backpack-0-0', 'child row: a container row targets itself');
+assertEqual(boxZoneId(model, 'item:arrows-0-0'), 'inside-item:backpack-0-0', 'child row: a leaf row targets its container');
+assertEqual(boxZoneId(model, 'item:dagger-0-0'), null, 'child row: a loose row has no box');
+assertEqual(JSON.stringify(dropTarget(dragging('item:dagger-0-0'), boxZoneId(model, 'item:arrows-0-0')!, model)), JSON.stringify({ kind: 'inside', container: BACKPACK }), 'child row: a drop on a child row moves into its container');
+assertEqual(dropTarget(dragging('item:arrows-0-0'), boxZoneId(model, 'item:arrows-0-0')!, model), null, 'child row: a same-container drop is a no-op');
+assertEqual(dropTarget(dragging('item:backpack-0-0'), boxZoneId(model, 'item:trail_rations-0-0')!, model), null, 'child row: a container onto its own descendant over the widened area is refused');
 
 // 14. "Ignore body slot limits" on (`decisions.md §14`, SD-39 E6.2): Move to and drag offer a full slot too.
 const overridden = gearScreenModel(HELD, { perItem: PER_ITEM, containerLoads: LOADS, ignoreSlotLimits: true });
@@ -274,11 +304,11 @@ const NEST_LOADS: ContainerLoadDto[] = [
   ...POUCHES.map((copy, index): ContainerLoadDto => ({ copy, contentsLbs: index === 0 ? 1 : 0, capacity: { kind: 'unlimited' }, over: false })),
 ];
 const nest = gearScreenModel(NEST, { perItem: [], containerLoads: NEST_LOADS });
-const tables = containerTables(nest);
+const tables = boxes(nest);
 assertEqual(tables.length, 3, 'tables: backpack + the filled pouch + the stack of three');
-assertEqual(tables.map((table) => table.title).join(' | '), 'Backpack | Pouch, Belt #1 | Pouch, Belt #2', 'tables: titled as Move to titles them');
+assertEqual(tables.map((table) => table.title).join(' | '), 'Backpack | Pouch, Belt | Pouch, Belt ×3', 'tables: titled as the right panel names them, no #N');
 assertEqual(tables.map((table) => table.rows.length).join(','), '3,1,0', 'tables: direct contents per row');
-assertEqual(tables[0].rows.map((candidate) => candidate.label).join(', '), 'Pouch, Belt, Pouch, Belt ×3, Chalk', 'tables: the backpack holds the filled pouch, the pouch stack and the chalk');
+assertEqual(tables[0].rows.map((candidate) => candidate.label).join(', '), 'Chalk, Pouch, Belt, Pouch, Belt ×3', 'tables: the backpack holds the chalk, then the filled pouch and the pouch stack');
 assertEqual(tables[1].rows[0].label, 'Whetstone', 'tables: pouch #1 holds the whetstone');
 assertEqual(tables.map((table) => table.loadLabel).join(' | '), '3 of 60 lb | 1 lb, no limit | 0 lb, no limit', 'tables: the load labels as containerLoads gives them');
 assertEqual(nest.rows.length, NEST.length, 'tables: GearModel.rows unchanged');
@@ -286,35 +316,31 @@ assertEqual(nest.rows.length, NEST.length, 'tables: GearModel.rows unchanged');
 // 16. A nested container is a row in its parent's table and has its own table; one level deep only.
 assert(!tables[0].rows.some((candidate) => candidate.label === 'Whetstone'), 'tables: one level deep, the whetstone is not in the backpack\'s table');
 assert(tables[0].rows.some((candidate) => candidate.isContainer) && tables.some((table) => table.copy.itemId === 'item:pouch_belt'), 'tables: the pouch is a row and a table');
-const nestedTables = containerTables(model);
-assertEqual(nestedTables.map((table) => `${table.title}: ${table.rows.map((candidate) => candidate.label).join(', ')}`).join(' | '), 'Backpack: Belt Pouch, Arrows ×40 | Belt Pouch: Trail Rations ×2', 'tables: the fixture\'s backpack and pouch');
+const nestedTables = boxes(model);
+assertEqual(nestedTables.map((table) => `${table.title}: ${table.rows.map((candidate) => candidate.label).join(', ')}`).join(' | '), 'Backpack: Arrows ×40, Belt Pouch | Belt Pouch: Trail Rations ×2', 'tables: the fixture\'s backpack and pouch');
 
 // 17. The view: one table per container copy, each content row with Move to, Sell and Discard inside it; the top level keeps the rest.
-const nestHtml = renderToStaticMarkup(
-  createElement(GearPanels, {
+const nestHtml = allTabs({
     model: nest,
     armorClass: null,
     carriedLbs: null,
     busy: false,
     refusal: null,
-    onMove: noop,
+    onMove: noop, onWear: noop,
     onDrop: noop,
-    onSell: noop,
+    onSell: noop, loadSellPrice: async () => null,
     onDiscard: noop,
     onSets: { activate: noop, create: noop, rename: noop, remove: noop },
     onCustomizeName: noop,
     onCustomizeModifier: noop,
-  }),
-);
-assertEqual(nestHtml.split('<table').length - 1, 3, 'view: one table per container row');
-assertEqual(nestHtml.split('data-testid="gear-container-customize-').length - 1, 3, 'view: a Customize button on every container table title (E4.9)');
-assert(nestHtml.includes('data-testid="gear-container-customize-item:pouch_belt-0-1"'), 'view: the table title customizes its own copy (E4.9)');
-const pouchTable = nestHtml.slice(nestHtml.indexOf('data-testid="gear-container-item:pouch_belt-0-0"'), nestHtml.indexOf('data-testid="gear-container-item:pouch_belt-0-1"'));
-assert(pouchTable.includes('Pouch, Belt #1 · 1 lb, no limit'), 'view: the caption reads title · load');
-assert(pouchTable.includes('Whetstone') && pouchTable.includes('data-testid="gear-discard"') && pouchTable.includes('data-testid="gear-sell"') && pouchTable.includes('data-testid="gear-move-to"'), 'view: a content row keeps its buttons inside the table');
+});
+assertEqual(nestHtml.split('data-testid="gear-container-').length - 1, 3, 'view: one box per container row');
+assert(nestHtml.includes('data-testid="gear-row-customize-item:pouch_belt-0-1"'), 'view: each container row has its own Customize (E4.9)');
+const pouchBox = nestHtml.slice(nestHtml.indexOf('data-testid="gear-container-item:pouch_belt-0-0"'), nestHtml.indexOf('data-testid="gear-container-item:pouch_belt-0-1"'));
+assert(pouchBox.includes('1 lb, no limit'), 'view: the box line reads the load');
+assert(pouchBox.includes('Whetstone') && pouchBox.includes('data-testid="gear-discard"') && pouchBox.includes('data-testid="gear-sell"') && pouchBox.includes('data-testid="gear-move-to"'), 'view: a content row keeps its buttons inside the box');
 assert(nestHtml.includes('>Empty<'), 'view: an empty container reads Empty');
-const topLevel = nestHtml.slice(0, nestHtml.indexOf('data-testid="gear-container-'));
-assert(topLevel.includes('gear-row-item:dagger-0-0') && !topLevel.includes('gear-row-item:chalk-0-0'), 'view: the top level keeps only rows not inside a container');
+assert(nestHtml.indexOf('gear-row-item:dagger-0-0') < nestHtml.indexOf('data-testid="gear-container-item:backpack-0-0"'), 'view: the loose dagger comes before the backpack box');
 
 // 18. Slot kinds (SD-42 E4.8, operator SLOT-1, `decisions.md §27.2`): a copy is offered only a slot of its own kind.
 const slotIds = (targets: { id: string }[]) => targets.map((target) => target.id).filter((id) => id.startsWith('slot-'));
@@ -341,11 +367,11 @@ const sackLoads = (filled: number | null): ContainerLoadDto[] =>
   SACKS.map((copy, index) => ({ copy, contentsLbs: index === filled ? 1 : 0, capacity: { kind: 'pounds', lbs: 30 }, over: false }));
 const fourSacks = gearScreenModel([held('Sack', { kind: 'carried' }, { copies: SACKS }), held('Dagger', { kind: 'carried' })], { perItem: [], containerLoads: sackLoads(null) });
 const fourSackNodes = fourSacks.tree.find((candidate) => candidate.id === 'carried')!.items;
-assertEqual(names(fourSackNodes), 'Sack ×4, Dagger', 'stacks: a container stack is one tree node');
-assertEqual(copyId(fourSackNodes[0].copy), 'item:sack-0-0', 'stacks: the node stands for the stack\'s first copy');
-assertEqual(containerTables(fourSacks).map((table) => `${table.title} ${copyId(table.copy)}`).join(' | '), 'Sack item:sack-0-0', 'stacks: one container table titled Sack');
+assertEqual(names(fourSackNodes), 'Dagger, Sack ×4', 'stacks: a container stack is one tree node');
+assertEqual(copyId(fourSackNodes[1].copy), 'item:sack-0-0', 'stacks: the node stands for the stack\'s first copy');
+assertEqual(boxes(fourSacks).map((table) => `${table.title} ${copyId(table.copy)}`).join(' | '), 'Sack ×4 item:sack-0-0', 'stacks: one container table titled Sack ×4');
 const daggerInto = moveTargets(fourSacks, fourSacks.rows.find((candidate) => candidate.held.name === 'Dagger')!).filter((target) => target.id.startsWith('inside-'));
-assertEqual(daggerInto.map((target) => `${target.id} ${target.label}`).join(' | '), 'inside-item:sack-0-0 Into Sack', 'stacks: one Into target for identical empty containers');
+assertEqual(daggerInto.map((target) => `${target.id} ${target.label}`).join(' | '), 'inside-item:sack-0-0 Into Sack ×4', 'stacks: one Into target for identical empty containers');
 const oneFilled = gearScreenModel(
   [held('Sack', { kind: 'carried' }, { copies: [SACKS[0]] }), held('Sack', { kind: 'carried' }, { copies: SACKS.slice(1) }), held('Dagger', { kind: 'inside', container: SACKS[0] })],
   { perItem: [], containerLoads: sackLoads(0) },
@@ -353,6 +379,160 @@ const oneFilled = gearScreenModel(
 const filledNodes = oneFilled.tree.find((candidate) => candidate.id === 'carried')!.items;
 assertEqual(names(filledNodes), 'Sack, Sack ×3', 'stacks: a filled copy is its own node');
 assertEqual(names(filledNodes[0].children), 'Dagger', 'stacks: the filled node holds the dagger');
-assertEqual(containerTables(oneFilled).map((table) => table.title).join(' | '), 'Sack #1 | Sack #2', 'stacks: two container rows of one name are told apart');
+assertEqual(boxes(oneFilled).map((table) => table.title).join(' | '), 'Sack | Sack ×3', 'stacks: two container rows of one name are told apart by count, not #N');
 
-console.log('gearScreenModel.test.ts: 20 cases passed');
+// 21. Container truth (SD-43 E1.1, E0.4 gear-repro.md 5.N, 5.R, Q-5.1): no `#N`; a renamed copy keeps its name;
+// tables and Into targets bind to the copy that holds items; an item put into the stack is a new single row.
+const BEDROLL = held('Bedroll', { kind: 'inside', container: SACKS[0] });
+const BLANKET = held('Blanket', { kind: 'inside', container: SACKS[0] });
+const holding = gearScreenModel(
+  [held('Sack', { kind: 'carried' }, { copies: [SACKS[0]] }), held('Sack', { kind: 'carried' }, { copies: SACKS.slice(1) }), BEDROLL, BLANKET, held('Dagger', { kind: 'carried' })],
+  { perItem: [], containerLoads: sackLoads(0) },
+);
+const holdingTables = boxes(holding);
+assertEqual(holdingTables.map((table) => `${table.title} ${copyId(table.copy)}`).join(' | '), 'Sack item:sack-0-0 | Sack ×3 item:sack-0-1', 'container truth: Sack and Sack ×3, each bound to its own copy');
+assertEqual(names(holding.tree.find((candidate) => candidate.id === 'carried')!.items), 'Dagger, Sack, Sack ×3', 'container truth: the tree names them the same');
+const holdingInto = moveTargets(holding, holding.rows.find((candidate) => candidate.held.name === 'Dagger')!).filter((target) => target.id.startsWith('inside-'));
+assertEqual(holdingInto.map((target) => target.label).join(' | '), 'Into Sack | Into Sack ×3', 'container truth: Move to names them as the tables do');
+assert(![...holdingTables.map((table) => table.title), ...holdingInto.map((target) => target.label)].some((label) => label.includes('#')), 'container truth: no #N anywhere');
+// A renamed copy (`copies: {"Sack|0|1": {"name": "Custom Sack Name"}}`, E0.4 E9): its own name on the table, the tree and Move to.
+const renamed = gearScreenModel(
+  [{ ...held('Custom Sack Name', { kind: 'carried' }, { itemId: 'item:sack', copies: [SACKS[1]] }), baseName: 'Sack' }, held('Sack', { kind: 'carried' }, { copies: [SACKS[0], SACKS[2], SACKS[3]] }), held('Dagger', { kind: 'carried' })],
+  { perItem: [], containerLoads: sackLoads(null) },
+);
+assertEqual(boxes(renamed).map((table) => table.title).join(' | '), 'Custom Sack Name | Sack ×3', 'container truth: a renamed copy titles its table by its own name');
+assertEqual(names(renamed.tree.find((candidate) => candidate.id === 'carried')!.items), 'Dagger, Custom Sack Name, Sack ×3', 'container truth: and the tree');
+assertEqual(moveTargets(renamed, renamed.rows.find((candidate) => candidate.held.name === 'Dagger')!).filter((target) => target.id.startsWith('inside-')).map((target) => target.label).join(' | '), 'Into Custom Sack Name | Into Sack ×3', 'container truth: and Move to');
+// Bound to the copy holding items, not `copies[0]`: a row whose third copy holds the dagger reads that copy.
+const misbound = gearScreenModel([held('Sack', { kind: 'carried' }, { copies: SACKS }), held('Dagger', { kind: 'inside', container: SACKS[2] })], { perItem: [], containerLoads: sackLoads(2) });
+assertEqual(boxes(misbound).map((table) => `${copyId(table.copy)} ${table.loadLabel}: ${table.rows.map((candidate) => candidate.label).join(', ')}`).join(' | '), 'item:sack-0-2 1 of 30 lb: Dagger', 'container truth: the table binds to the copy holding the dagger');
+assertEqual(copyId(misbound.tree.find((candidate) => candidate.id === 'carried')!.items[0].copy), 'item:sack-0-2', 'container truth: the tree node binds to it too');
+// Into the stack (Q-5.1): before, Sack ×4 is one Into target; after the write the engine lists the filled copy as its own row.
+const beforePut = moveTargets(fourSacks, fourSacks.rows.find((candidate) => candidate.held.name === 'Dagger')!).find((target) => target.id.startsWith('inside-'))!;
+const afterPut = gearScreenModel(
+  [held('Sack', { kind: 'carried' }, { copies: [SACKS[0]] }), held('Sack', { kind: 'carried' }, { copies: SACKS.slice(1) }), held('Dagger', { kind: 'inside', container: beforePut.location.kind === 'inside' ? beforePut.location.container : SACKS[3] })],
+  { perItem: [], containerLoads: sackLoads(0) },
+);
+assertEqual(boxes(afterPut).map((table) => `${table.title}: ${table.rows.map((candidate) => candidate.label).join(', ') || 'Empty'}`).join(' | '), 'Sack: Dagger | Sack ×3: Empty', 'container truth: an item put into the stack is a new single row holding it');
+
+// 22. Order (SD-43 E1.2, operator 5-b): non-containers A–Z, then containers A–Z, at every depth; natural number
+// order (`Sack #2` before `Sack #10`, `decisions.md §5` collator default).
+const SACK_10 = key('item:sack', 10);
+const SACK_2 = key('item:sack', 2);
+const INNER_SACK = key('item:sack', 5);
+const ORDER_PACK = key('item:backpack');
+const ORDER_POUCH = key('item:belt_pouch');
+const ORDERED: PlacedEquipmentCopyDto[] = [
+  held('Sack #10', { kind: 'carried' }, { itemId: 'item:sack', copies: [SACK_10] }),
+  held('Sack #2', { kind: 'carried' }, { itemId: 'item:sack', copies: [SACK_2] }),
+  held('Belt Pouch', { kind: 'carried' }),
+  held('Backpack', { kind: 'carried' }),
+  held('Rope', { kind: 'carried' }),
+  held('Dagger', { kind: 'carried' }),
+  held('Whetstone', { kind: 'inside', container: ORDER_PACK }),
+  held('Sack', { kind: 'inside', container: ORDER_PACK }, { itemId: 'item:sack', copies: [INNER_SACK] }),
+  held('Chalk', { kind: 'inside', container: ORDER_PACK }),
+  held('flint and steel', { kind: 'inside', container: ORDER_PACK }),
+  held('Twine', { kind: 'inside', container: INNER_SACK }),
+  held('Candle', { kind: 'inside', container: INNER_SACK }),
+  held('Torch', { kind: 'notCarried' }),
+  held('Bedroll', { kind: 'notCarried' }),
+];
+const unlimited = (copy: CopyKeyDto): ContainerLoadDto => ({ copy, contentsLbs: 0, capacity: { kind: 'unlimited' }, over: false });
+const ordered = gearScreenModel(ORDERED, { perItem: [], containerLoads: [SACK_10, SACK_2, INNER_SACK, ORDER_PACK, ORDER_POUCH].map(unlimited) });
+const orderedCarried = ordered.tree.find((candidate) => candidate.id === 'carried')!.items;
+assertEqual(names(orderedCarried), 'Dagger, Rope, Backpack, Belt Pouch, Sack #2, Sack #10', 'order: loose A–Z, then containers A–Z, Sack #2 before Sack #10');
+const orderedPack = orderedCarried.find((item) => item.row.label === 'Backpack')!;
+assertEqual(names(orderedPack.children), 'Chalk, flint and steel, Whetstone, Sack', 'order: inside the backpack, loose A–Z (case-insensitive) then the sack');
+assertEqual(names(orderedPack.children[3].children), 'Candle, Twine', 'order: and inside the nested sack');
+assertEqual(names(ordered.tree.find((candidate) => candidate.id === 'notCarried')!.items), 'Bedroll, Torch', 'order: Not Carried too');
+
+// 23. One column (operator 5-a, 5-c): every location a section of one list, containers as boxes holding their
+// contents, Not Carried its own section; the carried weight is the engine's `totalCarriedWeightLbs` as passed.
+const columnHtml = allTabs({
+    model: ordered,
+    armorClass: null,
+    carriedLbs: 12.5,
+    busy: false,
+    refusal: null,
+    onMove: noop, onWear: noop,
+    onDrop: noop,
+    onSell: noop, loadSellPrice: async () => null,
+    onDiscard: noop,
+    onSets: { activate: noop, create: noop, rename: noop, remove: noop },
+    onCustomizeName: noop,
+    onCustomizeModifier: noop,
+});
+// The Loadout tab's slot table beside its figure is the one table (D-3 layout C replaced "no tables" for that tab only).
+const tableCount = (columnHtml.match(/<table/g) ?? []).length;
+assert(!columnHtml.includes('grid-template-columns') && tableCount === (columnHtml.match(/data-testid="loadout-slot-table"/g) ?? []).length && tableCount === 1, 'one column: no side-by-side panels, no tables but the Loadout slot table');
+assert(columnHtml.includes('12.5 lb carried'), 'one column: the carried weight is the engine figure, with Not Carried items present');
+const at = (testId: string) => columnHtml.indexOf(`data-testid="${testId}"`);
+assert(at('gear-location-carried') < at('gear-row-item:dagger-0-0') && at('gear-row-item:dagger-0-0') < at('gear-row-item:sack-0-2') && at('gear-row-item:sack-0-2') < at('gear-row-item:sack-0-10'), 'one column: Carried lists its rows in order');
+const notCarriedHtml = columnHtml.slice(at('gear-location-notCarried'));
+assert(notCarriedHtml.includes('Not counted in carried weight') && notCarriedHtml.includes('gear-row-item:torch-0-0') && notCarriedHtml.includes('gear-row-item:bedroll-0-0'), 'one column: Not Carried is its own section, not counted');
+assert(at('gear-row-item:torch-0-0') > at('gear-location-notCarried') && at('gear-row-item:dagger-0-0') < at('gear-location-notCarried'), 'one column: Not Carried rows are not in Carried');
+const packBox = columnHtml.slice(at('gear-container-item:backpack-0-0'), at('gear-container-item:belt_pouch-0-0'));
+assert(packBox.includes('gear-row-item:backpack-0-0') && packBox.includes('gear-row-item:chalk-0-0') && packBox.includes('gear-container-item:sack-0-5') && packBox.includes('gear-row-item:candle-0-0'), 'one column: the backpack box holds its contents and the nested sack box');
+const chalkLine = packBox.slice(packBox.indexOf('gear-row-item:chalk-0-0'), packBox.indexOf('gear-row-item:flint_and_steel-0-0'));
+assert(['Chalk', '>Customize<', '>Move to<', '>Drop<', '>Sell<', '>Discard<'].every((part) => chalkLine.includes(part)), 'one column: the buttons sit on the item\'s line');
+assert(columnHtml.slice(at('gear-container-item:belt_pouch-0-0')).includes('>Empty<'), 'one column: an empty container box reads Empty');
+
+// 24. Double-click / Enter (SD-43 E1.4, operator 6): first free slot, else swap the first slot it fits; worn → Carried; one piece of a stack; slot-less → a reason.
+const RING_A = key('item:ring_a');
+const RING_B = key('item:ring_b');
+const RING_C = key('item:ring_c');
+const ringModel = (rings: PlacedEquipmentCopyDto[]) => gearScreenModel(rings, { perItem: [], containerLoads: [] });
+const ringRow = (model: ReturnType<typeof ringModel>, itemId: string) => model.rows.find((row) => row.held.itemId === itemId)!;
+const oneRingOn = ringModel([held('Ring A', { kind: 'slot', slot: 'ring' }, { copies: [RING_A] }), held('Ring C', { kind: 'carried' }, { copies: [RING_C], slot: 'ring' })]);
+assertEqual(JSON.stringify(doubleClickTarget(oneRingOn, ringRow(oneRingOn, 'item:ring_c'))), JSON.stringify({ location: { kind: 'slot', slot: 'ring' }, label: 'Ring' }), 'double-click: a ring goes to the Ring slot while one of its two places is free');
+const bothRingsOn = ringModel([
+  held('Ring A', { kind: 'slot', slot: 'ring' }, { copies: [RING_A] }),
+  held('Ring B', { kind: 'slot', slot: 'ring' }, { copies: [RING_B] }),
+  held('Ring C', { kind: 'carried' }, { copies: [RING_C], slot: 'ring' }),
+]);
+const swap = doubleClickTarget(bothRingsOn, ringRow(bothRingsOn, 'item:ring_c'));
+assert('location' in swap && swap.location.kind === 'slot' && swap.location.slot === 'ring', 'double-click: both ring places full → still the Ring slot');
+assertEqual('location' in swap ? swap.swapOut?.row.held.itemId : null, 'item:ring_a', 'double-click: both full → swap out the first ring in the slot');
+const handsFull = ringModel([held('Longsword', { kind: 'slot', slot: 'wield_main' }), held('Dagger', { kind: 'carried' }, { slot: 'wield_main' })]);
+const dagger = doubleClickTarget(handsFull, ringRow(handsFull, 'item:dagger'));
+assert('location' in dagger && dagger.location.kind === 'slot' && dagger.location.slot === 'wield_off' && dagger.swapOut === undefined, 'double-click: a one-hand weapon takes the first FREE hand (off hand), no swap');
+const wornRing = doubleClickTarget(bothRingsOn, ringRow(bothRingsOn, 'item:ring_a'));
+assertEqual(JSON.stringify(wornRing), JSON.stringify({ location: { kind: 'notCarried' }, label: 'Stash' }), 'double-click: a worn item with no carried container goes to the Stash (D-9, D-10)');
+const wornSword = doubleClickTarget(model, row('Longsword'));
+const packPick = mostRoom(model, row('Longsword'));
+assert(packPick.kind === 'container' && 'location' in wornSword && JSON.stringify(wornSword.location) === JSON.stringify(packPick.to) && wornSword.label === `Into ${packPick.container.label}`, 'double-click: a worn item goes into the carried container with the most room, as the pack icon does (D-9)');
+const arrowsModel = ringModel([held('Ring A', { kind: 'carried' }, { copies: [RING_A, key('item:ring_a', 1), key('item:ring_a', 2)], slot: 'ring' })]);
+const stackMove = doubleClickTarget(arrowsModel, arrowsModel.rows[0]);
+assert('location' in stackMove && stackMove.quantity === 1, 'double-click: a stack of 3 moves ONE piece');
+const ropeModel = ringModel([held('Rope', { kind: 'carried' })]);
+const rope = doubleClickTarget(ropeModel, ropeModel.rows[0]);
+assert('reason' in rope && rope.reason === 'Rope takes no body slot, so nothing moved.', 'double-click: a slot-less item moves nowhere and says why');
+// The handler fires on the row, never on a double-click or Enter inside one of its buttons, menus or forms.
+const target = (inControl: boolean) => ({ closest: () => (inControl ? {} : null) }) as unknown as EventTarget;
+assert(rowActivates({ type: 'dblclick', target: target(false) }), 'double-click on the row fires');
+assert(!rowActivates({ type: 'dblclick', target: target(true) }), 'double-click inside a row button does not fire');
+assert(rowActivates({ type: 'keydown', key: 'Enter', target: target(false) }), 'Enter on a focused row fires the same function');
+assert(!rowActivates({ type: 'keydown', key: 'Enter', target: target(true) }) && !rowActivates({ type: 'keydown', key: ' ', target: target(false) }), 'Enter on a button, or another key, does not');
+const rowHtml = allTabs({ model: ropeModel, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop });
+assert(/data-testid="gear-row-item:rope-0-0"[^>]*tabindex="0"/.test(rowHtml), 'Enter: the row takes focus');
+
+// 25. Three tabs: a keyboard-usable tab row; each row on the one tab its place names; sets on Loadout only.
+const tabHtml = (tab: 'loadout' | 'pack' | 'stash') =>
+  renderToStaticMarkup(
+    createElement(GearPanels, { model, tab, onTab: noop, sets: { active: 'Default', names: ['Default'] }, armorClass: null, carriedLbs: null, busy: false, refusal: null, onMove: noop, onWear: noop, onDrop: noop, onSell: noop, loadSellPrice: async () => null, onDiscard: noop, onSets: { activate: noop, create: noop, rename: noop, remove: noop }, onCustomizeName: noop, onCustomizeModifier: noop }),
+  );
+const [loadoutHtml, packHtml, stashHtml] = [tabHtml('loadout'), tabHtml('pack'), tabHtml('stash')];
+assert(loadoutHtml.includes('role="tablist"') && loadoutHtml.includes('role="tabpanel"'), 'tabs: a tablist and its panel');
+assert(/data-testid="gear-tab-pack"[^>]*aria-selected="true"[^>]*tabindex="0"/.test(packHtml) && /data-testid="gear-tab-loadout"[^>]*aria-selected="false"[^>]*tabindex="-1"/.test(packHtml), 'tabs: the open tab is selected and the one in the tab order');
+const onTab = (html: string, id: string) => html.includes(`data-testid="gear-row-${id}"`);
+// The Loadout list is a second view of every wearable (`decisions.md` D-13): the stashed shield is on Stash and on Loadout,
+// and the dagger carried in no container is on Pack, under Not packed, until the one-time move puts it away (D-10).
+for (const [id, tab] of [['item:longsword-0-0', 'loadout'], ['item:cloak_of_resistance-1-0', 'loadout'], ['item:dagger-0-0', 'loadout,pack'], ['item:backpack-0-0', 'pack'], ['item:belt_pouch-0-0', 'pack'], ['item:heavy_steel_shield-0-0', 'loadout,stash']] as const) {
+  assertEqual([onTab(loadoutHtml, id) && 'loadout', onTab(packHtml, id) && 'pack', onTab(stashHtml, id) && 'stash'].filter(Boolean).join(','), tab, `tabs: ${id} shows on ${tab} only`);
+}
+assert(loadoutHtml.includes('gear-set-select') && !packHtml.includes('gear-set-select') && !stashHtml.includes('gear-set-select'), 'tabs: the set picker is on Loadout only');
+assert(stashHtml.includes('data-testid="gear-location-notCarried"') && !stashHtml.includes('gear-location-slot-ring'), 'tabs: Stash keeps Not Carried, not the slots');
+assert(!loadoutHtml.includes('data-testid="gear-location-'), 'tabs: Loadout is one list, no location sections');
+
+console.log('gearScreenModel.test.ts: 25 cases passed');

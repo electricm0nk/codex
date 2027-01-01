@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Whimsy Mystery ~ Whimsical Prank",
+    "name": "Whimsical Prank",
+    "class": "Oracle",
+    "description": "As a standard action, you can call upon fey to play a prank on a creature within 30 feet as a dirty trick combat maneuver. Resolve this attempt as normal, except that it doesn't provoke attacks of opportunity, you use your oracle level in place of your Base Attack Bonus, and you add your Charisma modifier in place of your Strength or Dexterity modifier (CMB %1). No save is allowed against this attempt, but a creature affected by this revelation cannot be the target of this revelation again for 1 day.|OracleLVL+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Whimsy Mystery ~ Whimsical Prank"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WhimsyRevelation.Supernatural.RevelationTargetOneOnly"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can call upon fey to play a prank on a creature within 30 feet as a dirty trick combat maneuver. Resolve this attempt as normal, except that it doesn't provoke attacks of opportunity, you use your oracle level in place of your Base Attack Bonus, and you add your Charisma modifier in place of your Strength or Dexterity modifier (CMB %1). No save is allowed against this attempt, but a creature affected by this revelation cannot be the target of this revelation again for 1 day.|OracleLVL+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/support/lotfw_abilities_class_ui.lst",
+    "sha256": "eef7995062c8cb83a69d9c61e77a466beaf245bece77a00525ba279f0a85e3da",
+    "line": 17,
+    "record_key": "Whimsy Mystery ~ Whimsical Prank"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

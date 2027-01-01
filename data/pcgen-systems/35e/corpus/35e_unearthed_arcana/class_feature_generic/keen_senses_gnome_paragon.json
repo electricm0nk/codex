@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Keen Senses ~ Gnome Paragon",
+    "name": "Keen Senses",
+    "description": "A gnome paragon's racial bonus on Listen checks and Craft (alchemy) checks increases to +4.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Keen Senses ~ Gnome Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A gnome paragon's racial bonus on Listen checks and Craft (alchemy) checks increases to +4."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Craft (Alchemy)|4|TYPE=Racial"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.37"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 300,
+    "record_key": "Keen Senses ~ Gnome Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:56:39Z",
+  "data": {
+    "key": "Uncanny Dodge",
+    "name": "Uncanny Dodge",
+    "description": "Dex bonus to AC",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ImprovedUncannyDodge|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "UncannyTraps|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Dex bonus to AC|PREVARGT:UncannyDodge,0"
+      },
+      {
+        "key": "DESC",
+        "value": "Can't be flanked|PREVARGT:ImprovedUncannyDodge,0"
+      },
+      {
+        "key": "DESC",
+        "value": "+%1 against traps|UncannyTraps|PREVARGT:UncannyTraps,0"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Retain Dex To AC ~ Flat-footed"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ImprovedUncannyDodge|max(UncannyDodge-1,0)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UncannyTraps|max(UncannyDodge-2,0)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/rpg_objects/darwins_world/world_rules/wr_abilities_srd.lst",
+    "sha256": "e373cd0b91c239f9fbd09dcacedff8fc7ba82ea2aa83b8a387e44fc502d730f4",
+    "line": 292,
+    "record_key": "Uncanny Dodge"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

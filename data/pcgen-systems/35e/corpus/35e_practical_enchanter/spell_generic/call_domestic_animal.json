@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Call Domestic Animal",
+    "name": "Call Domestic Animal",
+    "description": "Call Domestic Animal gives one personal domesticated pet within ten miles, or one known and named domesticated animal within five miles, or any single domesticated animal within long range (known or not), a strong urge to come to the caster. A save is not allowed unless the caster either means to harm the animal or the animal has good reason to resist - such as if the route is dangerous. This does not necessarily mean that the animal will come however; it will simply feel a strong urge to do so; if it's busy defending it's offspring or some such, it is likely to ignore the call. Of course, if you need to catch a carrier pigeon, or a runaway horse [perhaps one with an unconscious rider], or find the cat with a clue on it's collar, than this is the spell for you.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Enchantment"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Special"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One domesticated animal"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) hours (D)."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Call Domestic Animal gives one personal domesticated pet within ten miles, or one known and named domesticated animal within five miles, or any single domesticated animal within long range (known or not), a strong urge to come to the caster. A save is not allowed unless the caster either means to harm the animal or the animal has good reason to resist - such as if the route is dangerous. This does not necessarily mean that the animal will come however; it will simply feel a strong urge to do so; if it's busy defending it's offspring or some such, it is likely to ignore the call. Of course, if you need to catch a carrier pigeon, or a runaway horse [perhaps one with an unconscious rider], or find the cat with a clue on it's collar, than this is the spell for you."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 625,
+    "record_key": "Call Domestic Animal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

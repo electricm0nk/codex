@@ -1,0 +1,41 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:28Z",
+  "data": {
+    "corpus_key": "Hippocampus ~ Water Dependency",
+    "delivery": "Extraordinary",
+    "description": "A hippocampus can survive out of the water for %1 minutes.  Beyond this limit, a hippocampus runs the risk of suffocation, as if it were drowning.",
+    "description_variables": [
+      "CONSCORE"
+    ],
+    "description_variants": [],
+    "facet": "SpecialQuality",
+    "key": "aquatic_adventures:companion:hippocampus_water_dependency",
+    "name": "Water Dependency",
+    "owners": [
+      "aquatic_adventures:companion:companion_hippocampus_divine"
+    ],
+    "record_type": "ability",
+    "source_page": null,
+    "stat_adjustments": [],
+    "type_segments": [
+      "SpecialQuality",
+      "Extraordinary"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/aquatic_adventures/aqua_abilities_companion.lst",
+    "sha256": "f0780b2643c242449d114f7c444505217472a52e5bd9206db731614d2687dd73",
+    "line": 11,
+    "record_key": "Hippocampus ~ Water Dependency"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

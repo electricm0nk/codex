@@ -1,0 +1,1481 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/ALCHEMY_MANUAL_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AM",
+      "key": "Black Powder",
+      "name": "Black Powder",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Brimstone",
+      "name": "Brimstone",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Cold Iron",
+      "name": "Cold Iron",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_13)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_13)",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "am_equip",
+        13
+      ]
+    },
+    {
+      "book": "AM",
+      "key": "Darkwood",
+      "name": "Darkwood",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dew of Lunary",
+      "name": "Dew of Lunary",
+      "category": "General",
+      "cost_gp": 4.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Ginger Extract",
+      "name": "Ginger Extract",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Gold",
+      "name": "Gold",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Magnesium",
+      "name": "Magnesium",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Mugwort Extract",
+      "name": "Mugwort Extract",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Myrrh",
+      "name": "Myrrh",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_21)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_21)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": [
+        "am_equip",
+        21
+      ]
+    },
+    {
+      "book": "AM",
+      "key": "Phosphorus",
+      "name": "Phosphorus",
+      "category": "General",
+      "cost_gp": 0.2,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Quicksilver",
+      "name": "Quicksilver",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Realgar",
+      "name": "Realgar",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Salt",
+      "name": "Salt",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Saltpeter",
+      "name": "Saltpeter",
+      "category": "General",
+      "cost_gp": 3.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Silver",
+      "name": "Silver",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Spirit of Wine",
+      "name": "Spirit of Wine",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Urea",
+      "name": "Urea",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Brewer's Kit",
+      "name": "Brewer's Kit",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 25.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Brewer's Kit (Masterwork)",
+      "name": "Brewer's Kit (Masterwork)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 75.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Crucible",
+      "name": "Crucible",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 30.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Crucible (Portable)",
+      "name": "Crucible (Portable)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Filter",
+      "name": "Filter",
+      "category": "General",
+      "cost_gp": 0.5,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Oozing Vat (Small)",
+      "name": "Oozing Vat (Small)",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Oozing Vat (Medium)",
+      "name": "Oozing Vat (Medium)",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 20.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Oozing Vat (Large)",
+      "name": "Oozing Vat (Large)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 200.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Oozing Vat (Huge)",
+      "name": "Oozing Vat (Huge)",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 2000.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Oozing Vat (Gargantuan)",
+      "name": "Oozing Vat (Gargantuan)",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 10000.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Retort",
+      "name": "Retort",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Acid Neutralizer",
+      "name": "Acid Neutralizer",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Blood-Boiling Pill",
+      "name": "Blood-Boiling Pill",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Blood-Chilling Pill",
+      "name": "Blood-Chilling Pill",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bloodgorge",
+      "name": "Bloodgorge",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Chameleon Ointment",
+      "name": "Chameleon Ointment",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Essence of Independence",
+      "name": "Essence of Independence",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Eye Drops of the Unseen Master",
+      "name": "Eye Drops of the Unseen Master",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Insight Leaves",
+      "name": "Insight Leaves",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Loyalty Transfusion",
+      "name": "Loyalty Transfusion",
+      "category": "General",
+      "cost_gp": 625.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Semblance Transfusion",
+      "name": "Semblance Transfusion",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Surge Syrup",
+      "name": "Surge Syrup",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tea of Transference",
+      "name": "Tea of Transference",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Vapors of Easy Breath",
+      "name": "Vapors of Easy Breath",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Vivifying Moxibustion Needles",
+      "name": "Vivifying Moxibustion Needles",
+      "category": "General",
+      "cost_gp": 85.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Amp",
+      "name": "Amp",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bunk",
+      "name": "Bunk",
+      "category": "General",
+      "cost_gp": 0.05,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Frightful War Paint",
+      "name": "Frightful War Paint",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Homunculus Clay",
+      "name": "Homunculus Clay",
+      "category": "General",
+      "cost_gp": 2250.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Imposing War Paint",
+      "name": "Imposing War Paint",
+      "category": "General",
+      "cost_gp": 70.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Incense of Divinity",
+      "name": "Incense of Divinity",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Instant Fertilizer",
+      "name": "Instant Fertilizer",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Mimic Fibers",
+      "name": "Mimic Fibers",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison Diffuser",
+      "name": "Poison Diffuser",
+      "category": "General",
+      "cost_gp": 200.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Shaman's Paint",
+      "name": "Shaman's Paint",
+      "category": "General",
+      "cost_gp": 90.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Silence Dust",
+      "name": "Silence Dust",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Spirit of Glass",
+      "name": "Spirit of Glass",
+      "category": "General",
+      "cost_gp": 35.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tunnel Creeper",
+      "name": "Tunnel Creeper",
+      "category": "General",
+      "cost_gp": 280.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Vector Ink",
+      "name": "Vector Ink",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_89)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_89)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": [
+        "am_equip",
+        89
+      ]
+    },
+    {
+      "book": "AM",
+      "key": "Blanch Bomb (Adamantine)",
+      "name": "Blanch Bomb (Adamantine)",
+      "category": "General",
+      "cost_gp": 250.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Blanch Bomb (Cold Iron)",
+      "name": "Blanch Bomb (Cold Iron)",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Blanch Bomb (Silver)",
+      "name": "Blanch Bomb (Silver)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bleeding Arrow",
+      "name": "Bleeding Arrow",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bleeding Bolt",
+      "name": "Bleeding Bolt",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bleeding Dart",
+      "name": "Bleeding Dart",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bleeding Shuriken",
+      "name": "Bleeding Shuriken",
+      "category": "General",
+      "cost_gp": 160.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Bloating Solution",
+      "name": "Bloating Solution",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Congealer Spray",
+      "name": "Congealer Spray",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dancing Peonies (Firework)",
+      "name": "Dancing Peonies (Firework)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Desiccating Lubricant",
+      "name": "Desiccating Lubricant",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Durable Arrow",
+      "name": "Durable Arrow",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Durable Bolt",
+      "name": "Durable Bolt",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Durable Dart",
+      "name": "Durable Dart",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Durable Shuriken",
+      "name": "Durable Shuriken",
+      "category": "General",
+      "cost_gp": 1.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dye Arrow",
+      "name": "Dye Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dye Bolt",
+      "name": "Dye Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dye Dart",
+      "name": "Dye Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Dye Shuriken",
+      "name": "Dye Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Firecracker",
+      "name": "Firecracker",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Firecracker (Spirit)",
+      "name": "Firecracker (Spirit)",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Jumping Jenny (Firework)",
+      "name": "Jumping Jenny (Firework)",
+      "category": "General",
+      "cost_gp": 15.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Lodestone Arrow",
+      "name": "Lodestone Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Lodestone Bolt",
+      "name": "Lodestone Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Lodestone Dart",
+      "name": "Lodestone Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Lodestone Shuriken",
+      "name": "Lodestone Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_116)",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": [
+        "am_equip",
+        116
+      ]
+    },
+    {
+      "book": "AM",
+      "key": "Pheromone Arrow",
+      "name": "Pheromone Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Pheromone Bolt",
+      "name": "Pheromone Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Pheromone Dart",
+      "name": "Pheromone Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Pheromone Shuriken",
+      "name": "Pheromone Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Raining Arrow",
+      "name": "Raining Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Raining Bolt",
+      "name": "Raining Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Raining Dart",
+      "name": "Raining Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Raining Shuriken",
+      "name": "Raining Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Shriek Bomb",
+      "name": "Shriek Bomb",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Skydragon Firework",
+      "name": "Skydragon Firework",
+      "category": "General",
+      "cost_gp": 300.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Slime Grenade",
+      "name": "Slime Grenade",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Slow Burn Arrow",
+      "name": "Slow Burn Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Slow Burn Bolt",
+      "name": "Slow Burn Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Slow Burn Dart",
+      "name": "Slow Burn Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Slow Burn Shuriken",
+      "name": "Slow Burn Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Sparking Pinwheel (Firework)",
+      "name": "Sparking Pinwheel (Firework)",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Splintercloud Arrow",
+      "name": "Splintercloud Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Splintercloud Bolt",
+      "name": "Splintercloud Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Splintercloud Dart",
+      "name": "Splintercloud Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Splintercloud Shuriken",
+      "name": "Splintercloud Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Stormstone",
+      "name": "Stormstone",
+      "category": "General",
+      "cost_gp": 150.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Suffocating Powder",
+      "name": "Suffocating Powder",
+      "category": "General",
+      "cost_gp": 45.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tangleshot Arrow",
+      "name": "Tangleshot Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tangleshot Bolt",
+      "name": "Tangleshot Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tangleshot Dart",
+      "name": "Tangleshot Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Tangleshot Shuriken",
+      "name": "Tangleshot Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Trip Arrow",
+      "name": "Trip Arrow",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Trip Bolt",
+      "name": "Trip Bolt",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Trip Dart",
+      "name": "Trip Dart",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Trip Shuriken",
+      "name": "Trip Shuriken",
+      "category": "General",
+      "cost_gp": 60.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Boulderhead Bock",
+      "name": "Boulderhead Bock",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Drug (Angel's Trumpet)",
+      "name": "Drug (Angel's Trumpet)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": "Ingested; Addiction minor, Fortitude DC 18; Effect 1 hr; +2 Initiative, +4 Bluff and Diplomacy, +4 on saves vs. temporary fear or compulsion effects; Effect 1d4 days; Light blindness; 1d4 Con and 1d4 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Drug (Black Pesh)",
+      "name": "Drug (Black Pesh)",
+      "category": "General",
+      "cost_gp": 100.0,
+      "weight_lbs": null,
+      "description": "Ingested or inhaled; Addiction minor, Fortitude DC 22; Effect 1 hr; +1d4 Str and Con, -2 saves vs. illusions and mind-affecting effects, may attempt full-round Str checks; 1d4 Con damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Drug (Golden Pesh)",
+      "name": "Drug (Golden Pesh)",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": null,
+      "description": "Ingested or inhaled; Addiction major, Fortitude DC 18; +1d2 Str, -2 saves vs. illusions and mind-affecting effects, +2 on saves vs other drugs, reduces penalties of other drugs; 1 Con and 1 Wis damage",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Icecap Ale",
+      "name": "Icecap Ale",
+      "category": "General",
+      "cost_gp": 40.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Longbeard Lambic",
+      "name": "Longbeard Lambic",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Wyrm's Breath Bitter",
+      "name": "Wyrm's Breath Bitter",
+      "category": "General",
+      "cost_gp": 30.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Hookah",
+      "name": "Hookah",
+      "category": "General",
+      "cost_gp": 400.0,
+      "weight_lbs": 10.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Hookah (Premium)",
+      "name": "Hookah (Premium)",
+      "category": "General",
+      "cost_gp": 1000.0,
+      "weight_lbs": 15.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Hookah (Traveler's)",
+      "name": "Hookah (Traveler's)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Pain Wheel",
+      "name": "Pain Wheel",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison Belcher",
+      "name": "Poison Belcher",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Purity Test",
+      "name": "Purity Test",
+      "category": "General",
+      "cost_gp": 10.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Fungal Eyes",
+      "name": "Fungal Eyes",
+      "category": "General",
+      "cost_gp": 18000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Reaching Vines",
+      "name": "Reaching Vines",
+      "category": "General",
+      "cost_gp": 4000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Focusing Flask",
+      "name": "Focusing Flask",
+      "category": "General",
+      "cost_gp": 700.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Retort of Control",
+      "name": "Retort of Control",
+      "category": "General",
+      "cost_gp": 13000.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Vial of Efficacious Medicine",
+      "name": "Vial of Efficacious Medicine",
+      "category": "General",
+      "cost_gp": 700.0,
+      "weight_lbs": null,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Winged Bottle",
+      "name": "Winged Bottle",
+      "category": "General",
+      "cost_gp": 1620.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Alchemical Isolation)",
+      "name": "Poison (Alchemical Isolation)",
+      "category": "General",
+      "cost_gp": 175.0,
+      "weight_lbs": 1.0,
+      "description": "Inhaled; Fort DC 13; Freq 1 min (2); Effect Deafened 10 min/Blinded for 10 min; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Confabulation Powder)",
+      "name": "Poison (Confabulation Powder)",
+      "category": "General",
+      "cost_gp": 80.0,
+      "weight_lbs": 1.0,
+      "description": "Inhaled; Fort DC 18; Freq 1 min (2); Effect Staggered 1 min/Become highly suggestible; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_193)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_193)",
+      "category": "General",
+      "cost_gp": 350.0,
+      "weight_lbs": null,
+      "description": "Contact; Fort DC 16; Onset 1 min; Freq 1 min (6); Effect 1 Dex drain and nauseated 1 min/1d2 Dex drain and sickened 1 min; Cure 1 save",
+      "name_pi_citation": [
+        "am_equip",
+        193
+      ]
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Flaming Doom)",
+      "name": "Poison (Flaming Doom)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 18; Freq 1 rd (6); Effect 1d6 fire dmg, may catch fire; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Fury Gas)",
+      "name": "Poison (Fury Gas)",
+      "category": "General",
+      "cost_gp": 900.0,
+      "weight_lbs": 0.5,
+      "description": "Inhaled; Fort DC 16; Freq 1 min (4); Effect Non-ors blinded, Orcs rage, attacking nearst creature; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Liquid Persuation)",
+      "name": "Poison (Liquid Persuation)",
+      "category": "General",
+      "cost_gp": 120.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 11; Onset 10 min; Freq 1 min (5); Effect 1 Wis dmg and attitude shifts are more pronounced; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Smell of Fear)",
+      "name": "Poison (Smell of Fear)",
+      "category": "General",
+      "cost_gp": 600.0,
+      "weight_lbs": 0.5,
+      "description": "Inhaled; Fort DC 17; Freq 1 min (6); Effect 1d2 Wis dmg, becomes frightened if would normally be shaken; Cure 2 saves",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Poison (Vampire's Kiss)",
+      "name": "Poison (Vampire's Kiss)",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": "Injury; Fort DC 15; Freq 1 rnd (2); Effect 1d2 Con dmg/Bleed dmg increases; Cure 1 save",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AM",
+      "key": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_199)",
+      "name": "Codex-Named Unit (equipment_alchemy_manual_am_equip_lst_199)",
+      "category": "General",
+      "cost_gp": 800.0,
+      "weight_lbs": null,
+      "description": "Ingested; Fort DC 18; Freq 1 hr (8); Effect Lose all memories from last hour and next 8; Cure 2 saves",
+      "name_pi_citation": [
+        "am_equip",
+        199
+      ]
+    }
+  ]
+}

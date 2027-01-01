@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Warpriest Archetype ~ Shieldbearer",
+    "name": "Shieldbearer",
+    "class": "Warpriest Archetype",
+    "description": "Shieldbearers are divine warriors who stand on the front lines of battle, shoulder to shoulder with the soldiers of their people.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Warpriest Archetype ~ Shieldbearer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.WarpriestArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Warpriest=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Warpriest Archetype ~ Shieldbearer],[!PREFACT:1,ABILITIES,Warpriest_Archetype_FocusWeapon=True,Warpriest_Archetype_SacredWeapon=True,Warpriest_Archetype_SacredArmor=True,Warpriest_Archetype_ChannelEnergy=True]"
+      },
+      {
+        "key": "DESC",
+        "value": "Shieldbearers are divine warriors who stand on the front lines of battle, shoulder to shoulder with the soldiers of their people."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shieldbearer ~ Shield Adept|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shieldbearer ~ Sacred Weapon|PRECLASS:1,Warpriest=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shieldbearer ~ Sacred Shield|PRECLASS:1,Warpriest=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Shieldbearer ~ Channel Energy|PRECLASS:1,Warpriest=4"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_FocusWeapon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_SacredWeapon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_SacredArmor|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_Archetype_ChannelEnergy|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_FocusWeapon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_SacredWeapon|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Warpriest_CF_SacredArmor|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 79,
+    "record_key": "Warpriest Archetype ~ Shieldbearer"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

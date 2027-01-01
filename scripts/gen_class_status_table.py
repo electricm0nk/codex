@@ -2,7 +2,7 @@
 """Generate `docs/architecture/status.md`'s class-coverage table from the
 `class_census` bin's own measured JSON.
 
-SD-36 Epic F (`docs/release/SD-36-consolidation/epic-f-class-completion.md`
+SD-36 Epic F (`docs/stc/stc-36-consolidation/epic-f-class-completion.md`
 §2), batch F0, step F0e. F0a-d built the permanent census instrument
 (`src/rules_core/class_census.rs`, `src/bin/class_census.rs`) and the
 `class-census` verify stage; the "Class/level compute coverage —
@@ -259,8 +259,8 @@ def render_block(doc):
         "`scripts/verify.sh`'s `class-census` stage). Where this generated table "
         "disagrees with an earlier hand-written version of this section, the "
         "census wins — see the F0e commit body "
-        "(`feat(sd36,epic-f0e): status.md class table generated from the census; "
-        "F0 closed`) for what changed and why.",
+        "(subject `status.md class table generated from the census; F0 closed`) "
+        "for what changed and why.",
         "",
         "**Headline numbers** (each states its own denominator and the exact "
         f"census JSON field it is read from; re-derive with {RE_DERIVE_CMD}, "

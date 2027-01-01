@@ -1,0 +1,234 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Black Hussar",
+    "name": "Black Hussar",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "10"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 40,
+        "head": "CLASS:Black Hussar",
+        "raw_tokens": [
+          {
+            "key": "PRESKILL",
+            "value": "1,Ride=8"
+          },
+          {
+            "key": "PRESTAT",
+            "value": "1,CHA=13"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "Must be Nobility"
+          }
+        ]
+      },
+      {
+        "line": 42,
+        "head": "CLASS:Black Hussar",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Animal Empathy|Balance|Handle Animal|Intimidate|Ride|Spot|Intuit Direction"
+          }
+        ]
+      },
+      {
+        "line": 43,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|All Martial Weapon Proficiencies"
+          },
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 44,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)|Armor Proficiency (Medium)"
+          }
+        ]
+      },
+      {
+        "line": 45,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Shield Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Ride-By Attack|PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Mounted Combat],[PRESKILL:1,Ride=1]"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Courser's Fury"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HussarCoursersFury|1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Spirited Charge|PREMULT:2,[PREABILITY:2,CATEGORY=FEAT,Mounted Combat,Ride-By Attack],[PRESKILL:1,Ride=1]"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Summon Mount"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Trample|PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Mounted Combat],[PRESKILL:1,Ride=1]"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HussarCoursersFury|1"
+          }
+        ]
+      },
+      {
+        "line": 54,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Behead|PREMULT:3,[PRETOTALAB:4],[PREABILITY:1,CATEGORY=FEAT,Power Attack],[PREABILITY:1,CATEGORY=FEAT,Weapon Focus (TYPE.Slashing)]"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Equine Speed"
+          }
+        ]
+      },
+      {
+        "line": 56,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Graceful Fall"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|HussarCoursersFury|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_classes.lst",
+    "sha256": "d2f9d856c8b60398fbe57782392d46b2c3604202c10c13fbcd40aa48fb3b9de0",
+    "line": 38,
+    "record_key": "Black Hussar"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

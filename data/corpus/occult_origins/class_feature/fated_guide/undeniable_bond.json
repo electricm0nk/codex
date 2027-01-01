@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Fated Guide ~ Undeniable Bond",
+    "name": "Undeniable Bond",
+    "class": "Fated Guide",
+    "description": "The fated guide's phantom gains an additional +4 bonus on saving throws against banishment, dismissal, or other similar effects, for a total of +8.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fated Guide ~ Undeniable Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Spiritualist Class Features.FatedGuideClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "The fated guide's phantom gains an additional +4 bonus on saving throws against banishment, dismissal, or other similar effects, for a total of +8."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 211,
+    "record_key": "Fated Guide ~ Undeniable Bond"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

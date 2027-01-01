@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Viking ~ Fearsome",
+    "name": "Fearsome",
+    "class": "Fighter",
+    "description": "A viking can make an Intimidate check to demoralize an opponent as a",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Viking ~ Fearsome"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FighterClassFeatures.ArchetypeAbility.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A viking can make an Intimidate check to demoralize an opponent as a"
+      },
+      {
+        "key": "DESC",
+        "value": "move action.|PREVARLT:FighterLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "swift action.|PREVARGTEQ:FighterLVL,10|PREVARLT:FighterLVL,18"
+      },
+      {
+        "key": "DESC",
+        "value": "free action once per round.|PREVARGTEQ:FighterLVL,18"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 35,
+    "record_key": "Viking ~ Fearsome"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

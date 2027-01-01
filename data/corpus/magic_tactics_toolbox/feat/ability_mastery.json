@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Ability Mastery",
+    "category": "Item Mastery",
+    "name": "Ability Mastery",
+    "description": "You can augment your inherent abilities with transmutation magic items. Once per day, you can focus your thoughts for 10 minutes on a suit of magic armor or a wondrous item that has a transmutation spell of 2nd level or higher listed in its construction requirements and that occupies a slot on your body. At the end of the meditation, you gain a +2 enhancement bonus to one ability score of your choice. This benefit lasts for 24 hours. You must wear the item in order to gain this benefit; if the item is removed before this feat's benefit ends, the benefit is immediately lost and cannot be regained until 24 hours have passed since the feat's last activation. You can gain only one benefit from this feat at a time.",
+    "prerequisites": [
+      "PRESKILL:1,Use Magic Device=3",
+      "PRECHECKBASE:1,Fortitude=4"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/magtt_feats.lst",
+    "sha256": "f67788b5f4340cc66bd71a7f097386a4fd9dc96caf80741690918a5d05c6db7a",
+    "line": 10,
+    "record_key": "Ability Mastery"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

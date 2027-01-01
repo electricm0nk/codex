@@ -10,7 +10,7 @@
     "raw_tokens": [
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_350)"
       },
       {
         "key": "NAMEISPI",
@@ -34,11 +34,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "FEAT|AUTOMATIC|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_350)|PREABILITY:1,CATEGORY=FEAT,Spell Focus"
       },
       {
         "key": "BONUS",
-        "value": "[redacted PI]"
+        "value": "ABILITYPOOL|Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_350) Codex-Named Unit (class_feature_inner_sea_magic_ism_abilities_class_lst_350) Choice|1|!PREABILITY:1,CATEGORY=FEAT,Spell Focus"
       },
       {
         "key": "SOURCEPAGE",

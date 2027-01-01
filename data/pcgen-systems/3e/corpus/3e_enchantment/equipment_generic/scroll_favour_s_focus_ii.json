@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:57Z",
+  "data": {
+    "key": "Scroll (Favour's Focus II)",
+    "name": "Scroll (Favour's Focus II)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Scroll of [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Magic.Scroll.Consumable.Arcane"
+      },
+      {
+        "key": "COST",
+        "value": "150"
+      },
+      {
+        "key": "WT",
+        "value": "0.01"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.32"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/encyclopaedia_arcane/enchantment/enchantment_equip_potionsscrolls.lst",
+    "sha256": "b455685e2ff5369be540ec73af3fd7d46a6833432cdd54e0d6d9aec934a22afc",
+    "line": 37,
+    "record_key": "Scroll (Favour's Focus II)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

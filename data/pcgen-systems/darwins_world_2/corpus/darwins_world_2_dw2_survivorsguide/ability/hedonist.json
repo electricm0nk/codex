@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T19:23:01Z",
+  "data": {
+    "key": "Hedonist",
+    "name": "Hedonist",
+    "description": "Hedonist background characters come from a community that never realized there was a Fall at all! Such communities were completely sheltered from the outside world, often in fully automated and enclosed dome cities or similar structures. They have continued to exist as they always have, in hedonistic simplicity and blissful ignorance. Such communities typically know how to use advanced machines and electronics but have no idea how to repair them. Since they have been kept in relative security for such a long time, they no longer understand how to fight, wage war, or even survive on their own.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Background"
+      },
+      {
+        "key": "TYPE",
+        "value": "Background"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Hedonist background characters come from a community that never realized there was a Fall at all! Such communities were completely sheltered from the outside world, often in fully automated and enclosed dome cities or similar structures. They have continued to exist as they always have, in hedonistic simplicity and blissful ignorance. Such communities typically know how to use advanced machines and electronics but have no idea how to repair them. Since they have been kept in relative security for such a long time, they no longer understand how to fight, wage war, or even survive on their own."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Background (Hedonist)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "darwins_world_2/rpg_objects/darwins_world_2/survivors_guide/dw2sg_abilities_race.lst",
+    "sha256": "77bfc16bf65e67f33b50c7fed8d7613866864d32c4f5049e14313739984b328b",
+    "line": 15,
+    "record_key": "Hedonist"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

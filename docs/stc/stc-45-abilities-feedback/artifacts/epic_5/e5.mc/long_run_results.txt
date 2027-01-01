@@ -1,0 +1,3 @@
+full gate: bash scripts/verify.sh -j 6 --show-actuals at 3daadb369e (plus one row of scripts/slow-tier.tsv, added after stage slow-list-check and before stage slow)
+start 1796393538  end 1796404774  seconds 11236
+result: 49 of 51 stages PASS; FAIL slow-list-check (fixed by the row; re-run alone: PASS), slow (desktop 271 of 272)

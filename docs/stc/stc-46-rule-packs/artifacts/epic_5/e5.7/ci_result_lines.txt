@@ -1,0 +1,92 @@
+run 47944925437 (workflow 'Pack key and pull tests', push, tranche-46 @634157bc06), conclusion success
+earlier run 47941313095 @84de5dc8e2: ubuntu success, macos success, windows failure (E0433 in tests/packaged_resources.rs, see E5.11)
+== job 147067832652
+Pack tests (ubuntu-latest): cargo test --locked --bin codex-desktop packs::
+Pack tests (ubuntu-latest): test packs::character::tests::a_character_of_a_pack_that_is_gone_is_refused_with_the_reason ... ok
+Pack tests (ubuntu-latest): test packs::character::tests::pack_character_saves_and_loads_with_its_pack_and_rows ... ok
+Pack tests (ubuntu-latest): test packs::character::tests::pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::network_down_keeps_the_last_pack ... ok
+Pack tests (ubuntu-latest): test packs::character::tests::step_answers_the_pack_does_not_allow_are_refused ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::real_pull_of_a_private_pack_repo ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::new_version_is_downloaded_checked_and_stored ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::refused_key_keeps_the_last_pack ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::newer_pack_that_fails_the_checker_keeps_the_last_pack ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::release_with_no_pack_asset_keeps_the_last_pack ... ok
+Pack tests (ubuntu-latest): test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+Pack tests (ubuntu-latest): test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::release_with_two_pack_assets_keeps_the_last_pack ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::bad_pack_is_not_stored_and_returns_every_error ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::load_refuses_a_name_that_is_not_a_pack_id ... ok
+Pack tests (ubuntu-latest): test packs::key::tests::save_pack_key_answers_within_five_seconds_on_a_host_with_no_key_service ... ok
+Pack tests (ubuntu-latest): test packs::github::tests::same_version_is_not_downloaded_again ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::removed_pack_leaves_the_store_and_the_list ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::source_record_written_before_pull_errors_still_loads ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::newer_pack_replaces_the_stored_one ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::stored_bad_pack_lists_with_its_errors_and_is_not_offered ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::unreadable_stored_pack_lists_with_its_errors ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::pack_whose_source_record_is_lost_or_broken_is_still_listed_and_offered ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::uploaded_bad_file_stores_nothing_and_returns_every_error ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::stored_good_pack_lists_and_is_offered ... ok
+Pack tests (ubuntu-latest): test packs::store::tests::uploaded_example_pack_is_stored_and_offered ... ok
+Pack tests (ubuntu-latest): test packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character ... ok
+Pack tests (ubuntu-latest): test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 18.17s
+== job 147067832673
+Pack tests (macos-latest): cargo test --locked --bin codex-desktop packs::
+Pack tests (macos-latest): test packs::character::tests::a_character_of_a_pack_that_is_gone_is_refused_with_the_reason ... ok
+Pack tests (macos-latest): test packs::character::tests::pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row ... ok
+Pack tests (macos-latest): test packs::character::tests::pack_character_saves_and_loads_with_its_pack_and_rows ... ok
+Pack tests (macos-latest): test packs::github::tests::network_down_keeps_the_last_pack ... ok
+Pack tests (macos-latest): test packs::character::tests::step_answers_the_pack_does_not_allow_are_refused ... ok
+Pack tests (macos-latest): test packs::github::tests::new_version_is_downloaded_checked_and_stored ... ok
+Pack tests (macos-latest): test packs::github::tests::real_pull_of_a_private_pack_repo ... ok
+Pack tests (macos-latest): test packs::github::tests::newer_pack_that_fails_the_checker_keeps_the_last_pack ... ok
+Pack tests (macos-latest): test packs::github::tests::refused_key_keeps_the_last_pack ... ok
+Pack tests (macos-latest): test packs::github::tests::release_with_no_pack_asset_keeps_the_last_pack ... ok
+Pack tests (macos-latest): test packs::github::tests::release_with_two_pack_assets_keeps_the_last_pack ... ok
+Pack tests (macos-latest): test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+Pack tests (macos-latest): test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+Pack tests (macos-latest): test packs::github::tests::same_version_is_not_downloaded_again ... ok
+Pack tests (macos-latest): test packs::store::tests::bad_pack_is_not_stored_and_returns_every_error ... ok
+Pack tests (macos-latest): test packs::store::tests::load_refuses_a_name_that_is_not_a_pack_id ... ok
+Pack tests (macos-latest): test packs::store::tests::newer_pack_replaces_the_stored_one ... ok
+Pack tests (macos-latest): test packs::key::tests::save_pack_key_answers_within_five_seconds_on_a_host_with_no_key_service ... ok
+Pack tests (macos-latest): test packs::store::tests::removed_pack_leaves_the_store_and_the_list ... ok
+Pack tests (macos-latest): test packs::store::tests::source_record_written_before_pull_errors_still_loads ... ok
+Pack tests (macos-latest): test packs::store::tests::pack_whose_source_record_is_lost_or_broken_is_still_listed_and_offered ... ok
+Pack tests (macos-latest): test packs::store::tests::stored_good_pack_lists_and_is_offered ... ok
+Pack tests (macos-latest): test packs::store::tests::stored_bad_pack_lists_with_its_errors_and_is_not_offered ... ok
+Pack tests (macos-latest): test packs::store::tests::unreadable_stored_pack_lists_with_its_errors ... ok
+Pack tests (macos-latest): test packs::store::tests::uploaded_bad_file_stores_nothing_and_returns_every_error ... ok
+Pack tests (macos-latest): test packs::store::tests::uploaded_example_pack_is_stored_and_offered ... ok
+Pack tests (macos-latest): test packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character ... ok
+Pack tests (macos-latest): test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 34.45s
+== job 147067832246
+Pack tests (windows-latest): cargo test --locked --bin codex-desktop packs::
+Pack tests (windows-latest): test packs::character::tests::a_character_of_a_pack_that_is_gone_is_refused_with_the_reason ... ok
+Pack tests (windows-latest): test packs::character::tests::pack_character_saves_and_loads_with_its_pack_and_rows ... ok
+Pack tests (windows-latest): test packs::character::tests::pack_character_loads_after_its_pack_drops_a_record_with_a_warning_row ... ok
+Pack tests (windows-latest): test packs::character::tests::step_answers_the_pack_does_not_allow_are_refused ... ok
+Pack tests (windows-latest): test packs::github::tests::new_version_is_downloaded_checked_and_stored ... ok
+Pack tests (windows-latest): test packs::github::tests::real_pull_of_a_private_pack_repo ... ok
+Pack tests (windows-latest): test packs::github::tests::refused_key_keeps_the_last_pack ... ok
+Pack tests (windows-latest): test packs::github::tests::newer_pack_that_fails_the_checker_keeps_the_last_pack ... ok
+Pack tests (windows-latest): test packs::github::tests::release_with_no_pack_asset_keeps_the_last_pack ... ok
+Pack tests (windows-latest): test packs::github::tests::release_with_two_pack_assets_keeps_the_last_pack ... ok
+Pack tests (windows-latest): test packs::github::tests::same_version_is_not_downloaded_again ... ok
+Pack tests (windows-latest): test packs::key::tests::key_is_stored_read_and_deleted_in_the_system_key_store ... ok
+Pack tests (windows-latest): test packs::key::tests::save_pack_key_answers_within_five_seconds_on_a_host_with_no_key_service ... ok
+Pack tests (windows-latest): test packs::store::tests::bad_pack_is_not_stored_and_returns_every_error ... ok
+Pack tests (windows-latest): test packs::store::tests::load_refuses_a_name_that_is_not_a_pack_id ... ok
+Pack tests (windows-latest): test packs::store::tests::newer_pack_replaces_the_stored_one ... ok
+Pack tests (windows-latest): test packs::store::tests::pack_whose_source_record_is_lost_or_broken_is_still_listed_and_offered ... ok
+Pack tests (windows-latest): test packs::store::tests::removed_pack_leaves_the_store_and_the_list ... ok
+Pack tests (windows-latest): test packs::store::tests::source_record_written_before_pull_errors_still_loads ... ok
+Pack tests (windows-latest): test packs::store::tests::stored_bad_pack_lists_with_its_errors_and_is_not_offered ... ok
+Pack tests (windows-latest): test packs::store::tests::stored_good_pack_lists_and_is_offered ... ok
+Pack tests (windows-latest): test packs::store::tests::unreadable_stored_pack_lists_with_its_errors ... ok
+Pack tests (windows-latest): test packs::store::tests::uploaded_bad_file_stores_nothing_and_returns_every_error ... ok
+Pack tests (windows-latest): test packs::store::tests::uploaded_example_pack_is_stored_and_offered ... ok
+Pack tests (windows-latest): test packs::github::tests::network_down_keeps_the_last_pack ... ok
+Pack tests (windows-latest): test packs::key::tests::failed_pull_puts_the_key_in_no_log_line_and_no_error_text ... ok
+Pack tests (windows-latest): test packs::character::tests::old_saves_of_every_existing_system_still_load_beside_a_pack_character ... ok
+Pack tests (windows-latest): test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 1565 filtered out; finished in 19.59s

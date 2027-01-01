@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ Healing Hand",
+    "name": "Martial Arts Occult / Healing Hand",
+    "description": "(-3 Con) Your touch does any one of the following: (1) Cures 3d6 damage. (2) Cures 2 points of temporary attribute damage. (3) Provides a +8 bonus on a save versus a disease or toxin. The target gets an additional save if you use this.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ Healing Hand"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_4b"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.OccultMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.OccultMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,11"
+      },
+      {
+        "key": "DESC",
+        "value": "(-3 Con) Your touch does any one of the following: (1) Cures 3d6 damage. (2) Cures 2 points of temporary attribute damage. (3) Provides a +8 bonus on a save versus a disease or toxin. The target gets an additional save if you use this."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 313,
+    "record_key": "Martial Arts Skill ~ Healing Hand"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

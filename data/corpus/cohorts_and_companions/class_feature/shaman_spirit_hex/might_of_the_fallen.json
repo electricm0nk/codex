@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shaman Spirit Hex ~ Might of the Fallen",
+    "name": "Might of the Fallen",
+    "class": "Shaman Spirit Hex",
+    "description": "The shaman can call upon the ancestral heroes of her family to bolster ailing allies. As a standard action, the shaman can cure 1|!PRECLASS:1,Shaman=7 1d4|PRECLASS:1,Shaman=7 point of temporary ability damage affecting the creature touched. Once a creature has been the target of this hex, it cannot be the target of this hex again for 24 hours.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shaman Spirit Hex ~ Might of the Fallen"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShamanSpiritHex.ShamanAncestorsHex.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Witch Hex ~ Might of the Fallen"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "The shaman can call upon the ancestral heroes of her family to bolster ailing allies. As a standard action, the shaman can cure"
+      },
+      {
+        "key": "DESC",
+        "value": "1|!PRECLASS:1,Shaman=7"
+      },
+      {
+        "key": "DESC",
+        "value": "1d4|PRECLASS:1,Shaman=7"
+      },
+      {
+        "key": "DESC",
+        "value": "point of temporary ability damage affecting the creature touched. Once a creature has been the target of this hex, it cannot be the target of this hex again for 24 hours."
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ShamanAncestorsSpirit,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/cohorts_and_companions/cac_abilities_class.lst",
+    "sha256": "f111ca0b7a9ba2483010743dd96db4dfa75b79d81fac760d54373ec7240fc664",
+    "line": 109,
+    "record_key": "Shaman Spirit Hex ~ Might of the Fallen"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

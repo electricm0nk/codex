@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:38:58Z",
+  "data": {
+    "key": "Cloak Trick ~ Suerte de Capote",
+    "name": "Suerte de Capote",
+    "description": "While using the Dueling Cape feat to wield a cloak or similar object as a buckler, you gain a +2 bonus on Bluff checks to feint in combat. This bonus increases by 1 for every 5 ranks in Sleight of Hand that you possess. Additionally, you can release your cape as a free action whenever you successfully feint an opponent with a melee attack to entangle it, as detailed in the Dueling Cape feat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Cloak Trick ~ Suerte de Capote"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "While using the Dueling Cape feat to wield a cloak or similar object as a buckler, you gain a +2 bonus on Bluff checks to feint in combat. This bonus increases by 1 for every 5 ranks in Sleight of Hand that you possess. Additionally, you can release your cape as a free action whenever you successfully feint an opponent with a melee attack to entangle it, as detailed in the Dueling Cape feat."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "18"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_abilities.lst",
+    "sha256": "715bba890b379fc6ed46fb46d333a524c26fd694dd1c8295cbcc5f6ef7f408ed",
+    "line": 27,
+    "record_key": "Cloak Trick ~ Suerte de Capote"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

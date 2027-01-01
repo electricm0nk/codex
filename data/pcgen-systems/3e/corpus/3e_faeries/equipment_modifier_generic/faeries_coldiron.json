@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FAERIES_COLDIRON",
+    "name": "Cold Iron",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "FAERIES_COLDIRON"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon"
+      },
+      {
+        "key": "PLUS",
+        "value": "2"
+      },
+      {
+        "key": "SPROP",
+        "value": "deals an additional 2 extra die of damage to fey."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_equipmods.lst",
+    "sha256": "4bc80f5915697e4fa56072fb866f1975453eb5e70af00c72f11b67e8bbfd9886",
+    "line": 27,
+    "record_key": "FAERIES_COLDIRON"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

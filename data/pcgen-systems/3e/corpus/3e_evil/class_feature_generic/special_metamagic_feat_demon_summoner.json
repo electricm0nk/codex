@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:59Z",
+  "data": {
+    "key": "Special Metamagic feat ~ Demon Summoner",
+    "name": "Special Metamagic feat",
+    "description": "x%1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Special Metamagic feat ~ Demon Summoner"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpecialMeta|0"
+      },
+      {
+        "key": "DESC",
+        "value": " x%1|SpecialMeta"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMeta|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/evil/evil_abilities_class.lst",
+    "sha256": "e5b7427ed990a0afe5b142224959843c90a776ac04456c2d5dee50ab91b4f1e7",
+    "line": 8,
+    "record_key": "Special Metamagic feat ~ Demon Summoner"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

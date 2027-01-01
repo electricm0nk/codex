@@ -1,0 +1,43 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/CURSE_OF_THE_CRIMSON_THRONE_AP9_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AP9",
+      "key": "Bichhwa",
+      "name": "Bichhwa",
+      "category": "ArmsArmor",
+      "cost_gp": 5.0,
+      "weight_lbs": 2.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP9",
+      "key": "Pata",
+      "name": "Pata",
+      "category": "ArmsArmor",
+      "cost_gp": 14.0,
+      "weight_lbs": 3.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AP9",
+      "key": "Third Eye",
+      "name": "Third Eye",
+      "category": "MagicItems",
+      "cost_gp": 20000.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    }
+  ]
+}

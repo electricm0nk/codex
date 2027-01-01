@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:24:53Z",
+  "data": {
+    "key": "Chaos Casting Focus",
+    "name": "Chaos Casting Focus",
+    "description": "You have disciplined yourself to the demands of choas.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Chaos"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "ChaosCasting,2"
+      },
+      {
+        "key": "DESC",
+        "value": "You have disciplined yourself to the demands of choas."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ChaosCasting|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/encyclopaedia_arcane/chaos_magic/chaosmagic_feats.lst",
+    "sha256": "3d873b36ab8d76db7b31ed1ede7a89a2efb4db053724008f1728b2db24af1456",
+    "line": 6,
+    "record_key": "Chaos Casting Focus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

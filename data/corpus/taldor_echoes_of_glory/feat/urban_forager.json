@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Urban Forager",
+    "category": "General",
+    "name": "Urban Forager",
+    "description": "You are skilled at keeping yourself and others safe in the alleys, sewers, and underbellies of cities. You may use the Survival skill to forage and track in urban locations using the table above.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Track",
+      "PRESKILL:2,Knowledge (local)=4,Survival=4",
+      "PRETEXT:Prerequisites: Knowledge (local) 4 ranks, Survival 4 ranks, Track"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/taldor_echoes_of_glory/teog_feats.lst",
+    "sha256": "c47ecbf70fe1c10eb12e380a090bd1ded50741c183312318c850f02309403c3e",
+    "line": 13,
+    "record_key": "Urban Forager"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

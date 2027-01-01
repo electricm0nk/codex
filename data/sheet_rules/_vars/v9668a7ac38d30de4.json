@@ -1,0 +1,1 @@
+{"var":"v9668a7ac38d30de4","label":"Kobold Faith Domain","declared_by":["kobolds_of_golarion:trait:trait_kobold_faith"],"contributions":[{"rule_id":"kobolds_of_golarion:trait:trait_kobold_faith","expr":{"Const":1},"when":"Always"}],"provenance":{}}

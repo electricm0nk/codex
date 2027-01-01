@@ -1,0 +1,418 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Blessed",
+    "name": "Blessed",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "20"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|1+floor(classlevel(\"APPLIEDAS=NONEPIC\")/5)+floor((classlevel(\"APPLIEDAS=NONEPIC\")+3)/5)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|Bls"
+      },
+      {
+        "key": "FACT",
+        "value": "SpellType|Divine"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 53,
+        "head": "CLASS:Blessed",
+        "raw_tokens": [
+          {
+            "key": "PREALIGN",
+            "value": "LG,LN,NG,TN,CG,CN"
+          }
+        ]
+      },
+      {
+        "line": 55,
+        "head": "CLASS:Blessed",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "4"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Concentration|TYPE=Craft|Diplomacy|Faith|Heal|Intimidate|Knowledge (Local)|Knowledge (Occult)|Knowledge (Religion)|Perform|TYPE=Profession|Sense Motive|TYPE=Language|Tale Tellin'"
+          }
+        ]
+      },
+      {
+        "line": 57,
+        "head": "CLASS:Blessed",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "BONUSSPELLSTAT",
+            "value": "NONE"
+          },
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Blessed|CL"
+          }
+        ]
+      },
+      {
+        "line": 58,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          },
+          {
+            "key": "AUTO",
+            "value": "WEAPONPROF|TYPE=Simple|TYPE=Pistol|TYPE=Rifle|TYPE=Shotgun"
+          }
+        ]
+      },
+      {
+        "line": 60,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnTimesBase|3+CHA|TYPE=Base"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|VIRTUAL|Turn Undead|PREALIGN:LG,NG,CG"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Basic Turning"
+          }
+        ]
+      },
+      {
+        "line": 61,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnLevelBase|CL|TYPE=Level.REPLACE"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|AllowExtraTurning|1"
+          },
+          {
+            "key": "DEFINE",
+            "value": "AllowExtraTurning|0"
+          }
+        ]
+      },
+      {
+        "line": 62,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnDamagePlusBase|CL|TYPE=Level.REPLACE"
+          }
+        ]
+      },
+      {
+        "line": 63,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|TurnCheckBase|CHA|TYPE=Base"
+          }
+        ]
+      },
+      {
+        "line": 65,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 1st level Miracles|4"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|BlessedMiraclesPoints|(CL*WIS)+WISSCORE"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Blessed Miracle Points"
+          }
+        ]
+      },
+      {
+        "line": 66,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 1st level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 67,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 2nd level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 68,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 2nd level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 69,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 3rd level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|DivineInterventionTimes|CL/5"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Divine Intervention"
+          }
+        ]
+      },
+      {
+        "line": 70,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 3rd level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 71,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 4th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 72,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 4th level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 73,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 5th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 74,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 5th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 6th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 6th level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 77,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 7th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 7th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "15",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 8th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 8th level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gift|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "17",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 9th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 9th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 9th level Miracles|WIS"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "20",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Blessed up to 9th level Miracles|WIS"
+          },
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Gift|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_classes.lst",
+    "sha256": "b6af4995d08f11391b8e301594c003f3f2e2b258dcae9f784a7c5f020f12f80c",
+    "line": 51,
+    "record_key": "Blessed"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

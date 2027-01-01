@@ -1,0 +1,78 @@
+{
+  "campaign": "Modern Dispatch - #10 - Near-Future Firearms",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "moderndispatch010_weaponprofs.lst"
+    ],
+    "not_ingested": {
+      "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_weaponprofs.lst": {
+        "rows": 11,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_equip_weap_ammo.lst",
+      "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_equip_weap_ranged_firearms.lst",
+      "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_equipmods.lst",
+      "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_weaponprofs.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_moderndispatch010",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 24,
+      "pcgen": 24
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 25,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      3
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 25
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_weaponprofs.lst\"",
+      "what": "11 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/rpg_objects/modern_dispatch/010_near_future_firearms/moderndispatch010_weaponprofs.lst"
+    }
+  ]
+}

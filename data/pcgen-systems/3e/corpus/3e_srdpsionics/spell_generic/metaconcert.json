@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Metaconcert",
+    "name": "Metaconcert",
+    "description": "Mental concert of two or more psions increases the total power of the participants",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and up to fifteen other psions who also know metaconcert"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Mental concert of two or more psions increases the total power of the participants|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 510,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester links his or her psychic might with other psions, creating an entity more powerful than the sum of its parts. All participants (up to sixteen total, including the manifester) must be willing; thus, saving throws and power resistance do not apply. Once linked, all the participant's power points flow into a collective pool, the total of which is 20%% more than the sum of the participants' pools. When the power is manifested, one individual is chosen as the lead mind by mutual consent of the other participants. Until the power ends, this \"conductor\" directs the efforts of the group. Visually, misty strands of glowing power link the brows of all the participants in a complex and shifting pattern. All the powers of each participant are known to the mental entity constructed by metaconcert. This entity can't take any more actions than a normal individual, but it manifests all its powers more effectively. Each individual psion making up the entity provides a cumulative +1 bonus to DCs set when manifesting a power (including using a psionic attack mode) and a cumulative +1 bonus when making saving throws against powers (including Will saves against psionic attack modes). If the psionic entity takes temporary ability damage from a psionic attack, the total is divided up among all the members as they see fit. Once linked, the participants must remain within a 20-foot-diameter area, and as a group may only move at a speed of 10 feet. Participants can willingly drop out before the overall metaconcert ends, but they come away with 0 power points. Participants who accidentally move beyond the range of the power or who are forcibly removed also end up with 0 power points. When metaconcert ends normally or is dismissed, remaining power points in the pool are evenly divided among all the participants (round down). A manifester does not leave a metaconcert with more power points than he or she joined in with.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=5"
+      },
+      {
+        "key": "STAT",
+        "value": "CHA"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Telepathy"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 minute"
+      },
+      {
+        "key": "RANGE",
+        "value": "10 ft"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You and up to fifteen other psions who also know metaconcert"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) rounds [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "Mental concert of two or more psions increases the total power of the participants|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester links his or her psychic might with other psions, creating an entity more powerful than the sum of its parts. All participants (up to sixteen total, including the manifester) must be willing; thus, saving throws and power resistance do not apply. Once linked, all the participant's power points flow into a collective pool, the total of which is 20%% more than the sum of the participants' pools. When the power is manifested, one individual is chosen as the lead mind by mutual consent of the other participants. Until the power ends, this \"conductor\" directs the efforts of the group. Visually, misty strands of glowing power link the brows of all the participants in a complex and shifting pattern. All the powers of each participant are known to the mental entity constructed by metaconcert. This entity can't take any more actions than a normal individual, but it manifests all its powers more effectively. Each individual psion making up the entity provides a cumulative +1 bonus to DCs set when manifesting a power (including using a psionic attack mode) and a cumulative +1 bonus when making saving throws against powers (including Will saves against psionic attack modes). If the psionic entity takes temporary ability damage from a psionic attack, the total is divided up among all the members as they see fit. Once linked, the participants must remain within a 20-foot-diameter area, and as a group may only move at a speed of 10 feet. Participants can willingly drop out before the overall metaconcert ends, but they come away with 0 power points. Participants who accidentally move beyond the range of the power or who are forcibly removed also end up with 0 power points. When metaconcert ends normally or is dismissed, remaining power points in the pool are evenly divided among all the participants (round down). A manifester does not leave a metaconcert with more power points than he or she joined in with.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 201,
+    "record_key": "Metaconcert"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

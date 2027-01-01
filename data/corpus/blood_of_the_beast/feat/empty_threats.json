@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:06Z",
+  "data": {
+    "key": "Empty Threats",
+    "category": "General",
+    "name": "Empty Threats",
+    "description": "You have a gift for making authentic-sounding threats you never intend to follow through on. You can use the Bluff skill to demoralize opponents in combat instead of Intimidate. You can attempt a Bluff check in place of an Intimidate check when using the Dazzling Display feat and feats that list Dazzling Display as a prerequisite. If you use the Bluff skill to demoralize, you cannot use it to feint until the beginning of your next turn, and vice versa.",
+    "prerequisites": [
+      "PRESKILL:1,Bluff=5",
+      "PRETEXT:Bluff 5 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_feats.lst",
+    "sha256": "75613a886d39499ffe50f160d344fc57598034187463bfbc070dfa34393a3023",
+    "line": 15,
+    "record_key": "Empty Threats"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

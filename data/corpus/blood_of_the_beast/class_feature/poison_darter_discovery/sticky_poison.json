@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Poison Darter Discovery ~ Sticky Poison",
+    "name": "Sticky Poison",
+    "class": "Alchemist",
+    "description": "Any poison the poison darter creates is sticky - when the poison darter applies it to a weapon, the weapon remains poisoned for %1 strikes. He can use the sticky poison discovery to apply a single dose of poison to two blowgun darts without reducing its potency.|WIS",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Poison Darter Discovery ~ Sticky Poison"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PoisonDarterClassFeatures.SpecialAttack.PoisonDarterDiscoveryChoice"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RangerLVL,6"
+      },
+      {
+        "key": "DESC",
+        "value": "Any poison the poison darter creates is sticky - when the poison darter applies it to a weapon, the weapon remains poisoned for %1 strikes. He can use the sticky poison discovery to apply a single dose of poison to two blowgun darts without reducing its potency.|WIS"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 713,
+    "record_key": "Poison Darter Discovery ~ Sticky Poison"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

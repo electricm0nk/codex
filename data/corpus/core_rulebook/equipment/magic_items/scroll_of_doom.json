@@ -5,7 +5,7 @@
     "cost_gp": 25.0,
     "description": "One subject takes -2 on attack rolls, damage rolls, saves, and checks.",
     "key": "Scroll of Doom",
-    "name": "Scroll",
+    "name": "Scroll of Doom",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

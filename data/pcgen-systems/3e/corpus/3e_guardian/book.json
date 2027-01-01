@@ -1,0 +1,116 @@
+{
+  "campaign": "Auran - Dark Awakenings - Guardian",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "3e/wizards_of_the_coast/srd/basics/srd_classes_creature_types.lst"
+    ],
+    "not_enumerated": [
+      "guardianbiosettings.lst",
+      "guardiankitsraces.lst"
+    ],
+    "not_ingested": {
+      "3e/auran_d20/dark_awakenings_guardian/guardianbiosettings.lst": {
+        "rows": 2,
+        "tag": "BIOSET"
+      },
+      "3e/auran_d20/dark_awakenings_guardian/guardiankitsraces.lst": {
+        "rows": 12,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [
+      "@/3e/wizards_of_the_coast/srd/basics/srd_classes_creature_types.lst|(INCLUDE:Shapechanger|Outsider)"
+    ],
+    "own": [
+      "3e/auran_d20/dark_awakenings_guardian/guardianbiosettings.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardiandeities.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequip.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequipammo.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequiparmorshields.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequippotionspoisons.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequiprings.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequipspecific.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequipweapmelee.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianequipwondrousitems.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianlanguages.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianraces.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianskills.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardianspells.lst",
+      "3e/auran_d20/dark_awakenings_guardian/guardiankitsraces.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_guardian",
+  "kinds": {
+    "deity": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 30,
+      "pcgen": 30
+    },
+    "language": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "skill": {
+      "excluded": {},
+      "held": 8,
+      "pcgen": 8
+    },
+    "spell": {
+      "excluded": {},
+      "held": 3,
+      "pcgen": 3
+    }
+  },
+  "license": {
+    "copyright_lines": 1,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 50,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/auran_d20/dark_awakenings_guardian/guardian.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 50
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/auran_d20/dark_awakenings_guardian/guardianbiosettings.lst\"",
+      "what": "2 row(s) of 1 BIOSET file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/auran_d20/dark_awakenings_guardian/guardianbiosettings.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/auran_d20/dark_awakenings_guardian/guardiankitsraces.lst\"",
+      "what": "12 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/auran_d20/dark_awakenings_guardian/guardiankitsraces.lst"
+    }
+  ]
+}

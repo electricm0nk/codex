@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Controlled Bloodrage (Dexterity)",
+    "name": "Controlled Bloodrage (Dexterity)",
+    "class": null,
+    "description": "Select this to assign full bonus to Dexterity.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "1c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Controlled Bloodrage Choice"
+      },
+      {
+        "key": "DESC",
+        "value": "Select this to assign full bonus to Dexterity."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ControlledBloodrageDexBonus|ControlledBloodrageBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_street/hots_abilities_class.lst",
+    "sha256": "80a96127ce8866c27d5a11e67f0bfb3644ba3ede42ca96853f59339f7a0bae3c",
+    "line": 42,
+    "record_key": "Controlled Bloodrage (Dexterity)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

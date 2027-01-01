@@ -1,0 +1,16 @@
+[
+  {
+    "id": "sheet-spells-spellbook-add-and-copy",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-spells/apps/desktop/scripts/ui-smoke/.out/stc45-e84/sheet-spells-spellbook-add-and-copy.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e84-L8Ct0o/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

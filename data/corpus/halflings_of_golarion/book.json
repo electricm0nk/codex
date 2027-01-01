@@ -1,0 +1,198 @@
+{
+  "campaign": "Halflings of Golarion",
+  "generated_by": "scripts/book_lane.py",
+  "id": "halflings_of_golarion",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "haog_abilities_racial.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    },
+    "class": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "halflings_of_golarion:class:opportunist"
+        ]
+      },
+      "files": [
+        "haog_classes.lst"
+      ],
+      "held": 0,
+      "pcgen": 1
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "haog_abilities_classes.lst"
+      ],
+      "held": 8,
+      "pcgen": 8
+    },
+    "deity": {
+      "excluded": {},
+      "files": [
+        "haog_deities.lst"
+      ],
+      "held": 2,
+      "pcgen": 2
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "haog_equip_arms_armor.lst",
+        "haog_equip_general.lst"
+      ],
+      "held": 15,
+      "pcgen": 15
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "haog_feats.lst"
+      ],
+      "held": 16,
+      "pcgen": 16
+    },
+    "trait": {
+      "excluded": {},
+      "files": [
+        "haog_abilities.lst"
+      ],
+      "held": 22,
+      "pcgen": 22
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "isogl": true,
+    "records_processed": 64,
+    "records_redacted": 20,
+    "third_party_copyright_lines": [
+      2,
+      3
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/halflings_of_golarion",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 115,
+        "date": "2010-12"
+      }
+    ],
+    "class_family_books": [
+      {
+        "at": 27
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 54,
+        "file": "haog_abilities_classes.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 81,
+        "code": "HAOG"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 91,
+        "code": "HAOG"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 91
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 87
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 69,
+        "variant": "Haog"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 69
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 69
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 69
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 86,
+        "variant": "Haog"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 86,
+        "variant": "Haog"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 86,
+        "variant": "Haog"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id halflings_of_golarion --pcgen-path pathfinder/paizo/player_companion/halflings_of_golarion (after the join's generators), then check",
+      "what": "class: 1 unit(s) not made in the lane",
+      "where": "data/corpus/halflings_of_golarion/class/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/halflings_of_golarion\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [2, 3] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/halflings_of_golarion/*.pcc"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Elf-Magic Defense",
+    "category": "General",
+    "name": "Elf-Magic Defense",
+    "description": "You can better resist arcane trickery from your hated foes. In addition to the normal benefits against your favored enemies, you add half your favored enemy bonus on saving throws made against arcane spells, spell-like abilities, and supernatural abilities of your favored enemies.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Basic Favored Enemy",
+      "PRERACE:1,Hobgoblin"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap115/ap115_abilities_feat.lst",
+    "sha256": "0c7724b5e7e86e27507ac712993662020eaa20490aab172d395ac2cb4557717e",
+    "line": 8,
+    "record_key": "Elf-Magic Defense"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

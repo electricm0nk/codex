@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Wyvaran Spellcasting",
+    "category": "General",
+    "name": "Wyvaran Spellcasting",
+    "description": "Your unique physiology makes you particularly adept at wielding draconic magic. [NOT IMPLEMENTED] Select one spell you can cast that you gained through your draconic bloodline, the Scalykind domain (Inner Sea World Guide), or the Dragon subdomain (Inner Sea Gods). It must be at least 1 spell level lower than the highest-level spell you can cast. You can cast this spell as a spell-like ability twice per day.",
+    "prerequisites": [
+      "PRERACE:1,Wyvaran",
+      "PRESKILL:1,Knowledge (arcana)=6",
+      "PRETEXT:Knowledge (arcana) 6 ranks, wyvaran."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 24,
+    "record_key": "Wyvaran Spellcasting"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Fighter Dawnflower Dervish ~ Burst of Speed",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 9
+    }
+  },
+  {
+    "key": "Fighter Dawnflower Dervish ~ Desert Stride",
+    "class": "Fighter",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 9
+    }
+  },
+  {
+    "key": "Fighter Dawnflower Dervish ~ Lightning Strike",
+    "class": "Fighter",
+    "level": 15,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 9
+    }
+  },
+  {
+    "key": "Fighter Dawnflower Dervish ~ Rapid Attack",
+    "class": "Fighter",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 9
+    }
+  },
+  {
+    "key": "Fighter Rondelero Duelist ~ Armor Training",
+    "class": "Fighter",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 10
+    }
+  },
+  {
+    "key": "Fighter Rondelero Duelist ~ Buckler Bash",
+    "class": "Fighter",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 10
+    }
+  },
+  {
+    "key": "Fighter Rondelero Duelist ~ Buckler Catch",
+    "class": "Fighter",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 10
+    }
+  },
+  {
+    "key": "Fighter Rondelero Duelist ~ Chopping Blow",
+    "class": "Fighter",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 10
+    }
+  },
+  {
+    "key": "Fighter Rondelero Duelist ~ Strong Swing",
+    "class": "Fighter",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/inner_sea_primer/isp_abilities_class.lst",
+      "sha256": "d840269a0cd0095b9236107379233d0cbdb88862dd9d0229e80768f9a77a2e83",
+      "line": 10
+    }
+  }
+]

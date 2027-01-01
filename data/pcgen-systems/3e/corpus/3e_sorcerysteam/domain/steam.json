@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:49Z",
+  "data": {
+    "key": "Steam",
+    "name": "Steam",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Turn Fire"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Steam=1|Obscuring Mist|Steam=2|Fog Cloud|Steam=3|Water Breathing|Steam=5|Solid Fog|Steam=8|Horrid Wilting|Steam=9|Elemental Swarm"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/sorcery_and_steam/sorcerysteam_domains.lst",
+    "sha256": "1346e0ad32bffd108bbb4064699f5be9ca31aed9b21789bfdeec4c9eba11c945",
+    "line": 6,
+    "record_key": "Steam"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

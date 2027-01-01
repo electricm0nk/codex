@@ -1,0 +1,5 @@
+file	sha256_of_converter_output	source
+data/starfinder-1e/sheet_rules/_pool_members.json	1c61d4f70b91ead713fbf47fb1d05a1215a897dc841ece31f6a82746a49bb8b0	sheet_rule_convert --system starfinder-1e --dump (converter at this commit)
+data/starfinder-1e/sheet_rules/_report.json	d6fb09f4dfb905df7cb6b1ec5702c043ddb249f4624f12f69f9c9fd43695a00f	sheet_rule_convert --system starfinder-1e --dump (converter at this commit)
+data/starfinder-1e/sheet_rules/_tokens.json	39c99daa2847f366b5aa22bf12d4219e866a69aba2782792ee7cc56558a1e74d	sheet_rule_convert --system starfinder-1e --dump (converter at this commit)
+data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json	cad745b718c5d32dee749afccf8945632a3662bbb055f244ea5830681f68421a	sheet_rule_convert --system starfinder-1e --dump (converter at this commit)

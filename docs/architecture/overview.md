@@ -2,6 +2,10 @@
 
 > Scope: what Codex is, its product doctrine, its workspace/crate structure, its four top-level
 > planes, and how a character's data flows from raw PCGen corpus text to a rendered sheet cell.
+> Last verified: **2026-12-09 against `tranche-46` (`0247d630ba`, STC-46 E7.3)** for §"Workspace and crate dependency graph": four
+> packages in the root workspace, `codex`, `codex-ingest`, `codex-pack` and `formula-sheet` (re-derived with
+> `for f in Cargo.toml crates/*/Cargo.toml; do awk -F'"' '/^name *=/{print $2; exit}' $f; done`); the two-package
+> `cargo metadata` figure below is superseded.
 > Last verified: **2026-11-07 against `tranche-19` (`e5c7415d7f`)** for the `codex-ingest` directory-map row (`pcg_import/`). Earlier pass: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)**. Cyberpunk RED is a
 > third game system with its own engine module and no converter (§"Three game systems"); Starfinder 1e is a
 > second game system on the same engine as Pathfinder; the Pathfinder rules tables are a bundled data
@@ -166,6 +170,8 @@ graph TD
     subgraph rootws["Root workspace: Cargo.toml, members = crates star"]
         codex["codex\npackage codex, root Cargo.toml\nsrc/rules_core, src/saved_character,\nsrc/campaign, src/homebrew_authoring"]
         ingest["codex-ingest\ncrates/codex-ingest\npcgen_import, oracle_validation,\nsheet_rule_convert plus gen_*/enrich_* bins"]
+        pack["codex-pack\ncrates/codex-pack\nthe rule-pack checker plus codex-pack-check bin"]
+        formula["formula-sheet\ncrates/formula-sheet\na rule pack's formula engine"]
     end
     subgraph deskws["Desktop workspace: apps/desktop/src-tauri, its own workspace table"]
         desktop["codex-desktop\napps/desktop/src-tauri"]
@@ -173,6 +179,8 @@ graph TD
 
     ingest -- "normal dependency" --> codex
     desktop -- "normal dependency" --> codex
+    desktop -- "normal dependency" --> pack
+    desktop -- "normal dependency" --> formula
     desktop -. "dev-dependency ONLY\n9 cfg-test sites, never shipped" .-> ingest
 ```
 
@@ -180,7 +188,8 @@ graph TD
 `codex` twice and make `crate::rules_core::X` and `codex::rules_core::X` distinct types at the
 type level); `codex-desktop` depends on `codex` normally and on `codex-ingest` only under
 `[dev-dependencies]`, so the wall holds even though both crates are reachable from the same
-checkout.*
+checkout. `codex-pack` and `formula-sheet` depend on no crate of this repo; the desktop links both by path
+(`apps/desktop/src-tauri/Cargo.toml`) — see [rule-packs.md](./rule-packs.md).*
 
 The root `Cargo.toml` declares `members = ["crates/*"]` with **no `default-members`**, so a plain
 `cargo build`/`cargo test` at the repo root builds only the `codex` package by default (operator
@@ -303,7 +312,7 @@ flowchart TD
     UI -.campaign screens (campaign_folder.rs).-> CAMP
 
     subgraph side["other side surfaces, not on the hot compute path"]
-        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's sd18_preloop_consumer_compose.rs)"]
+        COMP["composed_input.rs: compose() -> ComposedCharacterInput\n(no production caller; exercised by its own tests\nand codex-ingest's corpus_compose_to_pilot_compute.rs)"]
         HB["homebrew_authoring/: PackageStore, PreviewBridge"]
         OV["codex-ingest crate's oracle_validation/:\nGoldenCaseFixture, SelectedParityDimensions,\ncomparator/normalization/parity_report/pcgen_runner"]
     end
@@ -315,7 +324,7 @@ production path, inside `pilot_compute_corpus.rs::compute_pilot_with_corpus`
 (called directly by `apps/desktop/src-tauri/src/character_hub.rs`).
 `composed_input.rs::compose` joins the same two inputs into a
 `ComposedCharacterInput`, but it has no production caller — it is exercised
-only by its own tests and `crates/codex-ingest/tests/sd18_preloop_consumer_compose.rs`,
+only by its own tests and `crates/codex-ingest/tests/corpus_compose_to_pilot_compute.rs`,
 which is why it is drawn as a side surface. See [rules-engine.md](./rules-engine.md)
 §"The compute spine, end to end" for the full layer breakdown this diagram
 compresses. `homebrew_authoring/` and `oracle_validation/` are also side
@@ -374,14 +383,14 @@ not structure, and are not listed below):
 | `src/` | The `codex` root crate: `rules_core/` (compute spine + per-domain engines + `rules_catalog/` + the `rules_data_package.rs` loader + `game_system.rs`), `saved_character/`, `campaign/`, `homebrew_authoring/`, `support/` (shared path helpers, SD-36 C1.3), `bin/` (a small number of live-side binaries — `pi_sweep_rules_tables`, `rules_tables_package`, `class_census`, the `v06_*_dump` reporting bins) | [rules-engine.md](./rules-engine.md), [rules-data-tables.md](./rules-data-tables.md), [persistence.md](./persistence.md), [homebrew-and-oracle.md](./homebrew-and-oracle.md) |
 | `crates/codex-ingest/` | The `codex-ingest` crate: `crates/codex-ingest/src/pcgen_import/` (parser + `sheet_rule/` converter + `wiring_class.rs`), `crates/codex-ingest/src/pcg_import/` (the `.pcg` character converter, shipped as the `pcg_import` sidecar), `crates/codex-ingest/src/oracle_validation/` (parity harness), `crates/codex-ingest/src/bin/` (`pcg_import`, `sheet_rule_convert`, every `gen_*`/`enrich_*` corpus-cache generator), its own `crates/codex-ingest/tests/` | [corpus-ingest.md](./corpus-ingest.md), [homebrew-and-oracle.md](./homebrew-and-oracle.md) |
 | `apps/desktop/` | React 18 + Tauri 2 desktop shell: frontend under `src/` (screens, `boundary/*.ts` wrappers, `testSupport/`), Rust IPC shell under `src-tauri/` (`codex-desktop`, its own Cargo workspace) | [desktop-app.md](./desktop-app.md), [update-and-feedback.md](./update-and-feedback.md) |
-| `data/` | Committed data: `data/rules_tables/<table id>.json` (the Pathfinder rules-table package, 281 files; normalised by `rules_tables_package`), `data/starfinder-1e/sheet_rules/` and `data/starfinder-1e/corpus/` (the Starfinder 1e converted package, generated), `data/cyberpunk-red/corpus/` (the Cyberpunk RED hand-transcribed corpus: `MANIFEST.json`, `LICENSE.json` and one `<kind>.json` per record kind; not generated), `data/corpus/<book>/**/*.json` (the JSON corpus cache, one dir per book, each carrying a `_settled/<kind>.json` pre-resolved bundle where applicable), `data/sheet_rules/<book>/<kind>/<key>.json` (the SD-35 sheet-rule schema, plus `_vars/`, `_defects/`, `_report.json`), `data/stubs/<book>.json` (future-state placeholders for out-of-scope books), `data/class_feature_grants/`, `data/converted/`. Converter and corpus-cache output is never hand-edited | [rules-data-tables.md](./rules-data-tables.md), [corpus-ingest.md](./corpus-ingest.md), [status.md](./status.md) |
+| `data/` | Committed data: `data/rules_tables/<table id>.json` (the Pathfinder rules-table package, 288 files; normalised by `rules_tables_package`), `data/starfinder-1e/sheet_rules/` and `data/starfinder-1e/corpus/` (the Starfinder 1e converted package, generated), `data/cyberpunk-red/corpus/` (the Cyberpunk RED hand-transcribed corpus: `MANIFEST.json`, `LICENSE.json` and one `<kind>.json` per record kind; not generated), `data/corpus/<book>/**/*.json` (the JSON corpus cache, one dir per book, each carrying a `_settled/<kind>.json` pre-resolved bundle where applicable), `data/sheet_rules/<book>/<kind>/<key>.json` (the SD-35 sheet-rule schema, plus `_vars/`, `_defects/`, `_report.json`), `data/stubs/<book>.json` (future-state placeholders for out-of-scope books), `data/class_feature_grants/`, `data/converted/`. Converter and corpus-cache output is never hand-edited | [rules-data-tables.md](./rules-data-tables.md), [corpus-ingest.md](./corpus-ingest.md), [status.md](./status.md) |
 | `tests/` | Root-crate integration suite: one behavior per file, named by originating slice (`sd*`, `ge*`, `pcc_*`, `golden_case_*`); `tests/fixtures/`, `tests/support/` | [testing.md](./testing.md) |
 | `schemas/` | `schemas/update/` (JSON Schemas for the update manifest and channel index the release pipeline validates against), `schemas/rules/` (`sheet_rule.schema.json`, `var_table.schema.json`, `rules_tables.schema.json`, generated and checked by the `rules-schema-check` stage) | [release-pipeline.md](./release-pipeline.md), [rules-data-tables.md](./rules-data-tables.md) |
-| `scripts/` | Everything that is not a Cargo target or an npm script: `verify.sh` (the verification gate), `denominator_gate.py`/`pcgen_residue_gate.py`/`token_coverage.py` (the standing gates), `release/`, `tranche/`, one-shot per-bundle census/ingest/classify scripts (most are named after the bundle that wrote them and are historical, not living infrastructure) | [testing.md](./testing.md), [release-pipeline.md](./release-pipeline.md) |
+| `scripts/` | Everything that is not a Cargo target or an npm script: `verify.sh` (the verification gate), `package_name_guard.py`/`test_inventory.py`/`pcgen_residue_gate.py`/`token_coverage.py` (the standing gates), `release/`, `tranche/`, one-shot per-bundle census/ingest/classify scripts (most are named after the bundle that wrote them and are historical, not living infrastructure) | [testing.md](./testing.md), [release-pipeline.md](./release-pipeline.md) |
 | `tools/` | `ci/` (branch-promotion guard + its test), `release/` (legacy manifest validators consumed by CI) | [release-pipeline.md](./release-pipeline.md) |
 | `.github/workflows/` | CI: publish, branch-promotion guards, promotion-evidence gate, release-manifest check | [release-pipeline.md](./release-pipeline.md) |
 | `docs/architecture/` | This living-documentation set — current-state system truth | this doc set |
-| `docs/release/<bundle>/` | Per-bundle planning/execution package (scope, decisions, epic breakdown, receipts, retro) — historical/in-flight narrative, not architecture | outside this doc set (see [README.md](./README.md)) |
+| `docs/stc/<bundle>/` | Per-bundle planning/execution package (scope, decisions, epic breakdown, receipts, retro) — historical/in-flight narrative, not architecture | outside this doc set (see [README.md](./README.md)) |
 | `docs/governance/` | Standing doctrine: no-stub-mvp, blocker-closure, licensing/PI rules | referenced throughout this doc set |
 | `docs/retro/` | The append-only retrospective event log (`scripts/retro.py`) and per-bundle retrospective write-ups | [testing.md](./testing.md), [getting-started.md](./getting-started.md) |
 | `artifacts/` | A small number of legacy oracle-parity reports and cost notes, kept for citation, not a living directory anything writes to routinely | [homebrew-and-oracle.md](./homebrew-and-oracle.md) |

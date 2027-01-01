@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "DREAD_RANGED",
+    "name": "Dread",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "DREAD_RANGED"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged"
+      },
+      {
+        "key": "PLUS",
+        "value": "7"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "ITYPE",
+        "value": "Epic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "EpicMagicItems"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "3,Enhancement,Weapon,Ranged"
+      },
+      {
+        "key": "!PRETYPE",
+        "value": "1,Thrown"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 enhancement bonus and does +4d6 bonus damage vs. %CHOICE bestowed on ammunition. On a successful critical Fortitude DC27 or destroy designated foe."
+      },
+      {
+        "key": "CHOOSE",
+        "value": "STRING|Aberrations|Animals|Constructs|Dragons|Elementals|Fey|Giants|Humanoids (aquatic)|Humanoids (dwarf)|Humanoids (elf)|Humanoids (gnoll)|Humanoids (gnome)|Humanoids (goblinoid)|Humanoids (halfling)|Humanoids (human)|Humanoids (reptilian)|Humanoids (orc)|Magical beasts|Monstrous humanoids|Oozes|Outsiders (air)|Outsiders (chaotic)|Outsiders (earth)|Outsiders (evil)|Outsiders (fire)|Outsiders (good)|Outsiders (lawful)|Outsiders (water)|Plants|Undead|Vermin|TITLE=Designated Foe"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 62,
+    "record_key": "DREAD_RANGED"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

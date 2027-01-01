@@ -1,0 +1,102 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:13Z",
+  "data": {
+    "key": "Shadowborn ~ Behind the Veil",
+    "name": "Behind the Veil",
+    "description": "Characters with this trait slyly cover their body language and movements by acting in a shadowed or partitioned areas. These characters gain a +2 bonus on Bluff and Sleight of Hand checks while benefiting from concealment or cover.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadowborn ~ Behind the Veil"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Dwarf Racial Trait.Elf Racial Trait.Gnome Racial Trait.Half-Elf Racial Trait.Half-Orc Racial Trait.Halfling Racial Trait.SpecialQuality.Special Quality.BuilderFeatSkillTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Behind the Veil],[PREMULT:1,[PREMULT:2,[PREFACT:1,TEMPLATES,IsDwarf=true],[!PREFACT:1,ABILITIES,Dwarf_ReplaceStonecunning=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsElf=true],[!PREFACT:1,ABILITIES,Elf_ReplaceVision=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsGnome=true],[!PREFACT:1,ABILITIES,Gnome_ReplaceVision=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfElf=true],[!PREFACT:1,ABILITIES,HalfElf_ReplaceVision=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfOrc=true],[!PREFACT:1,ABILITIES,HalfOrc_ReplaceIntimidating=True]],[PREMULT:2,[PREFACT:1,TEMPLATES,IsHalfling=true],[!PREFACT:1,ABILITIES,Halfling_ReplaceWeaponFamiliarity=True]]]"
+      },
+      {
+        "key": "DESC",
+        "value": "Characters with this trait slyly cover their body language and movements by acting in a shadowed or partitioned areas. These characters gain a +2 bonus on Bluff and Sleight of Hand checks while benefiting from concealment or cover."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Dwarves can take this trait in place of stonecunning. Elves, gnomes, and half-elves can take this trait in place of low-light vision. Half-orcs can take this trait in place of intimidating, also gaining the shadow blendingARG fetchling racial trait. Halflings can take this trait in place of weapon familiarity.|!PREABILITY:1,CATEGORY=Special Ability,Shadowborn ~ Behind the Veil"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Fetchling Racial Trait|AUTOMATIC|Fetchling ~ Shadow Blending|PREFACT:1,TEMPLATES,IsHalfOrc=true"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ARG_RaceBuilderPoints|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Racial Points|1"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 bonus on Bluff and Sleight of Hand checks while benefiting from concealment or cover."
+      },
+      {
+        "key": "FACT",
+        "value": "Dwarf_ReplaceStonecunning|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Elf_ReplaceVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Gnome_ReplaceVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfElf_ReplaceVision|True"
+      },
+      {
+        "key": "FACT",
+        "value": "HalfOrc_ReplaceIntimidating|True"
+      },
+      {
+        "key": "FACT",
+        "value": "Halfling_ReplaceWeaponFamiliarity|True"
+      },
+      {
+        "key": "INFO",
+        "value": "Racial Points|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_race.lst",
+    "sha256": "e4cf45cbff18b847fe43377ee8a508a8af45513b9f5687c997a6a42d8c568aad",
+    "line": 13,
+    "record_key": "Shadowborn ~ Behind the Veil"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

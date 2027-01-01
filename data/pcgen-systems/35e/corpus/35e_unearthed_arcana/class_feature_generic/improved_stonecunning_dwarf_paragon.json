@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Improved Stonecunning ~ Dwarf Paragon",
+    "name": "Improved Stonecunning",
+    "description": "At 1st level, a dwarf paragon's racial bonus on Search checks to notice unusual stonework increases to +4. The range at which he receives an automatic Search check for coming near an example of unusual stonework increases to 20 feet. Also, he can intuit where true north lies in relation to himself (as if he had 5 ranks in Survival) whenever underground.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Improved Stonecunning ~ Dwarf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a dwarf paragon's racial bonus on Search checks to notice unusual stonework increases to +4. The range at which he receives an automatic Search check for coming near an example of unusual stonework increases to 20 feet. Also, he can intuit where true north lies in relation to himself (as if he had 5 ranks in Survival) whenever underground."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DwarfSearchSkillBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.35"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 280,
+    "record_key": "Improved Stonecunning ~ Dwarf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

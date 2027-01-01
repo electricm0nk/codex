@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "NEOVLCNM_ARMR",
+    "name": "Neovulcanium Armor (PL7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "NEOVLCNM_ARMR"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "Superstructure"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "ALUMISTL_ARMR,DURPLSTC_ARMR,DURALLOY_ARMR,RESILIUM_ARMR,CRSTLCBN_ARMR,MEGATANM_ARMR,REACTIVE_ARMR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|10|TYPE=Equipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Balance,Climb,Escape Artist,Hide,Jump,Move Silently,Tumble|MchArmrPnlt|TYPE=Armor"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MchArmrPnlt|-10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|-5|TYPE=Armor"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- Neovulcanium Armor"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 65,
+    "record_key": "NEOVLCNM_ARMR"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

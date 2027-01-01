@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:23Z",
+  "data": {
+    "key": "Ghost ~ Telepathic Communication",
+    "name": "Telepathic Communication",
+    "description": "A ghost can detect the surface thoughts of any single creature within 30 feet, so long as it has line of sight to the target. Unwilling creatures receive a Will saving throw at a DC of 11 + the ghost's Charisma modifier if positive. If the ghost successfully detects a target's thoughts, it can freely exchange messages back and forth telepathically. Ghosts still need to be able to understand the language of the other person to communicate effectively.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ghost ~ Telepathic Communication"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ghost Race Trait.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "A ghost can detect the surface thoughts of any single creature within 30 feet, so long as it has line of sight to the target. Unwilling creatures receive a Will saving throw at a DC of 11 + the ghost's Charisma modifier if positive. If the ghost successfully detects a target's thoughts, it can freely exchange messages back and forth telepathically. Ghosts still need to be able to understand the language of the other person to communicate effectively."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_abilities_racial.lst",
+    "sha256": "4a08a1fd13366100916bb6f89c43000f52ed2621bed79d3f41480048950da7b6",
+    "line": 42,
+    "record_key": "Ghost ~ Telepathic Communication"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Perform (Wind Instruments)",
+    "name": "Perform (Wind Instruments)",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Perform (Wind Instruments)",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "SITUATION",
+        "value": "When dealing with those of the opposite gender|Orcs|Sarcosans|While interacting with a member of the dark god's forces|When interacting with enemies of the Shadow"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_skills.lst",
+    "sha256": "8169bbcf2b587af999d3074fbf3e89c5ef49d3a2dbc25e2846cf9849d6568c6c",
+    "line": 66,
+    "record_key": "Perform (Wind Instruments).MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

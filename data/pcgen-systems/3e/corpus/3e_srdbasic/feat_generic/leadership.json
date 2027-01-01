@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Leadership",
+    "name": "Leadership",
+    "description": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipMaxCohortLvl|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Having this feat enables the character to attract loyal companions and devoted followers, subordinates who assist her."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Leadership Score"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipMaxCohortLvl|min(TL-2,(((LeadershipScore+6)*7)/10)-4)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|(CHA+TL)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 43,
+    "record_key": "Leadership"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

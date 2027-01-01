@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Legacy Focus",
+    "name": "Legacy Focus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Armor.Shield.Goods.Tools"
+      },
+      {
+        "key": "SPROP",
+        "value": "Imbued with a 0 mana spell, can cast as a free action.|PREPCLEVEL:MIN=2"
+      },
+      {
+        "key": "SPROP",
+        "value": "Imbued with a 1 mana spell that does not have a dice pool.|PREPCLEVEL:MIN=4"
+      },
+      {
+        "key": "SPROP",
+        "value": "Item can be called to its owner at any time.|PREPCLEVEL:MIN=6"
+      },
+      {
+        "key": "SPROP",
+        "value": "Imbued with a 3 mana spell that does not have a dice pool.|PREPCLEVEL:MIN=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_equipmods.lst",
+    "sha256": "ea97b3666a792179cd949c112f486ce3cbd50848032252b47a5b3002e505e57f",
+    "line": 20,
+    "record_key": "Legacy Focus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

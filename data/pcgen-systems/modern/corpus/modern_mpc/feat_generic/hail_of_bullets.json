@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Hail of Bullets",
+    "name": "Hail of Bullets",
+    "description": "You can use semiautomatic firearms as if they are automatic firearms. You can make autofire attacks and use feats that require firearms with automatic settings, such as Burst Fire. You must meet all other requirements for these attacks (such as having 10 bullets in the weapon to use autofire).",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=FEAT,Point Blank Shot,Double Tap"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use semiautomatic firearms as if they are automatic firearms. You can make autofire attacks and use feats that require firearms with automatic settings, such as Burst Fire. You must meet all other requirements for these attacks (such as having 10 bullets in the weapon to use autofire)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 26,
+    "record_key": "Hail of Bullets"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,27 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:49:20Z",
+  "data": {
+    "key": "Overpowering Stare",
+    "category": "Stare",
+    "name": "Overpowering Stare",
+    "description": "Your painful stare overwhelms your foe's mind. Whenever you use your painful stare, the target must succeed at a Will saving throw (DC ) or become confused for 1 round. Whether or not the save is successful, a creature cannot be affected by this ability again for 24 hours.",
+    "prerequisites": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/heog_feats.lst",
+    "sha256": "e23b8b72adcd5d172912c6cfe6bb79f071b2fefa4f2b1bb59fcc8640b8ee5ca1",
+    "line": 12,
+    "record_key": "Overpowering Stare"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

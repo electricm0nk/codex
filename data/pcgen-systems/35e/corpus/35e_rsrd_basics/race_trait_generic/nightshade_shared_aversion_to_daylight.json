@@ -1,0 +1,46 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Nightshade Shared ~ Aversion to Daylight",
+    "name": "Aversion to Daylight",
+    "description": "If exposed to natural daylight (not merely a daylight spell), nightshades take a -4 penalty on all attack rolls, saving throws, and skill checks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nightshade Shared ~ Aversion to Daylight"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "NightshadeRaceTrait.SpecialQuality.Extraordinary.Weakness"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "If exposed to natural daylight (not merely a daylight spell), nightshades take a -4 penalty on all attack rolls, saving throws, and skill checks."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 2168,
+    "record_key": "Nightshade Shared ~ Aversion to Daylight"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

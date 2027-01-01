@@ -1,0 +1,62 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:39:26Z",
+  "data": {
+    "key": "Tengu ~ Dragon Empires Languages",
+    "name": "Languages",
+    "description": "Tengus begin play speaking Tengu and Tien. Tengus with high Intelligence scores can choose any language as a bonus language.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Tengu ~ Dragon Empires Languages"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "RacialTraits.Tengu Racial Trait.Tengu Racial Default.SpecialQuality.Racial Language"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREVAREQ",
+        "value": "Tengu_AlternateLanguages,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Tengus begin play speaking Tengu and Tien. Tengus with high Intelligence scores can choose any language as a bonus language."
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Bonus Language ~ Any Spoken"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Tengu|Tien"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dragon_empires_primer/dep_abilities_race.lst",
+    "sha256": "7e762581497f7e2ead8993723efc112e91594320dddaad4d170a6dfd9f3f3099",
+    "line": 130,
+    "record_key": "Tengu ~ Dragon Empires Languages"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

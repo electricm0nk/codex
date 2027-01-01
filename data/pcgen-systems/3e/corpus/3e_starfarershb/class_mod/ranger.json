@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ranger",
+    "name": "Ranger",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Ranger",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CSKILL",
+        "value": "Freefall|Navigate|Pilot"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 74,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Technical Deficiency|!PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 75,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|HighTechMartial Weapon Proficiency|HighTechSimple Weapon Proficiency|PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 76,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (HighTechHeavy)|Armor Proficiency (HighTechLight)|Armor Proficiency (HighTechMedium)|Armor Proficiency (HighTechPowered)|PREABILITY:1,CATEGORY=FEAT,Technical Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 78,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      },
+      {
+        "line": 79,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      },
+      {
+        "line": 80,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      },
+      {
+        "line": 81,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      },
+      {
+        "line": 82,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "18",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Ranger Terrain|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/dragonstar/starfarers_handbook/starfarershb_classes_mods.lst",
+    "sha256": "1bcf38d09ca1cb0318e71a4f96bd58d1b865e395132c46706f8849864c6dbffb",
+    "line": 73,
+    "record_key": "CLASS:Ranger.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

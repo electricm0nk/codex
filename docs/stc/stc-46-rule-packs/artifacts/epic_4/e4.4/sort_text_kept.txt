@@ -1,0 +1,31 @@
+creation steps: 7; constellation points at creation: [1]; pick-list entries: 21
+entries: 25; records: 22
+records by kind: {'action': 2, 'constellation_node': 14, 'feature': 4, 'mutation': 2}
+== by outcome
+  in-reach 3
+  out-of-reach 22
+== by outcome, reason
+  in-reach | level1 1
+  in-reach | pick 1
+  in-reach | sheet 1
+  out-of-reach | level-above-creation 8
+  out-of-reach | no-pointer 1
+  out-of-reach | node-not-on-pick-list 13
+== by outcome, kind, extra key
+  in-reach | action | value_text+when 1
+  in-reach | constellation_node | regenerates_out_of_combat 1
+  in-reach | feature | when 1
+  out-of-reach | action | when 1
+  out-of-reach | constellation_node | cap+cap_exception 12
+  out-of-reach | constellation_node | regenerates_out_of_combat 1
+  out-of-reach | feature | when 3
+  out-of-reach | mutation | cap+when 3
+  out-of-reach | mutation | when 2
+== by kind, extra key
+  action | value_text+when 1
+  action | when 1
+  constellation_node | cap+cap_exception 12
+  constellation_node | regenerates_out_of_combat 2
+  feature | when 4
+  mutation | cap+when 3
+  mutation | when 2

@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Ride-By Attack",
+    "name": "Ride-By Attack",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Ride-By Attack",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "SpiderWarrior"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_feats_hidden.lst",
+    "sha256": "5408cca7af19a92f657558c8384dd58da74557b82df61bca84172dc9940c20d8",
+    "line": 21,
+    "record_key": "CATEGORY=FEAT|Ride-By Attack.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

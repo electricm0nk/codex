@@ -5,7 +5,7 @@
     "cost_gp": 900.0,
     "description": "+4 enhancement bonus to natural armor for 90 minutes",
     "key": "Potion of Barkskin +4",
-    "name": "Potion",
+    "name": "Potion of Barkskin (CL 9th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

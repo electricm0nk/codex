@@ -1,0 +1,59 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:04:24Z",
+  "data": {
+    "key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_16)",
+    "name": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_16)",
+    "description": "Everyone in town seems to admire Ameiko and Shalelu -they're heroes, after all, and played key roles in the recent troubles that plagued Sandpoint. You, though, take this admiration to a new level - you practically worship Ameiko. This could be because you saw her perform a particularly impressive act of bravery at some point in the past, or maybe she just happened to give you the exact right words of encouragement or a kind gift at some point a few years ago when you were young and impressionable. In any case, you've done your best to emulate Ameiko's talents at spellcasting. You gain a +2 bonus on concentration checks. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your hero.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait.Ameiko"
+      },
+      {
+        "key": "PREMULT",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "DESC",
+        "value": "Everyone in town seems to admire Ameiko and Shalelu -they're heroes, after all, and played key roles in the recent troubles that plagued Sandpoint. You, though, take this admiration to a new level - you practically worship Ameiko. This could be because you saw her perform a particularly impressive act of bravery at some point in the past, or maybe she just happened to give you the exact right words of encouragement or a kind gift at some point a few years ago when you were young and impressionable. In any case, you've done your best to emulate Ameiko's talents at spellcasting. You gain a +2 bonus on concentration checks. In addition, you gain a +1 trait bonus on all attack rolls against foes that threaten your hero."
+      },
+      {
+        "key": "BONUS",
+        "value": "CONCENTRATION|ALLSPELLS|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/jade_regent/players_guide/jrpg_abilities.lst",
+    "sha256": "ab4204ef0ddc866956687f5148ce058106976076f6dcd5f937bd60e37205923c",
+    "line": 16,
+    "record_key": "Codex-Named Unit (trait_jade_regent_players_guide_jrpg_abilities_lst_16)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "jade_regent_players_guide:jrpg_abilities.lst:16"
+  }
+}

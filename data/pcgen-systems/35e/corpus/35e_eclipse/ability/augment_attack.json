@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Augment Attack",
+    "name": "Augment Attack",
+    "description": "(3 CP). Augment Attack grants +1d6 damage or +1 to hit in some specific situation (essentially, this feat is already \"Specialized\"), per 3 CP invested (a mere +1 damage costs 1 CP and +1d8 costs 4 CP). Characters may double the cost to make the situation relatively common or triple it to make it very common (e.g., with a particular type of weapon which you almost always use). No character may possess more than 36 CP worth of basic augmentations.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). Augment Attack grants +1d6 damage or +1 to hit in some specific situation (essentially, this feat is already \"Specialized\"), per 3 CP invested (a mere +1 damage costs 1 CP and +1d8 costs 4 CP). Characters may double the cost to make the situation relatively common or triple it to make it very common (e.g., with a particular type of weapon which you almost always use). No character may possess more than 36 CP worth of basic augmentations."
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "USERINPUT|TITLE=Augment Attack Type"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.50"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 12,
+    "record_key": "Augment Attack"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

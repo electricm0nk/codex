@@ -1,5 +1,5 @@
 //! The mapping table, TRANSCRIBED from
-//! `docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json`
+//! `docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json`
 //! (249 rows, `decisions.md` §15). Every `token_type` string below is the JSON row's
 //! `token_type` verbatim so `tests::table_is_a_transcription_of_the_json` can prove the
 //! transcription is complete in both directions. A mapping that is not in this table is a table
@@ -194,6 +194,7 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "PREDOMAIN", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREWEAPONPROF", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREPROFWITHSHIELD", family: Family::Prereq, maps_to: MapsTo::Applies },
+    Row { token_type: "PREPROFWITHARMOR", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PREARMORTYPE", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRESPELL", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRESPELLTYPE", family: Family::Prereq, maps_to: MapsTo::Applies },
@@ -212,6 +213,10 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "PRETEXT", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRETYPE", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRERULE", family: Family::Prereq, maps_to: MapsTo::Metadata },
+    Row { token_type: "PREATT", family: Family::Prereq, maps_to: MapsTo::Applies },
+    Row { token_type: "PRELEGSGTEQ", family: Family::Prereq, maps_to: MapsTo::Applies },
+    Row { token_type: "PREREGION", family: Family::Prereq, maps_to: MapsTo::Metadata },
+    Row { token_type: "PRESIZEGT", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "PRECAMPAIGN", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "PRECHARACTERTYPE", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "PRE", family: Family::Prereq, maps_to: MapsTo::Metadata },
@@ -244,6 +249,8 @@ pub const ROWS: &[Row] = &[
     Row { token_type: "STACK", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LANGBONUS", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: "STARTFEATS", family: Family::Prereq, maps_to: MapsTo::Metadata },
+    // A race or monster line's favored class (`FAVCLASS:`): the character's own pick, no sheet term.
+    Row { token_type: "FAVCLASS", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "LEVELSPERFEAT", family: Family::Prereq, maps_to: MapsTo::Metadata },
     Row { token_type: "class LEVEL grants (CLASS .lst level lines)", family: Family::Prereq, maps_to: MapsTo::Applies },
     Row { token_type: ".MOD / .COPY closure rows", family: Family::Prereq, maps_to: MapsTo::Metadata },
@@ -339,6 +346,8 @@ pub fn row_for_head(head: &str, value: &str) -> Option<&'static Row> {
             }
             return match sub_head {
                 "WEAPONPROF" => row("BONUS:WEAPONPROF=<name>"),
+                // A multiplier of the same spells-per-day number `SPELLCAST` adds to.
+                "SPELLCASTMULT" => row("BONUS:SPELLCAST"),
                 other => {
                     let owned = format!("BONUS:{other}");
                     ROWS.iter().find(|r| r.token_type == owned)
@@ -395,7 +404,8 @@ pub fn row_for_head(head: &str, value: &str) -> Option<&'static Row> {
         "NAMEOPT" | "ITYPE" | "REPLACES" | "FORMATCAT" | "ASSIGNTOALL" => {
             "NAMEOPT / ITYPE / REPLACES / FORMATCAT / ASSIGNTOALL"
         }
-        "REGION" | "REMOVABLE" | "VARIANTS" | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS"
+        // SUBREGION (a regional template's sub-region, guide_to_the_river_kingdoms) reads under the REGION row.
+        "REGION" | "SUBREGION" | "REMOVABLE" | "VARIANTS" | "INFO" | "EXCLUSIVE" | "ALLOWBASECLASS" | "EXCLASS"
         | "WEAPONBONUS" | "ACHECK" | "CHANGEPROF" | "ADDSPELLLEVEL" => {
             "REGION / REMOVABLE / VARIANTS / INFO / EXCLUSIVE / ALLOWBASECLASS / EXCLASS / WEAPONBONUS / ACHECK / CHANGEPROF / ADDSPELLLEVEL"
         }
@@ -442,7 +452,7 @@ mod tests {
     #[test]
     fn table_is_a_transcription_of_the_json() {
         let path = crate::repo_root().join(
-            "docs/release/SD-35-corpus-sheet-completion/artifacts/epic-2-sheet-rule/token-mapping/mapping-table.v1.json",
+            "data/token_mapping/mapping-table.v1.json",
         );
         let text = std::fs::read_to_string(&path).expect("mapping-table.v1.json is readable");
         let json: serde_json::Value = serde_json::from_str(&text).unwrap();
@@ -453,11 +463,11 @@ mod tests {
             .map(|r| r["token_type"].as_str().unwrap().to_string())
             .collect();
         let rust_types: BTreeSet<String> = ROWS.iter().map(|r| r.token_type.to_string()).collect();
-        assert_eq!(json["rows"].as_array().unwrap().len(), 273, "the table has 273 rows (decisions.md §15's 249 plus AT-35-E4-001's 24)");
-        assert_eq!(ROWS.len(), 273, "every JSON row is transcribed, duplicates included");
-        // 273 rows spell 269 distinct token types: four rows repeat a type string (two families
-        // wrote a row for the same head); the transcription keeps all 273.
-        assert_eq!(json_types.len(), 269);
+        assert_eq!(json["rows"].as_array().unwrap().len(), 279, "the table has 279 rows (decisions.md §15's 249 plus AT-35-E4-001's 24 plus PREPROFWITHARMOR plus the added books' four PRE heads plus the big join's FAVCLASS)");
+        assert_eq!(ROWS.len(), 279, "every JSON row is transcribed, duplicates included");
+        // 279 rows spell 275 distinct token types: four rows repeat a type string (two families
+        // wrote a row for the same head); the transcription keeps all 275.
+        assert_eq!(json_types.len(), 275);
         let missing: Vec<_> = json_types.difference(&rust_types).collect();
         let extra: Vec<_> = rust_types.difference(&json_types).collect();
         assert!(missing.is_empty() && extra.is_empty(), "missing={missing:?} extra={extra:?}");

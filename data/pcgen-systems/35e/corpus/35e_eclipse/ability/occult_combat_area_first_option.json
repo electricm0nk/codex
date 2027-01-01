@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Occult Combat ~ Area ~ First Option",
+    "name": "Occult Combat / Area / First Option",
+    "description": "(+12 CP) allows the user to affect either a 60' cone or a 20' radius within range. Using either doubles the cost of the attack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occult Combat ~ Area ~ First Option"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Occult Combat_1d_Area I"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+12 CP) allows the user to affect either a 60' cone or a 20' radius within range. Using either doubles the cost of the attack."
+      },
+      {
+        "key": "COST",
+        "value": "12"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 220,
+    "record_key": "Occult Combat ~ Area ~ First Option"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

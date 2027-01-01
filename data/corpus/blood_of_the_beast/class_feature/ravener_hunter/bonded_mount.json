@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Nature Mystery ~ Bonded Mount",
+    "name": "Bonded Mount",
+    "class": "Inquisitor",
+    "description": "You gain the service of an unusually intelligent, strong, and loyal mount. The creature must be one that you are capable of riding and is suitable as a mount. A Medium ravener hunter can select a camel or a horse. A Small ravener hunter can select a pony or wolf, but can also select a boar or a dog if she is at least 4th level. This mount functions as a druid's animal companion, using your inquisitor level as your effective druid level. Bonded mounts have an Intelligence score of at least 6.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Nature Mystery ~ Bonded Mount"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterNatureRevelation.SpecialQuality.Supernatural.Special Mount"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SpecialMountLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain the service of an unusually intelligent, strong, and loyal mount. The creature must be one that you are capable of riding and is suitable as a mount. A Medium ravener hunter can select a camel or a horse. A Small ravener hunter can select a pony or wolf, but can also select a boar or a dog if she is at least 4th level. This mount functions as a druid's animal companion, using your inquisitor level as your effective druid level. Bonded mounts have an Intelligence score of at least 6."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SpecialMountLVL|InquisitorLVL"
+      },
+      {
+        "key": "FOLLOWERS",
+        "value": "Special Mount|1"
+      },
+      {
+        "key": "COMPANIONLIST",
+        "value": "Special Mount|Companion (Boar),Companion (Camel),Companion (Dog),Companion (Horse),Companion (Pony),Companion (Wolf)"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 503,
+    "record_key": "Ravener Hunter ~ Nature Mystery ~ Bonded Mount"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

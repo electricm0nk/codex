@@ -37,7 +37,7 @@ const ALPHA_JSON = `{
   "release_url": "https://github.com/electricm0nk/codex/releases/tag/alpha/0.0.0-alpha.20260704.1",
   "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/update-manifest.json",
   "publication_timestamp": "2026-07-04T08:45:00Z",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "signature": null
 }`;
 
@@ -49,7 +49,7 @@ const BETA_JSON = `{
   "release_url": "https://github.com/electricm0nk/codex/releases/tag/beta/0.0.0-beta.20260704.1",
   "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/update-manifest.json",
   "publication_timestamp": "2026-07-04T08:45:00Z",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "signature": null
 }`;
 
@@ -61,7 +61,7 @@ const STABLE_JSON = `{
   "release_url": "https://github.com/electricm0nk/codex/releases/tag/stable/0.0.0",
   "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/update-manifest.json",
   "publication_timestamp": "2026-07-04T08:45:00Z",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "signature": null
 }`;
 
@@ -75,7 +75,7 @@ const ALPHA_FULL_MANIFEST_JSON = `{
   "release_url": "https://github.com/electricm0nk/codex/releases/tag/alpha/0.0.0-alpha.20260704.1",
   "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/update-manifest.json",
   "publication_timestamp": "2026-07-04T08:45:00Z",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "signature": null,
   "linux_appimage": {
     "name": "codex_0.0.0-alpha.20260704.1_amd64.AppImage",
@@ -100,7 +100,7 @@ const BAD_TAG_JSON = `{
   "release_url": "https://github.com/electricm0nk/codex/releases/tag/beta/0.0.0-beta.20260704.1",
   "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/update-manifest.json",
   "publication_timestamp": "2026-07-04T08:45:00Z",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "signature": null
 }`;
 

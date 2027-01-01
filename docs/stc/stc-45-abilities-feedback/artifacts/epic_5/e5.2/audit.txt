@@ -1,0 +1,14 @@
+## identifier audit (base dbf1b52b66)
+OK_NO_BUNDLE_TAGS
+## identifier audit, this card only (34a9924c73..HEAD)
+OK_NO_BUNDLE_TAGS
+## four-check, this card only
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS
+## four-check, base range dbf1b52b66...HEAD (whole branch)
+OK_NO_TOKENS
+OK_NO_NOOP_HANDLERS
+OK_NO_MOCK_LEAKS
+OK_NO_WOULD_STRINGS

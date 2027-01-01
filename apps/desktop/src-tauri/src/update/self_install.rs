@@ -5,6 +5,7 @@
 //! icon, and point `installed-state.json` at the copy, so in-app updates replace a file at a fixed
 //! path. Every AppImage start, installed or not, writes the menu entry and icon naming the file
 //! that is running (before any dialog), so a moved or updated file re-points them on its next start.
+//! A launch wrapper the user put around the AppImage path in `Exec` is kept (`reconcile_desktop_entry`).
 //! The decision and the file work are plain functions over paths; `run_at_startup` is the
 //! Tauri glue (dialog, relaunch, exit). Not an AppImage (`$APPIMAGE` unset): nothing happens.
 
@@ -162,13 +163,42 @@ fn exec_argument(text: &str) -> String {
 }
 
 pub fn desktop_entry_text(appimage: &Path) -> String {
+    entry_with_exec(appimage, "", "")
+}
+
+fn entry_with_exec(appimage: &Path, before: &str, after: &str) -> String {
     let path = appimage.to_string_lossy();
     format!(
-        "[Desktop Entry]\nType=Application\nName=Codex\nExec={}\nTryExec={}\nIcon={ICON_NAME}\n\
+        "[Desktop Entry]\nType=Application\nName=Codex\nExec={before}{}{after}\nTryExec={}\nIcon={ICON_NAME}\n\
          StartupWMClass={ICON_NAME}\nCategories=Game;RolePlaying;\nTerminal=false\n",
         exec_argument(&path),
         escape_value(&path)
     )
+}
+
+fn entry_value<'a>(text: &'a str, key: &str) -> Option<&'a str> {
+    text.lines().find_map(|line| line.strip_prefix(key)?.strip_prefix('='))
+}
+
+/// The user's launch wrapper in `Exec`: the text before and after the AppImage path that `TryExec`
+/// names. `None` when `Exec` no longer holds that path as a whole word (a stale or broken entry).
+fn launch_wrapper(entry: &str) -> Option<(&str, &str)> {
+    let exec = entry_value(entry, "Exec")?;
+    let path = entry_value(entry, "TryExec")?.replace("\\\\", "\\");
+    let arg = exec_argument(&path);
+    exec.match_indices(arg.as_str()).find_map(|(start, _)| {
+        let (before, after) = (&exec[..start], &exec[start + arg.len()..]);
+        ((before.is_empty() || before.ends_with(' ')) && (after.is_empty() || after.starts_with(' '))).then_some((before, after))
+    })
+}
+
+/// The menu entry for `appimage`, given the entry on disk. Codex owns every line but one part: the
+/// launch wrapper around the AppImage path in `Exec` (words before it, such as `env NAME=value`, and
+/// arguments after it) is the user's, and survives every start, move, self-install and update. An
+/// entry whose `Exec` no longer names the file in `TryExec` is written again whole.
+pub fn reconcile_desktop_entry(current: Option<&str>, appimage: &Path) -> String {
+    let (before, after) = current.and_then(launch_wrapper).unwrap_or(("", ""));
+    entry_with_exec(appimage, before, after)
 }
 
 pub fn desktop_entry_path(data_home: &Path) -> PathBuf {
@@ -179,9 +209,12 @@ pub fn icon_path(data_home: &Path) -> PathBuf {
     data_home.join("icons").join("hicolor").join(ICON_SIZE_DIR).join("apps").join(format!("{ICON_NAME}.png"))
 }
 
-/// Write the menu entry and icon when missing or different. Returns whether anything changed.
+/// Write the menu entry (keeping the user's launch wrapper, `reconcile_desktop_entry`) and icon when
+/// missing or different. Returns whether anything changed.
 pub fn ensure_desktop_integration(data_home: &Path, appimage: &Path) -> Result<bool, String> {
-    let entry = write_if_different(&desktop_entry_path(data_home), desktop_entry_text(appimage).as_bytes())?;
+    let path = desktop_entry_path(data_home);
+    let current = fs::read_to_string(&path).ok();
+    let entry = write_if_different(&path, reconcile_desktop_entry(current.as_deref(), appimage).as_bytes())?;
     let icon = write_if_different(&icon_path(data_home), ICON_PNG)?;
     Ok(entry || icon)
 }
@@ -524,6 +557,103 @@ mod tests {
         fs::remove_file(icon_path(&data)).unwrap();
         assert!(ensure_desktop_integration(&data, appimage).unwrap());
         assert_eq!(fs::read(icon_path(&data)).unwrap(), ICON_PNG);
+    }
+
+    /// The operator's own launch setting: the host's Wayland client library loaded first, for this app only.
+    const WRAPPER: &str = "env LD_PRELOAD=/usr/lib/libwayland-client.so.0";
+
+    fn with_exec(entry: &str, exec: &str) -> String {
+        entry.lines().map(|line| if line.starts_with("Exec=") { format!("Exec={exec}\n") } else { format!("{line}\n") }).collect()
+    }
+
+    #[test]
+    fn a_launch_wrapper_in_exec_survives_repeated_starts() {
+        let data = temp_dir("wrapper-starts").join("share");
+        let appimage = Path::new("/home/u/Codex/Codex.AppImage");
+        ensure_desktop_integration(&data, appimage).unwrap();
+        let edited = with_exec(&desktop_entry_text(appimage), &format!("{WRAPPER} /home/u/Codex/Codex.AppImage --verbose"));
+        fs::write(desktop_entry_path(&data), &edited).unwrap();
+        for start in 1..=2 {
+            assert!(!ensure_desktop_integration(&data, appimage).unwrap(), "start {start} rewrote the entry");
+            assert_eq!(fs::read_to_string(desktop_entry_path(&data)).unwrap(), edited, "start {start}");
+        }
+    }
+
+    #[test]
+    fn a_moved_or_reinstalled_appimage_keeps_the_launch_wrapper_and_takes_the_new_path() {
+        let data = temp_dir("wrapper-moved").join("share");
+        let old = Path::new("/home/u/Downloads/Codex_0.16.141_amd64.AppImage");
+        let new = Path::new("/home/Jo Smith/Codex/Codex.AppImage");
+        fs::create_dir_all(desktop_entry_path(&data).parent().unwrap()).unwrap();
+        fs::write(desktop_entry_path(&data), with_exec(&desktop_entry_text(old), &format!("{WRAPPER} {}", old.display()))).unwrap();
+        assert!(ensure_desktop_integration(&data, new).unwrap());
+        let entry = fs::read_to_string(desktop_entry_path(&data)).unwrap();
+        assert_eq!(entry, with_exec(&desktop_entry_text(new), &format!("{WRAPPER} \"/home/Jo Smith/Codex/Codex.AppImage\"")));
+        assert!(!entry.contains("Downloads"), "{entry}");
+        // A second start from the new path (quoted, it holds a space) still finds the wrapper.
+        assert!(!ensure_desktop_integration(&data, new).unwrap());
+    }
+
+    #[test]
+    fn fields_codex_owns_are_repaired_while_the_wrapper_stays() {
+        let data = temp_dir("wrapper-owned").join("share");
+        let appimage = Path::new("/home/u/Codex/Codex.AppImage");
+        let wrapped = with_exec(&desktop_entry_text(appimage), &format!("{WRAPPER} /home/u/Codex/Codex.AppImage"));
+        fs::create_dir_all(desktop_entry_path(&data).parent().unwrap()).unwrap();
+        fs::write(desktop_entry_path(&data), wrapped.replace("Name=Codex", "Name=Other").replace("Icon=codex-desktop\n", "")).unwrap();
+        assert!(ensure_desktop_integration(&data, appimage).unwrap());
+        assert_eq!(fs::read_to_string(desktop_entry_path(&data)).unwrap(), wrapped);
+    }
+
+    #[test]
+    fn an_exec_that_no_longer_names_the_appimage_is_written_again() {
+        let data = temp_dir("wrapper-stale").join("share");
+        let appimage = Path::new("/home/u/Codex/Codex.AppImage");
+        fs::create_dir_all(desktop_entry_path(&data).parent().unwrap()).unwrap();
+        // TryExec names the AppImage, Exec does not: the entry is stale, not a wrapper.
+        fs::write(desktop_entry_path(&data), with_exec(&desktop_entry_text(appimage), "/opt/other/app")).unwrap();
+        assert!(ensure_desktop_integration(&data, appimage).unwrap());
+        assert_eq!(fs::read_to_string(desktop_entry_path(&data)).unwrap(), desktop_entry_text(appimage));
+        // A path that only starts with the AppImage path is not the AppImage.
+        fs::write(desktop_entry_path(&data), with_exec(&desktop_entry_text(appimage), &format!("{WRAPPER} /home/u/Codex/Codex.AppImage.old"))).unwrap();
+        assert!(ensure_desktop_integration(&data, appimage).unwrap());
+        assert_eq!(fs::read_to_string(desktop_entry_path(&data)).unwrap(), desktop_entry_text(appimage));
+    }
+
+    #[test]
+    fn self_install_keeps_the_launch_wrapper_and_writes_no_user_data() {
+        let dir = temp_dir("wrapper-install");
+        let home = dir.join("home");
+        let data = home.join(".local/share");
+        let config = home.join(".config");
+        let running = download(&dir, b"appimage-bytes");
+        // The download's own start wrote the entry; the user then wrapped it.
+        ensure_desktop_integration(&data, &running).unwrap();
+        fs::write(desktop_entry_path(&data), with_exec(&desktop_entry_text(&running), &format!("{WRAPPER} {}", running.display()))).unwrap();
+        let (target, _) = perform_self_install(&running, &home, &data, &config, "0.16.141").unwrap();
+        assert_eq!(
+            fs::read_to_string(desktop_entry_path(&data)).unwrap(),
+            with_exec(&desktop_entry_text(&target), &format!("{WRAPPER} {}", target.display()))
+        );
+        // The start writes the menu entry, the icon and the update record only.
+        let mut written: Vec<String> = Vec::new();
+        let mut stack = vec![home.clone()];
+        while let Some(path) = stack.pop() {
+            for entry in fs::read_dir(&path).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() { stack.push(path) } else { written.push(path.strip_prefix(&home).unwrap().display().to_string()) }
+            }
+        }
+        written.sort();
+        assert_eq!(
+            written,
+            vec![
+                ".config/codex/update/installed-state.json".to_string(),
+                ".local/share/applications/codex-desktop.desktop".to_string(),
+                ".local/share/icons/hicolor/512x512/apps/codex-desktop.png".to_string(),
+                "Codex/Codex.AppImage".to_string(),
+            ]
+        );
     }
 
     fn is_empty_dir_tree(dir: &Path) -> bool {

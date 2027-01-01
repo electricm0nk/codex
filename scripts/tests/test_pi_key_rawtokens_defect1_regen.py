@@ -26,7 +26,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from sd32_t9_pi_review_feat_equipment import normalized_term_hit  # noqa: E402
+from pi_review_feat_equipment import normalized_term_hit  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REDACTED = "[redacted PI]"

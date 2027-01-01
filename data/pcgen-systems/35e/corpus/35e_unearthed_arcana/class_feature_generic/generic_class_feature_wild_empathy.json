@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Generic Class Feature ~ Wild Empathy",
+    "name": "Wild Empathy",
+    "description": "As the druid ability. Prerequisite: Handle Animal 4 ranks. You can't recreate all the character classes of the Player's Handbook with these generic versions, particularly classes with complicated, unique, or specialized features such as bardic music, a wizard's familiar, or a druid's wild shape ability. If your DM allows it, you might be able to select other class features in place of one or more feats.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Generic Class Feature ~ Wild Empathy"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Extraordinary.GenericClassFeature.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "As the druid ability. Prerequisite: Handle Animal 4 ranks. You can't recreate all the character classes of the Player's Handbook with these generic versions, particularly classes with complicated, unique, or specialized features such as bardic music, a wizard's familiar, or a druid's wild shape ability. If your DM allows it, you might be able to select other class features in place of one or more feats."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 245,
+    "record_key": "Generic Class Feature ~ Wild Empathy"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

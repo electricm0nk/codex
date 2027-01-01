@@ -18,7 +18,7 @@
 //! evaluator's empty-facts answer for `CasterLevel`/`Level`/`AbilityMod` is `0` — so
 //! Advanced Race Guide's *Absorbing Inhalation* would read *"for up to 0 rounds"*. A wrong
 //! computed number looks right, which is the one failure mode a presence gate never catches
-//! (`docs/release/SD-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003_cycle1_receipt.md`).
+//! (`docs/stc/stc-35-corpus-sheet-completion/artifacts/epic-6-pcgen-exit/AT-35-E6-003_cycle1_receipt.md`).
 //!
 //! `decisions.md §1` already rules what to print instead: **a final number, dice in final
 //! form, or the rule's words.** A slot the catalog cannot settle is not a number — it is the
@@ -151,7 +151,10 @@ pub fn catalog_field_summary(package: &SheetRulePackage, rule: &SheetRule) -> Op
         }
     }
     if let Some(target) = &rule.target {
-        let mut line = format!("Adds to {}", target_words(package, target));
+        let mut line = match target {
+            BonusTarget::Other(what) if what == crate::rules_core::sheet_rule::SIZE_CATEGORY_TARGET => "Sets the size category (Fine 0 to Colossal 8)".to_owned(),
+            _ => format!("Adds to {}", target_words(package, target)),
+        };
         if let Some(bonus_type) = rule.bonus_type.as_ref().filter(|b| !b.name.trim().is_empty()) {
             line = format!("{line} as a {} bonus", bonus_type.name);
         }
@@ -368,6 +371,7 @@ fn target_words(package: &SheetRulePackage, target: &BonusTarget) -> String {
         BonusTarget::WeaponAttack(w) => format!("{} attack rolls", weapon_words(w)),
         BonusTarget::SkillGroup(tag) => format!("every {} skill", words_of_id(tag)),
         BonusTarget::Chosen(choice) => format!("the choice made for {}", words_of_id(choice)),
+        BonusTarget::ChosenSkillRanks(choice) => format!("ranks in the skill chosen for {}", words_of_id(choice)),
         BonusTarget::Other(other) => words_of_id(other),
     }
 }
@@ -423,7 +427,7 @@ fn named_list(kind: &str, names: &[String]) -> String {
     )
 }
 
-fn option_set_words(package: &SheetRulePackage, from: &OptionSet) -> String {
+pub(crate) fn option_set_words(package: &SheetRulePackage, from: &OptionSet) -> String {
     match from {
         OptionSet::Rules { pool, tags, .. } => {
             if tags.is_empty() {
@@ -1154,6 +1158,19 @@ mod tests {
         assert_eq!(
             catalog_field_summary(&package, &rule).as_deref(),
             Some("Value: 2; Adds to Will saves as a Racial bonus")
+        );
+    }
+
+    /// A template's size line sets the size category as an ordinal; it adds nothing.
+    #[test]
+    fn a_size_template_line_sets_the_size_category_and_adds_nothing() {
+        let mut rule = rule_with(Vec::new());
+        rule.value = SheetValue::Number(Expr::Const(4));
+        rule.target = Some(BonusTarget::Other(crate::rules_core::sheet_rule::SIZE_CATEGORY_TARGET.into()));
+        let package = package_with(rule.clone());
+        assert_eq!(
+            catalog_field_summary(&package, &rule).as_deref(),
+            Some("Value: 4; Sets the size category (Fine 0 to Colossal 8)")
         );
     }
 

@@ -1,0 +1,19 @@
+    PASS  root-lib  (3220 passed)
+    PASS  root-full  (6897 passed across 16 suites, all 10 tests/*.rs suites executed)
+    PASS  ingest-full  (1838 passed across 175 suites, all 121 tests/*.rs suites executed)
+    PASS  desktop  (1532 passed)
+    PASS  clippy  (root:0 desktop:0 ingest:0 warnings, 0 errors)
+    PASS  test-inventory  (8 selftest cases; ok: 1354 units = 1354 inventory rows)
+    PASS  package-name-guard  (no class rose above the baseline)
+    PASS  doc-links  (0 broken relative links in docs/**/*.md)
+RESULT: PASS
+## cargo test --locked --bin codex-desktop -- --ignored pcg_import_parity_desktop import_operator_file (apps/desktop/src-tauri)
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::import_operator_file::import_operator_file_held_list ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1511 filtered out; finished in 62.01s
+## python3 scripts/oracle_harness/check_builds.py
+54 rows, 54 classes, 7 multiclass, seed 20261203: OK

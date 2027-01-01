@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Aballonian ~ Rebuild",
+    "delivery": "Extraordinary",
+    "description": "Aballonian machines are capable of improving and adapting their designs. Each Aballonian starts out with one of the abilities listed below. For every two additional abilities it possesses, its CR increases by +1. Aballonians may also add the customizable abilities of animated objects (Pathfinder RPG Bestiary 14, Pathfinder Adventure Path #43 80), increasing their CRs by +1 for every 2 Construction Points spent in this way. (They are already considered metal.) Aballonians may adapt of their own volition, but it takes 1 day to add each additional ability beyond the first, and they must also possess the rare materials necessary to make such improvements. An ability can only be gained once unless stated otherwise. &nl;Gain a plasma cutter that deals 1d6 points of fire damage on a melee touch attack. &nl;Gain advanced treads that increase base speed to 60 feet. &nl;Modify chassis to gain a burrow, climb, or swim speed of 60 feet. This ability may be taken multiple times. Its effects do not stack. Each time it is taken, it applies to a new movement type. &nl;Add a radar dish that grants blindsight 120 feet. &nl;Gain an additional claw or slam melee attack (1d6 damage). &nl;Lengthen arms to extend reach by 5 feet. &nl;Gain the rend special attack (2 claws, 1d8+6). &nl;Add armor plating to gain a +4 natural armor bonus to AC. &nl;Harden systems to gain resistance 10 against a single energy type (acid, cold, electricity, or fire). This ability may be taken multiple times. Its effects do not stack. Each time it is taken, it applies to a new energy type.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "distant_worlds:monster_ability:aballonian_rebuild",
+    "name": "Rebuild",
+    "owners": [
+      "distant_worlds:monster:aballonian"
+    ],
+    "rename": null,
+    "source_page": "p.58",
+    "traits": [
+      "Aballonian Racial Trait"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/distant_worlds/dw_abilities_race.lst",
+    "sha256": "79ecf39c67a4e0e006ea125b2d7f02153ccb6bdf1fcac7282bcdf26cae8d752a",
+    "line": 16,
+    "record_key": "Aballonian ~ Rebuild"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Chords of Fate ~ The Great Summons",
+    "name": "Chords of Fate / The Great Summons",
+    "description": "(+6 CP, Requires Spirit Channels). Your art transcends the barriers between dimensions, allowing the artist to affect any or all coexistent planes at his or her option. If this is combined with Greater Summoning (Manipulation 30), Great Projection, or some other long-range technique the effect may be projected to a desired target on any plane. Yes, you can try to call or manipulate gods, powerful demons, and similar creatures. Even if you get it to work it probably isn't a good idea. Still, who knows? They might find it amusing.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chords of Fate ~ The Great Summons"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_7d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.MysticArtistOutput.MysticArtistSkillTotal.ChordsOfFate"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Chords of Fate ~ Spirit Channels"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, Requires Spirit Channels). Your art transcends the barriers between dimensions, allowing the artist to affect any or all coexistent planes at his or her option. If this is combined with Greater Summoning (Manipulation 30), Great Projection, or some other long-range technique the effect may be projected to a desired target on any plane. Yes, you can try to call or manipulate gods, powerful demons, and similar creatures. Even if you get it to work it probably isn't a good idea. Still, who knows? They might find it amusing."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.89"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 403,
+    "record_key": "Chords of Fate ~ The Great Summons"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Sorcerer ~ Animal Companion",
+    "name": "Animal Companion Sorcerer",
+    "description": "A sorcerer or wizard might desire a more durable companion to accompany him on excursions into the wilderness.  Gain: Animal companion (as druid; treat sorcerer or wizard as a druid of half his class level).  Lose: Familiar.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Sorcerer ~ Animal Companion"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Sorcerer"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "ACF"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF.SorcererFamiliar"
+      },
+      {
+        "key": "DESC",
+        "value": "A sorcerer or wizard might desire a more durable companion to accompany him on excursions into the wilderness.  Gain: Animal companion (as druid; treat sorcerer or wizard as a druid of half his class level).  Lose: Familiar."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Animal Companion"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AnimalCompanionLVL|SorcererLVL/2"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 206,
+    "record_key": "Sorcerer ~ Animal Companion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

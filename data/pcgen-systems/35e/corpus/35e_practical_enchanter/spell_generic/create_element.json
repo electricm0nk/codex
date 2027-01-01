@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Create Element",
+    "name": "Create Element",
+    "description": "Create Element generates a loose mass of basic elemental material - air, water, earth [whether dirt, sand, or crumbled clay], or even fire. The element can either be created in a lump, or scattered over an area up to three feet across. Unfortunately for the aggressively-minded, even several \"gallons of flame\" is just a wash of hot gas; it will burn painfully - but such burns are superficial at best, amounting to a mere 2d4 points of damage.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "up to ten pounds or one gallon (whichever is less) of material per level"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "No"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Create Element generates a loose mass of basic elemental material - air, water, earth [whether dirt, sand, or crumbled clay], or even fire. The element can either be created in a lump, or scattered over an area up to three feet across. Unfortunately for the aggressively-minded, even several \"gallons of flame\" is just a wash of hot gas; it will burn painfully - but such burns are superficial at best, amounting to a mere 2d4 points of damage."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 620,
+    "record_key": "Create Element"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

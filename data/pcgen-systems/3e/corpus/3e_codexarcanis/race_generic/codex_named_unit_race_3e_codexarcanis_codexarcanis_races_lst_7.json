@@ -1,0 +1,103 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:11:15Z",
+  "data": {
+    "key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_7)",
+    "name": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_7)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Barbarian"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,30"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "High Coryani,Infernal"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Ride|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Animal Empathy|-5"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Low Coryani"
+      },
+      {
+        "key": "SAB",
+        "value": "Immunity to charm spells,Darkness spells have no effect upon [redacted PI],Animals become uneasy around [redacted PI]"
+      },
+      {
+        "key": "SAB",
+        "value": "Human Blood"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.162"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/paradigm_concepts/arcanis/codex_arcanis/codexarcanis_races.lst",
+    "sha256": "597e816e56a447788e4ba549b85333287e419c6a70580cda75ec0a6e6616d48a",
+    "line": 7,
+    "record_key": "Codex-Named Unit (race_3e_codexarcanis_codexarcanis_races_lst_7)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "3e_codexarcanis:codexarcanis_races.lst:7"
+  }
+}

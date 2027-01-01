@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-27T01:05:03Z",
+  "data": {
+    "key": "Acolyte Personality Trait ~ 2",
+    "name": "Acolyte Personality Trait ~ 2",
+    "description": "I can find common ground between the fiercest enemies, empathizing with them and always working toward peace.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Background"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Acolyte Personality Trait.Personality Trait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Bypass Background Restrictions],[PREABILITY:1,CATEGORY=Special Ability,Background ~ Acolyte]"
+      },
+      {
+        "key": "DESC",
+        "value": "I can find common ground between the fiercest enemies, empathizing with them and always working toward peace."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|POOL_Background_PersonalityTrait|-1"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "5e/wizards_of_the_coast/srd5/srd5_abilities_race.lst",
+    "sha256": "60e7ef269c326535204dd8810e3e304bf5b5669cb377a2d5adc050cf7ec2301c",
+    "line": 184,
+    "record_key": "Acolyte Personality Trait ~ 2"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

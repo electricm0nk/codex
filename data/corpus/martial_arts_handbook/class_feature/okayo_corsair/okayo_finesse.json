@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Okayo Corsair ~ Okayo Finesse",
+    "name": "Okayo Finesse",
+    "class": "Swashbuckler",
+    "description": "An Okayo corsair gains the benefits of the Weapon Finesse feat with light or one-handed melee weapons from the monk weapon group, and she can use her Charisma score in place of Intelligence and Wisdom for the purpose of meeting prerequisites for combat feats. This ability counts as the Weapon Finesse feat for the purpose of meeting feat prerequisites. ",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Okayo Corsair ~ Okayo Finesse"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SwashbucklerClassFeatures.OkayoCorsairClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An Okayo corsair gains the benefits of the Weapon Finesse feat with light or one-handed melee weapons from the monk weapon group, and she can use her Charisma score in place of Intelligence and Wisdom for the purpose of meeting prerequisites for combat feats. This ability counts as the Weapon Finesse feat for the purpose of meeting feat prerequisites. "
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=Feat|Weapon Finesse"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SwashbucklerFinesseQualify|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "CombatFeatIntRequirement|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SwashbucklerFinesseQualify|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CombatFeatIntRequirement|max(CHASCORE,INTSCORE)|TYPE=Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/mah_abilities_class.lst",
+    "sha256": "e49667178a3dca3680cdb8e95392216fb7eecfe1311aca4a24cde568ed69f925",
+    "line": 99,
+    "record_key": "Okayo Corsair ~ Okayo Finesse"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

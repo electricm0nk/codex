@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:18:40Z",
+  "data": {
+    "key": "Trait ~ Channel the Earth",
+    "name": "Channel the Earth",
+    "description": "Whenever you channel positive energy to heal living creatures, targets gain a +2 bonus to CMD to resist bull rush, reposition, and trip combat maneuvers. If you channel negative energy, affected targets take a -2 penalty to CMD against such combat maneuvers. This effect lasts 1 round.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Trait ~ Channel the Earth"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.RegionalTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.RegionalTrait],[PREABILITY:1,CATEGORY=Special Ability,Trait ~ Channel the Earth]"
+      },
+      {
+        "key": "PREREGION",
+        "value": "Plane of Earth"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever you channel positive energy to heal living creatures, targets gain a +2 bonus to CMD to resist bull rush, reposition, and trip combat maneuvers. If you channel negative energy, affected targets take a -2 penalty to CMD against such combat maneuvers. This effect lasts 1 round."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 23,
+    "record_key": "Trait ~ Channel the Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,325 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/ARMOR_MASTERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Advanced Armor Training",
+      "category": "Combat",
+      "name": "Advanced Armor Training",
+      "description": "You are specially trained to use your armor proficiencies in new ways. Select one advanced armor training option. [Special] This feat can be taken more than once, but at most once per 3 fighter levels."
+    },
+    {
+      "key": "Armor Focus",
+      "category": "Combat",
+      "name": "Armor Focus",
+      "description": "Your familiarity with a specific type of armor increases the amount of protection you receive from it. Select one type of armor, such as chain shirt or splint mail. The AC bonus granted by the selected armor increases by 1. [Special] You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of armor. The Armor Focus feat counts as the armor training class feature for the purpose of armor mastery feat prerequisites and determines what types of armor you can use with armor mastery feats."
+    },
+    {
+      "key": "Armor Material Expertise",
+      "category": "ArmorMastery",
+      "name": "Armor Material Expertise",
+      "description": "You tap into the potential of your armor's special material. When wearing armor made of certain materials, you can use the listed ability twice per day (unless otherwise stated)."
+    },
+    {
+      "key": "Armor Material Mastery",
+      "category": "ArmorMastery",
+      "name": "Armor Material Mastery",
+      "description": "You bring the most out of your armor's special material. You can use the ability granted by Armor Material Expertise two additional times per day."
+    },
+    {
+      "key": "Armor Trick",
+      "category": "Combat",
+      "name": "Armor Trick",
+      "description": "Choose one armor trick option (light, medium, heavy, or shield). You can perform armor tricks in combat when wearing the appropriate armor option. You can use any armor tricks related to the chosen armor option if you meet the trick's prerequisites and are proficient with any armor that you use as part of the trick. [Special] You can gain Armor Trick multiple times. Each time you take the feat, it applies to a new armor trick option."
+    },
+    {
+      "key": "Bulette Charge Style",
+      "category": "Combat",
+      "name": "Bulette Charge Style",
+      "description": "You use the weight of your armor to enhance the momentum of your charge. While using this style, you gain a +4 bonus on combat maneuver checks to overrun an opponent. Any magic ability or material that reduces your armor check penalty also reduces the bonus you gain for this style. [Special] A character with the armor training class feature can use Bulette Charge Style while wearing any type of armor with which she is proficient. Medium armor grants a +3 bonus, and light armor grants a +2 bonus."
+    },
+    {
+      "key": "Bulette Leap",
+      "category": "Combat",
+      "name": "Bulette Leap",
+      "description": "You can shove aside multiple opponents while leaping into the air. While using Bulette Charge Style, you gain a bonus on Acrobatics checks to jump equal to your Strength bonus. Additionally, when you perform an overrun combat maneuver, you can attempt to overrun multiple foes, but you take a cumulative -2 penalty on each successive overrun attempt in the same round. If an overrun attempt fails, you cannot make any further attempts until your next round."
+    },
+    {
+      "key": "Bulette Rampage",
+      "category": "Combat",
+      "name": "Bulette Rampage",
+      "description": "You are able to channel your enhanced momentum to deal While you're using Bulette Charge Style, whenever you succeed at an overrun combat maneuver check against a foe, that foe takes an amount of damage equal to 1d8 (if you're Medium) or 1d6 (if you're Small) + 1/2 your armor bonus to AC + 1-1/2 times your Strength bonus."
+    },
+    {
+      "key": "Cushioning Armor",
+      "category": "ArmorMastery",
+      "name": "Cushioning Armor",
+      "description": "You twist in your armor, allowing it to mitigate your fall. When you take falling damage, you can direct half of the damage to your armor. This damage ignores the armor's hardness."
+    },
+    {
+      "key": "Greater Ironclad Reactions",
+      "category": "ArmorMastery",
+      "name": "Greater Ironclad Reactions",
+      "description": "You are able to quickly react to attacks. You can use Ironclad Reactions more than once per round, but not more than once for each act you take that provokes an attack of opportunity. Each 5-foot step you take still counts as expending one use of an attack of opportunity."
+    },
+    {
+      "key": "Imposing Bearing",
+      "category": "ArmorMastery",
+      "name": "Imposing Bearing",
+      "description": "Your armor allows you to push your opponents around. You treat your size as two categories larger for the purposes of determining the size of creatures against which you can attempt bull rush, drag APG , overrun, and trip combat maneuvers."
+    },
+    {
+      "key": "Improved Armor Focus",
+      "category": "Combat",
+      "name": "Improved Armor Focus",
+      "description": "Your mastery makes the most of your armor. The armor check penalty of the selected armor decreases by 1 (to a minimum of 0). You also use your character level in place of your base attack bonus for the purpose of armor mastery feat prerequisites. [Special] You can gain this feat multiple times. Its effects do not stack. Each time you take the feat, it applies to a new type of armor."
+    },
+    {
+      "key": "Improved Shield Focus",
+      "category": "Combat",
+      "name": "Improved Shield Focus",
+      "description": "Your mastery makes the most of your shield. You reduce the armor check penalty of any shield you are using by 1. You also use your character level in place of your base attack bonus for the purpose of shield mastery feat prerequisites."
+    },
+    {
+      "key": "Intense Blows",
+      "category": "ArmorMastery",
+      "name": "Intense Blows",
+      "description": "Your forceful blows and your armor's weight make you more difficult to hinder in combat. When you are using Power Attack, you gain a bonus to your CMD until the beginning of your next turn."
+    },
+    {
+      "key": "Ironclad Reactions",
+      "category": "ArmorMastery",
+      "name": "Ironclad Reactions",
+      "description": "You are able to quickly react to attacks. Once per round when a foe successfully hits you with an attack of opportunity, you can expend a use of an attack of opportunity to take a 5-foot step. You can do this even if you have already taken a 5-foot step."
+    },
+    {
+      "key": "Knocking Blows",
+      "category": "ArmorMastery",
+      "name": "Knocking Blows",
+      "description": "The weight of your blows overwhelms your opponents. If you hit a creature that is no more than one size category larger than you with a Power Attack, the creature you attacked is also knocked off balance. Until the beginning of your next turn, it takes a -4 penalty to its CMD against combat maneuvers that move it or knock it prone."
+    },
+    {
+      "key": "Mobile Bulwark Style",
+      "category": "Combat",
+      "name": "Mobile Bulwark Style",
+      "description": "You are able to swing your tower shield around quickly. While using a tower shield, add the shield's bonus to AC (including its enhancement bonus) to your CMD against bull rush and overrun combat maneuvers. While using this style, you can use a tower shield to grant you total cover along one edge of your space (Pathfinder Roleplaying Game Core Rulebook 153) as a move action."
+    },
+    {
+      "key": "Mobile Fortress",
+      "category": "Combat",
+      "name": "Mobile Fortress",
+      "description": "You use your tower shield to defend yourself or an ally at a moment's notice. While using a tower shield, you add half of the shield's bonus to AC (including its enhancement bonus) to your touch AC and take only a -1 penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you would use a tower shield to gain total cover, you also grant any adjacent ally total cover against attacks passing through the selected edge of your space."
+    },
+    {
+      "key": "Mobile Stronghold",
+      "category": "Combat",
+      "name": "Mobile Stronghold",
+      "description": "You can use your tower shield to block magical attacks. While using a tower shield, you do not suffer a penalty on attack rolls because of the shield's encumbrance. While using Mobile Bulwark Style, whenever you use a tower shield to gain total cover, you also gain partial cover (and grant partial cover to adjacent allies) against spells passing through the selected edge of your space. Also, while using this style, you can gain total cover against a single attack made against you as an immediate or swift action."
+    },
+    {
+      "key": "Poised Bearing",
+      "category": "ArmorMastery",
+      "name": "Poised Bearing",
+      "description": "Your armor's weight gives you stable footing. You treat your size as one category larger for the purposes of determining the size of creatures against which you can attempt bull rush, drag, overrun, and trip combat maneuvers."
+    },
+    {
+      "key": "Secured Armor",
+      "category": "ArmorMastery",
+      "name": "Secured Armor",
+      "description": "You are adept at using your armor to cover your most vulnerable areas. When you are hit by a confirmed critical hit or a sneak attack, there is a 25% chance that the critical hit or sneak attack is negated and damage is instead rolled normally. [Special] This chance stacks with the light fortification and moderate fortification armor special abilities."
+    },
+    {
+      "key": "Shielded Gauntlet Attack",
+      "category": "Combat",
+      "name": "Shielded Gauntlet Attack",
+      "description": "Your gauntlet helps you take advantage of weakness. While using Shield Gauntlet Style, you can calculate the damage of your gauntlet or spiked gauntlet using the sacred weapon damage value of a warpriest with a level 4 less than your base attack bonus. The style also allows you to take one attack of opportunity each round that does not count toward your maximum number of attacks of opportunity. This must be used to make an attack with your gauntlet (or spiked gauntlet), or a disarm or steal combat maneuver. You do not provoke an attack of opportunity for performing either combat maneuver, and you are able to attempt a steal combat maneuver with this attack of opportunity despite the maneuver normally requiring a standard action."
+    },
+    {
+      "key": "Shield Gauntlet Master",
+      "category": "Combat",
+      "name": "Shield Gauntlet Master",
+      "description": "Your can effectively attack and defend with your gauntlet. While using Shield Gauntlet Style, you no longer lose your shield bonus to AC when you attack with your gauntlet (or spiked gauntlet) or use it to hold aweapon. In addition, you add your gauntlet's enhancement bonus to the shield bonus to AC granted by this feat as if it were a shield enhancement bonus."
+    },
+    {
+      "key": "Shield Gauntlet Style",
+      "category": "Combat",
+      "name": "Shield Gauntlet Style",
+      "description": "You use your gauntlet to shield you from harm. When using this style, if you begin your turn wearing a gauntlet or spiked gauntlet on your off hand, and you are not using that hand to hold or make attacks with any other weapons or shield, you gain a +1 shield bonus to AC. You lose this shield bonus whenever you attack with your gauntlet or hold a weapon or shield in that hand. While receiving this shield bonus to AC, your gauntlet or spiked gauntlet is treated as a buckler for the purpose of using other feats and abilities (though you are also considered to have a free hand). This feat acts as the Improved Unarmed Strike feat for the purpose of satisfying the prerequisites of the Deflect Arrows and Snatch Arrows feats."
+    },
+    {
+      "key": "Sprightly Armor",
+      "category": "ArmorMastery",
+      "name": "Sprightly Armor",
+      "description": "You make the most of your armor's magical capabilities. You add your armor's enhancement bonus as a bonus on your initiative checks."
+    },
+    {
+      "key": "Spring-Heeled Reaping",
+      "category": "Combat",
+      "name": "Spring-Heeled Reaping",
+      "description": "Your armor's flexibility and your own training allow you to strike multiple times while moving. While using Spring-Heeled Style, whenever you use Shot on the Run or Spring Attack, you can attack two different creatures at any point in your movement. Each attack is made at your full attack bonus. Any creature that you attack in melee with this feat cannot make attacks of opportunity against you for that movement, as normal for Spring Attack."
+    },
+    {
+      "key": "Spring-Heeled Sprint",
+      "category": "Combat",
+      "name": "Spring-Heeled Sprint",
+      "description": "You can move quickly without sacrificing your offense. While using Spring-Heeled Style, you can move up to twice your speed when using the Shot on the Run or Spring Attack feats"
+    },
+    {
+      "key": "Spring-Heeled Style",
+      "category": "Combat",
+      "name": "Spring-Heeled Style",
+      "description": "You cunningly dart across the battlefield from foe to foe, taking advantage of your armor's flexibility to duck blows. If using this style during any round in which you take a move action to move 10 or more feet, you gain a +2 bonus on weapon attack rolls until the start of your next turn. While using this style, you gain the AC bonus from Mobility against attacks of opportunity provoked by making a ranged attack or loading a ranged weapon. [Special] A character with the armor training class feature can use Spring-Heeled Style while wearing any type of armor with which she is proficient."
+    },
+    {
+      "key": "Swift Iron Style",
+      "category": "Combat",
+      "name": "Swift Iron Style",
+      "description": "You have learned to move in ways that better accommodate your armor, and can maneuver easily despite its bulk. While using this style, you treat the armor check penalty of your armor as if it were 1 less, and the maximum Dexterity bonus to AC as if it were 1 higher. [Special] A character with the armor training class feature can use Swift Iron Style while wearing any type of armor with which she is proficient. These benefits stack with armor training."
+    },
+    {
+      "key": "Swift Refuge",
+      "category": "Combat",
+      "name": "Swift Refuge",
+      "description": "You quickly turn, forcing devastating blows to be blunted by the thickest part of your armor. Once per day when using Swift Iron Style, when you're hit by a weapon, unarmed attack, or natural weapon, you can treat all dice other than the weapon's base damage dice (including extra dice from sneak attack, critical hit, magic special weapon abilities, and Vital Strike) as having rolled 1s. You can use this ability a second time per day when your base attack bonus reaches +8, and a third time at +16."
+    },
+    {
+      "key": "Swift Sprint",
+      "category": "Combat",
+      "name": "Swift Sprint",
+      "description": "You balance your armor expertly, allowing you to run and sprint without impediment. When you're charging, running, or taking no action in your turn other than movement, your armor does not reduce your movement."
+    },
+    {
+      "key": "Upsetting Shield Style",
+      "category": "Combat",
+      "name": "Upsetting Shield Style",
+      "description": "You can strike at weapons to upset enemy attacks. You can shield bash with a buckler as if it were a light shield, and you can use the buckler in conjunction with any feats or abilities that normally apply to light shields. While using this style, whenever you successfully deal damage to an opponent with a shield bash using your buckler, that opponent takes a -2 penalty on all attack rolls made against you until the start of your next turn."
+    },
+    {
+      "key": "Upsetting Strike",
+      "category": "Combat",
+      "name": "Upsetting Strike",
+      "description": "You can turn the tables on disoriented opponents. While you are using Upsetting Shield Style, if a foe is taking a penalty on attack rolls against you as a result of Upsetting Shield Style, and that foe makes a melee attack roll against you that misses your AC by 5 or more, that foe provokes an attack of opportunity from you. You can only make one attack of opportunity against an opponent in this manner each round."
+    },
+    {
+      "key": "Upsetting Vengeance",
+      "category": "Combat",
+      "name": "Upsetting Vengeance",
+      "description": "You punish those who fail to press their attack. While using Upsetting Shield Style, the penalty on attack rolls foes take for being hit by your shield bash attack applies to their attacks against any target. If an adjacent foe taking this penalty makes an attack roll against any target and misses the target's AC by 5 or more, that foe provokes an attack of opportunity from you. You can only make one attack of opportunity against an opponent as a result of this feat or Upsetting Strike each round."
+    },
+    {
+      "key": "Vanguard Hustle",
+      "category": "Combat",
+      "name": "Vanguard Hustle",
+      "description": "You are able to protect allies from a distance. Add half of your shield's enhancement bonus to the shield bonus to AC that you grant to an ally using the Saving Shield feat. While using Vanguard Style, whenever you increase your threatened area with Combat Patrol, your ward retains the bonuses of Vanguard Style as long as he remains within your threatened area, and you can use Bodyguard, Saving Shield, and Vanguard Style whenever an ally that is within this threatened area is the target of an attack."
+    },
+    {
+      "key": "Vanguard Style",
+      "category": "Combat",
+      "name": "Vanguard Style",
+      "description": "You can bring your shield to bear against dangers that threaten your allies. While using this style, when an adjacent ally is required to make a Reflex saving throw, you can expend a use of an attack of opportunity to attempt the aid another action to improve your ally's Reflex save. Your ally gains a +2 bonus to all Reflex saves while adjacent to you until the beginning of your next turn."
+    },
+    {
+      "key": "Vanguard Ward",
+      "category": "Combat",
+      "name": "Vanguard Ward",
+      "description": "You strongly defend your allies. While using Vanguard Style, when an adjacent ally is attacked or required to make a Reflex saving throw, you can expend a use of an attack of opportunity to use both Bodyguard and Vanguard Style to protect that ally. You can also lose your shield bonus to AC to grant your ally a shield bonus to AC of the same value for as long as that ally gains a bonus to Reflex saves from Vanguard Style."
+    },
+    {
+      "key": "Cushioning Shield",
+      "category": "Combat",
+      "name": "Cushioning Shield",
+      "description": "You let your shield absorb some of the damage from a fall. When you fall 10 or more feet, you can direct half of the falling damage you would take to your shield. This damage ignores the shield's hardness."
+    },
+    {
+      "key": "Defended Movement",
+      "category": "Combat",
+      "name": "Defended Movement",
+      "description": "You deftly block attacks with your shield while moving through battle. You gain a +2 bonus to your AC against attacks of opportunity. [Special] Defended Movement counts as both Dodge and Mobility for the purposes of feats that have Dodge and Mobility as prerequisites."
+    },
+    {
+      "key": "Feint Defender",
+      "category": "Combat",
+      "name": "Feint Defender",
+      "description": "You use your shield to conceal your own body language and keep your attention focused. You add your shield's bonus to AC to the DC of feint attempts against you."
+    },
+    {
+      "key": "Greater Ray Shield",
+      "category": "Combat",
+      "name": "Greater Ray Shield",
+      "description": "You can turn your shield to deflect rays and other ranged attacks without harming it. When you use the Ray Shield feat, your shield is not affected by the deflected ranged touch attack."
+    },
+    {
+      "key": "Guarded Charge",
+      "category": "Combat",
+      "name": "Guarded Charge",
+      "description": "Your raised shield protects you as you charge forward. When performing a bull rush or overrun combat maneuver as part of a charge, you don't provoke an attack of opportunity for that maneuver. If you already have the Improved Bull Rush or Improved Overrun feats, you gain an additional +2 bonus on your combat maneuver check when attempting the respective maneuver. [Special] This feat counts as having a Strength score of 13 and Power Attack for the purposes of meeting the prerequisites of Improved Bull Rush and Improved Overrun, and for feats that require either of those two feats as prerequisites.[NOTE:Unable to implement 13 Strength ONLY for these feats]"
+    },
+    {
+      "key": "Shield Brace",
+      "category": "Combat",
+      "name": "Shield Brace",
+      "description": "You've mastered the art of balancing a polearm's weight against a shield's stability. You can use a two-handed weapon sized appropriately for you from the polearm or spears weapon group while also using a light, heavy, or tower shield with which you are proficient. The shield's armor check penalty (if any) applies to attacks made with the weapon."
+    },
+    {
+      "key": "Shield Material Expertise",
+      "category": "Combat",
+      "name": "Shield Material Expertise",
+      "description": "You emphasize and exploit the potential of the special material from which your shield is made. When wielding a shield made of certain materials, you can use the granted ability twice per day."
+    },
+    {
+      "key": "Shield Material Mastery",
+      "category": "Combat",
+      "name": "Shield Material Mastery",
+      "description": "Your extraordinary understanding of the special materials from which your shield is made lets you take advantage of it more often. You can use the ability granted by Shield Material Expertise two additional times per day."
+    },
+    {
+      "key": "Shielded Mage",
+      "category": "Combat",
+      "name": "Shielded Mage",
+      "description": "You have learned how to cast spells from behind the safety of a shield. You reduce the arcane spell failure of any shield you use by 15% (to a minimum of 0%). Using a shield does not prevent you from completing somatic spell components with the hand wielding the shield."
+    },
+    {
+      "key": "Shielded Stand",
+      "category": "Combat",
+      "name": "Shielded Stand",
+      "description": "You can cover an effort to regain your feet. As a swift action, you can prevent yourself or an adjacent ally from provoking an attack of opportunity when standing from prone or when picking up an object from the ground."
+    },
+    {
+      "key": "Stumbling Bash",
+      "category": "Combat",
+      "name": "Stumbling Bash",
+      "description": "Your shield bash causes your enemies to falter. Creatures struck by your shield bash take a -2 penalty to their AC until the end of your next turn."
+    },
+    {
+      "key": "Toppling Bash",
+      "category": "Combat",
+      "name": "Toppling Bash",
+      "description": "Your shield bash throws your enemies off balance. As a swift action when you hit a creature with a shield bash, you can attempt a trip combat maneuver against that creature at a -5 penalty. This does not provoke an attack of opportunity, and if your attempt fails by 10 or more, you are not knocked prone."
+    },
+    {
+      "key": "Tower Shield Specialist",
+      "category": "Combat",
+      "name": "Tower Shield Specialist",
+      "description": "You wield tower shields with ease. You reduce the armor check penalty for tower shields by 3, and if you have the armor training class feature, you modify the armor check penalty and maximum Dexterity bonus of tower shields as if they were armor."
+    },
+    {
+      "key": "Unhindering Shield",
+      "category": "Combat",
+      "name": "Unhindering Shield",
+      "description": "You are accustomed to fighting with your shield. You still gain a buckler's bonus to AC even if you use your shield hand for some other purpose. When you wield a buckler, your shield hand is considered free for the purposes of casting spells, wielding weapons, and using any other abilities that require you to have a free hand or interact with your shield, such as the swashbuckler's precise strike deed or the Weapon Finesse feat. [Special] A monk with this feat is not considered to be using a shield for the purposes of his AC bonus, fast movement, or flurry of blows."
+    },
+    {
+      "key": "Advanced Armor Training Replacement",
+      "category": "Special",
+      "name": "Advanced Armor Training Replacement",
+      "description": "You may replace a level of armor training for an advance armor training option. Select one advanced armor training option. [Special] This feat will replace a level of armor training. If you do so, you still gains the ability to move at your normal speed while wearing medium armor at 3rd level, and while wearing heavy armor at 7th level."
+    }
+  ]
+}

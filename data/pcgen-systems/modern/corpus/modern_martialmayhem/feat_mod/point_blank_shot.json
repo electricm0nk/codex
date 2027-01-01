@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Point Blank Shot",
+    "name": "Point Blank Shot",
+    "description": null,
+    "mod_of": {
+      "kind": "feat",
+      "key": "Point Blank Shot",
+      "category": "FEAT"
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "BallisticFistPre"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/martial_arts_mayhem/martialmayhem_feats_mods.lst",
+    "sha256": "506965e1915d75ff4d44279e4d021fdc8e9099d20699ab1a22dc455e8951250a",
+    "line": 24,
+    "record_key": "CATEGORY=FEAT|Point Blank Shot.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

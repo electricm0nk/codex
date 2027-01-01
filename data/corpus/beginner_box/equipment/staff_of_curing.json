@@ -8,7 +8,21 @@
     "name": "Staff of Curing",
     "cost_gp": 4500.0,
     "weight_lbs": 5.0,
-    "description": null
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Staff of Curing|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Cure Light Wounds"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of Curing|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Moderate Wounds"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of Curing|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Cure Serious Wounds"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

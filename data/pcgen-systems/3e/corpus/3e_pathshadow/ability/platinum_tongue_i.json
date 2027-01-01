@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T19:24:50Z",
+  "data": {
+    "key": "Platinum Tongue I",
+    "name": "Platinum Tongue I",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LAPlatinumTongue.RoguePrinceLAPL1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LAPlatinumTongue"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Rogue Prince=1"
+      },
+      {
+        "key": "SAB",
+        "value": "Platinum Tongue I (Ex)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Bluff,Diplomacy,Gather Information|2|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.106"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_shadow/pathshadow_feats_hidden_legendary.lst",
+    "sha256": "d78151eb96d7bb186339983037d335cb1d3b73204c0c1887f0850abb17bba1e4",
+    "line": 443,
+    "record_key": "Platinum Tongue I"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

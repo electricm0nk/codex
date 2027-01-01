@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:38Z",
+  "data": {
+    "key": "Wounding Handgun +1",
+    "name": "Wounding Handgun +1",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Glock 17"
+      },
+      {
+        "key": "TYPE",
+        "value": "FX.Specific.Weapon.Ranged.Standard.Firearm.Pistol.Ballistic.Personal.Semiauto"
+      },
+      {
+        "key": "COST",
+        "value": "28"
+      },
+      {
+        "key": "WT",
+        "value": "2"
+      },
+      {
+        "key": "BASEITEM",
+        "value": "Glock 17 (9mm autoloader)"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "2d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MASTERCRAFT_WEAP_HIT_1.PLUS1W"
+      },
+      {
+        "key": "RANGE",
+        "value": "30"
+      },
+      {
+        "key": "SIZE",
+        "value": "S"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfxitems"
+      },
+      {
+        "key": "SPROP",
+        "value": "Magazine 17, Lic(+1), Victim bleeds and loses 1 HP/hit each round until treated"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|S"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_fx/modernfx_equip.lst",
+    "sha256": "d488e31c8d8f1efd9cfa2467e38955d8b3881b410f66180e321ef993a5266b10",
+    "line": 39,
+    "record_key": "Wounding Handgun +1"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

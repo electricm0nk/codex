@@ -1,0 +1,49 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Insurgent Technique ~ Holy Thorns",
+    "name": "Holy Thorns",
+    "class": "Insurgent Technique",
+    "description": "Once per day as a swift action, the rose warden can cause thorns to magically sprout from her weapon. The weapon counts as good-aligned for purposes of overcoming DR. A lawful or evil target damaged by this weapon must succeed at a Fortitude save (DC %1) or be wracked with pain and become staggered for 1 round. The thorns dissipate after %2 rounds.|10+RoseWardenLVL+INT|RoseWardenLVL",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Insurgent Technique ~ Holy Thorns"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InsurgentTechnique"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per day as a swift action, the rose warden can cause thorns to magically sprout from her weapon. The weapon counts as good-aligned for purposes of overcoming DR. A lawful or evil target damaged by this weapon must succeed at a Fortitude save (DC %1) or be wracked with pain and become staggered for 1 round. The thorns dissipate after %2 rounds.|10+RoseWardenLVL+INT|RoseWardenLVL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/pathr_abilities_class.lst",
+    "sha256": "06f3185ab5d24a403e7e1c8931be66cfbc901ede658a352a323daeae8d1861fc",
+    "line": 158,
+    "record_key": "Insurgent Technique ~ Holy Thorns"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,24 @@
+run_tests.sh: running on guest test-01 at 370bfc2e316dc3192efd5ed6ea35ca5e417ef2e7 plus the uncommitted tree
+codex verify — mode: --only, jobs: 6
+repo:  /home/ubuntu/trees/stc45-gear
+logs:  /tmp/codex-verify-dBlcT1
+---------------------------------------------------------------
+==> slow-list-check — python3 scripts/slow_tier.py check
+    PASS  slow-list-check  (slow tier: 375 listed tests, every one marked)
+---------------------------------------------------------------
+==> slow — python3 scripts/slow_tier.py run  (repo root and apps/desktop/src-tauri)
+    FAIL  slow  (exit 1; slow tier root: 98 of 99 listed tests passed; cargo exit 101;slow tier desktop: 275 of 276 listed tests passed; cargo exit 101; — /tmp/codex-verify-dBlcT1/slow.log)
+---------------------------------------------------------------
+==> corpus-sweep — cargo run --locked --bin corpus_literal_sweep  (repo root)
+    FAIL  corpus-sweep  (byte-level mismatch, absent corpus, or malformed record (exit 1) — /tmp/codex-verify-dBlcT1/corpus-sweep.log)
+---------------------------------------------------------------
+==> sheet-rules-check — cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check  (repo root)
+    FAIL  sheet-rules-check  (package stale, source-format literal, or a variable with no table (exit 1) — /tmp/codex-verify-dBlcT1/sheet-rules-check.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  slow-list-check
+  FAILED:  3  slow corpus-sweep sheet-rules-check
+
+MEASURED (scripts/verify-baselines.env format):
+
+RESULT: FAIL — logs in /tmp/codex-verify-dBlcT1

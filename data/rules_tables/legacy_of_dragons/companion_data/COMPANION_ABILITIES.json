@@ -1,0 +1,247 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "legacy_of_dragons/companion_data/COMPANION_ABILITIES",
+  "licence": {
+    "license": "OGL",
+    "book": "legacy_of_dragons",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Drake Companion ~ Breath Weapon (Cold)",
+      "name": "Breath Weapon (Cold)",
+      "facet": "SpecialAttack",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialAttack",
+        "DrakeBreath"
+      ],
+      "description": "The drake gains a breath weapon it can use %1/day that fires a glob of cold up to 60 feet. It deals %2d6 points of cold damage in a %3-foot-radius spread (Reflex half; DC %4).",
+      "description_variables": [
+        "DrakeCompanionTimes",
+        "DrakeCompanionBreathDamage",
+        "DrakeCompanionBreathRadius",
+        "DrakeCompanionBreathDC"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.23",
+      "owners": [
+        "Companion (Cold Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 25
+    },
+    {
+      "key": "Drake Companion ~ Breath Weapon (Fire)",
+      "name": "Breath Weapon (Fire)",
+      "facet": "SpecialAttack",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialAttack",
+        "DrakeBreath"
+      ],
+      "description": "The drake gains a breath weapon it can use %1/day that fires a glob of fire up to 60 feet. It deals %2d6 points of fire damage in a %3-foot-radius spread (Reflex half; DC %4).",
+      "description_variables": [
+        "DrakeCompanionTimes",
+        "DrakeCompanionBreathDamage",
+        "DrakeCompanionBreathRadius",
+        "DrakeCompanionBreathDC"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.23",
+      "owners": [
+        "Companion (Fire Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 27
+    },
+    {
+      "key": "Drake Companion ~ Burrow",
+      "name": "Burrow",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialQuality"
+      ],
+      "description": "The drake gains a burrow speed of 10 feet.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.23",
+      "owners": [
+        "Companion (Earth Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 30
+    },
+    {
+      "key": "Drake Companion ~ Glide",
+      "name": "Glide",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialQuality"
+      ],
+      "description": "The drake is able to take ranks in Fly. It can slow its fall to 60 feet per round, and it takes no falling damage as long as it can take actions and succeeds at a DC 15 Fly check each round. As it falls, it can take a move action to move up to 30 feet laterally in a straight line, or two move actions to move up to 60 feet laterally in a straight line. The drake can't gain height while gliding.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.24",
+      "owners": [
+        "Companion (Air Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 37
+    },
+    {
+      "key": "Drake Companion ~ Magic Attacks",
+      "name": "Magic Attacks",
+      "facet": "SpecialAttack",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialAttack"
+      ],
+      "description": "The drake's attacks count as magic.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.24",
+      "owners": [
+        "Companion (Aether Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 40
+    },
+    {
+      "key": "Drake Companion ~ Mount",
+      "name": "Mount",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialQuality"
+      ],
+      "description": "The drake deigns to allow its charge to ride it, as long as she is at least one size category smaller than the drake. While carrying a rider, the drake can't burrow and it loses the benefits of the highest-level drake power it has from the following list (ordered from highest-level to lowest-level): greater flight, improved flight, flight, or glide.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.24",
+      "owners": [
+        "Companion (Aether Drake)",
+        "Companion (Air Drake)",
+        "Companion (Cold Drake)",
+        "Companion (Earth Drake)",
+        "Companion (Fire Drake)",
+        "Companion (Water Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 41
+    },
+    {
+      "key": "Drake Companion ~ Swim",
+      "name": "Swim",
+      "facet": "SpecialQuality",
+      "delivery": null,
+      "type_segments": [
+        "DrakeCompanionPower",
+        "SpecialQuality"
+      ],
+      "description": "The drake gains a 20-foot swim speed.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.24",
+      "owners": [
+        "Companion (Water Drake)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 44
+    },
+    {
+      "key": "Calligraphy Wyrm ~ Change Shape",
+      "name": "Change Shape",
+      "facet": "SpecialQuality",
+      "delivery": "Supernatural",
+      "type_segments": [
+        "SpecialQuality",
+        "Supernatural"
+      ],
+      "description": "As a full-round action, a calligraphy wyrm can turn into a golden fountain pen decorated with designs reminiscent of sovereign dragons. The wyrm gains hardness 5 but loses all its senses except hearing and blindsight, and cannot take any actions other than to return to its dragon form as a full-round action. The golden pen counts as a masterwork tool for the purpose of Craft (calligraphy) checks.",
+      "description_variables": [],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.26",
+      "owners": [
+        "Calligraphy Wyrm",
+        "Familiar (Calligraphy Wyrm)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 54
+    },
+    {
+      "key": "Calligraphy Wyrm ~ Ink Spray",
+      "name": "Ink Spray",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SpecialAttack",
+        "Extraordinary"
+      ],
+      "description": "As a standard action every 2d4 rounds, a calligraphy wyrm can sneeze a 10-foot cone of ink. Creatures must succeed at a DC %1 Reflex save or be covered in ink. Affected creatures are treated as though they had failed a saving throw against glitterdust, except that affected creatures don't take a penalty on Stealth checks, and can remove the blinded condition automatically as a standard action.",
+      "description_variables": [
+        "CHA+11"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.26",
+      "owners": [
+        "Calligraphy Wyrm",
+        "Familiar (Calligraphy Wyrm)"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 55
+    },
+    {
+      "key": "Pseudowyvern ~ Poison",
+      "name": "Poison",
+      "facet": "SpecialAttack",
+      "delivery": "Extraordinary",
+      "type_segments": [
+        "SpecialAttack",
+        "Extraordinary"
+      ],
+      "description": "Sting-injury; save DC %1; frequency 1/round for 2 rounds; effect 1 Constitution damage; cure 1 save.",
+      "description_variables": [
+        "CON+11"
+      ],
+      "description_variants": [],
+      "stat_adjustments": [],
+      "source_page": "p.27",
+      "owners": [
+        "Familiar (Pseudowyvern)",
+        "Pseudowyvern"
+      ],
+      "cross_book_owners": [],
+      "source_file": "lod_abilities_companion",
+      "source_line": 57
+    }
+  ]
+}

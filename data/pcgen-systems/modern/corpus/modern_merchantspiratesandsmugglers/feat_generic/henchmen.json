@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:59:48Z",
+  "data": {
+    "key": "Henchmen",
+    "name": "Henchmen",
+    "description": "You have a group of followers.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=3"
+      },
+      {
+        "key": "SAB",
+        "value": "Leadership score %|LeadershipScore"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LeadershipScore|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a group of followers."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LeadershipScore|TL+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_space/merchants_pirates_and_smugglers/merchantspiratesandsmugglers_feats.lst",
+    "sha256": "9da8bd2954bf54c8177407b5d17006859f62eeb202b510ea1018f2ac5640ccf1",
+    "line": 11,
+    "record_key": "Henchmen"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

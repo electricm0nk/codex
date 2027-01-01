@@ -1,0 +1,22 @@
+.F......
+======================================================================
+FAIL: test_the_committed_list_and_marks_agree (scripts.tests.test_slow_tier.Check.test_the_committed_list_and_marks_agree)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/trees/stc45-spells/scripts/tests/test_slow_tier.py", line 80, in test_the_committed_list_and_marks_agree
+    self.assertEqual(slow_tier.check(slow_tier.rows()), [])
+AssertionError: Lists differ: ['marked slow but not in slow-tier.tsv: pr[64 chars]ass'] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+'marked slow but not in slow-tier.tsv: print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class'
+
++ []
+- ['marked slow but not in slow-tier.tsv: '
+-  'print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class']
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.080s
+
+FAILED (failures=1)
+marked slow but not in slow-tier.tsv: print_pf_blocks_spell_page_prints_an_archetypes_granted_casting_class

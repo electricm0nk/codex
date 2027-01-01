@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shadow Mystery ~ Living Shadow",
+    "name": "Living Shadow",
+    "class": "Oracle",
+    "description": "Your body dissolves, and you become a living shadow. This ability functions as gaseous form. You can use this ability %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|!PRECLASS:1,Oracle=17 Your body dissolves, and you become a living shadow. This ability functions as shadow body, except you also gain DR 10/magic and become immune to poison, sneak attacks, and critical hits as if also using gaseous form. You can use this ability %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|LivingShadowDuration",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shadow Mystery ~ Living Shadow"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialAttack.OracleRevelation.ShadowRevelation.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LivingShadowDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body dissolves, and you become a living shadow. This ability functions as gaseous form. You can use this ability %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|!PRECLASS:1,Oracle=17"
+      },
+      {
+        "key": "DESC",
+        "value": "Your body dissolves, and you become a living shadow. This ability functions as shadow body, except you also gain DR 10/magic and become immune to poison, sneak attacks, and critical hits as if also using gaseous form. You can use this ability %1 minutes per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|LivingShadowDuration"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LivingShadowDuration|OracleLVL|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_shadows/bos_abilities_class.lst",
+    "sha256": "a846e197354d69bf7db81301e338435452b13d912f33f5f93deabcc6c49bc7c9",
+    "line": 93,
+    "record_key": "Shadow Mystery ~ Living Shadow"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

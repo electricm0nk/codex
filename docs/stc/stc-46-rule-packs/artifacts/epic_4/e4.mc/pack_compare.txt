@@ -1,0 +1,176 @@
+== 1. records per kind (file lengths; the manifest's own counts must agree)
+kinds 42 -> 41; records 1620 -> 1622
+  armor: 27 -> 0
+  civilian_armor: 4 -> 0
+  derived_value: 14 -> 15
+  item: 43 -> 74
+  slot_container: 0 -> 1
+manifest keys removed: ['format', 'source_pages'] added: ['engine', 'license', 'maker', 'rules_version'] changed: ['kinds', 'version']
+== 2. match every after record to a before record
+matched 1620; added 2: Counter({'derived_value': 1, 'slot_container': 1}); removed 0
+moved kind: Counter({('armor', 'item'): 27, ('civilian_armor', 'item'): 4})
+added records' keys: [('derived_value', ['formula', 'formula_text', 'kind', 'name', 'sheet_label', 'source_page', 'text', 'text_only']), ('slot_container', ['accepts', 'kind', 'name', 'slots', 'source_page'])]
+== 3. key-level change per matched record: (kind, key, what) -> records
+  action                 effects                moved whole to effects_draft0                 2
+  action                 effects_draft0         new key, value moved whole from effects       2
+  archetype              features               value changed (see 4)                         8
+  archetype              text                   dropped: text-only with empty text            4
+  archetype              text_only              dropped: text-only with empty text            4
+  armor->item            armor_tags             value changed (see 4)                         3
+  armor->item            kind                   value changed (see 4)                         27
+  armor->item            kind_draft0            new key (see 4 for its values)                27
+  armor->item            slot                   new key (see 4 for its values)                27
+  armor->item            values                 new key (see 4 for its values)                27
+  armor_mod              effects                moved whole to effects_draft0                 7
+  armor_mod              effects                value changed (see 4)                         2
+  armor_mod              effects_draft0         new key (see 4 for its values)                2
+  armor_mod              effects_draft0         new key, value moved whole from effects       7
+  background             choices                moved whole to choices_draft0                 69
+  background             choices                value changed (see 4)                         2
+  background             choices_draft0         new key (see 4 for its values)                2
+  background             choices_draft0         new key, value moved whole from choices       69
+  background             effects                moved whole to effects_draft0                 31
+  background             effects                value changed (see 4)                         61
+  background             effects_draft0         new key (see 4 for its values)                61
+  background             effects_draft0         new key, value moved whole from effects       31
+  civilian_armor->item   armor_tags             value changed (see 4)                         4
+  civilian_armor->item   kind                   value changed (see 4)                         4
+  civilian_armor->item   kind_draft0            new key (see 4 for its values)                4
+  civilian_armor->item   slot                   new key (see 4 for its values)                4
+  civilian_armor->item   values                 new key (see 4 for its values)                4
+  class                  text                   dropped: text-only with empty text            4
+  class                  text_only              dropped: text-only with empty text            4
+  class_core_ability     choices                moved whole to choices_draft0                 2
+  class_core_ability     choices_draft0         new key, value moved whole from choices       2
+  class_core_ability     effects                moved whole to effects_draft0                 2
+  class_core_ability     effects_draft0         new key, value moved whole from effects       2
+  constellation_node     choices                moved whole to choices_draft0                 7
+  constellation_node     choices_draft0         new key, value moved whole from choices       7
+  constellation_node     effects                moved whole to effects_draft0                 16
+  constellation_node     effects                value changed (see 4)                         15
+  constellation_node     effects_draft0         new key (see 4 for its values)                15
+  constellation_node     effects_draft0         new key, value moved whole from effects       16
+  constellation_talent   choices                moved whole to choices_draft0                 4
+  constellation_talent   choices_draft0         new key, value moved whole from choices       4
+  constellation_talent   effects                moved whole to effects_draft0                 4
+  constellation_talent   effects_draft0         new key, value moved whole from effects       4
+  creation_step          choices                moved whole to choices_draft0                 7
+  creation_step          choices_draft0         new key, value moved whole from choices       7
+  creation_step          pieces                 new key (see 4 for its values)                6
+  cybernetic             effects                moved whole to effects_draft0                 13
+  cybernetic             effects                value changed (see 4)                         18
+  cybernetic             effects_draft0         new key (see 4 for its values)                18
+  cybernetic             effects_draft0         new key, value moved whole from effects       13
+  derived_value          by_choice              new key (see 4 for its values)                1
+  derived_value          formula                GONE (see 4)                                  2
+  derived_value          formula                dropped: was null                             1
+  derived_value          formula                moved whole to formula_draft0                 2
+  derived_value          formula                value changed (see 4)                         8
+  derived_value          formula_by_archetype   GONE (see 4)                                  1
+  derived_value          formula_draft0         new key (see 4 for its values)                2
+  derived_value          formula_draft0         new key, value moved whole from formula       2
+  derived_value          inputs                 value changed (see 4)                         7
+  derived_value          text_only              value changed (see 4)                         4
+  drone                  choices                moved whole to choices_draft0                 1
+  drone                  choices_draft0         new key, value moved whole from choices       1
+  evolutionary_trait     effects                moved whole to effects_draft0                 6
+  evolutionary_trait     effects_draft0         new key, value moved whole from effects       6
+  explosive              type_tags              value changed (see 4)                         5
+  explosive              weapon_tags            value changed (see 4)                         9
+  feature                choices                moved whole to choices_draft0                 33
+  feature                choices                value changed (see 4)                         4
+  feature                choices_draft0         new key (see 4 for its values)                4
+  feature                choices_draft0         new key, value moved whole from choices       33
+  feature                effects                moved whole to effects_draft0                 54
+  feature                effects                value changed (see 4)                         1
+  feature                effects_draft0         new key (see 4 for its values)                1
+  feature                effects_draft0         new key, value moved whole from effects       54
+  feature                grants                 value changed (see 4)                         2
+  feature                name                   value changed (see 4)                         21
+  feature                printed_name           new key (see 4 for its values)                21
+  flaw                   effects                moved whole to effects_draft0                 6
+  flaw                   effects                value changed (see 4)                         2
+  flaw                   effects_draft0         new key (see 4 for its values)                2
+  flaw                   effects_draft0         new key, value moved whole from effects       6
+  grimoire               text                   dropped: text-only with empty text            12
+  grimoire               text_only              dropped: text-only with empty text            12
+  item                   tag_refs               new key (see 4 for its values)                1
+  item                   tag_refs               new key, value moved whole from tags          42
+  item                   tags                   GONE (see 4)                                  1
+  item                   tags                   moved whole to tag_refs                       42
+  mutation               effects                moved whole to effects_draft0                 12
+  mutation               effects_draft0         new key, value moved whole from effects       12
+  rules_table            rows                   value changed (see 4)                         14
+  rules_table            rows_data              new key (see 4 for its values)                13
+  sheet_field            filled_by              value changed (see 4)                         111
+  sheet_field            filled_by_draft0       new key (see 4 for its values)                91
+  sheet_field            name                   value changed (see 4)                         22
+  sheet_field            printed_name           new key (see 4 for its values)                22
+  spell                  tags                   value changed (see 4)                         9
+  tag                    effects                moved whole to effects_draft0                 10
+  tag                    effects                value changed (see 4)                         6
+  tag                    effects_draft0         new key (see 4 for its values)                6
+  tag                    effects_draft0         new key, value moved whole from effects       10
+  tag                    name                   value changed (see 4)                         31
+  tag                    printed_name           new key (see 4 for its values)                31
+  talent                 choices                moved whole to choices_draft0                 12
+  talent                 choices_draft0         new key, value moved whole from choices       12
+  talent                 effects                moved whole to effects_draft0                 25
+  talent                 effects                value changed (see 4)                         5
+  talent                 effects_draft0         new key (see 4 for its values)                5
+  talent                 effects_draft0         new key, value moved whole from effects       25
+  weapon                 attack_profiles        value changed (see 4)                         4
+  weapon                 attack_tags            value changed (see 4)                         4
+  weapon                 type_tags              value changed (see 4)                         10
+  weapon                 weapon_tags            value changed (see 4)                         6
+  weapon_art             effects                moved whole to effects_draft0                 2
+  weapon_art             effects_draft0         new key, value moved whole from effects       2
+  weapon_mod             effects                GONE (see 4)                                  1
+  weapon_mod             effects                moved whole to effects_draft0                 27
+  weapon_mod             effects_draft0         new key (see 4 for its values)                1
+  weapon_mod             effects_draft0         new key, value moved whole from effects       27
+  weapon_mod             tag_definitions        value changed (see 4)                         1
+records with any change: 699 of 1620
+== 4. leaf provenance: every scalar in an after record, where did it come from
+    33126 in the same record before
+      165 a pointer following a record renamed unique
+      150 a value name renamed by the map
+      146 NEW
+       35 a kind or one of the record's own field names
+NEW by kind and path:
+  creation_step      /pieces[]/piece                                            13 distinct 5
+  derived_value      /formula                                                    3 distinct 3
+  derived_value      /formula_draft0                                             1 distinct 1
+  derived_value      /inputs[]/value                                             3 distinct 3
+  derived_value      /text_only                                                  4 distinct 1
+  item               /slot                                                      31 distinct 1
+  sheet_field        /filled_by                                                 91 distinct 1
+== 5. leaves lost: a scalar of a before record that is nowhere in its after record
+   archetype /text str 4
+   class /text str 4
+   class /text_only bool 4
+   derived_value /formula NoneType 1
+   derived_value /formula str 4
+   derived_value /inputs[]/value str 3
+   derived_value /text_only bool 4
+   grimoire /text str 12
+   grimoire /text_only bool 12
+lost total: 48
+== 6. the layout: every string in layout/sheet.json
+   /pages[]/pieces[]/boxes number/bool 81
+   /pages[]/pieces[]/heading OTHER 5
+   /pages[]/pieces[]/heading a string of a sheet_field record 51
+   /pages[]/pieces[]/kinds[] a string of a sheet_field record 40
+   /pages[]/pieces[]/label a string of a sheet_field record 96
+   /pages[]/pieces[]/piece OTHER 93
+   /pages[]/pieces[]/piece a string of a sheet_field record 31
+   /pages[]/pieces[]/place/span number/bool 124
+   /pages[]/pieces[]/place/under number/bool 2
+   /pages[]/pieces[]/place/x number/bool 124
+   /pages[]/pieces[]/record/kind a kind 1
+   /pages[]/pieces[]/record/kind a string of a sheet_field record 11
+   /pages[]/pieces[]/record/name a record name 1
+   /pages[]/pieces[]/record/name a string of a sheet_field record 11
+   /pages[]/pieces[]/row a record name 13
+   /pages[]/pieces[]/row a string of a sheet_field record 2
+   /pages[]/pieces[]/text a string of a sheet_field record 3

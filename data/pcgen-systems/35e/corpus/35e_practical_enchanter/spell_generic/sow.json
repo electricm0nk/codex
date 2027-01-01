@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Sow",
+    "name": "Sow",
+    "description": "Sow scatters and tamps in if necessary up to five hundred pounds of unresisting material over an area of up to one acre either evenly or in some simple pattern (such as even rows). Such material arrives with no particular force behind it, and in no particular orientation. It's commonly used for sowing seed, spreading fertilizer or lime, and scattering straw or compost. Pranksters often use it to scatter mud or other minor debris over their targets. More militaristic applications are possible, but depend on having something appropriate ready to hand. If you just happen to have a huge stock of caltrops, or heated, flaming, oil, or green slime, or some such, you may be able to cause a great deal of havoc with a bit of simple hedge wizardry. Of course, that kind of thing rarely comes up without a good deal of careful planning and preparation.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Transmutation"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Medium"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "One acre maximum"
+      },
+      {
+        "key": "DURATION",
+        "value": "Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Sow scatters and tamps in if necessary up to five hundred pounds of unresisting material over an area of up to one acre either evenly or in some simple pattern (such as even rows). Such material arrives with no particular force behind it, and in no particular orientation. It's commonly used for sowing seed, spreading fertilizer or lime, and scattering straw or compost. Pranksters often use it to scatter mud or other minor debris over their targets. More militaristic applications are possible, but depend on having something appropriate ready to hand. If you just happen to have a huge stock of caltrops, or heated, flaming, oil, or green slime, or some such, you may be able to cause a great deal of havoc with a bit of simple hedge wizardry. Of course, that kind of thing rarely comes up without a good deal of careful planning and preparation."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 679,
+    "record_key": "Sow"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

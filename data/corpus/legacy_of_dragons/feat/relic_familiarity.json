@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Relic Familiarity",
+    "category": "General",
+    "name": "Relic Familiarity",
+    "description": "Your clan had an impressive collection of ancient artifacts, and you often see things on your journey that remind you of items in the clan hoard. You gain a +2 bonus on Appraise checks to determine an item's value and on Spellcraft checks to determine an item's magic properties. For every 5 points by which you exceed the DC, you can determine additional details about the item at the GM's discretion, such as its country of origin, the crafter's race, techniques employed in its creation, or whether it has any historical significance.",
+    "prerequisites": [
+      "PRERACE:1,Wyvaran",
+      "PRETEXT:Wyvaran."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_feats.lst",
+    "sha256": "fa75872701a7bce55e74407b9bca5440cf8e426e07a22ae35b20a1f86f690a30",
+    "line": 18,
+    "record_key": "Relic Familiarity"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

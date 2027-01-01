@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Solar Mystery ~ Torch Touch",
+    "name": "Torch Touch",
+    "class": "Inquisitor",
+    "description": "As a move action, you can alter the amount of light shed by any nonmagical light source within 60 feet so that its light radius is either halved or doubled. You can affect light sources up to the size of a torch.|!PRECLASS:1,Inquisitor=7 You can affect any Medium or smaller nonmagical light source (such as a campfire).|PRECLASS:1,Inquisitor=7|!PRECLASS:1,Inquisitor=14 You can affect Large or smaller nonmagical light sources (such as bonfires) and magical light sources up to the size of an everburning torch.|PRECLASS:1,Inquisitor=14 If a creature is holding the light source you are trying to affect, the creature can attempt a Reflex save to avoid the effect.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Solar Mystery ~ Torch Touch"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterSolarRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can alter the amount of light shed by any nonmagical light source within 60 feet so that its light radius is either halved or doubled."
+      },
+      {
+        "key": "DESC",
+        "value": " You can affect light sources up to the size of a torch.|!PRECLASS:1,Inquisitor=7"
+      },
+      {
+        "key": "DESC",
+        "value": " You can affect any Medium or smaller nonmagical light source (such as a campfire).|PRECLASS:1,Inquisitor=7|!PRECLASS:1,Inquisitor=14"
+      },
+      {
+        "key": "DESC",
+        "value": " You can affect Large or smaller nonmagical light sources (such as bonfires) and magical light sources up to the size of an everburning torch.|PRECLASS:1,Inquisitor=14"
+      },
+      {
+        "key": "DESC",
+        "value": " If a creature is holding the light source you are trying to affect, the creature can attempt a Reflex save to avoid the effect."
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 528,
+    "record_key": "Ravener Hunter ~ Solar Mystery ~ Torch Touch"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

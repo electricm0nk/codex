@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Negative Levels",
+    "name": "Negative Levels",
+    "description": "%1 negative level(s) (-%1 effective level(s) and loses access to %1 spell(s) from the highest spell level castable)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "DESC",
+        "value": "%1 negative level(s) (-%1 effective level(s) and loses access to %1 spell(s) from the highest spell level castable)|NegLevels"
+      },
+      {
+        "key": "DEFINE",
+        "value": "NegLevels|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|-1*NegLevels"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|Fortitude,Reflex,Will|-1*NegLevels"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE=Strength,TYPE=Dexterity,TYPE=Constitution,TYPE=Intelligence,TYPE=Wisdom,TYPE=Charisma|-1*NegLevels"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdspecialabilities"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_abilities_racial.lst",
+    "sha256": "cd99b18abe507195381d06f4f1e5998cabc5ccf38aea48477d47b3c7ee34dc00",
+    "line": 307,
+    "record_key": "Negative Levels"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

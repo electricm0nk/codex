@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Occult Combat ~ Drain",
+    "name": "Occult Combat / Drain",
+    "description": "(+6 CP) is an advanced mode that uses opposed will saves only: if the target loses he or she is drained of spell levels (at 1 for 1) or power (at 2 for 1) instead of attribute points. The target may decide what specific spells or reserves are lost but the user may decide which effect, spell levels or Power, to apply if the target has both. The Improved modifier applies normally.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Occult Combat ~ Drain"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Occult Combat_1c_Drain"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.CombatEnhancements.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) is an advanced mode that uses opposed will saves only: if the target loses he or she is drained of spell levels (at 1 for 1) or power (at 2 for 1) instead of attribute points. The target may decide what specific spells or reserves are lost but the user may decide which effect, spell levels or Power, to apply if the target has both. The Improved modifier applies normally."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.54"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_combat_enhancements.lst",
+    "sha256": "636b07f45ec6835e97baf5c1063d1ac7733d6aa5b3f024f0afd82d4ef3a66644",
+    "line": 219,
+    "record_key": "Occult Combat ~ Drain"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

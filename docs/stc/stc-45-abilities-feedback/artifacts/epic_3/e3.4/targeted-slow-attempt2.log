@@ -1,0 +1,33 @@
+    Finished `test` profile [optimized] target(s) in 0.11s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 20 tests
+test rules_core::ability_budget::tests::ability_budget_traits_options_carry_qualified_and_the_unmet_reason ... ok
+test rules_core::ability_budget::tests::ability_budget_background_every_character_takes_one_region_of_origin_and_a_second_is_refused ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_every_member_typed_pool_lists_a_member_to_a_holder_of_its_grant ... ok
+test rules_core::ability_budget::tests::ability_budget_misc_an_optional_rule_picked_grants_the_corruption_type_choice ... ok
+test rules_core::ability_budget::tests::oracle_flame_mystery_lists_revelation_options ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_ninja_2_is_granted_one_ninja_trick_and_ninja_1_none ... ok
+test rules_core::ability_budget::tests::ranger_1_lists_favored_enemy_options ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_rage_power_options_include_powerful_blow ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_cleric_1_is_granted_two_domains_one_the_creation_choice ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_now_serves_the_same_numbers_without_levels ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_rogue_6_is_granted_three_rogue_talents_at_levels_2_4_6 ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_minor_magic_takes_its_spell_as_the_picks_target ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_barbarian_4_is_granted_two_rage_powers ... ok
+test rules_core::ability_budget::tests::sorcerer_bloodline_kind_pool_is_filled_by_the_held_bloodline_and_its_kind_qualifies ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick has been running for over 60 seconds
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card has been running for over 60 seconds
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap has been running for over 60 seconds
+test rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence has been running for over 60 seconds
+test rules_core::ability_budget::tests::ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain has been running for over 60 seconds
+test rules_core::ability_budget::tests::sorcerer_bloodline_pool_is_granted_one_at_level_one has been running for over 60 seconds
+test rules_core::ability_budget::tests::ability_budget_class_features_granted_pools_on_the_data_gap_list_render_their_sentence ... ok
+test rules_core::ability_budget::tests::sorcerer_bloodline_pool_is_granted_one_at_level_one ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_inspired_discovery_rogue_talent_is_seeded_up_its_grant_chain ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_owned_pool_yields_a_grant_row_or_is_a_listed_gap ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_census_every_class_granted_choice_site_is_reachable_or_a_named_card ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 3266 filtered out; finished in 848.23s
+

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Gladiator",
+    "name": "Gladiator",
+    "description": "Gladiators have been fighting all their lives, whether on the streets or in some form of arena. They include disenchanted youths and poverty-stricken hoodlums looking to trade fists for cash, clones bred in secret labs to fight from birth, and low-ranking members of a societyis warrior caste.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Starting Occupation"
+      },
+      {
+        "key": "TYPE",
+        "value": "Occupation"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DESC",
+        "value": "Gladiators have been fighting all their lives, whether on the streets or in some form of arena. They include disenchanted youths and poverty-stricken hoodlums looking to trade fists for cash, clones bred in secret labs to fight from birth, and low-ranking members of a societyis warrior caste."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gladiator Occupation Skills|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Gladiator Feat|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|WealthBonus|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureOccupationsSkillsFeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_occupations.lst",
+    "sha256": "4684caa945c961badd62ea9a47c13575cab9f1d4845ae5aaa15acca956c90b85",
+    "line": 10,
+    "record_key": "Gladiator"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

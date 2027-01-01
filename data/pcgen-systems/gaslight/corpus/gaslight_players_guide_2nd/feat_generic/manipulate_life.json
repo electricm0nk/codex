@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:11:24Z",
+  "data": {
+    "key": "Manipulate Life",
+    "name": "Manipulate Life",
+    "description": "Not all weird scientists are content to work with machines. Some desire to manipulate life itself.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Surgery"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Treat Injury=9,Handle Animal=9"
+      },
+      {
+        "key": "DESC",
+        "value": "Not all weird scientists are content to work with machines. Some desire to manipulate life itself."
+      }
+    ],
+    "mods": [
+      {
+        "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats_mods.lst",
+        "line": 143,
+        "raw_tokens": [
+          {
+            "key": "SOURCEPAGE",
+            "value": "p.181"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Surgery"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "2,Treat Injury=9,Handle Animal=9"
+      },
+      {
+        "key": "DESC",
+        "value": "Not all weird scientists are content to work with machines. Some desire to manipulate life itself."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.181"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "gaslight/battlefield_press/gaslight/gaslight_players_guide_2nd/gaslight_feats.lst",
+    "sha256": "9345f80152d109e6bd503baabf732ade0601fc26d53d52cb90e5ed6771a9d375",
+    "line": 174,
+    "record_key": "Manipulate Life"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

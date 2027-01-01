@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Virtuous Rune ~ Zeal",
+    "name": "Zeal",
+    "class": "Virtuous Rune",
+    "description": "By invoking the rune of zeal as a swift action, the runeguard bolsters his spellcasting for 1 round. During this time, the runeguard gains a bonus on all concentration checks equal to his runeguard level, and he can enhance any spell he casts that round with the effects of any metamagic feat he knows, provided the metamagic feat only uses up a spell slot 1 level higher than the spell’s actual level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Virtuous Rune ~ Zeal"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "VirtuousRune.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "DESC",
+        "value": "By invoking the rune of zeal as a swift action, the runeguard bolsters his spellcasting for 1 round. During this time, the runeguard gains a bonus on all concentration checks equal to his runeguard level, and he can enhance any spell he casts that round with the effects of any metamagic feat he knows, provided the metamagic feat only uses up a spell slot 1 level higher than the spell’s actual level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/paths_of_the_righteous/support/pathr_abilities_class_ism.lst",
+    "sha256": "64a75dac80154fb6c198c1941bb3a32e39cd420fd67e8f396c3e5390eed0b3c3",
+    "line": 18,
+    "record_key": "Virtuous Rune ~ Zeal"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:13:41Z",
+  "data": {
+    "key": "Bard",
+    "name": "Bard",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Bard Class Feature"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ManaPool|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|1|PRECLASS:1,Bard=3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|1|PRECLASS:1,Bard=4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|4|PRECLASS:1,Bard=5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|3|PRECLASS:1,Bard=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|2|PRECLASS:1,Bard=7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ManaPool|3|PRECLASS:1,Bard=8"
+      },
+      {
+        "key": "ASPECT",
+        "value": "CombatBonus|Mana Pool: %1|ManaPool+ManaPoolBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "sagaborn_rpg/lone_wanderer_entertainment/campaign/srs_abilities.lst",
+    "sha256": "edfacba0170dc0aeadd1a20817bf3b4326e6be6df34cdd43e4c7adfb56925be1",
+    "line": 187,
+    "record_key": "Bard"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

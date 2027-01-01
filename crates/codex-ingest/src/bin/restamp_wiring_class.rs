@@ -1,4 +1,4 @@
-//! AT-34-E1-008 (`docs/release/SD-34-book-completion/decisions.md §13`) --
+//! AT-34-E1-008 (`docs/stc/stc-34-book-completion/decisions.md §13`) --
 //! additive restamp pass over EXISTING on-disk `data/corpus/<book>/**/*.json`
 //! records, never a second generator, following the exact same posture
 //! `enrich_class_raw_tokens.rs`/`enrich_equipment_raw_tokens.rs`/

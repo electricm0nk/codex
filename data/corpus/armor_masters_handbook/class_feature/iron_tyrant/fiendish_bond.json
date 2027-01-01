@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Iron Tyrant ~ Fiendish Bond",
+    "name": "Fiendish Bond",
+    "class": "Antipaladin",
+    "description": "Instead of forming a fiendish bond with his weapon or a servant, an iron tyrant can form a bond with his armor. As a standard action, an iron tyrant can enhance his armor by calling upon a fiendish spirit's aid. This bond lasts for %1 minutes. When called, the spirit causes the armor to shed unholy light like a torch.|AntipaladinLVL The spirit grants the armor a +%1 enhancement bonus. These bonuses stack with existing armor enhancement bonuses to a maximum of +5, or they can be used to add any of the following armor special abilities: dastard, ghost touch, fortification (heavy, light, or medium), invulnerability, spell resistance (13, 15, 17, or 19). Adding these special abilities consumes an amount of bonus equal to the special ability's base price modifier. In addition, the iron tyrant can grant his armor the unrighteous special ability at the cost of a +4 bonus. These special abilities are added to any special abilities the armor already has, but duplicate abilities do not stack. If the armor is not magical, at least a +1 enhancement bonus must be added before any other special abilities can be added. The bonus and special abilities granted by the spirit are determined when the spirit is called and cannot be changed until the spirit is called again.|min(6,(AntipaladinLVL-2)/3)|PRECLASS:1,Antipaladin=5 The fiendish spirit imparts no bonuses if the armor is worn by anyone other than the iron tyrant, but it resumes giving bonuses if the iron tyrant dons the armor again. An iron tyrant can use this ability %1 times per day. If a suit of bonded armor with a fiendish spirit is destroyed, the iron tyrant loses the use of this ability for 30 days, or until he gains a level, whichever comes first. During this 30-day period, the iron tyrant takes a -1 penalty on attack rolls and weapon damage rolls.|min(4,(AntipaladinLVL-1)/4)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Iron Tyrant ~ Fiendish Bond"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Antipaladin Class Features.IronTyrantClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Instead of forming a fiendish bond with his weapon or a servant, an iron tyrant can form a bond with his armor. As a standard action, an iron tyrant can enhance his armor by calling upon a fiendish spirit's aid. This bond lasts for %1 minutes. When called, the spirit causes the armor to shed unholy light like a torch.|AntipaladinLVL"
+      },
+      {
+        "key": "DESC",
+        "value": "The spirit grants the armor a +%1 enhancement bonus. These bonuses stack with existing armor enhancement bonuses to a maximum of +5, or they can be used to add any of the following armor special abilities: dastard, ghost touch, fortification (heavy, light, or medium), invulnerability, spell resistance (13, 15, 17, or 19). Adding these special abilities consumes an amount of bonus equal to the special ability's base price modifier. In addition, the iron tyrant can grant his armor the unrighteous special ability at the cost of a +4 bonus. These special abilities are added to any special abilities the armor already has, but duplicate abilities do not stack. If the armor is not magical, at least a +1 enhancement bonus must be added before any other special abilities can be added. The bonus and special abilities granted by the spirit are determined when the spirit is called and cannot be changed until the spirit is called again.|min(6,(AntipaladinLVL-2)/3)|PRECLASS:1,Antipaladin=5"
+      },
+      {
+        "key": "DESC",
+        "value": "The fiendish spirit imparts no bonuses if the armor is worn by anyone other than the iron tyrant, but it resumes giving bonuses if the iron tyrant dons the armor again. An iron tyrant can use this ability %1 times per day. If a suit of bonded armor with a fiendish spirit is destroyed, the iron tyrant loses the use of this ability for 30 days, or until he gains a level, whichever comes first. During this 30-day period, the iron tyrant takes a -1 penalty on attack rolls and weapon damage rolls.|min(4,(AntipaladinLVL-1)/4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_abilities_class.lst",
+    "sha256": "e26ad0a26ee1ba8ad4370a9218b67d850a87ecdebac9028c64842a8c9d976caa",
+    "line": 14,
+    "record_key": "Iron Tyrant ~ Fiendish Bond"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

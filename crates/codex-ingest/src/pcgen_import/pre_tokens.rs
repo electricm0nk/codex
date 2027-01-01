@@ -13,7 +13,7 @@
 //!
 //! The kinds were enumerated by command over all 690 catalog records'
 //! gathered tokens rather than guessed -- see
-//! `tests/sd27_feat_prerequisite_enforcement.rs`, which re-derives the
+//! `tests/feat_prerequisite_enforcement.rs`, which re-derives the
 //! census from the live tables and fails if a kind appears that no arm
 //! below names.
 //!
@@ -292,6 +292,7 @@ pub fn token_kind(token: &str) -> Option<&str> {
 /// stripped before dispatch.
 pub const MODELLED_KINDS: &[&str] = &[
     "PREABILITY",
+    "PREATT",
     "PRECLASS",
     "PREFACT",
     "PREHD",
@@ -330,10 +331,20 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     ("PREVAREQ", "the referenced PCGen variable is not modelled"),
     ("PREVARLT", "the referenced PCGen variable is not modelled"),
     ("PREVARLTEQ", "the referenced PCGen variable is not modelled"),
+    ("PREVARNEQ", "the referenced PCGen variable is not modelled"),
     ("PREVISION", "racial vision modes are not modelled"),
     ("PREWEAPONPROF", "weapon proficiency is not modelled"),
     ("PREMOVE", "movement-type prerequisites are not modelled"),
     ("PREDR", "damage-reduction prerequisites are not modelled"),
+    // Arrived with STC-50 batch 1 (three feats of one city book). The converter reads it as always met.
+    ("PREREGION", "the character record carries no home region"),
+    // Arrived with the land of batches 1 to 13 (the feat gap rows of the lane books), left unmodelled on the
+    // cycle that only widened the catalog, as `PRESIZEEQ` below.
+    ("PREBASESIZEEQ", "a base-size prerequisite is not modelled"),
+    ("PREDEITYDOMAIN", "a deity-domain prerequisite is not modelled"),
+    ("PREGENDER", "the character record carries no gender"),
+    ("PRELANG", "language prerequisites are not modelled"),
+    ("PRESUBCLASS", "a class's subclass (arcane school) is not modelled"),
     // Arrived with the corpus feat gap lane (2026-08-11). Unlike
     // `PRESIZEGTEQ:`, which shares the size fact `PRESIZELTEQ:` already
     // reads, a character's limb count is not a fact this engine holds
@@ -341,6 +352,8 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     // Guessing "2 hands" would deny or allow on an assumption, which is the
     // exact failure the third `ClauseOutcome` variant exists to prevent.
     ("PREHANDSGTEQ", "the number of a creature's hands is not modelled"),
+    // Same reason for legs: animal_archive's Sure-Footed (`PRELEGSGTEQ:1,4`).
+    ("PRELEGSGTEQ", "the number of a creature's legs is not modelled"),
     ("PRERULE", "PCGen house-rule-flag prerequisites are not modelled"),
     // Arrived with `SD31-E6-F8-002`'s five-book feat gap lane (2026-08-16).
     // `PRESIZEEQ` (exact-size match) is a close sibling of the already-
@@ -351,6 +364,9 @@ pub const UNMODELLED_KINDS: &[(&str, &str)] = &[
     // own bounded change, TDD'd against the evaluator's own test suite, not
     // an incidental side effect of an ingest lane discovering a new token.
     ("PRESIZEEQ", "exact-size prerequisites are not modelled"),
+    // Arrived with blood_of_the_beast's Graceful Athlete (`PRESIZEGT:M`, botb_feats.lst:17): a strict
+    // size floor, left unmodelled on the cycle that only widened the catalog, as `PRESIZEEQ` above.
+    ("PRESIZEGT", "strictly-larger-size prerequisites are not modelled"),
     // A maximum-LEVEL ceiling, the inverse shape of the already-modelled
     // `PRELEVEL` floor -- a different comparison direction this evaluator
     // does not implement.
@@ -395,7 +411,8 @@ pub fn evaluate_prerequisite_token(token: &str, facts: &CharacterPrereqFacts) ->
         }
         "PRESKILL" => evaluate_skill(token, body, facts),
         "PRESTAT" => evaluate_stat(token, body, facts),
-        "PRETOTALAB" => evaluate_total_ab(token, body, facts),
+        // `PREATT:` is PCGen's older spelling of the same base-attack floor.
+        "PRETOTALAB" | "PREATT" => evaluate_total_ab(token, body, facts),
         "PREVARGT" | "PREVARGTEQ" => evaluate_var(token, body, facts, bare_kind == "PREVARGTEQ"),
         "PRETEXT" => return ClauseOutcome::Informational { text: body.to_owned() },
         _ => {
@@ -1142,6 +1159,23 @@ mod tests {
             evaluate_prerequisite_token("PRESIZEGTEQ:Z", &medium),
             ClauseOutcome::Unmodelled { .. }
         ));
+    }
+
+    /// `PREATT:N` is PCGen's older spelling of a base-attack-bonus floor (Sword's Shadow: `PREATT:7`).
+    #[test]
+    fn preatt_is_a_base_attack_bonus_floor() {
+        assert!(matches!(evaluate_prerequisite_token("PREATT:7", &fighter(6, 13, &[])), ClauseOutcome::Unmet { .. }));
+        assert!(matches!(evaluate_prerequisite_token("PREATT:7", &fighter(7, 13, &[])), ClauseOutcome::Met { .. }));
+    }
+
+    /// `PREVARNEQ:` reads a PCGen variable, like `PREVAREQ:`: named unmodelled, never guessed.
+    #[test]
+    fn prevarneq_is_named_unmodelled() {
+        assert!(matches!(
+            evaluate_prerequisite_token("PREVARNEQ:BeastSpeakerMasteryPreLvl,0", &fighter(7, 13, &[])),
+            ClauseOutcome::Unmodelled { .. }
+        ));
+        assert!(UNMODELLED_KINDS.iter().any(|(kind, _)| *kind == "PREVARNEQ"));
     }
 
     /// The exact defect this work exists to close, at the clause level.

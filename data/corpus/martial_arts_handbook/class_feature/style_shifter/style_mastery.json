@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Style Mastery",
+    "name": "Style Mastery",
+    "class": "Style Shifter",
+    "description": "A style shifter gains a bonus style feat. He does not need to meet the prerequisites of the feat. Instead of a style feat, the style shifter can choose to instead gain a wildcard style slot. Whenever he enters one or more styles, he can spend his wildcard style slots to gain feats in those styles' feat paths (such as Panther Claw if he enters Panther Style) as long as he meets their prerequisites. Each time he changes styles, he can also change these wildcard style slots.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Style Mastery"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A style shifter gains a bonus style feat. He does not need to meet the prerequisites of the feat."
+      },
+      {
+        "key": "DESC",
+        "value": "Instead of a style feat, the style shifter can choose to instead gain a wildcard style slot. Whenever he enters one or more styles, he can spend his wildcard style slots to gain feats in those styles' feat paths (such as Panther Claw if he enters Panther Style) as long as he meets their prerequisites. Each time he changes styles, he can also change these wildcard style slots."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Shifter Style Feat|1+floor(ShifterLVL/5)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 15,
+    "record_key": "Style Shifter ~ Style Mastery"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

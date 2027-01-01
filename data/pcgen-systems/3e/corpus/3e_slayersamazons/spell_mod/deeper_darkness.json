@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Deeper Darkness",
+    "name": "Deeper Darkness",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Deeper Darkness",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "DOMAINS",
+        "value": "Moon=3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/mongoose_publishing/slayers_guides/amazons/slayersamazonsspells.lst",
+    "sha256": "75ced73aa09e8a80618b2e280a3a5144b13addc073f25daf729cb75c3d20c9a5",
+    "line": 14,
+    "record_key": "Deeper Darkness.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

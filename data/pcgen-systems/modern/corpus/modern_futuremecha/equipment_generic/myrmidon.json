@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "Myrmidon",
+    "name": "Myrmidon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Transportation.Mecha.Superstructure.PL6"
+      },
+      {
+        "key": "COST",
+        "value": "41"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AMMO_M9_BRRGE_CHAINGUN.CL2_SNSR_SYS.COCKPIT_PILOT.COMM_SYSTEM.DURALLOY.DURALLOY_ARMR.JETPACK.LRG_MCH.LRG_PS15_PNTR_CLW.M9_BRRGE_CHAINGUN"
+      },
+      {
+        "key": "SIZE",
+        "value": "L"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|ShieldBonus|TYPE=Equipment.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_BaseSpeed|-10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equip_mecha.lst",
+    "sha256": "b719acbd3db955adcf88e0ee2b1a178a8846d75c7f7ac3aee3cd036e9980449c",
+    "line": 10,
+    "record_key": "Myrmidon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

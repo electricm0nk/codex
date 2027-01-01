@@ -1,0 +1,39 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T05:02:50Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Gallowdead ~ Chain of the Dead",
+    "delivery": "Supernatural",
+    "description": "As a standard action, a gallowdead can use its chain to attack its enemies. This acts as a ranged touch attack against any foe within 20 feet. If the attack hits, the target takes %1d6 points of damage. In addition, if the attack hits, the gallowdead can make a free combat maneuver check against its target with a +4 racial bonus. If the check succeeds, the target becomes grappled, but the gallowdead does not gain the grappled condition in this case. The gallowdead can make a free combat maneuver check each round to maintain its grip on the victim, but cannot take any of the special grapple actions against the victim if the check is a success.",
+    "description_variables": [
+      "min(10,HD/2)"
+    ],
+    "facet": "SpecialAttack",
+    "key": "dungeons_of_pi:monster_ability:gallowdead_chain_of_the_dead",
+    "name": "Chain of the Dead",
+    "owners": [],
+    "rename": null,
+    "source_page": "p.21",
+    "traits": [
+      "Gallowdead"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/dungeons_of_golarion/dung_abilities_race.lst",
+    "sha256": "950304a9a7e5ad36e13c2a01f9a026bdddda1e67dc19d50b5aecd06e984a41e7",
+    "line": 13,
+    "record_key": "Gallowdead ~ Chain of the Dead"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_expr",
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ]
+}

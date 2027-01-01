@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:08:19Z",
+  "data": {
+    "key": "Love Lost (Widowed)",
+    "name": "Love Lost (Widowed)",
+    "description": "Your lover was knifed to death in a dark alley one night. You were called to the scene by the Korvosan Guard to identify the body, and as rough as that was for you, you also noticed a ring was missing from the body. Whoever murdered your loved one stole that ring--you're convinced of it. With your lover's death, a part of you died as well, leaving you haunted, grim, and prone to dark musings. You gain a +2 trait bonus on Intimidate checks. You've done some investigation on your own and recently found the ring for sale at a local merchant. Although, to your great frustration, you can't afford yet to buy it back, the merchant did tell you from whom he purchased the ring: a man named Gaedren Lamm. It seems likely this criminal is the one who killed your loved one, or at the very least knows who did. The only problem is finding him.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Trait.CampaignTrait"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Special Ability,Love Lost (Widowed)],[PREVAREQ:BypassTraitRestriction,1],[!PREABILITY:1,CATEGORY=Special Ability,TYPE.CampaignTrait]"
+      },
+      {
+        "key": "DESC",
+        "value": "Your lover was knifed to death in a dark alley one night. You were called to the scene by the Korvosan Guard to identify the body, and as rough as that was for you, you also noticed a ring was missing from the body. Whoever murdered your loved one stole that ring--you're convinced of it. With your lover's death, a part of you died as well, leaving you haunted, grim, and prone to dark musings. You gain a +2 trait bonus on Intimidate checks. You've done some investigation on your own and recently found the ring for sale at a local merchant. Although, to your great frustration, you can't afford yet to buy it back, the merchant did tell you from whom he purchased the ring: a man named Gaedren Lamm. It seems likely this criminal is the one who killed your loved one, or at the very least knows who did. The only problem is finding him."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|2|TYPE=Trait"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/players_guide/cotctpg_abilities.lst",
+    "sha256": "e1fa7ab137cd46ad23a5dafcf00e5fdda71f1b777783563cfee2b64cd3be29fc",
+    "line": 13,
+    "record_key": "Love Lost (Widowed)"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

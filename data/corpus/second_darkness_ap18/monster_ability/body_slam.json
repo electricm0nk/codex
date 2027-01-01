@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:56Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Body Slam",
+    "delivery": "Extraordinary",
+    "description": "Small and dense, chardas excel at rushing into opponents and bowling them over.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap18:monster_ability:body_slam",
+    "name": "Body Slam",
+    "owners": [
+      "second_darkness_ap18:monster:charda"
+    ],
+    "rename": null,
+    "source_page": "p.85",
+    "traits": [
+      "AttackOption"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap18/ap18_abilities_race.lst",
+    "sha256": "6f4d48ed6601ce2a9562f6f62c821f4d49c70dccb0cee9823678389698d33e59",
+    "line": 19,
+    "record_key": "Body Slam"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

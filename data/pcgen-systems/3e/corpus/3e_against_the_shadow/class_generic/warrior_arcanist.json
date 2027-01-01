@@ -1,0 +1,238 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Warrior Arcanist",
+    "name": "Warrior Arcanist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.61"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|warc"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 169,
+        "head": "CLASS:Warrior Arcanist",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "3,CATEGORY=FEAT,TYPE.Magecraft,Armor Proficiency (Medium),Weapon Focus"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "1,Spellcraft=8"
+          },
+          {
+            "key": "PRESPELLTYPE",
+            "value": "3,Arcane=2"
+          },
+          {
+            "key": "PRETOTALAB",
+            "value": "4"
+          },
+          {
+            "key": "PREWEAPONPROF",
+            "value": "1,TYPE.Martial"
+          }
+        ]
+      },
+      {
+        "line": 171,
+        "head": "CLASS:Warrior Arcanist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Climb|Concentration|TYPE=Craft|Intimidate|Jump|TYPE=Knowledge|TYPE=Profession|Ride|Spellcraft|Swim"
+          }
+        ]
+      },
+      {
+        "line": 172,
+        "head": "1:REPEATLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Improved Spellcasting|1"
+          }
+        ]
+      },
+      {
+        "line": 173,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "CASTERLEVEL|Channeler|1"
+          }
+        ]
+      },
+      {
+        "line": 174,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|SpellEnergy|CL"
+          }
+        ]
+      },
+      {
+        "line": 175,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MaxSpellChanneling|1"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Power"
+          }
+        ]
+      },
+      {
+        "line": 176,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Accuracy"
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IgnoreArmorBonus|10"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Ignore Armor"
+          }
+        ]
+      },
+      {
+        "line": 178,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|MeleeSpellcastingLvl|CL"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Melee Spellcasting"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Magical Defense"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Regenerative Strike"
+          }
+        ]
+      },
+      {
+        "line": 181,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IgnoreArmorBonus|10"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|MaxSpellChanneling|1"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|IgnoreArmorBonus|10"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Fighter Feat|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_prestige.lst",
+    "sha256": "3db6d51bba9ed0efbb645c348dc8ffc661ca1caf4312f53ad73a8a14b1489fc1",
+    "line": 167,
+    "record_key": "Warrior Arcanist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

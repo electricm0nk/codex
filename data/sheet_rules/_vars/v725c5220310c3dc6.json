@@ -1,0 +1,1 @@
+{"var":"v725c5220310c3dc6","label":"Allow Companion Feat Improved Great Fortitude","declared_by":["animal_archive:class_feature:charger_animal_feats"],"contributions":[{"rule_id":"animal_archive:class_feature:charger_animal_feats","expr":{"Const":1},"when":"Always"}],"provenance":{}}

@@ -42,9 +42,7 @@ pub struct EquipmentTableEntry {
     pub weight: Option<f64>,
     /// Prose description. `None` for 7 of the 338 records today (real,
     /// honest gaps — see `equipment_data`'s doc comment): the LST corpus
-    /// itself still carries zero `DESC:` tokens on any equipment row, but
-    /// SD-25 criterion 7.N's web second-source pass (register A16 / SD-24
-    /// Open Blocker #2) identity-matched and sourced 331/338 from
+    /// itself still carries zero `DESC:` tokens on any equipment row, but the web second-source pass (register A16) identity-matched and sourced 331/338 from
     /// `legacy.aonprd.com`/`aonprd.com`/`d20pfsrd.com` (see this cycle's
     /// receipt for the full citation table).
     pub description: Option<&'static str>,

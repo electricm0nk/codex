@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "key": "Improved Fiendish Sorcery",
+    "category": "General",
+    "name": "Improved Fiendish Sorcery",
+    "description": "Your skill with foul sorcery is even more potent than that of others of your race. If you are a sorcerer and possess the Rakshasa bloodline or Shadow bloodline, treat your Charisma score as 2 points higher for all sorcerer class abilities.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Fiendish Sorcery ~ Tiefling",
+      "PRERACE:1,Tiefling%,RACESUBTYPE=Tiefling"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_fiends/bof_feats.lst",
+    "sha256": "a7901fb330fba1c5eafff5f166b5bec676885066b29375df8c6ab974534cd231",
+    "line": 20,
+    "record_key": "Improved Fiendish Sorcery"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:05Z",
+  "data": {
+    "key": "MEGATANM",
+    "name": "Megatanium (PL 8)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "MEGATANM"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "TEXT=Megatanium"
+      },
+      {
+        "key": "TYPE",
+        "value": "BaseMaterial.Superstructure"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "REPLACES",
+        "value": "ALUMISTL,DURALLOY,VANADIUM,NEOVLCNM,NEUTRONT"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureMecha"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,Large,Huge,Gargantuan,Colossal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|M_Hard|30"
+      },
+      {
+        "key": "SPROP",
+        "value": " -- Megatanium Structure"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_mecha/futuremecha_equipmods.lst",
+    "sha256": "988df935f2628fdf07a37d82560692ac5206e1c2b93bc15fc91c71f9fb0f7561",
+    "line": 46,
+    "record_key": "MEGATANM"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

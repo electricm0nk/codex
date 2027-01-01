@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T16:39:31Z",
+  "data": {
+    "member_types": [
+      "Style"
+    ],
+    "key": "Mobile Bulwark Style",
+    "category": "Combat",
+    "name": "Mobile Bulwark Style",
+    "description": "You are able to swing your tower shield around quickly. While using a tower shield, add the shield's bonus to AC (including its enhancement bonus) to your CMD against bull rush and overrun combat maneuvers. While using this style, you can use a tower shield to grant you total cover along one edge of your space (Pathfinder Roleplaying Game Core Rulebook 153) as a move action.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Shield Focus",
+      "PREABILITY:1,CATEGORY=FEAT,Tower Shield Proficiency",
+      "PRETOTALAB:1",
+      "PREVARGTEQ:PreStatScore_STR,13"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/armor_masters_handbook/amh_feats.lst",
+    "sha256": "059276051c6d9bd195147d96710e0c4a8a10cff3aa0c096b7f05e27609fad817",
+    "line": 21,
+    "record_key": "Mobile Bulwark Style"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,216 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:51:50Z",
+  "data": {
+    "key": "Herbalist",
+    "name": "Herbalist",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "4"
+      },
+      {
+        "key": "TYPE",
+        "value": "NPC.Base"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")/2|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 82,
+        "head": "CLASS:Herbalist",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Concentration|Gather Information|Handle Animal|Heal|Knowledge (Arcana)|Knowledge (Nature)|Profession (Apothecary)|Search|Spellcraft|Spot|Use Magic Device|Wilderness Lore|TYPE=Craft"
+          }
+        ]
+      },
+      {
+        "line": 83,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Minor Poultice|1"
+          },
+          {
+            "key": "SPELLS",
+            "value": "Class|TIMES=CL|Cure Minor Wounds"
+          }
+        ]
+      },
+      {
+        "line": 84,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Minor Poultice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HerbalistMinorPoultices|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HerbalistMinorPoultices|0"
+          }
+        ]
+      },
+      {
+        "line": 85,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Minor Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 86,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HerbalistModeratePoultices|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HerbalistModeratePoultices|0"
+          }
+        ]
+      },
+      {
+        "line": 87,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Minor Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 88,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 89,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 90,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Major Poultice|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|HerbalistMajorPoultices|CL/5"
+          },
+          {
+            "key": "DEFINE",
+            "value": "HerbalistMajorPoultices|0"
+          }
+        ]
+      },
+      {
+        "line": 91,
+        "head": "13",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 92,
+        "head": "14",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 93,
+        "head": "16",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Moderate Poultice|1"
+          }
+        ]
+      },
+      {
+        "line": 94,
+        "head": "19",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Herbalist Major Poultice|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/avalanche_press/vlad_the_impaler/vlad_classes.lst",
+    "sha256": "d2f9d856c8b60398fbe57782392d46b2c3604202c10c13fbcd40aa48fb3b9de0",
+    "line": 80,
+    "record_key": "Herbalist"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,388 @@
+{
+  "campaign": "3.0 SRD Psionics",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "srd_ability_categories_psionic.lst",
+      "srd_companion_mods_psionic.lst",
+      "srd_kits_races__psionic.lst",
+      "srd_weapprofs_psionic.lst"
+    ],
+    "not_ingested": {
+      "3e/wizards_of_the_coast/srd/psionics/srd_ability_categories_psionic.lst": {
+        "rows": 10,
+        "tag": "ABILITYCATEGORY"
+      },
+      "3e/wizards_of_the_coast/srd/psionics/srd_companion_mods_psionic.lst": {
+        "rows": 24,
+        "tag": "COMPANIONMOD"
+      },
+      "3e/wizards_of_the_coast/srd/psionics/srd_kits_races__psionic.lst": {
+        "rows": 284,
+        "tag": "KIT"
+      },
+      "3e/wizards_of_the_coast/srd/psionics/srd_weapprofs_psionic.lst": {
+        "rows": 1,
+        "tag": "WEAPONPROF"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "3e/wizards_of_the_coast/srd/psionics/srd_ability_categories_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_abilities_class_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_abilities_monster_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_classes_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_companion_mods_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_equip_basetypes_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_equip_dorjes_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_equip_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_equip_weap_melee_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_equipmods_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_feats_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_kits_races__psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_races__psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_skills_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_templates_psionic.lst",
+      "3e/wizards_of_the_coast/srd/psionics/srd_weapprofs_psionic.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "3e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "3e_srdpsionics",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 26,
+      "pcgen": 26
+    },
+    "class": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 50,
+      "pcgen": 50
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 341,
+      "pcgen": 341
+    },
+    "equipment_modifier": {
+      "excluded": {},
+      "held": 54,
+      "pcgen": 54
+    },
+    "feat": {
+      "excluded": {},
+      "held": 52,
+      "pcgen": 52
+    },
+    "monster": {
+      "excluded": {},
+      "held": 36,
+      "pcgen": 36
+    },
+    "race": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "skill": {
+      "excluded": {},
+      "held": 7,
+      "pcgen": 7
+    },
+    "spell": {
+      "excluded": {},
+      "held": 289,
+      "pcgen": 289
+    },
+    "template": {
+      "excluded": {},
+      "held": 52,
+      "pcgen": 52
+    }
+  },
+  "license": {
+    "copyright_lines": 3,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 914,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "3.0 SRD",
+      "path": "3e/wizards_of_the_coast/srd/srd.pcc",
+      "status": "campaign:3e_srd"
+    },
+    {
+      "campaign": "3.0 SRD - Campaign Set - Core Book I",
+      "path": "3e/wizards_of_the_coast/srd/campaign/srd_campaign_corebook1.pcc",
+      "status": "campaign:3e_srd_campaign_corebook1"
+    },
+    {
+      "campaign": "3.0 SRD - Campaign Set - Core Books I and II",
+      "path": "3e/wizards_of_the_coast/srd/campaign/srd_campaign_corebook2.pcc",
+      "status": "campaign:3e_srd_campaign_corebook2"
+    },
+    {
+      "campaign": "3.0 SRD - Campaign Set - Core Books I - III",
+      "path": "3e/wizards_of_the_coast/srd/campaign/srd_campaign_corebook3.pcc",
+      "status": "campaign:3e_srd_campaign_corebook3"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "3e/wizards_of_the_coast/srd/psionics/srdpsionics.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 288,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "srd_classes_psionic.lst:10",
+        "srd_classes_psionic.lst:100",
+        "srd_classes_psionic.lst:101",
+        "srd_classes_psionic.lst:102",
+        "srd_classes_psionic.lst:103",
+        "srd_classes_psionic.lst:104",
+        "srd_classes_psionic.lst:105",
+        "srd_classes_psionic.lst:106",
+        "srd_classes_psionic.lst:107",
+        "srd_classes_psionic.lst:108",
+        "srd_classes_psionic.lst:118",
+        "srd_classes_psionic.lst:119",
+        "srd_classes_psionic.lst:12",
+        "srd_classes_psionic.lst:120",
+        "srd_classes_psionic.lst:121",
+        "srd_classes_psionic.lst:122",
+        "srd_classes_psionic.lst:123",
+        "srd_classes_psionic.lst:125",
+        "srd_classes_psionic.lst:127",
+        "srd_classes_psionic.lst:128",
+        "srd_classes_psionic.lst:129",
+        "srd_classes_psionic.lst:130",
+        "srd_classes_psionic.lst:131",
+        "srd_classes_psionic.lst:132",
+        "srd_classes_psionic.lst:133",
+        "srd_classes_psionic.lst:134",
+        "srd_classes_psionic.lst:135",
+        "srd_classes_psionic.lst:137",
+        "srd_classes_psionic.lst:138",
+        "srd_classes_psionic.lst:139",
+        "srd_classes_psionic.lst:14",
+        "srd_classes_psionic.lst:140",
+        "srd_classes_psionic.lst:141",
+        "srd_classes_psionic.lst:142",
+        "srd_classes_psionic.lst:143",
+        "srd_classes_psionic.lst:144",
+        "srd_classes_psionic.lst:145",
+        "srd_classes_psionic.lst:146",
+        "srd_classes_psionic.lst:147",
+        "srd_classes_psionic.lst:157",
+        "srd_classes_psionic.lst:158",
+        "srd_classes_psionic.lst:159",
+        "srd_classes_psionic.lst:16",
+        "srd_classes_psionic.lst:160",
+        "srd_classes_psionic.lst:161",
+        "srd_classes_psionic.lst:162",
+        "srd_classes_psionic.lst:164",
+        "srd_classes_psionic.lst:166",
+        "srd_classes_psionic.lst:167",
+        "srd_classes_psionic.lst:168",
+        "srd_classes_psionic.lst:169",
+        "srd_classes_psionic.lst:170",
+        "srd_classes_psionic.lst:171",
+        "srd_classes_psionic.lst:172",
+        "srd_classes_psionic.lst:173",
+        "srd_classes_psionic.lst:174",
+        "srd_classes_psionic.lst:176",
+        "srd_classes_psionic.lst:177",
+        "srd_classes_psionic.lst:178",
+        "srd_classes_psionic.lst:179",
+        "srd_classes_psionic.lst:18",
+        "srd_classes_psionic.lst:180",
+        "srd_classes_psionic.lst:181",
+        "srd_classes_psionic.lst:182",
+        "srd_classes_psionic.lst:183",
+        "srd_classes_psionic.lst:184",
+        "srd_classes_psionic.lst:185",
+        "srd_classes_psionic.lst:197",
+        "srd_classes_psionic.lst:199",
+        "srd_classes_psionic.lst:20",
+        "srd_classes_psionic.lst:200",
+        "srd_classes_psionic.lst:201",
+        "srd_classes_psionic.lst:202",
+        "srd_classes_psionic.lst:203",
+        "srd_classes_psionic.lst:204",
+        "srd_classes_psionic.lst:205",
+        "srd_classes_psionic.lst:206",
+        "srd_classes_psionic.lst:207",
+        "srd_classes_psionic.lst:209",
+        "srd_classes_psionic.lst:210",
+        "srd_classes_psionic.lst:211",
+        "srd_classes_psionic.lst:213",
+        "srd_classes_psionic.lst:214",
+        "srd_classes_psionic.lst:215",
+        "srd_classes_psionic.lst:216",
+        "srd_classes_psionic.lst:217",
+        "srd_classes_psionic.lst:218",
+        "srd_classes_psionic.lst:219",
+        "srd_classes_psionic.lst:220",
+        "srd_classes_psionic.lst:221",
+        "srd_classes_psionic.lst:222",
+        "srd_classes_psionic.lst:232",
+        "srd_classes_psionic.lst:233",
+        "srd_classes_psionic.lst:234",
+        "srd_classes_psionic.lst:235",
+        "srd_classes_psionic.lst:236",
+        "srd_classes_psionic.lst:237",
+        "srd_classes_psionic.lst:239",
+        "srd_classes_psionic.lst:241",
+        "srd_classes_psionic.lst:242",
+        "srd_classes_psionic.lst:243",
+        "srd_classes_psionic.lst:244",
+        "srd_classes_psionic.lst:245",
+        "srd_classes_psionic.lst:246",
+        "srd_classes_psionic.lst:247",
+        "srd_classes_psionic.lst:248",
+        "srd_classes_psionic.lst:249",
+        "srd_classes_psionic.lst:251",
+        "srd_classes_psionic.lst:252",
+        "srd_classes_psionic.lst:254",
+        "srd_classes_psionic.lst:256",
+        "srd_classes_psionic.lst:257",
+        "srd_classes_psionic.lst:258",
+        "srd_classes_psionic.lst:259",
+        "srd_classes_psionic.lst:260",
+        "srd_classes_psionic.lst:261",
+        "srd_classes_psionic.lst:262",
+        "srd_classes_psionic.lst:263",
+        "srd_classes_psionic.lst:264",
+        "srd_classes_psionic.lst:265",
+        "srd_classes_psionic.lst:29",
+        "srd_classes_psionic.lst:31",
+        "srd_classes_psionic.lst:32",
+        "srd_classes_psionic.lst:33",
+        "srd_classes_psionic.lst:34",
+        "srd_classes_psionic.lst:35",
+        "srd_classes_psionic.lst:36",
+        "srd_classes_psionic.lst:37",
+        "srd_classes_psionic.lst:38",
+        "srd_classes_psionic.lst:39",
+        "srd_classes_psionic.lst:40",
+        "srd_classes_psionic.lst:41",
+        "srd_classes_psionic.lst:43",
+        "srd_classes_psionic.lst:45",
+        "srd_classes_psionic.lst:47",
+        "srd_classes_psionic.lst:48",
+        "srd_classes_psionic.lst:49",
+        "srd_classes_psionic.lst:50",
+        "srd_classes_psionic.lst:51",
+        "srd_classes_psionic.lst:52",
+        "srd_classes_psionic.lst:53",
+        "srd_classes_psionic.lst:54",
+        "srd_classes_psionic.lst:55",
+        "srd_classes_psionic.lst:56",
+        "srd_classes_psionic.lst:57",
+        "srd_classes_psionic.lst:58",
+        "srd_classes_psionic.lst:59",
+        "srd_classes_psionic.lst:60",
+        "srd_classes_psionic.lst:61",
+        "srd_classes_psionic.lst:62",
+        "srd_classes_psionic.lst:63",
+        "srd_classes_psionic.lst:64",
+        "srd_classes_psionic.lst:65",
+        "srd_classes_psionic.lst:66",
+        "srd_classes_psionic.lst:75",
+        "srd_classes_psionic.lst:76",
+        "srd_classes_psionic.lst:77",
+        "srd_classes_psionic.lst:78",
+        "srd_classes_psionic.lst:79",
+        "srd_classes_psionic.lst:80",
+        "srd_classes_psionic.lst:81",
+        "srd_classes_psionic.lst:83",
+        "srd_classes_psionic.lst:84",
+        "srd_classes_psionic.lst:85",
+        "srd_classes_psionic.lst:87",
+        "srd_classes_psionic.lst:89",
+        "srd_classes_psionic.lst:90",
+        "srd_classes_psionic.lst:91",
+        "srd_classes_psionic.lst:92",
+        "srd_classes_psionic.lst:93",
+        "srd_classes_psionic.lst:94",
+        "srd_classes_psionic.lst:95",
+        "srd_classes_psionic.lst:96",
+        "srd_classes_psionic.lst:97",
+        "srd_classes_psionic.lst:98",
+        "srd_classes_psionic.lst:99"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "srd_classes_psionic.lst:113",
+        "srd_classes_psionic.lst:115",
+        "srd_classes_psionic.lst:117",
+        "srd_classes_psionic.lst:152",
+        "srd_classes_psionic.lst:154",
+        "srd_classes_psionic.lst:156",
+        "srd_classes_psionic.lst:191",
+        "srd_classes_psionic.lst:193",
+        "srd_classes_psionic.lst:195",
+        "srd_classes_psionic.lst:227",
+        "srd_classes_psionic.lst:229",
+        "srd_classes_psionic.lst:231",
+        "srd_classes_psionic.lst:7",
+        "srd_classes_psionic.lst:71",
+        "srd_classes_psionic.lst:73",
+        "srd_classes_psionic.lst:9"
+      ]
+    },
+    "pcc_rule_lines": [
+      {
+        "line": 58,
+        "tag": "ALLOWDUPES",
+        "text": "ALLOWDUPES:SPELL"
+      }
+    ],
+    "source_rows": 1370
+  },
+  "schema_version": 1,
+  "system": "3e",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/wizards_of_the_coast/srd/psionics/srd_ability_categories_psionic.lst\"",
+      "what": "10 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/wizards_of_the_coast/srd/psionics/srd_ability_categories_psionic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/wizards_of_the_coast/srd/psionics/srd_companion_mods_psionic.lst\"",
+      "what": "24 row(s) of 1 COMPANIONMOD file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/wizards_of_the_coast/srd/psionics/srd_companion_mods_psionic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/wizards_of_the_coast/srd/psionics/srd_kits_races__psionic.lst\"",
+      "what": "284 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/wizards_of_the_coast/srd/psionics/srd_kits_races__psionic.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/3e/wizards_of_the_coast/srd/psionics/srd_weapprofs_psionic.lst\"",
+      "what": "1 row(s) of 1 WEAPONPROF file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "3e/wizards_of_the_coast/srd/psionics/srd_weapprofs_psionic.lst"
+    },
+    {
+      "command": "grep -n -E '(^|\t)(ALLOWDUPES):' \"$PCGEN_CORPUS_ROOT/3e/wizards_of_the_coast/srd/psionics/srdpsionics.pcc\"",
+      "what": "1 .pcc rule line(s) (ALLOWDUPES) not ingested: rules stated in the .pcc itself, in no record (book.json rows.pcc_rule_lines)",
+      "where": "3e/wizards_of_the_coast/srd/psionics/srdpsionics.pcc"
+    }
+  ]
+}

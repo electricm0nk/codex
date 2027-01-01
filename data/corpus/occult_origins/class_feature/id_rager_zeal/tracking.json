@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Id Rager / Zeal ~ Tracking",
+    "name": "Tracking",
+    "class": "Id Rager / Zeal",
+    "description": "When the id rager enters a bloodrage, he adds +%1 to Survival skill checks to follow tracks.|max(1,BloodragerLVL/2)",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Id Rager / Zeal ~ Tracking"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Avatar Focus 2c"
+      },
+      {
+        "key": "DESC",
+        "value": "When the id rager enters a bloodrage, he adds +%1 to Survival skill checks to follow tracks.|max(1,BloodragerLVL/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=Tracking|max(1,BloodragerLVL/2)|PREVAREQ:Raging,1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 332,
+    "record_key": "Id Rager / Zeal ~ Tracking"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus",
+    "derived:prose_formula_segment"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

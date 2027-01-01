@@ -24,6 +24,12 @@ fn real_now_iso8601() -> String {
     String::from_utf8(output.stdout).expect("date output is valid UTF-8").trim().to_string()
 }
 
+/// Nothing written and nothing already on disk: the corpus was not read. A rerun that finds every
+/// record on disk (`skipped_pre_existing`) writes none and is fine.
+fn nothing_resolved(report: &feat_gap::GenerationReport) -> bool {
+    report.feats_written == 0 && report.skipped_pre_existing.is_empty()
+}
+
 fn main() {
     let corpus_root = match std::env::var("PCGEN_CORPUS_ROOT") {
         Ok(configured) => PathBuf::from(configured),
@@ -66,7 +72,7 @@ fn main() {
                     report.skipped_pre_existing
                 );
             }
-            if report.feats_written == 0 {
+            if nothing_resolved(&report) {
                 eprintln!("FATAL: zero records written -- corpus unreachable or entirely PI-blocked");
                 std::process::exit(1);
             }
@@ -75,5 +81,17 @@ fn main() {
             eprintln!("feat gap cache generation failed: {e:?}");
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_rerun_that_finds_every_record_on_disk_is_not_a_failure() {
+        let rerun = feat_gap::GenerationReport { skipped_pre_existing: vec!["b:Feat".into()], ..Default::default() };
+        assert!(!nothing_resolved(&rerun));
+        assert!(nothing_resolved(&feat_gap::GenerationReport::default()));
     }
 }

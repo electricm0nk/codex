@@ -1,0 +1,952 @@
+   Compiling codex v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear)
+   Compiling codex-desktop v0.45.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/apps/desktop/src-tauri)
+   Compiling codex-ingest v0.1.0 (/home/ubuntu/workspace/repos/codex/.worktrees/stc45-gear/crates/codex-ingest)
+warning: unused imports: `add_feat_selection_at_root`, `add_spell_selection_at_root`, and `record_and_prepare_spell_selection_at_root`
+    --> src/character_hub.rs:1403:38
+     |
+1403 |     add_equipment_selection_at_root, add_feat_selection_at_root, add_spell_selection_at_root,
+     |                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1404 |     apply_attach_equipment_modifier, compose_character_input, level_up_character_at_root,
+1405 |     mutate_saved_character_at_root, record_and_prepare_spell_selection_at_root,
+     |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `PathBuf`
+  --> src/characterHub/recomputeCharacter.rs:26:23
+   |
+26 | use std::path::{Path, PathBuf};
+   |                       ^^^^^^^
+
+warning: enum `SavedCharacterMutationOp` is never used
+    --> src/character_hub.rs:1699:10
+     |
+1699 | pub enum SavedCharacterMutationOp {
+     |          ^^^^^^^^^^^^^^^^^^^^^^^^
+     |
+     = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: struct `SavedCharacterMutationOpDescriptor` is never constructed
+    --> src/character_hub.rs:1710:12
+     |
+1710 | pub struct SavedCharacterMutationOpDescriptor {
+     |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `SAVED_CHARACTER_MUTATION_OPERATIONS` is never used
+    --> src/character_hub.rs:1734:11
+     |
+1734 | pub const SAVED_CHARACTER_MUTATION_OPERATIONS: [SavedCharacterMutationOpDescriptor; 6] = [
+     |           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `seed_default_characters_at` is never used
+    --> src/character_hub.rs:2782:15
+     |
+2782 | pub(crate) fn seed_default_characters_at(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_at_root` is never used
+    --> src/character_hub.rs:4228:15
+     |
+4228 | pub(crate) fn purchase_equipment_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `purchase_equipment_priced_at_root` is never used
+    --> src/character_hub.rs:4396:15
+     |
+4396 | pub(crate) fn purchase_equipment_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `attach_equipment_modifier_at_root` is never used
+    --> src/character_hub.rs:4898:15
+     |
+4898 | pub(crate) fn attach_equipment_modifier_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `apply_remove_equipment_selection` is never used
+    --> src/character_hub.rs:5707:15
+     |
+5707 | pub(crate) fn apply_remove_equipment_selection(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_at_root` is never used
+    --> src/character_hub.rs:5722:15
+     |
+5722 | pub(crate) fn remove_equipment_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `remove_equipment_selection_priced_at_root` is never used
+    --> src/character_hub.rs:5748:15
+     |
+5748 | pub(crate) fn remove_equipment_selection_priced_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `sell_equipment_copy_at_root` is never used
+    --> src/character_hub.rs:5772:15
+     |
+5772 | pub(crate) fn sell_equipment_copy_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `set_equipment_copy_state_at_root` is never used
+    --> src/character_hub.rs:6561:15
+     |
+6561 | pub(crate) fn set_equipment_copy_state_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: fields `slug` and `max_level` are never read
+   --> src/class_catalog_generic.rs:131:9
+    |
+120 | pub struct GenericClassRecord {
+    |            ------------------ fields in this struct
+...
+131 |     pub slug: String,
+    |         ^^^^
+132 |     pub max_level: u8,
+    |         ^^^^^^^^^
+
+warning: function `live_on_disk_record_count` is never used
+   --> src/corpus_ingest_diagnostic.rs:723:4
+    |
+723 | fn live_on_disk_record_count(book_corpus_dir: &Path) -> u32 {
+    |    ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `equipment_catalog_books` is never used
+  --> src/equipment_catalog.rs:96:8
+   |
+96 | pub fn equipment_catalog_books() -> Vec<&'static str> {
+   |        ^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `feat_description_by_exact_name` is never used
+   --> src/feat_catalog.rs:291:8
+    |
+291 | pub fn feat_description_by_exact_name(name: &str) -> Option<String> {
+    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `load_record_rows` is never used
+   --> src/intelligent_item_catalog.rs:378:4
+    |
+378 | fn load_record_rows(repo_root: &Path) -> Vec<RecordRow> {
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `add_feat_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1436:15
+     |
+1436 | pub(crate) fn add_feat_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `add_spell_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1466:15
+     |
+1466 | pub(crate) fn add_spell_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `record_and_prepare_spell_selection_at_root` is never used
+    --> src/pf1_adapter.rs:1597:15
+     |
+1597 | pub(crate) fn record_and_prepare_spell_selection_at_root(
+     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `repo_root` is never used
+   --> src/reference_library_catalog.rs:130:4
+    |
+130 | fn repo_root() -> PathBuf {
+    |    ^^^^^^^^^
+
+warning: struct `ClassLevelDelta` is never constructed
+  --> src/rule_system_adapter.rs:64:12
+   |
+64 | pub struct ClassLevelDelta {
+   |            ^^^^^^^^^^^^^^^
+
+warning: methods `rule_system_id`, `chassis_resolve`, and `level_up` are never used
+  --> src/rule_system_adapter.rs:77:8
+   |
+72 | pub trait RuleSystemAdapter {
+   |           ----------------- methods in this trait
+...
+77 |     fn rule_system_id(&self) -> &'static str;
+   |        ^^^^^^^^^^^^^^
+...
+83 |     fn chassis_resolve(&self, input: &CharacterInput) -> PilotBaseChassisComputation;
+   |        ^^^^^^^^^^^^^^^
+...
+88 |     fn level_up(&self, character: &CharacterInput, deltas: &[ClassLevelDelta]) -> LevelUpPlan;
+   |        ^^^^^^^^
+
+warning: associated constant `ALL` is never used
+  --> src/sf_catalog.rs:49:15
+   |
+48 | impl SfCatalogKind {
+   | ------------------ associated constant in this implementation
+49 |     pub const ALL: [SfCatalogKind; 6] = [
+   |               ^^^
+
+warning: constant `BOOK_CRB` is never used
+  --> src/spell_catalog.rs:92:7
+   |
+92 | const BOOK_CRB: &str = "CRB";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_APG` is never used
+  --> src/spell_catalog.rs:93:7
+   |
+93 | const BOOK_APG: &str = "APG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ACG` is never used
+  --> src/spell_catalog.rs:94:7
+   |
+94 | const BOOK_ACG: &str = "ACG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_ARG` is never used
+  --> src/spell_catalog.rs:95:7
+   |
+95 | const BOOK_ARG: &str = "ARG";
+   |       ^^^^^^^^
+
+warning: constant `BOOK_UI` is never used
+  --> src/spell_catalog.rs:96:7
+   |
+96 | const BOOK_UI: &str = "UI";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UM` is never used
+  --> src/spell_catalog.rs:97:7
+   |
+97 | const BOOK_UM: &str = "UM";
+   |       ^^^^^^^
+
+warning: constant `BOOK_OA` is never used
+  --> src/spell_catalog.rs:98:7
+   |
+98 | const BOOK_OA: &str = "OA";
+   |       ^^^^^^^
+
+warning: constant `BOOK_UC` is never used
+  --> src/spell_catalog.rs:99:7
+   |
+99 | const BOOK_UC: &str = "UC";
+   |       ^^^^^^^
+
+warning: constant `BOOK_ISG` is never used
+   --> src/spell_catalog.rs:100:7
+    |
+100 | const BOOK_ISG: &str = "ISG";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_UW` is never used
+   --> src/spell_catalog.rs:101:7
+    |
+101 | const BOOK_UW: &str = "UW";
+    |       ^^^^^^^
+
+warning: constant `BOOK_AG` is never used
+   --> src/spell_catalog.rs:104:7
+    |
+104 | const BOOK_AG: &str = "AG";
+    |       ^^^^^^^
+
+warning: constant `BOOK_ISF` is never used
+   --> src/spell_catalog.rs:108:7
+    |
+108 | const BOOK_ISF: &str = "ISF";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISM` is never used
+   --> src/spell_catalog.rs:112:7
+    |
+112 | const BOOK_ISM: &str = "ISM";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISTEM` is never used
+   --> src/spell_catalog.rs:116:7
+    |
+116 | const BOOK_ISTEM: &str = "ISTEM";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_HA` is never used
+   --> src/spell_catalog.rs:120:7
+    |
+120 | const BOOK_HA: &str = "HA";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B1` is never used
+   --> src/spell_catalog.rs:124:7
+    |
+124 | const BOOK_B1: &str = "B1";
+    |       ^^^^^^^
+
+warning: constant `BOOK_B4` is never used
+   --> src/spell_catalog.rs:125:7
+    |
+125 | const BOOK_B4: &str = "B4";
+    |       ^^^^^^^
+
+warning: constant `BOOK_BOTD1` is never used
+   --> src/spell_catalog.rs:126:7
+    |
+126 | const BOOK_BOTD1: &str = "BOTD1";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_BOTD2` is never used
+   --> src/spell_catalog.rs:127:7
+    |
+127 | const BOOK_BOTD2: &str = "BOTD2";
+    |       ^^^^^^^^^^
+
+warning: constant `BOOK_ISI` is never used
+   --> src/spell_catalog.rs:128:7
+    |
+128 | const BOOK_ISI: &str = "ISI";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISR` is never used
+   --> src/spell_catalog.rs:129:7
+    |
+129 | const BOOK_ISR: &str = "ISR";
+    |       ^^^^^^^^
+
+warning: constant `BOOK_ISWG` is never used
+   --> src/spell_catalog.rs:130:7
+    |
+130 | const BOOK_ISWG: &str = "ISWG";
+    |       ^^^^^^^^^
+
+warning: constant `BOOK_MC` is never used
+   --> src/spell_catalog.rs:131:7
+    |
+131 | const BOOK_MC: &str = "MC";
+    |       ^^^^^^^
+
+warning: constant `BOOK_MYTHIC` is never used
+   --> src/spell_catalog.rs:132:7
+    |
+132 | const BOOK_MYTHIC: &str = "MYTHIC";
+    |       ^^^^^^^^^^^
+
+warning: constant `BOOK_UE` is never used
+   --> src/spell_catalog.rs:133:7
+    |
+133 | const BOOK_UE: &str = "UE";
+    |       ^^^^^^^
+
+warning: constant `BOOK_UMWP` is never used
+   --> src/spell_catalog.rs:134:7
+    |
+134 | const BOOK_UMWP: &str = "UMWP";
+    |       ^^^^^^^^^
+
+warning: function `map_crb_entry` is never used
+   --> src/spell_catalog.rs:317:4
+    |
+317 | fn map_crb_entry(entry: &crb::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_apg_entry` is never used
+   --> src/spell_catalog.rs:330:4
+    |
+330 | fn map_apg_entry(entry: &apg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_acg_entry` is never used
+   --> src/spell_catalog.rs:343:4
+    |
+343 | fn map_acg_entry(entry: &acg::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_arg_entry` is never used
+   --> src/spell_catalog.rs:360:4
+    |
+360 | fn map_arg_entry(entry: &advanced_race_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_um_entry` is never used
+   --> src/spell_catalog.rs:383:4
+    |
+383 | fn map_um_entry(entry: &ultimate_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ui_entry` is never used
+   --> src/spell_catalog.rs:396:4
+    |
+396 | fn map_ui_entry(entry: &ultimate_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_oa_entry` is never used
+   --> src/spell_catalog.rs:413:4
+    |
+413 | fn map_oa_entry(entry: &occult_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_uc_entry` is never used
+   --> src/spell_catalog.rs:430:4
+    |
+430 | fn map_uc_entry(entry: &ultimate_combat::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isg_entry` is never used
+   --> src/spell_catalog.rs:448:4
+    |
+448 | fn map_isg_entry(entry: &inner_sea_gods::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_uw_entry` is never used
+   --> src/spell_catalog.rs:467:4
+    |
+467 | fn map_uw_entry(entry: &ultimate_wilderness::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_ag_entry` is never used
+   --> src/spell_catalog.rs:484:4
+    |
+484 | fn map_ag_entry(entry: &adventurers_guide::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_isf_entry` is never used
+   --> src/spell_catalog.rs:503:4
+    |
+503 | fn map_isf_entry(entry: &inner_sea_faiths::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_ism_entry` is never used
+   --> src/spell_catalog.rs:519:4
+    |
+519 | fn map_ism_entry(entry: &inner_sea_magic::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_istem_entry` is never used
+   --> src/spell_catalog.rs:535:4
+    |
+535 | fn map_istem_entry(entry: &inner_sea_temples::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_ha_entry` is never used
+   --> src/spell_catalog.rs:552:4
+    |
+552 | fn map_ha_entry(entry: &horror_adventures::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b1_entry` is never used
+   --> src/spell_catalog.rs:568:4
+    |
+568 | fn map_b1_entry(entry: &bestiary::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_b4_entry` is never used
+   --> src/spell_catalog.rs:580:4
+    |
+580 | fn map_b4_entry(entry: &bestiary_4::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_botd1_entry` is never used
+   --> src/spell_catalog.rs:592:4
+    |
+592 | fn map_botd1_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_botd2_entry` is never used
+   --> src/spell_catalog.rs:606:4
+    |
+606 | fn map_botd2_entry(
+    |    ^^^^^^^^^^^^^^^
+
+warning: function `map_isi_entry` is never used
+   --> src/spell_catalog.rs:620:4
+    |
+620 | fn map_isi_entry(entry: &inner_sea_intrigue::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_isr_entry` is never used
+   --> src/spell_catalog.rs:632:4
+    |
+632 | fn map_isr_entry(entry: &inner_sea_races::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^^
+
+warning: function `map_iswg_entry` is never used
+   --> src/spell_catalog.rs:644:4
+    |
+644 | fn map_iswg_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: function `map_mc_entry` is never used
+   --> src/spell_catalog.rs:658:4
+    |
+658 | fn map_mc_entry(entry: &monster_codex::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_mythic_entry` is never used
+   --> src/spell_catalog.rs:670:4
+    |
+670 | fn map_mythic_entry(
+    |    ^^^^^^^^^^^^^^^^
+
+warning: function `map_ue_entry` is never used
+   --> src/spell_catalog.rs:684:4
+    |
+684 | fn map_ue_entry(entry: &ultimate_equipment::spell_list::SpellListEntry) -> SpellCatalogEntryDto {
+    |    ^^^^^^^^^^^^
+
+warning: function `map_umwp_entry` is never used
+   --> src/spell_catalog.rs:696:4
+    |
+696 | fn map_umwp_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: `codex-desktop` (bin "codex-desktop") generated 78 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+    Finished `test` profile [optimized] target(s) in 3m 59s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+
+running 223 tests
+test character_custom::tests::armor_class_parts_custom_items_land_in_the_row_and_their_part ... ok
+test abilities::tests::abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot has been running for over 60 seconds
+test abilities::tests::abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused has been running for over 60 seconds
+test abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice has been running for over 60 seconds
+test abilities::tests::abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held has been running for over 60 seconds
+test abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target has been running for over 60 seconds
+test abilities::tests::abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool has been running for over 60 seconds
+test abilities::tests::abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses has been running for over 60 seconds
+test abilities::tests::ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses has been running for over 60 seconds
+test character_hub::import_operator_file::import_operator_file_held_list has been running for over 60 seconds
+test character_hub::import_writes_equipment_sets::import_custom_eqmods_are_the_buy_custom_modifiers has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue has been running for over 60 seconds
+test character_hub::pf_seed_render_hash::pf_seed_render_hash_renders_every_seed_deterministically has been running for over 60 seconds
+test character_hub::starter_seed_tests::conditional_notes_reach_the_load_response_of_the_seeds has been running for over 60 seconds
+test character_hub::starter_seed_tests::feat_budget_rows_of_aldric_reach_the_sheet has been running for over 60 seconds
+test character_hub::starter_seed_tests::remaining_lbs_and_known_languages_reach_the_load_response_of_the_seeds has been running for over 60 seconds
+test character_hub::starter_seed_tests::resistances_reach_the_load_response has been running for over 60 seconds
+test character_hub::starter_seed_tests::seeded_and_created_characters_load_the_engines_effective_scores has been running for over 60 seconds
+test character_hub::starter_seed_tests::speed_modes_reach_the_load_response has been running for over 60 seconds
+test character_hub::starter_seed_tests::stored_languages_round_trip_and_feed_the_load_response has been running for over 60 seconds
+test character_hub::starter_seed_tests::seeded_and_created_characters_load_the_engines_effective_scores ... ok
+test character_hub::starter_seed_tests::stored_languages_round_trip_and_feed_the_load_response ... ok
+test character_hub::starter_seed_tests::remaining_lbs_and_known_languages_reach_the_load_response_of_the_seeds ... ok
+test abilities::tests::abilities_favored_class_a_skill_rank_at_level_2_adds_1_to_the_skill_pool ... ok
+test character_hub::starter_seed_tests::conditional_notes_reach_the_load_response_of_the_seeds ... ok
+test character_hub::starter_seed_tests::feat_budget_rows_of_aldric_reach_the_sheet ... ok
+test abilities::tests::abilities_archetype_a_rogue_with_two_archetypes_replacing_trapfinding_is_refused_naming_the_slot ... ok
+test character_hub::starter_seed_tests::speed_modes_reach_the_load_response ... ok
+test character_hub::tests::admitted_tag_a_copy_worn_without_proficiency_says_which ... ok
+test abilities::tests::abilities_class_features_a_talent_whose_prerequisite_is_another_talent_is_refused_until_that_talent_is_held ... ok
+test character_hub::tests::admitted_tag_a_clone_and_a_round_trip_carry_it_and_a_hand_edit_is_held_to_the_character ... ok
+test character_hub::tests::admitted_tag_a_feat_past_its_prerequisites_says_so_and_a_feat_that_qualifies_does_not ... ok
+test character_hub::tests::admitted_tag_a_spell_saved_under_the_override_says_so_once_and_one_on_the_list_does_not ... ok
+test character_hub::starter_seed_tests::weapon_damage_total_reaches_the_load_response_of_the_seeds ... ok
+test character_hub::tests::a_rage_power_and_a_hex_pick_on_level_up_persist_and_ground ... ok
+test abilities::tests::abilities_class_features_minor_magic_saves_its_spell_as_the_picks_target ... ok
+test abilities::tests::abilities_without_prerequisites_admits_an_unqualified_pick_and_flags_it_off_refuses ... ok
+test character_hub::starter_seed_tests::the_create_paths_fixed_ranks_measured_over_the_roster has been running for over 60 seconds
+test abilities::tests::abilities_class_features_a_sorcerer_1_holds_one_bloodline_and_a_second_renames_the_creation_choice ... ok
+test character_hub::pf_seed_render_hash::pf_seed_render_hash_renders_every_seed_deterministically ... ok
+test character_hub::import_writes_equipment_sets::import_custom_eqmods_are_the_buy_custom_modifiers ... ok
+test abilities::tests::ignore_ability_budget_admits_a_pick_past_the_pool_and_flags_it_off_refuses ... ok
+test character_hub::tests::all_generic_classes_reach_a_real_chassis_at_character_creation_altitude has been running for over 60 seconds
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_cleric ... ok
+test character_hub::tests::compose_character_input_reaches_computed_status_for_supported_fighter_levels_1_to_3 ... ok
+test character_hub::tests::ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row has been running for over 60 seconds
+test abilities::tests::abilities_class_features_a_rogue_4_takes_two_talents_charged_to_levels_2_and_4_then_is_refused ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_rogue ... ok
+test character_hub::tests::custom_item_bonuses_stack_by_the_engines_rule ... ok
+test character_hub::tests::create_custom_item_container_holds_and_follows_location ... ok
+test character_hub::starter_seed_tests::resistances_reach_the_load_response ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_pf_paladin ... ok
+test character_hub::tests::enhancement_rows_a_bought_sword_goes_in_hand_and_counts_there ... ok
+test character_hub::tests::ambidextrous_house_rule_removes_the_off_hand_penalty_from_the_off_hand_attack_row ... ok
+test character_hub::tests::buy_custom_enhancement_reaches_attack_and_ac has been running for over 60 seconds
+test character_hub::tests::all_generic_classes_reach_a_real_chassis_at_character_creation_altitude ... ok
+test character_hub::tests::enhancement_rows_a_shield_counts_only_while_worn ... ok
+test character_hub::tests::enhancement_rows_every_weapon_offer_reaches_its_row ... ok
+test character_hub::tests::custom_item_bonuses_worn_ac_plus_one_deflection_raises_ac_by_one_and_carried_adds_zero ... ok
+test character_hub::import_operator_file::import_operator_file_held_list ... ok
+test character_hub::tests::equipment_sets_on_load_writes_default_once has been running for over 60 seconds
+test character_hub::tests::ledger_migration_a_wizard_fills_her_spellbook_and_a_spell_she_cannot_cast_has_no_level ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_operator_file ... ok
+test character_hub::tests::every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts has been running for over 60 seconds
+test character_hub::tests::feat_budget_a_new_character_with_no_picks_is_not_over_budget ... ok
+test character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate has been running for over 60 seconds
+test character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed has been running for over 60 seconds
+test character_hub::tests::ledger_migration_elowen_runs_twice_to_the_same_file_and_reads_her_files_without_writing_them ... ok
+test character_hub::tests::buy_custom_enhancement_reaches_attack_and_ac ... ok
+test character_hub::tests::ledger_migration_runs_on_the_adapter_load_of_a_pathfinder_character_and_no_other ... ok
+test character_hub::tests::equipment_sets_on_load_writes_default_once ... ok
+test character_hub::tests::every_offered_modifier_row_charges_the_price_the_picker_displayed ... ok
+test character_hub::tests::every_equipmods_row_the_picker_offers_is_recognized_by_the_attach_gate ... ok
+test character_hub::tests::move_equipment_shield_into_slot_moves_the_ac_row ... ok
+test character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim ... FAILED
+test character_hub::tests::feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused has been running for over 60 seconds
+test character_hub::tests::feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults has been running for over 60 seconds
+test character_hub::tests::move_equipment_sets_crud_and_last_set_rule ... ok
+test character_hub::tests::feat_budget_no_census_class_is_over_budget_at_birth has been running for over 60 seconds
+test character_hub::tests::hp_method_each_of_the_seven_on_a_d10_at_level_2 has been running for over 60 seconds
+test character_hub::tests::load_saved_character_carries_a_level_11_rogues_sneak_attack_explanation_across_the_boundary ... ok
+test character_hub::tests::no_required_gear_a_shield_is_not_the_melee_number ... ok
+test character_hub::tests::left_behind_adds_no_weight_and_no_bonus_and_the_item_stays_owned has been running for over 60 seconds
+test character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept has been running for over 60 seconds
+test character_hub::tests::hp_method_each_of_the_seven_on_a_d10_at_level_2 ... ok
+test character_hub::starter_seed_tests::the_create_paths_fixed_ranks_measured_over_the_roster ... ok
+test character_hub::tests::left_behind_adds_no_weight_and_no_bonus_and_the_item_stays_owned ... ok
+test character_hub::tests::progression_ledger_elowen_places_her_spells_and_ranks_and_says_when_an_increase_is_due ... ok
+test character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none has been running for over 60 seconds
+test character_hub::tests::feat_budget_create_form_picks_take_the_place_of_the_seeded_defaults ... ok
+test character_hub::tests::progression_ledger_a_known_table_opens_spell_slots_and_a_book_does_not ... ok
+test character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records has been running for over 60 seconds
+test character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file has been running for over 60 seconds
+test character_hub::tests::race_weapon_proficiency_a_shield_bash_reads_what_the_refusal_reads ... ok
+test character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character has been running for over 60 seconds
+test character_hub::tests::weapon_copy_name_market_alias_reads_its_base_records_name ... ok
+test character_hub::tests::race_weapon_proficiency_an_elfs_longsword_reads_no_penalty_and_is_not_refused ... ok
+test character_hub::tests::pcg_sidecar_a_file_the_converter_refuses_returns_its_reason has been running for over 60 seconds
+test character_hub::tests::pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports has been running for over 60 seconds
+test character_hub::tests::race_weapon_proficiency_a_clerics_deity_comes_from_the_bio ... ok
+test character_hub::tests::progression_ledger_a_character_with_no_file_reads_what_its_load_will_write_and_writes_nothing has been running for over 60 seconds
+test character_hub::tests::progression_ledger_a_row_with_no_level_or_above_the_character_is_listed_apart_and_never_lost has been running for over 60 seconds
+test character_hub::tests::progression_ledger_a_character_with_no_file_reads_what_its_load_will_write_and_writes_nothing ... ok
+test character_hub::tests::feat_budget_an_elf_swashbuckler_4_takes_its_bonus_feat_and_a_third_noncombat_feat_is_refused ... ok
+test character_hub::tests::worn_item_applies_attack_a_pale_green_prism_moves_melee_everywhere_it_is_read ... ok
+test character_hub::tests::worn_item_applies_a_belt_to_the_score_and_what_it_drives_and_not_the_save_file ... ok
+test character_hub::tests::weapon_copy_name_imported_paladin_names_its_rows_and_print has been running for over 60 seconds
+test character_hub::tests::progression_ledger_a_row_with_no_level_or_above_the_character_is_listed_apart_and_never_lost ... ok
+test character_hub::tests::worn_item_applies_a_derived_armor_reads_its_base has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_a_stock_type_folds_with_a_worn_custom_bonus has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_a_derived_armor_reads_its_base ... ok
+test character_hub::tests::worn_item_applies_boots_of_elvenkind_to_the_one_skill ... ok
+test character_hub::tests::worn_item_applies_attack_boots_of_striding_move_speed ... ok
+test character_hub::tests::worn_item_applies_attack_a_robe_of_vermin_takes_attack_and_initiative_down has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_attack_a_stock_type_folds_with_a_worn_custom_bonus has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_attack_a_robe_of_vermin_takes_attack_and_initiative_down ... ok
+test character_hub::tests::worn_item_applies_every_skill_a_loadstone_states_its_multiplier ... ok
+test character_hub::tests::worn_item_applies_every_skill_a_set_moves_its_rows_and_folds_on_each ... ok
+test character_hub::tests::weapon_copy_name_imported_paladin_names_its_rows_and_print ... ok
+test character_hub::tests::worn_item_applies_every_skill_a_pale_green_prism_moves_every_row ... ok
+test character_hub::tests::worn_item_applies_every_skill_a_set_folds_with_a_worn_custom_bonus ... ok
+test character_hub::tests::pcg_sidecar_a_file_the_converter_refuses_returns_its_reason ... ok
+test character_hub::tests::pcg_sidecar_a_file_the_engine_refuses_saves_nothing_and_still_reports ... ok
+test character_hub::tests::worn_item_applies_a_stock_type_folds_with_a_worn_custom_bonus ... ok
+test character_hub::tests::worn_item_applies_cmd_takes_the_armor_class_bonuses_the_book_names has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_load_numbers_move_the_load_limits ... ok
+test character_hub::tests::worn_item_applies_the_higher_of_two_bonuses_of_one_type ... ok
+test character_hub::tests::worn_item_applies_cmd_takes_the_armor_class_bonuses_the_book_names ... ok
+test character_hub::tests::worn_item_applies_every_skill_an_unlucky_figurine_takes_all_of_it_down has been running for over 60 seconds
+test equipment_catalog::tests::catalog_slot_is_set_on_every_entry ... ok
+test cpr_adapter::tests::market_shell_every_row_bought_is_on_the_sell_list ... ok
+test equipment_catalog::tests::custom_options_names_read_as_words ... ok
+test character_hub::tests::worn_vs_carried_a_stowed_item_prints_its_words_and_no_bonus ... ok
+test character_hub::tests::worn_item_applies_every_skill_bare_cmb_and_cmd_move_their_rows has been running for over 60 seconds
+test equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers ... ok
+test character_hub::tests::pcg_sidecar_a_failed_file_write_leaves_no_half_imported_character ... ok
+test character_hub::tests::worn_vs_carried_a_stowed_ring_of_protection_adds_nothing_and_worn_adds_one ... ok
+test equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod ... ok
+test character_hub::tests::worn_item_applies_intelligence_moves_the_spell_numbers_and_not_the_skill_budget has been running for over 60 seconds
+test equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus ... ok
+test character_hub::tests::worn_item_applies_intelligence_moves_the_spell_numbers_and_not_the_skill_budget ... ok
+test equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind ... ok
+test character_hub::tests::pcg_sidecar_a_character_with_no_money_writes_no_money_file ... ok
+test character_hub::tests::worn_item_applies_every_skill_an_unlucky_figurine_takes_all_of_it_down ... ok
+test equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case ... ok
+test character_hub::tests::pcg_sidecar_a_built_binary_saves_a_character_that_loads_with_its_bio_money_and_custom_records ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_every_skill_bare_cmb_and_cmd_move_their_rows ... ok
+test character_hub::tests::worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor has been running for over 60 seconds
+test character_hub::tests::worn_item_applies_attack_a_stock_type_folds_with_a_worn_custom_bonus ... ok
+test character_hub::tests::worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted has been running for over 60 seconds
+test equipment_catalog::tests::book_is_serialized_onto_the_wire ... ok
+test equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed ... ok
+test equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts ... ok
+test equipment_catalog::tests::converted_equipment_prose_population ... ok
+test equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row ... ok
+test equipment_catalog::tests::description_coverage_is_pinned_per_book ... ok
+test equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not ... ok
+test equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book ... ok
+test equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing ... ok
+test character_hub::tests::worn_vs_carried_aldric_with_armor_stowed_reads_as_aldric_with_no_armor ... ok
+test character_hub::tests::level_up_options_name_the_engines_mix_refusal_before_accept ... ok
+test equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book has been running for over 60 seconds
+test equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned ... ok
+test equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_an_override_tag_prints_on_what_it_let_in ... ok
+test print::blocks::print_pf_blocks::per_copy_weapon_rows_one_per_kind_unchanged ... ok
+test pf1_adapter::tests::armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe has been running for over 60 seconds
+test character_hub::tests::no_required_gear_every_market_weapon_has_an_attack_row_and_ammunition_none ... ok
+test pf_catalog_dump_hash::pf_catalog_dump_hash_renders_every_catalog_deterministically has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_abilities_print_six_boxes_with_write_in_cells ... ok
+test pf1_adapter::tests::armor_class_parts_sum_to_the_armor_class_for_every_seed_and_probe ... ok
+test print::blocks::print_pf_blocks::per_copy_weapon_rows_two_longswords_print_their_own_dice has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_the_bio_and_the_campaigns_description ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page has been running for over 60 seconds
+test print::blocks::print_pf_blocks::per_copy_weapon_rows_two_longswords_print_their_own_dice ... ok
+test equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_campaign_prints_names_or_a_blank_line has been running for over 60 seconds
+test character_hub::tests::worn_vs_carried_weight_is_the_same_worn_and_carried_and_is_counted ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_overflow_continues_on_page_two ... ok
+test character_hub::tests::worn_vs_carried_a_carried_item_moves_no_number_on_the_sheet ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_bio_prints_every_detail_then_notes_then_ruled_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_campaign_prints_names_or_a_blank_line ... ok
+test pf_catalog_dump_hash::pf_catalog_dump_hash_renders_every_catalog_deterministically ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_custom_record_and_rest_override_print_their_markdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_ammunition_boxes_only_under_projectile_weapons ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_starts_a_page_under_its_title has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_every_ranked_skill_prints_the_load_responses_total ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_capacity_override_hides_the_flag ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_every_pf_block_id_is_in_the_shared_vocabulary ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_nests_container_contents ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_properties ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_starts_a_page_under_its_title ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_skills_panel_total_prints_ranked_or_not has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_renamed_copy_prints_its_base_name ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_a_filled_container_prints_apart ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_armor_class_prints_every_part_from_the_engine ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_skills_panel_total_prints_ranked_or_not ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_empty_containers_print_one_line ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_stacks_and_created_items ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_weapons_in_hand_then_carried_then_unarmed ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_conditional_bonuses_box_lists_every_conditional ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_gear_prints_the_active_set_by_location ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_a_table_line_keeps_its_words_on_its_page ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_and_biography_print_their_markdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_money_size_and_vision_print_as_the_sheet_shows_them ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_chosen_abilities_per_subtab_print_under_each_heading ... ok
+test character_hub::tests::feat_budget_no_census_class_is_over_budget_at_birth ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_every_class_features_panel_row_prints_its_label_and_value ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_class_features_print_in_two_columns ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_without_the_main_sheet ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_money_prints_four_coin_boxes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_no_identity_block_before_the_bio has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_conditional_box_has_no_ruled_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_no_identity_block_before_the_bio ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_no_portrait_prints_the_system_logo_never_the_word ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_resistances_precede_conditional_bonuses ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_feats_print_name_target_and_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_portrait_prints_the_stored_image has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_every_block_heading_prints_in_layout_order ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_portrait_prints_the_stored_image ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_gate_stocked_set_prints_by_location ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_each_option_adds_pages ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_inventory_starts_on_a_new_page ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_ranks_with_no_panel_total_print_their_words ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_opens_with_the_portrait_and_name_campaign ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_each_section_is_a_list ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_languages_print_a_comma_list_and_write_in_lines ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_math_pages_print_every_page_one_breakdown ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_save_notes_print_under_the_saves has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_rest_prints_the_wizard_elf_rows_after_the_bio_page_and_the_override_instead ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_seven_languages_print_whole_under_the_portrait has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_every_section_title_is_a_filled_box ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_speed_is_a_2x2_with_climb_dash ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_seven_languages_print_whole_under_the_portrait ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_carries_no_section_title ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_save_notes_print_under_the_saves ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_skills_alternate_rows_shaded ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_notes_section_prints_only_when_ticked ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_each_known_spells_full_text ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_follows_the_round_two_grid ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_show_the_math_prints_every_derivation_and_names_the_rest ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_the_blocks_print_the_values_the_response_holds ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page1_weapons_has_no_blank_rows ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_weapon_line_prints_the_range_improved_critical_doubles ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_hp_initiative_encumbrance_and_conditions ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table has been running for over 60 seconds
+test print::print_golden::pf1e_a4_spellbook_only ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_prints_totals_only ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spellbook_prints_card_entries ... ok
+test print::print_golden::pf1e_a4_all has been running for over 60 seconds
+test print::print_golden::pf1e_a4_math has been running for over 60 seconds
+test print::print_golden::pf1e_a4_none has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_lists_continue_on_page_two_and_no_block_leaves ... ok
+test print::print_golden::pf1e_a4_spellbook has been running for over 60 seconds
+test print::blocks::print_pf_blocks::print_pf_blocks_square_block_prints_the_engine_notes ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_every_panel_row_in_one_column ... ok
+test print::print_golden::pf1e_letter_all has been running for over 60 seconds
+test print::print_golden::pf1e_letter_spellbook_only ... ok
+test print::print_golden::pf1e_a4_math ... ok
+test print::print_smoke::print_smoke_aldric_is_a_real_pdf_on_a4_and_letter ... ok
+test print::print_golden::pf1e_letter_math has been running for over 60 seconds
+test print::print_golden::pf1e_letter_none has been running for over 60 seconds
+test print::print_golden::pf1e_letter_spellbook has been running for over 60 seconds
+test print::print_smoke::print_smoke_hit_points_and_speed_print_the_load_responses_one_value_for_aldric ... ok
+test print::print_golden::pf1e_a4_none ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_spells_print_used_boxes_per_level ... ok
+test print::print_smoke::print_smoke_hit_points_and_speed_carry_a_gm_grant_and_a_worn_speed_item ... ok
+test print::print_golden::pf1e_a4_spellbook ... ok
+test print::print_smoke::print_smoke_the_pdf_prints_the_values_the_sheet_holds ... ok
+test print::print_golden::pf1e_letter_math ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_skills_print_one_line_each_with_name_and_total ... ok
+test print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics has been running for over 60 seconds
+test print::print_golden::pf1e_letter_none ... ok
+test print::print_golden::pf1e_letter_spellbook ... ok
+test print::print_golden::pf1e_a4_all ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_the_split_combat_blocks_print_the_same_values ... ok
+test print::print_smoke::print_smoke_save_writes_the_rendered_pdf_to_the_chosen_path ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_stays_whole_with_a_bought_weapon_and_ring_with_no_ranks_and_for_elowen ... ok
+test sf_level_up::tests::the_seeds_leveled_through_the_level_up_have_their_totals ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_speed_prints_land_swim_fly_boxes ... ok
+test print::print_smoke::print_smoke_print_writes_a_temp_copy_named_for_the_character ... ok
+test sf_choices::tests::the_seeds_given_their_loadout_through_the_dialog_have_their_hand_values ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_page_one_holds_the_step_one_blocks_on_both_papers ... ok
+test print::print_golden::pf1e_letter_all ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_as_one_table ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_progression_prints_each_level ... ok
+test print::print_smoke::print_smoke_two_runs_are_byte_equal has been running for over 60 seconds
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card has been running for over 60 seconds
+test print::print_smoke::print_smoke_two_runs_are_byte_equal ... ok
+test character_hub::tests::every_alternate_the_picker_offers_for_a_crb_race_is_one_creation_accepts ... ok
+test sf_creation::tests::choice_census::starfinder_choice_census_every_class_theme_race_and_archetype_choice_has_a_verdict_and_each_gap_a_card ... ok
+test print::blocks::print_pf_blocks::print_pf_blocks_resistances_print_boxes_and_values ... ok
+test print::print_smoke::print_smoke_every_pf_seed_renders_through_the_grid_with_no_diagnostics ... ok
+test character_hub::pcg_import_parity_desktop::pcg_import_parity_desktop_committed_characters ... ok
+
+failures:
+
+---- character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim stdout ----
+
+thread 'character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim' (2923837) panicked at src/character_hub.rs:22560:9:
+assertion `left == right` failed: no explanation record may be dropped at the boundary
+  left: 59
+ right: 57
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim
+
+test result: FAILED. 222 passed; 1 failed; 0 ignored; 0 measured; 1310 filtered out; finished in 2298.78s
+
+error: test failed, to rerun pass `--bin codex-desktop`
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/build_script_git_head-6011d386903ed98a)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/every_character_root_writer_mirrors-5a86a4b4eecd1d02)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_counts-f7e449d0ee547e0a)
+
+running 24 tests
+test equipment_catalog::tests::book_is_serialized_onto_the_wire ... ok
+test equipment_catalog::tests::converted_equipment_prose_population ... ok
+test equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned ... ok
+test equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book ... ok
+test equipment_catalog::tests::description_coverage_is_pinned_per_book ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book ... ok
+test equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts ... ok
+test equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing ... ok
+test equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present ... ok
+test equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose ... ok
+test equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed ... ok
+test equipment_catalog::tests::custom_options_names_read_as_words ... ok
+test equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case ... ok
+test equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row ... ok
+test equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus ... ok
+test equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind ... ok
+test equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers ... ok
+test equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod ... ok
+test equipment_catalog::tests::catalog_slot_is_set_on_every_entry ... ok
+test equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively ... ok
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 116 filtered out; finished in 83.71s
+
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_price_census-12e6c53bd632cda6)
+
+running 24 tests
+test equipment_catalog::tests::converted_equipment_prose_population ... ok
+test equipment_catalog::tests::catalog_rows_carry_pcgen_type_tags_and_most_item_rows_are_typed ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_an_unknown_book_matches_nothing ... ok
+test equipment_catalog::tests::every_book_code_is_a_declared_one_and_every_declared_code_is_present ... ok
+test equipment_catalog::tests::description_coverage_is_pinned_per_book ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_category_exactly_across_every_book ... ok
+test equipment_catalog::tests::keys_do_not_collide_across_books_and_crbs_own_duplicates_are_pinned ... ok
+test equipment_catalog::tests::book_is_serialized_onto_the_wire ... ok
+test equipment_catalog::tests::helmet_dwarven_boulder_reads_as_prose ... ok
+test equipment_catalog::tests::catalog_spans_every_ingested_book_with_their_real_counts ... ok
+test equipment_catalog::tests::every_entry_has_a_non_empty_key_name_and_book ... ok
+test equipment_catalog::tests::crb_longsword_base_carries_its_weight_and_its_template_twin_does_not ... ok
+test equipment_catalog::tests::custom_options_names_read_as_words ... ok
+test equipment_catalog::tests::catalog_weight_agrees_with_the_encumbrance_corpus_read_for_every_resolvable_crb_row ... ok
+test equipment_catalog::tests::enhancement_price_table_reaches_the_wire_in_camel_case ... ok
+test equipment_catalog::tests::enhancement_price_table_census_of_rows_with_offers ... ok
+test equipment_catalog::tests::enhancement_price_table_prices_all_five_bonuses_for_each_kind ... ok
+test equipment_catalog::tests::enhancement_price_table_maps_each_offer_to_a_real_uncharged_eqmod ... ok
+test equipment_catalog::tests::enhancement_price_table_offers_nothing_on_what_cannot_take_a_bonus ... ok
+test equipment_catalog::tests::catalog_slot_is_set_on_every_entry ... ok
+test equipment_catalog::tests::filter_equipment_catalog_with_no_filter_fields_returns_the_full_catalog ... ok
+test equipment_catalog::tests::filter_equipment_catalog_combines_name_category_and_book_filters ... ok
+test equipment_catalog::tests::filter_equipment_catalog_matches_name_contains_case_insensitively ... ok
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book has been running for over 60 seconds
+test equipment_catalog::tests::filter_equipment_catalog_narrows_to_one_book ... ok
+
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 118 filtered out; finished in 91.08s
+
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/old_save_loads_unchanged-cb1945cad883db90)
+test old_save_loads_unchanged ... ok
+test old_save_has_no_ability_selections_and_a_new_one_round_trips ... ok
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-6b7409b95cf688fb)
+
+running 1 test
+test the_packaged_bundle_carries_everything_the_rules_engine_reads ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 44.01s
+
+error: 1 target failed:
+    `--bin codex-desktop`
+slow tier desktop: 271 of 272 listed tests passed; cargo exit 101
+  FAILED unittests src/main.rs [codex_desktop] character_hub::tests::load_saved_character_carries_every_explanation_detail_verbatim

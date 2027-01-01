@@ -1,0 +1,86 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Alt Rule Skill ~ Survival",
+    "name": "Survival",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Survival"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Survival"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Nature, Survival, and Use Rope. Used for tracking, finding food, basic navigation/avoiding becoming lost, building shelters, and prospecting. At rank 6+ the user is protected as if by Endure Elements and may learn animal languages, such as \"equine\" or \"feline\". At rank 12+ the user leaves no trail if he or she does not desire it. At rank 18+ the user's movement is no longer hindered by overgrowth or terrain. At rank 24+ the user becomes immune to natural poisons and those of Vermin"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_modsalt.lst",
+        "line": 29,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "AdeptChoice.NormalSkill"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Survival|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Survival),Full Skill Buy (Alt Rule Skill ~ Survival)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Alt Rule Skill ~ Survival"
+      },
+      {
+        "key": "KEYSTAT",
+        "value": "INT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Intelligence.INT.Base.Eclipse.Survival"
+      },
+      {
+        "key": "DESC",
+        "value": " Includes Knowledge/Nature, Survival, and Use Rope. Used for tracking, finding food, basic navigation/avoiding becoming lost, building shelters, and prospecting. At rank 6+ the user is protected as if by Endure Elements and may learn animal languages, such as \"equine\" or \"feline\". At rank 12+ the user leaves no trail if he or she does not desire it. At rank 18+ the user's movement is no longer hindered by overgrowth or terrain. At rank 24+ the user becomes immune to natural poisons and those of Vermin"
+      },
+      {
+        "key": "TYPE",
+        "value": "AdeptChoice.NormalSkill"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Internal|VIRTUAL|Make CSKILL ~ Alt Rule Skill ~ Survival|PREABILITY:6,CATEGORY=Skill Buy,Adept Skill Buy (Alt Rule Skill ~ Survival),Full Skill Buy (Alt Rule Skill ~ Survival)"
+      }
+    ],
+    "description": "Includes Knowledge/Nature, Survival, and Use Rope. Used for tracking, finding food, basic navigation/avoiding becoming lost, building shelters, and prospecting. At rank 6+ the user is protected as if by Endure Elements and may learn animal languages, such as \"equine\" or \"feline\". At rank 12+ the user leaves no trail if he or she does not desire it. At rank 18+ the user's movement is no longer hindered by overgrowth or terrain. At rank 24+ the user becomes immune to natural poisons and those of Vermin"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_skills_altrules.lst",
+    "sha256": "f7589189174c581489f862c16183d8adfc0b120819d097c09673d2e97d5ae740",
+    "line": 24,
+    "record_key": "Alt Rule Skill ~ Survival"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

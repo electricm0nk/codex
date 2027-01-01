@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Psychic Discipline Warp ~ Rift Reach",
+    "name": "Rift Reach",
+    "class": "Psychic Discipline Warp",
+    "description": "As a move action, you can tear open a small rent in reality just large enough to reach an arm through. The far end of this portal must be within %1 feet of you, but otherwise allows you to manipulate objects, perform melee attacks requiring a single hand, or even cast spells. If you cannot see your target, standard concealment penalties apply. You cannot move either end of the portal once it's created, and the opening collapses immediately when you leave your current space or withdraw your arm, but it otherwise lasts for %2 rounds. Your disembodied hand uses your AC with a +4 size bonus, should opponents target it. This size bonus does not apply to disarm combat maneuver checks. You can use this ability %3 times per day.|(1+(PsychicLVL>=11)+(PsychicLVL>=15))*10|PsychicLVL|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Psychic Discipline Warp ~ Rift Reach"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a move action, you can tear open a small rent in reality just large enough to reach an arm through. The far end of this portal must be within %1 feet of you, but otherwise allows you to manipulate objects, perform melee attacks requiring a single hand, or even cast spells. If you cannot see your target, standard concealment penalties apply. You cannot move either end of the portal once it's created, and the opening collapses immediately when you leave your current space or withdraw your arm, but it otherwise lasts for %2 rounds. Your disembodied hand uses your AC with a +4 size bonus, should opponents target it. This size bonus does not apply to disarm combat maneuver checks. You can use this ability %3 times per day.|(1+(PsychicLVL>=11)+(PsychicLVL>=15))*10|PsychicLVL|3+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.23"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 668,
+    "record_key": "Psychic Discipline Warp ~ Rift Reach"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

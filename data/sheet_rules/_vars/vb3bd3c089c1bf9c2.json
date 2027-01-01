@@ -1,0 +1,1 @@
+{"var":"vb3bd3c089c1bf9c2","label":"Absorb Blow","declared_by":["occult_adventures:class_feature:medium_absorb_blow"],"contributions":[{"rule_id":"occult_adventures:class_feature:medium_absorb_blow","expr":{"Div":[{"Var":"v520724ceea91bcd7"},{"Const":2}]},"when":"Always"}],"provenance":{}}

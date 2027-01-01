@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Triggering ~ Base",
+    "name": "Triggering",
+    "description": "(6 CP). Triggering enables a character to release a spell or power from his or her personal reserves or from a type of item without expending a use of the power. The user must specify a specific type of ability or item (wands, staves, a specific spell-like ability or prepared spell, etc.) when this ability is taken. This requires an attribute check (usually Int or Cha for Arcane casters, Wis for Divine casters, or the relevant attribute for a Psychic) with a DC of 11/13/15/17/21 for level 0/1/2/3/4 effects. Failure means the character does expend a use of the ability in question.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Triggering ~ Base"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Triggering enables a character to release a spell or power from his or her personal reserves or from a type of item without expending a use of the power. The user must specify a specific type of ability or item (wands, staves, a specific spell-like ability or prepared spell, etc.) when this ability is taken. This requires an attribute check (usually Int or Cha for Arcane casters, Wis for Divine casters, or the relevant attribute for a Psychic) with a DC of 11/13/15/17/21 for level 0/1/2/3/4 effects. Failure means the character does expend a use of the ability in question."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.48"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 846,
+    "record_key": "Triggering ~ Base"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

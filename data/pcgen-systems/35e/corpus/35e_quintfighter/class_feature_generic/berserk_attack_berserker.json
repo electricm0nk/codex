@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:24:22Z",
+  "data": {
+    "key": "Berserk Attack ~ Berserker",
+    "name": "Berserk Attack",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Berserk Attack ~ Berserker"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/mongoose_publishing/collectors_series/quintessential_fighter/quintfighter_abilities_class.lst",
+    "sha256": "ea58526b0efe10b71360aedf092006ad8affacd97913a2c0b98f36141cf2aed8",
+    "line": 8,
+    "record_key": "Berserk Attack ~ Berserker"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

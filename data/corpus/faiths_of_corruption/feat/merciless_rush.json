@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Combat"
+    ],
+    "key": "Merciless Rush",
+    "category": "General",
+    "name": "Merciless Rush",
+    "description": "You are a determined foe, and though hordes may stand against you, they will not stand long.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=FEAT,Improved Bull Rush",
+      "PREDEITY:[redacted PI]"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/faiths_of_corruption/foc_feats.lst",
+    "sha256": "2262345ba38f8b3e8285916fcc7f77c1b9334c18018393a4eb2a98c5a330f5aa",
+    "line": 15,
+    "record_key": "Merciless Rush"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

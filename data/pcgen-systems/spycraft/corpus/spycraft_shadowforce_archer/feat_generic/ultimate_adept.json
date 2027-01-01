@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:39:15Z",
+  "data": {
+    "key": "Ultimate Adept",
+    "name": "Ultimate Adept",
+    "description": "You have forged a perfect union between your adrenal, metabolic, and sensory abilities, and awakened the innermost powers of the human body",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "PhysicalPsion"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Perfect Harmony"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Physical Adept=1"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,WIS=16"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "PSIONLEVEL,18"
+      },
+      {
+        "key": "DESC",
+        "value": "You have forged a perfect union between your adrenal, metabolic, and sensory abilities, and awakened the innermost powers of the human body"
+      },
+      {
+        "key": "BONUS",
+        "value": "HP|ALTHP|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,DEX,CON,INT,WIS,CHA|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.193"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/shadowforce_archer/shadowforce_archer_feats.lst",
+    "sha256": "e1ece9d00fd2e7cbf2c280265c5a42d5c4ed52bd1fe4460e04e8685075a1914e",
+    "line": 55,
+    "record_key": "Ultimate Adept"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

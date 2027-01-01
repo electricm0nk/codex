@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:23Z",
+  "data": {
+    "key": "Unarmed Lethal Strike",
+    "name": "Unarmed Lethal Strike",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdcombat"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Unarmed Lethal Strike|DAMAGESIZE|SIZE-4|!PREABILITY:1,CATEGORY=FEAT,Combat Martial Arts"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Unarmed Lethal Strike|TOHIT|-4|!PREABILITY:1,CATEGORY=FEAT,Combat Martial Arts"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Unarmed Lethal Strike|TOHIT|(max(STR,DEX)+SHIELDACCHECK)-STR|TYPE=NotRanged|PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Weapon Finesse (Unarmed Strike)],[!PREABILITY:1,CATEGORY=FEAT,Weapon Finesse (Unarmed Lethal Strike)]"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Unarmed Lethal Strike,Weapon.Natural.Melee.Bludgeoning,*1,1d3"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_templates.lst",
+    "sha256": "dc4975c0b7b632b59f0fca508a4fe7df51bb5c053103132ffd7e24034b1e02d8",
+    "line": 63,
+    "record_key": "Unarmed Lethal Strike"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

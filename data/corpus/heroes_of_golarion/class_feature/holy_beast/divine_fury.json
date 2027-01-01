@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T20:51:08Z",
+  "data": {
+    "key": "Holy Beast ~ Divine Fury",
+    "name": "Divine Fury",
+    "class": "Holy Beast",
+    "description": "A holy beast shifter focuses entirely on hunting down specific outsiders on behalf of her deity. She gains the ranger’s favored enemy class feature, except she can select only an outsider type from the favored enemy table. The bonus against her favored enemy automatically increases by 1 at 5th level and every 5 levels thereafter. At 5th level and every 5 levels thereafter, she can forgo gaining an additional shifter aspect to instead gain an additional outsider type as her favored enemy. Her bonuses from the favored enemy feature against new outsider types chosen in this way are equal to the bonus for the type chosen at 1st level. This replaces wild empathy, track, woodland stride, and trackless step.|!PREABILITY:1,CATEGORY=Archetype,Shifter Archetype ~ Holy Beast",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Holy Beast ~ Divine Fury"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.12"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Shifter Class Feature.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A holy beast shifter focuses entirely on hunting down specific outsiders on behalf of her deity. She gains the ranger’s favored enemy class feature, except she can select only an outsider type from the favored enemy table. The bonus against her favored enemy automatically increases by 1 at 5th level and every 5 levels thereafter. At 5th level and every 5 levels thereafter, she can forgo gaining an additional shifter aspect to instead gain an additional outsider type as her favored enemy. Her bonuses from the favored enemy feature against new outsider types chosen in this way are equal to the bonus for the type chosen at 1st level."
+      },
+      {
+        "key": "DESC",
+        "value": "This replaces wild empathy, track, woodland stride, and trackless step.|!PREABILITY:1,CATEGORY=Archetype,Shifter Archetype ~ Holy Beast"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Ranger ~ Favored Enemy"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Divine Fury Selection|min(3,(ShifterLVL/5))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyLVL|classlevel(\"Shifter\")"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyCount|-RangerFavoredEnemyLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ShifterAspectCount|-min(3,(ShifterLVL/5))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_golarion/support/heog_abilities_class_uw.lst",
+    "sha256": "9fc84de24529c8d1328b77c912238e97a3462c0a7d817b2e4934ae8f846bef6d",
+    "line": 11,
+    "record_key": "Holy Beast ~ Divine Fury"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

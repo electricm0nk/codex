@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T01:05:31Z",
+  "data": {
+    "key": "Touched by Divinity ~ Purity",
+    "name": "Purity",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Touched by Divinity ~ Purity"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "TouchedByDivinity"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Purity Subdomain Spell Choice|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/wrath_of_the_righteous/players_guide/support/wotr_abilities_apg.lst",
+    "sha256": "54e4560ea29423a36a7a2241ea7fbfbe32b60aa43be4f039c8bac82d49c13dac",
+    "line": 55,
+    "record_key": "Touched by Divinity ~ Purity"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

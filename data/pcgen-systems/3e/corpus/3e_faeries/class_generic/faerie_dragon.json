@@ -1,0 +1,574 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Faerie Dragon",
+    "name": "Faerie Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "12"
+      },
+      {
+        "key": "ALLOWBASECLASS",
+        "value": "NO"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|((classlevel(\"APPLIEDAS=NONEPIC\")+1)/2)+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|((classlevel(\"APPLIEDAS=NONEPIC\")+1)/2)+3"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 224,
+        "head": "CLASS:Faerie Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACE",
+            "value": "3,RACETYPE=Fey,RACESUBTYPE=Dragon,Faerie Dragon"
+          }
+        ]
+      },
+      {
+        "line": 226,
+        "head": "CLASS:Faerie Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          }
+        ]
+      },
+      {
+        "line": 228,
+        "head": "SUBCLASS:Faerie Dragon Wizard",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "INT"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 229,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Wizard"
+          }
+        ]
+      },
+      {
+        "line": 230,
+        "head": "SUBCLASSLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 231,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 232,
+        "head": "SUBCLASSLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 233,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 234,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 235,
+        "head": "SUBCLASSLEVEL:7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 236,
+        "head": "SUBCLASSLEVEL:8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|1"
+          }
+        ]
+      },
+      {
+        "line": 237,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|2"
+          }
+        ]
+      },
+      {
+        "line": 238,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|2"
+          }
+        ]
+      },
+      {
+        "line": 239,
+        "head": "SUBCLASSLEVEL:11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|2"
+          }
+        ]
+      },
+      {
+        "line": 240,
+        "head": "SUBCLASSLEVEL:12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Wizard|2"
+          }
+        ]
+      },
+      {
+        "line": 241,
+        "head": "SUBCLASS:Faerie Dragon Cleric",
+        "raw_tokens": [
+          {
+            "key": "SPELLSTAT",
+            "value": "WIS"
+          },
+          {
+            "key": "SPELLLIST",
+            "value": "1|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 242,
+        "head": "SUBCLASSLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "ADD",
+            "value": "SPELLCASTER|Cleric"
+          }
+        ]
+      },
+      {
+        "line": 243,
+        "head": "SUBCLASSLEVEL:2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|2"
+          }
+        ]
+      },
+      {
+        "line": 244,
+        "head": "SUBCLASSLEVEL:3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 245,
+        "head": "SUBCLASSLEVEL:4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|2"
+          }
+        ]
+      },
+      {
+        "line": 246,
+        "head": "SUBCLASSLEVEL:5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 247,
+        "head": "SUBCLASSLEVEL:6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 248,
+        "head": "SUBCLASSLEVEL:7",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 249,
+        "head": "SUBCLASSLEVEL:8",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 250,
+        "head": "SUBCLASSLEVEL:9",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 251,
+        "head": "SUBCLASSLEVEL:10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 252,
+        "head": "SUBCLASSLEVEL:11",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 253,
+        "head": "SUBCLASSLEVEL:12",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "PCLEVEL|Cleric|1"
+          }
+        ]
+      },
+      {
+        "line": 254,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "COMBAT|BASEAB|-1|TYPE=Base.REPLACE"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FaerieDragonBreathDC|11+CL+CON"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|FaerieDragonSR|12+CL"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "HalfHD"
+          },
+          {
+            "key": "KIT",
+            "value": "1|Base Faerie Dragon ~ Stats"
+          }
+        ]
+      },
+      {
+        "line": 255,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "TEMPLATE",
+            "value": "HalfHD.REMOVE"
+          }
+        ]
+      },
+      {
+        "line": 256,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX,INT,WIS,CHA|1"
+          }
+        ]
+      },
+      {
+        "line": 257,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|1"
+          }
+        ]
+      },
+      {
+        "line": 258,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX,INT,WIS,CHA|1"
+          }
+        ]
+      },
+      {
+        "line": 259,
+        "head": "6",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|1"
+          }
+        ]
+      },
+      {
+        "line": 260,
+        "head": "7",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX,INT,WIS,CHA|1"
+          }
+        ]
+      },
+      {
+        "line": 261,
+        "head": "8",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|-1"
+          }
+        ]
+      },
+      {
+        "line": 262,
+        "head": "9",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX,INT,WIS,CHA|1"
+          }
+        ]
+      },
+      {
+        "line": 263,
+        "head": "10",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|2"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "SAVE|BASE.Fortitude|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|STR|1"
+          },
+          {
+            "key": "TEMPLATE",
+            "value": "FaerieDragonSizeSmall"
+          }
+        ]
+      },
+      {
+        "line": 264,
+        "head": "11",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|1"
+          },
+          {
+            "key": "BONUS",
+            "value": "STAT|DEX,INT,WIS,CHA|1"
+          }
+        ]
+      },
+      {
+        "line": 265,
+        "head": "12",
+        "raw_tokens": [
+          {
+            "key": "HITDIE",
+            "value": "6"
+          },
+          {
+            "key": "BONUS",
+            "value": "HP|CURRENTMAX|-1"
+          },
+          {
+            "key": "BONUS",
+            "value": "MISC|SR|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_classes.lst",
+    "sha256": "3a65507b013dc4f9cd3bb8afd6ebab551c6da9ae86ea85343a71bea872fe1463",
+    "line": 222,
+    "record_key": "Faerie Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

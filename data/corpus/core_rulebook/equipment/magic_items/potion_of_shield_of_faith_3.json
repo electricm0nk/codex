@@ -5,7 +5,7 @@
     "cost_gp": 300.0,
     "description": "+3 deflection bonus to AC for 6 minutes",
     "key": "Potion of Shield of Faith +3",
-    "name": "Potion",
+    "name": "Potion of Shield of Faith (CL 6th)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

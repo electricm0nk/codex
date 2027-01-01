@@ -1,0 +1,7 @@
+thread 'a_reference_spelled_with_a_renamed_records_neutral_key_reaches_the_record_its_source_names' (3990308) panicked at crates/codex-ingest/tests/sheet_rule_convert_gate.rs:138:5:
+the archetype's grant of its feature resolves; it grants {}, unresolved Some(["adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate: Special Ability|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597) ~ Aura of Good", "adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate: Special Ability|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_597) ~ Halcyon Spell Lore", "adventurers_guide:class_feature:arcanist_archetype_magaambyan_initiate: Special Ability|Codex-Named Unit (class_feature_adventurers_guide_ag_abilit
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+--
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 49 filtered out; finished in 58.88s
+
+error: test failed, to rerun pass `-p codex-ingest --test sheet_rule_convert_gate`

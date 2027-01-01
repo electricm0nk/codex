@@ -1,0 +1,40 @@
+run_tests.sh: running on guest test-01 at 25352ac62a47957a2212bb6258fa1a8151f6af5d plus the uncommitted tree
+kind skill: records=116 converted=116 refused=0
+kind spell: records=370 converted=370 refused=0
+kind template: records=87 converted=87 refused=0
+ M data/starfinder-1e/sheet_rules/_pool_members.json
+ M data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json
+diff --git a/data/starfinder-1e/sheet_rules/_pool_members.json b/data/starfinder-1e/sheet_rules/_pool_members.json
+index fbe6c95170..545f068769 100644
+--- a/data/starfinder-1e/sheet_rules/_pool_members.json
++++ b/data/starfinder-1e/sheet_rules/_pool_members.json
+@@ -28,17 +28,11 @@
+     "rules": []
+   },
+   "bellflower_training_feat": {
+-    "member_pool": "feat",
+-    "any_tags": [],
+-    "rules": [
+-      "core\u003afeat\u003aadvanced_melee_weapon_proficiency",
+-      "core\u003afeat\u003abodyguard",
+-      "pact_worlds\u003afeat\u003aclose_combat",
+-      "core\u003afeat\u003aimproved_combat_maneuver",
+-      "core\u003afeat\u003aimproved_unarmed_strike",
+-      "core\u003afeat\u003ajet_dash",
+-      "core\u003afeat\u003aspecial_weapon_proficiency"
+-    ]
++    "member_pool": "class_feature",
++    "any_tags": [
++      "Bellflower Training Feat"
++    ],
++    "rules": []
+   },
+   "bluff_specialty": {
+     "member_pool": "theme",
+diff --git a/data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json b/data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json
+index 6dc56605ce..1095e4e1b4 100644
+--- a/data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json
++++ b/data/starfinder-1e/sheet_rules/_vars/v16b355a43c428daa.json
+@@ -1 +1 @@
+-{"var":"v16b355a43c428daa","label":"Cache Capacitor Progession","declared_by":["core:ability:default"],"contributions":[{"rule_id":"core:ability:technomancer_class_feature_cache_capacitor","expr":{"Min":[{"Const":3},{"Floor":{"Div":[{"ClassLevel":"technomancer"},{"Const":6}]}}]},"when":"Always"}],"provenance":{"outside_corpus_rows":["starfinder/paizo/core/scr_abilities.lst:192"]}}
++{"var":"v16b355a43c428daa","label":"Cache Capacitor Progession","declared_by":["core:ability:default"],"contributions":[],"provenance":{"outside_corpus_rows":["starfinder/paizo/core/scr_abilities.lst:192"]}}

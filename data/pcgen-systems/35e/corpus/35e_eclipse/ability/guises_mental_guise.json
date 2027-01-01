@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Guises ~ Mental Guise",
+    "name": "Guises / Mental Guise",
+    "description": "(+6 CP) makes the personas \"real.\" Even truth-detecting magic below 7th level will not reveal the deception.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Guises ~ Mental Guise"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Guises_1f"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Guises / Mental Guise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Guises"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) makes the personas \"real.\" Even truth-detecting magic below 7th level will not reveal the deception."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.33"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 296,
+    "record_key": "Guises ~ Mental Guise"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

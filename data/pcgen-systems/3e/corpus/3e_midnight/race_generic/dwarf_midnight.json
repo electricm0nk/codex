@@ -1,0 +1,136 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Dwarf (Midnight)",
+    "name": "Dwarf (Midnight)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Dwarf"
+      },
+      {
+        "key": "FAVCLASS",
+        "value": "Fighter"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,20"
+      },
+      {
+        "key": "REACH",
+        "value": "5"
+      },
+      {
+        "key": "VISION",
+        "value": "Darkvision (60')"
+      },
+      {
+        "key": "LANGBONUS",
+        "value": "Black Blood,Durgis,Fodrin,Gorand,Old Dwarven,Orcish,Thedron,Trader's Tongue"
+      },
+      {
+        "key": "CHANGEPROF",
+        "value": "TYPE.DwarvenExotic=Martial"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Craft (Armorsmithing),Craft (Blacksmithing),Craft (Locksmithing),Craft (Stoneworking),Craft (Weaponsmithing),Appraise,Climb|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-2|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Axe|TOHIT|1|TYPE=Racial"
+      },
+      {
+        "key": "BONUS",
+        "value": "WEAPONPROF=Hammer|TOHIT|1|TYPE=Racial"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Kaladrun Mountains)"
+      },
+      {
+        "key": "AUTO",
+        "value": "LANG|Old Dwarven Pidgin|Orcish Pidgin"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|Urutuk Hatchet"
+      },
+      {
+        "key": "SAB",
+        "value": "Stonecunning (Ex)"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on saving throws against poison"
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus on saving throws against spells and spell-like effects"
+      },
+      {
+        "key": "SAB",
+        "value": "+4 dodge bonus against orcs"
+      },
+      {
+        "key": "SAB",
+        "value": "+1 Racial bonus on attack rolls against orcs and their kind."
+      },
+      {
+        "key": "SAB",
+        "value": "+2 racial bonus to Wilderness Lore checks in the mountains and underground."
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Humanoid"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "CHOOSE:Clan Thedron|Clan Fodrin|Clan Durgis|Clan Gorand|Clan Black Blood"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_races.lst",
+    "sha256": "f5ecb654442dbcdc91267cb20275e3fae23a3bb2df2d9360b65c10b361f535ed",
+    "line": 6,
+    "record_key": "Dwarf (Midnight)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,10 @@
+{
+  "card": "E3.2",
+  "pre_change_production_code": "unchanged (572bb183a7)",
+  "new_test": "character_hub::tests::emptied_container_joins_its_stack",
+  "new_test_on_unchanged_code": "passed (1 passed; 0 failed; 1512 filtered out)",
+  "mutation_holds_anything_guard_removed": "failed (left [2], right [1, 1])",
+  "desktop_suite": {"passed": 1527, "failed_result_lines": 0, "result_lines": 6, "custom_harness_ok_lines_old_save_loads_unchanged": 2},
+  "clippy_tests_desktop": "exit 0, 0 warning/error lines",
+  "status": "declined: already true"
+}

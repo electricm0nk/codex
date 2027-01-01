@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Darting Viper",
+    "category": "Combat",
+    "name": "Darting Viper",
+    "description": "When using a dorn-dergar, you can quickly attack both near and distant foes. You may change whether you're using the dorndergar as a normal or reach weapon as a swift action.",
+    "prerequisites": [
+      "PRETOTALAB:4",
+      "PREWEAPONPROF:1,Dorn-Dergar (Dwarven)"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dwarves_of_golarion/dog_feats.lst",
+    "sha256": "c6b3d5971beb691649cfa8699a5b61857e376ab729b65943c51c552ee4c1c0ea",
+    "line": 10,
+    "record_key": "Darting Viper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

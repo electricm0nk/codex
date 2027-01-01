@@ -1,0 +1,171 @@
+{
+  "campaign": "Modern Magic - Volume 1",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [
+      "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst"
+    ],
+    "not_enumerated": [
+      "modernmagicvol1_abilitycategories.lst",
+      "modernmagicvol1_kits_defaultmonster.lst"
+    ],
+    "not_ingested": {
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_abilitycategories.lst": {
+        "rows": 2,
+        "tag": "ABILITYCATEGORY"
+      },
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_kits_defaultmonster.lst": {
+        "rows": 18,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [
+      "@/modern/the_game_mechanics/modern_players_companion/mpc_feats.lst|(INCLUDE:CATEGORY=FEAT,Magic Defense,Improved Magic Defense,Greater Magic Defense)"
+    ],
+    "own": [
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_abilities.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_abilitycategories.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_class.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_equipment.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats_hidden.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_feats_mod.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_kits_defaultmonster.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_race.lst",
+      "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_modernmagicvol1",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "equipment": {
+      "excluded": {},
+      "held": 43,
+      "pcgen": 43
+    },
+    "feat": {
+      "excluded": {},
+      "held": 10,
+      "pcgen": 10
+    },
+    "race": {
+      "excluded": {},
+      "held": 2,
+      "pcgen": 2
+    },
+    "spell": {
+      "excluded": {},
+      "held": 33,
+      "pcgen": 33
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 130,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      4
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1.pcc",
+  "rows": {
+    "mod_rows_as_records": 36,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "modernmagicvol1_class.lst:15",
+        "modernmagicvol1_class.lst:16",
+        "modernmagicvol1_class.lst:17",
+        "modernmagicvol1_class.lst:18",
+        "modernmagicvol1_class.lst:19",
+        "modernmagicvol1_class.lst:20",
+        "modernmagicvol1_class.lst:21",
+        "modernmagicvol1_class.lst:32",
+        "modernmagicvol1_class.lst:33",
+        "modernmagicvol1_class.lst:34",
+        "modernmagicvol1_class.lst:35",
+        "modernmagicvol1_class.lst:36",
+        "modernmagicvol1_class.lst:37",
+        "modernmagicvol1_class.lst:38",
+        "modernmagicvol1_class.lst:40",
+        "modernmagicvol1_class.lst:41",
+        "modernmagicvol1_class.lst:42",
+        "modernmagicvol1_class.lst:43",
+        "modernmagicvol1_class.lst:44",
+        "modernmagicvol1_class.lst:45",
+        "modernmagicvol1_class.lst:46",
+        "modernmagicvol1_class.lst:47",
+        "modernmagicvol1_class.lst:58",
+        "modernmagicvol1_class.lst:59",
+        "modernmagicvol1_class.lst:60",
+        "modernmagicvol1_class.lst:61",
+        "modernmagicvol1_class.lst:62",
+        "modernmagicvol1_class.lst:63",
+        "modernmagicvol1_class.lst:64",
+        "modernmagicvol1_class.lst:72",
+        "modernmagicvol1_class.lst:73",
+        "modernmagicvol1_class.lst:74",
+        "modernmagicvol1_class.lst:75",
+        "modernmagicvol1_class.lst:76"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "modernmagicvol1_class.lst:12",
+        "modernmagicvol1_class.lst:14",
+        "modernmagicvol1_class.lst:26",
+        "modernmagicvol1_class.lst:28",
+        "modernmagicvol1_class.lst:30",
+        "modernmagicvol1_class.lst:55",
+        "modernmagicvol1_class.lst:57",
+        "modernmagicvol1_class.lst:69",
+        "modernmagicvol1_class.lst:71"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 173
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_abilitycategories.lst\"",
+      "what": "2 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_abilitycategories.lst"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_kits_defaultmonster.lst\"",
+      "what": "18 row(s) of 1 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/the_game_mechanics/modern_magic/volume_1/modernmagicvol1_kits_defaultmonster.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/modern/corpus/modern_modernmagicvol1 -path '*_mod/*.json' | wc -l",
+      "what": "36 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "modernmagicvol1_feats_mod.lst"
+    }
+  ]
+}

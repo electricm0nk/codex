@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:53:11Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Tobongo ~ Shake the Earth",
+    "delivery": "Extraordinary",
+    "description": "A rooted tobongo can, as a full-round action, uproot itself, buckling the surrounding earth in a 60-foot radius. Living creatures within the radius must make a DC %1 Reflex save or fall prone and take 1d6 points of damage. Man-made structures within the area of effect must make a DC %1 Fortitude save or take 4d6 points of structural damage. Once uprooted, the tobongo cannot use this action again until it re-roots itself. It takes the creature at least 1 hour to root effectively.",
+    "description_variables": [
+      "TobongoShakeTheEarthDC"
+    ],
+    "facet": "SpecialAttack",
+    "key": "heart_of_the_jungle:monster_ability:tobongo_shake_the_earth",
+    "name": "Shake the Earth",
+    "owners": [
+      "heart_of_the_jungle:monster:treant_tobongo"
+    ],
+    "rename": null,
+    "source_page": "P.61",
+    "traits": []
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/heart_of_the_jungle/hotj_abilities_race.lst",
+    "sha256": "a6c6a249b888d4daa37279c1beb048c9fff01c41063f75a0876191af2bdd05df",
+    "line": 24,
+    "record_key": "Tobongo ~ Shake the Earth"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

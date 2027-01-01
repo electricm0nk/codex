@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Precognition",
+    "name": "Precognition",
+    "description": "More in depth than divination",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "More in depth than divination|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 539,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The precognition power provides the manifester with a useful vision in reply to a question concerning a specific goal, event, or activity that is to occur within a year. The vision can be as simple as a short glimpse of a meaningful image, or it might take the form of a full-length dream lasting several minutes.  In all cases, the DM controls what information is received. Note that if the party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct precognition is 80%%, plus 1%% per manifester level. The DM adjusts the chance if unusual circumstances require it. If the dice roll fails, the manifester knows the power failed, unless specific psionics or magic yielding false information is at work. Multiple precognitions about the same action by the same manifester use the same die roll result as the first precognition and yield the same answer each time.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "WIS"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Clairsentience"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi, Au"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "10 minutes"
+      },
+      {
+        "key": "RANGE",
+        "value": "Personal"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "You"
+      },
+      {
+        "key": "DURATION",
+        "value": "(CASTERLEVEL) minutes [D]"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "None"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "No"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersijklmnop"
+      },
+      {
+        "key": "DESC",
+        "value": "More in depth than divination|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The precognition power provides the manifester with a useful vision in reply to a question concerning a specific goal, event, or activity that is to occur within a year. The vision can be as simple as a short glimpse of a meaningful image, or it might take the form of a full-length dream lasting several minutes.  In all cases, the DM controls what information is received. Note that if the party doesn't act on the information, the conditions may change so that the information is no longer useful. The base chance for a correct precognition is 80%%, plus 1%% per manifester level. The DM adjusts the chance if unusual circumstances require it. If the dice roll fails, the manifester knows the power failed, unless specific psionics or magic yielding false information is at work. Multiple precognitions about the same action by the same manifester use the same die roll result as the first precognition and yield the same answer each time.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 232,
+    "record_key": "Precognition"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

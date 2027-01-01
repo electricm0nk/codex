@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Metamagic ~ Stabilize",
+    "name": "Metamagic / Stabilize",
+    "description": "You can make your spells sustain themselves. (6 CP).  Common effects using this technique include: &nl; Attend (+1 SL) lets a spell which normally requires concentration sustain itself for up to (Cha Mod +1) rounds, after which time the caster must concentrate on it for one round before it can be left on it's own again. &nl; Stabilize (+2 SL) removes the need to concentrate on spells. Spells or powers which normally require concentration instead run automatically. The user must concentrate to actually control the spell. &nl; Obliging (+3 SL) allows a spell to both maintain and control itself according to what the caster would want it to do. The player can still control the spell even if the character is unconscious or dead. Spells which do not require concentration to maintain may be rendered obliging for only +1 SL.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Metamagic ~ Stabilize"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Metamagic_1_Stabilize"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "EclipseAbilityOutput.Metamagical.Corruptable.Streamline"
+      },
+      {
+        "key": "DESC",
+        "value": "You can make your spells sustain themselves."
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP).  Common effects using this technique include: &nl; Attend (+1 SL) lets a spell which normally requires concentration sustain itself for up to (Cha Mod +1) rounds, after which time the caster must concentrate on it for one round before it can be left on it's own again. &nl; Stabilize (+2 SL) removes the need to concentrate on spells. Spells or powers which normally require concentration instead run automatically. The user must concentrate to actually control the spell. &nl; Obliging (+3 SL) allows a spell to both maintain and control itself according to what the caster would want it to do. The player can still control the spell even if the character is unconscious or dead. Spells which do not require concentration to maintain may be rendered obliging for only +1 SL."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_metamagic.lst",
+    "sha256": "8781b6cfb57834890f609cb39e3c135338aaf6845abd93e335acd35b23d80a17",
+    "line": 17,
+    "record_key": "Metamagic ~ Stabilize"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

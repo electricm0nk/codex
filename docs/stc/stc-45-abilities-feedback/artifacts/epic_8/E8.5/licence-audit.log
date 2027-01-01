@@ -1,0 +1,3 @@
+run_tests.sh: running on guest test-02 at c580026cbd6485ba1014d1d9a34debcef19e18b6 plus the uncommitted tree
+declared-pi-audit: CLEAN — no shipped record contradicts its own corpus row's PI declaration
+audit exit=0

@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { formatError, hasTauriRuntime } from './runtime';
+import { catalogOnce } from './catalogOnce';
 import type { ClassFeatureDescriptionDto } from './loadClassFeatureDescriptions';
 
 /**
@@ -20,7 +21,7 @@ import type { ClassFeatureDescriptionDto } from './loadClassFeatureDescriptions'
  * Rust side keeps the two populations disjoint by construction; see that
  * module's own doc comment).
  */
-export async function loadClassFeatureFeatBridgeDescriptions(): Promise<ClassFeatureDescriptionDto[]> {
+export const loadClassFeatureFeatBridgeDescriptions = catalogOnce(async (): Promise<ClassFeatureDescriptionDto[]> => {
   if (!hasTauriRuntime()) {
     return [];
   }
@@ -30,4 +31,4 @@ export async function loadClassFeatureFeatBridgeDescriptions(): Promise<ClassFea
   } catch (cause: unknown) {
     throw new Error(`Failed to load class feature feat-bridge descriptions: ${formatError(cause)}`);
   }
-}
+});

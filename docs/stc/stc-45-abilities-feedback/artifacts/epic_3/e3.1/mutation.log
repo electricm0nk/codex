@@ -1,0 +1,4 @@
+test character_hub::tests::discard_filled_container_empty_first_yes_keeps_the_contents ... ok
+test character_hub::tests::discard_filled_container_without_an_answer_changes_nothing ... ok
+test character_hub::tests::discard_filled_container_empty_first_no_discards_the_contents ... FAILED
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 1508 filtered out; finished in 12.06s

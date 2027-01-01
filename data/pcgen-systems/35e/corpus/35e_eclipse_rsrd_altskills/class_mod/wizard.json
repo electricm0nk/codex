@@ -1,0 +1,141 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Wizard",
+    "name": "Wizard",
+    "description": null,
+    "mod_of": {
+      "kind": "class",
+      "key": "Wizard",
+      "category": null
+    },
+    "raw_tokens": [],
+    "class_lines": [
+      {
+        "line": 46,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Illusion|PREVARGTEQ:ForbidIllusion,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Illusion|PREVARGTEQ:ForbidIllusion,1"
+          }
+        ]
+      },
+      {
+        "line": 47,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Enchantment|PREVARGTEQ:ForbidEnchantment,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Enchantment|PREVARGTEQ:ForbidEnchantment,1"
+          }
+        ]
+      },
+      {
+        "line": 48,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Conjuration|PREVARGTEQ:ForbidConjuration,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Conjuration|PREVARGTEQ:ForbidConjuration,1"
+          }
+        ]
+      },
+      {
+        "line": 49,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Evocation|PREVARGTEQ:ForbidEvocation,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Evocation|PREVARGTEQ:ForbidEvocation,1"
+          }
+        ]
+      },
+      {
+        "line": 50,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Necromancy|PREVARGTEQ:ForbidNecromancy,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Necromancy|PREVARGTEQ:ForbidNecromancy,1"
+          }
+        ]
+      },
+      {
+        "line": 51,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Abjuration|PREVARGTEQ:ForbidAbjuration,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Abjuration|PREVARGTEQ:ForbidAbjuration,1"
+          }
+        ]
+      },
+      {
+        "line": 52,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Divination|PREVARGTEQ:ForbidDivination,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Divination|PREVARGTEQ:ForbidDivination,1"
+          }
+        ]
+      },
+      {
+        "line": 53,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Transmutation|PREVARGTEQ:ForbidTransmutation,1"
+          },
+          {
+            "key": "PROHIBITSPELL",
+            "value": "SCHOOL.Transmutation|PREVARGTEQ:ForbidTransmutation,1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_class_mods.lst",
+    "sha256": "54d8643783a15bbad5744cc449ca02507d801cf26a1f4aef240f1d228bc812f9",
+    "line": 45,
+    "record_key": "CLASS:Wizard.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

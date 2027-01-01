@@ -1,0 +1,37 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:53Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Cloud of Smoke and Fire",
+    "delivery": "Supernatural",
+    "description": "A blast shadow can, as a free action, surround itself with a cloud of smoke that burns living flesh.",
+    "description_variables": [],
+    "facet": "SpecialAttack",
+    "key": "second_darkness_ap15:monster_ability:cloud_of_smoke_and_fire",
+    "name": "Cloud of Smoke and Fire",
+    "owners": [
+      "second_darkness_ap15:monster:blast_shadow"
+    ],
+    "rename": null,
+    "source_page": "p.82",
+    "traits": [
+      "Aura"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap15/ap15_abilities_race.lst",
+    "sha256": "dc3f7647931797c6a66d1584b0d45bc25a4a1eca44bbfe13ca7832120c31fb48",
+    "line": 7,
+    "record_key": "Cloud of Smoke and Fire"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

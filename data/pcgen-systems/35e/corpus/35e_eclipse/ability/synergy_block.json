@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Synergy ~ Block",
+    "name": "Synergy / Block",
+    "description": "A mystic artist can use his or her art to counter magical effects that depend on ralated Path. Music can block sonic effects [but not those that merely use incantation]. Painting can block effects relying on light, shadow, or gaze attacks. Sculpture and architecture can block effects like Turn to stone, Mud to Rock, Rock to Mud, Move Earth, Wall of Stone and so on. The artist simply makes his or her skill roll as normal. All characters in a 30' radius may use that check in place of their saving throw before or after rolling. Effects which do not grant saving throws force their caster to make a Caster Level check instead, is the artist wins the ability fails within the affects area. This ability takes effect immediately, even without the Rapid Song feat. Creatures already affected by affected powers treat the perform check as a new saving throw each round. Performance-dependent blocks normally last for 3d6 + %1 (relevant Attribute Modifier) rounds. Static media create permanent blocks.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Synergy ~ Block"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_3a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Synergy Skill 03 ~ Block"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Synergy"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "SynergySkillLvl,0"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,3"
+      },
+      {
+        "key": "DESC",
+        "value": "A mystic artist can use his or her art to counter magical effects that depend on ralated Path. Music can block sonic effects [but not those that merely use incantation]. Painting can block effects relying on light, shadow, or gaze attacks. Sculpture and architecture can block effects like Turn to stone, Mud to Rock, Rock to Mud, Move Earth, Wall of Stone and so on. The artist simply makes his or her skill roll as normal. All characters in a 30' radius may use that check in place of their saving throw before or after rolling. Effects which do not grant saving throws force their caster to make a Caster Level check instead, is the artist wins the ability fails within the affects area. This ability takes effect immediately, even without the Rapid Song feat. Creatures already affected by affected powers treat the perform check as a new saving throw each round. Performance-dependent blocks normally last for 3d6 + %1 (relevant Attribute Modifier) rounds. Static media create permanent blocks.|AttributeMod"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SynergySkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 360,
+    "record_key": "Synergy ~ Block"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

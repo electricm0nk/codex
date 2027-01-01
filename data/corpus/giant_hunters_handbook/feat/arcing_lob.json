@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Arcing Lob",
+    "category": "General",
+    "name": "Arcing Lob",
+    "description": "You can hurl a splash weapon high into the air to break atop large opponents, cascading its contents down on your target or using your opponent's bulk to shield the surrounding area from the spray. When you hit a target that is Large or larger with a splash weapon, you can choose to deal splash damage to all creatures within 5 feet of the target, splash damage to no creatures, or splash damage as normal.",
+    "prerequisites": [
+      "PREABILITY:3,CATEGORY=FEAT,Point-Blank Shot,Precise Shot,Throw Anything",
+      "PRESTAT:1,DEX=15",
+      "PRETEXT:Dex 15, Point-Blank Shot, Precise Shot, Throw Anything"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/giant_hunters_handbook/ghh_feats.lst",
+    "sha256": "f5137789cdccd1fdea8d4b55db8a50d38a8f5f9025516b6e9fe2f914b73690fd",
+    "line": 12,
+    "record_key": "Arcing Lob"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Martial Arts Skill ~ One Finger",
+    "name": "Martial Arts Occult / One Finger",
+    "description": "(-1 Con) You may launch a single melee attack at a range of up to 60'. It remains a melee attack but is treated as force damage. When using a weapon form, your weapon either returns or is merely the focus for your attack; you don't have to go and get it back.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Martial Arts Skill ~ One Finger"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Martial Arts_4h"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput.MartialArtsSkill.OccultMartialTech"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "4,CATEGORY=Special Ability,TYPE.OccultMartialTech"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MartialArtsSkillTotal,11"
+      },
+      {
+        "key": "DESC",
+        "value": "(-1 Con) You may launch a single melee attack at a range of up to 60'. It remains a melee attack but is treated as force damage. When using a weapon form, your weapon either returns or is merely the focus for your attack; you don't have to go and get it back."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.82"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 319,
+    "record_key": "Martial Arts Skill ~ One Finger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Medium Archetype ~ Rivethun Spirit Channeler",
+    "name": "Rivethun Spirit Channeler",
+    "class": "Medium Archetype",
+    "description": "Rivethun spirit channelers are mediums who practice the ancient dwarven philosophy of the rivethun, which teaches that power lies in the connection between physical bodies and immaterial souls. Most rivethun spirit channelers are dwarven adherents of this ancient philosophy, but mediums of other races are accepted with equal fervor, for the rivethun teachings state that discord and heterogeneousness are the most surefire way to open one’s senses to the spiritual world. Rivethun spirit channelers act as ambassadors and negotiators between the denizens of the natural and supernatural worlds.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Archetype ~ Rivethun Spirit Channeler"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      },
+      {
+        "key": "DESC",
+        "value": "Rivethun spirit channelers are mediums who practice the ancient dwarven philosophy of the rivethun, which teaches that power lies in the connection between physical bodies and immaterial souls. Most rivethun spirit channelers are dwarven adherents of this ancient philosophy, but mediums of other races are accepted with equal fervor, for the rivethun teachings state that discord and heterogeneousness are the most surefire way to open one’s senses to the spiritual world. Rivethun spirit channelers act as ambassadors and negotiators between the denizens of the natural and supernatural worlds."
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Medium Archetype ~ Rivethun Spirit Channeler],[!PREFACT:1,ABILITIES,Medium_Archetype_Spellcasting=True,Medium_Archetype_Spirit=True,Medium_Archetype_SpiritBonus=True,Medium_Archetype_SpiritSurge=True,Medium_Archetype_Taboo=True,Medium_Archetype_HauntChanneler=True,Medium_Archetype_ConnectionChannel=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rivethun Spirit Channeler ~ Mind and Soul|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rivethun Spirit Channeler ~ Spiritual Invocation|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rivethun Spirit Channeler ~ Spiritual Parley|PRECLASS:1,Medium=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Rivethun Spirit Channeler ~ Wrangle Condition|PRECLASS:1,Medium=3"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Medium ~ Haunt Channeler|PRECLASS:1,Medium=7"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spellcasting|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritBonus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritSurge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Taboo|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_ConnectionChannel|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SpiritBonus|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_SpiritSurge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_Taboo|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_HauntChanneler|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_ConnectionChannel|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 76,
+    "record_key": "Medium Archetype ~ Rivethun Spirit Channeler"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

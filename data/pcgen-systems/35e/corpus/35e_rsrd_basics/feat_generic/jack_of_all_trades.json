@@ -1,0 +1,198 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:39Z",
+  "data": {
+    "key": "Jack Of All Trades",
+    "name": "Jack Of All Trades",
+    "description": "You can use any skill untrained, even those that normally require training.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use any skill untrained, even those that normally require training."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineAbilitiesandFeats"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 182,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Decipher_Script|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 183,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Disable_Device|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 184,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Handle_Animal|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 185,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Open_Lock|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 186,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Sleight_of_Hand|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 187,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Speak_Language|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 188,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Spellcraft|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 189,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Tumble|1|TYPE=Boolean"
+          }
+        ]
+      },
+      {
+        "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+        "line": 190,
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "VAR|UseUntrainedSkill_Use_Magic_Device|1|TYPE=Boolean"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRELEVEL",
+        "value": "MIN=6"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use any skill untrained, even those that normally require training."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "DivineAbilitiesandFeats"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Decipher_Script|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Disable_Device|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Handle_Animal|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Open_Lock|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Sleight_of_Hand|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Speak_Language|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Spellcraft|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Tumble|1|TYPE=Boolean"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|UseUntrainedSkill_Use_Magic_Device|1|TYPE=Boolean"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_feats.lst",
+    "sha256": "d2d6dfeabd90c4c957dbb3b8dd26407afd7f6dfa572014d008bf1029b390fdcd",
+    "line": 162,
+    "record_key": "Jack Of All Trades"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

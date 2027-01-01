@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:59:31Z",
+  "data": {
+    "key": "Howitzer",
+    "name": "Howitzer",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Weapon.Ranged.Military.Indirect.Pojectile.Ballistic"
+      },
+      {
+        "key": "DEFINE",
+        "value": "vcrew|0"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "14d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "AAVEHICLE"
+      },
+      {
+        "key": "RANGE",
+        "value": "76560"
+      },
+      {
+        "key": "SIZE",
+        "value": "H"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|vcrew|4"
+      },
+      {
+        "key": "SPROP",
+        "value": "1 internal magazine"
+      },
+      {
+        "key": "FACT",
+        "value": "RateOfFire|1/6 rounds"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/rpg_objects/blood_and_guts_2/on_the_ground/on_the_ground_equipment_weapons.lst",
+    "sha256": "f377ac1e2cfd4c8c5b5c2cec0eafb383f04fbb4a628b551806284aa3de4dc390",
+    "line": 25,
+    "record_key": "Howitzer"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

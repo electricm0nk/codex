@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Imbuement ~ Fabrication",
+    "name": "Imbuement / Fabrication",
+    "description": "You may increase the divisor used to determine how long it takes to make items by +2000 GP. This option may be taken repeatedly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Imbuement ~ Fabrication"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.ImbuementFeatChoice"
+      },
+      {
+        "key": "DESC",
+        "value": "You may increase the divisor used to determine how long it takes to make items by +2000 GP. This option may be taken repeatedly."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.134"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities.lst",
+    "sha256": "1eef29cb1bff86fa4f870bd157adc605646ad9202fb589604366903eb5849226",
+    "line": 190,
+    "record_key": "Imbuement ~ Fabrication"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

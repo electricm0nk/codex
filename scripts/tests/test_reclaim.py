@@ -72,6 +72,7 @@ def _sandboxed_env(extra: dict | None = None) -> dict:
     # real ones. (Covered by scripts/tests/test_reclaim_orphan_targets.sh.)
     env.setdefault("RECLAIM_WORKSPACE_ROOT", "/nonexistent-reclaim-test-workspace")
     env.setdefault("RECLAIM_ORPHAN_TMP_ROOT", "/nonexistent-reclaim-test-orphan-tmp")
+    env.setdefault("RECLAIM_CARGO_TARGET_ROOT", "/nonexistent-reclaim-test-cargo-target")
     if extra:
         env.update(extra)
     return env

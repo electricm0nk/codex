@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Wind Mystery ~ Wings of Air",
+    "name": "Wings of Air",
+    "class": "Inquisitor",
+    "description": "As a swift action, you can manifest a pair of translucent, cloud-like wings that grant you a fly speed of 60 feet with good maneuverability. You can use these wings for %1 minute(s) per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterWingsofAirDuration|!PRECLASS:1,Inquisitor=10 As a swift action, you can manifest a pair of translucent, cloud-like wings that grant you a fly speed of 90 feet with perfect maneuverability. You can use these wings for %1 minute(s) per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterWingsofAirDuration|PRECLASS:1,Inquisitor=10",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Wind Mystery ~ Wings of Air"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterWindRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=7"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RavenerHunterWingsofAirDuration|0"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can manifest a pair of translucent, cloud-like wings that grant you a fly speed of 60 feet with good maneuverability. You can use these wings for %1 minute(s) per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterWingsofAirDuration|!PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you can manifest a pair of translucent, cloud-like wings that grant you a fly speed of 90 feet with perfect maneuverability. You can use these wings for %1 minute(s) per day. This duration does not need to be consecutive, but it must be spent in 1-minute increments.|RavenerHunterWingsofAirDuration|PRECLASS:1,Inquisitor=10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RavenerHunterWingsofAirDuration|InquisitorLVL"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 608,
+    "record_key": "Ravener Hunter ~ Wind Mystery ~ Wings of Air"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

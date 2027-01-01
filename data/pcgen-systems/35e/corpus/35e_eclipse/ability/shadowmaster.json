@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Shadowmaster",
+    "name": "Shadowmaster",
+    "description": "(6 CP). Shadowmaster boosts the \"reality\" of shadow magic (this primarily affects a small number of Illusion spells) by 5%% per spellcaster level, to a maximum of +50%% over the spell base or 100%% in total, whichever comes first.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Shadowmaster_1a"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). Shadowmaster boosts the \"reality\" of shadow magic (this primarily affects a small number of Illusion spells) by 5%% per spellcaster level, to a maximum of +50%% over the spell base or 100%% in total, whichever comes first."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.42"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 704,
+    "record_key": "Shadowmaster"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

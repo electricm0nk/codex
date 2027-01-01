@@ -1,0 +1,15 @@
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e13-release
+logs:  /tmp/codex-verify-ASHBSY
+---------------------------------------------------------------
+==> preflight-disk — disk budget check before any build starts
+    repo filesystem (/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed-e13-release, mounted at /): 26% used, 1081G available
+    scratch-log filesystem (/tmp/codex-verify-ASHBSY, mounted at /): 26% used, 1081G available
+    PASS  preflight-disk  (disk budget OK)
+---------------------------------------------------------------
+SUMMARY
+  passed:  1  preflight-disk
+
+RESULT: PASS
+logs in /tmp/codex-verify-ASHBSY
+release-first exit=0

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:57:33Z",
+  "data": {
+    "key": "Speed of Thought Movement",
+    "name": "Speed of Thought Movement",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Internal"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "DEFINE",
+        "value": "SOTMOVEBONUS|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicfeats"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "PC|VAR|SOTMOVEBONUS|10*(var(\"COUNT[FEATNAME=Speed of Thought]\"))"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_abilities_class_psionic.lst",
+    "sha256": "8f61f2e4fc4f93ecf0b871bd9d9b5acd2734ee3a4e8aaa5522463b64dda5c466",
+    "line": 24,
+    "record_key": "Speed of Thought Movement"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,272 @@
+[
+  {
+    "key": "Insinuator ~ Ambitious Bond",
+    "class": "Antipaladin",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Aura of Ambition",
+    "class": "Antipaladin",
+    "level": 8,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Aura of Belief",
+    "class": "Antipaladin",
+    "level": 14,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Aura of Ego",
+    "class": "Antipaladin",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Aura of Glory",
+    "class": "Antipaladin",
+    "level": 11,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Aura of Indomitability",
+    "class": "Antipaladin",
+    "level": 17,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Bonus Feats",
+    "class": "Antipaladin",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Channel Energy",
+    "class": "Antipaladin",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Code of Conduct",
+    "class": "Antipaladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Detect Balance",
+    "class": "Antipaladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Ex-Insinuators",
+    "class": "Antipaladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Greeds",
+    "class": "Antipaladin",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Invocation",
+    "class": "Antipaladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Personal Champion",
+    "class": "Antipaladin",
+    "level": 20,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Selfish Healing",
+    "class": "Antipaladin",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Smite Impudence",
+    "class": "Antipaladin",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "Insinuator ~ Stubborn Health",
+    "class": "Antipaladin",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  },
+  {
+    "key": "No Spellcasting ~ Antipaladin",
+    "class": "Antipaladin",
+    "level": 4,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/agents_of_evil/aoe_abilities_class.lst",
+      "sha256": "49faf1625d7a79b65b089a33a981caae7f976a58deaaa9c7b9b925d642700ae2",
+      "line": 13
+    }
+  }
+]

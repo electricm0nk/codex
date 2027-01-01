@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:27:34Z",
+  "data": {
+    "key": "Greater Shield Slam",
+    "name": "Greater Shield Slam",
+    "description": "Fort Save DC %1",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter.Critical.CriticalDC"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "6,CATEGORY=FEAT,Improved Bull Rush,Improved Shield Bash,Improved Shield Slam,Power Attack,Shield Proficiency,Shield Slam"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,STR=13"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BaseCriticalDC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "GreaterShieldSlamDC|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Fort Save DC %1|GreaterShieldSlamDC"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|GreaterShieldSlamDC|BaseCriticalDC+10+TL/2+STR"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/reality_deviant/critical_feats/critical_feats_feats.lst",
+    "sha256": "89241329dd1508f6ea3f76373805bae3b0b7a2cb8ecee4245d96eafabdbbb5c2",
+    "line": 23,
+    "record_key": "Greater Shield Slam"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

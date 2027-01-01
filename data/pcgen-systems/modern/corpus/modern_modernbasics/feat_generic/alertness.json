@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:02:24Z",
+  "data": {
+    "key": "Alertness",
+    "name": "Alertness",
+    "description": "The character gets a +2 bonus on all Listen checks and Spot checks",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mage.Telepath.General.ShadowSlayer.Personality.Dedicated.Tough.Infiltrator.Occultist"
+      },
+      {
+        "key": "DESC",
+        "value": "The character gets a +2 bonus on all Listen checks and Spot checks"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Listen,Spot|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "msrdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/basics/modern_basics/modernbasics_feats.lst",
+    "sha256": "172faef629afe9dd3468b7f551a6f8be8ec82d42dc9f9af375fe5ccbb25f6db7",
+    "line": 47,
+    "record_key": "Alertness"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

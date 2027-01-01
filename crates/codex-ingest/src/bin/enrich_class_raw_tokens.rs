@@ -37,7 +37,7 @@ use std::path::{Path, PathBuf};
 
 use codex_ingest::pcgen_import::cache_gen::WiringClassIndex;
 use codex_ingest::pcgen_import::corpus_literal_sweep::tab_tokens;
-use codex::rules_core::pi_screening::{classify_field, declared_product_identity, DeclaredProductIdentity};
+use codex::rules_core::pi_screening::{classify_field, declared_product_identity, keeps_neutral_name, replace_terms_with_neutral_key, DeclaredProductIdentity};
 use codex::rules_core::shape_b_v1::{License, REDACTED_PI_MARKER};
 use serde_json::{json, Value};
 
@@ -90,7 +90,8 @@ fn screen_field_value(key: &str, value: &str, declared_description: bool) -> Str
     }
     let (license, ..) = classify_field(key, value);
     if license == License::PiRedacted {
-        return REDACTED_PI_MARKER.to_string();
+        // An identifier keeps a neutral name: only the term is replaced. Prose is redacted whole.
+        return if keeps_neutral_name(key) { replace_terms_with_neutral_key(value) } else { REDACTED_PI_MARKER.to_string() };
     }
     value.to_string()
 }

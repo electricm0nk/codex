@@ -1,0 +1,99 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:55Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap17:monster_ability:alluring_scent",
+      "second_darkness_ap17:monster_ability:alternate_form_menotherian",
+      "second_darkness_ap17:monster_ability:implant_swarm",
+      "second_darkness_ap17:monster_ability:mind_control"
+    ],
+    "challenge_rating": "15",
+    "corpus_key": "Menotherian",
+    "external_ability_refs": [
+      "Flight Maneuverability",
+      "Immunity To Disease",
+      "Poison",
+      "Resistance To Electricity",
+      "Resistance To Fire",
+      "Telepathy"
+    ],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap17:monster:menotherian",
+    "monster_class": "Outsider (Fort/Ref):14",
+    "name": "Menotherian",
+    "natural_attacks": [
+      {
+        "damage_dice": "2d10",
+        "name": "Sting"
+      },
+      {
+        "damage_dice": "1d4",
+        "name": "Claw"
+      },
+      {
+        "damage_dice": "1d8",
+        "name": "Bite"
+      }
+    ],
+    "race_subtype": "Chaotic|Elf|Extraplanar|Shapechanger",
+    "race_type": "Outsider",
+    "size": "L",
+    "source_page": "p.86",
+    "speeds": [
+      {
+        "feet": 50,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      },
+      {
+        "feet": 50,
+        "mode": "Fly"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 18
+      },
+      {
+        "ability": "CON",
+        "amount": 18
+      },
+      {
+        "ability": "DEX",
+        "amount": 10
+      },
+      {
+        "ability": "CHA",
+        "amount": 10
+      },
+      {
+        "ability": "INT",
+        "amount": 8
+      },
+      {
+        "ability": "WIS",
+        "amount": 8
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap17/ap17_races.lst",
+    "sha256": "06e6d7a4a3cacb9b635d9fbfd5e7a43d6e550215eef624ba2706ab412cd197b5",
+    "line": 10,
+    "record_key": "Menotherian"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:spells"
+  ]
+}

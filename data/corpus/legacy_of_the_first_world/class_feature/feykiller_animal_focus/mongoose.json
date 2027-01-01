@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Feykiller Animal Focus ~ Mongoose",
+    "name": "Mongoose",
+    "class": "Hunter",
+    "description": "Get +%1 competence bonus on grapple combat maneuver checks and on saving throws against poison.|HunterAnimalFocusMongooseBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Feykiller Animal Focus ~ Mongoose"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "FeykillerAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusMongooseBonus|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 competence bonus on grapple combat maneuver checks and on saving throws against poison.|HunterAnimalFocusMongooseBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusMongooseBonus|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusMongooseBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusMongooseBonus|2|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SaveBonus|+%1 bonus on saves vs. poison.|HunterAnimalFocusMongooseBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CMB_Grapple,CMD_Grapple|HunterAnimalFocusMongooseBonus"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 153,
+    "record_key": "Feykiller Animal Focus ~ Mongoose"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

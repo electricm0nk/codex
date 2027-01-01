@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Planar Bonds ~ Inner Darkness",
+    "name": "Planar Bonds / Inner Darkness",
+    "description": "(6 CP). You may expend a Channeling attempt to take on the Half-Infernal template for (Magnitude) minutes with an effective \"level\" for the purposes of using their innate spells equal to (Intensity). Using this ability does, however, tend to result in being called on for services by Infernal powers.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Planar Bonds ~ Inner Darkness"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_5ca"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.PlanarBonds"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Planar Bonds ~ Seal of Darkness"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to take on the Half-Infernal template for (Magnitude) minutes with an effective \"level\" for the purposes of using their innate spells equal to (Intensity). Using this ability does, however, tend to result in being called on for services by Infernal powers."
+      },
+      {
+        "key": "DESC",
+        "value": "(Legacy) you may pass on such a template to your offspring, if any.|PREABILITY:1,CATEGORY=Special Ability,Planar Bonds ~ Inner Darkness_Legacy"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 125,
+    "record_key": "Planar Bonds ~ Inner Darkness"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -168,7 +168,7 @@ pub fn gather_running_install(
 }
 
 /// Channel this build publishes to. Overridable at compile time for a beta/stable lane.
-pub(super) const BUILD_CHANNEL: &str = match option_env!("CODEX_UPDATE_CHANNEL") {
+pub(crate) const BUILD_CHANNEL: &str = match option_env!("CODEX_UPDATE_CHANNEL") {
     Some(channel) => channel,
     None => "alpha",
 };
@@ -188,7 +188,7 @@ mod tests {
     use std::fs;
 
     fn temp_config(label: &str) -> PathBuf {
-        let dir = std::env::temp_dir().join(format!("sd16-seed-{label}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("update-seed-{label}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).unwrap();
         dir

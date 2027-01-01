@@ -1,0 +1,63 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Codex-Named Unit (monster_ability_35e_midnight35_midnight_abilities_racial_lst_42)",
+    "name": "Codex-Named Unit (monster_ability_35e_midnight35_midnight_abilities_racial_lst_42)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.[redacted PI]"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Survival=In the [redacted PI] region,Knowledge (Nature)=In the [redacted PI] region|2|TYPE=Racial|PRESKILL:1,Knowledge (Local/[redacted PI])=1"
+      },
+      {
+        "key": "CSKILL",
+        "value": "Knowledge (Local/[redacted PI])"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "35"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+2 racial bonus on Survival checks and Knowledge (nature) checks when in the [redacted PI] region.|2|PRESKILL:1,Knowledge (Local/[redacted PI])=1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_racial.lst",
+    "sha256": "cf0da9581433b980a620340c0c7921089030f5e3d2542d45b6c8dd043f05fbf0",
+    "line": 42,
+    "record_key": "Codex-Named Unit (monster_ability_35e_midnight35_midnight_abilities_racial_lst_42)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name,raw_tokens",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "35e_midnight35:midnight_abilities_racial.lst:42"
+  }
+}

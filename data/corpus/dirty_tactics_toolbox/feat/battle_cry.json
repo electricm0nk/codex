@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "member_types": [
+      "Combat"
+    ],
+    "key": "Battle Cry",
+    "category": "General",
+    "name": "Battle Cry",
+    "description": "Your songs ring in your foes' ears well before the foes can defend themselves. Bardic performances you use during a surprise round do not count against your number of rounds per day. Any bonuses granted by your performance increase by 1 during a surprise round.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,TYPE.Bardic Performance",
+      "PRETEXT:Bardic performance class feature."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 15,
+    "record_key": "Battle Cry"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

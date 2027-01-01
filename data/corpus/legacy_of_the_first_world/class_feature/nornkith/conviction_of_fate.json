@@ -1,0 +1,61 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Nornkith ~ Conviction of Fate",
+    "name": "Conviction of Fate",
+    "class": "Monk",
+    "description": "A nornkith uses her Charisma, rather than her Wisdom, to determine all class features and effects relating to his monk class.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nornkith ~ Conviction of Fate"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.NornkithClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "KiPoolCha|0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.24"
+      },
+      {
+        "key": "DESC",
+        "value": "A nornkith uses her Charisma, rather than her Wisdom, to determine all class features and effects relating to his monk class."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MonkACWisBonus|max(CHA-WIS,0)|PREVARGTEQ:MonkLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|KiPoolCha|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_the_first_world/lotfw_abilities_class.lst",
+    "sha256": "d2e269a039a461a6d3751aac19a275cd41fe8c4ed63d0f63d4e8bf972cabb05b",
+    "line": 172,
+    "record_key": "Nornkith ~ Conviction of Fate"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

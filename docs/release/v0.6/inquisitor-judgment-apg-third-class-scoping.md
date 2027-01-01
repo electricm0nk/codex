@@ -198,6 +198,6 @@ remaining 5 (Destruction, Healing, Piercing, Resiliency, Resistance)
 genuinely still need engine state that doesn't exist. Stern Gaze (a
 separate, unconditional, non-choice-gated named feature) was also
 grounded onto Intimidate's total, Intimidate-half only. See
-`docs/release/SD-24-beta-readiness-and-multiclass/artifacts/epic_4/apg_inquisitor_coverage.md`'s
+`docs/stc/stc-24-beta-readiness-and-multiclass/artifacts/epic_4/apg_inquisitor_coverage.md`'s
 own update section and `docs/release/v0.6/risks-and-open-questions.md`
 item 41 for the full record. `named_features_wired` rises from 1 to 2.

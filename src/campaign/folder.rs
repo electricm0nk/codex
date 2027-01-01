@@ -16,7 +16,7 @@ use super::{CampaignFolderSnapshot, CampaignStoreError, LoadedCampaignFolder, Sa
 pub const PARTY_RESOURCES_FILE: &str = "Party Resources.md";
 
 /// Every directory `create_layout` makes, parents before children.
-pub const LAYOUT_DIRS: [&str; 10] = [
+pub const LAYOUT_DIRS: [&str; 11] = [
     "Adventure Log",
     "Maps",
     "Wiki",
@@ -26,6 +26,7 @@ pub const LAYOUT_DIRS: [&str; 10] = [
     "Wiki/Items",
     "Characters",
     "Attachments",
+    "Custom Items",
     ".codex",
 ];
 
@@ -191,6 +192,7 @@ mod tests {
             members: vec![FolderMember { name: "Dana".to_owned(), added_at: "2026-11-17T00:00:00Z".to_owned() }],
             created_at: "2026-11-17T00:00:00Z".to_owned(),
             updated_at: "2026-11-17T00:00:00Z".to_owned(),
+            show_adventure_log_date: false,
         }
     }
 
@@ -237,6 +239,22 @@ mod tests {
         let kept = stale.conflict_dir.expect("conflict detected");
         assert!(kept.starts_with(dir.join(".codex")));
         assert!(fs::read_to_string(kept.join("campaign.json")).unwrap().contains("edited"));
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn campaign_date_column_option_defaults_off_and_round_trips() {
+        let dir = temp_dir("date-option");
+        create_layout(&dir, &sample()).expect("layout created");
+        let mut raw: serde_json::Value =
+            serde_json::from_str(&fs::read_to_string(dir.join("campaign.json")).unwrap()).unwrap();
+        raw.as_object_mut().unwrap().remove("showAdventureLogDate");
+        fs::write(dir.join("campaign.json"), serde_json::to_string(&raw).unwrap()).unwrap();
+        assert!(!open(&dir).expect("opens without the field").snapshot.show_adventure_log_date);
+        let mut on = sample();
+        on.show_adventure_log_date = true;
+        CampaignStore::save_campaign_json_with_conflict_detection(&on, &dir, Some(1)).unwrap();
+        assert!(open(&dir).expect("opens").snapshot.show_adventure_log_date);
         let _ = fs::remove_dir_all(&dir);
     }
 

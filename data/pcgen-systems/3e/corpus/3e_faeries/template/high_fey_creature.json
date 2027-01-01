@@ -1,0 +1,124 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "High Fey Creature",
+    "name": "High Fey Creature",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "%Hup1"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|High Fey Special Attack|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|High Fey Special Quality|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|2|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|6"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|10"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyF|PRESIZEEQ:F"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyD|PRESIZEEQ:D"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyT|PRESIZEEQ:T"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyS|PRESIZEEQ:S"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyM|PRESIZEEQ:M"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyL|PRESIZEEQ:L"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyH|PRESIZEEQ:H"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyG|PRESIZEEQ:G"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|FeyC|PRESIZEEQ:C"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|AUTOMATIC|Blood of the Fey|Dodge"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Fey"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates.lst",
+    "sha256": "7c8c31c506933e56f7e869923557e61cb3b9b26c83d838b84ac4801d969b4486",
+    "line": 27,
+    "record_key": "High Fey Creature"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

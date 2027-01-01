@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T15:21:15Z",
+  "data": {
+    "key": "Serpent-Fire Adept ~ Chakra Expertise",
+    "name": "Chakra Expertise",
+    "class": "Monk",
+    "description": "The serpent-fire adept gains a +%1 bonus on Fortitude and Will saves attempted to maintain awakened chakras.|MonkLVL/2 When she has opened one or more chakras, she can maintain those chakras (without opening any new chakras) for|PRECLASS:1,Monk=8 1 round|PRECLASS:1,Monk=8|!PRECLASS:1,Monk=16 2 rounds|PRECLASS:1,Monk=16 without taking a swift action, expending ki, or attempting Fortitude or Will saves to maintain the chakras. After maintaining her chakras with chakra expertise, the monk must open a new chakra or maintain her open chakras normally before she can use chakra expertise again.|PRECLASS:1,Monk=8",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Serpent-Fire Adept ~ Chakra Expertise"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monk Class Features.SerpentFireAdeptClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.20"
+      },
+      {
+        "key": "DESC",
+        "value": "The serpent-fire adept gains a +%1 bonus on Fortitude and Will saves attempted to maintain awakened chakras.|MonkLVL/2"
+      },
+      {
+        "key": "DESC",
+        "value": "When she has opened one or more chakras, she can maintain those chakras (without opening any new chakras) for|PRECLASS:1,Monk=8"
+      },
+      {
+        "key": "DESC",
+        "value": "1 round|PRECLASS:1,Monk=8|!PRECLASS:1,Monk=16"
+      },
+      {
+        "key": "DESC",
+        "value": "2 rounds|PRECLASS:1,Monk=16"
+      },
+      {
+        "key": "DESC",
+        "value": "without taking a swift action, expending ki, or attempting Fortitude or Will saves to maintain the chakras. After maintaining her chakras with chakra expertise, the monk must open a new chakra or maintain her open chakras normally before she can use chakra expertise again.|PRECLASS:1,Monk=8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/occult_origins/oo_abilities_class.lst",
+    "sha256": "3939510143ab2e494ca8048a7bc6a314a0c8f665271b64218ff5d6bf37f97a39",
+    "line": 240,
+    "record_key": "Serpent-Fire Adept ~ Chakra Expertise"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

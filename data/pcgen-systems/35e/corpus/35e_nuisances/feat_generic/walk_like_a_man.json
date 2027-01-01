@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:22Z",
+  "data": {
+    "key": "Walk Like a Man",
+    "name": "Walk Like a Man",
+    "description": "Characters with this Feat -- typically tough guys, bull dykes, and Orcs -- have a profoundly masculine walk.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PRETEXT",
+        "value": "Humanoid, Legs."
+      },
+      {
+        "key": "DESC",
+        "value": "Characters with this Feat -- typically tough guys, bull dykes, and Orcs -- have a profoundly masculine walk."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|1|PREGENDER:Male"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|Intimidate|1|PREGENDER:Male|PRERACE:1,Human"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.59"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/skirmisher_publishing/nuisances/nuisances_feats.lst",
+    "sha256": "5cebda546e0f991a79004dc88671fb1c1b4834dbfd76288cce54d20e7e73cadb",
+    "line": 53,
+    "record_key": "Walk Like a Man"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

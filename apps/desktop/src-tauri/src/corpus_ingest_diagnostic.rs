@@ -65,7 +65,7 @@
 //! count is in `data/corpus/advanced_race_guide/LICENSE.json` (649 records as
 //! of SD-29 Epic 7 round 9, which added the book's 14 companion records to the
 //! 635 it carried before; the artifact states the number and
-//! `tests/sd27_book_license_record_counts.rs` derives it from the files on
+//! `tests/corpus_catalogs/corpus_license_counts_match_records_on_disk.rs` derives it from the files on
 //! disk, so neither this comment nor that field is the source of truth), and
 //! every one of
 //! ARG's 153 *alternate* traits reaches the player through
@@ -81,7 +81,7 @@
 //! `resolve_race_alternate_selection`'s applied rows, which
 //! AlternateTraitPicker.tsx renders — the menu is still `Default | Alternate`,
 //! and it was never the only surface. See `reach_gate::race_traits_reach` and
-//! `tests/sd27_ability_automatic_granted_race_traits.rs`.
+//! `tests/race_rules/race_traits_granted_by_an_alternate_appear_only_when_chosen.rs`.
 //!
 //! **Sketch-only boundary (per `cycles/5_1.md`):** exactly four fields —
 //! `book_id`, `status`, `last_ingested_at`, `content_kind_counts`. SD-26
@@ -95,6 +95,7 @@ use std::process::Command;
 use serde::{Deserialize, Serialize};
 
 use codex::rules_core::rules_catalog::acg::{self, AcgClassId};
+use codex::rules_core::rules_catalog::adventurers_armory_2 as aa2;
 use codex::rules_core::rules_catalog::adventurers_guide as ag;
 use codex::rules_core::rules_catalog::advanced_race_guide as arg;
 use codex::rules_core::rules_catalog::apg::{self, ApgClassId};
@@ -103,6 +104,14 @@ use codex::rules_core::rules_catalog::inner_sea_faiths as isf;
 use codex::rules_core::rules_catalog::inner_sea_magic as ism;
 use codex::rules_core::rules_catalog::inner_sea_races as isr;
 use codex::rules_core::rules_catalog::inner_sea_temples as istem;
+use codex::rules_core::rules_catalog::melee_tactics_toolbox as mtt;
+use codex::rules_core::rules_catalog::technology_guide as tg;
+use codex::rules_core::rules_catalog::monster_hunters_handbook as mhh;
+use codex::rules_core::rules_catalog::animal_archive as anar;
+use codex::rules_core::rules_catalog::advanced_class_origins as aco;
+use codex::rules_core::rules_catalog::occult_origins as oo;
+use codex::rules_core::rules_catalog::haunted_heroes_handbook as hhh;
+use codex::rules_core::rules_catalog::blood_of_the_beast as botb;
 use codex::rules_core::rules_catalog::mythic_adventures as ma;
 use codex::rules_core::rules_catalog::ultimate_magic_wordsofpower as umwop;
 use codex::rules_core::rules_catalog::crb::{
@@ -594,6 +603,12 @@ fn inner_sea_temples_counts() -> BTreeMap<String, u32> {
     counts
 }
 
+/// A book whose only compiled `rules_tables` family is its spell list: the
+/// row reports that list's length, as `inner_sea_temples_counts` does.
+fn spell_list_only_counts(spells: usize) -> BTreeMap<String, u32> {
+    BTreeMap::from([("spells".to_string(), spells as u32)])
+}
+
 /// Inner Sea Races: this book's FIRST compiled record family of any kind --
 /// 34 base spell records (`inner_sea_races::spell_list::SPELL_LIST`).
 /// Registered here per SD-32's stale-assertion fix
@@ -736,7 +751,7 @@ fn live_on_disk_record_count(book_corpus_dir: &Path) -> u32 {
                     walk(&path, count);
                 }
             } else if path.extension().and_then(|e| e.to_str()) == Some("json")
-                && path.file_name().and_then(|f| f.to_str()) != Some("LICENSE.json")
+                && !matches!(path.file_name().and_then(|f| f.to_str()), Some("LICENSE.json" | "book.json"))
             {
                 *count += 1;
             }
@@ -1054,6 +1069,594 @@ pub fn build_corpus_ingest_diagnostic() -> Vec<BookIngestStatus> {
             ultimate_magic_wordsofpower_counts(),
             &races,
         ),
+        book_status(
+            "adventurers_armory_2",
+            "data/rules_tables/adventurers_armory_2",
+            spell_list_only_counts(aa2::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "melee_tactics_toolbox",
+            "data/rules_tables/melee_tactics_toolbox",
+            spell_list_only_counts(mtt::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "technology_guide",
+            "data/rules_tables/technology_guide",
+            spell_list_only_counts(tg::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "monster_hunters_handbook",
+            "data/rules_tables/monster_hunters_handbook",
+            spell_list_only_counts(mhh::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "animal_archive",
+            "data/rules_tables/animal_archive",
+            {
+                let mut counts = spell_list_only_counts(anar::spell_list::SPELL_LIST.len());
+                counts.extend(companion_book_counts("animal_archive"));
+                counts
+            },
+            &races,
+        ),
+        book_status(
+            "advanced_class_origins",
+            "data/rules_tables/advanced_class_origins",
+            spell_list_only_counts(aco::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "occult_origins",
+            "data/rules_tables/occult_origins",
+            spell_list_only_counts(oo::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "haunted_heroes_handbook",
+            "data/rules_tables/haunted_heroes_handbook",
+            spell_list_only_counts(hhh::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_the_beast",
+            "data/rules_tables/blood_of_the_beast",
+            spell_list_only_counts(botb::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        // BEGIN GENERATED book_registry ingest_diagnostic_book (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+        book_status(
+            "andoran_spirit_of_liberty",
+            "data/rules_tables/andoran_spirit_of_liberty",
+            spell_list_only_counts(codex::rules_core::rules_catalog::andoran_spirit_of_liberty::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "bastards_of_golarion",
+            "data/rules_tables/bastards_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::bastards_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "cheliax_empire_of_devils",
+            "data/rules_tables/cheliax_empire_of_devils",
+            spell_list_only_counts(codex::rules_core::rules_catalog::cheliax_empire_of_devils::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dungeons_of_golarion",
+            "data/rules_tables/dungeons_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dungeons_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "hells_vengeance_players_guide",
+            "data/rules_tables/hells_vengeance_players_guide",
+            spell_list_only_counts(codex::rules_core::rules_catalog::hells_vengeance_players_guide::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "reign_of_winter_ap67",
+            "data/rules_tables/reign_of_winter_ap67",
+            spell_list_only_counts(codex::rules_core::rules_catalog::reign_of_winter_ap67::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "rise_of_the_runelords_rise_of_the_runelords_ae",
+            "data/rules_tables/rise_of_the_runelords_rise_of_the_runelords_ae",
+            spell_list_only_counts(codex::rules_core::rules_catalog::rise_of_the_runelords_rise_of_the_runelords_ae::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "second_darkness_ap14",
+            "data/rules_tables/second_darkness_ap14",
+            spell_list_only_counts(codex::rules_core::rules_catalog::second_darkness_ap14::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "second_darkness_ap16",
+            "data/rules_tables/second_darkness_ap16",
+            spell_list_only_counts(codex::rules_core::rules_catalog::second_darkness_ap16::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "second_darkness_ap17",
+            "data/rules_tables/second_darkness_ap17",
+            spell_list_only_counts(codex::rules_core::rules_catalog::second_darkness_ap17::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "second_darkness_players_guide",
+            "data/rules_tables/second_darkness_players_guide",
+            spell_list_only_counts(codex::rules_core::rules_catalog::second_darkness_players_guide::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "ironfang_invasion_ap115",
+            "data/rules_tables/ironfang_invasion_ap115",
+            spell_list_only_counts(codex::rules_core::rules_catalog::ironfang_invasion_ap115::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "ironfang_invasion_ap116",
+            "data/rules_tables/ironfang_invasion_ap116",
+            spell_list_only_counts(codex::rules_core::rules_catalog::ironfang_invasion_ap116::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "ironfang_invasion_ap117",
+            "data/rules_tables/ironfang_invasion_ap117",
+            spell_list_only_counts(codex::rules_core::rules_catalog::ironfang_invasion_ap117::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "skull_and_shackles_ap55",
+            "data/rules_tables/skull_and_shackles_ap55",
+            spell_list_only_counts(codex::rules_core::rules_catalog::skull_and_shackles_ap55::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dragon_empires_primer",
+            "data/rules_tables/dragon_empires_primer",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dragon_empires_primer::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dragonslayers_handbook",
+            "data/rules_tables/dragonslayers_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dragonslayers_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dungeoneers_handbook",
+            "data/rules_tables/dungeoneers_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dungeoneers_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dwarves_of_golarion",
+            "data/rules_tables/dwarves_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dwarves_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "elemental_masters_handbook",
+            "data/rules_tables/elemental_masters_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::elemental_masters_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "faiths_and_philosophies",
+            "data/rules_tables/faiths_and_philosophies",
+            spell_list_only_counts(codex::rules_core::rules_catalog::faiths_and_philosophies::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "faiths_of_balance",
+            "data/rules_tables/faiths_of_balance",
+            spell_list_only_counts(codex::rules_core::rules_catalog::faiths_of_balance::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "faiths_of_corruption",
+            "data/rules_tables/faiths_of_corruption",
+            spell_list_only_counts(codex::rules_core::rules_catalog::faiths_of_corruption::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "faiths_of_purity",
+            "data/rules_tables/faiths_of_purity",
+            spell_list_only_counts(codex::rules_core::rules_catalog::faiths_of_purity::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "familiar_folio",
+            "data/rules_tables/familiar_folio",
+            spell_list_only_counts(codex::rules_core::rules_catalog::familiar_folio::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "giant_hunters_handbook",
+            "data/rules_tables/giant_hunters_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::giant_hunters_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "gnomes_of_golarion",
+            "data/rules_tables/gnomes_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::gnomes_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "goblins_of_golarion",
+            "data/rules_tables/goblins_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::goblins_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "harrow_handbook",
+            "data/rules_tables/harrow_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::harrow_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "healers_handbook",
+            "data/rules_tables/healers_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::healers_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "heroes_of_the_high_court",
+            "data/rules_tables/heroes_of_the_high_court",
+            spell_list_only_counts(codex::rules_core::rules_catalog::heroes_of_the_high_court::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "heroes_of_the_street",
+            "data/rules_tables/heroes_of_the_street",
+            spell_list_only_counts(codex::rules_core::rules_catalog::heroes_of_the_street::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "heroes_of_the_wild",
+            "data/rules_tables/heroes_of_the_wild",
+            spell_list_only_counts(codex::rules_core::rules_catalog::heroes_of_the_wild::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "humans_of_golarion",
+            "data/rules_tables/humans_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::humans_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "knights_of_the_inner_sea",
+            "data/rules_tables/knights_of_the_inner_sea",
+            spell_list_only_counts(codex::rules_core::rules_catalog::knights_of_the_inner_sea::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "kobolds_of_golarion",
+            "data/rules_tables/kobolds_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::kobolds_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "legacy_of_dragons",
+            "data/rules_tables/legacy_of_dragons",
+            spell_list_only_counts(codex::rules_core::rules_catalog::legacy_of_dragons::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "legacy_of_the_first_world",
+            "data/rules_tables/legacy_of_the_first_world",
+            spell_list_only_counts(codex::rules_core::rules_catalog::legacy_of_the_first_world::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "magic_tactics_toolbox",
+            "data/rules_tables/magic_tactics_toolbox",
+            spell_list_only_counts(codex::rules_core::rules_catalog::magic_tactics_toolbox::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "magical_marketplace",
+            "data/rules_tables/magical_marketplace",
+            spell_list_only_counts(codex::rules_core::rules_catalog::magical_marketplace::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "merchants_manifest",
+            "data/rules_tables/merchants_manifest",
+            spell_list_only_counts(codex::rules_core::rules_catalog::merchants_manifest::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "monster_summoners_handbook",
+            "data/rules_tables/monster_summoners_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::monster_summoners_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "mythic_origins",
+            "data/rules_tables/mythic_origins",
+            spell_list_only_counts(codex::rules_core::rules_catalog::mythic_origins::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "orcs_of_golarion",
+            "data/rules_tables/orcs_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::orcs_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "pathfinder_society_primer",
+            "data/rules_tables/pathfinder_society_primer",
+            spell_list_only_counts(codex::rules_core::rules_catalog::pathfinder_society_primer::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "paths_of_the_righteous",
+            "data/rules_tables/paths_of_the_righteous",
+            spell_list_only_counts(codex::rules_core::rules_catalog::paths_of_the_righteous::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "people_of_the_north",
+            "data/rules_tables/people_of_the_north",
+            spell_list_only_counts(codex::rules_core::rules_catalog::people_of_the_north::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "people_of_the_stars",
+            "data/rules_tables/people_of_the_stars",
+            spell_list_only_counts(codex::rules_core::rules_catalog::people_of_the_stars::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "pirates_of_the_inner_sea",
+            "data/rules_tables/pirates_of_the_inner_sea",
+            spell_list_only_counts(codex::rules_core::rules_catalog::pirates_of_the_inner_sea::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "quests_and_campaigns",
+            "data/rules_tables/quests_and_campaigns",
+            spell_list_only_counts(codex::rules_core::rules_catalog::quests_and_campaigns::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "ranged_tactics_toolbox",
+            "data/rules_tables/ranged_tactics_toolbox",
+            spell_list_only_counts(codex::rules_core::rules_catalog::ranged_tactics_toolbox::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "people_of_the_river",
+            "data/rules_tables/people_of_the_river",
+            spell_list_only_counts(codex::rules_core::rules_catalog::people_of_the_river::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "people_of_the_sands",
+            "data/rules_tables/people_of_the_sands",
+            spell_list_only_counts(codex::rules_core::rules_catalog::people_of_the_sands::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "sargava_the_lost_colony",
+            "data/rules_tables/sargava_the_lost_colony",
+            spell_list_only_counts(codex::rules_core::rules_catalog::sargava_the_lost_colony::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "spymasters_handbook",
+            "data/rules_tables/spymasters_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::spymasters_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "taldor_echoes_of_glory",
+            "data/rules_tables/taldor_echoes_of_glory",
+            spell_list_only_counts(codex::rules_core::rules_catalog::taldor_echoes_of_glory::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "undead_slayers_handbook",
+            "data/rules_tables/undead_slayers_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::undead_slayers_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "agents_of_evil",
+            "data/rules_tables/agents_of_evil",
+            spell_list_only_counts(codex::rules_core::rules_catalog::agents_of_evil::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "andoran_birthplace_of_freedom",
+            "data/rules_tables/andoran_birthplace_of_freedom",
+            spell_list_only_counts(codex::rules_core::rules_catalog::andoran_birthplace_of_freedom::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "aquatic_adventures",
+            "data/rules_tables/aquatic_adventures",
+            spell_list_only_counts(codex::rules_core::rules_catalog::aquatic_adventures::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "arcane_anthology",
+            "data/rules_tables/arcane_anthology",
+            spell_list_only_counts(codex::rules_core::rules_catalog::arcane_anthology::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "armor_masters_handbook",
+            "data/rules_tables/armor_masters_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::armor_masters_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "artifacts_and_legends",
+            "data/rules_tables/artifacts_and_legends",
+            spell_list_only_counts(codex::rules_core::rules_catalog::artifacts_and_legends::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "black_markets",
+            "data/rules_tables/black_markets",
+            spell_list_only_counts(codex::rules_core::rules_catalog::black_markets::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_angels",
+            "data/rules_tables/blood_of_angels",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_angels::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_fiends",
+            "data/rules_tables/blood_of_fiends",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_fiends::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_shadows",
+            "data/rules_tables/blood_of_shadows",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_shadows::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_the_elements",
+            "data/rules_tables/blood_of_the_elements",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_the_elements::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_the_moon",
+            "data/rules_tables/blood_of_the_moon",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_the_moon::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "blood_of_the_night",
+            "data/rules_tables/blood_of_the_night",
+            spell_list_only_counts(codex::rules_core::rules_catalog::blood_of_the_night::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "champions_of_balance",
+            "data/rules_tables/champions_of_balance",
+            spell_list_only_counts(codex::rules_core::rules_catalog::champions_of_balance::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "champions_of_corruption",
+            "data/rules_tables/champions_of_corruption",
+            spell_list_only_counts(codex::rules_core::rules_catalog::champions_of_corruption::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "champions_of_purity",
+            "data/rules_tables/champions_of_purity",
+            spell_list_only_counts(codex::rules_core::rules_catalog::champions_of_purity::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "chronicle_of_the_righteous",
+            "data/rules_tables/chronicle_of_the_righteous",
+            spell_list_only_counts(codex::rules_core::rules_catalog::chronicle_of_the_righteous::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "cities_of_golarion",
+            "data/rules_tables/cities_of_golarion",
+            spell_list_only_counts(codex::rules_core::rules_catalog::cities_of_golarion::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "classic_treasures_revisited",
+            "data/rules_tables/classic_treasures_revisited",
+            spell_list_only_counts(codex::rules_core::rules_catalog::classic_treasures_revisited::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "cohorts_and_companions",
+            "data/rules_tables/cohorts_and_companions",
+            spell_list_only_counts(codex::rules_core::rules_catalog::cohorts_and_companions::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dark_markets",
+            "data/rules_tables/dark_markets",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dark_markets::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "demon_hunters_handbook",
+            "data/rules_tables/demon_hunters_handbook",
+            spell_list_only_counts(codex::rules_core::rules_catalog::demon_hunters_handbook::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "dirty_tactics_toolbox",
+            "data/rules_tables/dirty_tactics_toolbox",
+            spell_list_only_counts(codex::rules_core::rules_catalog::dirty_tactics_toolbox::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "disciples_doctrine",
+            "data/rules_tables/disciples_doctrine",
+            spell_list_only_counts(codex::rules_core::rules_catalog::disciples_doctrine::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "distant_worlds",
+            "data/rules_tables/distant_worlds",
+            spell_list_only_counts(codex::rules_core::rules_catalog::distant_worlds::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "divine_anthology",
+            "data/rules_tables/divine_anthology",
+            spell_list_only_counts(codex::rules_core::rules_catalog::divine_anthology::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "faction_guide",
+            "data/rules_tables/faction_guide",
+            spell_list_only_counts(codex::rules_core::rules_catalog::faction_guide::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "guide_to_the_river_kingdoms",
+            "data/rules_tables/guide_to_the_river_kingdoms",
+            spell_list_only_counts(codex::rules_core::rules_catalog::guide_to_the_river_kingdoms::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "pathfinder_society_field_guide",
+            "data/rules_tables/pathfinder_society_field_guide",
+            spell_list_only_counts(codex::rules_core::rules_catalog::pathfinder_society_field_guide::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "rival_guide",
+            "data/rules_tables/rival_guide",
+            spell_list_only_counts(codex::rules_core::rules_catalog::rival_guide::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        book_status(
+            "seekers_of_secrets",
+            "data/rules_tables/seekers_of_secrets",
+            spell_list_only_counts(codex::rules_core::rules_catalog::seekers_of_secrets::spell_list::SPELL_LIST.len()),
+            &races,
+        ),
+        // END GENERATED book_registry ingest_diagnostic_book
     ]
 }
 
@@ -1228,7 +1831,106 @@ mod tests {
                 // at the end, same placement as the block above.
                 "inner_sea_races",
                 "mythic_adventures",
-                "ultimate_magic_wordsofpower"
+                "ultimate_magic_wordsofpower",
+                "adventurers_armory_2",
+                "melee_tactics_toolbox",
+                "technology_guide",
+                "monster_hunters_handbook",
+                "animal_archive",
+                "advanced_class_origins",
+                "occult_origins",
+                "haunted_heroes_handbook",
+                "blood_of_the_beast",
+                // BEGIN GENERATED book_registry ingest_diagnostic_order (scripts/book_registry.py --write; rows from data/corpus/*/book.json)
+                "andoran_spirit_of_liberty",
+                "bastards_of_golarion",
+                "cheliax_empire_of_devils",
+                "dungeons_of_golarion",
+                "hells_vengeance_players_guide",
+                "reign_of_winter_ap67",
+                "rise_of_the_runelords_rise_of_the_runelords_ae",
+                "second_darkness_ap14",
+                "second_darkness_ap16",
+                "second_darkness_ap17",
+                "second_darkness_players_guide",
+                "ironfang_invasion_ap115",
+                "ironfang_invasion_ap116",
+                "ironfang_invasion_ap117",
+                "skull_and_shackles_ap55",
+                "dragon_empires_primer",
+                "dragonslayers_handbook",
+                "dungeoneers_handbook",
+                "dwarves_of_golarion",
+                "elemental_masters_handbook",
+                "faiths_and_philosophies",
+                "faiths_of_balance",
+                "faiths_of_corruption",
+                "faiths_of_purity",
+                "familiar_folio",
+                "giant_hunters_handbook",
+                "gnomes_of_golarion",
+                "goblins_of_golarion",
+                "harrow_handbook",
+                "healers_handbook",
+                "heroes_of_the_high_court",
+                "heroes_of_the_street",
+                "heroes_of_the_wild",
+                "humans_of_golarion",
+                "knights_of_the_inner_sea",
+                "kobolds_of_golarion",
+                "legacy_of_dragons",
+                "legacy_of_the_first_world",
+                "magic_tactics_toolbox",
+                "magical_marketplace",
+                "merchants_manifest",
+                "monster_summoners_handbook",
+                "mythic_origins",
+                "orcs_of_golarion",
+                "pathfinder_society_primer",
+                "paths_of_the_righteous",
+                "people_of_the_north",
+                "people_of_the_stars",
+                "pirates_of_the_inner_sea",
+                "quests_and_campaigns",
+                "ranged_tactics_toolbox",
+                "people_of_the_river",
+                "people_of_the_sands",
+                "sargava_the_lost_colony",
+                "spymasters_handbook",
+                "taldor_echoes_of_glory",
+                "undead_slayers_handbook",
+                "agents_of_evil",
+                "andoran_birthplace_of_freedom",
+                "aquatic_adventures",
+                "arcane_anthology",
+                "armor_masters_handbook",
+                "artifacts_and_legends",
+                "black_markets",
+                "blood_of_angels",
+                "blood_of_fiends",
+                "blood_of_shadows",
+                "blood_of_the_elements",
+                "blood_of_the_moon",
+                "blood_of_the_night",
+                "champions_of_balance",
+                "champions_of_corruption",
+                "champions_of_purity",
+                "chronicle_of_the_righteous",
+                "cities_of_golarion",
+                "classic_treasures_revisited",
+                "cohorts_and_companions",
+                "dark_markets",
+                "demon_hunters_handbook",
+                "dirty_tactics_toolbox",
+                "disciples_doctrine",
+                "distant_worlds",
+                "divine_anthology",
+                "faction_guide",
+                "guide_to_the_river_kingdoms",
+                "pathfinder_society_field_guide",
+                "rival_guide",
+                "seekers_of_secrets",
+                // END GENERATED book_registry ingest_diagnostic_order
             ]
         );
     }
@@ -1333,8 +2035,8 @@ mod tests {
         // reader has to infer from an absence.
         assert!(
             !arg_book.content_kind_counts.contains_key("race_traits"),
-            "ARG's 283 racial-trait records (156 -> 201 by SD-31 Epic 1-F2, 2026-08-15; \
-             201 -> 259 by SD-31-E6-F4-002; 259 -> 283 by SD-31-E6-F4-003, both 2026-08-16) \
+            "ARG's 283 racial-trait records (156 -> 201 by the 2026-08-15 race batch, 2026-08-15; \
+ 201 -> 259; 259 -> 283, both 2026-08-16) \
              are corpus-JSON-only; see the module doc for why they are accounted for in \
              LICENSE.json rather than here"
         );
@@ -1469,7 +2171,10 @@ mod tests {
             // compiled `rules_tables` module for ARG), `2207 - 506 = 1701`. The +2 is
             // more T12 census/class-feature-lane corpus growth landing between the two
             // re-derivations, not a new defect.
-            ("advanced_race_guide", "advanced_race_guide", 1701u32),
+            // 1701 -> 1992: the race alternate favored class bonus rows (`TYPE:...FavoredClassBonus`) are
+            // now corpus-only race_trait_generic records; this book holds 291 of them
+            // (`python3 scripts/ingest_race_trait_generic.py --favored-class-bonus`). Live walk 2498 - 506 = 1992.
+            ("advanced_race_guide", "advanced_race_guide", 1992u32),
             // 0 -> 69 by `decisions.md §20` no_record-to-zero round 4 (2026-08-23):
             // `gen_pathfinder_unchained()` extended to also call `gen_monster_book`, adding
             // this book's 69 owner-less `monster_ability` records (72 orphan candidates, 3
@@ -1635,19 +2340,19 @@ mod tests {
             races("advanced_race_guide"),
             Some(12),
             "ARG's own 12-race total: the 6-race batch (Catfolk, Kitsune, Ratfolk, Strix, \
-             Suli, Wayang; SD-31-E6-F4-002, 2026-08-16) -- ARG no longer declares zero races \
-             of its own (superseding `decisions.md §25.2`'s premise) -- plus SD31-E6-F4-004's \
+ Suli, Wayang; 2026-08-16) -- ARG no longer declares zero races \
+ of its own (superseding `decisions.md §25.2`'s premise) -- plus the \
              4-race follow-on (Gillman, Nagaji, Vanara, Vishkanya; 2026-08-17) plus \
-             SD31-E6-F4-007's 2-race follow-on (Changeling, Samsaran; 2026-08-17), closing \
+ 2-race follow-on (Changeling, Samsaran; 2026-08-17), closing \
              `arg_races.lst`'s full 37-row playable-race roster"
         );
         assert_eq!(
             races("bestiary_2"),
             Some(7),
-            "Bestiary 2's seven races: the original six (SD-31 Epic 1-F2, 2026-08-15) -- the \
+            "Bestiary 2's seven races: the original six (2026-08-15) -- the \
              first race batch this panel has reported since Bestiary 1's, and proof the \
              `diagnostic_book_id(\"B2\")` mapping this batch added actually attaches the \
-             count to the right book row -- plus Dhampir (SD-32 card-11 T2b lane, 2026-08-23)"
+ count to the right book row -- plus Dhampir (the race-onboarding lane, 2026-08-23)"
         );
     }
 
@@ -1673,13 +2378,13 @@ mod tests {
         assert_eq!(
             panel_total, 39,
             "39 in-scope races today: CRB's 7 plus Bestiary 1's 11 plus Bestiary 2's 7 (the \
-             original 6, SD-31 Epic 1-F2, 2026-08-15, plus Dhampir, SD-32 card-11 T2b lane, \
+             original 6, the 2026-08-15 race batch, 2026-08-15, plus Dhampir, the race-onboarding lane, \
              2026-08-23) plus Bestiary 5's 1 (Skinwalker follow-on batch, \
-             2026-08-15) plus Advanced Race Guide's 12 (SD-31-E6-F4-002, 2026-08-16: Catfolk, \
-             Kitsune, Ratfolk, Strix, Suli, Wayang; SD31-E6-F4-004, 2026-08-17: Gillman, \
-             Nagaji, Vanara, Vishkanya; SD31-E6-F4-007, 2026-08-17: Changeling, Samsaran -- \
+ 2026-08-15) plus Advanced Race Guide's 12 (2026-08-16: Catfolk, \
+ Kitsune, Ratfolk, Strix, Suli, Wayang; 2026-08-17: Gillman, \
+ Nagaji, Vanara, Vishkanya; 2026-08-17: Changeling, Samsaran -- \
              closing `arg_races.lst`'s full 37-row playable-race roster) plus Bestiary 6's 1 \
-             (Rougarou, SD-31 wave-24, 2026-08-20)"
+ (Rougarou, 2026-08-20)"
         );
     }
 

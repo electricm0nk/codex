@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "INT_ITEM_CHA_24",
+    "name": "Int. Item Ability Cha 24",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "INT_ITEM_CHA_24"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NOTHING"
+      },
+      {
+        "key": "TYPE",
+        "value": "IntItem"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "ITYPE",
+        "value": "AbilityCha.Cha24"
+      },
+      {
+        "key": "REPLACES",
+        "value": "INT_ITEM_CHA_10,INT_ITEM_CHA_12,INT_ITEM_CHA_13,INT_ITEM_CHA_14,INT_ITEM_CHA_15,INT_ITEM_CHA_16,INT_ITEM_CHA_17,INT_ITEM_CHA_18,INT_ITEM_CHA_19"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "RSRD epicArtifacts"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ItemEgo|7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|IntItemPowerMod|7"
+      },
+      {
+        "key": "SPROP",
+        "value": "Cha 24"
+      },
+      {
+        "key": "DEFINE",
+        "value": "IntItemPowerMod|0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_equipmods_epic_enhancing.lst",
+    "sha256": "e5335cf0fcfcea092b1fe078190da050f7fa918013ff2523ecbf5660397aa615",
+    "line": 138,
+    "record_key": "INT_ITEM_CHA_24"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

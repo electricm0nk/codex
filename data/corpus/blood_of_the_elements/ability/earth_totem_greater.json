@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:36:33Z",
+  "data": {
+    "key": "Rage Power ~ Earth Totem (Greater)",
+    "name": "Earth Totem, Greater",
+    "description": "While raging, the barbarian's skin becomes as hard as stone. If the barbarian is hit with a manufactured weapon while raging, the weapon takes an amount of damage equal to half that dealt to the barbarian (ignoring damage reduction).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Rage Power ~ Earth Totem (Greater)"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.BarbarianClassFeatures.RagePower.SpecialAttack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Rage Power ~ Earth Totem"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "RagePowersPrereqLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "While raging, the barbarian's skin becomes as hard as stone. If the barbarian is hit with a manufactured weapon while raging, the weapon takes an amount of damage equal to half that dealt to the barbarian (ignoring damage reduction)."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Rage"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities.lst",
+    "sha256": "6ad37392d1b7ff2381242fddd8e82110e89eac5464e90e99e49ed84d77a0c3e9",
+    "line": 66,
+    "record_key": "Rage Power ~ Earth Totem (Greater)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

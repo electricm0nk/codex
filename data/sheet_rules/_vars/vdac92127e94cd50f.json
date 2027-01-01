@@ -1,0 +1,1 @@
+{"var":"vdac92127e94cd50f","label":"Shaman Ancestors Spirit","declared_by":["cohorts_and_companions:class_feature:shaman_spirit_ancestors"],"contributions":[{"rule_id":"cohorts_and_companions:class_feature:shaman_spirit_ancestors","expr":{"Const":1},"when":"Always"}],"provenance":{}}

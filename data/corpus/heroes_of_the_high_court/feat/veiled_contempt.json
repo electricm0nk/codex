@@ -1,0 +1,28 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Veiled Contempt",
+    "category": "General",
+    "name": "Veiled Contempt",
+    "description": "You are skilled in disguising your dissatisfaction with the current regime or authority. The DC for Sense Motive checks to get a hunch about you is equal to 20 + your ranks in Bluff, instead of the normal 20. If the Sense Motive check is specifically to assess your allegiance or trustworthiness, the DC is equal to 20 + two times your ranks in Bluff.",
+    "prerequisites": [
+      "PRESKILL:1,Bluff=1"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_feats.lst",
+    "sha256": "8ad4ab0d1554e07986a342bed5e483b93a7f14dde3a6c9d95193b88b83bfd469",
+    "line": 21,
+    "record_key": "Veiled Contempt"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

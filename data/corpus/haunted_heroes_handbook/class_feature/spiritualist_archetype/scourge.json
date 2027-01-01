@@ -1,0 +1,108 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T17:53:56Z",
+  "data": {
+    "key": "Spiritualist Archetype ~ Scourge",
+    "name": "Scourge",
+    "class": "Spiritualist Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Spiritualist Archetype ~ Scourge"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.SpiritualistArchetype"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.22"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Spiritualist=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Spiritualist Archetype ~ Scourge],[!PREFACT:1,ABILITIES,Spiritualist_Archetype_SpiritualInterference=True,Spiritualist_Archetype_Phantom=True,Spiritualist_Archetype_CalmSpirit=True,Spiritualist_Archetype_GreaterSpiritualInterference=True]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Scourge ~ Spell Scourge|PRECLASS:1,Spiritslayer=4"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Scourge ~ Endure Torment|PRECLASS:1,Spiritslayer=6"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Scourge ~ Inflict Pain|PRECLASS:1,Spiritslayer=7"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Scourge ~ Ectoplasmic Swarm|PRECLASS:1,Spiritslayer=12"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_SpiritualInterference|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_Phantom|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_Archetype_GreaterSpiritualInterference|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_SpiritualInterference|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_CalmSpirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Spiritualist_CF_GreaterSpiritualInterference|true"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/haunted_heroes_handbook/hhh_abilities_class.lst",
+    "sha256": "702536dc1341f2a4f0c4f2640dcad73cbad4271d36f094dbb7a3097c2e7ee93e",
+    "line": 202,
+    "record_key": "Spiritualist Archetype ~ Scourge"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

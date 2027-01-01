@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T18:01:32Z",
+  "data": {
+    "key": "Moonlighter",
+    "name": "Moonlighter",
+    "description": "Choose a second starting occupation. You must meet all the prerequisites plus other requirements (see below). You gain the listed skills, Reputation bonus increase, and Wealth bonus increase for the occupation. However, you do not gain any bonus feats. In fact, a bonus feat listed for an occupation instead becomes prerequisite. If the occupation lists several bonus feats and instructs you to select one, then you must have one of those bonus feats in order to moonlight in that occupation.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Initial"
+      },
+      {
+        "key": "PREPCLEVEL",
+        "value": "MAX=1"
+      },
+      {
+        "key": "DESC",
+        "value": "Choose a second starting occupation. You must meet all the prerequisites plus other requirements (see below). You gain the listed skills, Reputation bonus increase, and Wealth bonus increase for the occupation. However, you do not gain any bonus feats. In fact, a bonus feat listed for an occupation instead becomes prerequisite. If the occupation lists several bonus feats and instructs you to select one, then you must have one of those bonus feats in order to moonlight in that occupation."
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Second Starting Occupation|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.57"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/the_game_mechanics/modern_players_companion/mpc_feats.lst",
+    "sha256": "d0b6654e7f7876688f8ba6150d9f5c80fb420b8c08e8625c5d3dbb08dd536b08",
+    "line": 34,
+    "record_key": "Moonlighter"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "id": "sheet-abilities-starfinder-class-features-pick-one",
+    "status": "green",
+    "screenshot": "/home/ubuntu/workspace/repos/codex/.worktrees/stc45-systems/docs/stc/stc-45-abilities-feedback/artifacts/epic_6/e6.3/ui-smoke/sheet-abilities-starfinder-class-features-pick-one.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nClass Features\n2 racial stat bonus: 1 of 1 spent, 0 remainingGear boost: 0 of 1 spent, 1 remainingHuman variant ability: 1 of 1 spent, 0 remainingPrimary fighting style: 0 of 1 spent, 1 remainingSoldier archetype: 1 of 1 spent, 0 remaining\n\nAVAILABLE\n\n\n Qualified\n\nBlitz\nprimary_fighting_styl",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e6_3-oNUTiE/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "0ebf1c2a-47dc-456d-abcc-8f02d3bf8755"
+      ],
+      "deleted": [
+        "0ebf1c2a-47dc-456d-abcc-8f02d3bf8755"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

@@ -41,7 +41,7 @@ Test first: a seed that fails to compute produces a visible error (not only stde
 - Cost: the full seed set computes in one pass, no extra engine work beyond S2.
 
 ### S3 — Update every surface that counts seeds
-Live files (from `grep -rln 'Elowen\|Aldric' . --exclude-dir={node_modules,target,graphify-out,.git}`; do NOT edit `docs/release` or `docs/retro` history): `character_hub.rs` (constants, `starter_seeds()`, `starter_seed_tests`, comments ~1990, ~2141); `apps/desktop/src/testSupport/starterSeedListWire.ts`; `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json` (regenerate with `CODEX_WRITE_F6E_WIRE=1` + the Rust test — outside the obvious scope; needs operator write approval); `apps/desktop/scripts/ui-smoke/spec.json` (`load-seed-list-both` ~635, `open-seed-aldric` ~5255) + generated `docs/testing/ui-smoke-inventory.md`; `docs/architecture/persistence.md` 283–290; `docs/architecture/desktop-app.md` 218–250; `appDataIsolation.mjs` 12–13; `apps/desktop/.claude/skills/run-desktop/SKILL.md:122`. Frontend tests mentioning the names (not checked for hard-coded counts): `buildCharacterHubListSurface.test.ts`, `skillsModel.test.ts`, `abilityScoresModel.test.ts`, `composeCreateCharacterRequest.test.ts`, `buildCreateCharacterOutcomeSurface.test.ts`. `previewData.ts:14-23` describes Aldric as Fighter 3 / Wizard 1 — hand-written preview data that disagrees with the seed; flag, do not silently change.
+Live files (from `grep -rln 'Elowen\|Aldric' . --exclude-dir={node_modules,target,graphify-out,.git}`; do NOT edit `docs/release` or `docs/retro` history): `character_hub.rs` (constants, `starter_seeds()`, `starter_seed_tests`, comments ~1990, ~2141); `apps/desktop/src/testSupport/starterSeedListWire.ts`; `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json` (regenerate with `CODEX_WRITE_F6E_WIRE=1` + the Rust test — outside the obvious scope; needs operator write approval); `apps/desktop/scripts/ui-smoke/spec.json` (`load-seed-list-both` ~635, `open-seed-aldric` ~5255) + generated `docs/testing/ui-smoke-inventory.md`; `docs/architecture/persistence.md` 283–290; `docs/architecture/desktop-app.md` 218–250; `appDataIsolation.mjs` 12–13; `apps/desktop/.claude/skills/run-desktop/SKILL.md:122`. Frontend tests mentioning the names (not checked for hard-coded counts): `buildCharacterHubListSurface.test.ts`, `skillsModel.test.ts`, `abilityScoresModel.test.ts`, `composeCreateCharacterRequest.test.ts`, `buildCreateCharacterOutcomeSurface.test.ts`. `previewData.ts:14-23` describes Aldric as Fighter 3 / Wizard 1 — hand-written preview data that disagrees with the seed; flag, do not silently change.
 
 ## Tests (Rust, `starter_seed_tests`, `temp_app_data_dir`)
 - Fresh install → labels `[Aldric, Elowen, <new>]`, classes Fighter 3 / Wizard 5 / Cleric 3 + Fighter 2, three markers.
@@ -64,7 +64,7 @@ Opus 5.5 for S2 (engine risk). Sonnet 5.5 for S1/S3. Haiku 4.5 for docs/housekee
 ## Open questions
 1. (RESOLVED 2026-10-11: add the Restore button, S2b.)
 2. (RESOLVED 2026-10-11: operator accepts "Brother Tomas Vane", Human, Str 14 Dex 10 Con 14 Int 10 Wis 16 Cha 12.)
-3. (RESOLVED 2026-10-11: operator approves regenerating `docs/release/SD-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`.)
+3. (RESOLVED 2026-10-11: operator approves regenerating `docs/stc/stc-36-consolidation/artifacts/epic-f/stage-f6/f6e-starter-seed-list-wire.json`.)
 
 ## Remaining before dispatch
 - Operator approves this brief as a whole.

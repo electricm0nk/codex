@@ -1,0 +1,50 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-23T09:50:46Z",
+  "data": {
+    "key": "Codex-Named Unit (template_people_of_the_river_potr_templates_lst_8)",
+    "name": "Codex-Named Unit (template_people_of_the_river_potr_templates_lst_8)",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "YES"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "REGION",
+        "value": "The River Kingdoms"
+      },
+      {
+        "key": "SUBREGION",
+        "value": "Daggermark"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_river/potr_templates.lst",
+    "sha256": "e65fc11481bbd335add7cba4b752d8d98b28c39e80178a17d4755eec37a5e9b0",
+    "line": 8,
+    "record_key": "Codex-Named Unit (template_people_of_the_river_potr_templates_lst_8)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "people_of_the_river:potr_templates.lst:8"
+  }
+}

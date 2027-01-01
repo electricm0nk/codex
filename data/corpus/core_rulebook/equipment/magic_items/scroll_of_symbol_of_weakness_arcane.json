@@ -5,7 +5,7 @@
     "cost_gp": 5000.0,
     "description": "Triggered rune weakens creatures.",
     "key": "Scroll of Symbol of Weakness (Arcane)",
-    "name": "Scroll",
+    "name": "Scroll of Symbol of Weakness (Arcane)",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

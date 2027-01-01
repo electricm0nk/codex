@@ -1,7 +1,9 @@
 # Corpus Ingest
 
 > Scope: the crate wall between the PCGen converter/oracle and the live engine, and how real PCGen corpus files (`.pcc`/`.lst` data files) are parsed and projected into the canonical source-IR and the sheet-rule packages (Pathfinder 1e and Starfinder 1e; Cyberpunk RED has none, see §"The Cyberpunk RED corpus") the rules engine consumes.
-> Last verified: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §"The Cyberpunk RED corpus" (new) and the
+> Last verified: **2026-12-20 against `tranche-48` (STC-48 E5.4)** for §"How to onboard a book" only (the report figures elsewhere were not re-read this pass).
+> Earlier: **2026-12-06 against `tranche-45` (STC-45 E7.3)** for §"Converter mechanisms added by STC-45" (new: internal flag rows, neutral names in identifier tokens); the report figures below were not re-read this pass.
+> Earlier: **2026-10-15 against `tranche-18` (`9d23977679`, SD-38 closure truth-up)** for §"The Cyberpunk RED corpus" (new) and the
 > converter's refusal of a system with no PCGen data. Earlier: **2026-10-07 against `tranche/17` (`b99c3d4b02`, SD-37 closure truth-up)** for §"The Starfinder 1e
 > converter" (new), §"The sheet-rule converter" (the Pathfinder report figures below were re-read from
 > `data/sheet_rules/_report.json` this pass and are unmoved: 49,450 of 49,450, 73,363 rules, 6,211 tables, 424 degraded)
@@ -177,12 +179,12 @@ runs the same `-p`-qualified form):
 
 ### Converter mechanisms added by SD-36 Epic F
 
-Epic F (class completion, `docs/release/SD-36-consolidation/epic-f-class-completion.md`) changed the
+Epic F (class completion, `docs/stc/stc-36-consolidation/epic-f-class-completion.md`) changed the
 converter inside the bundle, each change one mechanical rule over the pinned oracle, never a per-class
 case, and each landed under the structural-diff protocol ([testing.md](./testing.md) §"Structural
 diff"): records stay 49,450, every field delta is a pinned class, planted mutations fail. Unresolved
 references fell **11,925 -> 6,252** (`python3 -c "import json;print(len(json.load(open('data/sheet_rules/_defects/unresolved-references.json'))))"`);
-by mechanism (`python3 docs/release/SD-36-consolidation/artifacts/epic-f/scripts/unres2.py`): A 4,456 -> 0,
+by mechanism (`python3 docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/unres2.py`): A 4,456 -> 0,
 B 63 -> 63, D 3,033 -> 2,646, E 3,565 -> 2,764, F 808 -> 779. The mechanisms, in landing order:
 
 | mechanism | rule | where | measured |
@@ -193,6 +195,7 @@ B 63 -> 63, D 3,033 -> 2,646, E 3,565 -> 2,764, F 808 -> 779. The mechanisms, in
 | type grants (F1c-1, D1) | `ABILITY:<cat>\|AUTOMATIC\|TYPE=<tag>` becomes one edge onto every converted record of the category carrying the tag | `convert.rs` | `_defects/grant-by-type.json` 613 -> 24; +1,958 `granted_by` edges |
 | line-scoped conditions (F1c-2, D2) | a line's condition gates only its own line: the record gets a text principal, the first line moves to a `#<suffix>` sibling | `convert.rs` | 1,108 records split (`artifacts/epic-f/stage-f1c/regenerate-receipt.md` §2) |
 | Unchained records (F1c-3, D3) | a class-selection ability yields a class principal `TakenOnClass <base>` | `convert.rs` | 4 class ids (`unchained_barbarian`, `_monk`, `_rogue`, `_summoner`) |
+| class abilities with no unit (2026-12-28) | a `CATEGORY:Class` ability row no record holds converts as an `ability` record of its book from its own row, so the class line's `ABILITY:Class\|AUTOMATIC\|<Class>` reaches it and its `.MOD` grants (the class skills) | `mod.rs` (`class_ability_records`) | 9 records, the Advanced Class Guide's `acg_abilities_globalvar.lst:5-14` less Bloodrager; `Class\|<Class>` unresolved rows 9 -> 0, all unresolved 3,062 -> 3,044 (the 9 aligned-class rows of `inner_sea_gods` resolve too) |
 | closure attestation (F1c-3, D4) | `SheetRule::closure_complete` is true iff every rule the class line reaches converted with zero closure defects | `attest.rs` | 136 of 189 class principals attested (`data/sheet_rules/*/class/*.json`, first rule) |
 | always-held globals (F1c-4, D7) | the target of an unconditional `ABILITY\|AUTOMATIC` grant on a STAT/SAVE row (PCGen gives every character every stat and check) is `always_held` | `always_held.rs` | 16 records (`artifacts/epic-f/scripts/d7_always_held_scan.py`) |
 | variable-pool picks (F1c-5, D8) | a record raising a category's `POOL:` variable offers the pick; members get `Choice` edges | `pool_pick.rs` | 86 offering records, 5,083 `Choice` edges |
@@ -206,11 +209,11 @@ B 63 -> 63, D 3,033 -> 2,646, E 3,565 -> 2,764, F 808 -> 779. The mechanisms, in
 | pool choices (F4pre) | `BONUS:ABILITYPOOL` into a `TYPE`-filtered child category and `BONUS:DOMAIN\|NUMBER` convert as a choice on the pick | `pool_link.rs` (`link_pool_choices`) | 1,686 picks and 47 lines |
 | prose formulas (F7b) | a PCGen formula span inside a printed prose string (spell/power text, a stat-block line) converts through the same formula-to-`Expr` path every `%N` argument uses, and prints through the typed piece printers (`DiceCount`/`Dice`/`Slot`); a line whose condition names a record outside the converted inventory decides `Never` and is not printed; a spell/power text's `[`/`]` formula-delimiter brackets print as the book's `(`/`)` once the formula inside is lowered | `prose.rs` (`lower_prose_formulas`, `decide_out_of_inventory`) | measured on the tranche/16 package before conversion: 2,361 formulas in 2,317 strings on 1,997 records (`f7b-receipt.md` §2); structural-diff pins 2,317 (rule id, field) deltas on 2,308 records, 0 unexplained; residue-gate formula-shape class 2,361 hits on 1,997 shipped files -> 0 (`verdict=PASS`); 315 out-of-inventory lines suppressed (274 spells, 25 equipment, 5 feats, 5 class features, 2 equipment modifiers, 2 abilities, 1 race trait), 37 more print with their condition sentence dropped |
 
-Each row's receipt is under `docs/release/SD-36-consolidation/artifacts/epic-f/` (`stage-f1c/`,
+Each row's receipt is under `docs/stc/stc-36-consolidation/artifacts/epic-f/` (`stage-f1c/`,
 `stage-f2-f3/f3b2-converter-receipt.md`, `f3b2b-receipt.md`, `f3c3-receipt.md`, `f3c4b-receipt.md`,
 `f3c5-receipt.md`, `stage-f4-f5/f4pre-receipt.md`, `stage-f7/f7b-receipt.md`). What the converter still
 leaves open is named by mechanism in
-`docs/release/SD-36-consolidation/forward-scope-register.md` (FS-10..FS-28).
+`docs/stc/stc-36-consolidation/forward-scope-register.md` (FS-10..FS-28).
 
 `scripts/token_coverage.py --check` is the companion instrument: it names the remainder **by
 token type** and checks the type counts sum to the record count, so "the rest" can never be a
@@ -229,6 +232,13 @@ PCGen-reading code on the live side of the boundary; the code is unchanged, only
 There is no `cache_gen/` under `src/rules_core/` any more — the path in any older doc or comment
 is stale.
 
+### Converter mechanisms added by STC-45
+
+| mechanism | rule | where |
+|---|---|---|
+| internal flag rows | a plain `CATEGORY:Internal` ability row that carries only identity or display tokens and that an `ABILITY:Internal\|AUTOMATIC\|<name>` grant names (the Monk's `Allow Vows`) converts as one sheet rule `<book>:internal_flag:<name slug>`, never an inventory unit; the grant resolves to an edge onto it and a gate naming it to `Holds(Rule(..))`; id collisions and a flag another `Internal` row extends are named in `_defects/internal-flag-*.json` | `sheet_rule/internal_flag.rs` |
+| neutral names in identifier tokens | a token value the engine reads as an identifier (`pi_screening::keeps_neutral_name`: a counter, a pool category, a type tag, a record name) that was redacted whole to the marker is redacted again the narrow way: the record's own name becomes its neutral name, a blacklist term its neutral key, the rest kept. `build` writes a map of `(record path, token index, token key, new value)` rows from the pinned oracle; `apply` edits only those lines of the shipped records; the corpus is never regenerated. On a `codex_generated_name` record, `corpus_literal_sweep` accepts such a token when it equals the corpus row's same-key value but for the neutral-name span, and counts it with its other exemptions | `bin/neutral_name_token_map.rs`, `src/rules_core/codex_neutral_name.rs`, `pcgen_import/corpus_literal_sweep.rs` |
+
 ## The Starfinder 1e converter (`data/starfinder-1e/`)
 
 SD-37 ran the same converter over a second game system. `sheet_rule_convert --system starfinder-1e [--write | --check]`
@@ -246,16 +256,16 @@ from `codex::rules_core::game_system::GameSystem::package_roots`.
   its `.pcc` entry file (`BOOK_PCCS`) and reads exactly the `.lst` that file includes. A book whose licence-matrix
   row says exclude is absent from `BOOK_PCCS` and named in `EXCLUDED_BOOK_PCCS`; `resolve_book_includes` refuses any
   include that reaches one (the core book's nested `_society` directory, the Starfinder Society guide, and the
-  Infinite Space theme PCC; `docs/governance/license-matrix.md`, `docs/release/SD-37-starfinder-1e/decisions.md §6`).
+  Infinite Space theme PCC; `docs/governance/license-matrix.md`, `docs/stc/stc-37-starfinder-1e/decisions.md §6`).
 - **A second formula engine.** Starfinder's data uses PCGen's newer variable engine: `MODIFY:` / `MODIFYOTHER:`
   tokens, `VARIABLE:` files' `GLOBAL:`/`LOCAL:`/`CHANNEL:` declarations, `DATACONTROL:` functions and dynamic scopes,
   `DYNAMIC:` objects and `DATATABLE:` tables. `crates/codex-ingest/src/pcgen_import/sheet_rule/formula_system.rs` reads it into the same
-  `SheetRule` schema (SF has 1,954 `MODIFY*` tokens against Pathfinder's 35, `docs/release/SD-37-starfinder-1e/content-unit-inventory.md` F-9).
+  `SheetRule` schema (SF has 1,954 `MODIFY*` tokens against Pathfinder's 35, `docs/stc/stc-37-starfinder-1e/content-unit-inventory.md` F-9).
 - **Overloaded fields are mapped, not assumed.** `crates/codex-ingest/src/pcgen_import/sheet_rule/sf_mapping.rs` holds `SF_MAPPING_TABLE`: PCGen's
   Starfinder data reuses Pathfinder field names with other meanings (`BONUS:HP|ALTHP` is Stamina, `BONUS:COMBAT|AC`
   feeds EAC and KAC separately, `FACT:KeyAbilityScore` can be a choice), so each sheet field names the oracle tokens
   that feed it, with the SRD rule and a PCGen run observation per row.
-- **Gate.** Every converter change runs the structural-diff protocol (`docs/release/SD-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`):
+- **Gate.** Every converter change runs the structural-diff protocol (`docs/stc/stc-36-consolidation/artifacts/epic-f/scripts/structural_diff.py`):
   pinned delta classes, planted mutations that must fail, Pathfinder's 49,450 records unmoved,
   `sheet_rule_convert --check` exit 0 and `python3 scripts/pcgen_residue_gate.py --check --closure` exit 0. The
   `sf-sheet-rules-check` stage of `scripts/verify.sh` re-checks the Starfinder package.
@@ -282,7 +292,7 @@ The engine modules read the `<kind>.json` files directly (`CprSkillCatalog::load
 resource (`tauri.conf.json`, `data/cyberpunk-red/corpus/`).
 
 Two independent implementations check the corpus against the manifest: `python3 scripts/cpr_manifest_check.py --all` (also `--kinds` and `--selftest`; failure
-codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/cpr_corpus_manifest.rs`. Both also compare the manifest's
+codes MISSING, EXTRA, COUNT, NULL_COUNT, BAD_SOURCE, BAD_FILE, SUM, MANIFEST) and the root test `tests/corpus_catalogs/cpr_corpus_manifest.rs`. Both also compare the manifest's
 kinds and expected sum with the kind table of the SD-38 content-unit inventory and fail closed on a mismatch. **They do not cover** field values, nested
 sub-table counts or whether a `source_page` is the right page: transcription accuracy beyond the manifest counts rests on a 10% sample compared with page
 images (SD-38 E1.V), not on a gate. Records are not Product-Identity screened (`docs/governance/license-matrix.md`, the Cyberpunk RED row).
@@ -393,7 +403,7 @@ kind, one module per kind:
   row. **This parser is not wired into `ir_converter.rs` or
   `SourceContentPayload`** — there is no `MonsterStatBlockRecord`
   variant on either enum, and its only caller in the repo is the
-  parser's own test suite (`crates/codex-ingest/tests/sd17_b_monster_stat_block.rs`). Its
+  parser's own test suite (`crates/codex-ingest/tests/lst_monster_stat_block_parser.rs`). Its
   output is read and transcribed into the rules-table package (`data/rules_tables/`)
   rather than flowing through the canonical-IR projection path
   automatically (see [rules-data-tables.md](./rules-data-tables.md)'s
@@ -799,53 +809,66 @@ through. See
 [testing.md](./testing.md) for the corpus-gated test conventions beyond
 the graceful-skip pattern shown above.
 
-## How to onboard a book (historical process; PF1e ingestion is closed)
+## How to onboard a book
 
-**PF1e ingestion is closed.** `docs/governance/book-ingestion-playbook.md`, the procedure this
-section summarizes, is itself marked RETIRED as of SD-36 Epic B (operator ruling D3, 2026-09-15):
-`docs/work-inventory.json` reached 49,450 of 49,450 units and is now a frozen snapshot
-(`docs/work-inventory.FROZEN.md`); the two tools the playbook was built around
-(the `v06_work_inventory` binary and the desktop crate's former reach_gate.rs) are both deleted, and none of its
-commands run any more. It stays as the historical record of how this repo's 38 tracked books were
-actually onboarded — `data/corpus/` holds 39 directories (`ls -d data/corpus/*/ | wc -l`), one more
-than the tracked-book count because `beastiary/` and `bestiary/` are Bestiary 1's chassis half and
-hand-modelled half served under one `RuleSetId::Bestiary1`/one display name, not two books (see
-`apps/desktop/src-tauri/src/monster_catalog.rs:222-231`); the compiled `RuleSetId` enum has 37
-variants (`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"`),
-one of which (`Ce`, `core_essentials`) is folded into other books' race data rather than tracked as
-its own book in `docs/work-inventory.json`'s `totals.by_book` (37 keys there, not 38: it has
-Beginner Box, 19 units, but not `core_essentials` — `python3 -c "import json;print(len(json.load(open('docs/work-inventory.json'))['totals']['by_book']))"`
-→ 37); so tracked books = `RuleSetId` (37) − `core_essentials` (1) + Beginner Box (1) = 38 — see
-[rules-data-tables.md](./rules-data-tables.md)'s module map for the per-book table. All three figures
-(37/38/39) are correct for what each one denominates; they are not in tension with each other once
-each is read against its own denominator. These counts are Pathfinder's; Starfinder 1e has its own
-book registry (`system_books.rs`, eight converted books, see §"The Starfinder 1e converter") and a future
-system would adapt that path rather than redesign it.
+STC-50 added 128 PF books along this path (`docs/stc/stc-50-remaining-pf-books-in-lanes/`). The full join recipe, step
+by step, is `workflow-instruction.md` section 5 of that package; the receipts that ran it are its `artifacts/joins/`
+(`J1.md`, `land-2-4.md`, `big-join.md`). The STC-48 path (`docs/stc/stc-48-paizo-books-first-ten/technical-design.md`)
+and `docs/governance/book-ingestion-playbook.md` are history. The frozen `docs/work-inventory.json` is never edited.
 
-**The per-file count-pinning tax, the one lesson worth carrying forward regardless of tooling.**
-Every real book-onboarding cycle in this project's history found that **the cost is per file, not
-per record** — a book with 3,000 equipment records and one with 30 cost roughly the same amount of
-onboarding labor, because the tax is touching each of ~7 places that pin a *count*, not transcribing
-each record by hand:
+**1. Lane, one per book (no cargo, seconds per book).** In the book's own tree:
 
-1. The `rules_catalog/<book>/` (or shared cross-book table's) resolver, its package files under `data/rules_tables/<book>/`, and its acceptance test.
-2. The corpus-cache generator/enrichment binary and its round-trip test.
-3. Every hand-pinned count assertion anywhere in `tests/` that names the book (spell counts, feat
-   counts, description-population percentages — `docs/governance/book-ingestion-playbook.md §6`'s own
-   table of "claimed vs. actual" corrections exists because every one of these was wrong on a first
-   pass).
-4. `RuleSetId` and whatever cross-book registry the new content family joins (`feats_all.rs`,
-   `monster_chassis::MONSTER_BOOKS`, `class_spell_levels.rs`) — see
-   [rules-data-tables.md](./rules-data-tables.md).
-5. The PI-screening/`wiring_class` stamping path, if the book introduces a genuinely new record
-   shape the shared blacklist (`PI_BLACKLIST_TERMS`, 61 terms as of this pass — see
-   [rules-data-tables.md](./rules-data-tables.md) §"PI screening" for the re-derive command) or the
-   wiring-class determinator hasn't seen before.
+```bash
+eval "$(bash scripts/fetch-pcgen-oracle.sh --quiet)"              # PCGEN_CORPUS_ROOT, PCGEN_REPO_DIR at the pin
+python3 scripts/book_lane.py needs "<pcgen path>"                  # the books it needs: held, or lanes of their own
+python3 scripts/book_lane.py run --id <id> --pcgen-path "<pcgen path>"   # writes data/corpus/<id>/ only
+python3 scripts/book_lane.py check --id <id>                       # exit 0
+```
 
-The playbook's own §6 rule is the one to keep regardless of which tool enforces it in a future
-ingestion effort: **derive every count mechanically, cite the command that produced it, and re-derive
-at time of use rather than quoting a remembered figure** — a shared checkout's inventory decays
-silently, and a number without a reproducing command is a number nobody can re-check.
+`run` makes the Python kinds (template, power, domain, language, skill, deity, ability, race trait), the member typing
+and `_settled/` bundles (the `book_lane_data` binary, on `PATH`, built once per tool change), `LICENSE.json` and
+`data/corpus/<id>/book.json`. Every other kind is named `join: ...` in `book.json` and made at the join. A book id or
+name that holds a blacklisted term gets neutral names (`scripts/codex_neutral_name.py`). A tool that rewrote another
+book's files: restore them, never commit them.
+
+**2. Prep, per book, no cargo.** Lane-data fix-ups, trait records (`book_lane.py make --id <id> --kind trait`), and an
+empty book leaves here (`book_lane.py check` prints `FAIL zero records`). Recipe section 5, steps 1 and 2.
+
+**3. Join, one branch per pull request.** In this order (recipe steps 3 to 13):
+
+1. the added inventory: `python3 scripts/book_inventory_producer.py --out docs/work-inventory.pathfinder-1e-added.json --book <id> ...`
+   (every added book in one run);
+2. monster and companion tables: `scripts/transcribe_monster_tables.py`, `scripts/transcribe_companion_tables.py`;
+3. the generated lists: `python3 scripts/book_registry.py --join <ids> && python3 scripts/book_registry.py --write`
+   (spell modules, class family list, gap lists, monster and companion rows and wire codes; it prints one `todo` line
+   per row a person still writes; `--check` exits 0 when the lists match the `book.json` files);
+4. spells (`ingest_spells <id>`, `gen_cache_spell_lane_dump`), then the whole-tree generators (`gen_settled_corpus`,
+   the gap-table and gap-cache generators, `gen_cache_class_feature`, `rules_tables_package --write`, `gen_book_cache`),
+   `book_registry.py --join` again once the gap tables exist;
+5. **`settle_equipment_prices`** before the enrichers and the last `gen_settled_corpus`; `settle_equipment_prices -- --check`
+   prints 0 files after (todo T-38; without it a lane's unpriced records keep their raw `COST`);
+6. enrichers (`enrich_equipment_raw_tokens`, `enrich_class_raw_tokens`, `gen_class_feature_grants`), then
+   `gen_settled_corpus`, `rules_tables_package --write` and `--check`;
+7. the lane recount: `book_lane.py run` and `book_lane.py check --id <id> --after-join` per book;
+8. **`restamp_wiring_class <ids>`** over the joined books (todo T-39; the big join restamped 1626 records, `git show --stat cba3a789ee | tail -1`; the tool
+   writes sorted keys, so keep only the `wiring_class` and `wiring_class_signals` changes);
+9. **the `LICENSE.json` recount** after every whole-tree generator has written (todo T-60; 12 books drifted in the
+   big join, `grep -n 'records_redacted. were stale' docs/stc/stc-50-remaining-pf-books-in-lanes/artifacts/joins/big-join.md`; the receipt used `book_lane.py`'s own `records` and `write_license`, not a rerun of `run`);
+10. the converter: `cargo run --locked --release -p codex-ingest --bin sheet_rule_convert -- --write`;
+11. the count pins: `python3 scripts/book_counts.py --write`, `--pins-from-tests` (moves each by-hand pin a failing
+    `assert_eq!` names; read every `moved` line against the diff), `--check`; then `book_registry.py --check`;
+12. the judgment rows by hand (book collisions, cross-book feat keys, the trap baseline, `price-unknown.json`);
+13. the quick stages: the one `scripts/verify.sh --local --only ...` command of the recipe's section 6, and the
+    package name guard `python3 scripts/package_name_guard.py --baseline scripts/package_name_guard_baseline.json`.
+
+**4. The pull request check is the gate** (`AGENTS.md` rule 10). A job stops at its first red step, so a round shows
+one red target per job: run the job's steps locally with `--no-fail-fast` before a fix push. A panic in a shared
+catalog (a book with no wire code) hides every test behind it.
+
+Book counts: name the denominator. `ls -d data/corpus/*/ | wc -l` counts corpus folders;
+`awk '/pub enum RuleSetId/,/^}/' src/rules_core/rules_catalog/mod.rs | grep -cE "^\s+[A-Z][A-Za-z0-9_]*,\s*$"` counts
+`RuleSetId` variants. `python3 scripts/book_onboarding_check.py <id>` lists missing registrations; it misses 12 of the
+generated lists (todo T-5). Starfinder 1e has its own book registry (`system_books.rs`, see §"The Starfinder 1e converter").
 
 ## How to extend
 

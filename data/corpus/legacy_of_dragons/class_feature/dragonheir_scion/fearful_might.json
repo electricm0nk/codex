@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Dragonheir Scion ~ Fearful Might",
+    "name": "Fearful Might",
+    "class": "Fighter",
+    "description": "A dragonheir scion gains a +%1 bonus on Intimidate checks to demoralize a foe.|DragonheirScionIntimidateBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Dragonheir Scion ~ Fearful Might"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Fighter Class Features.DragonheirScionClassFeatures.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DEFINE",
+        "value": "DragonheirScionIntimidateBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A dragonheir scion gains a +%1 bonus on Intimidate checks to demoralize a foe.|DragonheirScionIntimidateBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DragonheirScionIntimidateBonus|MIN(5,(FighterLVL+2)/4)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 253,
+    "record_key": "Dragonheir Scion ~ Fearful Might"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

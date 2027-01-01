@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Path of Infusion ~ Living Matrix",
+    "name": "Path of Infusion / Living Matrix",
+    "description": "(6 CP). You may expend a Channeling attempt to supply (positive energy) three spell levels' worth of magical energy. In either case, this can be treated much like the effects of a Rod of Absorption, although the user is not restricted to personally-directed spells.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Path of Infusion ~ Living Matrix"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_6c"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutputOfInfusions"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.ChannelingBase"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Path of Infusion ~ Spiritfire,Path of Infusion ~ Spiritfire"
+      },
+      {
+        "key": "DEFINE",
+        "value": "LivingMatrixLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to supply (positive energy) three spell levels' worth of magical energy."
+      },
+      {
+        "key": "DESC",
+        "value": "you may expend two Channeling attempts to supply up to six levels' worth of magical energy.|PREVARGTEQ:LivingMatrixLVL,2"
+      },
+      {
+        "key": "DESC",
+        "value": "you may expend three Channeling attempts to supply up to twelve spell levels' worth of energy.|PREVARGTEQ:LivingMatrixLVL,3"
+      },
+      {
+        "key": "DESC",
+        "value": "In either case, this can be treated much like the effects of a Rod of Absorption, although the user is not restricted to personally-directed spells."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LivingMatrixLVL|1"
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.70"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 142,
+    "record_key": "Path of Infusion ~ Living Matrix"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

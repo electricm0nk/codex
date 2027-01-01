@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Retributive Kick",
+    "category": "Weapon Mastery",
+    "name": "Retributive Kick",
+    "description": "You can use your weapon attacks to set up a foe for an unarmed strike. When you make a full attack with an appropriate melee weapon and your first attack misses or is blocked, def lected, parried, or otherwise caused to not hit the target, you can immediately make an unarmed attack against the same target with the same attack bonus. You then cannot make any more attacks as part of that full attack.",
+    "prerequisites": [
+      "PREMULT:2,[PREABILITY:1,CATEGORY=FEAT,Improved Unarmed Strike],[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining]",
+      "PRETEXT:Prerequisites: Improved Unarmed Strike, base attack bonus +5, weapon training class feature with a melee weapon.",
+      "PRETOTALAB:5"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 81,
+    "record_key": "Retributive Kick"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

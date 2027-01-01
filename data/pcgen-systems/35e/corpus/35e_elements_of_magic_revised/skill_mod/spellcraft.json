@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Spellcraft",
+    "name": "Spellcraft",
+    "description": null,
+    "mod_of": {
+      "kind": "skill",
+      "key": "Spellcraft",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "ElementsOfMagic"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.76"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/elements_of_magic_revised/eomr_skills.lst",
+    "sha256": "245fb49d96e7a58cf4a53226b5272da5649ee106f004af2fa3ecff6ba7a30b2f",
+    "line": 8,
+    "record_key": "Spellcraft.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

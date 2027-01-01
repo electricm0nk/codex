@@ -1,0 +1,26 @@
+..F
+======================================================================
+FAIL: test_seeded_failure_is_rerun_alone (scripts.tests.test_cargo_shards.TestShards.test_seeded_failure_is_rerun_alone)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/repos/codex/.worktrees/stc44-speed/scripts/tests/test_cargo_shards.py", line 106, in test_seeded_failure_is_rerun_alone
+    self.assertEqual(sorted(self.marks()), sorted(first + ["c_seeded"]))
+AssertionError: Lists differ: ['a_ok', 'b_ok', 'c_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok'] != ['a_ok', 'b_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok']
+
+First differing element 3:
+'c_ok'
+'c_seeded'
+
+First list contains 1 additional elements.
+First extra element 6:
+'lib_ok'
+
+- ['a_ok', 'b_ok', 'c_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok']
+?                         --------
+
++ ['a_ok', 'b_ok', 'c_ok', 'c_seeded', 'c_seeded', 'lib_ok']
+
+----------------------------------------------------------------------
+Ran 3 tests in 3.199s
+
+FAILED (failures=1)

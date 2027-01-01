@@ -1,0 +1,174 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:15Z",
+  "data": {
+    "key": "Insurgent Spy",
+    "name": "Insurgent Spy",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "10"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 175,
+        "head": "CLASS:Insurgent Spy",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "1,CATEGORY=FEAT,Inconspicuous"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "4,Bluff=8,Gather Information=8,Diplomacy=5,Sense Motive=5"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "The character must have contacts within the armies of the Night Kings, whether on a local or greater scale.  Even good relations with a local captain and some of his guards is sufficient to satisfy this requirement."
+          }
+        ]
+      },
+      {
+        "line": 177,
+        "head": "CLASS:Insurgent Spy",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "8"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Appraise|Balance|Bluff|Climb|TYPE=Craft|Decipher Script|Diplomacy|Disable Device|Disguise|Escape Artist|Forgery|Gather Information|Hide|Innuendo|Intimidate|Intuit Direction|Jump|Listen|Move Silently|Open Lock|Perform|Pick Pocket|TYPE=Profession|Read Lips|Search|Sense Motive|Spot|Swim|Tumble|Use Magic Device|Use Rope"
+          }
+        ]
+      },
+      {
+        "line": 179,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 180,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Armor Proficiency (Light)"
+          }
+        ]
+      },
+      {
+        "line": 182,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Conceal Magic (Su) (% items)|ConcealMagic"
+          },
+          {
+            "key": "SAB",
+            "value": "Shadow Contact (minor)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ConcealMagic|CL"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ConcealMagic|0"
+          }
+        ]
+      },
+      {
+        "line": 183,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shadow Speak (+%)|ShadowSpeak"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|ShadowSpeak|CL/2"
+          },
+          {
+            "key": "DEFINE",
+            "value": "ShadowSpeak|0"
+          }
+        ]
+      },
+      {
+        "line": 184,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shadow Contact (major)"
+          },
+          {
+            "key": "BONUS",
+            "value": "VAR|SneakAttackDice|(CL-1)/2"
+          },
+          {
+            "key": "ABILITY",
+            "value": "Special Ability|AUTOMATIC|Sneak Attack"
+          }
+        ]
+      },
+      {
+        "line": 185,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "SAB",
+            "value": "Shadow Contact (incredible)"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_classes.lst",
+    "sha256": "4b401bec45a3aec705bd3f7642101d2f1cca3fe758fae9bdb74a8b5d2ae2a5e9",
+    "line": 173,
+    "record_key": "Insurgent Spy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

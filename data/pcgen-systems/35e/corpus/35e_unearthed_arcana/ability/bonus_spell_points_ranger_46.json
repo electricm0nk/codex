@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Bonus Spell Points ~ Ranger 46",
+    "name": "Bonus Spell Points ~ Ranger 46",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|5|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|20|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|40|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|68|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|104|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|148|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|187|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|232|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Spell_Points_Ranger_Bonus|283|TYPE=Bonus|PREVARGTEQ:RangerSpellLVL,9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 251,
+    "record_key": "Bonus Spell Points ~ Ranger 46"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

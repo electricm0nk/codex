@@ -1,0 +1,1 @@
+{"var":"v43179fb4aefe69e3","label":"Domain Possession LVL","declared_by":["blood_of_fiends:class_feature:inquisitor_domain_possession_inquisition"],"contributions":[{"rule_id":"blood_of_fiends:class_feature:inquisitor_domain_possession_inquisition","expr":{"Var":"v925c9ebdb6fe293e"},"when":"Always"}],"provenance":{}}

@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Human ~ Skill Bonus",
+    "name": "Skill Bonus",
+    "description": "4 extra skill points at 1st level and 1 extra skill point at each additional level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Human ~ Skill Bonus"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.RaceTrait.HumanRaceTrait"
+      },
+      {
+        "key": "DESC",
+        "value": "4 extra skill points at 1st level and 1 extra skill point at each additional level."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 457,
+    "record_key": "Human ~ Skill Bonus"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

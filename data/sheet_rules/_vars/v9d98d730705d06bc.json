@@ -1,0 +1,1 @@
+{"var":"v9d98d730705d06bc","label":"Serrated Edge Drawback","declared_by":["adventurers_armory_2:feat:weapon_adept"],"contributions":[{"rule_id":"adventurers_armory_2:ability:serrated_edge_weapon_tracker","expr":{"Const":1},"when":"Always"}],"provenance":{}}

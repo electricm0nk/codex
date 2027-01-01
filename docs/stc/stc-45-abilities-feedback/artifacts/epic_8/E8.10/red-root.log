@@ -1,0 +1,42 @@
+run_tests.sh: running on guest test-01 at a10202b18aba85b5e059b77d663df02f6739d124 plus the uncommitted tree
+   Compiling codex v0.1.0 (/home/ubuntu/trees/stc45-spells)
+    Finished `test` profile [optimized] target(s) in 15.38s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-ed44c28246fa9e4f)
+
+running 3 tests
+test psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it ... FAILED
+test psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list ... FAILED
+test psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level ... FAILED
+
+failures:
+
+---- psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it stdout ----
+
+thread 'psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it' (274667) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:83:74:
+cryptic: a power list
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list stdout ----
+
+thread 'psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list' (274668) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:67:9:
+cryptic: no power list
+
+---- psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level stdout ----
+
+thread 'psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level' (274669) panicked at tests/class_levels/psionic_powers_known_and_power_points.rs:57:5:
+cryptic 1: (power points, powers known, highest level) (Some(2), Some(1), Some(1)), expected (2, 2, 1)
+dread 1: (power points, powers known, highest level) (Some(2), Some(1), Some(1)), expected (2, 2, 1)
+marksman 2: (power points, powers known, highest level) (Some(4), Some(1), Some(1)), expected (1, 1, 1)
+psychic_warrior 1: (power points, powers known, highest level) (Some(2), Some(1), Some(1)), expected (1, 1, 1)
+tactician 1: (power points, powers known, highest level) (Some(3), Some(1), Some(1)), expected (3, 3, 1)
+vitalist 1: (power points, powers known, highest level) (Some(3), Some(2), Some(1)), expected (3, 3, 1)
+
+
+failures:
+    psionic_powers_known_and_power_points::a_psionic_class_knowing_one_power_past_its_count_is_refused_and_a_spells_known_grant_lifts_it
+    psionic_powers_known_and_power_points::each_psionic_class_holds_its_power_list
+    psionic_powers_known_and_power_points::each_psionic_class_reads_its_power_points_and_powers_known_at_its_first_manifesting_level
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 369 filtered out; finished in 2.89s
+
+error: test failed, to rerun pass `--test class_levels`

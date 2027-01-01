@@ -1,5 +1,5 @@
 {
-  "source": "Cyberpunk RED core rulebook p. 118 (file p118), Streetrat/Edgerunner 'Fast and Dirty' cyberware by Role, transcribed from docs/release/SD-38-cyberpunk-red/artifacts/cycle_0/inventory/cyberware.md §4 (package table) and §1 (item HL presets). Not built from data/cyberpunk-red/corpus/, which the engine reads.",
+  "source": "Cyberpunk RED core rulebook p. 118 (file p118), Streetrat/Edgerunner 'Fast and Dirty' cyberware by Role, transcribed from the Cyberpunk RED package's artifacts/cycle_0/inventory/cyberware.md §4 (package table) and §1 (item HL presets). Not built from data/cyberpunk-red/corpus/, which the engine reads.",
   "note": "Each group is one printed line; a group with two options is a printed 'X or Y' choice. inventory_hl is the item's preset from the inventory's §1 table. mount places an option on its foundation for the slot check (eye/arm/leg index 0, or a meat arm).",
   "packages": [
     {

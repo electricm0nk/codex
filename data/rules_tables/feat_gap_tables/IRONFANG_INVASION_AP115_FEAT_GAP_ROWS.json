@@ -1,0 +1,37 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/IRONFANG_INVASION_AP115_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Distracting Explosion",
+      "category": "General",
+      "name": "Distracting Explosion",
+      "description": "Your bombs explode with such force that they throw targets off their guard and provides an opening for your allies. You can reduce your bomb damage by one die to give it the ability to distract the creature it strikes. If a creature takes a direct hit from your bomb, it must succeed at a Reflex saving throw against the bomb's DC or be unable to make attacks of opportunity for 1 round. This is in addition to any other effects the bomb would normally have."
+    },
+    {
+      "key": "Elf-Magic Defense",
+      "category": "General",
+      "name": "Elf-Magic Defense",
+      "description": "You can better resist arcane trickery from your hated foes. In addition to the normal benefits against your favored enemies, you add half your favored enemy bonus on saving throws made against arcane spells, spell-like abilities, and supernatural abilities of your favored enemies."
+    },
+    {
+      "key": "Grenade Expert",
+      "category": "Combat",
+      "name": "Grenade Expert",
+      "description": "You are skilled at both manufacturing and using alchemical grenades. When you light an alchemical grenade (such as a fuse grenade, pellet grenade, or sting grenade) you select how many rounds later the grenade explodes (minimum 1 round, maximum 3 rounds).In addition, you gain a +4 bonus on Craft (alchemy) checks to craft grenades."
+    },
+    {
+      "key": "Recalcitrant",
+      "category": "General",
+      "name": "Recalcitrant",
+      "description": "You are determined to maintain your own will and bow to no one. Add 2 to the DCs of checks to intimidate you. While you are subject to a charm person, dominate person, or other charm or compulsion effect, orders to perform normal or benign actions are treated as actions you wouldn't normally do. Orders to perform actions you wouldn't normally do are treated as obviously harmful or self-destructive."
+    }
+  ]
+}

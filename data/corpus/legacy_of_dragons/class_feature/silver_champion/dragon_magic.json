@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Silver Champion ~ Dragon Magic",
+    "name": "Dragon Magic",
+    "class": "Paladin",
+    "description": "The silver champion does not have access to the normal paladin spell list. She instead adds the 1st- through 4th-level spells from the domains granted by Apsu (Artifice, Good, Law, Scalykind, Travel) and the god's associated subdomains (Archon, Construct, Dragon, Exploration, Toil, and Trade) to her class spell list. A silver champion casts one fewer spell of each level than normal. If this reduces the number to less than 0, she can't cast spells of that level.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Silver Champion ~ Dragon Magic"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PaladinClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "The silver champion does not have access to the normal paladin spell list. She instead adds the 1st- through 4th-level spells from the domains granted by Apsu (Artifice, Good, Law, Scalykind, Travel) and the god's associated subdomains (Archon, Construct, Dragon, Exploration, Toil, and Trade) to her class spell list. A silver champion casts one fewer spell of each level than normal. If this reduces the number to less than 0, she can't cast spells of that level."
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Paladin;LEVEL=1|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Paladin;LEVEL=2|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Paladin;LEVEL=3|-1"
+      },
+      {
+        "key": "BONUS",
+        "value": "SPELLCAST|CLASS=Paladin;LEVEL=4|-1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.25"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=1|Animate Rope,Command,Expeditious Retreat,Floating Disk,Longstrider,Magic Fang"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=2|Align Weapon,Animal Trance,Locate Object,Wood Shape"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=3|Draconic Reservoir,Fly,Magic Fang (Greater),Stone Shape"
+      },
+      {
+        "key": "SPELLKNOWN",
+        "value": "CLASS|Paladin=4|Dimension Door,Dragon's Breath,Holy Smite,Locate Creature,Minor Creation,Order's Wrath,Poison"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/legacy_of_dragons/lod_abilities_class.lst",
+    "sha256": "439b1aa76c4a30fba91ce4f719ed946d3163ebe5c0de69bed94c781ed23496a9",
+    "line": 320,
+    "record_key": "Silver Champion ~ Dragon Magic"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

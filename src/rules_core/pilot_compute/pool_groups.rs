@@ -21,7 +21,7 @@ mod orphan_feat_producer_consumer_tests {
     );
 
     const WIZARD_LEVEL_1_FIXTURE: &str = include_str!(
-        "../../../tests/fixtures/rules_core/pf1_human_wizard_level1_sd13_deterministic_input.txt"
+        "../../../tests/fixtures/rules_core/pf1_human_wizard_level1_deterministic_input.txt"
     );
 
     fn fighter() -> CharacterInput {
@@ -774,13 +774,33 @@ mod generic_pool_group_selection_wiring_tests {
         // newly-traced zero-content gap, see receipt) remain the honest 3 unresolved via this
         // resolver -- `52 - 48 - 1(Sanguine, desc-formula only, see the sibling test below) = 3`.
         // Every other pool UNCHANGED, re-verified.
+        // haunted_heroes_handbook adds one sorcerer bloodline group (Possessed) and one cleric domain
+        // group, each with a resolvable member: 48/52 -> 49/53 and 47/72 -> 48/73 (this test's own report).
+        // heroes_of_golarion adds three sorcerer bloodline groups (Phoenix and Unicorn among them), two
+        // bloodrager bloodline groups (Medusa, Sphinx) and one shaman spirit group, each with a
+        // resolvable member: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (this test's own report).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
+        // STC-50 batch 1 (J1): one bloodrager bloodline group and two shaman spirit groups, each with a resolvable
+        // member: 16/16 -> 17/17, 13/15 -> 15/17 (combined 16/16 -> 17/17, 14/15 -> 16/17) (this test's own report).
+        // Batch 3 (J3): three sorcerer bloodline groups and one bloodrager bloodline group, each with a resolvable
+        // member; three cleric domain groups and one warpriest blessing group without one: 53/57 -> 56/60,
+        // 17/17 -> 18/18, 48/73 -> 48/76, 0/39 -> 0/40 (combined 54/57 -> 57/60, 53/73 -> 53/76, 9/39 -> 9/40)
+        // (this test's own report; the sibling tests below carry the same figures).
+        // Batch 4 (J4): one sorcerer bloodline group and one shaman spirit group, each with a resolvable member, and
+        // one warpriest blessing group without one: 56/60 -> 57/61, 15/17 -> 16/18, 0/40 -> 0/41 (combined 57/60 ->
+        // 58/61, 16/17 -> 17/18, 9/40 -> 10/41) (this test's own report; the sibling tests below carry the same figures).
+        // The land (batches 1 to 13 in one tree): 57/61 -> 66/70, 18/18 -> 21/21, 48/76 -> 50/85, 16/18 -> 17/20,
+        // 0/41 -> 2/48, 1/8 -> 1/9 (combined 58/61 -> 67/70, 53/76 -> 58/85, 17/18 -> 19/20, 10/41 -> 12/48,
+        // 2/8 -> 2/9) (this test's own report; the sibling tests below carry the same figures).
         assert!(
-            report.contains("Sorcerer Bloodline: 48/52")
-                && report.contains("Bloodrager Bloodline: 11/11")
-                && report.contains("Cleric Domain: 47/72")
-                && report.contains("Shaman Spirit: 11/13")
-                && report.contains("Warpriest Blessing: 0/37")
-                && report.contains("Cavalier Order: 1/8"),
+            report.contains("Sorcerer Bloodline: 66/70")
+                && report.contains("Bloodrager Bloodline: 21/21")
+                && report.contains("Cleric Domain: 50/85")
+                && report.contains("Shaman Spirit: 17/20")
+                && report.contains("Warpriest Blessing: 2/48")
+                && report.contains("Cavalier Order: 1/9"),
             "cycle 22's own re-derived baselines must still reproduce exactly:\n{report}"
         );
     }
@@ -873,13 +893,17 @@ mod generic_pool_group_selection_wiring_tests {
         // reproduce `pool_group_closure_census_across_all_six_pools`'s own locked baseline
         // exactly -- proof this pass did not silently change or duplicate the first resolver's
         // own measure, only add a second one alongside it.
+        // heroes_of_golarion: 49/53 -> 52/56, 13/13 -> 15/15, 11/13 -> 12/14 (the first census's own pins).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=48/52")
-                && report.contains("Bloodrager Bloodline: bonus_vars=11/11")
-                && report.contains("Cleric Domain: bonus_vars=47/72")
-                && report.contains("Shaman Spirit: bonus_vars=11/13")
-                && report.contains("Warpriest Blessing: bonus_vars=0/37")
-                && report.contains("Cavalier Order: bonus_vars=1/8"),
+            report.contains("Sorcerer Bloodline: bonus_vars=66/70")
+                && report.contains("Bloodrager Bloodline: bonus_vars=21/21")
+                && report.contains("Cleric Domain: bonus_vars=50/85")
+                && report.contains("Shaman Spirit: bonus_vars=17/20")
+                && report.contains("Warpriest Blessing: bonus_vars=2/48")
+                && report.contains("Cavalier Order: bonus_vars=1/9"),
             "the bonus_vars-only figures embedded in the combined census must still reproduce \
              pool_group_closure_census_across_all_six_pools's own locked baseline exactly -- a \
              mismatch here means this pass is measuring something different from the first \
@@ -975,13 +999,18 @@ mod generic_pool_group_selection_wiring_tests {
         // SAME proof standard as `Groveborn`/`Primal` (cycle 21). `52 - 49 = 3` unresolved:
         // Groveborn, Primal, Anarchic -- all three now exhaustively `§27b`-proven, zero real,
         // un-traced Sorcerer Bloodline work remaining. Every other pool UNCHANGED.
+        // heroes_of_golarion: Sorcerer 49/53 -> 52/56 (combined 50/53 -> 53/56), Bloodrager 13/13 ->
+        // 15/15, Shaman Spirit 11/13 -> 12/14 (combined 12/13 -> 13/14) (this test's own report).
+        // blood_of_the_beast adds the Naga sorcerer bloodline, the Naga bloodrager bloodline and one shaman spirit
+        // group, each with a resolvable member: 52/56 -> 53/57, 15/15 -> 16/16, 12/14 -> 13/15 (combined 53/56 ->
+        // 54/57, 13/14 -> 14/15) (this test's own report).
         assert!(
-            report.contains("Sorcerer Bloodline: bonus_vars=48/52, combined(bonus_vars OR desc_formula)=49/52")
-                && report.contains("Bloodrager Bloodline: bonus_vars=11/11, combined(bonus_vars OR desc_formula)=11/11")
-                && report.contains("Cleric Domain: bonus_vars=47/72, combined(bonus_vars OR desc_formula)=52/72")
-                && report.contains("Shaman Spirit: bonus_vars=11/13, combined(bonus_vars OR desc_formula)=12/13")
-                && report.contains("Warpriest Blessing: bonus_vars=0/37, combined(bonus_vars OR desc_formula)=8/37")
-                && report.contains("Cavalier Order: bonus_vars=1/8, combined(bonus_vars OR desc_formula)=2/8"),
+            report.contains("Sorcerer Bloodline: bonus_vars=66/70, combined(bonus_vars OR desc_formula)=67/70")
+                && report.contains("Bloodrager Bloodline: bonus_vars=21/21, combined(bonus_vars OR desc_formula)=21/21")
+                && report.contains("Cleric Domain: bonus_vars=50/85, combined(bonus_vars OR desc_formula)=58/85")
+                && report.contains("Shaman Spirit: bonus_vars=17/20, combined(bonus_vars OR desc_formula)=19/20")
+                && report.contains("Warpriest Blessing: bonus_vars=2/48, combined(bonus_vars OR desc_formula)=12/48")
+                && report.contains("Cavalier Order: bonus_vars=1/9, combined(bonus_vars OR desc_formula)=2/9"),
             "the honest all-resolver figure this cycle re-derived must reproduce exactly -- a \
              future cycle's corpus/resolver change that moves these numbers must update this \
              assertion deliberately, never silently:\n{report}"

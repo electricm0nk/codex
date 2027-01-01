@@ -1,0 +1,33 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "member_types": [
+      "Teamwork"
+    ],
+    "key": "Improved Underhanded Teamwork",
+    "category": "Combat",
+    "name": "Improved Underhanded Teamwork",
+    "description": "You and your allies have trained together long enough to know how to exploit an opponent’s disadvantage to make her predicament even worse. Whenever an ally who also has this feat performs the dirty trick combat maneuver against a foe that you both threaten, you may attempt a dirty trick combat maneuver against the same foe as an immediate action to inf lict a second condition. If the foe uses an action to remove the f irst condition, it also removes the condition imposed by your immediate action.",
+    "prerequisites": [
+      "PRETEXT:Prerequisites: Combat Expertise, Improved Dirty Trick, Underhanded Teamwork, base attack bonus +6.",
+      "PRETOTALAB:6",
+      "PREABILITY:3,CATEGORY=Feat,Combat Expertise,Improved Dirty Trick,Underhanded Teamwork"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 22,
+    "record_key": "Improved Underhanded Teamwork"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

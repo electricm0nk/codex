@@ -187,7 +187,7 @@ async function verifiesAFolderCampaignFromAnActiveMembershipPrints() {
   const moved = await campaignNotesFor(await deps.memberships('char-moved'), deps.openCampaign);
   assertEqual(JSON.stringify(moved), JSON.stringify([{ name: 'Lost Lands', description: '' }]), 'a folder that does not open still prints the membership name, with no notes');
   const source = readFileSync(join(here, 'PrintDialog.tsx'), 'utf8');
-  assert(!source.includes('campaignMigrationSource'), 'the dialog no longer reads the pre-SD-42 localStorage campaigns');
+  assert(!source.includes('campaignMigrationSource'), 'the dialog no longer reads the old localStorage campaigns');
 }
 
 function verifiesFileNames() {

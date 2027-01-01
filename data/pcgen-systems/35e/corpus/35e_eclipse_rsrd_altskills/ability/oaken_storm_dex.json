@@ -1,0 +1,336 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Oaken Storm (Dex)",
+    "name": "Oaken Storm (Dex)",
+    "description": "This realistic staff art focuses on smacking anyone and everyone hostile within reach as quickly as possible while blocking their attacks. A master, whirling his or her staff at near-invisible speeds, can often deal with a considerable number of lesser opponents. &nl; [Requires] Weapon Focus (Staff) or equivalent point buy &nl; [Basic Techniques] Attack 4, Defenses 4, Power 1, and Toughness 2 &nl; [Advanced Techniques] Mighty Blow, Reach, Master Technique; Deflect Arrows, and Master Technique; Whirlwind Attack &nl; [Occult Techniques] Ki Block",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This realistic staff art focuses on smacking anyone and everyone hostile within reach as quickly as possible while blocking their attacks. A master, whirling his or her staff at near-invisible speeds, can often deal with a considerable number of lesser opponents. &nl; [Requires] Weapon Focus (Staff) or equivalent point buy &nl; [Basic Techniques] Attack 4, Defenses 4, Power 1, and Toughness 2 &nl; [Advanced Techniques] Mighty Blow, Reach, Master Technique; Deflect Arrows, and Master Technique; Whirlwind Attack &nl; [Occult Techniques] Ki Block"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 2)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Reach)"
+          },
+          {
+            "key": "DESC",
+            "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Deflect Arrows)"
+          },
+          {
+            "key": "DESC",
+            "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Whirlwind Attack)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+        "line": 76,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Ki Block|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC (Ki Block)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 70,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Attack 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 2)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 3)"
+          },
+          {
+            "key": "DESC",
+            "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 4)"
+          },
+          {
+            "key": "DESC",
+            "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Power 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 1)"
+          },
+          {
+            "key": "DESC",
+            "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 2)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 72,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC"
+          },
+          {
+            "key": "DESC",
+            "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Mighty Blow)"
+          },
+          {
+            "key": "DESC",
+            "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Reach)"
+          },
+          {
+            "key": "DESC",
+            "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Deflect Arrows)"
+          },
+          {
+            "key": "DESC",
+            "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Whirlwind Attack)"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_martial_arts.lst",
+        "line": 74,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC"
+          },
+          {
+            "key": "DESC",
+            "value": "Ki Block|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC (Ki Block)"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "A1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MartialArtsOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "This realistic staff art focuses on smacking anyone and everyone hostile within reach as quickly as possible while blocking their attacks. A master, whirling his or her staff at near-invisible speeds, can often deal with a considerable number of lesser opponents. &nl; [Requires] Weapon Focus (Staff) or equivalent point buy &nl; [Basic Techniques] Attack 4, Defenses 4, Power 1, and Toughness 2 &nl; [Advanced Techniques] Mighty Blow, Reach, Master Technique; Deflect Arrows, and Master Technique; Whirlwind Attack &nl; [Occult Techniques] Ki Block"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.83"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Basic Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Attack 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Attack 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 3|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 3)"
+      },
+      {
+        "key": "DESC",
+        "value": "Defenses 4|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Defenses 4)"
+      },
+      {
+        "key": "DESC",
+        "value": "Power 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Power 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 1|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 1)"
+      },
+      {
+        "key": "DESC",
+        "value": "Toughness 2|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ BC (Toughness 2)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Advanced Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC"
+      },
+      {
+        "key": "DESC",
+        "value": "Mighty Blow|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Mighty Blow)"
+      },
+      {
+        "key": "DESC",
+        "value": "Reach|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Reach)"
+      },
+      {
+        "key": "DESC",
+        "value": "Deflect Arrows|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Deflect Arrows)"
+      },
+      {
+        "key": "DESC",
+        "value": "Whirlwind Attack|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ AC (Whirlwind Attack)"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Known Occult Techniques|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC"
+      },
+      {
+        "key": "DESC",
+        "value": "Ki Block|PREABILITY:1,CATEGORY=Special Ability,MA ~ Oaken Storm ~ OC (Ki Block)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities_ma.lst",
+    "sha256": "4ea04d288134325cef9575bdc608162666291474dd823cb47f819bd5865ac447",
+    "line": 70,
+    "record_key": "Oaken Storm (Dex)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

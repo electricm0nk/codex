@@ -14,7 +14,7 @@
       },
       {
         "key": "KEY",
-        "value": "[redacted PI]"
+        "value": "Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168)"
       },
       {
         "key": "CATEGORY",
@@ -22,7 +22,7 @@
       },
       {
         "key": "TYPE",
-        "value": "[redacted PI]"
+        "value": "codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168ClassFeatures.SpecialQuality.codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168Spirit.Legendarycodex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168Spirit"
       },
       {
         "key": "DESCISPI",
@@ -46,11 +46,11 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168) ~ Trickster Spirit Bonus|!PREFACT:1,ABILITIES,Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168)_CF_SpiritBonus=True"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168) ~ Trickster's Edge"
       },
       {
         "key": "BONUS",
@@ -58,15 +58,15 @@
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168) ~ Surprise Strike|PREVARGTEQ:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168LVL,6"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168) ~ Master Duelist|PREVARGTEQ:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168LVL,11"
       },
       {
         "key": "ABILITY",
-        "value": "[redacted PI]"
+        "value": "Special Ability|AUTOMATIC|Codex-Named Unit (class_feature_adventurers_guide_ag_abilities_class_lst_1168) ~ Legendary Trickster|PREVARGTEQ:codex_named_unit_class_feature_adventurers_guide_ag_abilities_class_lst_1168LVL,17"
       }
     ]
   },

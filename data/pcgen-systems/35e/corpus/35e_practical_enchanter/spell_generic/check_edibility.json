@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Check Edibility",
+    "name": "Check Edibility",
+    "description": "Check Edibility reveals the presence of natural - albeit not artificial - poisons and dangerous bioactive compounds or organisms in plants, fungi, cultures, and meats. Using it will easily reveal the poisonous wild mushrooms mixed in with the edible ones, the stomach-cramp inducing leaves in the herbs, and the hallucinogenic ergot in the bread. It's important to note, however, that the spell checks against the metabolism of the caster; if he or she suffers from peanut allergies, the spell will reveal peanuts as being poisonous. On the other hand, if the caster happens to be immune to a particular toxin, it's presence will pass unchallenged. Of course, if a character happens to be searching for poisons or drugs, this spell makes it easy to locate them as well. Sadly, in either case, it does not check for flavor.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "ALL=0"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Divination"
+      },
+      {
+        "key": "COMPS",
+        "value": "V, S"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "One Standard Action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Touch"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "up to two bushels of organic material"
+      },
+      {
+        "key": "DURATION",
+        "value": "ten minutes."
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Will Negates"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes (Harmless)"
+      },
+      {
+        "key": "PRETEMPLATE",
+        "value": "1,01 - Allow Hedge Magic Spells for non-feat users"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.132"
+      },
+      {
+        "key": "DESC",
+        "value": "Check Edibility reveals the presence of natural - albeit not artificial - poisons and dangerous bioactive compounds or organisms in plants, fungi, cultures, and meats. Using it will easily reveal the poisonous wild mushrooms mixed in with the edible ones, the stomach-cramp inducing leaves in the herbs, and the hallucinogenic ergot in the bread. It's important to note, however, that the spell checks against the metabolism of the caster; if he or she suffers from peanut allergies, the spell will reveal peanuts as being poisonous. On the other hand, if the caster happens to be immune to a particular toxin, it's presence will pass unchallenged. Of course, if a character happens to be searching for poisons or drugs, this spell makes it easy to locate them as well. Sadly, in either case, it does not check for flavor."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_spells.lst",
+    "sha256": "246d323484d4d225c6b33012838872f113a5f2c3df1cf0f4e942293d6bf84778",
+    "line": 622,
+    "record_key": "Check Edibility"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

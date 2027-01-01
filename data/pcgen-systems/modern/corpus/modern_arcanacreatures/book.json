@@ -1,0 +1,105 @@
+{
+  "campaign": "Arcana - Creatures",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "arcanacreatures_kits_defaultmonsters.lst",
+      "arcanacreatures_kits_defaultmonsters_dragons.lst"
+    ],
+    "not_ingested": {
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters.lst": {
+        "rows": 813,
+        "tag": "KIT"
+      },
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters_dragons.lst": {
+        "rows": 711,
+        "tag": "KIT"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_equip_fx.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_mods.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_races_dragons.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters_dragons.lst",
+      "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_spells.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "Modern",
+  "generated_by": "scripts/book_lane.py",
+  "id": "modern_arcanacreatures",
+  "kinds": {
+    "equipment": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "monster": {
+      "excluded": {},
+      "held": 193,
+      "pcgen": 193
+    },
+    "race": {
+      "excluded": {},
+      "held": 23,
+      "pcgen": 23
+    },
+    "spell": {
+      "excluded": {},
+      "held": 6,
+      "pcgen": 6
+    }
+  },
+  "license": {
+    "copyright_lines": 4,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 223,
+    "records_redacted": 0,
+    "third_party_copyright_lines": []
+  },
+  "needs": [
+    {
+      "campaign": "Arcana - Basics",
+      "path": "modern/wizards_of_the_coast/msrd/arcana/basics/arcanabasics.pcc",
+      "status": "held:modern_arcanabasics"
+    },
+    {
+      "campaign": "Arcana - Psionics",
+      "path": "modern/wizards_of_the_coast/msrd/arcana/psionics/arcanapsionics.pcc",
+      "status": "held:modern_arcanapsionics"
+    },
+    {
+      "campaign": "MSRD - Arcana",
+      "path": "modern/wizards_of_the_coast/msrd/arcana/msrd_arcana.pcc",
+      "status": "campaign:modern_msrd_arcana"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures.pcc",
+  "rows": {
+    "mod_rows_as_records": 0,
+    "mod_rows_merged": 3,
+    "mod_rows_not_merged": [],
+    "not_units": {},
+    "pcc_rule_lines": [],
+    "source_rows": 226
+  },
+  "schema_version": 1,
+  "system": "modern",
+  "todo": [
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters.lst\"",
+      "what": "1524 row(s) of 2 KIT file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "modern/wizards_of_the_coast/msrd/arcana/creatures/arcanacreatures_kits_defaultmonsters.lst"
+    }
+  ]
+}

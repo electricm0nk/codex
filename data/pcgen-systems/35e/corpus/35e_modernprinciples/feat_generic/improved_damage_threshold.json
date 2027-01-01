@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:44Z",
+  "data": {
+    "key": "Improved Damage Threshold",
+    "name": "Improved Damage Threshold",
+    "description": "That which would fell the strongest of men merely dents the character. The character is a thick wall of resolve which only the most colossal of blows can breach",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "DESC",
+        "value": "That which would fell the strongest of men merely dents the character. The character is a thick wall of resolve which only the most colossal of blows can breach"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NOCHOICE"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.10"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/swords_edge_publishing/modern_medieval/modern_principles/modernprinciples_feats.lst",
+    "sha256": "b7cf0a1c5c7b657aa52732a76f59634491825849b87c62d050e626b0153b1f66",
+    "line": 22,
+    "record_key": "Improved Damage Threshold"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

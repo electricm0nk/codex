@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "Aspect of the Lights",
+    "name": "Aspect of the Lights",
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "TEMPDESC",
+        "value": "Bonus to spot checks in well-lit conditions"
+      },
+      {
+        "key": "TEMPBONUS",
+        "value": "ANYPC|SKILL|Spot|4|TYPE=Competence"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_templates_aspects.lst",
+    "sha256": "6cc7c40d7b86d1503b7d8dc5ed21237a4d31c165355586e9586d1b067d0bcfe8",
+    "line": 16,
+    "record_key": "Aspect of the Lights"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

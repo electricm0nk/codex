@@ -8,7 +8,21 @@
     "name": "Staff of Scorching",
     "cost_gp": 4500.0,
     "weight_lbs": 5.0,
-    "description": null
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Staff of Scorching|TIMES=1|TIMEUNIT=Charge|CASTERLEVEL=5|Burning Hands"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of Scorching|TIMES=2|TIMEUNIT=Charges|CASTERLEVEL=5|Scorching Ray"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Staff of Scorching|TIMES=3|TIMEUNIT=Charges|CASTERLEVEL=5|Fireball"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

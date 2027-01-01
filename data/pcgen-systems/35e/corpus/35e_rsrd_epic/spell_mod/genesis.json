@@ -1,0 +1,32 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "data": {
+    "key": "Genesis",
+    "name": "Genesis",
+    "description": null,
+    "mod_of": {
+      "kind": "spell",
+      "key": "Genesis",
+      "category": null
+    },
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Sorcerer,Wizard=9"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_spells_epic.lst",
+    "sha256": "e2cb3ffc0e4dab359b80334323d8ee0b2b82684c3900a4f495e375bd0d298e5f",
+    "line": 44,
+    "record_key": "Genesis.MOD"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

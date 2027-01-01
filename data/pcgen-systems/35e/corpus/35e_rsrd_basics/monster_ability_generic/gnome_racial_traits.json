@@ -1,0 +1,84 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:42Z",
+  "data": {
+    "key": "Gnome Racial Traits",
+    "name": "Gnome Racial Traits",
+    "description": "&nl; In addition, a gnome can use speak with a burrowing mammal (a badger, fox, rabbit, or the like, see below). This ability is innate to gnomes. See the speak with animals spell description.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Gnome Racial Traits"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "EXPORT"
+      },
+      {
+        "key": "DESC",
+        "value": "Low-light Vision: A gnome can see twice as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination. He retains the ability to distinguish color and detail under these conditions.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Low-Light Vision"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Weapon Familiarity: Gnomes may treat gnome hooked hammers (see page 118) as martial weapons rather than exotic weapons.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Weapon Familiarity"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on saving throws against illusions: Gnomes are innately familiar with illusions of all kinds.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial Save Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Add +1 to the Difficulty Class for all saving throws against illusion spells cast by gnomes. Their innate familiarity with these effects make their illusions more difficult to see through. This adjustment stacks with those from similar effects, such as the Spell Focus feat.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial School DC Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+1 racial bonus on attack rolls against kobolds and goblinoids (including goblins, hobgoblins, and bugbears): Gnomes battle these creatures frequently and practice special techniques for fighting them.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial Attack Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+4 dodge bonus to Armor Class against monsters of the giant type (such as ogres, trolls, and hill giants): This bonus represents special training that gnomes undergo, during which they learn tricks that previous generations developed in their battles with giants. Any time a creature loses its Dexterity bonus (if any) to Armor Class, such as when it's caught flat-footed, it loses its dodge bonus, too. The Monster Manual has information on which creatures are of the giant type.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial Dodge Bonus"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Listen checks: Gnomes have keen ears.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial Listen Skill"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;+2 racial bonus on Craft (alchemy) checks: A gnome's sensitive nose allows him to monitor alchemical processes by smell.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Racial Alchemy Skill"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;Spell-Like Abilities: 1/day-speak with animals (burrowing mammal only, duration 1 minute). A gnome with a Charisma score of at least 10 also has the following spell-like abilities: 1/day-dancing lights, ghost sound, prestidigitation. Caster level 1st; save DC 10 + gnome's Cha modifier + spell level. See the spell descriptions on pages 216, 235, and 264, respectively.|PREABILITY:1,CATEGORY=Special Ability,Gnome ~ Spell-Like Abilities"
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; In addition, a gnome can use speak with a burrowing mammal (a badger, fox, rabbit, or the like, see below). This ability is innate to gnomes. See the speak with animals spell description."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_race.lst",
+    "sha256": "7de9eb26fecc48989a24b8ae1815a34795fa4bdd638078a45da02a3f654a8023",
+    "line": 506,
+    "record_key": "Gnome Racial Traits"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

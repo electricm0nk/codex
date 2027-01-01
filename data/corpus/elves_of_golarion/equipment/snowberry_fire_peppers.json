@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 600.0,
+    "description": "You gain fire resistance 10 for 1 hour. Any time this effect negates 10 or more points of fire damage, you must attempt a Fortitude saving throw (DC 15 + fire damage taken) or be dazed for 1 round as the spices overwhelm your senses.",
+    "key": "Snowberry Fire Peppers",
+    "name": "Snowberry Fire Peppers",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Mystical Meal.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "600"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      },
+      {
+        "key": "SPROP",
+        "value": "You gain fire resistance 10 for 1 hour. Any time this effect negates 10 or more points of fire damage, you must attempt a Fortitude saving throw (DC 15 + fire damage taken) or be dazed for 1 round as the spices overwhelm your senses."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 22,
+    "path": "pathfinder/paizo/player_companion/elves_of_golarion/eog_equip.lst",
+    "record_key": "Snowberry Fire Peppers",
+    "sha256": "6c38ab16c1ec9188f3d0e71aefb58264d0fc4a7f5153a962855ee6f65a67ba08"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Racial Trait ~ Air",
+    "name": "General Air Racial Trait",
+    "description": "Traits associated with air include an intuitive and emotional nature. Creatures with strong ties to the air element tend to be curious and investigative, capable of influencing others with their words. Politically they believe in sacrifice for a cause or belief. Members of air races often differ in appearance from their typical cousins. Common features include light blue or pale white skin, light blue or white hair, and flesh that is cool to the touch. All members of air races have the following traits. &nl; +1 racial bonus on attack rolls against creatures of the earth subtype, including extraplanar creatures from the Elemental Plane of Earth. &nl;-2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the earth subtype or used by creatures of the earth subtype, including extraplanar creatures from the Elemental Plane of Earth.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Racial Trait ~ Air"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "Traits associated with air include an intuitive and emotional nature. Creatures with strong ties to the air element tend to be curious and investigative, capable of influencing others with their words. Politically they believe in sacrifice for a cause or belief. Members of air races often differ in appearance from their typical cousins. Common features include light blue or pale white skin, light blue or white hair, and flesh that is cool to the touch. All members of air races have the following traits."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl; +1 racial bonus on attack rolls against creatures of the earth subtype, including extraplanar creatures from the Elemental Plane of Earth."
+      },
+      {
+        "key": "DESC",
+        "value": "&nl;-2 penalty on all saving throws against spells, spell-like abilities, and supernatural abilities with the earth subtype or used by creatures of the earth subtype, including extraplanar creatures from the Elemental Plane of Earth."
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Air Racial Trait ~ Breathless"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_race.lst",
+    "sha256": "2ac4b4d1a684faf5d0e0d939acfe9f6de6323ef5bc418cb59e698ca0641c9c12",
+    "line": 14,
+    "record_key": "Racial Trait ~ Air"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

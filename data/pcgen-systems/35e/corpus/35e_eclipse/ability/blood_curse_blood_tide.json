@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Blood Curse ~ Blood Tide",
+    "name": "Blood Curse / Blood Tide",
+    "description": "(+6 CP) lets you upgrade your curse. You may suppress up to 18 CP worth of your own abilities (or spare CP) to suppress twice as many CP worth of your target's abilities. Your suppressed abilities will return a month after your target is slain or otherwise completely defeated.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Blood Curse ~ Blood Tide"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Blood Curse_1b"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Blood Curse / Blood Tide"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Blood Curse"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP) lets you upgrade your curse. You may suppress up to 18 CP worth of your own abilities (or spare CP) to suppress twice as many CP worth of your target's abilities. Your suppressed abilities will return a month after your target is slain or otherwise completely defeated."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.26"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 128,
+    "record_key": "Blood Curse ~ Blood Tide"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

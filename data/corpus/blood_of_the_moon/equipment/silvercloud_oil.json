@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 60.0,
+    "description": "This oil bursts into a pearlescent, silvery mist when exposed to air. It can be thrown as a range increment of 10 feet. A direct hit eats away the target's DR/silver by 1 per round for 1d4+1 rounds to a minimum of 0.  Each creature with DR/silver within 5 feet of the point of impact takes a -1 penalty to its DR/silver for 1 round.",
+    "key": "Silvercloud Oil",
+    "name": "Silvercloud Oil",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable.Liquid.Vial"
+      },
+      {
+        "key": "COST",
+        "value": "60"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.30"
+      },
+      {
+        "key": "SPROP",
+        "value": "This oil bursts into a pearlescent, silvery mist when exposed to air. It can be thrown as a range increment of 10 feet. A direct hit eats away the target's DR/silver by 1 per round for 1d4+1 rounds to a minimum of 0.  Each creature with DR/silver within 5 feet of the point of impact takes a -1 penalty to its DR/silver for 1 round."
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-23T16:39:11Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 12,
+    "path": "pathfinder/paizo/player_companion/blood_of_the_moon/botm_equip_general.lst",
+    "record_key": "Silvercloud Oil",
+    "sha256": "799deba7702a6b50bafcb10667c1ababd408502d47477be45d4297ba2abd840f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

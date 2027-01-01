@@ -1,0 +1,43 @@
+{
+  "schema": "record.schema.json",
+  "instance": {
+    "kind": "travel_rule",
+    "name": "Night Road",
+    "source_page": "Example Book p. 4",
+    "text": "Lanterns burn out after one night on the road.",
+    "text_only": true,
+    "choices": [
+      {
+        "name": "Companion",
+        "count": 1,
+        "from": {
+          "kind": "companion"
+        }
+      },
+      {
+        "name": "Lamp",
+        "from": [
+          {
+            "kind": "item",
+            "name": "Tin Lantern"
+          },
+          {
+            "kind": "item",
+            "name": "Glass Lantern",
+            "unresolved": true,
+            "note": "the example pack has no glass lantern yet"
+          }
+        ]
+      }
+    ],
+    "effects": [
+      {
+        "target": "Stamina",
+        "op": "add",
+        "value": -1,
+        "when": "Night > 0",
+        "minimum": 0
+      }
+    ]
+  }
+}

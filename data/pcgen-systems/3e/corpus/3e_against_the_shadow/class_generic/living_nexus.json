@@ -1,0 +1,104 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:54:08Z",
+  "data": {
+    "key": "Living Nexus",
+    "name": "Living Nexus",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "8"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Legendary"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|(classlevel(\"APPLIEDAS=NONEPIC\")*3)/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude,BASE.Will|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|LvNx"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 28,
+        "head": "CLASS:Living Nexus",
+        "raw_tokens": [
+          {
+            "key": "PREMULT",
+            "value": "2,[PREABILITY:1,CATEGORY=FEAT,Sense Nexus],[PREABILITY:4,CATEGORY=FEAT,TYPE.ItemCreation]"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "2,Knowledge (Arcana)=15,Spellcraft=15"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "1 feat of DM's choice, Scribe Scroll and Brew Potion do not count towards Item Creation feat requirments"
+          }
+        ]
+      },
+      {
+        "line": 30,
+        "head": "CLASS:Living Nexus",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Animal Empathy|Bluff|Concentration|TYPE=Craft|Handle Animal|Heal|Intimidate|TYPE=Knowledge|TYPE=Profession|Scry|Sense Motive|Spellcraft|Wilderness Lore"
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "1:REPEATLEVEL:1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Living Nexus|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/midnight_campaign/against_the_shadow/ats_classes_legendary.lst",
+    "sha256": "cb3f3d88330bd3134a56f4e3aa8ca2d84e764049b0f85e7f0cda2f3fe49a2ecc",
+    "line": 26,
+    "record_key": "Living Nexus"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

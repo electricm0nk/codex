@@ -8,7 +8,13 @@
     "name": "Wayfinder (Vanishing)",
     "cost_gp": 8000.0,
     "weight_lbs": 1.0,
-    "description": "light at will, +2 competence to Survival (avoid becoming lost), invisibility up to 5 minutes per day, each activation counts as 1 minute minimum"
+    "description": "light at will, +2 competence to Survival (avoid becoming lost), invisibility up to 5 minutes per day, each activation counts as 1 minute minimum",
+    "raw_tokens": [
+      {
+        "key": "SPELLS",
+        "value": "Wayfinder|TIMES=ATWILL|CASTERLEVEL=5|Light"
+      }
+    ]
   },
   "source": {
     "kind": "lst_token",

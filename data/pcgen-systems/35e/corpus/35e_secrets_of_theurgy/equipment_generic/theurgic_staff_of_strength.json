@@ -1,0 +1,80 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:22Z",
+  "data": {
+    "key": "Theurgic Staff of Strength",
+    "name": "Theurgic Staff of Strength",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "WEAPON|Quarterstaff"
+      },
+      {
+        "key": "TYPE",
+        "value": "Weapon.Melee.TwoHanded.Simple.Double.Standard.Bludgeoning.Quarterstaff.Magic.Staff"
+      },
+      {
+        "key": "COST",
+        "value": "170175"
+      },
+      {
+        "key": "WT",
+        "value": "5"
+      },
+      {
+        "key": "CRITMULT",
+        "value": "x2"
+      },
+      {
+        "key": "CRITRANGE",
+        "value": "1"
+      },
+      {
+        "key": "DAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "ALTDAMAGE",
+        "value": "1d6"
+      },
+      {
+        "key": "EQMOD",
+        "value": "MWORKW.PLUS3W.SPL_CHRG|CHARGES[50].WOOD"
+      },
+      {
+        "key": "WIELD",
+        "value": "TwoHanded"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "14"
+      },
+      {
+        "key": "SPROP",
+        "value": "Bull's Strength (Mass) (1 charge) ~ Bear's Endurance (Mass) (1 charge) ~ Righteous Might (1 charge) ~ Rage (1 charge)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/en_publishing/en_spellcraft/secrets_of_theurgy/sot_equipment_staves.lst",
+    "sha256": "1d3d1cc04d876edd7a5812bad94b2df47174a8fd551dbbbbf243e43495d8588a",
+    "line": 11,
+    "record_key": "Theurgic Staff of Strength"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

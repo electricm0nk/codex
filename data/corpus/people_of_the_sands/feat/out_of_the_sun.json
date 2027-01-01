@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Out of the Sun",
+    "category": "Teamwork",
+    "name": "Out of the Sun",
+    "description": "Your allies use the sun's glare to their advantage. When you hit with a melee attack, you can attempt a Bluff check as a move action to feint. You do not gain the benefits of this feint; instead, if your Bluff check is successful, an ally with this feat who is adjacent to you or your opponent gains the benefits, so that her next melee attack against that opponent does not allow him to use his Dexterity bonus to AC (if any). This attack must be made on or before your ally's next turn. You gain a +2 circumstance bonus on your Bluff check in bright light. This bonus increases to +4 in natural sunlight. You cannot use this feat in dim light or darkness. Special: If you have the Improved Feint feat, you can feint with Out of the Sun as a swift action after you hit with a melee attack.",
+    "prerequisites": [
+      "PRESKILL:2,Bluff=3,Stealth=3",
+      "PRETEXT:Bluff 3 ranks, Stealth 3 ranks."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_sands/psand_feats.lst",
+    "sha256": "9e3b4d8c75a5fefb8969bc725b423742e9dcc6aed8ba1adc0c342edd2196d7db",
+    "line": 14,
+    "record_key": "Out of the Sun"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

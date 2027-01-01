@@ -1,0 +1,1 @@
+r14 status=ran named+pdf: local (both guests held), sha=4568fd029b, rc=0, seconds=769; smoke: local, 5/5 green; full gate: cited, guest test-01 fresh, 4568fd029b, rc=0, seconds=6962

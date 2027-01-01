@@ -1,0 +1,35 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:05:04Z",
+  "data": {
+    "codex_generated_name": false,
+    "corpus_key": "Stars Subdomain ~ The Stars Are Right",
+    "delivery": null,
+    "description": "If you prepare your cleric spells while the stars are visible to you, you may spontaneously cast any of your Stars subdomain domain spells by swapping out a spell of an equal spell level. Any Stars subdomain spells that you cast while the stars are visible to you heal you of damage equal to the spell's level as you cast the spell. This ability replaces the part the veil ability of the Void domain.",
+    "description_variables": [],
+    "facet": "SpecialQuality",
+    "key": "people_of_the_stars:monster_ability:stars_subdomain_the_stars_are_right",
+    "name": "The Stars Are Right",
+    "owners": [],
+    "rename": null,
+    "source_page": null,
+    "traits": [
+      "DomainPower"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 151,
+    "record_key": "Stars Subdomain ~ The Stars Are Right"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ]
+}

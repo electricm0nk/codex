@@ -1,0 +1,100 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Medium Archetype ~ Vessel of the Failed",
+    "name": "Vessel of the Failed",
+    "class": "Medium Archetype",
+    "description": "[redacted PI]",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Medium Archetype ~ Vessel of the Failed"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Archetype"
+      },
+      {
+        "key": "TYPE",
+        "value": "Archetype.MediumArchetype"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Medium=1"
+      },
+      {
+        "key": "PREMULT",
+        "value": "1,[PREABILITY:1,CATEGORY=Archetype,Medium Archetype ~ Vessel of the Failed],[!PREFACT:1,ABILITIES,Medium_Archetype_Spirit=True,Medium_Archetype_SpiritMastery=True,Medium_Archetype_SpiritSurge=True,Medium_Archetype_Taboo=True,Medium_Archetype_TranceOfThree=True]"
+      },
+      {
+        "key": "DESCISPI",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "[redacted PI]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vessel of the Failed ~ Will of the Failed|Vessel of the Failed ~ Reckless Surge|PRECLASS:1,Medium=1"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vessel of the Failed ~ Heroic Exceptions|PRECLASS:1,Medium=2"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Vessel of the Failed ~ Spiritual Swan Song|PRECLASS:1,Medium=15"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.7"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Spirit|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritMastery|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_SpiritSurge|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_Taboo|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_Archetype_TranceOfThree|true"
+      },
+      {
+        "key": "FACT",
+        "value": "Medium_CF_TranceOfThree|true"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/disciples_doctrine/support/dd_abilities_class_oa.lst",
+    "sha256": "a3659037d491cd4388465d2cbaf19f7737f2c801a8a6feff3de3330d381eb451",
+    "line": 10,
+    "record_key": "Medium Archetype ~ Vessel of the Failed"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description",
+  "pi_marker": "redacted",
+  "codex_generated_name": false
+}

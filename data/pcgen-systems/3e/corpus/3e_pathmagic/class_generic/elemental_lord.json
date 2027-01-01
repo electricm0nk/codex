@@ -1,0 +1,154 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:53:09Z",
+  "data": {
+    "key": "Elemental Lord",
+    "name": "Elemental Lord",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "6"
+      },
+      {
+        "key": "TYPE",
+        "value": "PC.Prestige"
+      },
+      {
+        "key": "MAXLEVEL",
+        "value": "5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.44"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel(\"APPLIEDAS=NONEPIC\")*3/4|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will,BASE.Fortitude|classlevel(\"APPLIEDAS=NONEPIC\")/2+2"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|classlevel(\"APPLIEDAS=NONEPIC\")/3"
+      },
+      {
+        "key": "FACT",
+        "value": "Abb|ELo"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 29,
+        "head": "CLASS:Elemental Lord",
+        "raw_tokens": [
+          {
+            "key": "PREABILITY",
+            "value": "2,CATEGORY=FEAT,Great Fortitude,Spell Focus (Evocation)"
+          },
+          {
+            "key": "PRESKILL",
+            "value": "3,Knowledge (The Planes)=7,Knowledge (Arcana)=15,Spellcraft=12"
+          },
+          {
+            "key": "PRETEXT",
+            "value": "At least half of the character's spells known must have an elemental descriptor or be elemental in nature. Quests: See Text."
+          }
+        ]
+      },
+      {
+        "line": 31,
+        "head": "CLASS:Elemental Lord",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "2"
+          },
+          {
+            "key": "CSKILL",
+            "value": "Alchemy|Concentration|TYPE=Craft|TYPE=Knowledge|TYPE=Profession|Scry|Spellcraft"
+          }
+        ]
+      },
+      {
+        "line": 32,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "ABILITY",
+            "value": "FEAT|AUTOMATIC|Simple Weapon Proficiency"
+          }
+        ]
+      },
+      {
+        "line": 34,
+        "head": "1",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Elemental Lord Selection 1|1"
+          }
+        ]
+      },
+      {
+        "line": 35,
+        "head": "2",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Elemental Lord Selection 2|1"
+          }
+        ]
+      },
+      {
+        "line": 36,
+        "head": "3",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Elemental Lord Selection 3|1"
+          }
+        ]
+      },
+      {
+        "line": 37,
+        "head": "4",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Elemental Lord Selection 4|1"
+          }
+        ]
+      },
+      {
+        "line": 38,
+        "head": "5",
+        "raw_tokens": [
+          {
+            "key": "BONUS",
+            "value": "ABILITYPOOL|Elemental Lord Selection 5|1"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_flight_games/legends_and_lairs/path_of_magic/pathmagic_classes_legendary.lst",
+    "sha256": "7929d147b64c3af2d7ce22b5a1a1ecf057c13e61f9878cdd2a6a67c298bcbbf7",
+    "line": 27,
+    "record_key": "Elemental Lord"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,122 @@
+===== stc45-e7.1-smoke.log
+run_tests.sh: running on guest test-01 at aac8273fdf72c8ec6af8833cba94a581b4a78d74
+run.mjs: driver.sh launch failed:
+Xvfb did not come up; see /tmp/run-desktop-driver-stc45-e71.xvfb.log
+===== stc45-e7.1-smoke2.log
+run_tests.sh: running here (no guest configured)
+PASS  spell-catalog-open-and-search
+PASS  spell-catalog-chip-filter-and-back
+PASS  sheet-tab-spells
+PASS  sheet-action-add-spell
+PASS  sheet-add-spell-level-and-school-filters
+PASS  dm-toolkit-create-record
+PASS  dm-toolkit-edit-record
+PASS  campaign-edit
+PASS  campaign-party-resources-edit
+PASS  campaign-adventure-log-plus
+PASS  campaign-map-pin
+PASS  campaign-wiki-page-and-backlink
+PASS  campaign-wiki-search
+PASS  campaign-wiki-page-type-save-reopen
+PASS  open-starfinder-sheet
+PASS  sheet-abilities-starfinder-class-features-pick-one
+PASS  choices-starfinder-soldier-change-fighting-style
+PASS  choices-starfinder-technomancer-type-a-science-field
+PASS  sheet-biography-stored-aldric
+PASS  sheet-notes-stored-aldric
+PASS  sheet-notes-markdown-heading-and-list
+PASS  sheet-gear-container-nest
+PASS  sheet-gear-container-tables
+PASS  sheet-gear-container-table-discard
+PASS  sheet-gear-discard-filled-container-asks-empty-first
+PASS  sheet-market-create-item-carried
+PASS  sheet-spells-level-sections-and-components
+PASS  sheet-spells-spellbook-add-and-copy
+FAIL  sheet-spells-items-section-worn-helm  -- marker not found on screen: 'Helm of Teleportation: Teleport'
+PASS  sheet-spells-psion-powers-and-power-level-heading
+PASS  sheet-override-tag-spell
+PASS  sheet-override-tag-spell-non-caster
+PASS  sheet-abilities-repeatable-pick-taken-twice-reads-x2
+PASS  sheet-abilities-repeatable-pick-removed-one-copy-at-a-time
+PASS  sheet-rest-text-biography
+PASS  sheet-print-save-pdf
+PASS  sheet-print-sections-spellbook-only
+PASS  sheet-weapons-rifle-attacks-and-range-bands
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+37/38 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 38 rows)
+===== stc45-e7.1-smoke3.log
+run_tests.sh: running here (no guest configured)
+FAIL  sheet-spells-items-section-worn-helm  -- marker not found on screen: 'Helm of Teleportation: Teleport'
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+===== stc45-e7.1-smoke5.log
+run_tests.sh: running here (no guest configured)
+FAIL  sheet-spells-items-section-worn-helm  -- marker not found on screen: 'Helm of Teleportation: Teleport'
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+===== stc45-e7.1-smoke4.log
+run_tests.sh: running here (no guest configured)
+FAIL  sheet-spells-items-section-worn-helm  -- marker not found on screen: 'Helm of Teleportation: Teleport'
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+===== stc45-e7.1-smoke6.log
+run_tests.sh: running here (no guest configured)
+FAIL  sheet-spells-items-section-worn-helm  -- marker not found on screen: 'Helm of Teleportation: Teleport'
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+0/1 green, 1 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+App data root kept: the app is still running on it (--keep): /tmp/codex-ui-smoke-stc45-e71-BaqQL1
+===== stc45-e7.1-smoke7.log
+run_tests.sh: running here (no guest configured)
+PASS  sheet-spells-items-section-worn-helm
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+1/1 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 1 rows)
+===== stc45-e7.1-smoke-final.log
+run_tests.sh: running here (no guest configured)
+PASS  spell-catalog-open-and-search
+PASS  spell-catalog-chip-filter-and-back
+PASS  sheet-tab-spells
+PASS  sheet-action-add-spell
+PASS  sheet-add-spell-level-and-school-filters
+PASS  dm-toolkit-create-record
+PASS  dm-toolkit-edit-record
+PASS  campaign-edit
+PASS  campaign-party-resources-edit
+PASS  campaign-adventure-log-plus
+PASS  campaign-map-pin
+PASS  campaign-wiki-page-and-backlink
+PASS  campaign-wiki-search
+PASS  campaign-wiki-page-type-save-reopen
+PASS  open-starfinder-sheet
+PASS  sheet-abilities-starfinder-class-features-pick-one
+PASS  choices-starfinder-soldier-change-fighting-style
+PASS  choices-starfinder-technomancer-type-a-science-field
+PASS  sheet-biography-stored-aldric
+PASS  sheet-notes-stored-aldric
+PASS  sheet-notes-markdown-heading-and-list
+PASS  sheet-gear-container-nest
+PASS  sheet-gear-container-tables
+PASS  sheet-gear-container-table-discard
+PASS  sheet-gear-discard-filled-container-asks-empty-first
+PASS  sheet-market-create-item-carried
+PASS  sheet-spells-level-sections-and-components
+PASS  sheet-spells-spellbook-add-and-copy
+PASS  sheet-spells-items-section-worn-helm
+PASS  sheet-spells-psion-powers-and-power-level-heading
+PASS  sheet-override-tag-spell
+PASS  sheet-override-tag-spell-non-caster
+PASS  sheet-abilities-repeatable-pick-taken-twice-reads-x2
+FAIL  sheet-abilities-repeatable-pick-removed-one-copy-at-a-time  -- marker not found on screen: 'No misc selected.'
+PASS  sheet-rest-text-biography
+FAIL  sheet-print-save-pdf  -- marker not found on screen: 'Saved /tmp/codex-ui-smoke-print-aldric.pdf ('
+FAIL  sheet-print-sections-spellbook-only  -- marker not found on screen: 'Saved /tmp/codex-ui-smoke-print-elowen-spellbook.pdf ('
+PASS  sheet-weapons-rifle-attacks-and-range-bands
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+35/38 green, 3 red, 0 blocked, 0 manual, 0 not-run (M = 38 rows)
+===== stc45-e7.1-smoke-final-rerun.log
+run_tests.sh: running here (no guest configured)
+PASS  sheet-abilities-repeatable-pick-taken-twice-reads-x2
+PASS  sheet-abilities-repeatable-pick-removed-one-copy-at-a-time
+PASS  sheet-print-save-pdf
+PASS  sheet-print-sections-spellbook-only
+Real store after:  15379 entries, sha256 ddfc4461e3f278447373d61e1eff268905da65d3894566b68ab1bc2cbdf9b8bf -- UNTOUCHED (count and sha256 equal)
+4/4 green, 0 red, 0 blocked, 0 manual, 0 not-run (M = 4 rows)

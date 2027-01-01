@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Hatred's Weal ~ Touch of the Reaper",
+    "name": "Hatred's Weal / Touch of the Reaper",
+    "description": "(6 CP). You may expend a Channeling attempt to drain two levels with a touch attack. These take 12 hours each to return and never result in permanent level loss.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Hatred's Weal ~ Touch of the Reaper"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Channel_Path_2d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.Channeling.ChannelingOutput.HatredsWeal"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Channeling ~ Negative,Hatred's Weal ~ Call Inner Demons"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). You may expend a Channeling attempt to drain two levels with a touch attack. These take 12 hours each to return and never result in permanent level loss."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.69"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 106,
+    "record_key": "Hatred's Weal ~ Touch of the Reaper"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

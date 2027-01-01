@@ -541,6 +541,16 @@
       "condition": null
     },
     {
+      "id": "core:ability:skill_expertise",
+      "kind": "ability",
+      "label": "Skill Expertise",
+      "form": "words",
+      "value": "",
+      "also": [],
+      "prose": "",
+      "condition": null
+    },
+    {
       "id": "core:ability:envoy_class_feature_skill_expertise",
       "kind": "ability",
       "label": "Skill Expertise (skill expertise picks)",

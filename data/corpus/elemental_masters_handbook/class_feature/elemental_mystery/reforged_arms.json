@@ -1,0 +1,74 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Elemental Mystery ~ Reforged Arms",
+    "name": "Reforged Arms",
+    "class": "Oracle",
+    "description": "The forge's fire turns earthen ore into useful metal, and you can hone weapons in the same way. As a standard action, you can touch a metal or stone weapon and transform it into a masterwork equivalent if it is not already a masterwork or magical weapon. You can also have the weapon act as if it were made of alchemical silver or cold iron (your choice when you activate this ability) for the purpose of bypassing damage reduction.|PRECLASS:1,Oracle=3 The weapon gains a cumulative +1 enhancement bonus, though this bonus does not stack with any enhancement bonus the weapon already has.|ReforgedArmsBonus|PRECLASS:1,Oracle=7 You can have the weapon act as if it were made of adamantine rather than of alchemical silver or cold iron.|PRECLASS:1,Oracle=11 This effect lasts for 1 minute per oracle level, and you can use this ability a number of times per day equal to 3 + your Charisma modifier.|OracleLVL|3+CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elemental Mystery ~ Reforged Arms"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.ElementalRevelation.Supernatural"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ReforgedArmsBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The forge's fire turns earthen ore into useful metal, and you can hone weapons in the same way. As a standard action, you can touch a metal or stone weapon and transform it into a masterwork equivalent if it is not already a masterwork or magical weapon."
+      },
+      {
+        "key": "DESC",
+        "value": "You can also have the weapon act as if it were made of alchemical silver or cold iron (your choice when you activate this ability) for the purpose of bypassing damage reduction.|PRECLASS:1,Oracle=3"
+      },
+      {
+        "key": "DESC",
+        "value": "The weapon gains a cumulative +1 enhancement bonus, though this bonus does not stack with any enhancement bonus the weapon already has.|ReforgedArmsBonus|PRECLASS:1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "You can have the weapon act as if it were made of adamantine rather than of alchemical silver or cold iron.|PRECLASS:1,Oracle=11"
+      },
+      {
+        "key": "DESC",
+        "value": "This effect lasts for 1 minute per oracle level, and you can use this ability a number of times per day equal to 3 + your Charisma modifier.|OracleLVL|3+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ReforgedArmsBonus|1+(OracleLVL>=15)+(OracleLVL>=19)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/elemental_masters_handbook/emh_abilities_class.lst",
+    "sha256": "ba9afb047cece05f5a5c4e31b6173fdd3593f563fd2f5d315fccde12f8a99b05",
+    "line": 179,
+    "record_key": "Elemental Mystery ~ Reforged Arms"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "ambiguous:prose_ability_scaling",
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

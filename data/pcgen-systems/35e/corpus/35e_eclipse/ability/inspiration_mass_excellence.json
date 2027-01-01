@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Inspiration ~ Mass Excellence",
+    "name": "Inspiration / Mass Excellence",
+    "description": "Grants up to %1 [artist's level/2 + Cha Mod] targets two +4 morale bonuses which can be applied to an attribute, to all their saves, to their armor class, to their attacks, or to the damage they inflict in melee combat.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Inspiration ~ Mass Excellence"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Mystic Artist_1f"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Inspiration Skill 18 ~ Mass Excellence"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "MysticArtistOutput.MysticArtistSkill.Inspiration"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "InspirationSkillLvl,4"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MysticArtistSkillTotal,18"
+      },
+      {
+        "key": "DEFINE",
+        "value": "MassExcellenceTargets|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Grants up to %1 [artist's level/2 + Cha Mod] targets two +4 morale bonuses which can be applied to an attribute, to all their saves, to their armor class, to their attacks, or to the damage they inflict in melee combat.|MassExcellenceTargets"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|MassExcellenceTargets|CHA+floor((var(\"EclipseHD\")/2)+(0.500001))"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|InspirationSkillLvl|1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.86"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 341,
+    "record_key": "Inspiration ~ Mass Excellence"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,57 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Flame Mystery ~ Fire Storm",
+    "name": "Fire Storm",
+    "class": "Inquisitor",
+    "description": "As a standard action, you can cause fire to erupt around you. You can create %1 10-foot cubes of fire. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in these flames takes %1d6 points of fire damage, with a Reflex save resulting in half damage. This fire lasts for %2 rounds. You can use this ability once per day.|InquisitorLVL|CHA",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Flame Mystery ~ Fire Storm"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterFlameRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Inquisitor=11"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, you can cause fire to erupt around you. You can create %1 10-foot cubes of fire. These cubes can be arranged in any pattern you desire, but each cube must be adjacent to another and one must be adjacent to you. Any creature caught in these flames takes %1d6 points of fire damage, with a Reflex save resulting in half damage. This fire lasts for %2 rounds. You can use this ability once per day.|InquisitorLVL|CHA"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 442,
+    "record_key": "Ravener Hunter ~ Flame Mystery ~ Fire Storm"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:03:18Z",
+  "data": {
+    "key": "Robot (Armature/Fine)",
+    "name": "Robot (Armature/Fine)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "FACT",
+        "value": "BaseSize|F"
+      },
+      {
+        "key": "SIZE",
+        "value": "F"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,0,Fly,0,Swim,0"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|-9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RobotPurchaseDC|4"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Robot:1"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Construct"
+      },
+      {
+        "key": "TYPE",
+        "value": "Construct.Robot"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Robot|Fine Robot|Mindless Robot"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_robots/futurerobots_races.lst",
+    "sha256": "0d95b5687e308c408d2c53d8743ab29671c27311fedebc86f889e5899268e55f",
+    "line": 24,
+    "record_key": "Robot (Armature/Fine)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

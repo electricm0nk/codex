@@ -1,0 +1,65 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-16T00:51:41Z",
+  "data": {
+    "key": "Ravener Hunter ~ Lunar Mystery ~ Gift of Claw and Horn",
+    "name": "Gift of Claw and Horn",
+    "class": "Inquisitor",
+    "description": "As a swift action, you gain a natural weapon. The natural weapon lasts for %1 round(s). You must choose a bite, claw, or gore attack. These attacks deal the normal damage for a creature of your size.|MAX(1,InquisitorLVL/2) Your natural weapon has a +%1 enhancement bonus.|MIN(4,(InquisitorLVL/5))|PRECLASS:1,Inquisitor=5 You gain two such natural weapons at a time.|PRECLASS:1,Inquisitor=11 You can use this ability %1 times per day.|CHA+3",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Ravener Hunter ~ Lunar Mystery ~ Gift of Claw and Horn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Inquisitor Class Feature.RavenerHunterRevelation.RavenerHunterLunarRevelation.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a swift action, you gain a natural weapon. The natural weapon lasts for %1 round(s). You must choose a bite, claw, or gore attack. These attacks deal the normal damage for a creature of your size.|MAX(1,InquisitorLVL/2)"
+      },
+      {
+        "key": "DESC",
+        "value": " Your natural weapon has a +%1 enhancement bonus.|MIN(4,(InquisitorLVL/5))|PRECLASS:1,Inquisitor=5"
+      },
+      {
+        "key": "DESC",
+        "value": " You gain two such natural weapons at a time.|PRECLASS:1,Inquisitor=11"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability %1 times per day.|CHA+3"
+      },
+      {
+        "key": "TYPE",
+        "value": "PFSLegal"
+      },
+      {
+        "key": "PRETYPE",
+        "value": "1,PFSLegal"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+    "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+    "line": 489,
+    "record_key": "Ravener Hunter ~ Lunar Mystery ~ Gift of Claw and Horn"
+  },
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:prose_formula_segment",
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

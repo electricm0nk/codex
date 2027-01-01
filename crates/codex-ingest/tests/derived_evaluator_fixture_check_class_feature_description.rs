@@ -1,7 +1,7 @@
 //! The `class_feature_description_entries` half of the `derived` wiring class's
 //! evaluator-vs-fixture check (SD-31 wave 26, `OPERATOR-RULINGS-2026-08-21.md` §20) --
-//! the sibling of `tests/derived_evaluator_fixture_check_class_feature.rs` (structural
-//! level-scaling shape) and `tests/derived_evaluator_fixture_check_companion_save_dc.rs`
+//! the sibling of `tests/corpus_catalogs/derived_evaluator_fixture_check_class_feature.rs` (structural
+//! level-scaling shape) and `tests/corpus_catalogs/derived_evaluator_fixture_check_companion_save_dc.rs`
 //! (a DESC-argument formula resolved to concrete numbers), over `derived-evaluator-
 //! fixtures.json`'s `class_feature_description_entries` array.
 //!

@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Brew Potion",
+    "name": "Brew Potion",
+    "description": "The character can create a potion of any spell of 3rd level or lower that the character knows and that targets a creature or creatures.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "ItemCreation.Wizard"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,SPELLCASTER.Arcane=3,SPELLCASTER.Divine=3"
+      },
+      {
+        "key": "DEFINE",
+        "value": "BrewLevel|0"
+      },
+      {
+        "key": "DESC",
+        "value": "The character can create a potion of any spell of 3rd level or lower that the character knows and that targets a creature or creatures."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BrewLevel|3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdfeats"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_feats.lst",
+    "sha256": "236fed6fb90a6176d850bbb0463a0915ef6fa1ff77b9afe28a25d6647990cb49",
+    "line": 12,
+    "record_key": "Brew Potion"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

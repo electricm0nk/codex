@@ -317,7 +317,7 @@ pub(super) fn ground_or_block_slayer_class_features(
              base-attack-bonus/base-save chassis pillar, its class-skill list, Sneak Attack dice, \
              Trap Sense, Trapfinding, Track, Studied Target's bonus and count, the talent count \
              with its canonical Foil Scrutiny pick, -- task #91 -- Stalker, Swift Tracker, \
-             Slayer's Advance, Quarry, Improved Quarry and Master Slayer, and -- SD31-E4-F1-001, \
+ Slayer's Advance, Quarry, Improved Quarry and Master Slayer, and -- \
              the class's last previously-unwired slot -- Weapon and Armor Proficiency, now \
              wired through the real `archetype_claiming_slot_entry` supersession primitive \
              against the 3 Slayer archetypes (Bounty Hunter, Deliverer, Stygian Slayer) this \

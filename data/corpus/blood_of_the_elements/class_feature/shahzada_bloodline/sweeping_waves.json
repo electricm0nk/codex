@@ -1,0 +1,89 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Shahzada Bloodline ~ Sweeping Waves",
+    "name": "Sweeping Waves",
+    "class": "Sorcerer",
+    "description": "You can summon a wave of water from within, which pours from your mouth and violently sweeps creatures away from you on all sides. Creatures within 5 feet of you must succeed at a Reflex save (the DC is %1) or take a number of points of damage equal to 1d6 + %2. Additionally, the waves of water bull rush each affected creature, using %3 as the CMB of the bull rush. A successful save halves the damage and negates the bull rush. This bloodline power replaces elemental movement.|Sorcerer_ShahzadaSweepingWaves_DC|Sorcerer_ShahzadaSweepingWaves_DamageBonus|Sorcerer_ShahzadaSweepingWaves_CMDBullRush",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Shahzada Bloodline ~ Sweeping Waves"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Sorcerer Class Feature.Shahzada Bloodline ~ Power LVL 015.Sorcerer Bloodline Power.SpecialAttack.Special Attack.Supernatural"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Wildblooded ~ Shahzada"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "Sorcerer_Marid_BloodlineProgressionLVL,15"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_Marid_BloodlinePower15LVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ShahzadaSweepingWaves_DC|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ShahzadaSweepingWaves_DamageBonus|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "Sorcerer_ShahzadaSweepingWaves_CMDBullRush|0"
+      },
+      {
+        "key": "DESC",
+        "value": "You can summon a wave of water from within, which pours from your mouth and violently sweeps creatures away from you on all sides. Creatures within 5 feet of you must succeed at a Reflex save (the DC is %1) or take a number of points of damage equal to 1d6 + %2. Additionally, the waves of water bull rush each affected creature, using %3 as the CMB of the bull rush. A successful save halves the damage and negates the bull rush. This bloodline power replaces elemental movement.|Sorcerer_ShahzadaSweepingWaves_DC|Sorcerer_ShahzadaSweepingWaves_DamageBonus|Sorcerer_ShahzadaSweepingWaves_CMDBullRush"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ShahzadaSweepingWaves_DC|10+(Sorcerer_Marid_BloodlinePower15LVL/2)+CHA"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ShahzadaSweepingWaves_DamageBonus|Sorcerer_Marid_BloodlinePower15LVL/2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|Sorcerer_ShahzadaSweepingWaves_CMDBullRush|CMB_BullRush-BAB-STR+max(Sorcerer_Marid_BloodlinePower15LVL,BloodlineCasterLVL)+CHA"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|MaridBloodlinePowers"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/blood_of_the_elements/bote_abilities_class.lst",
+    "sha256": "f0d2fe196e1c8e42ad1b593d24449078995501195f0311654082893f218b7069",
+    "line": 27,
+    "record_key": "Shahzada Bloodline ~ Sweeping Waves"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard",
+    "derived:bonus"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

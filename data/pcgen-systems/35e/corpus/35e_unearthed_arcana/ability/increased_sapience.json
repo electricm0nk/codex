@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:32Z",
+  "data": {
+    "key": "Item Familiar Special Ability ~ Increased Sapience",
+    "name": "Increased Sapience",
+    "description": "An item familiar empowered with this special ability gains +4 to any single ability score and +2 to its other two scores. The item can now communicate telepathically in a recognizable language with the master out to 120 feet and can speak audibly in Common. It can speak, read, and understand one additional language per point of Intelligence bonus. A character may select this special ability multiple times, each time improving all three of the item's ability scores and increasing the number of languages it can speak, read, and understand.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Item Familiar Special Ability ~ Increased Sapience"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Item Familiar Special Ability.SpecialQuality"
+      },
+      {
+        "key": "DESC",
+        "value": "An item familiar empowered with this special ability gains +4 to any single ability score and +2 to its other two scores. The item can now communicate telepathically in a recognizable language with the master out to 120 feet and can speak audibly in Common. It can speak, read, and understand one additional language per point of Intelligence bonus. A character may select this special ability multiple times, each time improving all three of the item's ability scores and increasing the number of languages it can speak, read, and understand."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.172"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities.lst",
+    "sha256": "1bc02a89fbfa8806d9bdd110914cd369f00521a34e8f40efb6a1f2305fdab340",
+    "line": 332,
+    "record_key": "Item Familiar Special Ability ~ Increased Sapience"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

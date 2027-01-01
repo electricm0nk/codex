@@ -1,0 +1,68 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "Equipmods",
+    "cost_gp": null,
+    "description": "Grants +5 competence bonus",
+    "key": "IOUN_KNW",
+    "name": "IOUN_KNW",
+    "raw_bonus_chains": [
+      {
+        "qualifiers": [
+          "SKILL",
+          "%CHOICE",
+          "5",
+          "TYPE=Competence"
+        ]
+      }
+    ],
+    "raw_tokens": [
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      },
+      {
+        "key": "KEY",
+        "value": "Special Ability ~ Ioun Knowledge Bonus"
+      },
+      {
+        "key": "NAMEOPT",
+        "value": "NONAME"
+      },
+      {
+        "key": "TYPE",
+        "value": "IounKnow"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "QUALIFY"
+      },
+      {
+        "key": "SPROP",
+        "value": "Grants +5 competence bonus in %CHOICE"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "SKILL|TYPE=Knowledge|TITLE=Enhanced Knowledge Skill"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 58,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equipmods.lst",
+    "record_key": "IOUN_KNW",
+    "sha256": "f6ab7f19ae00f1c3fcc6ed2ec5e640b8ad03cb8589b5b451111b0609be62f148"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ]
+}

@@ -1,0 +1,137 @@
+[
+  {
+    "key": "Red Tongue ~ Duplicitous Rhetoric",
+    "class": "Skald",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 769
+    }
+  },
+  {
+    "key": "Red Tongue ~ Great Orator",
+    "class": "Skald",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 769
+    }
+  },
+  {
+    "key": "Red Tongue ~ Rile",
+    "class": "Skald",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 769
+    }
+  },
+  {
+    "key": "Red Tongue ~ Rogue Talents",
+    "class": "Skald",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 769
+    }
+  },
+  {
+    "key": "Red Tongue ~ Seed of Discord",
+    "class": "Skald",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 769
+    }
+  },
+  {
+    "key": "Skald Versatile Performance ~ Oratory",
+    "class": "Skald",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": false,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 771
+    }
+  },
+  {
+    "key": "War Painter ~ Arcane Flourish",
+    "class": "Skald",
+    "level": 7,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 781
+    }
+  },
+  {
+    "key": "War Painter ~ Furious Paint",
+    "class": "Skald",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 781
+    }
+  },
+  {
+    "key": "War Painter ~ Thousand Totems",
+    "class": "Skald",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/blood_of_the_beast/botb_abilities_class.lst",
+      "sha256": "d2d24209b4a19a9f3fa7171cd3f015de0fe07c16a9dfeb9ebfa9a54b44707cc6",
+      "line": 781
+    }
+  }
+]

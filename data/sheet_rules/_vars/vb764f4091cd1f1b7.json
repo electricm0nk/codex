@@ -1,0 +1,1 @@
+{"var":"vb764f4091cd1f1b7","label":"Dragon Herald Patron Cold","declared_by":[],"contributions":[{"rule_id":"kobolds_of_golarion:class_feature:dragon_herald_patron_silver","expr":{"Const":1},"when":"Always"},{"rule_id":"kobolds_of_golarion:class_feature:dragon_herald_patron_white","expr":{"Const":1},"when":"Always"}],"provenance":{}}

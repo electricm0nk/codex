@@ -1,0 +1,176 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:42:35Z",
+  "data": {
+    "key": "Half Celestial",
+    "name": "Half Celestial",
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Half-Celestial"
+      },
+      {
+        "key": "DR",
+        "value": "5/Magic"
+      },
+      {
+        "key": "LEVELADJUSTMENT",
+        "value": "4"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "MonstersG-H"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HalfCelestialSR|0"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "LG,LN,NG,TN,CG,CN"
+      },
+      {
+        "key": "!PRERACE",
+        "value": "1,RACETYPE=Undead,RACETYPE=Construct"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,INT=4"
+      },
+      {
+        "key": "!PRETEMPLATE",
+        "value": "1,Incorporeal"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|1|TYPE=NaturalArmor.STACK"
+      },
+      {
+        "key": "BONUS",
+        "value": "DR|Magic|5|PRELEVEL:MIN=12"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=6"
+      },
+      {
+        "key": "BONUS",
+        "value": "MISC|CR|1|PRELEVEL:MIN=11"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR,CON,WIS,CHA|4"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX,INT|2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AcidResistanceBonus,ColdResistanceBonus,ElectricityResistanceBonus|10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HalfCelestialSR|min(TL+10,35)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvil|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|SmiteEvilDamage|min(TL,20)"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|DarkvisionRange|60|TYPE=Base"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Daylight|Half Celestial Poison Resistance|Immunity To Disease|Natural Magic Weapons|Resistance To Acid|Resistance To Cold|Resistance To Electricity|Smite Evil|Wings"
+      },
+      {
+        "key": "MOVECLONE",
+        "value": "Walk,Fly,*2"
+      },
+      {
+        "key": "SR",
+        "value": "HalfCelestialSR"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Holy Word,17+CHA|PRELEVEL:MIN=11|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Hallow,15+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Charm Monster (Mass),18+CHA|PRELEVEL:MIN=15|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Summon Monster IX,14+CHA|PRELEVEL:MIN=17|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Resurrection,17+CHA|PRELEVEL:MIN=19|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Aid,12+CHA|Detect Evil,11+CHA|PRELEVEL:MIN=3|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Cure Serious Wounds,13+CHA|Neutralize Poison,13+CHA|PRELEVEL:MIN=5|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Holy Smite,14+CHA|Remove Disease,13+CHA|PRELEVEL:MIN=7|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Dispel Evil,14+CHA|PRELEVEL:MIN=9|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=TL|Bless,11+CHA|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Holy Aura,18+CHA|PRELEVEL:MIN=13|PRESTAT:1,INT=8,WIS=8"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=3|CASTERLEVEL=TL|Protection from Evil,11+CHA|PRESTAT:1,INT=8,WIS=8"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_templates.lst",
+    "sha256": "cc1c98691a7c4b7823d274f1d39bedfb9cf1a330be543c02c8d0c4a9d1269f1a",
+    "line": 683,
+    "record_key": "Half Celestial"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

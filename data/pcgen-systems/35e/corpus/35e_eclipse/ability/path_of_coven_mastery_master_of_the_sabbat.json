@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Coven Mastery ~ Master of the Sabbat",
+    "name": "Path of Coven Mastery / Master of the Sabbat",
+    "description": "A few Witches are capable of mighty effects. This technique allows one to build up a basic Witchcraft ability over up to 28 days. The Witch uses the powers, but delays the effect, which becomes cumulative based on the Power spent. The target must be reasonably accessible the entire time. At its upper limit, the user can bring down castle walls or stone bridges with Hand of the Shadows, or use Elfshot to lay a massive and terrifying curse. Master of the Sabbat has great potential, but the Witch must hang around the target for days on end. This often raises suspicions.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Coven Mastery ~ Master of the Sabbat"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4d"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "A few Witches are capable of mighty effects. This technique allows one to build up a basic Witchcraft ability over up to 28 days. The Witch uses the powers, but delays the effect, which becomes cumulative based on the Power spent. The target must be reasonably accessible the entire time. At its upper limit, the user can bring down castle walls or stone bridges with Hand of the Shadows, or use Elfshot to lay a massive and terrifying curse. Master of the Sabbat has great potential, but the Witch must hang around the target for days on end. This often raises suspicions."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.115"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 655,
+    "record_key": "The Path of Coven Mastery ~ Master of the Sabbat"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

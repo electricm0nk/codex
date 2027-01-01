@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-14T11:56:35Z",
+  "data": {
+    "key": "Technomancer ~ Recycle Technology",
+    "name": "Recycle Technology",
+    "class": "Technomancer",
+    "description": "At 4th level, a technomancer can dismantle existing technological items and construct new ones from the parts, though such creations are prone to malfunctioning. He trades in each item for an amount of crafting potential based on a fraction ofits crafting cost (not price), as described below. He can use tllls potential and his technological crafting feats to make a new item. For example, a technomancer could use a broken laser pistol in place of 500 gp for crafting technological items (10%% of the laser pistol's crafting cost of 5,000 gp ). He then follows the normal rules for crafting a technological item (see page 16), except that he must pay at least 50%% of tlie crafting cost using recycled technology. Ifhe pays 100%% of tlie cost in tliis fashion, he crafts tlie item at double the normal speed. In tlie process of cannibalizing the old items, the new items are destroyed and any excess gold value is lost. The item he creates is considered timeworn technology, even if new items were broken down to build it. Recycle technology cannot be used to build constructs, cybertech, pharmaceuticals, or technology tliat uses nanites.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Technomancer ~ Recycle Technology"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Technomancer Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 4th level, a technomancer can dismantle existing technological items and construct new ones from the parts, though such creations are prone to malfunctioning. He trades in each item for an amount of crafting potential based on a fraction ofits crafting cost (not price), as described below. He can use tllls potential and his technological crafting feats to make a new item. For example, a technomancer could use a broken laser pistol in place of 500 gp for crafting technological items (10%% of the laser pistol's crafting cost of 5,000 gp ). He then follows the normal rules for crafting a technological item (see page 16), except that he must pay at least 50%% of tlie crafting cost using recycled technology. Ifhe pays 100%% of tlie cost in tliis fashion, he crafts tlie item at double the normal speed. In tlie process of cannibalizing the old items, the new items are destroyed and any excess gold value is lost. The item he creates is considered timeworn technology, even if new items were broken down to build it. Recycle technology cannot be used to build constructs, cybertech, pharmaceuticals, or technology tliat uses nanites."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.15"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/campaign_setting/technology_guide/tg_abilities_class.lst",
+    "sha256": "414daeeeee839581a275cc8a1a3a68e0f2230dfc3a7bcc1273bba1f97ba844a2",
+    "line": 74,
+    "record_key": "Technomancer ~ Recycle Technology"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

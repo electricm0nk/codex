@@ -41,4 +41,9 @@ data/rules_tables/apg/witch_spell_list/WITCH_SPELL_LIST.json	Nex	1	false-positiv
 data/rules_tables/crb/bard_spell_list/BARD_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision, as the .rs row
 data/rules_tables/crb/sorcerer_spell_list/SORCERER_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision, as the .rs row
 data/rules_tables/crb/wizard_spell_list/WIZARD_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision, as the .rs row
+data/rules_tables/occult_adventures/medium_spell_list/MEDIUM_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision (the Discern Next of Kin row of the class list)
+data/rules_tables/occult_adventures/mesmerist_spell_list/MESMERIST_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision (the Discern Next of Kin row of the class list)
+data/rules_tables/occult_adventures/psychic_spell_list/PSYCHIC_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision (the Discern Next of Kin row of the class list)
+data/rules_tables/occult_adventures/psychic_detective_spell_list/PSYCHIC_DETECTIVE_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision (the Discern Next of Kin row of the class list)
+data/rules_tables/occult_adventures/spiritualist_spell_list/SPIRITUALIST_SPELL_LIST.json	Nex	1	false-positive	"Next of Kin" substring collision (the Discern Next of Kin row of the class list)
 data/rules_tables/ultimate_magic/equipment_tables/GENERAL_TABLE.json	Geb	2	false-positive	"Geb" inside the unrelated proper noun "Gebr" (key and name fields), as the .rs row

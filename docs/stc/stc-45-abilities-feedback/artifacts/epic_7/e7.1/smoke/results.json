@@ -1,0 +1,570 @@
+[
+  {
+    "id": "spell-catalog-open-and-search",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/spell-catalog-open-and-search.png",
+    "rendered_excerpt": "☰ Menu\nSpell Catalog\nBack\nEvery real corpus record the engine knows about — 2884 spells across the Core Rulebook, Advanced Player's Guide, Advanced Class Guide, Advanced Race Guide, Ultimate Intrigue, Ultimate Magic, Occult Adventures, Ultimate Combat, Inner Sea Gods and Ultimate Wilderness. Not what any one character has selected. 32 carry no school in the corpus and appear only under “All”. Leve",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "spell-catalog-chip-filter-and-back",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/spell-catalog-chip-filter-and-back.png",
+    "rendered_excerpt": "☰ Menu\n\nP1\nPathfinder 1e\nFantasy d20\n\nSA\nSolarus Arcanum\nComing soon\n\nTM\nTraveller MGT 2e\nComing soon\n\nCR\nCyberpunk Red\nNeon dystopia\n\nS1\nStarfinder 1e\nSci-fi fantasy\n\nWOD\nWorld of Darkness\nComing soon\n\nNEW CHARACTER\n\nLOAD CHARACTER\n\nCAMPAIGN MANAGER\n\nDM TOOLKIT\nBrowse Equipment Catalog\nBrowse Spell Catalog\nBrowse Class Progression\nBrowse Race Traits\nBrowse Monster Catalog\nBrowse Companion Catalog",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-tab-spells",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-tab-spells.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "a276a8ed-46e8-4b33-b570-df64c81fd49e"
+      ],
+      "deleted": [
+        "a276a8ed-46e8-4b33-b570-df64c81fd49e"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-action-add-spell",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-action-add-spell.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "240766e0-d627-4267-a095-4d91b5512fd3"
+      ],
+      "deleted": [
+        "240766e0-d627-4267-a095-4d91b5512fd3"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-add-spell-level-and-school-filters",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-add-spell-level-and-school-filters.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSmoke Test PC — Wizard 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nElf\nCLASS\nWizard 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nLow-light vision\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "1f50affc-a4cb-4eab-b18e-efa9de412ec6"
+      ],
+      "deleted": [
+        "1f50affc-a4cb-4eab-b18e-efa9de412ec6"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "dm-toolkit-create-record",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/dm-toolkit-create-record.png",
+    "rendered_excerpt": "☰ Menu\nDMCAMPAIGN CONSOLE\nWorld\nTimeline\nPlaces\nPeople\nClues\nScenes\nRules\nDM Campaign\nExport GM copy\nExport player handout\nEncounter builder\nBack\nWORLD\n1 WORLD NOTES\n+ New world note\n\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record\nWORLD NOTE\nGM ONLY\nEdit\nDelete\nSmoke Test World Record\nLINKS\n\nNo links yet.\n\nCreate another record to link to.",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "dm-toolkit-edit-record",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/dm-toolkit-edit-record.png",
+    "rendered_excerpt": "☰ Menu\nDMCAMPAIGN CONSOLE\nWorld\nTimeline\nPlaces\nPeople\nClues\nScenes\nRules\nDM Campaign\nExport GM copy\nExport player handout\nEncounter builder\nBack\nWORLD\n2 WORLD NOTES\n+ New world note\n\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record Edited\n\nWORLD NOTE\nGM ONLY\nSmoke Test World Record\nWORLD NOTE\nGM ONLY\nEdit\nDelete\nSmoke Test World Record Edited\nLINKS\n\nNo links yet.\n\n\n\nAdd link",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-edit",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-edit.png",
+    "rendered_excerpt": "☰ Menu\nEdit campaign\nHelp\nBack\n/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/Edit Campaign\nMove campaign folder…\nCampaign name\n\nCampaign rule set\n\nCampaign description\n\n\n\nBlock type\n\n\n\nEdited by the smoke run\n\nCampaign members (1)\n×\n+ Add member\nSave\n",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-party-resources-edit",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-party-resources-edit.png",
+    "rendered_excerpt": "☰ Menu\n✕\nResources Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSaved\n\n\n\nParagraph\n\n\n\n\n\nParty Resources\n\nWhat the party holds in common. Edit this file freely; Codex never moves anything from it to a character.\n\n\t\t\t\t\t\n\nItem\nQty\nValue (gp)\n",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-adventure-log-plus",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-adventure-log-plus.png",
+    "rendered_excerpt": "☰ Menu\n✕\nLog Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\n+\nSession\tIn-game date\tAuthor\tTitle\n2026-12-06\t\tSmoke DM\tThe Sunken Road\n\n\n\nBlock type\n\n\n\n\n\n\n\nThe files in /tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/Log Campaign. Open the folder in",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-map-pin",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-map-pin.png",
+    "rendered_excerpt": "☰ Menu\n✕\nMap Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nAdd map…\n128x128@2x1 pin\n1\nIronforge → [[Ironforge]] Open Delete\n\n\n\nBlock type\n\n\n\n\n\n\n\nThe files in /tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/Map Campaign. Open the folder in Obsidia",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-page-and-backlink",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-wiki-page-and-backlink.png",
+    "rendered_excerpt": "☰ Menu\n✕\nWiki Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (0)\n▸ Factions/ (0)\n▸ Items/ (0)\n▸ NPCs/ (0)\n▸ Places/ (1)\nHarbor District\nWiki/Places/Harbor District.md\n\n\n\n\nBlock type\n\n\n\n\n\nHarbor Di",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-search",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-wiki-search.png",
+    "rendered_excerpt": "☰ Menu\n✕\nSearch Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\nMoonwell ShrineWiki/Moonwell Shrine.md — title\n--- title: \"Moonwell Shrine\" type: \"Wiki\" tags: [] --- # Moonwell Shrine\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (1)\nMoonwell ",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "campaign-wiki-page-type-save-reopen",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/campaign-wiki-page-type-save-reopen.png",
+    "rendered_excerpt": "☰ Menu\n✕\nTyping Campaign — Pathfinder 1e\nHelp\nCHARACTERS (0)\n\nNo characters yet. A character joins from its sheet's Campaign dialog, which copies it into this folder's Characters/.\n\nParty Resources\nAdventure Log\nMaps\nWiki\nSearch\n+ Page\n+ Folder\nRename\nDelete\n▸ Wiki/ (1)\nLantern Quay\n▸ Factions/ (0)\n▸ Items/ (0)\n▸ NPCs/ (0)\n▸ Places/ (0)\nWiki/Lantern Quay.md\n\n\n\n\nBlock type\n\n\n\n\n\nLantern Quay\n\nThe fe",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "open-starfinder-sheet",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/open-starfinder-sheet.png",
+    "rendered_excerpt": "☰ Menu\nSF Smoke Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nCLASS\n\nSoldier\t1\nABILITY SCORES\n\nScore\tModifier\nStrength\t16\t+3\nDexterity\t14\t+2\nConstitution\t12\t+1\nIntelligence\t11\t+0\nWisdom\t10\t+0\nCharisma\t10\t+0\nSTAMINA, HIT POINTS AND RESOLVE\n\nStamina Points\t8\nHit Points\t11\nResolve Points\t4\nARMOR CLASS\n\nEnergy Armor Class (EAC)\t12\nKinetic Armor Class (KAC",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "a33b9cb4-0c93-447a-9229-9bba6ca010f1"
+      ],
+      "deleted": [
+        "a33b9cb4-0c93-447a-9229-9bba6ca010f1"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-abilities-starfinder-class-features-pick-one",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-abilities-starfinder-class-features-pick-one.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nClass Features\n2 racial stat bonus: 1 of 1 spent, 0 remainingGear boost: 0 of 1 spent, 1 remainingHuman variant ability: 1 of 1 spent, 0 remainingPrimary fighting style: 0 of 1 spent, 1 remainingSoldier archetype: 1 of 1 spent, 0 remaining\n\nAVAILABLE\n\n\n Qualified\n\nBlitz\nprimary_fighting_styl",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "ceb41c83-e56b-4176-ba16-91938fa8e7a2"
+      ],
+      "deleted": [
+        "ceb41c83-e56b-4176-ba16-91938fa8e7a2"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "choices-starfinder-soldier-change-fighting-style",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/choices-starfinder-soldier-change-fighting-style.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Soldier\nStarfinder · Human\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nSaved feats, spells and gear: Energy Armor Class (EAC) 16 · Kinetic Armor Class (KAC) 19 · Credits remaining 2045 · Bulk carried 4\n\nFeats, spells and gear\n\nClass, race and theme choices\n+2 Racial Stat Bonus — adjusts ability scores\n\nHuman — adjusts ability scores\n\nSoldier\n\nGear Boost\n\nPrimar",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "3615412f-ebe1-44b2-a5e3-8a437b876866"
+      ],
+      "deleted": [
+        "3615412f-ebe1-44b2-a5e3-8a437b876866"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "choices-starfinder-technomancer-type-a-science-field",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/choices-starfinder-technomancer-type-a-science-field.png",
+    "rendered_excerpt": "☰ Menu\nSF Seed Technomancer\nStarfinder · Android (Dex)\nLevel up\nFeats, spells and gear\nAbilities\nPrint\nOpen\nClose\nMarket\nSaved feats, spells and gear: Energy Armor Class (EAC) 18 · Kinetic Armor Class (KAC) 19 · Credits remaining 5350 · Bulk carried 1\n\nFeats, spells and gear\n\nClass, race and theme choices\nAndroid — adjusts ability scores\n\nUPGRADE SLOT\n\nAnother Field Of Biological Science\n\nTHEME KN",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "04d892d1-723f-44f0-b7a3-fd74b785cf8e"
+      ],
+      "deleted": [
+        "04d892d1-723f-44f0-b7a3-fd74b785cf8e"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-biography-stored-aldric",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-biography-stored-aldric.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-notes-stored-aldric",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-notes-stored-aldric.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-notes-markdown-heading-and-list",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-notes-markdown-heading-and-list.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-gear-container-nest",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-gear-container-nest.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-gear-container-tables",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-gear-container-tables.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-gear-container-table-discard",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-gear-container-table-discard.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-gear-discard-filled-container-asks-empty-first",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-gear-discard-filled-container-asks-empty-first.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-market-create-item-carried",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-market-create-item-carried.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-spells-level-sections-and-components",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-spells-level-sections-and-components.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-spells-spellbook-add-and-copy",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-spells-spellbook-add-and-copy.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-spells-items-section-worn-helm",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-spells-items-section-worn-helm.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-spells-psion-powers-and-power-level-heading",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-spells-psion-powers-and-power-level-heading.png",
+    "rendered_excerpt": "☰ Menu\n✕\nPsion Smoke Kilo — Psion 1\nCHARACTER DETAILS\n«\n\nLevel\n1\n+\nCaster Level\n1\nRACE\nHuman\nCLASS\nPsion 1\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you le",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "a19fd06c-60a2-4e82-90f0-df3191c7e031"
+      ],
+      "deleted": [
+        "a19fd06c-60a2-4e82-90f0-df3191c7e031"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-override-tag-spell",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-override-tag-spell.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-override-tag-spell-non-caster",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-override-tag-spell-non-caster.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-abilities-repeatable-pick-taken-twice-reads-x2",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-abilities-repeatable-pick-taken-twice-reads-x2.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-abilities-repeatable-pick-removed-one-copy-at-a-time",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-abilities-repeatable-pick-removed-one-copy-at-a-time.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-rest-text-biography",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-rest-text-biography.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-print-save-pdf",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-print-save-pdf.png",
+    "rendered_excerpt": "☰ Menu\n✕\nAldric Ironhand — Fighter 3\nCHARACTER DETAILS\n«\n\nLevel\n3\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 3\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-print-sections-spellbook-only",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-print-sections-spellbook-only.png",
+    "rendered_excerpt": "☰ Menu\n✕\nElowen Ashgrave — Wizard 5\nCHARACTER DETAILS\n«\n\nLevel\n5\n+\nCaster Level\n5\nRACE\nHuman\nCLASS\nWizard 5\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when you l",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [],
+      "deleted": [],
+      "leftover": [],
+      "errors": {}
+    }
+  },
+  {
+    "id": "sheet-weapons-rifle-attacks-and-range-bands",
+    "status": "green",
+    "screenshot": "/home/ubuntu/cargo-target/stc45-e7.1-smoke-clean/sheet-weapons-rifle-attacks-and-range-bands.png",
+    "rendered_excerpt": "☰ Menu\n✕\nRifle Smoke Kilo — Fighter 11\nCHARACTER DETAILS\n«\n\nLevel\n11\n+\nCaster Level\n—\nRACE\nHuman\nCLASS\nFighter 11\nCHARACTER DETAILS\n\nALIGNMENT\n\nDEITY\n\nSEX\n\nAGE\n\nHEIGHT\n\nWEIGHT\n\nHAIR\n\nEYES\n\nVISION\nNormal\nSIZE\nMedium\nVision and Size are calculated from race and aren't editable — a race this build has no profile for reads \"Unknown\" rather than a guessed value. The other fields save automatically when",
+    "reason": null,
+    "app_data_root": "/tmp/codex-ui-smoke-stc45-e71-kjdzYh/data/io.electricm0nk.codex",
+    "cleanup": {
+      "created": [
+        "00107a41-30cd-4908-9532-52138f41b0b8"
+      ],
+      "deleted": [
+        "00107a41-30cd-4908-9532-52138f41b0b8"
+      ],
+      "leftover": [],
+      "errors": {}
+    }
+  }
+]

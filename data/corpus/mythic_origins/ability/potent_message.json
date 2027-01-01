@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:46:46Z",
+  "data": {
+    "key": "Mythic Path Ability ~ Potent Message",
+    "name": "Potent Message",
+    "description": "You can expend one use of mythic power to create a song, oration, poem, or joke that contains information that you want to spread. This can include points of fact or simple instructions. You only need to perform the work once (which takes 1d4 hours to complete); thereafter it will spread through the community by itself. For %1 days, all non-mythic beings that hear this message (whether from you or someone else) are compelled to spread it to others by slipping it naturally into conversation or otherwise bringing it up. Anyone who has heard this message takes a –4 penalty on opposed Diplomacy, Intimidate, or Sense Motive checks against you when you request that they to carry out duties related to this message. This is a language-dependent effect.|MythicLevel|PREVARLTEQ:MythicTierLevel,5",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Mythic Path Ability ~ Potent Message"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Mythic Path Ability.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Mythic Path ~ Marshal"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "MythicTierLevel,1"
+      },
+      {
+        "key": "DESC",
+        "value": "You can expend one use of mythic power to create a song, oration, poem, or joke that contains information that you want to spread. This can include points of fact or simple instructions. You only need to perform the work once (which takes 1d4 hours to complete); thereafter it will spread through the community by itself. For %1 days, all non-mythic beings that hear this message (whether from you or someone else) are compelled to spread it to others by slipping it naturally into conversation or otherwise bringing it up. Anyone who has heard this message takes a –4 penalty on opposed Diplomacy, Intimidate, or Sense Motive checks against you when you request that they to carry out duties related to this message. This is a language-dependent effect.|MythicLevel|PREVARLTEQ:MythicTierLevel,5"
+      },
+      {
+        "key": "DESC",
+        "value": "You can expend one use of mythic power to create a song, oration, poem, or joke that contains information that you want to spread. This can include points of fact or simple instructions. You only need to perform the work once (which takes 1d4 hours to complete); thereafter it will spread through the community by itself. For %1 days, all non-mythic beings that hear this message (whether from you or someone else) are compelled to spread it to others by slipping it naturally into conversation or otherwise bringing it up. Anyone who has heard this message takes a –4 penalty on opposed Diplomacy, Intimidate, or Sense Motive checks against you when you request that they to carry out duties related to this message. This is a language-dependent effect. At 6th tier or higher, you can expend one additional use of mythic power to make this work universally understandable, regardless of any language barriers.|MythicLevel|PREVARGTEQ:MythicTierLevel,6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.28"
+      },
+      {
+        "key": "ASPECT",
+        "value": "ChildAbility|Mythic Power"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/mythic_origins/mo_abilities.lst",
+    "sha256": "60695fc871f5050f8804a61d3ffd1bb6259bc0706546199b8c0b8e51b06354eb",
+    "line": 78,
+    "record_key": "Mythic Path Ability ~ Potent Message"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

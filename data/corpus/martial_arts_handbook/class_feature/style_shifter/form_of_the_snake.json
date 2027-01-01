@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Form of the Snake",
+    "name": "Form of the Snake",
+    "class": "Style Shifter",
+    "description": "Once per round when you hit a single foe with two or more unarmed strikes and deal piercing damage on your turn, you knock that foe off-balance. The foe is flat-footed until the start of its turn.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Form of the Snake"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "Once per round when you hit a single foe with two or more unarmed strikes and deal piercing damage on your turn, you knock that foe off-balance. The foe is flat-footed until the start of its turn."
+      },
+      {
+        "key": "DESC",
+        "value": "A foe you knock off-balance can't take attacks of opportunity until the start of its turn and remains flat-footed until the end of its turn.|PREVARGTEQ:ShifterLVL,8"
+      },
+      {
+        "key": "DESC",
+        "value": "When you confirm a critical hit, the target is knocked off-balance and provokes attacks of opportunity from you and your allies.|PREVARGTEQ:ShifterLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 25,
+    "record_key": "Style Shifter ~ Form of the Snake"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

@@ -1,0 +1,21 @@
+    Finished `test` profile [optimized] target(s) in 2m 04s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-engine/debug/deps/codex-2fb0a48022bfc5b5)
+
+running 1 test
+test rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite ... FAILED
+
+failures:
+
+---- rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite stdout ----
+
+thread 'rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite' (1280321) panicked at src/rules_core/ability_budget.rs:1707:73:
+no divine_hunter_companion_template pool for a hunter holding advanced_class_guide:class_feature:divine_hunter_otherworldly_companion
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 3291 filtered out; finished in 23.94s
+
+error: test failed, to rerun pass `--lib`

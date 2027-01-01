@@ -1,0 +1,27 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "merchants_manifest/spell_list/SPELL_LIST",
+  "licence": {
+    "license": "OGL",
+    "book": "merchants_manifest",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Masterpiece (Lingering Leitmotif)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 2,
+      "description": null
+    },
+    {
+      "key": "Masterpiece (Song of the Stonebearers)",
+      "name_pi_line": null,
+      "school": null,
+      "level": 3,
+      "description": null
+    }
+  ]
+}

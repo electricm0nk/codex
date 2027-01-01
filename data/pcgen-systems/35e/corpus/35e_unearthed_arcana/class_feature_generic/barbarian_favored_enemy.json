@@ -1,0 +1,92 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Barbarian ~ Favored Enemy",
+    "name": "Favored Enemy Barbarian",
+    "description": "A barbarian who prefers crafty hunting over pure ferocity might choose to exchange his rage ability for certain ranger class features. Gain: Favored enemy (as ranger); archery combat style, improved archery combat style, and archery combat style mastery (as ranger). Lose: Rage, greater rage, indomitable will, tireless rage, mighty rage.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Barbarian ~ Favored Enemy"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Barbarian"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "ACF"
+      },
+      {
+        "key": "TYPE",
+        "value": "ACF.BarbarianRage.BarbarianGreaterRage.BarbarianIndomitableWill.BarbarianTirelessRage.BarbarianMightyRage"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerFavoredEnemyLVL|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "RangerCombatTreeTier|0"
+      },
+      {
+        "key": "DESC",
+        "value": "A barbarian who prefers crafty hunting over pure ferocity might choose to exchange his rage ability for certain ranger class features. Gain: Favored enemy (as ranger); archery combat style, improved archery combat style, and archery combat style mastery (as ranger). Lose: Rage, greater rage, indomitable will, tireless rage, mighty rage."
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Rapid Shot|PREMULT:2,[PREVARGTEQ:RangerCombatTreeTier,1],[!PREEQUIP:1,TYPE=Armor.Medium,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Manyshot|PREMULT:2,[PREVARGTEQ:RangerCombatTreeTier,2],[!PREEQUIP:1,TYPE=Armor.Medium,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "FEAT|VIRTUAL|Improved Precise Shot|PREMULT:2,[PREVARGTEQ:RangerCombatTreeTier,3],[!PREEQUIP:1,TYPE=Armor.Medium,TYPE=Armor.Heavy]"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Combat Style ~ Archery|Ranger ~ Favored Enemy"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerFavoredEnemyLVL|BarbarianLVL"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyCount|RangerFavoredEnemyLVL/5+1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FavoredEnemyBonusCount|RangerFavoredEnemyLVL/5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RangerCombatTreeTier|(BarbarianLVL+3)/5"
+      },
+      {
+        "key": "COST",
+        "value": "0"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 196,
+    "record_key": "Barbarian ~ Favored Enemy"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

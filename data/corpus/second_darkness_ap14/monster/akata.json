@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap14:monster_ability:akata_deaf",
+      "second_darkness_ap14:monster_ability:akata_hibernation",
+      "second_darkness_ap14:monster_ability:akata_immunities",
+      "second_darkness_ap14:monster_ability:akata_no_breath",
+      "second_darkness_ap14:monster_ability:salt_water_vulnerability",
+      "second_darkness_ap14:monster_ability:void_bite"
+    ],
+    "challenge_rating": "1",
+    "corpus_key": "Akata",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap14:monster:akata",
+    "monster_class": "Aberration:2",
+    "name": "Akata",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d6",
+        "name": "Bite"
+      },
+      {
+        "damage_dice": "1d3",
+        "name": "Tendrils"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Aberration",
+    "size": "M",
+    "source_page": "p.80",
+    "speeds": [
+      {
+        "feet": 40,
+        "mode": "Walk"
+      },
+      {
+        "feet": 20,
+        "mode": "Climb"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": 4
+      },
+      {
+        "ability": "CON",
+        "amount": 2
+      },
+      {
+        "ability": "INT",
+        "amount": -8
+      },
+      {
+        "ability": "WIS",
+        "amount": 2
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_races.lst",
+    "sha256": "a7cc3c71d4847f3d0b0dc9d5eb942051680d0a8bb035f3d8c8ba93d4c11f6bd5",
+    "line": 6,
+    "record_key": "Akata"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

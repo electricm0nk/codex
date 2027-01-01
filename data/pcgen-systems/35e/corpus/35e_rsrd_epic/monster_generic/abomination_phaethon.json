@@ -1,0 +1,188 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:43:29Z",
+  "data": {
+    "key": "Abomination (Phaethon)",
+    "name": "Abomination (Phaethon)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "[NAME]"
+      },
+      {
+        "key": "STARTFEATS",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "G"
+      },
+      {
+        "key": "MOVE",
+        "value": "Walk,120,Burrow,120"
+      },
+      {
+        "key": "FACE",
+        "value": "20"
+      },
+      {
+        "key": "REACH",
+        "value": "10"
+      },
+      {
+        "key": "PREALIGN",
+        "value": "CE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|34|TYPE=NaturalArmor"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|STR|48"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|14"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CON|26"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|INT|-2"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|WIS|8"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|CHA|28"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|BlindsightRange|500|TYPE=Base"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ColdResistanceBonus|20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|FastHealing|25"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|RegenerationRate|25"
+      },
+      {
+        "key": "MONCSKILL",
+        "value": "Climb|Craft (Metalworking)|Craft (Stoneworking)|Hide|Jump|Knowledge (Geography)|Listen|Move Silently|Search|Spot"
+      },
+      {
+        "key": "AUTO",
+        "value": "WEAPONPROF|TYPE=Martial|TYPE=Simple"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Fast Healing|Fiery Overrun|Fiery Touch|Immunities|Immunity To Fire|Improved Grab|Oozelike Immunities|Regeneration|Resistance To Cold|Resistance To Fire|Summon Creature|Summon Elder Fire Elemental|Swallow Whole|Telepathy|Vulnerability To Cold"
+      },
+      {
+        "key": "LEGS",
+        "value": "2"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Pseudopod Slam,Weapon.Natural.Melee.Finesseable.Piercing.Slashing.Fire,*8,4d8"
+      },
+      {
+        "key": "SR",
+        "value": "46"
+      },
+      {
+        "key": "DR",
+        "value": "15/Lawful and Epic"
+      },
+      {
+        "key": "MONSTERCLASS",
+        "value": "Outsider:62"
+      },
+      {
+        "key": "RACETYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "RACESUBTYPE",
+        "value": "Evil|Extraplanar|Fire"
+      },
+      {
+        "key": "TYPE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Outsider"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Extraplanar"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Fire"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Evil"
+      },
+      {
+        "key": "TEMPLATE",
+        "value": "Innate Divine Rank|Divine Rank (0)|Quasideity"
+      },
+      {
+        "key": "HITDICEADVANCEMENT",
+        "value": "80,186"
+      },
+      {
+        "key": "CR",
+        "value": "34"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": " EpicMonsters(A-E)"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=ATWILL|CASTERLEVEL=34|Delayed Blast Fireball,17+CHA|Fire Storm,18+CHA|Fireball,13+CHA|Flame Strike,15+CHA|Wall of Fire,14+CHA"
+      },
+      {
+        "key": "SPELLS",
+        "value": "Innate|TIMES=1|CASTERLEVEL=34|Scrying,14+CHA"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/epic/rsrd_races_epic.lst",
+    "sha256": "a190592b33d3a882cecb9ad3c78924a5a67f628fdd8dd13198144717b5d0dd3c",
+    "line": 15,
+    "record_key": "Abomination (Phaethon)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -36,8 +36,8 @@ AUTORESIZEGEAR:Y
 
 # Character Bio
 CHARACTERNAME:pf-pathfinder_unchained-human-fighter-level1
-TABNAME:SD-27 E3.x PU Human Fighter L1
-PLAYERNAME:SD-27 Cycle E3.x
+TABNAME:PU Human Fighter L1
+PLAYERNAME:Parity Pilot
 HEIGHT:70
 WEIGHT:180
 AGE:22
@@ -145,7 +145,7 @@ CALCEQUIPSET:0.1
 # Character Spells Information
 
 # Character Description/Bio/History
-CHARACTERBIO:SD-27 Cycle E3.x Pathfinder Unchained per-book parity baseline pilot -- a level-1 Human Fighter reproducing the accepted GE-06/SD-26 deterministic Longsword/Chain Shirt/Dodge/Power Attack/Weapon Focus posture, who has also trained in Pathfinder Unchained's Wound Threshold optional subsystem by taking its own Endurance feat (data/corpus/pathfinder_unchained/feat/endurance.json).
+CHARACTERBIO:Pathfinder Unchained per-book parity baseline pilot -- a level-1 Human Fighter reproducing the accepted GE-06 deterministic Longsword/Chain Shirt/Dodge/Power Attack/Weapon Focus posture, who has also trained in Pathfinder Unchained's Wound Threshold optional subsystem by taking its own Endurance feat (data/corpus/pathfinder_unchained/feat/endurance.json).
 CHARACTERDESC:
 CHARACTERCOMP:
 CHARACTERASSET:

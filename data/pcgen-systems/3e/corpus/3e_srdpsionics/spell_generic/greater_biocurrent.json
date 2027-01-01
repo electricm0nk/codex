@@ -1,0 +1,150 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:34Z",
+  "data": {
+    "key": "Greater Biocurrent",
+    "name": "Greater Biocurrent",
+    "description": "Continuous current deals 4d6/round to up to 4 living creaturs",
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Any four living creatures that are no more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes - see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Continuous current deals 4d6/round to up to 4 living creaturs|!PRERULE:1,DisplayFullSpell"
+      }
+    ],
+    "mods": [
+      {
+        "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+        "line": 463,
+        "raw_tokens": [
+          {
+            "key": "DESC",
+            "value": "The manifester's body produces an arc of electricity that targets a primary foe for 6d6 points of electricity damage per round that the character meets the requirements (see below). Electricity also arcs off the primary foe to strike additional foes initially within 15 feet of the primary foe, or who subsequently move within 15 feet of the primary foe while the duration lasts. Secondary foes also take 6d6 points of damage per round the duration lasts. Should either the primary or secondary foe fall to below 0 hit points, greater biocurrent's electrical arc random?ly retargets another primary and secondary foe while the duration continues. Targeted foes may move or make a saving throw each round for half damage (on that round only), but as long as they remain in range, they continue to be affected. Maintaining greater biocurrent is a full-round action (the manifester is limited to only 5-foot steps and no other actions). If the manifester takes damage while maintaining greater biocurrent, he or she must make a successful Concentration check. If any of these requirements are not met, the electrical arc winks out.|PRERULE:1,DisplayFullSpell"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Psionic"
+      },
+      {
+        "key": "CLASSES",
+        "value": "Psion=6"
+      },
+      {
+        "key": "STAT",
+        "value": "CON"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Psychokinesis"
+      },
+      {
+        "key": "COMPS",
+        "value": "Vi (see text)"
+      },
+      {
+        "key": "CASTTIME",
+        "value": "1 action"
+      },
+      {
+        "key": "RANGE",
+        "value": "Close"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": "Any four living creatures that are no more than 15 ft. apart"
+      },
+      {
+        "key": "DURATION",
+        "value": "Concentration up to (CASTERLEVEL) minutes - see text"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": "Fortitude half"
+      },
+      {
+        "key": "SPELLRES",
+        "value": "Yes"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdpsionicpowersdefgh"
+      },
+      {
+        "key": "DESC",
+        "value": "Continuous current deals 4d6/round to up to 4 living creaturs|!PRERULE:1,DisplayFullSpell"
+      },
+      {
+        "key": "DESC",
+        "value": "The manifester's body produces an arc of electricity that targets a primary foe for 6d6 points of electricity damage per round that the character meets the requirements (see below). Electricity also arcs off the primary foe to strike additional foes initially within 15 feet of the primary foe, or who subsequently move within 15 feet of the primary foe while the duration lasts. Secondary foes also take 6d6 points of damage per round the duration lasts. Should either the primary or secondary foe fall to below 0 hit points, greater biocurrent's electrical arc random?ly retargets another primary and secondary foe while the duration continues. Targeted foes may move or make a saving throw each round for half damage (on that round only), but as long as they remain in range, they continue to be affected. Maintaining greater biocurrent is a full-round action (the manifester is limited to only 5-foot steps and no other actions). If the manifester takes damage while maintaining greater biocurrent, he or she must make a successful Concentration check. If any of these requirements are not met, the electrical arc winks out.|PRERULE:1,DisplayFullSpell"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/psionics/srd_spells_psionic.lst",
+    "sha256": "ed72e3f02073614a34e6876366c9caf6a1d53798152b4cff66f823979b85a4b6",
+    "line": 148,
+    "record_key": "Greater Biocurrent"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

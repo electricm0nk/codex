@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:21:18Z",
+  "data": {
+    "key": "Ancestral Weapon",
+    "name": "Ancestral Weapon",
+    "description": "I",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AncestralWeaponLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "I|PREVAREQ:AncestralWeaponLvl,1"
+      },
+      {
+        "key": "DESC",
+        "value": "II|PREVAREQ:AncestralWeaponLvl,2"
+      },
+      {
+        "key": "DESC",
+        "value": "III|PREVAREQ:AncestralWeaponLvl,3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/badaxe_games/heroes_of_high_favor/dwarves/heroes_dwarves_abilities_classes.lst",
+    "sha256": "7203703846fa6f49db96600c948c17c6c663fdc86eae5a1eff0484b07432d3fb",
+    "line": 41,
+    "record_key": "Ancestral Weapon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

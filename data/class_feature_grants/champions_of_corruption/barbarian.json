@@ -1,0 +1,92 @@
+[
+  {
+    "key": "Rage Power ~ Animal Fury",
+    "class": "Barbarian",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  },
+  {
+    "key": "Raging Cannibal ~ Consume Vigor",
+    "class": "Barbarian",
+    "level": 2,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  },
+  {
+    "key": "Raging Cannibal ~ Feed from Fury",
+    "class": "Barbarian",
+    "level": 5,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  },
+  {
+    "key": "Raging Cannibal ~ Intimidating Gouge",
+    "class": "Barbarian",
+    "level": 3,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  },
+  {
+    "key": "Raging Cannibal ~ Rage Powers",
+    "class": "Barbarian",
+    "level": 1,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  },
+  {
+    "key": "Raging Cannibal ~ Razor-Toothed Fury",
+    "class": "Barbarian",
+    "level": 6,
+    "level_explicit": true,
+    "gate": "preclass",
+    "granted_via_archetype": true,
+    "corpus_record_exists": true,
+    "source": {
+      "kind": "class_feature_grant",
+      "path": "pathfinder/paizo/player_companion/champions_of_corruption/coc_abilities_class.lst",
+      "sha256": "ed0abb0878a38104019a60957e17fe11d8318a188e6fb533b04394791554cce3",
+      "line": 31
+    }
+  }
+]

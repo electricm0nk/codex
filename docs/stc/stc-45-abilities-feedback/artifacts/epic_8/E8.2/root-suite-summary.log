@@ -1,0 +1,388 @@
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex-2fb0a48022bfc5b5)
+test result: ok. 3210 passed; 0 failed; 53 ignored; 0 measured; 0 filtered out; finished in 143.61s
+     Running unittests src/bin/class_census.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_census-4c90836673048273)
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/pi_sweep_rules_tables.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pi_sweep_rules_tables-b1924d07b192b3f2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/rules_tables_package.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_tables_package-a9dc331e25e53af8)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_class_state_dump.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/v06_class_state_dump-0ce4b4df593ad9e4)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_content_state_dump.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/v06_content_state_dump-a29c0c7150a3fd7c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/character_records/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/character_records-c49b8623a9868aa1)
+test result: ok. 189 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.31s
+     Running tests/class_features/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_features-3fb87c2824758066)
+test result: ok. 595 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.04s
+     Running tests/class_level_progression_11_to_20/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_level_progression_11_to_20-151530f20b3dc465)
+test result: ok. 891 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.72s
+     Running tests/class_level_progression_2_to_10/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_level_progression_2_to_10-73b1c2b350ecfdd9)
+test result: ok. 1136 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.71s
+     Running tests/class_levels/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_levels-532bb4d3ca239c6f)
+test result: ok. 340 passed; 0 failed; 23 ignored; 0 measured; 0 filtered out; finished in 27.07s
+     Running tests/corpus_catalogs/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_catalogs-1da144e89f430df8)
+test result: ok. 293 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 21.41s
+     Running tests/race_rules/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/race_rules-1860b3a42d88f1a3)
+test result: ok. 198 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 9.84s
+     Running tests/rules_catalog_feature_facts_read_the_package.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_catalog_feature_facts_read_the_package-98a72dfc352cb9e0)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+     Running tests/rules_catalog_reads_the_package.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_catalog_reads_the_package-7294de21ae13d46b)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running tests/source_audits/main.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/source_audits-ab564d0a1a1ba613)
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.38s
+     Running unittests src/lib.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/codex_ingest-fe90b4beb37bfd9e)
+test result: ok. 731 passed; 0 failed; 12 ignored; 0 measured; 0 filtered out; finished in 49.61s
+     Running unittests src/bin/bonus_stack_reader.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/bonus_stack_reader-70db87e453605507)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/corpus_literal_sweep.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_literal_sweep-04fea4d72d9e5200)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.73s
+     Running unittests src/bin/declared_pi_shipping_audit.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/declared_pi_shipping_audit-1fa39810d0fd5bb0)
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running unittests src/bin/derived_evaluator_fixture_check.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/derived_evaluator_fixture_check-d9e626019c979c83)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_class_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_class_raw_tokens-506a1ad1880ffa96)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_companion_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_companion_raw_tokens-1db900825ac4ab25)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running unittests src/bin/enrich_equipment_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_equipment_raw_tokens-158545dce7af32e9)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/bin/enrich_member_typing.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_member_typing-f94ba1b50eeb6556)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_monster_ability_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_monster_ability_raw_tokens-d49d4daa9a5df381)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running unittests src/bin/enrich_monster_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_monster_raw_tokens-63f77e49438471ce)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/bin/enrich_pu_class_feature_mod_closure.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_pu_class_feature_mod_closure-2ca2d8d160744801)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/enrich_spell_raw_tokens.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/enrich_spell_raw_tokens-3c693ce4dc039b83)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/bin/formula_interpreter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/formula_interpreter-f77fa7a5da01f098)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_book_cache.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_book_cache-35482864d398cb54)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/gen_cache_acg.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_acg-1f312d5e4c8263f5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_apg.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_apg-a7676438fd741ce0)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_beastiary.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_beastiary-c355792d0550de2c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_class_feature.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_class_feature-187be5c946b944e1)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_equipment_gap.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_equipment_gap-2934585a02f287b2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_feat_gap.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_feat_gap-b91010830f33134a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_hand_authored_equipment.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_hand_authored_equipment-68ea33e4d603369a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_hand_authored_feat_dump.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_hand_authored_feat_dump-d641e1f0349a40f5)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_spell_lane_dump.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_spell_lane_dump-7a1bd677f1f37615)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_spell_mod_access.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_spell_mod_access-abc1a78d641923be)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_cache_ultimate_equipment.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_cache_ultimate_equipment-fc00af2a3e204747)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_class_feature_grants.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_class_feature_grants-c217c1cf00248d27)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_core_rulebook_cache.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_core_rulebook_cache-47b9416a1be31886)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/gen_desktop_fixture_corpus.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_desktop_fixture_corpus-7fd09c00e412a22c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_equipment_gap_tables.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_equipment_gap_tables-647b740d60c528c9)
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running unittests src/bin/gen_equipment_types.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_equipment_types-4f5c8c7575c8b90a)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_feat_gap_tables.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_feat_gap_tables-012089a455f65903)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/gen_record_vars.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_record_vars-a5fa1f80441b41f2)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/gen_settled_corpus.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/gen_settled_corpus-7df29918e56e7c1d)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_apg_race_traits.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_apg_race_traits-987256a652a61931)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running unittests src/bin/ingest_class_spell_levels_arg.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_class_spell_levels_arg-7f19ce7045ca4255)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/ingest_pu_classes.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_pu_classes-f8f015fb4b2a2e08)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/bin/ingest_race_traits.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_race_traits-2f6761950aee367f)
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running unittests src/bin/ingest_races.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_races-62ab65f2a470c3f3)
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+     Running unittests src/bin/ingest_spells.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ingest_spells-3fc3611365cf1f21)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/bin/pcg_import.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import-b057ec14f3516f6c)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/reconcile_description_pi_stamps.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/reconcile_description_pi_stamps-63934eac78131377)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/bin/repair_equipment_copy_citations.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/repair_equipment_copy_citations-e2609607de732435)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/repair_lst_provenance.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/repair_lst_provenance-bdb0b90a6f0a1887)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/repair_spell_citations.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/repair_spell_citations-bf46a1365f6e4b1c)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running unittests src/bin/restamp_wiring_class.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/restamp_wiring_class-7eb2e0a26ccc785f)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running unittests src/bin/settle_equipment_prices.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/settle_equipment_prices-e5dd7d0cbc74cd7f)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running unittests src/bin/sf_corpus.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_corpus-141ea7662baa1d18)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sf_formula_census.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_formula_census-bc6e3312d1a1f801)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_bucket_v_render.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_bucket_v_render-a82e0dabd5a7508e)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_convert.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_convert-9b4736bb1f8b4e73)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/sheet_rule_parity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_parity-9c74ee6ddaf877ee)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src/bin/v06_corpus_trap_report.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/v06_corpus_trap_report-5a934e29b20f50fc)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/ability_pool_picks.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ability_pool_picks-3f9ea495f26349cc)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/apg_acg_feat_catalog.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/apg_acg_feat_catalog-c2f47f92876ab9f3)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/class_proficiency_line_gate.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_proficiency_line_gate-2360f0f1665f3b24)
+test result: ok. 1 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 7.01s
+     Running tests/class_records_and_closure_attestation.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_records_and_closure_attestation-5c2e716236030c6b)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.14s
+     Running tests/class_weapon_proficiency_grant_by_type.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_weapon_proficiency_grant_by_type-fba68e7ad7d33421)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.85s
+     Running tests/class_weapon_proficiency_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/class_weapon_proficiency_via_converter-3324a715426f6c24)
+test result: ok. 5 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 8.89s
+     Running tests/corpus_cache_advanced_class_guide.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_cache_advanced_class_guide-f9fc9aae3036773d)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/corpus_cache_advanced_players_guide.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_cache_advanced_players_guide-71036295b5583572)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+     Running tests/corpus_cache_bestiary_1.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_cache_bestiary_1-9393966e498e7591)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+     Running tests/corpus_compose_to_pilot_compute.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_compose_to_pilot_compute-a28213b13da1d4e2)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.93s
+     Running tests/corpus_trap_report_matches_baseline.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/corpus_trap_report_matches_baseline-ebae08b370b104db)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 62.96s
+     Running tests/crb_abjuration_spells_reach_school_coverage.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/crb_abjuration_spells_reach_school_coverage-5068d58c13093d5f)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/crb_equipment_files_every_item_resolves.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/crb_equipment_files_every_item_resolves-81395f3e56526d6f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/crb_equipmods_every_addressable_item_resolves.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/crb_equipmods_every_addressable_item_resolves-925b2387963e0a55)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/derived_evaluator_fixture_check.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/derived_evaluator_fixture_check-47f81c9b01adea1f)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+     Running tests/derived_evaluator_fixture_check_class_feature_description.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/derived_evaluator_fixture_check_class_feature_description-d5b25c7900fb3290)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.56s
+     Running tests/derived_evaluator_fixture_check_monster_ability.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/derived_evaluator_fixture_check_monster_ability-ae09b07099cc4a4b)
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+     Running tests/encumbrance.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/encumbrance-25e64b6ca27ffb6a)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/equipment_effects_arms_armor.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_effects_arms_armor-c8c34d5112deec63)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/equipment_effects_equipment_modifiers.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_effects_equipment_modifiers-0933fa8f6c5dc299)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/equipment_effects_general_gear.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_effects_general_gear-bf44554493c5b6ae)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/equipment_effects_golden_fixture.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_effects_golden_fixture-0d5e00a7ec891648)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/equipment_effects_magic_items.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_effects_magic_items-a91251dd76a3bf12)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/equipment_sets_pcg_population.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/equipment_sets_pcg_population-87d4047b98a40d85)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.01s
+     Running tests/feat_gap_tables.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/feat_gap_tables-a471f885d56c7194)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+     Running tests/feat_prerequisite_enforcement.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/feat_prerequisite_enforcement-c31da8033a7891f6)
+test result: ok. 9 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 15.08s
+     Running tests/fighter_level1_printed_sheet_end_to_end.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/fighter_level1_printed_sheet_end_to_end-7efb280ae0090505)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.97s
+     Running tests/fighter_pilot_pcgen_parity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/fighter_pilot_pcgen_parity-f351395308919f57)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 38.46s
+     Running tests/formula_interpreter_family_fixture_check.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/formula_interpreter_family_fixture_check-8cad12197c1c5d27)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+     Running tests/golden_case_fixture_schema.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/golden_case_fixture_schema-c2ec7f653946dfb1)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/ir_conversion_per_record_kind.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/ir_conversion_per_record_kind-ff40e8940961b275)
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/lst_equipment_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_equipment_parser-642010f15bde59d9)
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+     Running tests/lst_martial_class_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_martial_class_parser-ea24c9d97d6d31c2)
+test result: ok. 14 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/lst_metadata_kind_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_metadata_kind_parser-382ed771d6bc9d71)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/lst_monster_stat_block_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_monster_stat_block_parser-8b1d7328449743f2)
+test result: ok. 0 passed; 0 failed; 7 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/lst_race_and_ability_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_race_and_ability_parser-825c1983a33fddab)
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/lst_spell_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_spell_parser-92e67bf1e36d30b2)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/lst_spellcasting_class_parser.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/lst_spellcasting_class_parser-13371071320b9ef3)
+test result: ok. 13 passed; 0 failed; 14 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/oracle_dimension_comparator.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/oracle_dimension_comparator-d7f156590fb8cd3c)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.42s
+     Running tests/oracle_output_normalization.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/oracle_output_normalization-8af86dc60756444f)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/oracle_parity_report_render.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/oracle_parity_report_render-726bfe453885652b)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/parsed_lst_record_aggregate.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/parsed_lst_record_aggregate-79adf76181a7ff78)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/pcc_entry_parse.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcc_entry_parse-f3f888d3e700f767)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/pcc_include_graph_resolution.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcc_include_graph_resolution-080d213936cc871a)
+test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/pcg_import_custom.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_custom-099d9fb746b9c848)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.29s
+     Running tests/pcg_import_notes.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_notes-ae85a86fd9645e64)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.10s
+     Running tests/pcg_import_operator_file.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_operator_file-1bb6ac31aa05fce3)
+test pcg_import_operator_file_counts ... FAILED
+thread 'pcg_import_operator_file_counts' (3367187) panicked at crates/codex-ingest/tests/pcg_import_operator_file.rs:130:5:
+  left: 2
+ right: 1
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 18.41s
+error: test failed, to rerun pass `-p codex-ingest --test pcg_import_operator_file`
+     Running tests/pcg_import_parity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_parity-c96a11d01f5c4572)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.27s
+     Running tests/pcg_import_sf.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_sf-ddccfd8dfbb7ac3d)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.98s
+     Running tests/pcg_import_stacks.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_stacks-e3a970e4b681cde6)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.04s
+     Running tests/pcg_import_unmapped.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcg_import_unmapped-6232f0d97007d577)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.18s
+     Running tests/pcgen_runner_smoke.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcgen_runner_smoke-6ee2a0221ce4fab7)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 53.26s
+     Running tests/pcgen_runner_wrapper.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pcgen_runner_wrapper-0949ff954f9f8dd3)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 52.03s
+     Running tests/pilot_pcg_fixtures_integrity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pilot_pcg_fixtures_integrity-5d509484e7433a3d)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/pilot_receipt_equipment_effects.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pilot_receipt_equipment_effects-a42f143c78d63a40)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.29s
+     Running tests/pilot_receipt_spellbook.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pilot_receipt_spellbook-68bcf36da2d49889)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.96s
+     Running tests/pilot_receipt_weapon_damage.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/pilot_receipt_weapon_damage-6babe4699f9a0040)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.74s
+     Running tests/racial_trait_description_display_values.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/racial_trait_description_display_values-8780360e8980daf3)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.32s
+     Running tests/racial_trait_prose_from_converted_package.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/racial_trait_prose_from_converted_package-bb9c4c7bcef9197d)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.72s
+     Running tests/rules_core_class_feature_grant_consumer_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_class_feature_grant_consumer_via_converter-fff4af5214002339)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.89s
+     Running tests/rules_core_class_feature_pool_catalog_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_class_feature_pool_catalog_via_converter-e21ed675448bcd65)
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.94s
+     Running tests/rules_core_class_skill_tables_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_class_skill_tables_via_converter-f058f664a714d016)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_companion_chassis_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_companion_chassis_via_converter-23c07da72e67ff57)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.63s
+     Running tests/rules_core_damage_total_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_damage_total_via_converter-e70251d7ed3f96e9)
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_derived_evaluator_fixture_check_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_derived_evaluator_fixture_check_via_converter-6b5e624567d2e5b7)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/rules_core_domain_power_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_domain_power_via_converter-7ee0168d6d730c31)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_encumbrance_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_encumbrance_via_converter-1e46fe74ff304e0f)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_equipment_effects_arms_armor_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_arms_armor_via_converter-7975aa077051ad4e)
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_equipmods_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_equipmods_via_converter-1c46a56a92920798)
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/rules_core_equipment_effects_general_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_general_via_converter-25c0cf2d927d789a)
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_intelligent_item_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_intelligent_item_via_converter-ca953f0bac397932)
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_magic_items_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_magic_items_via_converter-abac29df4604a4c4)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_equipment_effects_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_effects_via_converter-57a85f3d147dbbba)
+test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/rules_core_equipment_record_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_record_via_converter-23d4303ce1899017)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.08s
+     Running tests/rules_core_equipment_resolver_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_equipment_resolver_via_converter-d83e6a5bc0c1fdd1)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/rules_core_feats_all_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_feats_all_via_converter-f6a7e93eb23bf4ee)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_pi_screening_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_pi_screening_via_converter-2f4de96ebaf5929b)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_pilot_compute_corpus_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_pilot_compute_corpus_via_converter-95d76cc7cefb776d)
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.47s
+     Running tests/rules_core_pu_barbarian_features_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_pu_barbarian_features_via_converter-d69a73eef1b16edf)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_pu_monk_features_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_pu_monk_features_via_converter-8215ce76560985db)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/rules_core_pu_rogue_features_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_pu_rogue_features_via_converter-eca9f3e081943bc1)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_race_creation_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_race_creation_via_converter-8db143a3d096eed3)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_race_resolver_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_race_resolver_via_converter-e3cec0e9cfd164dd)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+     Running tests/rules_core_um_feat_tables_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_um_feat_tables_via_converter-8f1276d2d269e9c9)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_weapon_tables_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_weapon_tables_via_converter-f10b14f9436353c7)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/rules_core_wizard_spell_list_via_converter.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/rules_core_wizard_spell_list_via_converter-8a654053cace1149)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/selected_parity_dimensions.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/selected_parity_dimensions-5ba08af0ef97945a)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.65s
+     Running tests/sf_core_proof.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_core_proof-f9102d34cb68814e)
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.46s
+     Running tests/sf_drone_companion.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_drone_companion-87136e8c9c14cc8d)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests/sf_formula_system.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_formula_system-4055128e264bc687)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+     Running tests/sf_global_default.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_global_default-82a845be39310b72)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/sf_license_registry.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_license_registry-a143533504cbc3bd)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/sf_mapping_table.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sf_mapping_table-2eb760db2f2843f5)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests/sheet_rule_convert_gate.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_convert_gate-eb465093c6f9cf6b)
+test result: ok. 27 passed; 0 failed; 21 ignored; 0 measured; 0 filtered out; finished in 29.55s
+     Running tests/sheet_rule_gated_fact_grants.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_gated_fact_grants-2cd605867e8564ed)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/sheet_rule_link_repair.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_link_repair-373f09e841f0e8f6)
+test result: ok. 0 passed; 0 failed; 4 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/sheet_rule_natural_attack_suffix_collision.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_natural_attack_suffix_collision-a278041ce245ec0d)
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/sheet_rule_weapon_selectors.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/sheet_rule_weapon_selectors-317304e8aa8dc21d)
+test result: ok. 0 passed; 0 failed; 6 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests/source_ir_envelope_shape.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/source_ir_envelope_shape-7ae920ba5bf11e48)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spell_cross_book_identity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spell_cross_book_identity-d33b100537fd7e18)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/spell_equipment_resolvers_and_corpus_pilot.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spell_equipment_resolvers_and_corpus_pilot-43f3031f41eccfb2)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s
+     Running tests/spellbook_coverage_abjuration.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_abjuration-3588f8a5bbaef6e5)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_conjuration.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_conjuration-4a3c446ad3a2d0ef)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/spellbook_coverage_divination.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_divination-0304f74c9a2f520d)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_enchantment.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_enchantment-a79978834b61d3a3)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_evocation.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_evocation-777a0bf278685dfb)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_golden_fixture.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_golden_fixture-ecaa6ca9706f386f)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_illusion.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_illusion-8298904944efe598)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/spellbook_coverage_necromancy.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_necromancy-4790e373d33bb36e)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/spellbook_coverage_transmutation.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_transmutation-428fc80cf9264faf)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/spellbook_coverage_universal.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/spellbook_coverage_universal-2601307cfeb20d59)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/table_generators_write_the_data_package.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/table_generators_write_the_data_package-a58fd788ef968397)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/unchained_class_feature_descriptions_carry_numbers.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/unchained_class_feature_descriptions_carry_numbers-6f900c69b9d7fb58)
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 20.62s
+     Running tests/weapon_base_damage_dice.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_base_damage_dice-93cc66388db9e955)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/weapon_critical_multiplier.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_critical_multiplier-dd15d484d179d4d8)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/weapon_critical_threat_range.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_critical_threat_range-20abfa34119daeb7)
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/weapon_damage_breakdown.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_damage_breakdown-dfa2071dfcdd25cc)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/weapon_damage_golden_fixture.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_damage_golden_fixture-c851825288a8597d)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/weapon_enhancement_bonus.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_enhancement_bonus-eae74a845ac6601f)
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/weapon_strength_damage_modifier.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/weapon_strength_damage_modifier-82155bd31935ddef)
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests/wizard_pilot_pcgen_parity.rs (/home/ubuntu/cargo-target/stc45-spells/debug/deps/wizard_pilot_pcgen_parity-d007f276dbd202ac)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.81s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:

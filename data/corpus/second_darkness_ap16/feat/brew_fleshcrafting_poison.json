@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Brew Fleshcrafting Poison",
+    "category": "ItemCreation",
+    "name": "Brew Fleshcrafting Poison",
+    "description": "You can create a fleshcrafting poison capable of mimicking one monster ability.",
+    "prerequisites": [
+      "PREMULT:1,[PRECLASS:1,SPELLCASTER.Arcane=10,SPELLCASTER.Divine=10],[PREVARGTEQ:Caster_Level_Highest__Arcane,10],[PREVARGTEQ:Caster_Level_Highest__Divine,10]",
+      "PRESKILL:1,Craft (Alchemy)=8"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap16/ap16_feats.lst",
+    "sha256": "3a55963449cec1db7c30b28f1d76ad3068560cefa467e5f7a1290f4f2d65692f",
+    "line": 5,
+    "record_key": "Brew Fleshcrafting Poison"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

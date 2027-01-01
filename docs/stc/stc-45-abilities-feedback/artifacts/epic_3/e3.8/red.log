@@ -1,0 +1,25 @@
+765 | fn map_umwp_entry(
+    |    ^^^^^^^^^^^^^^
+
+warning: `codex-desktop` (bin "codex-desktop") generated 78 warnings (run `cargo fix --bin "codex-desktop" -p codex-desktop` to apply 2 suggestions)
+    Finished `test` profile [optimized] target(s) in 1m 23s
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+
+running 1 test
+test print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines ... FAILED
+
+failures:
+
+---- print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines stdout ----
+
+thread 'print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines' (1108712) panicked at src/print/blocks/print_pf_blocks.rs:2751:9:
+Pistol: `Full attack: +12/+7/+2` under its line: []
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    print::blocks::print_pf_blocks::print_pf_blocks_weapons_print_each_attack_the_range_bands_and_the_firearm_lines
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 1541 filtered out; finished in 42.05s
+
+error: test failed, to rerun pass `--bin codex-desktop`

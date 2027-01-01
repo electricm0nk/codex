@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Winter Mystery ~ Servant of Winter",
+    "name": "Servant of Winter",
+    "class": "Oracle",
+    "description": "As a full-round action, you can summon a single ice elemental to serve you.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Winter Mystery ~ Servant of Winter"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "OracleClassFeatures.SpecialQuality.OracleRevelation.WinterRevelation.SpellLike"
+      },
+      {
+        "key": "PRECLASS",
+        "value": "1,Oracle=7"
+      },
+      {
+        "key": "DESC",
+        "value": "As a full-round action, you can summon a single ice elemental to serve you."
+      },
+      {
+        "key": "DESC",
+        "value": " This is a Medium ice elemental, as summon monster IV.|PREVARGTEQ:OracleLVL,7|PREVARLT:OracleLVL,11"
+      },
+      {
+        "key": "DESC",
+        "value": " This is a Huge ice elemental, as summon monster VI.|PREVARGTEQ:OracleLVL,11|PREVARLT:OracleLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": " This is an elder ice elemental, as summon monster VIII.|PREVARGTEQ:OracleLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": " You can use this ability once per day.|PREVARGTEQ:OracleLVL,7|PREVARLT:OracleLVL,15"
+      },
+      {
+        "key": "DESC",
+        "value": "You can use this ability once per day.|PREVARGTEQ:OracleLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.27"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_north/potn_abilities_class.lst",
+    "sha256": "047d587c19d2ae9de6917e6f67cadc4e2ecce197dad2bb81a157d78bce93965d",
+    "line": 23,
+    "record_key": "Winter Mystery ~ Servant of Winter"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

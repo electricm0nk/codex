@@ -1,0 +1,82 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:47:34Z",
+  "data": {
+    "key": "Dragon",
+    "name": "Dragon",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "HD",
+        "value": "12"
+      },
+      {
+        "key": "TYPE",
+        "value": "Monster"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.4"
+      },
+      {
+        "key": "LEVELSPERFEAT",
+        "value": "4"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|BASEAB|classlevel()|TYPE=Base.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Fortitude|2+(classlevel()/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Reflex|2+(classlevel()/2)"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|BASE.Will|2+(classlevel()/2)"
+      }
+    ],
+    "class_lines": [
+      {
+        "line": 37,
+        "head": "CLASS:Dragon",
+        "raw_tokens": [
+          {
+            "key": "PRERACETYPE",
+            "value": "Dragon"
+          }
+        ]
+      },
+      {
+        "line": 39,
+        "head": "CLASS:Dragon",
+        "raw_tokens": [
+          {
+            "key": "STARTSKILLPTS",
+            "value": "6"
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "deadlands/pinnacle_entertainment/deadlands/deadlands_d20/deadlands_mon_classes.lst",
+    "sha256": "23a116baa6dddeb6b73c8cc9b2276b86f752ece3bf0c77fd162151977d91419e",
+    "line": 35,
+    "record_key": "Dragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

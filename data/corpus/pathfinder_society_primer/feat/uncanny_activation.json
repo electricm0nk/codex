@@ -1,0 +1,29 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Uncanny Activation",
+    "category": "General",
+    "name": "Uncanny Activation",
+    "description": "You can coax greater power out of magical devices. If you exceed the Use Magic Device DC to activate a spell completion or spell trigger item by 5 or more, you can increase the item's caster level by 1 for determining the spell's effect. Alternatively, if you exceed the Use Magic Device DC by 10 or more when activating a magic item with charges, you can expend an additional charge to increase the caster level by 2 levels. Regardless, you can't increase an item's caster level to one that is higher than your own caster level.",
+    "prerequisites": [
+      "PRETEXT:Prerequisite: Use Magic Device 12 ranks.",
+      "PRESKILL:1,Use Magic Device=12"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/pathfinder_society_primer/pfsp_feats.lst",
+    "sha256": "d1967feba9f342f7660a42d14347c50b4e6edeb0e89b6f67b0b8528b27ab9de6",
+    "line": 15,
+    "record_key": "Uncanny Activation"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

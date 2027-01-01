@@ -1,0 +1,758 @@
+{
+  "ids": 135,
+  "classes": [
+    {
+      "class_id": "class:adept",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:aegis",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:alchemist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:antipaladin",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:arcanist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:aristocrat",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:barbarian",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:bard",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:bloodrager",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:brawler",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:cavalier",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:cleric",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:commoner",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:cryptic",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:dread",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:druid",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:ex_barbarian",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:ex_paladin",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:expert",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:fighter",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:gunslinger",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:hunter",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:inquisitor",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:investigator",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:kineticist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:magus",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:marksman",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:medium",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:mesmerist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:monk",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:ninja",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:occultist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:oracle",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:paladin",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psion",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psychic",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psychic_warrior",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:ranger",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:rogue",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:samurai",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:shaman",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:shifter",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:skald",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:slayer",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:sorcerer",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:soulknife",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:spiritualist",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:summoner",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:swashbuckler",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:tactician",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:unchained_barbarian",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:unchained_monk",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:unchained_rogue",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:unchained_summoner",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:vigilante",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:vitalist",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:warpriest",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:warrior",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:wilder",
+      "status": "Blocked",
+      "blocking_diagnostics": [
+        {
+          "id": "combat.baseline_weapon_proficiency_unknown"
+        }
+      ]
+    },
+    {
+      "class_id": "class:witch",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:wizard",
+      "status": "Computed",
+      "blocking_diagnostics": []
+    }
+  ],
+  "prestige": [
+    {
+      "class_id": "class:adaptive_warrior",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:aldori_swordlord",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:arcane_archer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:arcane_trickster",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:argent_dramaturge",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:asavir",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:aspis_agent",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:assassin",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:battle_herald",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:bellflower_tiller",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:body_snatcher",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:cerebremancer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:cyphermage",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:dark_tempest",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:death_slayer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:demoniac",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:diabolist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:divine_scion",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:dragon_disciple",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:duelist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:eldritch_knight",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:elocater",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:enchanting_courtesan",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:evangelist",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:exalted",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:golden_legionnaire",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:gray_corsair",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:harrower",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:hellknight",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:hellknight_signifer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:holy_vindicator",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:horizon_walker",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:lantern_bearer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:lion_blade",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:loremaster",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:low_templar",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:magaambyan_arcanist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:mammoth_rider",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:master_chymist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:master_spy",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:metaforge",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:metamind",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:metamorph",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:mystic_archer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:mystic_theurge",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:nature_warden",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:pathfinder_chronicler",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:pathfinder_delver",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:pathfinder_savant",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:phrenic_slayer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psicrystal_imprinter",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psion_uncarnate",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:psychic_fist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:pure_legion_enforcer",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:pyrokineticist",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:rage_prophet",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:red_mantis_assassin",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:rivethun_emissary",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:sanguine_angel",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:sentinel",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:shadowdancer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:sighted_seeker",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:soul_archer",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:stalwart_defender",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:steel_falcon",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:storm_kindler",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:student_of_perfection",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:student_of_war",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:telekinetic_weaponmaster",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:thrallherd",
+      "status": "Unknown",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:twilight_talon",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:ulfen_guard",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:war_mind",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    },
+    {
+      "class_id": "class:westcrown_devil",
+      "status": "Blocked",
+      "blocking_diagnostics": []
+    }
+  ]
+}

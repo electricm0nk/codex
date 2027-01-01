@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:45Z",
+  "data": {
+    "key": "Xenotype (Magical Beast)",
+    "name": "Xenotype (Magical Beast)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Xenotype"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PRESKILL",
+        "value": "1,Knowledge (Arcane Lore)=9"
+      },
+      {
+        "key": "SAB",
+        "value": "Xenotype (Magical Beast) +%|XenotypeMagicalBeast"
+      },
+      {
+        "key": "DEFINE",
+        "value": "XenotypeMagicalBeast|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|XenotypeMagicalBeast|XenotypeBase"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_basics/futurebasics_abilities_class.lst",
+    "sha256": "da6b1086747d9890a8de9053caa115fe81db56431ae505d4b9eebe7c913da880",
+    "line": 102,
+    "record_key": "Xenotype (Magical Beast)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

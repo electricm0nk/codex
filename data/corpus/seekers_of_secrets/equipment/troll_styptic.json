@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 100.0,
+    "description": "Fast healing 2 for 2d4 rounds and DC 15 Fortitude save to avoid being sickened for the duration of the fast healing",
+    "key": "Troll Styptic",
+    "name": "Troll Styptic",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Alchemical.Consumable"
+      },
+      {
+        "key": "COST",
+        "value": "100"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.43"
+      },
+      {
+        "key": "QUALITY",
+        "value": "Craft DC|25"
+      },
+      {
+        "key": "SPROP",
+        "value": "Fast healing 2 for 2d4 rounds and DC 15 Fortitude save to avoid being sickened for the duration of the fast healing"
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-23T12:44:40Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/campaign_setting/seekers_of_secrets/sos_equip_general.lst",
+    "record_key": "Troll Styptic",
+    "sha256": "6e5a69dc733a4c63ca5bf59948d85649119b6c912d055f4ca7fce57f7991965a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

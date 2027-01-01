@@ -1,0 +1,36 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:39:05Z",
+  "data": {
+    "key": "Totem (Stag)",
+    "name": "Totem (Stag)",
+    "raw_tokens": [
+      {
+        "key": "HITDIE",
+        "value": "10|CLASS=Medicine Man"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "NO"
+      }
+    ],
+    "description": null
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/gods/aeg_gods_templates.lst",
+    "sha256": "a7c5e94471ea11a35f432ed78ecf6615bbf451ee8b0eb4edadc0d9d52a30ccc5",
+    "line": 6,
+    "record_key": "Totem (Stag)"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

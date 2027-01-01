@@ -1,0 +1,47 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 15.0,
+    "description": "+4 on saves vs contact poisons on objects touched.",
+    "key": "Long Gloves",
+    "name": "Long Gloves",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Clothing.Resizable.Hands.Glove"
+      },
+      {
+        "key": "COST",
+        "value": "15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "28"
+      },
+      {
+        "key": "SPROP",
+        "value": "+4 on saves vs contact poisons on objects touched."
+      }
+    ],
+    "weight_lbs": null
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 3,
+    "path": "pathfinder/paizo/player_companion/heroes_of_the_high_court/hothc_equip_general.lst",
+    "record_key": "Long Gloves",
+    "sha256": "2a8e48203bade74806a8f22fdbaeb6d3d502662e8f6463992055d69cb504129a"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

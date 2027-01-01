@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Celerity Additional ~ Burrow",
+    "name": "Celerity Additional / Burrow",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Celerity Additional ~ Burrow"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Celerity_Choice_2e"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "CelerityAdditionalChoice"
+      },
+      {
+        "key": "!PREMOVE",
+        "value": "1,Burrow=1"
+      },
+      {
+        "key": "MOVE",
+        "value": "Burrow,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "MOVEADD|TYPE.Burrow|-1|PREABILITY:1,CATEGORY=Special Ability,Celerity Choice ~ Burrow"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 155,
+    "record_key": "Celerity Additional ~ Burrow"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

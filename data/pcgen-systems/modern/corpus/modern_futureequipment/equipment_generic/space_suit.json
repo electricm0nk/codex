@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T18:02:58Z",
+  "data": {
+    "key": "Space Suit",
+    "name": "Space Suit",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "PROFICIENCY",
+        "value": "ARMOR|Space Suit"
+      },
+      {
+        "key": "TYPE",
+        "value": "Armor.Heavy.Suit.Tactical.Environmental"
+      },
+      {
+        "key": "COST",
+        "value": "26"
+      },
+      {
+        "key": "WT",
+        "value": "50"
+      },
+      {
+        "key": "ACCHECK",
+        "value": "-10"
+      },
+      {
+        "key": "MAXDEX",
+        "value": "0"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "FutureEquipment"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|3|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|AC|4|PREABILITY:1,CATEGORY=FEAT,Armor Proficiency (Heavy)|TYPE=Equipment.REPLACE"
+      },
+      {
+        "key": "SPROP",
+        "value": "enclosed environment suit capable of sustaining life in extremes of temperature and a lack of breathable air, Lic(+1)"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "modern/wizards_of_the_coast/msrd/future/future_equipment/futureequipment_armor.lst",
+    "sha256": "aa4e019e38456aa30236a0263b9c139deec18db0b5e7caeaedad7a26be380d1d",
+    "line": 9,
+    "record_key": "Space Suit"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

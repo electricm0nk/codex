@@ -1,0 +1,103 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "feat_gap_tables/GIANT_HUNTERS_HANDBOOK_FEAT_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "feat_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Arcing Lob",
+      "category": "General",
+      "name": "Arcing Lob",
+      "description": "You can hurl a splash weapon high into the air to break atop large opponents, cascading its contents down on your target or using your opponent's bulk to shield the surrounding area from the spray. When you hit a target that is Large or larger with a splash weapon, you can choose to deal splash damage to all creatures within 5 feet of the target, splash damage to no creatures, or splash damage as normal."
+    },
+    {
+      "key": "Cry Challenge",
+      "category": "General",
+      "name": "Cry Challenge",
+      "description": "By tricking the opponent into making a clumsy swing at you, you provide an opening for your allies. When you take a 5-foot step, you can choose for that step to provoke attacks of opportunity from all opponents that threaten you after the step. You gain a +4 dodge bonus to AC against attacks of opportunity provoked in this manner."
+    },
+    {
+      "key": "Darting Retrieval",
+      "category": "Combat",
+      "name": "Darting Retrieval",
+      "description": "As your ally disarms a foe, you knock the disarmed item out of the way. When an ally who also has this feat disarms an opponent and the disarmed item lands within your melee reach, as an immediate action you can move the disarmed item to another square within your melee reach. If you have at least one hand free and could carry the disarmed item, you can instead pick it up. Using this feat does not provoke an attack of opportunity."
+    },
+    {
+      "key": "Giant-Bane Caster",
+      "category": "General",
+      "name": "Giant-Bane Caster",
+      "description": "You can apply your specialized knowledge of giants' weaknesses in order to make your spells harder for giants to resist. Add to the DC of all saving throws against spells you cast against creatures with the giant subtype, as well as to caster level checks made to overcome the spell resistance of creatures with the giant subtype."
+    },
+    {
+      "key": "Giant-Killer Stance",
+      "category": "Combat",
+      "name": "Giant-Killer Stance",
+      "description": "You can prepare a crippling strike against larger foes that rush into your weapon's reach. You can treat any reach weapon you wield as having the brace property against creatures that are Large or larger. If your readied attack hits, the creature takes a -2 penalty on melee attack rolls for 1 round."
+    },
+    {
+      "key": "Ground-Grabber",
+      "category": "Combat",
+      "name": "Ground-Grabber",
+      "description": "When pressed by big opponents, you hunker down to more easily keep your feet. You gain a +2 competence bonus to your Combat Maneuver Defense against awesome blow, bull rush, drag, reposition, or trip combat maneuvers from opponents larger than you."
+    },
+    {
+      "key": "Harder They Fall",
+      "category": "Combat",
+      "name": "Harder They Fall",
+      "description": "You can work with an ally to move or knock over a foe that's too large for either of you to overcome alone. When you use aid another to grant an ally who also has this feat a +2 bonus on the attack roll for a bull rush or trip combat maneuver, the ally can attempt that maneuver even against foes two or more size categories larger than herself."
+    },
+    {
+      "key": "Mountain-Splitting Strike",
+      "category": "Combat",
+      "name": "Mountain-Splitting Strike",
+      "description": "You have learned techniques to focus the force of an unarmed strike into the most vulnerable parts of a large opponent's anatomy. When you make a charge attack against an opponent at least one size category larger than you, your unarmed attacks deal damage as though you were one size category larger. In addition, you gain a +2 bonus to the DC of any Stunning Fist effect you deliver with this charge attack."
+    },
+    {
+      "key": "Pernicious Stab",
+      "category": "Combat",
+      "name": "Pernicious Stab",
+      "description": "Your deep strikes allow you to deliver poison efficiently when your opponent is off guard. When you hit an opponent with a poisoned weapon and would deal sneak attack damage, you can choose to forgo some or all of the sneak attack damage to increase the poison's chance of success. For every 2d6 points of sneak attack damage you forgo, add 1 to the saving throw DC of the poison delivered with your attack. This increase to the poison save DC does not apply to creatures that are immune to precision damage."
+    },
+    {
+      "key": "Scuttle",
+      "category": "General",
+      "name": "Scuttle",
+      "description": "You know how to keep your head down and crawl away undetected by larger foes. You can crawl at half your normal speed and can take a 5-foot step when crawling. When crawling, you don't provoke attacks of opportunity from opponents that are one or more size categories larger than you."
+    },
+    {
+      "key": "Stone Dodger",
+      "category": "Teamwork",
+      "name": "Stone Dodger",
+      "description": "By working with an ally to gauge the trajectory of incoming attacks, you can more easily avoid taking damage. Whenever you are able to see and hear at least one ally with this feat, you receive a +4 dodge bonus to AC against attacks from hurled rocks (or projectiles of similar shape, including bludgeoning ranged attacks from siege weapons). If you are hit by such an attack while you have this bonus, you can attempt a Reflex save to take only half damage from the attack. The DC for this save is equal to the bonus of the ranged attack used to hurl the rock."
+    },
+    {
+      "key": "Suppress Regeneration",
+      "category": "Combat",
+      "name": "Suppress Regeneration",
+      "description": "You and your allies can extend the length of time the creature's regeneration is suppressed. When you make a successful attack that causes a creature's regeneration ability to cease functioning for at least i round (such as by hitting a troll with alchemist's fire), any ally who also has this feat and is currently threatening the creature can make an attack of opportunity against it. This attack of opportunity deals no damage, but instead extends the time that the creature's regeneration is suppressed by 1 additional round. If multiple allies with this feat hit the creature with this attack of opportunity, the additional rounds of suppression stack."
+    },
+    {
+      "key": "Swing About",
+      "category": "Teamwork",
+      "name": "Swing About",
+      "description": "You can grab an ally and move her to a position near you. If you have a free hand, as a move action you can grab a willing adjacent ally who also has this feat and place her in any other space adjacent to you. This movement does not provoke attacks of opportunity. You can do this only with allies who are able to move freely (not grappled, held, prone, slowed, or otherwise suffering restricted movement) and who are of your size or smaller."
+    },
+    {
+      "key": "Yai-Mimic Spell",
+      "category": "Metamagic",
+      "name": "Yai-Mimic Spell",
+      "description": "You have studied the magical nature of giant oni and can use your spells to imitate their esoteric features. You can modify a ray spell to issue from the center of your forehead, where the third eye would be on a yai. This spell doesn't require somatic components. When the spell is cast, you gain regeneration 1 for a number of rounds equal to the original level of the spell. This regeneration can't regrow lost body parts or reattach severed limbs. Fire or acid damage suppresses this regeneration for 1 round, which counts against the total duration of the regeneration effect. A yai-mimic spell uses up a spell slot 3 levels higher than the spell's actual level."
+    },
+    {
+      "key": "Giant Vendetta",
+      "category": "Story",
+      "name": "Giant Vendetta",
+      "description": null
+    }
+  ]
+}

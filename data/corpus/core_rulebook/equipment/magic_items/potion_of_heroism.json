@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "+2 morale bonus on attack rolls, saves, and skill checks for 50 minutes",
     "key": "Potion of Heroism",
-    "name": "Potion",
+    "name": "Potion of Heroism",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

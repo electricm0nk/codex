@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Herald Squire ~ Introduction",
+    "name": "Introduction",
+    "class": "Cavalier",
+    "description": "Whenever a herald squire tries to influence a creature's attitude with the Diplomacy skill for the first time, she may roll her Diplomacy check twice and take the best result. In addition, any improvement of a creature's attitude toward the herald squire also applies to her knight.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Herald Squire ~ Introduction"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.CavalierClassFeatures.SpecialQuality.Extraordinary.CavalierTactician"
+      },
+      {
+        "key": "DESC",
+        "value": "Whenever a herald squire tries to influence a creature's attitude with the Diplomacy skill for the first time, she may roll her Diplomacy check twice and take the best result. In addition, any improvement of a creature's attitude toward the herald squire also applies to her knight."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.21"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/knights_of_the_inner_sea/kotis_abilities_class.lst",
+    "sha256": "2850b88ac63d14f9de097e498ea8fa2566cb615cf867a5a4bd568ff9a01f7b03",
+    "line": 12,
+    "record_key": "Herald Squire ~ Introduction"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

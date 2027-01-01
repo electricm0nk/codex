@@ -1,0 +1,8 @@
+{"sub_cause": "G", "path": ".github/workflows/check-release-manifest.yml", "line": 27, "old": "      - 'apps/desktop/src/sd16/**'", "new": null}
+{"sub_cause": "G", "path": ".github/workflows/check-release-manifest.yml", "line": 28, "old": "      - 'apps/desktop/src/sd17/**'", "new": null}
+{"sub_cause": "G", "path": ".github/workflows/check-release-manifest.yml", "line": 110, "old": "do not satisfy the SD-16 binding doctrine:", "new": "do not satisfy the release-manifest binding rules:"}
+{"sub_cause": "G", "path": ".github/workflows/promotion-gates.yml", "line": 219, "old": "`promotion-gates.yml` (SD-16 E5-F3a) at", "new": "`promotion-gates.yml` at"}
+{"sub_cause": "G", "path": ".github/workflows/promotion-gates.yml", "line": 220, "old": "            printf 'Doctrine reference: `programs/codex/requirements/SD-16-feedback-loop-and-self-update-hardening/technical-requirements.md` \u00a7\"Promotion Gate Requirements\".\\n\\n'", "new": null}
+{"sub_cause": "G", "path": ".github/workflows/promotion-gates.yml", "line": 291, "old": "'sd16-e5-f3a/promotion-gate'", "new": "'promotion-gates/promotion-gate'"}
+{"sub_cause": "M", "path": "apps/desktop/src/App.tsx", "line": 425, "old": "per the SD-11 bug-report intake contract", "new": "per the bug-report intake contract"}
+{"sub_cause": "M", "path": "apps/desktop/src/App.tsx", "line": 654, "old": "per the SD-11", "new": "per the"}

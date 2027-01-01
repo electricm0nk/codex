@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:52:32Z",
+  "data": {
+    "key": "Purity",
+    "name": "Purity",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.102"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +2 bonus to any saving throws versus toxins or disease. You also gain a +2 bonus to any saving throws versus the special attacks of undead."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Purity=1|Detect Undead|Purity=2|Consecrate|Purity=3|Remove Disease|Purity=4|Neutralize Poison|Purity=5|Resist Poison|Purity=6|Banishment|Purity=7|Stone to Flesh|Purity=8|Antipathy|Purity=9|Soul Bind"
+      }
+    ],
+    "description": "You gain a +2 bonus to any saving throws versus toxins or disease. You also gain a +2 bonus to any saving throws versus the special attacks of undead."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/fantasy_community_council/diadamon_pantheon/diadamon_domain.lst",
+    "sha256": "c56dd00d84d847fbbac5f994bf1fe8c6d2d0551c7fb05d24a5eb0f7c7420012c",
+    "line": 12,
+    "record_key": "Purity"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T01:07:22Z",
+  "data": {
+    "key": "Nosferatu Swarm Form",
+    "name": "Swarm Form",
+    "description": "As a standard action, a nosferatu can change into a bat swarm, centipede swarm, rat swarm, or spider swarm. The nosferatu gains the natural weapons and extraordinary special attacks of the swarm it has transformed into. The swarm has the same number of hit points as the nosferatu. While in swarm form, a nosferatu can't use its claw attacks or any of its special attacks. It retains the defensive abilities, weaknesses, and special qualities it gains from being a nosferatu, counts as an undead creature, and can use any of the swarm's abilities and defenses. It can remain in swarm form until it assumes another form or until the next sunrise.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Nosferatu Swarm Form"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "As a standard action, a nosferatu can change into a bat swarm, centipede swarm, rat swarm, or spider swarm. The nosferatu gains the natural weapons and extraordinary special attacks of the swarm it has transformed into. The swarm has the same number of hit points as the nosferatu. While in swarm form, a nosferatu can't use its claw attacks or any of its special attacks. It retains the defensive abilities, weaknesses, and special qualities it gains from being a nosferatu, counts as an undead creature, and can use any of the swarm's abilities and defenses. It can remain in swarm form until it assumes another form or until the next sunrise."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.269"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/curse_of_the_crimson_throne/ap8/ap8_abilities.lst",
+    "sha256": "3f7714ecbf5d5b4bca8c8ab9a84904c6c9d7209a5c7d25592455aa46fe514123",
+    "line": 24,
+    "record_key": "Nosferatu Swarm Form"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

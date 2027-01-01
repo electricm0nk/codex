@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chernasardo Warden ~ Sprite Step",
+    "name": "Guerrilla Tactics - Sprite Step",
+    "class": "Chernasardo Warden",
+    "description": "You gain a +4 competence bonus to Acrobatics and Climb whilst moving through wooded terrain. While climbing, you do not lose your Dexterity bonus to AC and do not take a penalty for climbing quickly.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chernasardo Warden ~ Sprite Step"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Class Feature.Chernasardo Warden Class Feature.SpecialQuality.Extraordinary.Sprite Step"
+      },
+      {
+        "key": "DESC",
+        "value": "You gain a +4 competence bonus to Acrobatics and Climb whilst moving through wooded terrain. While climbing, you do not lose your Dexterity bonus to AC and do not take a penalty for climbing quickly."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_abilities_class.lst",
+    "sha256": "500526a634f2f2a8c3a128e2810255131df17805dd598e1378516ecde5cba210",
+    "line": 16,
+    "record_key": "Chernasardo Warden ~ Sprite Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

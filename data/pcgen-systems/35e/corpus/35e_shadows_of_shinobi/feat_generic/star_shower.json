@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:28:13Z",
+  "data": {
+    "key": "Star Shower",
+    "name": "Star Shower",
+    "description": "You can produce an almost literal storm of attacks against an opponent, throwing dozens of shurikens with amazing speed, although with less power and accuracy. Using this technique, the ninja usually poison their enemies quickly and deadly.",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.Fighter"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Quick Draw"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Exotic Weapon Proficiency (Shuriken),Exotic Weapon Proficiency (Bo Shuriken),Exotic Weapon Proficiency (Tsubute),Exotic Weapon Proficiency (Uchi Ne)"
+      },
+      {
+        "key": "PRESTAT",
+        "value": "1,DEX=15"
+      },
+      {
+        "key": "DESC",
+        "value": "You can produce an almost literal storm of attacks against an opponent, throwing dozens of shurikens with amazing speed, although with less power and accuracy. Using this technique, the ninja usually poison their enemies quickly and deadly."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.29"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/secular_games/shadows_of_shinobi/shadows_of_shinobi_feat.lst",
+    "sha256": "98926570b615c897aa30681af4b7f426f5f943600cfa8b3b913e7366502f2e00",
+    "line": 11,
+    "record_key": "Star Shower"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

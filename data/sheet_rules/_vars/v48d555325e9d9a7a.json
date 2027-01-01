@@ -1,0 +1,1 @@
+{"var":"v48d555325e9d9a7a","label":"Elf Racial Casting Mod","declared_by":["core_rulebook:ability:racial_traits_elf"],"contributions":[{"rule_id":"core_rulebook:ability:racial_traits_elf","expr":{"AbilityMod":"Cha"},"when":"Always"}],"provenance":{}}

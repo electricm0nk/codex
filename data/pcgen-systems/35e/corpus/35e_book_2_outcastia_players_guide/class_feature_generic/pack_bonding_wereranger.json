@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Pack Bonding ~ Wereranger",
+    "name": "Pack Bonding",
+    "description": "see through the eyes of one of his followers or hear through their ears up to a maximum range of 3 miles from the target animal. Gain the racial bonus of those skills with the animal pack.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Pack Bonding ~ Wereranger"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "see through the eyes of one of his followers or hear through their ears up to a maximum range of 3 miles from the target animal."
+      },
+      {
+        "key": "DESC",
+        "value": "Gain the racial bonus of those skills with the animal pack."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.144"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_abilities_class_prestige.lst",
+    "sha256": "dddff8fa7364f47afa665a64e26cdd6698a520298fcac8e41d31b40491968a7a",
+    "line": 368,
+    "record_key": "Pack Bonding ~ Wereranger"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

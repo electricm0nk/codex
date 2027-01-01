@@ -1,0 +1,161 @@
+{
+  "campaign": "Curses!",
+  "files": {
+    "listed_but_absent": [],
+    "listed_from_other_books": [],
+    "not_enumerated": [
+      "curses_abilitycategories.lst"
+    ],
+    "not_ingested": {
+      "35e/12_to_midnight/curses/curses_abilitycategories.lst": {
+        "rows": 3,
+        "tag": "ABILITYCATEGORY"
+      }
+    },
+    "options_on_files_of_other_books": [],
+    "own": [
+      "35e/12_to_midnight/curses/curses_abilities_class.lst",
+      "35e/12_to_midnight/curses/curses_abilitycategories.lst",
+      "35e/12_to_midnight/curses/curses_classes.lst",
+      "35e/12_to_midnight/curses/curses_feats.lst",
+      "35e/12_to_midnight/curses/curses_skills.lst",
+      "35e/12_to_midnight/curses/curses_spells.lst",
+      "35e/12_to_midnight/curses/curses_templates.lst"
+    ],
+    "read_as_windows_1252": []
+  },
+  "game_mode": "35e",
+  "generated_by": "scripts/book_lane.py",
+  "id": "35e_curses",
+  "kinds": {
+    "class": {
+      "excluded": {},
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "held": 20,
+      "pcgen": 20
+    },
+    "feat": {
+      "excluded": {},
+      "held": 13,
+      "pcgen": 13
+    },
+    "skill": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    },
+    "spell": {
+      "excluded": {},
+      "held": 18,
+      "pcgen": 18
+    },
+    "template": {
+      "excluded": {},
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 5,
+    "islicensed": null,
+    "isogl": true,
+    "license_lines": 0,
+    "license_lines_claiming_names": [],
+    "pi_names": 0,
+    "pi_review": "not needed",
+    "records_processed": 85,
+    "records_redacted": 0,
+    "third_party_copyright_lines": [
+      1,
+      5
+    ]
+  },
+  "needs": [],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "35e/12_to_midnight/curses/curses.pcc",
+  "rows": {
+    "mod_rows_as_records": 28,
+    "mod_rows_merged": 0,
+    "mod_rows_not_merged": [],
+    "not_units": {
+      "class level or SUBCLASS line (in its class record: data.class_lines)": [
+        "curses_classes.lst:11",
+        "curses_classes.lst:12",
+        "curses_classes.lst:13",
+        "curses_classes.lst:14",
+        "curses_classes.lst:15",
+        "curses_classes.lst:16",
+        "curses_classes.lst:17",
+        "curses_classes.lst:18",
+        "curses_classes.lst:19",
+        "curses_classes.lst:20",
+        "curses_classes.lst:30",
+        "curses_classes.lst:31",
+        "curses_classes.lst:32",
+        "curses_classes.lst:34",
+        "curses_classes.lst:35",
+        "curses_classes.lst:36",
+        "curses_classes.lst:37",
+        "curses_classes.lst:38",
+        "curses_classes.lst:48",
+        "curses_classes.lst:49",
+        "curses_classes.lst:50",
+        "curses_classes.lst:51",
+        "curses_classes.lst:52",
+        "curses_classes.lst:53",
+        "curses_classes.lst:54",
+        "curses_classes.lst:55",
+        "curses_classes.lst:56",
+        "curses_classes.lst:57",
+        "curses_classes.lst:67",
+        "curses_classes.lst:68",
+        "curses_classes.lst:69",
+        "curses_classes.lst:71",
+        "curses_classes.lst:72",
+        "curses_classes.lst:73",
+        "curses_classes.lst:74",
+        "curses_classes.lst:75",
+        "curses_classes.lst:76",
+        "curses_classes.lst:77",
+        "curses_classes.lst:78",
+        "curses_classes.lst:79",
+        "curses_classes.lst:80"
+      ],
+      "further CLASS: line of the class above (in its class record: data.class_lines)": [
+        "curses_classes.lst:10",
+        "curses_classes.lst:26",
+        "curses_classes.lst:28",
+        "curses_classes.lst:44",
+        "curses_classes.lst:46",
+        "curses_classes.lst:63",
+        "curses_classes.lst:65",
+        "curses_classes.lst:8"
+      ]
+    },
+    "pcc_rule_lines": [],
+    "source_rows": 134
+  },
+  "schema_version": 1,
+  "system": "35e",
+  "todo": [
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/35e/12_to_midnight/curses/curses.pcc\"",
+      "what": "third-party COPYRIGHT line(s) [1, 5] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "35e/12_to_midnight/curses/curses.pcc"
+    },
+    {
+      "command": "grep -c -v -E '^(#|[[:space:]]*$|SOURCE[A-Z]*:)' \"$PCGEN_CORPUS_ROOT/35e/12_to_midnight/curses/curses_abilitycategories.lst\"",
+      "what": "3 row(s) of 1 ABILITYCATEGORY file(s) not ingested: no record shape for the kind (book.json files.not_ingested)",
+      "where": "35e/12_to_midnight/curses/curses_abilitycategories.lst"
+    },
+    {
+      "command": "find data/pcgen-systems/35e/corpus/35e_curses -path '*_mod/*.json' | wc -l",
+      "what": "28 .MOD row(s) of another book's records held as <kind>_mod/ records of this book, not merged into the record they change (book.json rows.mod_rows_as_records)",
+      "where": "curses_spells.lst"
+    }
+  ]
+}

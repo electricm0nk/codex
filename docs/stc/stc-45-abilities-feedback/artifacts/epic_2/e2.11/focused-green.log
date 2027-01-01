@@ -1,0 +1,5 @@
+test rules_core::ability_budget::tests::ability_budget_class_features_a_base_category_abilityselection_is_a_parameter_pick ... ignored, slow
+test rules_core::ability_budget::tests::ability_budget_class_features_a_held_record_s_own_once_only_prerequisite_leaves_its_pool_line_open ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_pool_line_gated_on_an_uncarried_fact_is_open_and_prints_its_prerequisite ... ok
+test rules_core::ability_budget::tests::ability_budget_class_features_a_vow_monk_can_pick_a_vow ... ok
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 3293 filtered out; finished in 13.97s

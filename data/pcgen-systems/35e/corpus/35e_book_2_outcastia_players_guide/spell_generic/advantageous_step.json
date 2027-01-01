@@ -1,0 +1,76 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:41:07Z",
+  "data": {
+    "key": "Advantageous Step",
+    "name": "Advantageous Step",
+    "description": "Teleport to location desired within range.",
+    "raw_tokens": [
+      {
+        "key": "CLASSES",
+        "value": "Murmur=2"
+      },
+      {
+        "key": "SCHOOL",
+        "value": "Conjuration"
+      },
+      {
+        "key": "SUBSCHOOL",
+        "value": "Teleportation"
+      },
+      {
+        "key": "COMPS",
+        "value": " V"
+      },
+      {
+        "key": "CASTTIME",
+        "value": " 1 move action"
+      },
+      {
+        "key": "RANGE",
+        "value": " 20 ft. + 10 ft./level"
+      },
+      {
+        "key": "TARGETAREA",
+        "value": " You and touched objects or other touched willing creatures"
+      },
+      {
+        "key": "DURATION",
+        "value": " Instantaneous"
+      },
+      {
+        "key": "SAVEINFO",
+        "value": " None and Will negates (object)"
+      },
+      {
+        "key": "SPELLRES",
+        "value": " No and Yes (object)"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.72"
+      },
+      {
+        "key": "DESC",
+        "value": "Teleport to location desired within range."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/nitehawk_interactive/outcastia_campaign_setting/players_guidebook/ocs_book_2_spells.lst",
+    "sha256": "cf27afffe500a2ae298eb4658571de8e3abb6414287e79219543806c1ac3d387",
+    "line": 149,
+    "record_key": "Advantageous Step"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

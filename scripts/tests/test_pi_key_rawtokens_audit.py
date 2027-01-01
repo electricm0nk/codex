@@ -14,7 +14,7 @@ import unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pi_key_rawtokens_audit as audit  # noqa: E402
-from sd32_t9_pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
+from pi_review_feat_equipment import PI_BLACKLIST_TERMS  # noqa: E402
 
 _TERM = PI_BLACKLIST_TERMS[10]  # a real blacklisted deity name, referenced by index only
 

@@ -1,0 +1,28 @@
+card	lane	cargo	minutes
+C1	main	no	1.5
+E0.1	main	no	1.8
+E0.2	main	no	1.5
+E0.5	import	no	13.9
+E0.3	main	no	12.3
+E0.6	engine	no	23.0
+E1.1	tests	no	26.9
+E0.8	import	no	13.8
+E5.1	editor	no	32.5
+E6.1	systems	1	45.2
+E0.9	import	no	20.0
+E5.2	editor	no	18.1
+E3.1	gear	1	63.1
+E8.1	spells	1	108.6
+E0.4	main	all	130.9
+E0.7	engine	1	142.1
+E3.2	gear	1	125.1
+E0.10	engine	1	28.0
+cargo no: n=11 median=13.9 min max=32.5 min
+cargo 1: n=6 median=85.9 min max=142.1 min
+cargo all: n=1 median=130.9 min max=130.9 min
+inputs: builds=186 e413_cards=0 extra_books=0
+run A: cards_left=10 longest_lane_h=12.8 cargo_slot_h_div3=5.8 projection_h=12.8 ok
+run B: cards_left=32 longest_lane_h=16.5 cargo_slot_h_div3=21.6 projection_h=21.6 ok
+run C: cards_left=23 longest_lane_h=24.8 cargo_slot_h_div3=15.7 projection_h=24.8 ok
+run D: cards_left=5 longest_lane_h=4.1 cargo_slot_h_div3=2.2 projection_h=4.1 ok
+run C passes 7 days at 101 discovered E4.13 cards

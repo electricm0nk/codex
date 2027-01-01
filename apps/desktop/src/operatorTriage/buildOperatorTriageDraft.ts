@@ -105,11 +105,11 @@ export const REPRODUCTION_STATUSES: readonly ReproductionStatus[] = [
  * text can never be misread as a positive success claim.)
  */
 export const AUTHORITY_DISCLAIMERS: readonly string[] = [
-  'This is an operator-entered SD-15 triage / regression-receipt DRAFT only.',
+  'This is an operator-entered triage / regression-receipt DRAFT only.',
   'This draft performs no submission and files nothing; transport stays out of scope.',
   'This draft performs no status-surface reconciliation and asserts no reconciliation success.',
   'This draft asserts no tranche closure and no authoritative triage completion.',
-  'The primary SD-15 class and outcome state are operator-entered judgments, not auto-classified from tester narrative.',
+  'The primary triage class and outcome state are operator-entered judgments, not auto-classified from tester narrative.',
 ];
 
 /** Explicit operator-entered SD-15 judgment fields. */
@@ -139,7 +139,7 @@ export interface OperatorInput {
   outcomeState: string;
   adjacentAuthorityReferences: string[];
   supportStateContext?: string | null;
-  sd14PersistenceMigrationContext?: string | null;
+  persistenceMigrationContext?: string | null;
 
   // Claim statement (schema section 5, operator-added parts)
   claimSummary?: string | null;
@@ -216,7 +216,7 @@ export interface WorkflowAndAuthorityContext {
   outcomeStateInput: string | null;
   adjacentAuthorityReferences: string[];
   supportStateContext: string | null;
-  sd14PersistenceMigrationContext: string | null;
+  persistenceMigrationContext: string | null;
 }
 
 export interface ClaimStatement {
@@ -355,7 +355,7 @@ export function buildOperatorTriageDraft(
       outcomeStateInput,
       adjacentAuthorityReferences,
       supportStateContext: blankToNull(operator.supportStateContext),
-      sd14PersistenceMigrationContext: blankToNull(operator.sd14PersistenceMigrationContext),
+      persistenceMigrationContext: blankToNull(operator.persistenceMigrationContext),
     },
     claimStatement: {
       observedBehavior: fieldValue(evidence, 'observedBehavior'),
@@ -414,10 +414,10 @@ function collectOperatorProblems(context: OperatorProblemContext): string[] {
   }
 
   if (!context.primaryClassInput) {
-    problems.push('Primary SD-15 class is a required operator-added field but is missing.');
+    problems.push('Primary triage class is a required operator-added field but is missing.');
   } else if (!context.classRecognized) {
     problems.push(
-      `Primary SD-15 class "${context.primaryClassInput}" is not one of the recognized SD-15 triage classes.`
+      `Primary triage class "${context.primaryClassInput}" is not one of the recognized triage classes.`
     );
   }
 
@@ -425,7 +425,7 @@ function collectOperatorProblems(context: OperatorProblemContext): string[] {
     problems.push('Outcome state is a required operator-added field but is missing.');
   } else if (!context.outcomeStateRecognized) {
     problems.push(
-      `Outcome state "${context.outcomeStateInput}" is not one of the recognized SD-15 outcome states.`
+      `Outcome state "${context.outcomeStateInput}" is not one of the recognized outcome states.`
     );
   }
 
@@ -433,7 +433,7 @@ function collectOperatorProblems(context: OperatorProblemContext): string[] {
     problems.push('Reproduction status is a required operator-added field but is missing.');
   } else if (!context.reproductionStatusRecognized) {
     problems.push(
-      `Reproduction status "${context.reproductionStatusInput}" is not one of the recognized SD-15 reproduction statuses.`
+      `Reproduction status "${context.reproductionStatusInput}" is not one of the recognized reproduction statuses.`
     );
   }
 
@@ -492,7 +492,7 @@ function buildPartitions(
     operatorEntry('lastUpdatedAt', 'Last updated at', blankToNull(operator.lastUpdatedAt)),
     operatorEntry('supersedesReceiptId', 'Supersedes receipt id', blankToNull(operator.supersedesReceiptId)),
     operatorEntry('evidenceOwner', 'Evidence owner', blankToNull(operator.evidenceOwner)),
-    operatorEntry('primaryClass', 'Primary SD-15 class', resolved.primaryClassInput),
+    operatorEntry('primaryClass', 'Primary triage class', resolved.primaryClassInput),
     operatorEntry('outcomeState', 'Outcome state', resolved.outcomeStateInput),
     operatorEntry(
       'adjacentAuthorityReferences',
@@ -501,9 +501,9 @@ function buildPartitions(
     ),
     operatorEntry('supportStateContext', 'Support-state context', blankToNull(operator.supportStateContext)),
     operatorEntry(
-      'sd14PersistenceMigrationContext',
-      'SD-14 persistence/migration context',
-      blankToNull(operator.sd14PersistenceMigrationContext)
+      'persistenceMigrationContext',
+      'Persistence/migration context',
+      blankToNull(operator.persistenceMigrationContext)
     ),
     operatorEntry('operatorProvenanceHandle', 'Operator provenance handle', blankToNull(operator.operatorProvenanceHandle)),
     operatorEntry('commitOrBuildIdentity', 'Commit or build identity', blankToNull(operator.commitOrBuildIdentity)),
@@ -585,7 +585,7 @@ function renderTextDraft(
 ): string {
   const lines: string[] = [];
 
-  lines.push('SD-15 OPERATOR TRIAGE / REGRESSION-RECEIPT DRAFT');
+  lines.push('OPERATOR TRIAGE / REGRESSION-RECEIPT DRAFT');
   lines.push('(operator-entered judgment; not for submission; no reconciliation; no closure claim)');
   lines.push('');
 
@@ -624,7 +624,7 @@ function renderTextDraft(
   lines.push('== Workflow and adjacent-authority context ==');
   lines.push(`Bounded workflow under test: ${render(draft.workflowAndAuthorityContext.boundedWorkflowUnderTest)}`);
   lines.push(`Current data-source identity: ${render(draft.workflowAndAuthorityContext.currentDataSourceIdentity)}`);
-  lines.push(`Primary SD-15 class (operator-entered): ${renderClass(draft)}`);
+  lines.push(`Primary triage class (operator-entered): ${renderClass(draft)}`);
   lines.push(`Outcome state (operator-entered): ${renderOutcome(draft)}`);
   lines.push(
     `Adjacent-authority references: ${
@@ -634,7 +634,7 @@ function renderTextDraft(
     }`
   );
   lines.push(`Support-state context: ${render(draft.workflowAndAuthorityContext.supportStateContext)}`);
-  lines.push(`SD-14 persistence/migration context: ${render(draft.workflowAndAuthorityContext.sd14PersistenceMigrationContext)}`);
+  lines.push(`Persistence/migration context: ${render(draft.workflowAndAuthorityContext.persistenceMigrationContext)}`);
   lines.push('');
 
   lines.push('== Claim statement ==');
@@ -678,12 +678,12 @@ function renderTextDraft(
     lines.push('Operator-added completeness problems: none');
   }
   if (status.evidenceProblems.length > 0) {
-    lines.push('Underlying SD-11 evidence problems:');
+    lines.push('Underlying feedback evidence problems:');
     for (const problem of status.evidenceProblems) {
       lines.push(`- ${problem}`);
     }
   } else {
-    lines.push('Underlying SD-11 evidence problems: none');
+    lines.push('Underlying feedback evidence problems: none');
   }
 
   return lines.join('\n');
@@ -702,7 +702,7 @@ function renderClass(draft: OperatorTriageDraft): string {
     return `${context.primaryClassLabel} (${context.primaryClassId})`;
   }
   if (context.primaryClassInput) {
-    return `${context.primaryClassInput} [unrecognized SD-15 class]`;
+    return `${context.primaryClassInput} [unrecognized class]`;
   }
   return ABSENT_MARKER;
 }
@@ -713,7 +713,7 @@ function renderOutcome(draft: OperatorTriageDraft): string {
     return context.outcomeState;
   }
   if (context.outcomeStateInput) {
-    return `${context.outcomeStateInput} [unrecognized SD-15 outcome state]`;
+    return `${context.outcomeStateInput} [unrecognized outcome state]`;
   }
   return ABSENT_MARKER;
 }
@@ -724,7 +724,7 @@ function renderReproduction(draft: OperatorTriageDraft): string {
     return context.reproductionStatus;
   }
   if (context.reproductionStatusInput) {
-    return `${context.reproductionStatusInput} [unrecognized SD-15 reproduction status]`;
+    return `${context.reproductionStatusInput} [unrecognized reproduction status]`;
   }
   return ABSENT_MARKER;
 }

@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T20:03:45Z",
+  "data": {
+    "key": "Car (Sub-compact)",
+    "name": "Car (Sub-compact)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Vehicle.Automobile.Standard.Container"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "*UNLIM"
+      },
+      {
+        "key": "COST",
+        "value": "1"
+      },
+      {
+        "key": "SIZE",
+        "value": "M"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.148"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLESPEED|450"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEDEFENSE|13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHANDLING|3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEWOUNDPOINTS|70"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|VEHICLEHARDNESS|3"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "spycraft/crafty_games/spycraft/spycraft/spycraft_vehicles.lst",
+    "sha256": "618194578cd33cf8fe98b41621927f5055740a92788c5169709357d758438b66",
+    "line": 40,
+    "record_key": "Car (Sub-compact)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

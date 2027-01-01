@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Chosen One ~ Lay on Paws",
+    "name": "Lay on Paws",
+    "class": "Paladin",
+    "description": "A chosen one's familiar is able to borrow some of her divine energy to heal itself and others. The familiar can use the chosen one's lay on hands ability, including all of her mercies, but each such use consumes two uses of the paladin's lay on hands ability. The familiar can also channel positive energy, but each such use consumes four uses of the paladin's lay on hands ability.|PRECLASS:1,Paladin=4 This ability alters lay on hands and channel positive energy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Chosen One ~ Lay on Paws"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paladin Class Features.ChosenOneClassFeatures.SpecialQuality.Supernatural"
+      },
+      {
+        "key": "DESC",
+        "value": "A chosen one's familiar is able to borrow some of her divine energy to heal itself and others. The familiar can use the chosen one's lay on hands ability, including all of her mercies, but each such use consumes two uses of the paladin's lay on hands ability."
+      },
+      {
+        "key": "DESC",
+        "value": "The familiar can also channel positive energy, but each such use consumes four uses of the paladin's lay on hands ability.|PRECLASS:1,Paladin=4"
+      },
+      {
+        "key": "DESC",
+        "value": "This ability alters lay on hands and channel positive energy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/familiar_folio/ff_abilities_class.lst",
+    "sha256": "2ca66fb2933ae4d8456a8b77cf7491593ab129ba4f661d94c47af640855b8ed3",
+    "line": 102,
+    "record_key": "Chosen One ~ Lay on Paws"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

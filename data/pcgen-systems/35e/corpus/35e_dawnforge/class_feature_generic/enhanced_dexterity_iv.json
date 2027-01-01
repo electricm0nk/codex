@@ -1,0 +1,110 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:23:43Z",
+  "data": {
+    "key": "Enhanced Dexterity IV",
+    "name": "Enhanced Dexterity IV",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedDEX"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedDEX"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,4"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Dexterity IV"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p52"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary_mod.lst",
+        "line": 17,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "DawnArcherLPL4.FleetwindLPL4"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "LegendaryEnhancedDEX"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.LegendaryEnhancedDEX"
+      },
+      {
+        "key": "PREVARGTEQ",
+        "value": "LegendaryEnhanced,4"
+      },
+      {
+        "key": "SAB",
+        "value": "Enhanced Dexterity IV"
+      },
+      {
+        "key": "BONUS",
+        "value": "STAT|DEX|4|TYPE=Legendary"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p52"
+      },
+      {
+        "key": "TYPE",
+        "value": "DawnArcherLPL4.FleetwindLPL4"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/dawn_forge/dawn_forge_campaign_setting/dawnforge_abilities_class_legendary.lst",
+    "sha256": "e5521efd1bc9776093e608b39f26a2d6f7217b14319dfbe7546c3b1c0e6ff609",
+    "line": 60,
+    "record_key": "Enhanced Dexterity IV"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

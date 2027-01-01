@@ -1,0 +1,128 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L2 ~ Heroism",
+    "name": "Innate Enchantment / Heroism",
+    "description": "&nl;[At Will] +2 Morale Bonus to Attacks, Saves, and Skill Checks",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L2 ~ Heroism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_02_Heroism"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;[At Will] +2 Morale Bonus to Attacks, Saves, and Skill Checks"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|2|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|2|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.NormalSkill|2|TYPE=Morale"
+      },
+      {
+        "key": "COST",
+        "value": "8400"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+        "line": 460,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "IELesserOutsider"
+          }
+        ]
+      },
+      {
+        "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_enchantments.lst",
+        "line": 196,
+        "raw_tokens": [
+          {
+            "key": "TYPE",
+            "value": "IELesserOutsider"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L2 ~ Heroism"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_02_Heroism"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;[At Will] +2 Morale Bonus to Attacks, Saves, and Skill Checks"
+      },
+      {
+        "key": "BONUS",
+        "value": "COMBAT|TOHIT|2|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SAVE|ALL|2|TYPE=Morale"
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.NormalSkill|2|TYPE=Morale"
+      },
+      {
+        "key": "COST",
+        "value": "8400"
+      },
+      {
+        "key": "TYPE",
+        "value": "IELesserOutsider"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 453,
+    "record_key": "Innate Enchantment ~ L2 ~ Heroism"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,51 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 10000.0,
+    "description": "Once per day as a standard action, the wearer can touch the bracelet to a creature with a gaze attack (requiring a successful touch attack for unwilling creatures) and become immune to natural gaze attacks from all creatures of that kind for the following 24 hours. This ability does not grant immunity to gaze attacks from spells or magic items such as eyes of doom. For the duration of this immunity, the five charms on the bracelet each appear to be closed eyes. When the wearer fails a save against a gaze attack, she can expend a charm from the bracelet as an immediate action to reroll that saving throw, but must take the second result even if it is worse. An expended charm crumbles to dust. When the last charm is expended, the lidless charm bracelet loses all magical properties.",
+    "key": "Lidless Charm Bracelet",
+    "name": "Lidless Charm Bracelet",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Wondrous.Magic"
+      },
+      {
+        "key": "COST",
+        "value": "10000"
+      },
+      {
+        "key": "WT",
+        "value": "1"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      },
+      {
+        "key": "SPROP",
+        "value": "Once per day as a standard action, the wearer can touch the bracelet to a creature with a gaze attack (requiring a successful touch attack for unwilling creatures) and become immune to natural gaze attacks from all creatures of that kind for the following 24 hours. This ability does not grant immunity to gaze attacks from spells or magic items such as eyes of doom. For the duration of this immunity, the five charms on the bracelet each appear to be closed eyes. When the wearer fails a save against a gaze attack, she can expend a charm from the bracelet as an immediate action to reroll that saving throw, but must take the second result even if it is worse. An expended charm crumbles to dust. When the last charm is expended, the lidless charm bracelet loses all magical properties."
+      }
+    ],
+    "weight_lbs": 1.0
+  },
+  "ingested_at": "2026-12-24T03:03:29Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 15,
+    "path": "pathfinder/paizo/adventure_path/ironfang_invasion/ap116/ap116_equip.lst",
+    "record_key": "Lidless Charm Bracelet",
+    "sha256": "f2ea2837b181e8ae76885eaf16dda13ee6879d2f2e7aabc3076c27182547bd2f"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

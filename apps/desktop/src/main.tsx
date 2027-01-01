@@ -1,6 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './theme.css';
+// The rich Markdown editor's styles, here at the entry so a Node test that imports App never loads CSS.
+import '@mdxeditor/editor/style.css';
+import './editor/mdxWikilinks.css';
 import App from './App';
 import { installUiProbe } from './testSupport/uiProbe';
 

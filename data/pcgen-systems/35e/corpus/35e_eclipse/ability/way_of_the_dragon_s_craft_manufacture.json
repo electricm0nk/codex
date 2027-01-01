@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Way of the Dragon's Craft ~ Manufacture",
+    "name": "Way of the Dragon's Craft / Manufacture",
+    "description": "(+6 CP, requires Forge of the Dragon). With Manufacture, a character can speed up item creation by a factor of ten. The quality of the character's work does not suffer, and if he or she would normally take extra time to create masterwork of other high quality items, it does not require that extra time.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Way of the Dragon's Craft ~ Manufacture"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Path of the Dragon_2q"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "PathoftheDragon.WayofDragonsCraft"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Way of the Dragon's Craft ~ Manufacture"
+      },
+      {
+        "key": "DESC",
+        "value": "(+6 CP, requires Forge of the Dragon). With Manufacture, a character can speed up item creation by a factor of ten. The quality of the character's work does not suffer, and if he or she would normally take extra time to create masterwork of other high quality items, it does not require that extra time."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.95"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 490,
+    "record_key": "Way of the Dragon's Craft ~ Manufacture"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

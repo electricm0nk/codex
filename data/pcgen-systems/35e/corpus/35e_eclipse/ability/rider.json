@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Rider",
+    "name": "Rider",
+    "description": "(6 CP). With Rider, characters can aid their mounts in battle. This initially allows them to use a Ride roll in place of his or her mount's AC to negate a hit on the mount once per round. A Rider is not limited to any specific creature or type of creature.",
+    "raw_tokens": [
+      {
+        "key": "SORTKEY",
+        "value": "Rider_1a"
+      },
+      {
+        "key": "OUTPUTNAME",
+        "value": "Rider"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(6 CP). With Rider, characters can aid their mounts in battle. This initially allows them to use a Ride roll in place of his or her mount's AC to negate a hit on the mount once per round. A Rider is not limited to any specific creature or type of creature."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.41"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 669,
+    "record_key": "Rider"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

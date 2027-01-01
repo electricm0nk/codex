@@ -1,0 +1,54 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T09:47:55Z",
+  "data": {
+    "key": "Bow Nomad ~ Twin Bows",
+    "name": "Twin Bows",
+    "description": "At 1st level, a Bow Nomad can simultaneously wield a combination of two of any ofthe following ranged weapons: shortbow, longbow, and their composite versions. When a Bow Nomad makes a full attack with two bows, twoweapon penalties apply and can be offset with TwoWeapon Fighting feats. Since bows aren't light weapons, a Bow Nomad with Two-Weapon Fighting takes a -4 penalty on attacks with each ofher bows. Extra attacks from other sources, such as those granted by Manyshot or Rapid Shot, can be applied to only one of the wielded bows per round. This ability replaces wild empathy.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Bow Nomad ~ Twin Bows"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Bow Nomad 1"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Ranger Class Feature.SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "At 1st level, a Bow Nomad can simultaneously wield a combination of two of any ofthe following ranged weapons: shortbow, longbow, and their composite versions. When a Bow Nomad makes a full attack with two bows, twoweapon penalties apply and can be offset with TwoWeapon Fighting feats. Since bows aren't light weapons, a Bow Nomad with Two-Weapon Fighting takes a -4 penalty on attacks with each ofher bows. Extra attacks from other sources, such as those granted by Manyshot or Rapid Shot, can be applied to only one of the wielded bows per round. This ability replaces wild empathy."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.8"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/people_of_the_stars/pots_abilities_race.lst",
+    "sha256": "d5ef6764e7192a65e5f9485bb7612dc0874fb0dbd9038340a6206389be248556",
+    "line": 122,
+    "record_key": "Bow Nomad ~ Twin Bows"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

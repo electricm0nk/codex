@@ -1,0 +1,40 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Vermin",
+    "name": "Vermin",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.19"
+      },
+      {
+        "key": "DESC",
+        "value": "You are immune to the effects of all diseases (both magiacl and normal), but can still be a carrier and infect others."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Vermin=1|Spider Climb|Vermin=2|Summon Swarm|Vermin=3|Poison|Vermin=4|Giant Vermin|Vermin=5|Insect Plague|Vermin=6|Web|Vermin=7|Creeping Doom|Vermin=8|Summon Monster VIII|Vermin=9|Summon Monster IX"
+      }
+    ],
+    "description": "You are immune to the effects of all diseases (both magiacl and normal), but can still be a carrier and infect others."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_domains.lst",
+    "sha256": "6220ed6947010b6525073cf926ab11bccd9a41472dbcd19c5442a8f9b81c46e6",
+    "line": 33,
+    "record_key": "Vermin"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

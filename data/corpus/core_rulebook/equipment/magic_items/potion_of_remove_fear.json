@@ -5,7 +5,7 @@
     "cost_gp": 50.0,
     "description": "Suppresses existing fear effect, +4 morale bonus on saves against fear, or for 10 minutes",
     "key": "Potion of Remove Fear",
-    "name": "Potion",
+    "name": "Potion of Remove Fear",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

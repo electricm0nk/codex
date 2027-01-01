@@ -1,0 +1,16 @@
+run_tests.sh: running on guest test-02 at 51296d46d539128fa000a9419f581651041ac893 plus the uncommitted tree
+codex verify — mode: --only, jobs: 2
+repo:  /home/ubuntu/trees/stc45-spells
+logs:  /tmp/codex-verify-5oVbfc
+---------------------------------------------------------------
+==> corpus-sweep — cargo run --locked --bin corpus_literal_sweep  (repo root)
+    FAIL  corpus-sweep  (byte-level mismatch, absent corpus, or malformed record (exit 1) — /tmp/codex-verify-5oVbfc/corpus-sweep.log)
+---------------------------------------------------------------
+==> sheet-rules-check — cargo run --locked -p codex-ingest --bin sheet_rule_convert -- --check  (repo root)
+    FAIL  sheet-rules-check  (package stale, source-format literal, or a variable with no table (exit 1) — /tmp/codex-verify-5oVbfc/sheet-rules-check.log)
+---------------------------------------------------------------
+SUMMARY
+  passed:  0  
+  FAILED:  2  corpus-sweep sheet-rules-check
+
+RESULT: FAIL — logs in /tmp/codex-verify-5oVbfc

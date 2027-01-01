@@ -5,7 +5,7 @@
     "cost_gp": 750.0,
     "description": "Cures 3d8+5 points of damage",
     "key": "Potion of Cure Serious Wounds",
-    "name": "Potion",
+    "name": "Potion of Cure Serious Wounds",
     "raw_bonus_chains": [],
     "raw_tokens": [
       {

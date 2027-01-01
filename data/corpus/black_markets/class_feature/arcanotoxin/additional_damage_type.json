@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Arcanotoxin ~ Damage Type",
+    "name": "Additional Damage Type",
+    "class": "Arcanotoxin",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Arcanotoxin ~ Damage Type"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Internal"
+      },
+      {
+        "key": "TYPE",
+        "value": "ArcanotoxinImprovement"
+      },
+      {
+        "key": "STACK",
+        "value": "YES"
+      },
+      {
+        "key": "MULT",
+        "value": "YES"
+      },
+      {
+        "key": "CHOOSE",
+        "value": "NUMCHOICES=4|NOCHOICE"
+      },
+      {
+        "key": "DEFINE",
+        "value": "ArcanotoxinDamageTypes|0"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ArcanotoxinDamageTypes|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Arcanotoxin Damage Type|1"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/black_markets/bm_abilities_class.lst",
+    "sha256": "22856b15c397986c64d7245d36c5b71e56f089944d2e921a482a90df46eabb97",
+    "line": 23,
+    "record_key": "Arcanotoxin ~ Damage Type"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:choice"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

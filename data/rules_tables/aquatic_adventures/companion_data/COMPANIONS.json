@@ -1,0 +1,211 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "aquatic_adventures/companion_data/COMPANIONS",
+  "licence": {
+    "license": "OGL",
+    "book": "aquatic_adventures",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "key": "Companion (Dolphin (Oceanrider Orca))",
+      "name": "Companion (Dolphin (Oceanrider Orca))",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Swim",
+          "feet": 80
+        }
+      ],
+      "reach_feet": 5,
+      "race_type": "Companion",
+      "race_subtype": null,
+      "monster_class": "Companion:2",
+      "type_segments": [
+        "Companion",
+        "AnimalCompanion"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [
+        {
+          "attack": "Bite",
+          "formula": "max(0,(STR/2))",
+          "conditions": []
+        }
+      ],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "DEX",
+          "amount": 8
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 4
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": 6,
+      "source_page": null,
+      "ability_keys": [
+        "Dolphin (Oceanrider Orca) ~ Hold Breath",
+        "Companion Advancement ~ Dolphin (Oceanrider Orca)"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "aqua_races_companion",
+      "source_line": 7
+    },
+    {
+      "key": "Companion (Seahorse)",
+      "name": "Companion (Seahorse)",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Swim",
+          "feet": 30
+        }
+      ],
+      "reach_feet": 10,
+      "race_type": "Companion",
+      "race_subtype": "Aquatic",
+      "monster_class": "Companion:2",
+      "type_segments": [
+        "Companion",
+        "AnimalCompanion"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [
+        {
+          "attack": "Bite",
+          "formula": "max(0,(STR/2))",
+          "conditions": []
+        }
+      ],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 6
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -10
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        },
+        {
+          "ability": "CHA",
+          "amount": -4
+        }
+      ],
+      "natural_armor": 4,
+      "source_page": null,
+      "ability_keys": [
+        "Companion Advancement ~ Seahorse",
+        "Companion (Seahorse) ~ Anchor"
+      ],
+      "external_ability_refs": [],
+      "external_ability_ref_conditions": [],
+      "source_file": "aqua_races_companion",
+      "source_line": 8
+    },
+    {
+      "key": "Companion (Hippocampus (Divine))",
+      "name": "Companion (Hippocampus (Divine))",
+      "size": "L",
+      "speeds": [
+        {
+          "mode": "Walk",
+          "feet": 5
+        },
+        {
+          "mode": "Swim",
+          "feet": 80
+        }
+      ],
+      "reach_feet": null,
+      "race_type": "Companion",
+      "race_subtype": "Aquatic",
+      "monster_class": "Companion:2",
+      "type_segments": [
+        "Companion",
+        "AnimalCompanion"
+      ],
+      "natural_attacks": [
+        {
+          "name": "Bite",
+          "damage_dice": null
+        },
+        {
+          "name": "Tail Slap",
+          "damage_dice": null
+        }
+      ],
+      "natural_attack_damage_bonuses": [],
+      "skill_ability_diff_bonuses": [],
+      "stat_adjustments": [
+        {
+          "ability": "STR",
+          "amount": 8
+        },
+        {
+          "ability": "DEX",
+          "amount": 2
+        },
+        {
+          "ability": "CON",
+          "amount": 4
+        },
+        {
+          "ability": "INT",
+          "amount": -8
+        },
+        {
+          "ability": "WIS",
+          "amount": 2
+        }
+      ],
+      "natural_armor": 4,
+      "source_page": null,
+      "ability_keys": [
+        "Hippocampus ~ Water Dependency"
+      ],
+      "external_ability_refs": [
+        "Scent"
+      ],
+      "external_ability_ref_conditions": [],
+      "source_file": "aqua_races_companion",
+      "source_line": 9
+    }
+  ]
+}

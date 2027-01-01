@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T10:06:43Z",
+  "data": {
+    "key": "Style Shifter ~ Natural Strikes",
+    "name": "Natural Strikes",
+    "class": "Style Shifter",
+    "description": "A style shifter is considered to have Improved Unarmed Strike for the purposes of feat prerequisites and can apply the effects of feats that have Improved Unarmed Strike as a prerequisite to her shifter claws. This alters shifter claws.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Style Shifter ~ Natural Strikes"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ShifterClassFeatures.StyleShifterClassFeatures.SpecialAttack.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "A style shifter is considered to have Improved Unarmed Strike for the purposes of feat prerequisites and can apply the effects of feats that have Improved Unarmed Strike as a prerequisite to her shifter claws. This alters shifter claws."
+      },
+      {
+        "key": "SERVESAS",
+        "value": "ABILITY=FEAT|Improved Unarmed Strike"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/martial_arts_handbook/support/mah_abilities_class_uw.lst",
+    "sha256": "d18e9a19d8c8090bfd0a2e0efaa4e66302b7c5843c9779eab3bcfec0f89e5f4e",
+    "line": 13,
+    "record_key": "Style Shifter ~ Natural Strikes"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

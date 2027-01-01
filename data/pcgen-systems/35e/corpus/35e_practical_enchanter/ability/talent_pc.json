@@ -1,0 +1,148 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Talent ~ PC",
+    "name": "Talent ~ PC",
+    "description": "Virtual Gold value %1",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Talent ~ PC"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.TalentChoice"
+      },
+      {
+        "key": "!PREABILITY",
+        "value": "1,CATEGORY=Special Ability,TYPE.TalentChoice"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TalentVirtualGold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TalentLvl|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Virtual Gold value %1|TalentVirtualGold"
+      },
+      {
+        "key": "BONUS",
+        "value": "ABILITYPOOL|Talent Virtual Gold|TalentVirtualGold"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|350|PREVARGTEQ:TalentLvl,1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|325|PREVARGTEQ:TalentLvl,2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|1350|PREVARGTEQ:TalentLvl,3"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|2025|PREVARGTEQ:TalentLvl,4"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|2700|PREVARGTEQ:TalentLvl,5"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|3000|PREVARGTEQ:TalentLvl,6"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|4500|PREVARGTEQ:TalentLvl,7"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|6000|PREVARGTEQ:TalentLvl,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|6750|PREVARGTEQ:TalentLvl,9"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|9750|PREVARGTEQ:TalentLvl,10"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|12750|PREVARGTEQ:TalentLvl,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|16500|PREVARGTEQ:TalentLvl,12"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|18500|PREVARGTEQ:TalentLvl,13"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|20500|PREVARGTEQ:TalentLvl,14"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|40000|PREVARGTEQ:TalentLvl,15"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|50000|PREVARGTEQ:TalentLvl,16"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|60000|PREVARGTEQ:TalentLvl,17"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|75000|PREVARGTEQ:TalentLvl,18"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|105000|PREVARGTEQ:TalentLvl,19"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|135000|PREVARGTEQ:TalentLvl,20"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentVirtualGold|var(\"TalentLvl\")*var(\"TalentLvl-1\")*1750|PREVARGTEQ:TalentLvl,21"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TalentLvl|TL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_abilities_talents.lst",
+    "sha256": "2bbedce86ca3f5f74a5c028ca088faba1e53db399343dc58d35dc8f2441dbda0",
+    "line": 13,
+    "record_key": "Talent ~ PC"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

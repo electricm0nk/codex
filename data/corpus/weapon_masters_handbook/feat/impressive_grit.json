@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T03:04:07Z",
+  "data": {
+    "key": "Impressive Grit",
+    "category": "Weapon Mastery",
+    "name": "Impressive Grit",
+    "description": "Your mastery of ranged weapons allows you to perform impressive deeds. Select one of the following gunslinger deedsUC: dead shot, startling shot, or targeting. You can perform the selected deed a number of times per day equal to your highest mental ability score modifier (Intelligence, Wisdom, or Charisma; minimum 1). You can use this deed with an appropriate ranged weapon. If you also have the selected deed as a class feature, reduce the number of grit points that you need to use it by 1, as per the Signature DeedUC feat. Special: You can select Impressive Grit up to three times. Each time you select it, choose a different gunslinger deed. A gunslingerUC can ignore the weapon training class feature prerequisite of Impressive Grit.",
+    "prerequisites": [
+      "PREMULT:1,[PREABILITY:1,CATEGORY=Special Ability,TYPE=WeaponTraining],[PRECLASS:1,Gunslinger=1]",
+      "PRETEXT:Prerequisites: Base attack bonus +11, weapon training class feature with a ranged weapon.",
+      "PRETOTALAB:11"
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/weapon_masters_handbook/wmh_feats.lst",
+    "sha256": "09993336f753ecfa0092c4f4595d6959af673c5939f1f0dbc5679b16083189ce",
+    "line": 71,
+    "record_key": "Impressive Grit"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

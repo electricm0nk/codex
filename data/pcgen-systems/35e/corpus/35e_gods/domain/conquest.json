@@ -1,0 +1,70 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:24Z",
+  "data": {
+    "key": "Conquest",
+    "name": "Conquest",
+    "raw_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "DESC",
+        "value": "You may cast Conquest domain spells on any intelligent being, bypassing normal immunities. This includes powerful undead, magic items, and the like."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Conquest=1|Command|Conquest=2|Enthrall|Conquest=3|Suggestion|Conquest=4|Lesser Geas|Conquest=5|Greater Command|Conquest=6|Geas/Quest|Conquest=7|Dictum|Conquest=8|Symbol|Conquest=9|Dominion"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/alderac_entertainment_group/gods/gods_35e/aeg_gods_domains_35e.lst",
+        "line": 9,
+        "raw_tokens": [
+          {
+            "key": "SPELLLEVEL",
+            "value": "DOMAIN|Conquest=4|Geas (Lesser)|Conquest=5|Command (Greater)|Conquest=8|Symbol of Death"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.64"
+      },
+      {
+        "key": "DESC",
+        "value": "You may cast Conquest domain spells on any intelligent being, bypassing normal immunities. This includes powerful undead, magic items, and the like."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Conquest=1|Command|Conquest=2|Enthrall|Conquest=3|Suggestion|Conquest=4|Lesser Geas|Conquest=5|Greater Command|Conquest=6|Geas/Quest|Conquest=7|Dictum|Conquest=8|Symbol|Conquest=9|Dominion"
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Conquest=4|Geas (Lesser)|Conquest=5|Command (Greater)|Conquest=8|Symbol of Death"
+      }
+    ],
+    "description": "You may cast Conquest domain spells on any intelligent being, bypassing normal immunities. This includes powerful undead, magic items, and the like."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/alderac_entertainment_group/gods/aeg_gods_domains.lst",
+    "sha256": "8405028dd58a7d5ca36dbd516931ae466c5321dbd8ff34d117cffe594d132e89",
+    "line": 15,
+    "record_key": "Conquest"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

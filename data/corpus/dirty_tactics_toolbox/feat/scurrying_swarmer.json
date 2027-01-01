@@ -1,0 +1,30 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-23T19:29:33Z",
+  "data": {
+    "key": "Scurrying Swarmer",
+    "category": "Combat",
+    "name": "Scurrying Swarmer",
+    "description": "You abandon all notion of personal space when in danger, scurrying about your allies in search of the best vantage point from which to strike at your foes. You can use your swarming racial trait to enter the square of any willing ally the same size as you or one size category larger, granting you the benefits of the swarming trait as if your ally also had it. Your ally gains no benefits from sharing its space with you unless it also has the swarming racial trait. Additionally, you treat any ally who shares its space with you as having the same teamwork feats that you do. Your ally doesn't gain any of the bonuses from these feats unless she actually has the teamwork feats. You and your ally's positioning and actions must still meet the prerequisites in order to gain the teamwork feat's bonus, but your ally is considered to be adjacent to you while you share her space for the purpose of determining whether you or your ally gains a benefit.",
+    "prerequisites": [
+      "PREABILITY:1,CATEGORY=Special Ability,Ratfolk ~ Swarming",
+      "PREFACT:1,TEMPLATES,IsRatfolk=true",
+      "PRETEXT:Ratfolk, swarming racial trait."
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/dirty_tactics_toolbox/dtt_feats.lst",
+    "sha256": "c4d300c257737d06ce1ca1a668c5404b4bb7db4e6a804cabc1139b8a83d18b23",
+    "line": 41,
+    "record_key": "Scurrying Swarmer"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

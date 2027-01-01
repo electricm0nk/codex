@@ -1,0 +1,72 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-15T11:51:14Z",
+  "data": {
+    "key": "Scarab Stalker Animal Focus ~ Kite",
+    "name": "Kite",
+    "class": "Hunter",
+    "description": "Get +%1 additional hit point(s) when receiving magical healing.|HunterAnimalFocusKiteBonus",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Scarab Stalker Animal Focus ~ Kite"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "HunterAnimalFocusAbility"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "DISPLAY"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=Special Ability,Scarab Stalker ~ Sacred Animal Focus"
+      },
+      {
+        "key": "DEFINE",
+        "value": "HunterAnimalFocusKiteBonus|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Get +%1 additional hit point(s) when receiving magical healing.|HunterAnimalFocusKiteBonus"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusKiteBonus|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusKiteBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,8"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|HunterAnimalFocusKiteBonus|1|PREVARGTEQ:HunterAnimalFocusLVL,15"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.13"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/advanced_class_origins/aco_abilities_class.lst",
+    "sha256": "774655ff930b470196459b838950bf0e7ec0a32ba615056e9608d2a13abd3f5a",
+    "line": 223,
+    "record_key": "Scarab Stalker Animal Focus ~ Kite"
+  },
+  "wiring_class": "computed",
+  "wiring_class_signals": [
+    "computed:pre_guard"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

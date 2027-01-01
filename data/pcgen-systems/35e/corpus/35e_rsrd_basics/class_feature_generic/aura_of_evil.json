@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:42:38Z",
+  "data": {
+    "key": "Aura of Evil",
+    "name": "Aura of Evil",
+    "description": "Faint",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.ClericClassFeatures.SpecialQuality.Extraordinary.Aura"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "AuraEvilLVL|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Faint|PREVAREQ:AuraEvilLVL,1"
+      },
+      {
+        "key": "DESC",
+        "value": "Moderate|PREVARGTEQ:AuraEvilLVL,2|PREVARLTEQ:AuraEvilLVL,4"
+      },
+      {
+        "key": "DESC",
+        "value": "Strong|PREVARGTEQ:AuraEvilLVL,5|PREVARLTEQ:AuraEvilLVL,10"
+      },
+      {
+        "key": "DESC",
+        "value": "Overwhelming|PREVARGTEQ:AuraEvilLVL,11"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|AuraEvilLVL|AlignmentAuraBase|!PREDOMAIN:1,Evil"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/basics/rsrd_abilities_class.lst",
+    "sha256": "ca0bef1fcc6708cfcef9840bf114c26eae5b37fb0d5bf5c81e6b4e1cb7b31677",
+    "line": 106,
+    "record_key": "Aura of Evil"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

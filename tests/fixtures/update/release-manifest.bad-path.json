@@ -3,7 +3,7 @@
   "channel": "alpha",
   "version": "0.0.0-alpha.20260704.1",
   "tag": "alpha/0.0.0-alpha.20260704.1",
-  "tranche_id": "STC-CODEX-SD-16",
+  "tranche_id": "codex-desktop",
   "source_branch": "develop",
   "source_commit": "d94edcbfc2f3a6f428895eb9c3e504fc7a363ade",
   "release_notes_path": "some/other/path/release-notes.md",

@@ -1,0 +1,66 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-24T03:04:52Z",
+  "data": {
+    "ability_keys": [
+      "second_darkness_ap14:monster_ability:void_zombie_blood_drain",
+      "second_darkness_ap14:monster_ability:void_zombie_vulnerable_to_critical_hits"
+    ],
+    "challenge_rating": "1",
+    "corpus_key": "Zombie (Void)",
+    "external_ability_refs": [],
+    "has_spell_like_abilities": false,
+    "key": "second_darkness_ap14:monster:zombie_void",
+    "monster_class": "Undead (Mindless):2",
+    "name": "Zombie (Void)",
+    "natural_attacks": [
+      {
+        "damage_dice": "1d4",
+        "name": "Tongue"
+      },
+      {
+        "damage_dice": null,
+        "name": "Slam"
+      }
+    ],
+    "race_subtype": null,
+    "race_type": "Undead",
+    "size": "M",
+    "source_page": "p.81",
+    "speeds": [
+      {
+        "feet": 30,
+        "mode": "Walk"
+      }
+    ],
+    "stat_adjustments": [
+      {
+        "ability": "STR",
+        "amount": 2
+      },
+      {
+        "ability": "DEX",
+        "amount": -2
+      },
+      {
+        "ability": "CHA",
+        "amount": -10
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/adventure_path/second_darkness/ap14/ap14_races.lst",
+    "sha256": "a7cc3c71d4847f3d0b0dc9d5eb942051680d0a8bb035f3d8c8ba93d4c11f6bd5",
+    "line": 11,
+    "record_key": "Zombie (Void)"
+  },
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "wiring_class": "derived",
+  "wiring_class_signals": [
+    "derived:bonus"
+  ]
+}

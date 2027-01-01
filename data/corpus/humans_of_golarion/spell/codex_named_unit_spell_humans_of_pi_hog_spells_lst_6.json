@@ -1,0 +1,31 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T02:23:27Z",
+  "data": {
+    "key": "Codex-Named Unit (spell_humans_of_pi_hog_spells_lst_6)",
+    "school": "Divination",
+    "level": 1,
+    "description": "[redacted PI]"
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/humans_of_golarion/hog_spells.lst",
+    "sha256": "4735d73c977e8a77510d1f11a3b7db3ae3dd20f74bd98ded11dc1a9924125c00",
+    "line": 6,
+    "record_key": "Codex-Named Unit (spell_humans_of_pi_hog_spells_lst_6)"
+  },
+  "wiring_class": "ambiguous",
+  "wiring_class_signals": [
+    "ambiguous:prose_scaling_phrase",
+    "static:literal_magnitudes_only"
+  ],
+  "license": "PI-REDACTED",
+  "pi_field": "description,name",
+  "pi_marker": "redacted",
+  "codex_generated_name": true,
+  "rename": {
+    "reason": "name_pi_blocked",
+    "coordinate": "humans_of_golarion:hog_spells.lst:6"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:54Z",
+  "data": {
+    "key": "Invincible",
+    "name": "Invincible",
+    "description": "You have a core of mental toughness that allows you to ignore pain that normally would disrupt your concentration  and leave you reeling.",
+    "raw_tokens": [
+      {
+        "key": "NAMEISPI",
+        "value": "NO"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "FEAT"
+      },
+      {
+        "key": "TYPE",
+        "value": "General"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "1,CATEGORY=FEAT,Iron Will,Toughness"
+      },
+      {
+        "key": "DESC",
+        "value": "You have a core of mental toughness that allows you to ignore pain that normally would disrupt your concentration  and leave you reeling."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.31"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/alderac_entertainment_group/dragons/dragonsfeats.lst",
+    "sha256": "64cfc96b9e096e35afc277167296ff0f9674334254cd31038da2bf65bb227a38",
+    "line": 17,
+    "record_key": "Invincible"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

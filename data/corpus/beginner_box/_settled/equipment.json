@@ -574,6 +574,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Cure Light Wounds",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Cure Moderate Wounds",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Cure Serious Wounds",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Curing",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -613,6 +633,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Protection from Evil",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Remove Fear",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Shield of Faith",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Invisibility Purge",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Guarding",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -652,6 +698,26 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Burning Hands",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Scorching Ray",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Fireball",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Scorching",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,
@@ -691,6 +757,32 @@
         "is_modifier": false,
         "is_natural_attack": false,
         "is_shield": false,
+        "item_spells": [
+          {
+            "caster_level": "5",
+            "spell": "Cause Fear",
+            "times": 1,
+            "uses": "1 charge a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Vampiric Touch",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Web",
+            "times": 2,
+            "uses": "2 charges a use"
+          },
+          {
+            "caster_level": "5",
+            "spell": "Stinking Cloud",
+            "times": 3,
+            "uses": "3 charges a use"
+          }
+        ],
         "name": "Staff of Swampy Dread",
         "skill_check_bonus": null,
         "spell_resistance_bonus": null,

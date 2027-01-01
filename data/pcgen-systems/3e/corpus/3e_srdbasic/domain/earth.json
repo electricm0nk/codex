@@ -1,0 +1,44 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:57:12Z",
+  "data": {
+    "key": "Earth",
+    "name": "Earth",
+    "raw_tokens": [
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Basic Turning|Rebuke Earth|Turn Air"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "srdspelli"
+      },
+      {
+        "key": "DESC",
+        "value": "Turn or destroy air creatures as a good cleric and rebuke or command earth creatures as an evil cleric. 3 + CHA modifier attempts per day."
+      },
+      {
+        "key": "SPELLLEVEL",
+        "value": "DOMAIN|Earth=1|Magic Stone|Earth=2|Soften Earth and Stone|Earth=3|Stone Shape|Earth=4|Spike Stones|Earth=5|Wall of Stone|Earth=6|Stoneskin|Earth=7|Earthquake|Earth=8|Iron Body|Earth=9|Elemental Swarm"
+      }
+    ],
+    "description": "Turn or destroy air creatures as a good cleric and rebuke or command earth creatures as an evil cleric. 3 + CHA modifier attempts per day."
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/wizards_of_the_coast/srd/basics/srd_domains.lst",
+    "sha256": "91b4d8842bac5893b818a9afdae982ab8da93f509f2d9d1af2a15e0f4185f767",
+    "line": 11,
+    "record_key": "Earth"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:simple_filename_kind_ingest"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

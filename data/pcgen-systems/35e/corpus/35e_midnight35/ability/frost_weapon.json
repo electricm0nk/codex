@@ -1,0 +1,68 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Northblooded ~ Frost Weapon",
+    "name": "Frost Weapon",
+    "description": "The northblooded can imbue one weapon he is holding with the icy chill of his homeland.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Northblooded ~ Frost Weapon"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "HeroicPath_Northblooded"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Supernatural.SpecialQuality.HeroicPathAbilities.NorthbloodedAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DESC",
+        "value": "The northblooded can imbue one weapon he is holding with the icy chill of his homeland."
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "64"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Ability Action Type|Free Action"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Times Per Day|%1/day|1+(TL>=19)"
+      },
+      {
+        "key": "ASPECT",
+        "value": "Duration|%1 Rounds|TL"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_heroic_path.lst",
+    "sha256": "328194ada675d2e3487a8e04aa536e4f149b6af0d3a6310e05e63cc064a606bd",
+    "line": 483,
+    "record_key": "Northblooded ~ Frost Weapon"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

@@ -1,0 +1,297 @@
+{
+  "campaign": "Magical Marketplace",
+  "generated_by": "scripts/book_lane.py",
+  "id": "magical_marketplace",
+  "kinds": {
+    "ability": {
+      "excluded": {},
+      "files": [
+        "mm_abilities.lst"
+      ],
+      "held": 4,
+      "pcgen": 4
+    },
+    "class_feature": {
+      "excluded": {},
+      "files": [
+        "mm_abilities_class.lst"
+      ],
+      "held": 27,
+      "pcgen": 27
+    },
+    "equipment": {
+      "excluded": {},
+      "files": [
+        "mm_equip_arms_armor.lst",
+        "mm_equip_general.lst"
+      ],
+      "held": 69,
+      "pcgen": 69
+    },
+    "equipment_modifier": {
+      "excluded": {
+        "join: made by the whole-tree generators at the batch join (workflow-instruction.md 4.1)": [
+          "magical_marketplace:equipment_modifier:armor_bouyant_heavy",
+          "magical_marketplace:equipment_modifier:armor_buoyant_light",
+          "magical_marketplace:equipment_modifier:armor_mind_buttressing",
+          "magical_marketplace:equipment_modifier:armor_poisoning",
+          "magical_marketplace:equipment_modifier:armor_rebounding",
+          "magical_marketplace:equipment_modifier:special_ability_buoyant_armor_heavy",
+          "magical_marketplace:equipment_modifier:special_ability_buoyant_armor_light",
+          "magical_marketplace:equipment_modifier:special_ability_legbreaker_melee",
+          "magical_marketplace:equipment_modifier:special_ability_mind_buttressing_armor",
+          "magical_marketplace:equipment_modifier:special_ability_penetrating_ammunition",
+          "magical_marketplace:equipment_modifier:special_ability_poisoning_armor",
+          "magical_marketplace:equipment_modifier:special_ability_rebounding_shield",
+          "magical_marketplace:equipment_modifier:special_ability_rusting_weapon",
+          "magical_marketplace:equipment_modifier:special_ability_sniping_range_ranged",
+          "magical_marketplace:equipment_modifier:weapon_legbreaker",
+          "magical_marketplace:equipment_modifier:weapon_penetrating",
+          "magical_marketplace:equipment_modifier:weapon_rusting",
+          "magical_marketplace:equipment_modifier:weapon_sniping"
+        ]
+      },
+      "files": [
+        "mm_equipmods.lst"
+      ],
+      "held": 0,
+      "pcgen": 18
+    },
+    "feat": {
+      "excluded": {},
+      "files": [
+        "mm_feats.lst"
+      ],
+      "held": 11,
+      "pcgen": 11
+    },
+    "spell": {
+      "excluded": {},
+      "files": [
+        "mm_spells.lst"
+      ],
+      "held": 6,
+      "pcgen": 6
+    },
+    "template": {
+      "excluded": {},
+      "files": [
+        "mm_templates.lst"
+      ],
+      "held": 1,
+      "pcgen": 1
+    }
+  },
+  "license": {
+    "copyright_lines": 6,
+    "isogl": true,
+    "records_processed": 118,
+    "records_redacted": 2,
+    "third_party_copyright_lines": [
+      3,
+      4
+    ]
+  },
+  "needs": [
+    {
+      "campaign": "Bestiary",
+      "path": "pathfinder/paizo/roleplaying_game/bestiary",
+      "status": "held:bestiary"
+    },
+    {
+      "campaign": "Advanced Player's Guide",
+      "path": "pathfinder/paizo/roleplaying_game/advanced_players_guide",
+      "status": "held:advanced_players_guide"
+    },
+    {
+      "campaign": "Ultimate Magic",
+      "path": "pathfinder/paizo/roleplaying_game/ultimate_magic",
+      "status": "held:ultimate_magic"
+    }
+  ],
+  "oracle_sha": "7f818006e371188e5717fd18d74d18a420747fc6",
+  "pcgen_path": "pathfinder/paizo/player_companion/magical_marketplace",
+  "registry": {
+    "book_dirs": [
+      {}
+    ],
+    "book_source_dates": [
+      {
+        "at": 128,
+        "date": "2013-12"
+      }
+    ],
+    "catalog_module": [
+      {
+        "at": 84,
+        "module": "magical_marketplace"
+      }
+    ],
+    "class_feature_primary_files": [
+      {
+        "at": 66,
+        "file": "mm_abilities_class.lst"
+      }
+    ],
+    "equipment_catalog_book": [
+      {
+        "at": 92,
+        "code": "MM"
+      }
+    ],
+    "equipment_gap_chain": [
+      {
+        "at": 102
+      }
+    ],
+    "equipment_gap_package": [
+      {
+        "at": 102
+      }
+    ],
+    "equipment_gap_replaced": [
+      {
+        "at": 102
+      }
+    ],
+    "equipment_gap_routing": [
+      {
+        "at": 102,
+        "code": "MM"
+      }
+    ],
+    "equipment_gap_static": [
+      {
+        "at": 102
+      }
+    ],
+    "equipment_raw_token_books": [
+      {
+        "at": 98
+      }
+    ],
+    "feat_gap_arm": [
+      {
+        "at": 80,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "feat_gap_package": [
+      {
+        "at": 80
+      }
+    ],
+    "feat_gap_replaced": [
+      {
+        "at": 80
+      }
+    ],
+    "feat_gap_static": [
+      {
+        "at": 80
+      }
+    ],
+    "ingest_diagnostic_book": [
+      {
+        "at": 39
+      }
+    ],
+    "ingest_diagnostic_order": [
+      {
+        "at": 39
+      }
+    ],
+    "rule_set_book_content_dump": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "rule_set_book_feat_catalog": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "rule_set_variant": [
+      {
+        "at": 97,
+        "variant": "MagicalMarketplace"
+      }
+    ],
+    "spell_catalog_book": [
+      {
+        "at": 75,
+        "code": "MM"
+      }
+    ],
+    "spell_catalog_expected": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ],
+    "spell_catalog_known_book": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ],
+    "spell_ingest_books": [
+      {
+        "already_ingested": "None",
+        "at": 69,
+        "copy_variants": "false",
+        "dedup_within_book": "false",
+        "display_name": "Magical Marketplace",
+        "lst_rel": "pathfinder/paizo/player_companion/magical_marketplace/mm_spells.lst",
+        "spell_id": "magical_marketplace",
+        "table_id": "magical_marketplace/spell_list/SPELL_LIST"
+      }
+    ],
+    "spell_ingest_ids": [
+      {
+        "at": 39,
+        "spell_id": "magical_marketplace"
+      }
+    ],
+    "spell_lane_books": [
+      {
+        "at": 39,
+        "spell_file": "mm_spells.lst"
+      }
+    ],
+    "spell_list_package": [
+      {
+        "at": 39
+      }
+    ],
+    "spell_list_replaced": [
+      {
+        "at": 39
+      }
+    ],
+    "spell_module": [
+      {}
+    ],
+    "spell_resolver_rows": [
+      {
+        "at": 39,
+        "code": "MM"
+      }
+    ]
+  },
+  "schema_version": 1,
+  "todo": [
+    {
+      "command": "python3 scripts/book_lane.py run --id magical_marketplace --pcgen-path pathfinder/paizo/player_companion/magical_marketplace (after the join's generators), then check",
+      "what": "equipment_modifier: 18 unit(s) not made in the lane",
+      "where": "data/corpus/magical_marketplace/equipment_modifier/"
+    },
+    {
+      "command": "grep -h '^COPYRIGHT:' \"$PCGEN_CORPUS_ROOT/pathfinder/paizo/player_companion/magical_marketplace\"/*.pcc",
+      "what": "third-party COPYRIGHT line(s) [3, 4] (1-based, among the COPYRIGHT: lines): review the units they name before records ship",
+      "where": "pathfinder/paizo/player_companion/magical_marketplace/*.pcc"
+    }
+  ]
+}

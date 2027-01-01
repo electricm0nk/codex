@@ -1,0 +1,6 @@
+error[E0425]: cannot find function `alias_renamed_category_names` in this scope
+   --> crates/codex-ingest/src/pcgen_import/sheet_rule/pool_link.rs:350:9
+    |
+350 | ...   alias_renamed_category_names(&mut decls, [("codex_named_unit_class_feature_x_lst_1041".to_string(), "pathfinders_past".to_str...
+--
+error: could not compile `codex-ingest` (lib test) due to 1 previous error

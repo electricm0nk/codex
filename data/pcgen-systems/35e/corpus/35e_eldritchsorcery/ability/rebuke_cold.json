@@ -1,0 +1,230 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:26:34Z",
+  "data": {
+    "key": "Rebuke Cold",
+    "name": "Rebuke Cold",
+    "description": "Rebuke Cold (Su) %1/day (turn level %2) (turn damage %3d%4+%5)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnCold"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckCold|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke Cold (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesCold|TurnLevelCold|TurnDiceCold|TurnDieSizeCold|TurnDamagePlusCold"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesCold|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelCold|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceCold|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusCold|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckCold|TurnCheckBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeCold|TurnDieSizeBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ],
+    "mods": [
+      {
+        "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_abilities.lst",
+        "line": 13,
+        "raw_tokens": [
+          {
+            "key": "ASPECT",
+            "value": "TurnType|Rebuke"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnKind|Cold"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnTimes|%1|TurnTimesCold"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnLevel|%1|TurnLevelCold"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnDamage|%1d%2+%3|TurnDiceCold|TurnDieSizeCold|TurnDamagePlusCold"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnCheck|%1|TurnCheckCold"
+          },
+          {
+            "key": "ASPECT",
+            "value": "TurnNotes|You command Cold creatures with total hit dice up to %1.|TurnLevelCold/2"
+          }
+        ]
+      }
+    ],
+    "effective_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialAttack.Turning.TurnCold"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnTimesCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnLevelCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDiceCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDieSizeCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnDamagePlusCold|0"
+      },
+      {
+        "key": "DEFINE",
+        "value": "TurnCheckCold|0"
+      },
+      {
+        "key": "DESC",
+        "value": "Rebuke Cold (Su) %1/day (turn level %2) (turn damage %3d%4+%5)|TurnTimesCold|TurnLevelCold|TurnDiceCold|TurnDieSizeCold|TurnDamagePlusCold"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnTimesCold|TurnTimesBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnLevelCold|TurnLevelBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDiceCold|TurnDiceBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDamagePlusCold|TurnDamagePlusBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnCheckCold|TurnCheckBase"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|TurnDieSizeCold|TurnDieSizeBase"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnType|Rebuke"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnKind|Cold"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnTimes|%1|TurnTimesCold"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnLevel|%1|TurnLevelCold"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnDamage|%1d%2+%3|TurnDiceCold|TurnDieSizeCold|TurnDamagePlusCold"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnCheck|%1|TurnCheckCold"
+      },
+      {
+        "key": "ASPECT",
+        "value": "TurnNotes|You command Cold creatures with total hit dice up to %1.|TurnLevelCold/2"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/necromancer_games/eldritch_sorcery/eldritchsorcery_abilities.lst",
+    "sha256": "1ea34ff87b8efad7a4632bd892c81ccc8913d56b3d713474be719bae66ff1b0f",
+    "line": 8,
+    "record_key": "Rebuke Cold"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

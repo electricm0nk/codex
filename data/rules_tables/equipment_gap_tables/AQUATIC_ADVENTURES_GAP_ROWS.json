@@ -1,0 +1,343 @@
+{
+  "format": "codex.rules_tables/1",
+  "table": "equipment_gap_tables/AQUATIC_ADVENTURES_GAP_ROWS",
+  "licence": {
+    "license": "OGL",
+    "book": "equipment_gap_tables",
+    "screen": "pi_screening::classify_field",
+    "pi_hits": [],
+    "redacted": []
+  },
+  "rows": [
+    {
+      "book": "AquA",
+      "key": "Air Tank",
+      "name": "Air Tank",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 0.5,
+      "description": "Price and weight is per gallon of air. Tanks full of normal air don't last long as breathing devices, but a large air tank is excellent for ensuring a character has a swiftly rising buoyancy, and a savvy diver can adjust her air tank just enough to give her a neutral buoyancy, making it much easier to explore underwater. Every 6 gallons of air is enough to breathe for roughly 1 minute underwater; it takes far less air for a Medium creature to achieve neutral buoyancy unless it's carrying a significant amount of metal and other dense material.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Air Tank (Pressurized)",
+      "name": "Air Tank (Pressurized)",
+      "category": "General",
+      "cost_gp": 25.0,
+      "weight_lbs": 30.0,
+      "description": "An air-breathing adventurer would need to bring over a dozen tanks full of air with her to have enough to breathe for even a single hour. Since this is impractical, alchemists developed a technique to store greater amounts of air in a smaller volume using pressure. Each pressurized air tank is a little smaller than half the size of a tank, but it contains enough air for a swimming character to breathe for 1 hour (the pressurized air itself weighs 7 pounds, so an empty tank weighs only 23 pounds). When a small crank is manipulated as a standard action, the tank releases just enough air for a breath, which the diving character breathes in through a straw-like tube with a semipermeable end piece that allows air out but not water in. The process of refilling the air tank requires 5 gp of materials and a successful DC 20 Craft (alchemy) check (failure destroys the tank) or the services of a kineticist with basic aerokinesis.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Bottom-Walker's Anchor",
+      "name": "Bottom-Walker's Anchor",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": 50.0,
+      "description": "This dense anchor is attached to a sturdy but easily detachable chain (removing the chain is a move action). Wearing a bottomwalker's anchor all but guarantees an undersea explorer a swiftly sinking buoyancy, though it also increases her armor check penalty by 1 and decreases her maximum Dexterity bonus by 1 (or sets it at +6, if the wearer didn't have a maximum Dexterity bonus). Compared to simply carrying plenty of dense items, it's unwieldy, but the advantage is that the undersea explorer can detach the anchor in a hurry in order to float to the surface, while unloading a number of dense objects might be a slow process (and could deprive the explorer of valuable gear).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Hippocampus",
+      "name": "Hippocampus",
+      "category": "General",
+      "cost_gp": 500.0,
+      "weight_lbs": 1000.0,
+      "description": "Though somewhat rarer than horses on the surface world, hippocampi are roughly as easy to train as horses, despite being magical beasts.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Hippocampus (Combat-Trained)",
+      "name": "Hippocampus (Combat-Trained)",
+      "category": "General",
+      "cost_gp": 750.0,
+      "weight_lbs": 1300.0,
+      "description": "Though somewhat rarer than horses on the surface world, hippocampi are roughly as easy to train as horses, despite being magical beasts. Even combat-trained hippocampi rarely wear barding, and even then nothing heavier than leather, as it interferes with their swimming.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Jellyfish (Luminous)",
+      "name": "Jellyfish (Luminous)",
+      "category": "General",
+      "cost_gp": 2.0,
+      "weight_lbs": 1.0,
+      "description": "This tiny jellyfish has a crown roughly 4 inches in diameter, and it glows with bioluminescence as brightly as a candle, typically in a blue or green color, but various species allow an array of possible colors (though generally this commands greater prices). When trapped in a container with small holes to allow in the plankton the creature eats, these creatures can serve as living lanterns, especially for creatures with lowlight vision. In some places, like Talasantri, they drift freely ascmobile light sources. A luminous jellyfish lives up to 1 year incthis stage of its life cycle before dying.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Masterwork Flippers",
+      "name": "Masterwork Flippers",
+      "category": "General",
+      "cost_gp": 50.0,
+      "weight_lbs": 1.0,
+      "description": "These sleek and aquadynamic flippers grant their wearer a +2 circumstance bonus on Swim checks to perform complex maneuvers underwater or swim through rough waters. This bonus doesn't stack with racial bonuses on Swim checks from having a swim speed.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Poison Sealant",
+      "name": "Poison Sealant",
+      "category": "General",
+      "cost_gp": 20.0,
+      "weight_lbs": null,
+      "description": "Applying poison sealant to a poisoned weapon takes the same amount of effort as applying a poison. Once applied, the sealant protects the poison from the elements, keeping the weapon poisoned underwater. Poison sealant dissolves in blood, allowing the poison's delivery (and also meaning that it doesn't prevent accidental poisoning).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Pressure Pill",
+      "name": "Pressure Pill",
+      "category": "General",
+      "cost_gp": 75.0,
+      "weight_lbs": null,
+      "description": "When you swallow this marble-shaped alchemical pill as a full-round action, it instantly adjusts your body to the surrounding water pressure, though you take 3 points of nonlethal damage for every 100 feet of adjustment necessary (see Aquatic Adventures page 48 - Pressure).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Scent Salts",
+      "name": "Scent Salts",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": null,
+      "description": "Stored in a waterproof pouch, these salt crystals dissolve slowly in water, producing a pleasing scent in the nearby water for roughly 1 hour.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Sureseal Bladder",
+      "name": "Sureseal Bladder",
+      "category": "General",
+      "cost_gp": 0.1,
+      "weight_lbs": 1.0,
+      "description": "A sureseal bladder is made of a thin membrane that won't allow liquid through. By passing a solid spout or tube through the membrane, you can fill the bladder without allowing in any ambient seawater, and the membrane seals behind the spout. Once the bladder is full, the drinker can nip on the end of the membrane in order to sip the drink at her leisure, slowly crumpling the bladder for eventual disposal. The cheaper mundane sureseal bladders hold about 2 cups of liquid and work best for enjoying a favorite drink; the listed weight assumes the mundane sureseal bladder is full.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Sureseal Bladder (Potion)",
+      "name": "Sureseal Bladder (Potion)",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": null,
+      "description": "Potions rely on drinking the entire dose, so potion sureseal bladders, while much smaller (just large enough for a potion), are pressurized in order to expel the entire potion at once without losing any of it, allowing the drinker to drink them as a standard action just like drinking a potion above the waves.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Underwater Goggles",
+      "name": "Underwater Goggles",
+      "category": "General",
+      "cost_gp": 5.0,
+      "weight_lbs": null,
+      "description": "These inexpensive, watertight goggles are essential protection for land-dwellers' eyes, particularly in salt water or water high in particulates. Any land-dweller wearing goggles can use visual Perception like an aquatic native (see Aquatic Adventures page 46).",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Wet Suit",
+      "name": "Wet Suit",
+      "category": "General",
+      "cost_gp": 8.0,
+      "weight_lbs": 4.0,
+      "description": "This relatively aquadynamic wet suit is designed for surfacedwellers exploring the deeps, with waterproof pockets to help keep important items dry.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Apparatus of the Octopus",
+      "name": "Apparatus of the Octopus",
+      "category": "General",
+      "cost_gp": 20000.0,
+      "weight_lbs": 400.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Bag of Tricks (Aquamarine)",
+      "name": "Bag of Tricks (Aquamarine)",
+      "category": "General",
+      "cost_gp": 4500.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Figurine of Wondrous Power (Coral Hippocampus)",
+      "name": "Figurine of Wondrous Power (Coral Hippocampus)",
+      "category": "General",
+      "cost_gp": 6000.0,
+      "weight_lbs": 1.0,
+      "description": "Can be used three times per week for up to 12 hours per use.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Elixir of Two Worlds",
+      "name": "Elixir of Two Worlds",
+      "category": "General",
+      "cost_gp": 5000.0,
+      "weight_lbs": 0.5,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Murky/Lesser)",
+      "name": "Rod (Murky/Lesser)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Murky)",
+      "name": "Rod (Murky)",
+      "category": "General",
+      "cost_gp": 5500.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Murky/Greater)",
+      "name": "Rod (Murky/Greater)",
+      "category": "General",
+      "cost_gp": 12250.0,
+      "weight_lbs": 0.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Steam/Lesser)",
+      "name": "Rod (Steam/Lesser)",
+      "category": "General",
+      "cost_gp": 1500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Steam)",
+      "name": "Rod (Steam)",
+      "category": "General",
+      "cost_gp": 5500.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Rod (Steam/Greater)",
+      "name": "Rod (Steam/Greater)",
+      "category": "General",
+      "cost_gp": 12250.0,
+      "weight_lbs": 1.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Staff of Waves (out of water)",
+      "name": "Staff of Waves (out of water)",
+      "category": "General",
+      "cost_gp": 90300.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Staff of Waves (in water)",
+      "name": "Staff of Waves (in water)",
+      "category": "General",
+      "cost_gp": 90300.0,
+      "weight_lbs": 5.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Tidefinder",
+      "name": "Tidefinder",
+      "category": "General",
+      "cost_gp": 2000.0,
+      "weight_lbs": 0.5,
+      "description": "Indicates direction of, course of, distance to, and strength of, the nearest current/tide within 1 mile.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Traveler's Wet Suit",
+      "name": "Traveler's Wet Suit",
+      "category": "General",
+      "cost_gp": 2750.0,
+      "weight_lbs": 4.0,
+      "description": "Protects against environmental cold damage and hypothermia. Anything in pockets is kept separate from surrounding water",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "The Gasping Pearl",
+      "name": "The Gasping Pearl",
+      "category": "General",
+      "cost_gp": 0.0,
+      "weight_lbs": 4.0,
+      "description": null,
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic ~ Armor",
+      "name": "Aquadynamic",
+      "category": "Equipmods",
+      "cost_gp": 3750.0,
+      "weight_lbs": null,
+      "description": "This sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +5 competence bonus on Swim checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic / Improved ~ Armor",
+      "name": "Aquadynamic (Improved)",
+      "category": "Equipmods",
+      "cost_gp": 15000.0,
+      "weight_lbs": null,
+      "description": "This sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +10 competence bonus on Swim checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Aquadynamic / Greater ~ Armor",
+      "name": "Aquadynamic (Greater)",
+      "category": "Equipmods",
+      "cost_gp": 33750.0,
+      "weight_lbs": null,
+      "description": "This sleek and mobile armor is magically streamlined to assist in swimming rather than making swimming more difficult, granting the wearer a +15 competence bonus on Swim checks.",
+      "name_pi_citation": null
+    },
+    {
+      "book": "AquA",
+      "key": "Special Ability ~ Underwater ~ Weapon",
+      "name": "Underwater",
+      "category": "Equipmods",
+      "cost_gp": null,
+      "weight_lbs": null,
+      "description": "This ability can be placed only on a melee bludgeoning or slashing weapon. Melee attacks with the weapon don't take the usual -2 penalty for attacking underwater, and they deal full damage.",
+      "name_pi_citation": null
+    }
+  ]
+}

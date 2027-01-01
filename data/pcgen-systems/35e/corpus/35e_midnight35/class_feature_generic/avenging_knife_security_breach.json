@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-26T22:38:44Z",
+  "data": {
+    "key": "Avenging Knife ~ Security Breach",
+    "name": "Security Breach",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Avenging Knife ~ Security Breach"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Class_AvengingKnife"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassFeatures.Extraordinary.SpecialQuality.AvengingKnifeAbilities"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "BONUS",
+        "value": "SITUATION|Hide=while attempting to reach a target,Move Silently=while attempting to reach a target,Bluff=while attempting to reach a target|AvengingKnifeLvl"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "97"
+      },
+      {
+        "key": "ASPECT",
+        "value": "SkillBonus|+%1 insight bonus on all Hide, Move Silently, and Bluff checks made while attempting to reach his target.|AvengingKnifeLvl"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/fantasy_flight_games/midnight_campaign/campaign_setting/midnight_abilities_class.lst",
+    "sha256": "c647c965f5b1a455f5b6677679df56d30ac5d6481eb054406ec24391e2cdac9d",
+    "line": 239,
+    "record_key": "Avenging Knife ~ Security Breach"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

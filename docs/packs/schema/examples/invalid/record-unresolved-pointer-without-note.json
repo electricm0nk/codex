@@ -1,0 +1,24 @@
+{
+  "schema": "record.schema.json",
+  "fails_because": {
+    "keyword": "dependentRequired",
+    "at": "/choices/0/from",
+    "reason": "an unresolved pointer must say why in a note"
+  },
+  "instance": {
+    "kind": "travel_rule",
+    "name": "Night Road",
+    "choices": [
+      {
+        "name": "Lamp",
+        "from": [
+          {
+            "kind": "item",
+            "name": "Glass Lantern",
+            "unresolved": true
+          }
+        ]
+      }
+    ]
+  }
+}

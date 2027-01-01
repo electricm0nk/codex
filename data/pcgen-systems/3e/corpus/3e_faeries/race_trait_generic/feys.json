@@ -1,0 +1,34 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:52:20Z",
+  "data": {
+    "key": "FeyS",
+    "name": "FeyS",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "NATURALATTACKS",
+        "value": "Slam,Natural.Melee.Weapon.Slashing.Piercing.Bludgeoning,*1,1d3|Bite,Natural.Melee.Weapon.Slashing.Piercing.Bludgeoning,*1,1d4|Claw,Natural.Melee.Weapon.Slashing.Piercing.Bludgeoning,*1,1d4|Gore,Natural.Melee.Weapon.Slashing.Piercing.Bludgeoning,*1,1d6"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "3e/dragonwing_games/bastion_press/faeries/faeries_abilities_racial.lst",
+    "sha256": "2b6c0776bfc5f0a80e1998d649c6376d96085106e8e3d12b8a447abac034b876",
+    "line": 154,
+    "record_key": "FeyS"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null
+}

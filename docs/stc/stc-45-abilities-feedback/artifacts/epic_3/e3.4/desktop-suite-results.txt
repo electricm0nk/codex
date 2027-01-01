@@ -1,0 +1,13 @@
+     Running unittests src/main.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/codex_desktop-9b8110f7bdcc55a3)
+test result: ok. 1295 passed; 0 failed; 222 ignored; 0 measured; 0 filtered out; finished in 136.38s
+     Running tests/build_script_git_head.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/build_script_git_head-6011d386903ed98a)
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests/every_character_root_writer_mirrors.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/every_character_root_writer_mirrors-5a86a4b4eecd1d02)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests/market_counts.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_counts-f7e449d0ee547e0a)
+test result: ok. 115 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 19.67s
+     Running tests/market_price_census.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/market_price_census-12e6c53bd632cda6)
+test result: ok. 117 passed; 0 failed; 25 ignored; 0 measured; 0 filtered out; finished in 19.12s
+     Running tests/old_save_loads_unchanged.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/old_save_loads_unchanged-cb1945cad883db90)
+     Running tests/packaged_resources.rs (/home/ubuntu/cargo-target/stc45-gear/debug/deps/packaged_resources-6b7409b95cf688fb)
+test result: ok. 2 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s

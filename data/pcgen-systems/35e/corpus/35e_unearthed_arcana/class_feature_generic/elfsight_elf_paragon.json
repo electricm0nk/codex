@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:33Z",
+  "data": {
+    "key": "Elfsight ~ Elf Paragon",
+    "name": "Elfsight",
+    "description": "An elf paragon has exceptional visual acuity. Her racial bonus on Search and Spot checks increases to +4. In addition, an elf paragon's low-light vision increases in range, allowing her to see three times as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Elfsight ~ Elf Paragon"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "SpecialQuality.Extraordinary"
+      },
+      {
+        "key": "DESC",
+        "value": "An elf paragon has exceptional visual acuity. Her racial bonus on Search and Spot checks increases to +4. In addition, an elf paragon's low-light vision increases in range, allowing her to see three times as far as a human in starlight, moonlight, torchlight, and similar conditions of poor illumination."
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|LowLightDistance|1"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|ElfSkillBonus|2"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.36"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/unearthed_arcana/ua_abilities_class.lst",
+    "sha256": "879da9ab9dad462548fe120ed788dd1e5e70ddcc61cbfeaffc36cfa0bc9aa7db",
+    "line": 288,
+    "record_key": "Elfsight ~ Elf Paragon"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

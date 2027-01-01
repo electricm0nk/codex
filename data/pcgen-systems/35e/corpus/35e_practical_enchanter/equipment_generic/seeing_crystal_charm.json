@@ -1,0 +1,52 @@
+{
+  "population": "in_scope",
+  "completeness": "chassis_only",
+  "ingested_at": "2026-12-25T17:22:50Z",
+  "data": {
+    "key": "Seeing Crystal (Charm)",
+    "name": "Seeing Crystal (Charm)",
+    "description": null,
+    "raw_tokens": [
+      {
+        "key": "OUTPUTNAME",
+        "value": "Seeing Crystal, [NAME]"
+      },
+      {
+        "key": "TYPE",
+        "value": "Charm"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.196"
+      },
+      {
+        "key": "ABILITY",
+        "value": "Special Ability|AUTOMATIC|Charms and Talismans"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharmCount|1"
+      },
+      {
+        "key": "SPROP",
+        "value": "These induce a deep trance and open the user's mind to visions. In general, roll a d10; 1-2, No Vision; 3-4, The vision comes from whatever source the character is most attuned to; 5, a Celestial Power; 6, an Infernal Power; 7-8, Elemental, Nature, or Fey powers; 9, Ancestor Spirits; 10, Incomprehensibly Alien Powers. In general, gaining a coherent vision requires a Will check, figuring out who, or what sent, it requires an Arcane or Religious Lore check, and actually figuring out what it means may require further lore checks and / or research - and even that may reveal only that such a vision is a deception. The use of seeing crystals has been responsible for great intelligence coups, as well as quite a few disasters. In general, no one may use a seeing crystal more than once or twice a day at best; the mental strain is just too great. Attempting to do so opens one to outright hypnotic manipulations by otherworldly powers."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/the_practical_enchanter/practical_enchanter_equipment.lst",
+    "sha256": "cf88eba5b88f2a5df8ce4450caea5c51e74d7c372606f614c6ff10d24fff35d9",
+    "line": 145,
+    "record_key": "Seeing Crystal (Charm)"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

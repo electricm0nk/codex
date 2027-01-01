@@ -4,7 +4,7 @@
 //! classes without tables ... feed this epic from Epic 4." The first
 //! AT-32-E3-001 cycle closed the prestige-entry-gating half only
 //! (`prestige_class_entry_gate.rs`) and explicitly deferred this half
-//! (`docs/release/SD-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/003_cycle_receipt.md`,
+//! (`docs/stc/stc-32-compute-library-and-cause-closure/artifacts/gate-0-census-closure/003_cycle_receipt.md`,
 //! "Deferred, not silently dropped"); `decisions.md §10` reopened it.
 //!
 //! # Population: 20, not 18 -- corrected, not silently substituted

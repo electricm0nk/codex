@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Timeless Body ~ Base",
+    "name": "Timeless Body",
+    "description": "(3 CP). You no longer age, do not suffer aging penalties (although benefits still accrue), and will not die naturally until reaching your maximum racial lifespan. Cosmetic aging may or may not continue at the option of the user. Most characters simply look the same for the rest of their lives, but sages and ancient kung-fu masters are notorious for looking fantastically aged. Timeless Body is free in games based around hacking monsters to bits each week with little-to no downtime.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Timeless Body ~ Base"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Timeless Body_1a_"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "General.EclipseAbilityOutput.Abilities.Corruptable"
+      },
+      {
+        "key": "DESC",
+        "value": "(3 CP). You no longer age, do not suffer aging penalties (although benefits still accrue), and will not die naturally until reaching your maximum racial lifespan. Cosmetic aging may or may not continue at the option of the user. Most characters simply look the same for the rest of their lives, but sages and ancient kung-fu masters are notorious for looking fantastically aged. Timeless Body is free in games based around hacking monsters to bits each week with little-to no downtime."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.46"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities.lst",
+    "sha256": "21e88645f8d6f1ba5d17efb01ba03ddfb8704cd56abbc8052133373690a6652c",
+    "line": 824,
+    "record_key": "Timeless Body ~ Base"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

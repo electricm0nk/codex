@@ -1,0 +1,60 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "The Path of Darkness ~ Voice of the Dead",
+    "name": "Path of Darkness / Voice of the Dead",
+    "description": "The Witch gains the ability to communicate with the undead and to use social skills on them without penalty. Undead have a base attitude of Neutral towards such attempts. Witches who want to work extensively with undead would be well advised to pick up some Channeling as well, just in case diplomacy fails.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "The Path of Darkness ~ Voice of the Dead"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Witchcraft_4r"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Paths.WitchcraftOutput.WitchcraftAdvancedAbilities"
+      },
+      {
+        "key": "PREABILITY",
+        "value": "2,CATEGORY=Special Ability,Witchcraft"
+      },
+      {
+        "key": "DESC",
+        "value": "The Witch gains the ability to communicate with the undead and to use social skills on them without penalty. Undead have a base attitude of Neutral towards such attempts. Witches who want to work extensively with undead would be well advised to pick up some Channeling as well, just in case diplomacy fails."
+      },
+      {
+        "key": "COST",
+        "value": "6"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.117"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_paths.lst",
+    "sha256": "3f67f3883b6c75ba41ab60f4619ac522fd536197d3783e68a97c1a082beb50d5",
+    "line": 673,
+    "record_key": "The Path of Darkness ~ Voice of the Dead"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

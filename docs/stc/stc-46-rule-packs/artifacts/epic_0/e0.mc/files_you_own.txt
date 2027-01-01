@@ -1,0 +1,6 @@
+files_you_own for docs/stc/stc-46-rule-packs/progress.md, docs/stc/stc-46-rule-packs/kanban.md and E0.MC_cycle_receipt (the card writes no code).
+Command: python3 scripts/files_you_own.py docs/stc/stc-46-rule-packs/progress.md docs/stc/stc-46-rule-packs/kanban.md E0.MC_cycle_receipt
+Output: 2408 lines; ui-smoke 0, registrations 0, boundary 0, producers 2, tests 86, callers 135, docs 2177; total files 2400.
+The listing is not stored: 206 guarded-word hits in it (existing repo paths), by
+  sed 's/^/+/' <listing> | python3 scripts/name_term_guard.py --scan-stdin   ->   stdin 2408 lines, 206 hits
+The listing matches on the words of the file names, so it is wide. The card's writes are named in the receipt.

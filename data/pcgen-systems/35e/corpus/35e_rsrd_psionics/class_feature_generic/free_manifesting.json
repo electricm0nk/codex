@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:30:22Z",
+  "data": {
+    "key": "Free Manifesting",
+    "name": "Free Manifesting",
+    "description": "1st Level Powers (3x/day)",
+    "raw_tokens": [
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "ClassAbility.SpecialQuality.PsiLike"
+      },
+      {
+        "key": "VISIBLE",
+        "value": "YES"
+      },
+      {
+        "key": "DEFINE",
+        "value": "FreeManifestingProgression|0"
+      },
+      {
+        "key": "DESC",
+        "value": "1st Level Powers (3x/day)|PREVAREQ:FreeManifestingProgression,1"
+      },
+      {
+        "key": "DESC",
+        "value": "1st Level Powers (3x/day), 2nd Level Powers (3x/day)|PREVAREQ:FreeManifestingProgression,2"
+      },
+      {
+        "key": "DESC",
+        "value": "1st Level Powers (3x/day), 2nd Level Powers (3x/day), 3rd Level Powers (1x/day)|PREVAREQ:FreeManifestingProgression,3"
+      },
+      {
+        "key": "DESC",
+        "value": "1st Level Powers (3x/day), 2nd Level Powers (3x/day), 3rd Level Powers (1x/day), 4th Level Powers (1x/day)|PREVAREQ:FreeManifestingProgression,4"
+      },
+      {
+        "key": "DESC",
+        "value": "1st Level Powers (3x/day), 2nd Level Powers (3x/day), 3rd Level Powers (1x/day), 4th Level Powers (1x/day), 5th Level Powers (1x/day)|PREVARGTEQ:FreeManifestingProgression,5"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/wizards_of_the_coast/rsrd/psionics/rsrd_abilities_class.lst",
+    "sha256": "37bf3ee076acbb2d4592ed499477cffb712bc132e60cbf2f1cff0cc8777e8e60",
+    "line": 126,
+    "record_key": "Free Manifesting"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

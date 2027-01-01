@@ -374,7 +374,7 @@ fn the_corpus_holds_one_screened_record_per_unit() {
     let mut by_book: BTreeMap<String, usize> = BTreeMap::new();
     let mut ids: BTreeSet<String> = BTreeSet::new();
     for p in json_files(&corpus_dir()) {
-        if p.file_name().is_some_and(|n| n == "LICENSE.json") {
+        if p.file_name().is_some_and(|n| n == "LICENSE.json" || n == "book.json") {
             continue;
         }
         let v: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&p).unwrap()).unwrap();
@@ -483,6 +483,6 @@ fn glued_tokens_split_and_product_identity_names_never_print() {
     assert!(!rules.to_string().contains("SkyfireCenturion"), "{rules}");
     let (rules, _) = converted("character_operations_manual:feat:multifaceted_nature");
     let text = rules.to_string();
-    assert!(text.contains(r#""Rule":"character_operations_manual:ability:gnome_driftborn""#), "{text}");
+    assert!(text.contains(r#""Rule":"character_operations_manual:ability:codex_named_unit_ability_character_operations_manual_scom_abilities_race_lst_95""#), "{text}");
     assert!(!text.contains("Driftborn") && !text.contains("MissingRule"), "{text}");
 }

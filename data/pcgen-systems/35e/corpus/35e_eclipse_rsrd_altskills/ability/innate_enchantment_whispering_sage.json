@@ -1,0 +1,56 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:34Z",
+  "data": {
+    "key": "Innate Enchantment ~ L1 ~ Whispering Sage",
+    "name": "Innate Enchantment / Whispering Sage",
+    "description": "(A spirit-summoning spell which provides a +2 \"Aid Another\" bonus to Checks based on Intelligence, Wisdom, or Charisma for one minute per level of the caster, 1400 GP).",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Innate Enchantment ~ L1 ~ Whispering Sage"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Innate Enchantment_Level_01_Whispering Sage"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "InnateEnchantmentChoice.EclipseAbilityOutput"
+      },
+      {
+        "key": "DESC",
+        "value": "(A spirit-summoning spell which provides a +2 \"Aid Another\" bonus to Checks based on Intelligence, Wisdom, or Charisma for one minute per level of the caster, 1400 GP)."
+      },
+      {
+        "key": "BONUS",
+        "value": "SKILL|TYPE.Intelligence,TYPE.Wisdom,TYPE.Charisma|2|TYPE=AidAnother"
+      },
+      {
+        "key": "COST",
+        "value": "1400"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/rsrd_support/eclipse_rsrd_abilities.lst",
+    "sha256": "09ccac10be0baf88a7a0b369685871a52cc91669c77b2c11374b8948e2004599",
+    "line": 433,
+    "record_key": "Innate Enchantment ~ L1 ~ Whispering Sage"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

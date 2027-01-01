@@ -1,0 +1,55 @@
+{
+  "codex_generated_name": false,
+  "completeness": "full",
+  "data": {
+    "category": "General",
+    "cost_gp": 0.5,
+    "description": "This sturdy leather case straps to the waist or thigh, or can be slung over a shoulder. Designed to contain: leather pouch, healer's kit, bottle of strong brandy, potion of cure light wounds, vial of smelling salts*, 2 doses each of alchemist's kindness*, antiplague*, antitoxin, bloodblock*, soothe syrup*. ([*] are detailed in the Advanced Player's Guide.)",
+    "key": "Chirurgeon's Bag",
+    "name": "Chirurgeon's Bag",
+    "raw_bonus_chains": [],
+    "raw_tokens": [
+      {
+        "key": "TYPE",
+        "value": "Goods.Container.General"
+      },
+      {
+        "key": "CONTAINS",
+        "value": "UNLIM|Any"
+      },
+      {
+        "key": "COST",
+        "value": "0.5"
+      },
+      {
+        "key": "WT",
+        "value": "0.5"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.47"
+      },
+      {
+        "key": "DESC",
+        "value": "This sturdy leather case straps to the waist or thigh, or can be slung over a shoulder. Designed to contain: leather pouch, healer's kit, bottle of strong brandy, potion of cure light wounds, vial of smelling salts*, 2 doses each of alchemist's kindness*, antiplague*, antitoxin, bloodblock*, soothe syrup*. ([*] are detailed in the Advanced Player's Guide.)"
+      }
+    ],
+    "weight_lbs": 0.5
+  },
+  "ingested_at": "2026-12-22T23:40:48Z",
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "population": "in_scope",
+  "source": {
+    "kind": "lst_token",
+    "line": 8,
+    "path": "pathfinder/paizo/campaign_setting/pathfinder_society_field_guide/pfsfg_equip.lst",
+    "record_key": "Chirurgeon's Bag",
+    "sha256": "06bf5211ee4cdc736a025c59384118134eb144b80b3b2770c5d4c7fd264f098b"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:literal_magnitudes_only"
+  ]
+}

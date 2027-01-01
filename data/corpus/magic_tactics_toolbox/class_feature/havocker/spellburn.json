@@ -1,0 +1,48 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-24T06:47:31Z",
+  "data": {
+    "key": "Havocker ~ Spellburn",
+    "name": "Spellburn",
+    "class": "Witch",
+    "description": "Beginning at 2nd level, a havocker can channel stored spell energy into her kinetic blast to increase the blast's overall utility and power. To use her infusions, the havocker must lose a prepared witch spell to apply the infusion to her kinetic blast. Any spell sacrificed is required to have a spell level equal to or greater than the infusion's effective spell level. The havocker cannot accept additional burn if the infusion would allow her to do so.",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Havocker ~ Spellburn"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Witch Class Features.HavockerClassFeatures.SpecialQuality"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.11"
+      },
+      {
+        "key": "DESC",
+        "value": "Beginning at 2nd level, a havocker can channel stored spell energy into her kinetic blast to increase the blast's overall utility and power. To use her infusions, the havocker must lose a prepared witch spell to apply the infusion to her kinetic blast. Any spell sacrificed is required to have a spell level equal to or greater than the infusion's effective spell level. The havocker cannot accept additional burn if the infusion would allow her to do so."
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "pathfinder/paizo/player_companion/magic_tactics_toolbox/support/magtt_abilities_class_oa.lst",
+    "sha256": "7208bf492d31e3fdf010c259bcf53321ca4a0619c1d104d07bb3fdf4ddbbf037",
+    "line": 11,
+    "record_key": "Havocker ~ Spellburn"
+  },
+  "wiring_class": "display",
+  "wiring_class_signals": [
+    "display:no_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false
+}

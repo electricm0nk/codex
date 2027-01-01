@@ -1,0 +1,64 @@
+{
+  "population": "in_scope",
+  "completeness": "full",
+  "ingested_at": "2026-12-25T17:22:14Z",
+  "data": {
+    "key": "Fast Learner ~ 1 Skills",
+    "name": "Fast Learner (Focused on Skills / Half Cost)",
+    "description": "(+2) This ability grants 1 Skills per eclipse character level. &nl;+2 CP towards Skills per level. [+%1 total Skill Points Granted].",
+    "raw_tokens": [
+      {
+        "key": "KEY",
+        "value": "Fast Learner ~ 1 Skills"
+      },
+      {
+        "key": "SORTKEY",
+        "value": "Character Creation Fast Learner / Specialized for Skills"
+      },
+      {
+        "key": "CATEGORY",
+        "value": "Special Ability"
+      },
+      {
+        "key": "TYPE",
+        "value": "Character Creation.CharCreation.General.FastLearner"
+      },
+      {
+        "key": "DESC",
+        "value": "(+2) This ability grants 1 Skills per eclipse character level."
+      },
+      {
+        "key": "DESC",
+        "value": " &nl;+2 CP towards Skills per level. [+%1 total Skill Points Granted].|EclipseClassLvl*2"
+      },
+      {
+        "key": "BONUS",
+        "value": "VAR|CharacterSkillPts|var(\"EclipseClassLvl\")"
+      },
+      {
+        "key": "COST",
+        "value": "3"
+      },
+      {
+        "key": "SOURCEPAGE",
+        "value": "p.17"
+      }
+    ]
+  },
+  "source": {
+    "kind": "lst_token",
+    "path": "35e/distant_horizons_games/eclipse_d20_classless/eclipse_abilities_mods.lst",
+    "sha256": "87ad8a75111719eb809cdf291cea91f050fc6909ffd47f59d77216aecf89c266",
+    "line": 200,
+    "record_key": "Fast Learner ~ 1 Skills"
+  },
+  "wiring_class": "static",
+  "wiring_class_signals": [
+    "static:has_magnitude_token"
+  ],
+  "license": "OGL",
+  "pi_field": null,
+  "pi_marker": null,
+  "codex_generated_name": false,
+  "rename": null
+}

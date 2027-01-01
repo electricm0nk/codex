@@ -192,6 +192,7 @@ pub const PCGEN_EQMOD_KEYS: &[(&str, &str)] = &[
     ("MITHRAL_ITEM", "Material ~ Mithril ~ Weapon / Item"),
     ("MITHRAL_SHLD", "Material ~ Mithril ~ Shield"),
     ("MWORKA", "Special Quality ~ Masterwork ~ Armor"),
+    ("MWORKT", "Special Quality ~ Masterwork ~ Item"),
     ("MWORKW", "Special Quality ~ Masterwork ~ Weapon"),
     ("REFLC", "Special Ability ~ Reflecting ~ Shield"),
     ("RES_ACD_GRT", "Special Ability ~ Energy Resistance / Acid / Greater ~ Armor"),
@@ -261,6 +262,7 @@ pub fn eqmod_option_key(pcgen_eqmod: &str) -> Option<String> {
             key.starts_with("Material ~ ")
                 || key == "Special Quality ~ Masterwork ~ Weapon"
                 || key == "Special Quality ~ Masterwork ~ Armor"
+                || key == "Special Quality ~ Masterwork ~ Item"
                 || (key.starts_with("Special Quality ~ ") && key.contains("Size"))
         }
     };
@@ -416,6 +418,21 @@ pub fn project(set: &EquipmentSet, copies: &[CopyKey]) -> Vec<ActiveState> {
     states
 }
 
+/// The state each copy's weapon line reads: [`project`]'s, except that a copy stowed in a container
+/// left behind (on a mount, in a pack) is carried, not in hand. Every owned weapon has a line, one
+/// per place the set lists it; a copy left behind on its own has none. Only weapon lines read this:
+/// the load still weighs what is left behind as nothing.
+pub fn weapon_line_states(set: &EquipmentSet, copies: &[CopyKey]) -> Vec<ActiveState> {
+    project(set, copies)
+        .into_iter()
+        .zip(copies)
+        .map(|(state, copy)| match (state, location_of(set, copy)) {
+            (ActiveState::Absent, Location::Inside { .. }) => ActiveState::SelectedInactive,
+            (state, _) => state,
+        })
+        .collect()
+}
+
 /// [`project`], and the copies (in `copies` order) whose container chain loops back on itself.
 pub fn project_with_cycles(set: &EquipmentSet, copies: &[CopyKey]) -> (Vec<ActiveState>, Vec<CopyKey>) {
     let mut cycles = Vec::new();
@@ -525,7 +542,7 @@ mod tests {
         assert_eq!((facts.damage_override.clone(), facts.weight_override_lbs, facts.cost_override_copper), (None, None, None));
         assert!(facts.properties.is_empty());
         assert_eq!(serde_json::to_value(&facts).expect("json"), serde_json::json!({}));
-        let read: CopyFacts = serde_json::from_str(r#"{"quantity": 3}"#).expect("an SD-41 entry reads");
+        let read: CopyFacts = serde_json::from_str(r#"{"quantity": 3}"#).expect("an older entry reads");
         assert_eq!(read, CopyFacts { quantity: Some(3), ..CopyFacts::default() });
         let full = CopyFacts {
             name: Some("Mourn".to_owned()),
@@ -597,7 +614,7 @@ mod tests {
         let sets = load(&root).expect("reads").expect("present");
         assert!(sets.copies.values().all(|facts| facts.damage_override.is_none() && facts.properties.is_empty()));
         save(&root, &sets).expect("saves");
-        assert_eq!(std::fs::read_to_string(root.join(EQUIPMENT_SETS_FILE)).expect("file"), old, "load + save leaves an SD-41 file byte-identical");
+        assert_eq!(std::fs::read_to_string(root.join(EQUIPMENT_SETS_FILE)).expect("file"), old, "load + save leaves an older-format file byte-identical");
         std::fs::remove_dir_all(&root).ok();
     }
 
@@ -606,6 +623,7 @@ mod tests {
     #[test]
     fn eqmod_option_key_maps_codes_and_long_keys() {
         assert_eq!(eqmod_option_key("MWORKW").as_deref(), Some("Special Quality ~ Masterwork ~ Weapon"));
+        assert_eq!(eqmod_option_key("MWORKT").as_deref(), Some("Special Quality ~ Masterwork ~ Item"), "masterwork tools");
         assert_eq!(eqmod_option_key("DARK").as_deref(), Some("Material ~ Darkwood"));
         assert_eq!(eqmod_option_key("Material ~ Darkwood").as_deref(), Some("Material ~ Darkwood"));
         assert_eq!(eqmod_option_key("Special Ability ~ Spell Effect / Single Use|SPELLNAME[Cure Light Wounds]").as_deref(), Some("Special Ability ~ Spell Effect / Single Use"));
@@ -650,6 +668,24 @@ mod tests {
             ]
         );
         assert_eq!(project(&set_of(vec![]), &[key("z", 0)]), vec![ActiveState::SelectedInactive], "unnamed = Carried");
+    }
+
+    /// Every owned weapon has a line: a copy stowed in a container left behind (a mount, a pack) is
+    /// carried, not in hand, for its weapon line; a copy left behind on its own has none.
+    #[test]
+    fn a_copy_stowed_in_a_container_left_behind_has_a_carried_weapon_line() {
+        let (dog, rapier, dagger, sword) = (key("custom:dog", 0), key("item:rapier", 0), key("item:dagger", 0), key("item:longsword", 0));
+        let set = set_of(vec![
+            (dog.clone(), Location::NotCarried),
+            (rapier.clone(), Location::Inside { container: dog.clone() }),
+            (dagger.clone(), Location::NotCarried),
+            (sword.clone(), Location::Slot { slot: BodySlot::WieldMain }),
+        ]);
+        let copies = [dog, rapier, dagger, sword];
+        assert_eq!(
+            weapon_line_states(&set, &copies),
+            vec![ActiveState::Absent, ActiveState::SelectedInactive, ActiveState::Absent, ActiveState::EquippedActive]
+        );
     }
 
     #[test]
@@ -737,9 +773,9 @@ mod tests {
             }
             inputs += 1;
         }
-        let saved = SavedCharacterStore::load(&fixtures.join("sd14/pf1_human_fighter_level1_saved_character")).expect("saved root");
+        let saved = SavedCharacterStore::load(&fixtures.join("saved_characters/pf1_human_fighter_level1_saved_character")).expect("saved root");
         for slot in [BodySlot::None, BodySlot::Armor] {
-            copies += assert_round_trip("sd14 saved root", &saved.character_input.chosen.equipment_selections, slot);
+            copies += assert_round_trip("older saved root", &saved.character_input.chosen.equipment_selections, slot);
         }
         inputs += 1;
         println!("equipment_sets_default_from_seed_round_trips: {inputs} inputs, {} copy checks, states {states:?}", copies);
