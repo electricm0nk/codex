@@ -1,0 +1,53 @@
+{
+  "channel": "stable",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any",
+    "windows_install": true
+  },
+  "linux_appimage": {
+    "name": "Codex_0.51.212_amd64.AppImage",
+    "sha256": "7dc4d82df9551a79493dcfcaf8410c55edc0ff1e9292d3904baa0be60f0b1d20",
+    "size_bytes": 133134840,
+    "url": "https://github.com/electricm0nk/codex/releases/download/stable-v0.51.212-79867c98/Codex_0.51.212_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.51.212_amd64.deb",
+    "sha256": "d693e4ab1cadf9b847ba9725426a2874aa83ed163b4d834e94f73eecbba9866e",
+    "size_bytes": 66601950,
+    "url": "https://github.com/electricm0nk/codex/releases/download/stable-v0.51.212-79867c98/Codex_0.51.212_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.51.212_aarch64.dmg",
+    "sha256": "fc04aa1d02c83af9346d31de648c09f44add8835b395e16a7ebb32458fc394b9",
+    "size_bytes": 64492159,
+    "url": "https://github.com/electricm0nk/codex/releases/download/stable-v0.51.212-79867c98/Codex_0.51.212_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2027-01-01T03:33:06Z",
+    "source_branch": "main",
+    "source_commit": "79867c982d13fa033cdbe599ee779ee8a4e3c5af"
+  },
+  "release_notes_hash": "c9eb432edb97c765252384e2745d2d2e7a7d3ae0fb6a43c4a278303535b0bc8e",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/79867c982d13fa033cdbe599ee779ee8a4e3c5af/docs/stc/stc-51-ui-testing-fixes/release-notes.md",
+  "schema_version": "1.3.0",
+  "signature": null,
+  "source_branch": "main",
+  "source_commit": "79867c982d13fa033cdbe599ee779ee8a4e3c5af",
+  "tag": "stable/v0.51.212-79867c98",
+  "tranche_id": "codex-desktop",
+  "version": "0.51.212",
+  "windows_nsis": {
+    "name": "Codex_0.51.212_x64-setup.exe",
+    "sha256": "0f9901132868ad97694d93242e06592c514634973ab5cb107799d8d09e87c5bd",
+    "size_bytes": 37981319,
+    "url": "https://github.com/electricm0nk/codex/releases/download/stable-v0.51.212-79867c98/Codex_0.51.212_x64-setup.exe"
+  },
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "53075063278",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
