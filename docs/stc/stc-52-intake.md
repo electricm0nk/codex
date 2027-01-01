@@ -236,11 +236,22 @@ From `docs/stc/stc-51-ui-testing-fixes/artifacts/cycle_0/card-plan.json`, key `l
 
 ## Pathfinder first edition problems found in testing (first goal)
 
-One row per problem: what the operator saw, where (screen, character, book), and what is expected. Empty until the
-operator tests the alpha that holds STC-51 (ruling 11).
+One row per problem: what the operator saw, where (screen, character, book), and what is expected (ruling 11).
 
 | # | Screen | What was seen | What is expected | Card |
 |---|---|---|---|---|
+| P1 | The new-character form (`apps/desktop/src/characterHub/CreateCharacterForm.tsx`) | Under the Create Character button: many error lines about a monster race that is withheld | The player does not see these lines | none yet |
+| P2 | The new-character form | The Create Character button does not take the player to the main character editor screen | The button opens the main character editor screen for the new character | none yet |
+| P3 | The Spells button, new druid | The list of spells to choose is empty | The druid's spells are listed and the player can choose | none yet |
+
+Operator, 2027-01-01, on the alpha `alpha-v0.51.210-7a18d86b`, verbatim: *"I created a druid. 1. there are a ton of
+errors under the create character button about monster race withheld. We don't need to see that. 2. create character
+button should take you to the main character editor screen. 3. The spells button lists no spells to choose"*
+
+Not known at intake; the card that fixes each row finds it first by a repeat of the steps: the druid's race, level
+and books; where the button takes the player today (P2); which Spells button and which screen (P3). The file named
+in P1 is where the lead's search found the word "withheld" in the form
+(`grep -rli withheld apps/desktop/src/characterHub`); the lead did not open the app.
 
 ## Cards moved from STC-51 with the tag `STC-52-intake`
 
@@ -332,8 +343,8 @@ Each figure is the scout's, with its command. The package build derives them aga
 
 ## Open questions
 
-1. The Pathfinder first edition problems of the first goal: none is listed yet. They wait for the operator's test
-   of the alpha that holds STC-51 (ruling 11).
+1. The Pathfinder first edition problems of the first goal: P1 to P3 are listed (2027-01-01). More can follow
+   while the operator tests (ruling 11).
 2. CODEX-473: a package item or a retrospective item (see the cards table and the second refresh).
 3. What else the operator wants in STC-52.
 
