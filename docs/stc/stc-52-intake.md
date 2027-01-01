@@ -120,6 +120,13 @@ The talk so far (2026-12-29):
     goal, ruling 11) are kept. The count, the plan, the first cut, the cloud try-out and the run record (rulings 1,
     4, 6, 7, 10) move to STC-53 as a whole. The package build names the day and the test on which the lead makes
     that call, so it is not made too late.
+13. **A caster that prepares from its whole class list gets a clear message, and chooses on the sheet (operator,
+    2027-01-01: "1"; problem P3).** At creation the Spells button says plainly that this class can prepare any spell
+    on its list and that there is nothing to choose now. The player marks the spells for the day on the character
+    sheet. No picker at creation for this kind. The package first finds what the sheet lets such a character do
+    today; the lead did not check it. The ruling of 2026-10-11 (no picker for this kind) stands; this ruling adds
+    the clear message and the choice on the sheet. The hand-written list of these classes is a known weak point
+    (a class from a new book is not on it); the package decides if the fix replaces it.
 
 ## Items
 
@@ -282,7 +289,7 @@ Does not cover: the lead did not open the app; did not check that the sentence s
 the sheet does for a druid after creation (whether a player can mark the spells prepared for the day); read 7
 classes, not all; did not find the text of the ruling of 2026-10-11.
 
-Open for the operator: what a caster of the first kind gets in place of the empty list.
+Ruled: ruling 13.
 
 ## Cards moved from STC-51 with the tag `STC-52-intake`
 
