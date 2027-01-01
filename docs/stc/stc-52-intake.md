@@ -127,6 +127,20 @@ The talk so far (2026-12-29):
     today; the lead did not check it. The ruling of 2026-10-11 (no picker for this kind) stands; this ruling adds
     the clear message and the choice on the sheet. The hand-written list of these classes is a known weak point
     (a class from a new book is not on it); the package decides if the fix replaces it.
+    **Changed by the operator on 2027-01-01, the same day:** no picker for the day in the app. Verbatim: *"in the
+    character sheet print out you provided checkboxes to spells per day by per level. The intention was to show each
+    known spell with checkboxes that a user could fill in by pencil if they are known that day. In the UI we should
+    list all the known spells along with their descriptions - we don't need a for-the-day-picker, the checkboxes on
+    the printed sheet will do that"*. So:
+    - **In the app:** the character's Spells view lists every known spell with its description. Nothing is marked
+      for the day in the app.
+    - **On the printed sheet:** each known spell has its own checkboxes, which the player fills in by pencil for the
+      day. Today the print has checkboxes for the spells per day of each level, not for each spell (the operator's
+      words; the lead did not open a print). This is problem P4.
+    - The lead's reading, not the operator's words: for a caster that prepares from its whole class list, "known"
+      is every spell of the class list at the spell levels the character can cast. That list is long. The package
+      measures how long for a druid before it fixes the layout of the print.
+    - The clear message at creation stays.
 
 ## Items
 
@@ -250,6 +264,8 @@ One row per problem: what the operator saw, where (screen, character, book), and
 | P1 | The new-character form (`apps/desktop/src/characterHub/CreateCharacterForm.tsx`) | Under the Create Character button: many error lines about a monster race that is withheld | The player does not see these lines | none yet |
 | P2 | The new-character form | The Create Character button does not take the player to the main character editor screen | The button opens the main character editor screen for the new character | none yet |
 | P3 | The Spells button, new druid | The list of spells to choose is empty | The druid's spells are listed and the player can choose | none yet |
+| P4 | The printed character sheet, spells part | Checkboxes for the spells per day of each level, not for each spell | Each known spell is listed with its own checkboxes, to fill in by pencil for the day (ruling 13) | none yet |
+| P5 | The Spells view of a character in the app | Not tested by the lead; for a druid the list at creation was empty (P3) | Every known spell is listed with its description (ruling 13) | none yet |
 
 Operator, 2027-01-01, on the alpha `alpha-v0.51.210-7a18d86b`, verbatim: *"I created a druid. 1. there are a ton of
 errors under the create character button about monster race withheld. We don't need to see that. 2. create character
@@ -381,7 +397,7 @@ Each figure is the scout's, with its command. The package build derives them aga
 
 ## Open questions
 
-1. The Pathfinder first edition problems of the first goal: P1 to P3 are listed (2027-01-01). More can follow
+1. The Pathfinder first edition problems of the first goal: P1 to P5 are listed (2027-01-01). More can follow
    while the operator tests (ruling 11).
 2. CODEX-473: a package item or a retrospective item (see the cards table and the second refresh).
 3. What else the operator wants in STC-52.
