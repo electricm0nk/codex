@@ -253,6 +253,37 @@ and books; where the button takes the player today (P2); which Spells button and
 in P1 is where the lead's search found the word "withheld" in the form
 (`grep -rli withheld apps/desktop/src/characterHub`); the lead did not open the app.
 
+### P3, the lead's read (2027-01-01, asked by the operator)
+
+Operator, 2027-01-01: he suspects the druid problem is the same for every caster of that kind, and asked for a read
+of the class rules on d20pfsrd.com. A fetch agent read seven class pages there (druid, cleric, wizard, sorcerer,
+bard, ranger, arcanist); the quotes are in the session, not in this file.
+
+The rules have three kinds of caster, not one:
+
+| Kind | Classes read | What the player chooses | When |
+|---|---|---|---|
+| Prepares from the whole class list | druid, cleric, ranger (from class level 4) | nothing to learn; each day, which spells fill the slots | each day |
+| Prepares from a book | wizard, arcanist | the spells in the book (3 plus the ability modifier at level 1, 2 per level after), then each day which to prepare | at creation, at each level, each day |
+| Casts from spells known, no preparation | sorcerer, bard | the spells known (4 of level 0 and 2 of level 1 at level 1) | at creation, at each level |
+
+What the app does today, read from the code, not from the screen:
+
+- `apps/desktop/src/characterHub/spellDialogModel.ts` gives a picker only to a class with a spells-known count or a
+  book size. A class that prepares from its whole list gets no picker, only one sentence ("... knows every spell on
+  its list") and its spells per day. The file's own comment names an operator ruling of 2026-10-11 for this.
+- So the empty list the operator saw is what the code means to do for a druid. The operator's suspicion is right in
+  this form: every class of the first kind gets the same empty picker. The code holds them as a list written by hand:
+  `grep -n WHOLE_LIST_CASTERS apps/desktop/src/characterHub/spellDialogModel.ts` (7 class names). A class of that kind
+  from a new book is not on the list.
+- A sorcerer and a wizard are the other two kinds and have a picker in this code. The lead did not test them.
+
+Does not cover: the lead did not open the app; did not check that the sentence shows, or where; did not check what
+the sheet does for a druid after creation (whether a player can mark the spells prepared for the day); read 7
+classes, not all; did not find the text of the ruling of 2026-10-11.
+
+Open for the operator: what a caster of the first kind gets in place of the empty list.
+
 ## Cards moved from STC-51 with the tag `STC-52-intake`
 
 Query: `project: CODEX tag: STC-52-intake`, read 2026-12-30 (two times; the third read, on 2026-12-31, gave 6 cards: these 5 and
