@@ -1,11 +1,11 @@
 {
   "channel": "beta",
-  "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/manifests/beta/v0.46.184-3c1da37d/update-manifest.json",
-  "publication_timestamp": "2026-12-11T16:21:32Z",
-  "release_url": "https://github.com/electricm0nk/codex/releases/tag/beta-v0.46.184-3c1da37d",
+  "manifest_url": "https://raw.githubusercontent.com/electricm0nk/codex/update-index/manifests/beta/v0.51.211-6e6f6000/update-manifest.json",
+  "publication_timestamp": "2027-01-01T02:00:14Z",
+  "release_url": "https://github.com/electricm0nk/codex/releases/tag/beta-v0.51.211-6e6f6000",
   "schema_version": "1.0.0",
   "signature": null,
-  "tag": "beta/v0.46.184-3c1da37d",
-  "tranche_id": "STC-CODEX-SD-16",
-  "version": "0.46.184"
+  "tag": "beta/v0.51.211-6e6f6000",
+  "tranche_id": "codex-desktop",
+  "version": "0.51.211"
 }

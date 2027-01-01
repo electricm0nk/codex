@@ -1,0 +1,53 @@
+{
+  "channel": "beta",
+  "eligibility": {
+    "appimage_install": true,
+    "deb_install": true,
+    "min_supported_version": "0.0.0",
+    "required_install_kind": "any",
+    "windows_install": true
+  },
+  "linux_appimage": {
+    "name": "Codex_0.51.211_amd64.AppImage",
+    "sha256": "972dc286b633f01008343cf706d2e4bbc2080304ecc38070dd3f4f145e8b4c04",
+    "size_bytes": 133130744,
+    "url": "https://github.com/electricm0nk/codex/releases/download/beta-v0.51.211-6e6f6000/Codex_0.51.211_amd64.AppImage"
+  },
+  "linux_deb": {
+    "name": "Codex_0.51.211_amd64.deb",
+    "sha256": "054057de2056505b20d1a0775ab85f3207e9e2c3f97284aa25275e50fd1553d4",
+    "size_bytes": 66601848,
+    "url": "https://github.com/electricm0nk/codex/releases/download/beta-v0.51.211-6e6f6000/Codex_0.51.211_amd64.deb"
+  },
+  "macos_dmg": {
+    "name": "Codex_0.51.211_aarch64.dmg",
+    "sha256": "19cdf3334883b47960606cc33d058b1b92a8ce8080ac864ef1cb9165fc2c498c",
+    "size_bytes": 64493154,
+    "url": "https://github.com/electricm0nk/codex/releases/download/beta-v0.51.211-6e6f6000/Codex_0.51.211_aarch64.dmg"
+  },
+  "promotion_lineage": {
+    "promoted_at": "2027-01-01T01:59:51Z",
+    "source_branch": "test",
+    "source_commit": "6e6f6000d5061605b2e1c2aa3edcd0e2a7a6c2a9"
+  },
+  "release_notes_hash": "c9eb432edb97c765252384e2745d2d2e7a7d3ae0fb6a43c4a278303535b0bc8e",
+  "release_notes_url": "https://raw.githubusercontent.com/electricm0nk/codex/6e6f6000d5061605b2e1c2aa3edcd0e2a7a6c2a9/docs/stc/stc-51-ui-testing-fixes/release-notes.md",
+  "schema_version": "1.3.0",
+  "signature": null,
+  "source_branch": "test",
+  "source_commit": "6e6f6000d5061605b2e1c2aa3edcd0e2a7a6c2a9",
+  "tag": "beta/v0.51.211-6e6f6000",
+  "tranche_id": "codex-desktop",
+  "version": "0.51.211",
+  "windows_nsis": {
+    "name": "Codex_0.51.211_x64-setup.exe",
+    "sha256": "e0721306625d64af43a696265c1744286ccad82435b85b40170677a0f1e46abc",
+    "size_bytes": 37975332,
+    "url": "https://github.com/electricm0nk/codex/releases/download/beta-v0.51.211-6e6f6000/Codex_0.51.211_x64-setup.exe"
+  },
+  "workflow_provenance": {
+    "run_attempt": 1,
+    "run_id": "53064854360",
+    "workflow": ".github/workflows/publish-tester-release.yml"
+  }
+}
